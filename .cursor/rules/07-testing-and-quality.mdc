@@ -1,0 +1,13 @@
+---
+description: Testing and quality gates for workshop artifacts
+alwaysApply: true
+---
+
+# Testing and Quality
+
+- Map every test case to a transcript locator and a User Story row for `/generate-test-cases-from-user-stories`.
+- `/generate-test-cases-from-user-stories` public output is `artifacts/intake/test_cases/<date>_TestCases_<FeatureName>.xlsx` plus `artifacts/intake/test_cases/<date>-cursor-requirement-traceability.xlsx`. One scenario is one user story. `scripts/validate-msd-test-case-xlsx.py` must exit 0, including acceptance-criteria coverage and precondition coherence. Before cases are authored, `scripts/cursor_tc_requirement_layer.py` reads the user story, acceptance criteria, and any supplied SDD, FDD, ADO comments, and attachments without modifying them. An open gap stops case generation. Clarifications and derived rules stay in their own registers. Every case cites US, AC, SDD, FDD, ADO, CQ, or BR. The shared MSD workbook columns stay the rulebook columns. Traceability is the companion workbook. Test Data lists only fields the form cannot save or continue without, plus records the case says must exist. Steps name those Test Data fields and do not copy tester values.
+- Zero generic step placeholders (`.cursor/templates/generic-step-denylist.md`). Heuristic bulk generators are forbidden.
+- Untrusted Excel and CSV must pass `scripts/intake-safety-scan.py` before case authoring.
+- Do not invent coverage percentages, pass counts, or execution results. A case generated here has Status `Not Run` until a human executes it.
+- `/execute-test-steps-playwright` executes existing `TS` rows for one registered application only. It must not execute a `BS` or `PS` row and it must not author Playwright steps. It may write Pass/Fail only after the operator says yes and the signed-in browser shows that result. It writes that result on `artifacts/intake/execution_results/<date>-playwright-execution-results.xlsx` (Test Case ID, Test Description, Test Steps, Expected Result, Actual Result, Pass/Fail Status) and, on the source register, Status and Actual Result on the `TS` rows of cases that were run. Register Status is `Pass` or `Fail / Blocked`. It must not change any other register column. A case with no `TS` rows is not executed. Silence is not yes. The Azure DevOps upload waits for `DQ-TC-EXEC-APPROVAL-001`. Do not write a story-to-execution workbook.

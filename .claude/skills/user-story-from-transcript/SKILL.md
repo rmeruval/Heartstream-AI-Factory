@@ -1,0 +1,79 @@
+---
+name: user-story-from-transcript
+description: Transcript + MoM → ADO user story CSV using the stored rulebook. Use for /generate-user-stories-from-transcript. Never read bootstrap setup CSV at runtime. Clarification runs before Act when any readable business source can be read. A missing prerequisite file is not a Plan stop. User stories are authored once, after every blocking DQ is answered or waived. Uses the MSD365 entity catalog.
+---
+
+# User stories from transcript (ADO CSV)
+
+## Preconditions
+
+1. **Rulebook exists:** `docs/intake/user-story-csv-rulebook.yaml` (status Active). Honor `runtime_contract` — no bootstrap exports or hardcoded workshop examples at runtime.
+2. If missing, run **one-time bootstrap** only: business-analyst-agent mode `rulebook-bootstrap` + `user-story-csv-rulebook-author` with `setup_csv`. Persist rulebook; do not retain setup CSV as a runtime dependency.
+3. **Plan gate:** readable business sources are the transcript, the minutes, the pre-read, and an existing workshop knowledge base. A readable source starts Clarification. It does not start Act. `prerequisite_paths` may be absent. That absence is not a Plan stop and is not a file-selection question. Do not open `DQ-US-PREREQ-001`. Load `.claude/skills/workshop-prerequisite-analysis/SKILL.md` and complete Phase P from the readable pre-read, from an existing knowledge base, and from prerequisite text when that file is supplied. Do not ask which prerequisite or scope file to use. Do not use a manual user-story workbook as either input. Stop with blocking `missing_required_input` when every readable business source is unreadable, and when Role or Domain is absent. A missing Role or Domain asks the operator to specify the missing value. Scope is `role`, `domain`, or both. It is not a file-selection question. A missing minutes file or pre-read does not become that question when another business source can be read. A complete set of attachments does not skip Clarification in workflow step 7. Do not run steps 8–16 while any blocking DQ is `open`.
+4. **MoM:** when `mom_paths` is supplied, normalize `.docx` via `scripts/extract-docx-text.py` before **mom-analyzer**. A missing minutes file does not stop Plan or Clarification when any other readable business source can be read.
+5. **Intake safety** on the supplied transcript, pre-read, MoM, and prerequisite paths: `python3 scripts/intake-safety-scan.py` on those paths — STOP on 2; redact/waive on 1. A missing prerequisite path does not skip the scan of the sources that exist.
+
+## Runtime workflow
+
+1. **Load rulebook** — column order, work item types, narrative formats, required fields. No other schema source.
+2. **Prerequisite knowledge base** — `docs/intake/workshop-prerequisite-scope-rulebook.yaml` + `artifacts/intake/user_stories/<date>-workshop-prerequisite-knowledge-base.json` (primary scope authority).
+3. **Load MSD365 business entity scope** — `docs/intake/msd365-business-entity-scope-rulebook.yaml` and `docs/intake/msd365-business-entity-catalog.json` only (never read `Area Paths.xlsx` at runtime). Author **only** User Stories whose capability maps to one catalog `entries` row. Leave `msd365_business_entity` empty when the matched row has empty Column 4. Do not use any Dynamics 365 business entity not listed in `catalog.business_entities`.
+4. **Load slide 2 features** — run `scripts/extract-feature-bpm-from-preread.py` on the supplied pre-read and write `artifacts/intake/.pipeline/<date>-feature-bpm.json`. That file is the only Feature catalog. Do not load or replace `artifacts/work-items/SOW.json`, and do not load `epic.json` or `feature.json`. A slide 2 with no feature table is blocking `missing_catalog`. Stop before step 8. Do not write story rows or the scorecard.
+5. **transcript-analyzer** — Clarification. Cited facts, quotes, conflicts; interpret using prerequisite terminology (do not resolve conflicts into requirements). Record business gaps: actor, rule, approval, validation, exception, notification, outcome, owner, dependency, and report. Do not author user stories.
+6. **mom-analyzer** — Clarification. Cited MoM facts, decisions, agenda topics; list MoM ↔ transcript conflicts without resolving them. An explicit disagreement is blocking `transcript_mom_conflict`. Ask a stakeholder about a decision the minutes leave open. Do not ask which file to open when the minutes can be read. Do not author user stories.
+7. **Clarification** — follow the Clarification stage in `.claude/templates/plan-act-validate-refine-loop.md`. Read the transcript, minutes, pre-read, knowledge base, and prerequisite text that can be read. Run `scripts/business_reconciliation.py` and keep its fact model. For each in-scope capability, ask only what those sources together do not settle. Use an existing Open DQ condition. `scripts/clarification_priority.py` applies `.claude/templates/clarification-priority.md` and turns observations into stakeholder decisions. The Role or Domain question is asked in that message, ahead of the business questions. A file, workbook, path, or overwrite question is not shown as that message while a business question or a Role or Domain question is open. `scripts/clarification_priority.py` does not change `blocking` or the gate. A reconciliation row for a source conflict, missing decision, scope ambiguity, approval gap, or undefined business rule is blocking and stops steps 8–16. An exception path stops those steps only when the story would invent it. Non-blocking rows (`mom_silent`, `step_owner_silent`, and an exception the story can omit) are recorded and do not stop the later Act.
+8. **transcript-story-extractor** — Act, once, only after `scripts/business_reconciliation.py` exits 0 and every blocking row is `answered` or `waived`. One pass per slide 2 feature row, after the cited-fact pass. `sow_refs` uses that row's coverage key: the Workshop code when it appears once, otherwise the Annexure ID. Read Role and Domain from the operator message. Write Title 3, the Description, and the acceptance criteria as that role, using that domain's expertise. The `As a …` actor stays the person the transcript names. If either value is absent, return blocking `missing_required_input` and write no stories. The agent writes titles, descriptions, and acceptance criteria directly into `artifacts/intake/user_stories/<date>-user-story-rows.json`. Do **not** set `fit_gap_assessment`, `Fit Gap Status`, or `Feasibility`. Do **not** write per-story Reviewer Guidance. Do **not** set `GxP Impact` or `User Story Type`. After the workbook exists, run `scripts/reviewer_guidance_summary.py` and present the consolidated **Reviewer Guidance Summary** (`.claude/templates/reviewer-guidance.md`) in chat immediately before `scripts/package_approval.py`.
+9. **fit-gap-classifier** — after the rows JSON exists and before **gxp-impact-classifier**. Load `.claude/skills/heartstream-fit-gap/SKILL.md` and `docs/intake/business-process-catalog.json`. The agent sets `fit_gap_assessment` and `Fit Gap Status` (`Fit` or `Gap`) on every User Story. A process match with no single Scenario is Gap and keeps that process id. A script does not choose the classification. Leave every other work item type blank. Do not change title, the user-story sentence, or acceptance criteria. Do not set `GxP Impact` or `User Story Type`.
+10. **gxp-impact-classifier** — after Fit Gap Status is set and before **user-story-type-classifier**. Load `.claude/skills/heartstream-gxp-impact/SKILL.md`. Set `GxP Impact` to `Yes` or `No` when the cited text supports that value, and write `GxP Reasoning` that says why. Before Yes or No, reuse a connected story's cited use only when the cited text establishes record identity. When the cited text does not name the process, the downstream use, or what the control confirms, leave `GxP Impact` blank and write `GxP Reasoning` starting with `Pending question:` and including `Question:`. Do not write `Need Clarification` and do not guess the missing use. Leave both fields blank on every other work item type. Do not change title, description, acceptance criteria, Fit-Gap, or User Story Type.
+11. **user-story-type-classifier** — after the GxP classifier has finished, including when some GxP cells are still pending, and before the GxP question gate. Load `.claude/skills/heartstream-user-story-type/SKILL.md`. Set `User Story Type` to `Workflow`, `Report`, `Interface`, `Conversion`, `Customization/OOB`, or `Configuration` on every User Story, matching the story's main need. Leave every other work item type blank. Do not change title, description, acceptance criteria, Fit-Gap, or GxP Impact. Do not write a rationale.
+11a. **GxP questions** — after User Story Type and before the CSV writer, run `scripts/gxp_impact_gate.py`. Exit 2 asks each pending story by title, description, missing fact, and the pending question and stops the working CSV and the Excel. Those questions are not Clarification questions and do not undo extraction. Yes or No writes that value and why. Waive writes `Need Clarification`, and the reason explains the missing use. The agent must not record the answer. Exit 0 continues.
+12. **ado-user-story-csv-writer** — take the agent-written row JSON → `python scripts/ado_user_story_csv.py write` to the **internal** working CSV. The gate in step 11a must be exit 0 first. The writer formats columns and appends `fit_gap_assessment` to Description, including the Process sequence ID and process hierarchy. It strips any legacy per-story Reviewer Guidance. It copies `GxP Impact` and `User Story Type` and does not append either to Description. The working CSV has no `Reviewer Guidance` column.
+13. **workshop-scope-compliance-validator** — `validate-user-story-workshop-scope.py --require-mom --require-excerpts --transcript <normalized transcript> --mom <normalized MoM>` plus `validate-sow-coverage.py --sow artifacts/intake/.pipeline/<date>-feature-bpm.json`, plus MSD365 entity validators; reject FAIL.
+14. **user-story-csv-compliance-validator** — `scripts/validate-user-story-csv.py`; parent rejects FAIL.
+15. **invest-scorecard-evaluator** — write **only** `artifacts/intake/user_stories/<date>-invest-scorecard.csv`.
+16. **work-item-mapping-agent** (after PASS) — `map-user-stories-to-sow-features.py --feature-bpm artifacts/intake/.pipeline/<date>-feature-bpm.json`; public Excel Workshop → Feature → User Stories (Feature Title 2 / Annexure ID1 per rulebook; no Epic). Do not pass `SOW.json`.
+
+## Output paths
+
+| Artifact | Path |
+|----------|------|
+| Prerequisite KB | `artifacts/intake/user_stories/<YYYY-MM-DD>-workshop-prerequisite-knowledge-base.md` + `.json` |
+| Extraction notes | `artifacts/intake/user_stories/<YYYY-MM-DD>-transcript-story-extraction.md` |
+| SOW coverage ledger | `artifacts/intake/user_stories/<YYYY-MM-DD>-sow-coverage-ledger.json` |
+| Working CSV (internal) | `artifacts/intake/user_stories/<YYYY-MM-DD>-user-stories-working.csv` |
+| Validation JSON | `artifacts/intake/user_stories/<YYYY-MM-DD>-user-story-csv-validation.json` |
+| INVEST scorecard (separate) | `artifacts/intake/user_stories/<YYYY-MM-DD>-invest-scorecard.csv` |
+| Public Excel (only workbook) | `artifacts/intake/user_stories/<YYYY-MM-DD>_UserStory_<FeatureName>.xlsx` |
+
+## CSV / Excel row rules (summary)
+
+- **Columns:** `State`, `ID`, `Work Item Type`, `Title 1`, `Title 2`, `Title 3`, `Assigned To` (hidden on the public Excel), `Area Path`, `Description`, `Acceptance Criteria`, `GxP Impact`, `Annexure ID1`, `Fit Gap Status`, `Feasibility`, `User Story Type`. No legacy single `Title` header. No `Reviewer Guidance` column.
+- **Title split:** Workshop / Epic → `Title 1`; Feature → `Title 2`; User Story / Test Case / Task / Issue / Risk → `Title 3`. Leave the other title cells empty.
+- **Row order:** Workshop → User Stories → Issue/Risk. Epic/Feature IDs come from existing work-items JSON (mapping phase).
+- **Work Item Type** for implementable needs: `User Story`.
+- **Title 3:** short capability name (no `As a user` prefix).
+- **Description:** `As a <role>, I need to <need>, so that <benefit>.` The Fit-Gap Assessment and its reasoning stay off Description. **fit-gap-classifier** sets `Fit Gap Status` from `.claude/skills/heartstream-fit-gap/SKILL.md` after the story text exists. `Fit Gap Status` matches Potential Classification. The assessment names the Process sequence ID and process hierarchy on `fit_gap_assessment`. `Feasibility` is the separate column `High`, `Medium`, or `Low`. Package Reviewer Guidance Summary is shown in chat before approval per `.claude/templates/reviewer-guidance.md`. It is not a column and not a Description section.
+- **Acceptance Criteria:** one ASCII `- ` (hyphen + space) criterion per line inside the cell; leave empty for Issue/Risk. A line may be one sentence or several sentences when the source states that detail. Inbound Excel may use numbered lists; generated output still uses `- `. There is no minimum and no maximum. Write every distinct point the transcript excerpt, a corroborated minutes excerpt, or the in-scope pre-read module states. Do not add a point those inputs do not state, and do not drop a stated point to keep the list short.
+- **GxP Impact:** `Yes`, `No`, or `Need Clarification` on a finished User Story. **gxp-impact-classifier** sets `Yes` or `No` from `.claude/skills/heartstream-gxp-impact/SKILL.md` when the cited text supports that value, and **GxP Reasoning** says why. A pending cell stays blank with `Pending question:` until `scripts/gxp_impact_gate.py` records the operator's Yes, No, or waive. Waive writes `Need Clarification`, and the reason explains the missing use. Both fields stay blank on every other work item type. The value stays in this column.
+- **User Story Type:** `Workflow`, `Report`, `Interface`, `Conversion`, `Customization/OOB`, or `Configuration` on every User Story, set by **user-story-type-classifier** from `.claude/skills/heartstream-user-story-type/SKILL.md` after the GxP classifier has finished, including when some GxP cells are still pending. The value matches the story's main need. Blank on every other work item type. The value stays in this column.
+- **Area Path:** populate on Workshop / Feature / Issue when known; optional on User Story when the transcript or mapped Feature assigns an area.
+- **ID:** blank on User Story rows (working CSV and public Excel). Epic/Feature rows use catalog IDs; stories sit directly under their Feature.
+- **State:** default `In Review` on Workshop, `New` on other types unless the source states a value. **Assigned To** stays blank unless the current source names an owner. **User Story Type** is set by **user-story-type-classifier**.
+- **Priority / Story Points:** do not add columns (not in rulebook).
+
+## Provenance
+
+Each story in extraction notes: `behavior_id`, statement, `source_path` (transcript and, when corroborated, MoM), `source_locator` (timestamp/line or MoM section), `transcript_excerpt`, `mom_support`, `confidence`, `prerequisite_refs`, `sow_refs`, MSD365 triple.
+
+Silent requirements → register `ASSUMPTION-xxx` in extraction notes; do not mark Done with pending assumptions.
+
+## Do not
+
+- Read workshop bootstrap CSV when rulebook is present.
+- Emit techno-functional packs or BRD sections from this skill.
+- Self-approve ADO import or plan Approved.
+- Author stories from transcript-only topics outside prerequisite scope.
+- Drop a transcript need because the minutes are silent. Record `mom_support: silent`.
+- Author a User Story from a SOW topic title, a minutes-only decision, or a prerequisite statement that the transcript does not state.
+- Leave a SOW topic out of the coverage ledger.
+- Create a Python file whose string literals are the User Story title, description, or acceptance criteria. The agent writes `artifacts/intake/user_stories/<date>-user-story-rows.json`. Quality scripts run after that JSON exists.

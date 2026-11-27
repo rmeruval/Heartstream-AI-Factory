@@ -1,0 +1,312 @@
+# Copy to config.yaml and fill placeholders. No product-specific module names.
+
+project:
+  name: "<project-name>"
+  domain: "<bounded-context>"
+
+modules:
+  api: "<api-module-root>"
+  ui: "<ui-module-root>"
+  openapi: "contracts/openapi/<service>-v1.yaml"
+  python: "<python-module-root>"   # optional
+  infra: "infra/terraform"         # optional
+
+intake:
+  transcripts: artifacts/intake/transcripts/
+  notes: artifacts/intake/
+  supporting_docs: artifacts/intake/supporting/
+  story_sources: docs/stories/
+
+brd_drafts: artifacts/brd/
+sprints: artifacts/sprints/
+story_packs: docs/sprint<N>/userstory/
+
+docs:
+  feature_notes: docs/feature.md
+  test_cases: docs/test-cases.md
+  test_cases_br_coverage: docs/test-cases-br-coverage.md
+  test_matrix: docs/test-matrix.md
+  architecture_proposals: docs/architecture/
+  adr: docs/architecture/
+  harness_progress: docs/harness/progress.md
+  harness_decisions: docs/harness/decisions.md
+
+artifacts:
+  work_items: artifacts/work-items/
+  work_items_json: artifacts/work-items/work-items.json
+  epic_json: artifacts/work-items/epic.json
+  feature_json: artifacts/work-items/feature.json
+  audit: artifacts/audit/
+  application_summary_html: artifacts/application-summary.html
+  application_summary_pdf: artifacts/application-summary.pdf
+  test_results: artifacts/test-results-{date}.md
+  e2e_test_results: artifacts/e2e-test-results-{timestamp}.md
+  issue_logs: artifacts/issues/
+  diagrams: artifacts/diagrams/
+
+quality_gates:
+  api_unit_line_coverage_min: 0.70
+  api_unit_branch_coverage_target: 0.70
+  ui_coverage_min: 0.70
+  max_unwaived_high_cves: 0
+  template_render_check: optional   # Agent-owned Java per docs/architecture/stack-conventions.md
+
+execution:
+  max_iterations: 3
+
+pipeline:
+  commands:
+    - generate-user-stories-from-transcript
+    - generate-test-cases-from-user-stories
+    - expand-test-coverage
+    - process-work-items-csv
+    - evaluate-user-stories
+    - generate-html-for-user-stories
+
+user_story_pipeline:
+  story_command: generate-user-stories-from-transcript
+  plan_gate: any_readable_business_source
+  clarification_before_act: true
+  clarification_priority_script: scripts/clarification_priority.py
+  clarification_priority_template: .claude/templates/clarification-priority.md
+  business_reconciliation_script: scripts/business_reconciliation.py
+  business_fact_model: artifacts/intake/user_stories/<date>-business-fact-model.json
+  act_requires_blocking_resolved: true
+  story_generation: once_after_blocking_resolved
+  readable_business_sources:
+    - transcript_path
+    - mom_paths
+    - preread_paths
+    - workshop_knowledge_base
+  workshop_knowledge_base: artifacts/intake/user_stories/<date>-workshop-prerequisite-knowledge-base.json
+  prerequisite_paths_plan_stop: false
+  file_selection_question: false
+  file_selection_stop: all_readable_business_sources_unreadable
+  work_items_dir: artifacts/work-items
+  docx_extract_script: scripts/extract-docx-text.py
+  mom_analyzer: mom-analyzer
+  mom_normalized_text: artifacts/intake/.pipeline/<slug>-mom.txt
+  public_xlsx: artifacts/intake/user_stories/<date>_UserStory_<FeatureName>.xlsx
+  invest_csv: artifacts/intake/user_stories/<date>-invest-scorecard.csv
+  ado_push_script: scripts/push-user-stories-to-ado.py
+  ado_organization: msnazar
+  ado_project: Heartstream_agile
+  ado_push_result: artifacts/intake/user_stories/<date>-ado-push-result.json
+  ado_token_env: ADO_Token
+
+# Workshop prerequisite scope + MSD365 entity mapping for /generate-user-stories-from-transcript.
+workshop_prerequisite_scope:
+  rulebook: docs/intake/workshop-prerequisite-scope-rulebook.yaml
+  skill: .claude/skills/workshop-prerequisite-analysis/SKILL.md
+  knowledge_base_json: artifacts/intake/user_stories/<date>-workshop-prerequisite-knowledge-base.json
+  knowledge_base_md: artifacts/intake/user_stories/<date>-workshop-prerequisite-knowledge-base.md
+  prerequisite_analyzer: workshop-prerequisite-analyzer
+  scope_validate_script: scripts/validate-user-story-workshop-scope.py
+  docx_extract_script: scripts/extract-docx-text.py
+  plan_stop_when_prerequisite_missing: false
+  file_selection_question: false
+  continue_when_any_readable:
+    - transcript_path
+    - mom_paths
+    - preread_paths
+    - workshop_knowledge_base
+
+# MSD365 Business Entity allow-list for /generate-user-stories-from-transcript (Area Paths.xlsx → catalog JSON).
+msd365_business_entity_scope:
+  rulebook: docs/intake/msd365-business-entity-scope-rulebook.yaml
+  catalog_json: docs/intake/msd365-business-entity-catalog.json
+  bootstrap_xlsx: sources/workbooks/Area Paths.xlsx
+  bootstrap_sheet: Details
+  build_script: scripts/build-msd365-business-entity-catalog.py
+  validate_script: scripts/validate-user-story-business-entity-scope.py
+  regression_tests: scripts/test_msd365_business_entity_scope.py
+
+# Business Process Catalog lookup for Fit Gap Status. The workbook is extracted once.
+# A story run reads the JSON through the skill. It does not reopen the workbook.
+business_process_catalog:
+  skill: .claude/skills/heartstream-fit-gap/SKILL.md
+  classifier: fit-gap-classifier
+  catalog_json: docs/intake/business-process-catalog.json
+  source_xlsx: Business Process Catalog JUL 2026.xlsx
+  build_script: scripts/build-business-process-catalog.py
+
+# Feature mapping inside /generate-user-stories-from-transcript.
+# The catalog is slide 2 of that run's pre-read. Do not load or replace artifacts/work-items/SOW.json.
+work_item_mapping:
+  command: generate-user-stories-from-transcript
+  agent: work-item-mapping-agent
+  work_items_dir: artifacts/work-items
+  feature_source: feature_bpm
+  feature_bpm: artifacts/intake/.pipeline/<date>-feature-bpm.json
+  sow_json: null
+  map_script: scripts/map-user-stories-to-sow-features.py
+  legacy_map_script: scripts/map-user-stories-to-work-items.py
+  catalog_epic_json: null
+  catalog_feature_json: null
+  workshop_catalog_json: work-items.json
+  strong_threshold: 62
+  winner_margin: 8
+  public_excel_layout: sow_feature_story_hierarchy
+  max_related_features: 3
+  sow_affinity:
+    winner_margin: 0.34
+    min_other_score: 0.5
+  workshop_context_min_overlap: 0
+  require_both_epic_and_feature: false
+  feature_row:
+    title_2_format: "{annexure_minutes} - {topic}"
+    description: topic
+    id_column_blank: true
+    annexure_id_column: Annexure ID1
+    annexure_id_value: annexure_minutes
+  public_xlsx: artifacts/intake/user_stories/<date>_UserStory_<FeatureName>.xlsx
+  invest_separate: artifacts/intake/user_stories/<date>-invest-scorecard.csv
+
+# Manual CSV vs AI-generated CSV, transcript as ground truth (/evaluate-user-stories).
+user_story_evaluation:
+  command: evaluate-user-stories
+  agent: user-story-evaluation-agent
+  rulebook: docs/intake/user-story-csv-rulebook.yaml
+  metrics_contract: .claude/templates/user-story-evaluation-metrics.yaml
+  report_template: .claude/templates/user-story-evaluation-report-template.md
+  script: scripts/evaluate_user_stories.py
+  allocate_run_script: scripts/evaluate_user_stories.py allocate-run
+  new_run_only: true
+  out_dir: artifacts/evaluation
+  pipeline_dir: artifacts/evaluation/.pipeline
+  public_html: artifacts/evaluation/<date>-user-story-evaluation[-slug][-vN].html
+  public_json: artifacts/evaluation/<date>-user-story-evaluation[-slug][-vN].json
+  # Jaccard floor proposes candidate pairs only (ASSUMPTION-USEVAL-003). It is not a match threshold.
+  candidate_jaccard_floor: 0.28
+
+# Independent source traceability HTML for manual and AI CSVs (/generate-html-for-user-stories).
+user_story_source_analysis:
+  command: generate-html-for-user-stories
+  agent: user-story-evaluation-agent
+  mode: source-traceability-html
+  rulebook: docs/intake/user-story-csv-rulebook.yaml
+  analysis_contract: .claude/templates/user-story-source-analysis-contract.yaml
+  report_template: .claude/templates/user-story-source-analysis-report-template.md
+  script: scripts/generate_user_story_source_analysis.py
+  allocate_run_script: scripts/generate_user_story_source_analysis.py allocate-run
+  new_run_only: true
+  out_dir: artifacts/evaluation
+  pipeline_dir: artifacts/evaluation/.pipeline
+  sow_json: artifacts/work-items/SOW.json
+  public_manual_html: artifacts/evaluation/<date>-manual-user-story-analysis[-slug][-vN].html
+  public_manual_json: artifacts/evaluation/<date>-manual-user-story-analysis[-slug][-vN].json
+  public_ai_html: artifacts/evaluation/<date>-ai-user-story-analysis[-slug][-vN].html
+  public_ai_json: artifacts/evaluation/<date>-ai-user-story-analysis[-slug][-vN].json
+  subagents:
+    knowledge_base: source-knowledge-base-unifier
+    analyzer: user-story-source-traceability-analyzer
+
+# Transcript → matched Feature → rulebook test-case CSV (/expand-test-coverage).
+test_case_pipeline:
+  command: expand-test-coverage
+  agent: test-agent
+  mode: from-transcript
+  epic_json: artifacts/work-items/epic.json
+  feature_json: artifacts/work-items/feature.json
+  rulebook: docs/intake/user-story-csv-rulebook.yaml
+  rows_json: artifacts/intake/test_cases/<date>-test-case-rows.json
+  public_csv: artifacts/intake/test_cases/<date>-test-cases.csv
+  strong_threshold_ref: work_item_mapping.strong_threshold
+  winner_margin_ref: work_item_mapping.winner_margin
+
+# User Story Excel → one workbook per user story (/generate-test-cases-from-user-stories).
+msd_test_case_pipeline:
+  command: generate-test-cases-from-user-stories
+  agent: test-agent
+  mode: from-user-story-excel
+  rulebook: docs/intake/msd-test-case-rulebook.yaml
+  source_rulebook: docs/intake/user-story-csv-rulebook.yaml
+  extract_script: scripts/msd_test_case_xlsx.py
+  enrich_script: scripts/enrich-msd-source-stories.py
+  coherence_module: scripts/msd_test_case_coherence.py
+  coherence_regression: scripts/test_msd_test_case_coherence.py
+  validate_script: scripts/validate-msd-test-case-xlsx.py
+  layout_module: scripts/msd_test_case_xlsx_layout.py
+  regression_tests: scripts/test_msd_test_case_xlsx_layout.py
+  business_process_author: msd-test-case-user-story-author
+  precondition_aligner: msd-test-case-precondition-aligner
+  optional_inputs:
+    consultant_story_excel: null
+    clarification_paths: []
+    workshop_prerequisite_kb: artifacts/intake/user_stories/<date>-workshop-prerequisite-knowledge-base.json
+    transcript_path: null
+  out_dir: artifacts/intake/test_cases
+  enriched_stories_json: artifacts/intake/test_cases/<date>-msd-source-stories-enriched.json
+  public_xlsx: artifacts/intake/test_cases/<date>_TestCases_<FeatureName>.xlsx
+  ado_test_case_push_script: scripts/push-test-cases-to-ado.py
+  ado_test_case_push_result: artifacts/intake/test_cases/<date>-ado-test-case-push-result.json
+  bootstrap_xlsx_not_runtime: true
+  # Read-only Feature extract. Org is Heartstream. Project is supplied per run.
+  ado_story_extract:
+    script: scripts/extract-ado-feature-stories.py
+    org: Heartstream
+    token_env: ADO_Token1
+    out_dir: inputs
+    header_csv: "67 - Lead Scoring & Qualification Business Process User Stories.csv"
+
+# User-story workbook PS rows → execution results Excel (/execute-test-steps-playwright).
+playwright_execution:
+  command: execute-test-steps-playwright
+  agent: test-agent
+  mode: execute-playwright-steps
+  source_cases_json: artifacts/intake/execution_results/<date>-playwright-source-cases.json
+  observations_json: artifacts/intake/execution_results/<date>-playwright-execution-results.json
+  public_xlsx: artifacts/intake/execution_results/<date>-playwright-execution-results.xlsx
+  writer_script: scripts/playwright_execution_results_xlsx.py
+  regression_tests: scripts/test_playwright_execution_results_xlsx.py
+  resolve_script: scripts/resolve_playwright_application.py
+  resolve_regression_tests: scripts/test_resolve_playwright_application.py
+  register_writer_script: scripts/playwright_register_results.py
+  register_regression_tests: scripts/test_playwright_register_results.py
+  execution_approval_script: scripts/test_execution_approval.py
+  execution_push_script: scripts/push-test-execution-to-ado.py
+  execution_push_regression_tests: scripts/test_push_test_execution_to_ado.py
+  execution_open_dq: artifacts/intake/execution_results/<date>-playwright-execution-open-dq.json
+  ado_test_case_push_result: artifacts/intake/test_cases/<date>-ado-test-case-push-result.json
+  execution_push_result: artifacts/intake/execution_results/<date>-ado-test-execution-push-result.json
+  # One flag per run. A later Dynamics 365 app is another key plus a sitemap skill
+  # and has no unclicked list.
+  # settled_capture and reference are optional. Read settled_capture only when that directory exists.
+  applications:
+    CRM:
+      argument: "--CRM"
+      url: https://heartstreamworkshop.crm.dynamics.com/
+      sitemap_skill: .claude/skills/crm-sitemap-map/SKILL.md
+      settled_capture: artifacts/intake/.pipeline/crm-tour-pages/
+      application_isv_tokens:
+        - CRM
+        - Sales Hub
+        - Customer Service Hub
+    FNO:
+      argument: "--FNO"
+      url: https://heartstreamworkshop.operations.dynamics.com/
+      sitemap_skill: .claude/skills/fno-sitemap-map/SKILL.md
+      settled_capture: artifacts/intake/.pipeline/fno-tour-pages/
+      reference:
+        - .claude/skills/fno-sitemap-map/fixed-assets-reference.md
+        - .claude/skills/fno-sitemap-map/general-ledger-reference.md
+        - .claude/skills/fno-sitemap-map/accounts-payable-reference.md
+      application_isv_tokens:
+        - Finance and Operations
+
+csv_pipeline:
+  sample_csv: Workshop items.csv
+  required_columns:
+    - State
+    - ID
+    - Work Item Type
+    - Title
+    - Description
+    - Parent
+    - Related Link Count
+    - Area Path
+    - Iteration Path
+  safety_scan_script: scripts/intake-safety-scan.py
+  transform_script: scripts/csv-to-work-items-json.py
+
+# User-story evaluation lives under user_story_evaluation and user_story_source_analysis above.

@@ -1,0 +1,239 @@
+{
+  "metrics": [
+    {
+      "metric_id": "recall",
+      "owner": "coverage-analysis-evaluator",
+      "kind": "ratio",
+      "display": "0/11",
+      "score": 0.0,
+      "evidence": [
+        {
+          "statement": "None of the 11 manual User Story rows has a generated match, because no pair states the same transcript requirement.",
+          "source_path": "artifacts/evaluation/.pipeline/2026-10-26-finance-v4-evaluation-packet.json",
+          "source_locator": "manual_stories and generated_stories",
+          "confidence": "explicit"
+        }
+      ]
+    },
+    {
+      "metric_id": "precision",
+      "owner": "coverage-analysis-evaluator",
+      "kind": "ratio",
+      "na": true,
+      "na_reason": "There are no matched generated rows and no noise rows. Valid extras are excluded from the denominator, so precision is undefined.",
+      "evidence": [
+        {
+          "statement": "All 3 generated-only rows are valid extras. The precision denominator is matched generated rows plus noise, which is zero.",
+          "source_path": "artifacts/evaluation/.pipeline/2026-10-26-finance-v4-hallucination.json",
+          "source_locator": "generated_only valid_extra",
+          "confidence": "explicit"
+        }
+      ]
+    },
+    {
+      "metric_id": "manual_only_stories",
+      "owner": "coverage-analysis-evaluator",
+      "kind": "count",
+      "display": "11",
+      "score": 11,
+      "evidence": [
+        {
+          "statement": "All 11 manual User Story rows have no generated match. Each is listed under manual_only with the nearest transcript span.",
+          "source_path": "artifacts/intake/.pipeline/2026-10-23-transcript-finance-v4.txt",
+          "source_locator": "manual_only",
+          "confidence": "explicit"
+        }
+      ]
+    },
+    {
+      "metric_id": "generated_only_stories",
+      "owner": "coverage-analysis-evaluator",
+      "kind": "split",
+      "display": "3 valid extras, 0 noise",
+      "score": null,
+      "evidence": [
+        {
+          "statement": "Hallucination evidence says the transcript states each of the three generated requirements and the manual CSV does not state that same outcome. Classification is valid_extra for generated-US-4, generated-US-6, and generated-US-8.",
+          "source_path": "artifacts/intake/.pipeline/2026-10-23-transcript-finance-v4.txt",
+          "source_locator": "1:11:15-1:11:55, 1:08:52, 1:11:05",
+          "confidence": "explicit",
+          "transcript_refs": [
+            {
+              "locator": "1:11:55",
+              "excerpt": "And they're manually determined and then a manual journal to enter them in every month."
+            },
+            {
+              "locator": "1:08:52",
+              "excerpt": "if you want to post those automatically after approved and there was an answer was yes, we will see that in our journal automation workshop."
+            },
+            {
+              "locator": "1:11:05",
+              "excerpt": "The payroll processing is a manual journal that's prepared from the payroll reports."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "manual_only": [
+    {
+      "story_key": "manual-US-4",
+      "title": "Manage accruals",
+      "rationale": "No AI match. The AI story is a manual monthly accrual and provision journal. This manual story requires accrual schemes that generate entries automatically, plus warranty, doubtful-debt, and CONQ journals. Those are not the same requirement.",
+      "transcript_refs": [
+        {
+          "locator": "1:11:15-1:11:55",
+          "excerpt": "the accruals and provision so that these are all entries that are common across all the company codes, but they're really they're manually controlled."
+        }
+      ]
+    },
+    {
+      "story_key": "manual-US-5",
+      "title": "Manage deferrals",
+      "rationale": "No AI match. Prepaid release schedules and purchase-order prepayments are not an AI story. The session asked about revenue deferral and then deferred the topic.",
+      "transcript_refs": [
+        {
+          "locator": "1:09:29 and 2:46:25",
+          "excerpt": "So do you have any specific requirement around the accruals and revenue deferral?"
+        }
+      ]
+    },
+    {
+      "story_key": "manual-US-7",
+      "title": "Process allocations",
+      "rationale": "No AI match. Basis, fixed percentage, fixed weight, and equal allocation rules are not an AI story. Ledger allocation was deferred.",
+      "transcript_refs": [
+        {
+          "locator": "2:46:25 and 3:00:32",
+          "excerpt": "we will defer those 2 things tomorrow regarding the accrual and deferrals and then allocation."
+        }
+      ]
+    },
+    {
+      "story_key": "manual-US-10",
+      "title": "Define posting policies",
+      "rationale": "No AI match. Journal names by purpose, integration-only posting, and a SOX control matrix are not the AI requirement to post a journal automatically after approval. Account structures were demonstrated, and that one point does not make the stories the same requirement.",
+      "transcript_refs": [
+        {
+          "locator": "1:08:52",
+          "excerpt": "if you want to post those automatically after approved and there was an answer was yes, we will see that in our journal automation workshop."
+        }
+      ]
+    },
+    {
+      "story_key": "manual-US-11",
+      "title": "Configure and administer workflows",
+      "rationale": "No AI match. Amount thresholds, a ban on self-approval, and escalation are not stated. The transcript shows a generic workflow inbox and a security-role answer, not this approval design.",
+      "transcript_refs": [
+        {
+          "locator": "20:36 and 27:34",
+          "excerpt": "if there is a workflow submitted for my approval, then it will come and sit into this, you know section"
+        }
+      ]
+    },
+    {
+      "story_key": "manual-US-12",
+      "title": "Configure and run background jobs",
+      "rationale": "No AI match. Batch groups, failed-job alerts, and DMF schedules are not stated in the transcript and are not an AI story.",
+      "transcript_refs": [
+        {
+          "locator": "no span",
+          "excerpt": "No transcript span states batch groups, failed batch alerts, or DMF journal schedules."
+        }
+      ]
+    },
+    {
+      "story_key": "manual-US-14",
+      "title": "Analyze costs",
+      "rationale": "No AI match. Cost analysis by product, sales team, FTE, and voucher drill-down is not stated. Power BI is mentioned only as a workspace capability.",
+      "transcript_refs": [
+        {
+          "locator": "17:26",
+          "excerpt": "Some of the workspaces are also powered by Power BI."
+        }
+      ]
+    },
+    {
+      "story_key": "manual-US-15",
+      "title": "Monitor financial performance",
+      "rationale": "No AI match. Management margin reports after allocation, budget comparison, and named KPIs are not stated.",
+      "transcript_refs": [
+        {
+          "locator": "3:00:32",
+          "excerpt": "we could not complete the next 2 agenda items like accrual, deferral and Ledger allocations."
+        }
+      ]
+    },
+    {
+      "story_key": "manual-US-17",
+      "title": "Import payroll journals from Deel",
+      "rationale": "No AI match. An idempotent Deel import of salary, benefits, and taxes is not the AI story. The transcript says payroll is a manual journal prepared from payroll reports, and payroll integration was left for another session.",
+      "transcript_refs": [
+        {
+          "locator": "1:11:05 and 3:03:16",
+          "excerpt": "The payroll processing is a manual journal that's prepared from the payroll reports."
+        }
+      ]
+    },
+    {
+      "story_key": "manual-US-18",
+      "title": "Map payroll to GL accounts and dimensions",
+      "rationale": "No AI match. Pay-code mapping and a controlled mapping table are not stated.",
+      "transcript_refs": [
+        {
+          "locator": "1:11:05",
+          "excerpt": "The payroll processing is a manual journal that's prepared from the payroll reports."
+        }
+      ]
+    },
+    {
+      "story_key": "manual-US-19",
+      "title": "Reconcile payroll clearing accounts",
+      "rationale": "No AI match. Clearing-account reconciliation to the bank and to tax authorities is not stated.",
+      "transcript_refs": [
+        {
+          "locator": "1:11:05",
+          "excerpt": "The payroll processing is a manual journal that's prepared from the payroll reports."
+        }
+      ]
+    }
+  ],
+  "generated_only": [
+    {
+      "story_key": "generated-US-4",
+      "title": "Monthly accrual and provision journals",
+      "classification": "valid_extra",
+      "rationale": "The transcript states monthly, manually controlled accrual and provision journals for each company code. No manual story states that outcome.",
+      "transcript_refs": [
+        {
+          "locator": "1:11:15-1:11:55",
+          "excerpt": "And they're manually determined and then a manual journal to enter them in every month."
+        }
+      ]
+    },
+    {
+      "story_key": "generated-US-6",
+      "title": "Automatic journal posting after approval",
+      "classification": "valid_extra",
+      "rationale": "The transcript records yes to posting journals automatically after approval. No manual story states that outcome.",
+      "transcript_refs": [
+        {
+          "locator": "1:08:52",
+          "excerpt": "if you want to post those automatically after approved and there was an answer was yes, we will see that in our journal automation workshop."
+        }
+      ]
+    },
+    {
+      "story_key": "generated-US-8",
+      "title": "Manual payroll journal from payroll reports",
+      "classification": "valid_extra",
+      "rationale": "The transcript states payroll processing as a manual journal prepared from payroll reports. The manual payroll stories state a Deel import, not that journal.",
+      "transcript_refs": [
+        {
+          "locator": "1:11:05",
+          "excerpt": "The payroll processing is a manual journal that's prepared from the payroll reports."
+        }
+      ]
+    }
+  ]
+}

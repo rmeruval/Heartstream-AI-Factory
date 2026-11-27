@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartstream.local/schemas/open-dq-register.schema.json",
+  "title": "Open DQ register",
+  "description": "One register per command run. Source of truth for blocking and non-blocking clarification rows. See artifacts/design/clarification-protocol-remediation-spec.md section 8.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["schema_version", "command", "run_date", "register_path", "items"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "command": {
+      "type": "string",
+      "pattern": "^/",
+      "description": "Public slash command that owns the run, including the leading slash."
+    },
+    "run_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "register_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "items": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/item" }
+    }
+  },
+  "$defs": {
+    "item": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "id",
+        "command",
+        "condition",
+        "blocking",
+        "owner",
+        "status",
+        "question",
+        "answer",
+        "created_at",
+        "resolved_at",
+        "scope",
+        "source_path",
+        "source_locator",
+        "raised_by"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(DQ|ASSUMPTION)-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+$",
+          "description": "Stable for the same command + condition + scope. Existing ids such as DQ-MSDTC-E2E-DEPTH and ASSUMPTION-USEVAL-001 remain valid."
+        },
+        "command": {
+          "type": "string",
+          "pattern": "^/"
+        },
+        "condition": {
+          "type": "string",
+          "enum": [
+            "missing_required_input",
+            "header_bind_mismatch",
+            "ambiguous_parent_feature",
+            "ambiguous_grouping",
+            "missing_application",
+            "transcript_mom_conflict",
+            "clarification_conflict",
+            "missing_catalog",
+            "e2e_below_floor",
+            "ac_uncovered",
+            "precondition_uncited",
+            "missing_required_column",
+            "output_path_conflict",
+            "intake_safety",
+            "evaluation_conflict",
+            "uncited_term",
+            "scope_boundary",
+            "missing_optional_input",
+            "mom_silent",
+            "missing_exception_evidence",
+            "e2e_depth_thin",
+            "ado_push_failed",
+            "test_data_silent",
+            "step_owner_silent",
+            "method_assumption",
+            "fit_gap_clarification",
+            "gxp_impact_decision",
+            "human_package_approval",
+            "human_ado_push_scope",
+            "human_execution_upload",
+            "unresolved_ado_link"
+          ]
+        },
+        "blocking": {
+          "type": "boolean",
+          "description": "Immutable after create. The gate reads this boolean. It does not infer blocking from condition."
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1,
+          "not": { "const": "Agent" },
+          "description": "Operator unless a command names another role. The agent is never the owner."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "answered", "waived"]
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "answer": {
+          "type": ["string", "null"]
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "minLength": 1
+        },
+        "resolved_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "raised_by": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "status": { "const": "open" } },
+            "required": ["status"]
+          },
+          "then": {
+            "properties": {
+              "answer": { "type": "null" },
+              "resolved_at": { "type": "null" }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "status": { "enum": ["answered", "waived"] } },
+            "required": ["status"]
+          },
+          "then": {
+            "properties": {
+              "answer": { "type": "string", "minLength": 1 },
+              "resolved_at": { "type": "string", "minLength": 1, "format": "date-time" }
+            },
+            "required": ["answer", "resolved_at"]
+          }
+        }
+      ]
+    }
+  }
+}

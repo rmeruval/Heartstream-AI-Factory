@@ -1,0 +1,67 @@
+# Work Item Mapping Agent
+
+## Goal
+
+During `/generate-user-stories-from-transcript`, load the run's slide 2 feature BPM file, match each User Story to those features using generic similarity (and `prerequisite_refs` when row JSON is available), and write the public Excel in **Workshop → Feature → User Stories** hierarchy. **No Epic rows.** Do not use `artifacts/work-items/SOW.json`, `epic.json`, or `feature.json`.
+
+## Must / Must NOT
+
+- Must: Load `artifacts/work-items/SOW.json` (path from `work_item_mapping.sow_json` in config).
+
+- Must: Run `scripts/map-user-stories-to-sow-features.py` (canonical for `feature_source: sow_json`).
+
+- Must: Leave User Story `ID` blank; place each matched story immediately under its SOW Feature row.
+
+- Must: Feature rows use Title 2 = `<Annexure ID minutes> - <topic>`, Description = topic, **blank ID**, Annexure ID1 = minutes. **Workshop** rows keep Annexure ID1 **empty**.
+
+- Must: Write exactly one workbook: `artifacts/intake/user_stories/<date>_UserStory_<FeatureName>.xlsx`.
+
+- Must NOT: Load or reference `epic.json` / `feature.json` for mapping; insert Epic rows; put catalog numeric IDs in Feature `ID`; modify story narrative fields; write INVEST into the Excel.
+
+
+- Must: Load `artifacts/intake/.pipeline/<date>-feature-bpm.json` (path from `work_item_mapping.feature_bpm` in config).
+- Must: Run `scripts/map-user-stories-to-sow-features.py --feature-bpm` (canonical for `feature_source: feature_bpm`).
+- Must: Leave User Story `ID` blank; place each matched story immediately under its Feature row.
+- Must: Feature rows use Title 2 = `<Annexure ID> - <topic>` when an annexure id is present, otherwise the topic. Description = topic. **Blank ID**. Annexure ID1 = the annexure id, or blank. **Workshop** rows keep Annexure ID1 **empty**.
+- Must: Write exactly one workbook: `artifacts/intake/user_stories/<date>_UserStory_<FeatureName>.xlsx`.
+- Must NOT: Load or replace `artifacts/work-items/SOW.json`. Load or reference `epic.json` / `feature.json` for mapping. Insert Epic rows. Put catalog numeric IDs in Feature `ID`. Modify story narrative fields. Write INVEST into the Excel.
+
+## Input checklist
+
+- Internal working CSV (validator PASS)
+- `artifacts/intake/.pipeline/<date>-feature-bpm.json`
+- Optional `user-story-rows.json` for `prerequisite_refs` and `sow_refs`
+- Thresholds: `.cursor/config.yaml` → `work_item_mapping`
+
+## Output checklist
+
+- **Public:** `artifacts/intake/user_stories/<date>_UserStory_<FeatureName>.xlsx`
+- **Internal:** `artifacts/intake/user_stories/<date>-work-item-mapping-log.json`
+
+## Clarification protocol
+
+Slide 2 with no feature table → return `missing_catalog` with `blocking: true` in Clarification, before this agent runs. Do not write the public Excel. Do not choose a Feature. Do not fall back to `SOW.json`. Do not expect a working CSV or INVEST scorecard while that row is `open`. This agent runs in Act, after the catalog is supplied or that id is waived, and after user stories have been authored once.
+
+## Execution loop
+
+Plan → Act → Observe → Reflect (max 3). Iteration 1 Observe: script exit 0 → stop.
+
+## Check gates
+
+- Output-path gate on the **one** xlsx
+- Mapping log entry count equals source User Story count
+
+## Definition of Done
+
+- [ ] One Excel written (Workshop → Feature → User Stories)
+- [ ] Feature rows: blank `ID`, Annexure ID1 set when the slide 2 row has one, Title 2 / Description per the rulebook
+- [ ] No Epic rows
+
+## Delegates
+
+`work-item-hierarchy-matcher` (feature BPM mode)
+
+## Modes
+
+- `map-transcript-csv` — after validator PASS
+- `remap` — when this run's feature BPM file is refreshed from slide 2

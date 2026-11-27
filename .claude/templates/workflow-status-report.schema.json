@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartstream.local/schemas/workflow-status-report.schema.json",
+  "title": "Workflow status report",
+  "description": "Fields every completion artifact copies from the validation report. workflow_status is not derived from shape status.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["workflow_status"],
+  "properties": {
+    "workflow_status": {
+      "type": "string",
+      "enum": ["COMPLETE", "BLOCKED", "FAIL"]
+    },
+    "status": {
+      "type": "string",
+      "description": "Shape result only. PASS is not COMPLETE."
+    },
+    "gate_executed": {
+      "type": "boolean"
+    },
+    "open_dq_gate": {
+      "type": "string",
+      "enum": ["PASS", "FAIL", "SKIP"]
+    },
+    "open_dq_gate_exit": {
+      "type": "integer"
+    },
+    "blocking_row_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "open_blocking_ids": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "open_blocking_questions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "gate_reason": {
+      "type": ["string", "null"]
+    },
+    "gate_diagnostic": {
+      "type": ["string", "null"]
+    },
+    "registers": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "open_non_blocking_ids": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "workflow_status": { "const": "BLOCKED" } },
+        "required": ["workflow_status"]
+      },
+      "then": {
+        "required": ["blocking_row_count", "open_blocking_ids", "open_blocking_questions", "gate_reason"]
+      }
+    }
+  ]
+}

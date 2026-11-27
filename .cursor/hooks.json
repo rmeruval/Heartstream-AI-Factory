@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeSubmitPrompt": [
+      {
+        "command": "node .cursor/hooks/scaffold-from-command.mjs",
+        "failClosed": false
+      },
+      {
+        "command": "node .cursor/hooks/workflow-metrics.mjs prompt",
+        "failClosed": false
+      }
+    ],
+    "stop": [
+      {
+        "command": "node .cursor/hooks/workflow-metrics.mjs stop",
+        "failClosed": false
+      }
+    ],
+    "afterAgentResponse": [
+      {
+        "command": "node .cursor/hooks/workflow-metrics.mjs response",
+        "failClosed": false
+      }
+    ],
+    "beforeShellExecution": [
+      {
+        "command": "node .cursor/hooks/verify-artifacts.mjs",
+        "failClosed": true,
+        "matcher": "git commit|git push"
+      },
+      {
+        "command": "node .cursor/hooks/workflow-metrics.mjs shell-start",
+        "failClosed": false,
+        "matcher": "push-user-stories-to-ado|push-test-cases-to-ado"
+      }
+    ],
+    "afterShellExecution": [
+      {
+        "command": "node .cursor/hooks/workflow-metrics.mjs shell-finish",
+        "failClosed": false,
+        "matcher": "push-user-stories-to-ado|push-test-cases-to-ado"
+      }
+    ]
+  }
+}

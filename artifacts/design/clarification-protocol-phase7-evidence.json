@@ -1,0 +1,515 @@
+{
+  "date": "2026-10-26",
+  "scenarios": [
+    {
+      "id": 1,
+      "name": "Missing SOW",
+      "command": "/generate-user-stories-from-transcript",
+      "result": "FAIL",
+      "inputs": {
+        "sow": "C:\\Users\\314653\\AppData\\Local\\Temp\\tmp8okph5qr\\SOW-does-not-exist.json",
+        "public_excel": "C:\\Users\\314653\\AppData\\Local\\Temp\\tmp8okph5qr\\public.xlsx"
+      },
+      "steps": [
+        "map-user-stories-to-sow-features.py exits before writing when SOW.json is absent",
+        "command and orchestrator require missing_catalog blocking and withhold the public Excel",
+        "validator runs the gate on that open row"
+      ],
+      "open_dq": [
+        {
+          "id": "DQ-SOW-001",
+          "command": "/generate-user-stories-from-transcript",
+          "condition": "missing_catalog",
+          "blocking": true,
+          "owner": "Operator",
+          "status": "open",
+          "question": "Where is SOW.json?",
+          "answer": null,
+          "created_at": "2026-10-26T12:00:00+05:30",
+          "resolved_at": null,
+          "scope": "run",
+          "source_path": "artifacts/intake/sample.csv",
+          "source_locator": "sample.csv#row-1",
+          "raised_by": "test-open-dq-validator-gate"
+        }
+      ],
+      "gate_exit": 2,
+      "validator_exit": 2,
+      "workflow_status": "BLOCKED",
+      "audit": "BLOCKED\n\nOpen Questions:\n- DQ-SOW-001 Where is SOW.json?\n\nAction Required:\nAnswer or waive the listed DQs.\n\nworkflow_status: BLOCKED\nblocking_row_count: 1\nopen_blocking_ids: DQ-SOW-001\nopen_blocking_questions: Where is SOW.json?\ngate_reason: open_blocking\n\n(completion banner withheld)",
+      "harness": "Blocked",
+      "public_excel_written": false,
+      "mapper_exit": 1,
+      "mapper_stderr": "SOW.json not found: C:\\Users\\314653\\Documents\\HEARTSTREAM-PHILIPS\\artifacts\\work-items\\SOW-does-not-exist.json\nBLOCKED register: C:\\Users\\314653\\AppData\\Local\\Temp\\tmp8okph5qr\\missing-sow-open-dq.json",
+      "register_created": "C:\\Users\\314653\\AppData\\Local\\Temp\\tmp8okph5qr\\missing-sow-open-dq.json",
+      "register_created_by_mapper": [
+        {
+          "id": "DQ-SOW-CATALOG-001",
+          "command": "/generate-user-stories-from-transcript",
+          "condition": "missing_catalog",
+          "blocking": true,
+          "owner": "Operator",
+          "status": "open",
+          "question": "SOW.json was not found at C:\\Users\\314653\\Documents\\HEARTSTREAM-PHILIPS\\artifacts\\work-items\\SOW-does-not-exist.json. Provide the catalog or waive DQ-SOW-CATALOG-001.",
+          "answer": null,
+          "created_at": "2026-11-05T08:46:21.888352+00:00",
+          "resolved_at": null,
+          "scope": "catalog:SOW.json",
+          "source_path": "C:\\Users\\314653\\Documents\\HEARTSTREAM-PHILIPS\\artifacts\\work-items\\SOW-does-not-exist.json",
+          "source_locator": "SOW.json",
+          "raised_by": "map-user-stories-to-sow-features"
+        }
+      ],
+      "observations": [
+        "The mapper writes the missing_catalog row before it returns.",
+        "A validator run with no register file still skips the gate. --no-require-register remains the historical opt-out."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Missing application",
+      "command": "/generate-test-cases-from-user-stories",
+      "result": "PASS",
+      "inputs": {
+        "workbook": "C:\\Users\\314653\\AppData\\Local\\Temp\\tmp8okph5qr\\stories.xlsx",
+        "application_cited": false
+      },
+      "steps": [
+        "extract-stories on a story with no application citation",
+        "read application_isv.rule in the MSD rulebook",
+        "validator gate on an open missing_application row"
+      ],
+      "open_dq": [
+        {
+          "id": "DQ-APP-001",
+          "command": "/generate-user-stories-from-transcript",
+          "condition": "missing_application",
+          "blocking": true,
+          "owner": "Operator",
+          "status": "open",
+          "question": "Which application should this case use?",
+          "answer": null,
+          "created_at": "2026-10-26T12:00:00+05:30",
+          "resolved_at": null,
+          "scope": "run",
+          "source_path": "artifacts/intake/sample.csv",
+          "source_locator": "sample.csv#row-1",
+          "raised_by": "test-open-dq-validator-gate"
+        }
+      ],
+      "gate_exit": 2,
+      "validator_exit": 2,
+      "workflow_status": "BLOCKED",
+      "audit": "BLOCKED\n\nOpen Questions:\n- DQ-APP-001 Which application should this case use?\n\nAction Required:\nAnswer or waive the listed DQs.\n\nworkflow_status: BLOCKED\nblocking_row_count: 1\nopen_blocking_ids: DQ-APP-001\nopen_blocking_questions: Which application should this case use?\ngate_reason: open_blocking\n\n(completion banner withheld)",
+      "harness": "Blocked",
+      "extract_contains_microsoft_dynamics": false,
+      "grouping_key": "stories.xlsx#row-2",
+      "rulebook_tells_model_to_emit_platform": false,
+      "command_forbids_fill": true
+    },
+    {
+      "id": 3,
+      "name": "Ambiguous parent feature",
+      "command": "/generate-user-stories-from-transcript",
+      "result": "PASS",
+      "inputs": {
+        "features": [
+          "WS-A",
+          "WS-B"
+        ],
+        "story": "Capture the record",
+        "max_related_features": 3
+      },
+      "steps": [
+        "resolve_sow_feature with two catalog rows that score the same",
+        "validator gate on an open ambiguous_parent_feature row"
+      ],
+      "open_dq": [
+        {
+          "id": "DQ-PARENT-001",
+          "command": "/generate-user-stories-from-transcript",
+          "condition": "ambiguous_parent_feature",
+          "blocking": true,
+          "owner": "Operator",
+          "status": "open",
+          "question": "WS-A and WS-B tie for Capture the record. Which parent feature should be used?",
+          "answer": null,
+          "created_at": "2026-10-26T12:00:00+05:30",
+          "resolved_at": null,
+          "scope": "run",
+          "source_path": "artifacts/intake/sample.csv",
+          "source_locator": "sample.csv#row-1",
+          "raised_by": "test-open-dq-validator-gate"
+        }
+      ],
+      "mapper_selected": [],
+      "mapper_rationale": "ambiguous_parent_feature (WS-A, WS-B within margin 8)",
+      "automatic_single_parent": false,
+      "gate_exit": 2,
+      "validator_exit": 2,
+      "workflow_status": "BLOCKED",
+      "audit": "BLOCKED\n\nOpen Questions:\n- DQ-PARENT-001 WS-A and WS-B tie for Capture the record. Which parent feature should be used?\n\nAction Required:\nAnswer or waive the listed DQs.\n\nworkflow_status: BLOCKED\nblocking_row_count: 1\nopen_blocking_ids: DQ-PARENT-001\nopen_blocking_questions: WS-A and WS-B tie for Capture the record. Which parent feature should be used?\ngate_reason: open_blocking\n\n(completion banner withheld)",
+      "harness": "Blocked"
+    },
+    {
+      "id": 4,
+      "name": "Blocking DQ answered",
+      "command": "/generate-user-stories-from-transcript",
+      "result": "PASS",
+      "inputs": {
+        "operator_message": "Operator supplied artifacts/work-items/SOW.json.",
+        "named_id": "DQ-RESUME-001"
+      },
+      "steps": [
+        "open blocking row blocks the shape-PASS validator",
+        "operator sets status to answered with a non-empty answer and resolved_at",
+        "validator and gate run again"
+      ],
+      "open_dq_before": [
+        {
+          "id": "DQ-RESUME-001",
+          "command": "/generate-user-stories-from-transcript",
+          "condition": "missing_catalog",
+          "blocking": true,
+          "owner": "Operator",
+          "status": "open",
+          "question": "Where is SOW.json?",
+          "answer": null,
+          "created_at": "2026-10-26T12:00:00+05:30",
+          "resolved_at": null,
+          "scope": "run",
+          "source_path": "artifacts/intake/sample.csv",
+          "source_locator": "sample.csv#row-1",
+          "raised_by": "test-open-dq-validator-gate"
+        }
+      ],
+      "open_dq_after": [
+        {
+          "id": "DQ-RESUME-001",
+          "command": "/generate-user-stories-from-transcript",
+          "condition": "missing_catalog",
+          "blocking": true,
+          "owner": "Operator",
+          "status": "answered",
+          "question": "Where is SOW.json?",
+          "answer": "Operator supplied artifacts/work-items/SOW.json.",
+          "created_at": "2026-10-26T12:00:00+05:30",
+          "resolved_at": "2026-10-26T18:40:00+05:30",
+          "scope": "run",
+          "source_path": "artifacts/intake/sample.csv",
+          "source_locator": "sample.csv#row-1",
+          "raised_by": "test-open-dq-validator-gate"
+        }
+      ],
+      "gate_exit_before": 2,
+      "gate_exit": 0,
+      "validator_exit_before": 2,
+      "validator_exit": 0,
+      "workflow_status_before": "BLOCKED",
+      "workflow_status": "COMPLETE",
+      "audit": "COMPLETE\n\nworkflow_status: COMPLETE\nblocking_row_count: 0\nopen_blocking_ids: (none)\ngate_reason: clear\n\n\u2705 /generate-user-stories-from-transcript complete.\n**Next command:** /generate-test-cases-from-user-stories",
+      "harness_before": "Blocked",
+      "harness": "Done",
+      "recorded_status": "answered"
+    },
+    {
+      "id": 5,
+      "name": "Blocking DQ waived",
+      "command": "/generate-user-stories-from-transcript",
+      "result": "PASS",
+      "inputs": {
+        "operator_message": "Operator waived Feature hierarchy for this run.",
+        "named_id": "DQ-RESUME-001"
+      },
+      "steps": [
+        "open blocking row blocks the shape-PASS validator",
+        "operator sets status to waived with a non-empty answer and resolved_at",
+        "validator and gate run again"
+      ],
+      "open_dq_before": [
+        {
+          "id": "DQ-RESUME-001",
+          "command": "/generate-user-stories-from-transcript",
+          "condition": "missing_catalog",
+          "blocking": true,
+          "owner": "Operator",
+          "status": "open",
+          "question": "Where is SOW.json?",
+          "answer": null,
+          "created_at": "2026-10-26T12:00:00+05:30",
+          "resolved_at": null,
+          "scope": "run",
+          "source_path": "artifacts/intake/sample.csv",
+          "source_locator": "sample.csv#row-1",
+          "raised_by": "test-open-dq-validator-gate"
+        }
+      ],
+      "open_dq_after": [
+        {
+          "id": "DQ-RESUME-001",
+          "command": "/generate-user-stories-from-transcript",
+          "condition": "missing_catalog",
+          "blocking": true,
+          "owner": "Operator",
+          "status": "waived",
+          "question": "Where is SOW.json?",
+          "answer": "Operator waived Feature hierarchy for this run.",
+          "created_at": "2026-10-26T12:00:00+05:30",
+          "resolved_at": "2026-10-26T18:40:00+05:30",
+          "scope": "run",
+          "source_path": "artifacts/intake/sample.csv",
+          "source_locator": "sample.csv#row-1",
+          "raised_by": "test-open-dq-validator-gate"
+        }
+      ],
+      "gate_exit_before": 2,
+      "gate_exit": 0,
+      "validator_exit_before": 2,
+      "validator_exit": 0,
+      "workflow_status_before": "BLOCKED",
+      "workflow_status": "COMPLETE",
+      "audit": "COMPLETE\n\nworkflow_status: COMPLETE\nblocking_row_count: 0\nopen_blocking_ids: (none)\ngate_reason: clear\n\n\u2705 /generate-user-stories-from-transcript complete.\n**Next command:** /generate-test-cases-from-user-stories",
+      "harness_before": "Blocked",
+      "harness": "Done",
+      "recorded_status": "waived"
+    },
+    {
+      "id": 6,
+      "name": "Non-blocking DQ",
+      "command": "/generate-test-cases-from-user-stories",
+      "result": "PASS",
+      "inputs": {
+        "condition": "missing_exception_evidence",
+        "blocking": false
+      },
+      "steps": [
+        "shape-PASS CSV",
+        "open non-blocking register row",
+        "validator and formatter"
+      ],
+      "open_dq": [
+        {
+          "id": "DQ-OPT-001",
+          "command": "/generate-user-stories-from-transcript",
+          "condition": "missing_exception_evidence",
+          "blocking": false,
+          "owner": "Operator",
+          "status": "open",
+          "question": "No exception evidence was cited for this group.",
+          "answer": null,
+          "created_at": "2026-10-26T12:00:00+05:30",
+          "resolved_at": null,
+          "scope": "run",
+          "source_path": "artifacts/intake/sample.csv",
+          "source_locator": "sample.csv#row-1",
+          "raised_by": "test-open-dq-validator-gate"
+        }
+      ],
+      "gate_exit": 0,
+      "validator_exit": 0,
+      "workflow_status": "COMPLETE",
+      "open_non_blocking_ids": [
+        "DQ-OPT-001"
+      ],
+      "audit": "COMPLETE\n\nworkflow_status: COMPLETE\nblocking_row_count: 0\nopen_blocking_ids: (none)\ngate_reason: clear\n\nOpen non-blocking:\n- DQ-OPT-001\n\n\u2705 /generate-test-cases-from-user-stories complete.\n**Next command:** /expand-test-coverage",
+      "harness": "Done"
+    },
+    {
+      "id": 7,
+      "name": "Validator enforcement",
+      "command": "/generate-user-stories-from-transcript",
+      "result": "PASS",
+      "inputs": {
+        "shape": "PASS",
+        "blocking_open": true
+      },
+      "steps": [
+        "shape-PASS CSV",
+        "open blocking register",
+        "validator exit and stderr"
+      ],
+      "open_dq": [
+        {
+          "id": "DQ-GATE-001",
+          "command": "/generate-user-stories-from-transcript",
+          "condition": "missing_required_input",
+          "blocking": true,
+          "owner": "Operator",
+          "status": "open",
+          "question": "transcript_path was not provided.",
+          "answer": null,
+          "created_at": "2026-10-26T12:00:00+05:30",
+          "resolved_at": null,
+          "scope": "run",
+          "source_path": "artifacts/intake/sample.csv",
+          "source_locator": "sample.csv#row-1",
+          "raised_by": "test-open-dq-validator-gate"
+        }
+      ],
+      "gate_exit": 2,
+      "validator_exit": 2,
+      "shape_status": "PASS",
+      "workflow_status": "BLOCKED",
+      "audit": "BLOCKED\n\nOpen Questions:\n- DQ-GATE-001 transcript_path was not provided.\n\nAction Required:\nAnswer or waive the listed DQs.\n\nworkflow_status: BLOCKED\nblocking_row_count: 1\nopen_blocking_ids: DQ-GATE-001\nopen_blocking_questions: transcript_path was not provided.\ngate_reason: open_blocking\n\n(completion banner withheld)",
+      "harness": "Blocked",
+      "stderr_head": [
+        "BLOCKED",
+        "",
+        "Open Questions:",
+        "- DQ-GATE-001 transcript_path was not provided.",
+        "",
+        "Action Required:",
+        "Answer or waive the listed DQs.",
+        ""
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Audit visibility",
+      "command": "/generate-user-stories-from-transcript",
+      "result": "PASS",
+      "inputs": {
+        "source_scenario": 1
+      },
+      "steps": [
+        "format the scenario 1 validation report with the Phase 6 formatter and rule 10 banner rule"
+      ],
+      "open_dq": [
+        {
+          "id": "DQ-SOW-001",
+          "command": "/generate-user-stories-from-transcript",
+          "condition": "missing_catalog",
+          "blocking": true,
+          "owner": "Operator",
+          "status": "open",
+          "question": "Where is SOW.json?",
+          "answer": null,
+          "created_at": "2026-10-26T12:00:00+05:30",
+          "resolved_at": null,
+          "scope": "run",
+          "source_path": "artifacts/intake/sample.csv",
+          "source_locator": "sample.csv#row-1",
+          "raised_by": "test-open-dq-validator-gate"
+        }
+      ],
+      "gate_exit": 2,
+      "validator_exit": 2,
+      "workflow_status": "BLOCKED",
+      "audit": "BLOCKED\n\nOpen Questions:\n- DQ-SOW-001 Where is SOW.json?\n\nAction Required:\nAnswer or waive the listed DQs.\n\nworkflow_status: BLOCKED\nblocking_row_count: 1\nopen_blocking_ids: DQ-SOW-001\nopen_blocking_questions: Where is SOW.json?\ngate_reason: open_blocking\n\n(completion banner withheld)",
+      "harness": "Blocked",
+      "visible_without_register": true
+    },
+    {
+      "id": 9,
+      "name": "Harness visibility",
+      "command": "/generate-user-stories-from-transcript",
+      "result": "PASS",
+      "inputs": {
+        "blocked_workflow": "BLOCKED",
+        "complete_workflow": "COMPLETE"
+      },
+      "steps": [
+        "map workflow_status through the harness-updater rule",
+        "read harness-updater.md",
+        "do not rewrite docs/harness/progress.md"
+      ],
+      "gate_exit_blocked": 2,
+      "gate_exit_complete": 0,
+      "validator_exit_blocked": 2,
+      "validator_exit_complete": 0,
+      "workflow_status_blocked": "BLOCKED",
+      "workflow_status_complete": "COMPLETE",
+      "harness_blocked": "Blocked",
+      "harness_complete": "Done",
+      "live_progress_left_unchanged": true,
+      "live_progress_still_contains_historical_done": true,
+      "updater_forbids_done_while_blocked": true
+    },
+    {
+      "id": 10,
+      "name": "Happy path",
+      "command": "/generate-user-stories-from-transcript",
+      "result": "PASS",
+      "inputs": {
+        "register_items": 0,
+        "shape": "PASS"
+      },
+      "steps": [
+        "empty Open DQ register",
+        "shape-PASS CSV",
+        "gate",
+        "audit banner",
+        "harness Done"
+      ],
+      "open_dq": [],
+      "gate_exit": 0,
+      "gate_result": "PASS",
+      "validator_exit": 0,
+      "shape_status": "PASS",
+      "workflow_status": "COMPLETE",
+      "audit": "COMPLETE\n\nworkflow_status: COMPLETE\nblocking_row_count: 0\nopen_blocking_ids: (none)\ngate_reason: clear\n\n\u2705 /generate-user-stories-from-transcript complete.\n**Next command:** /generate-test-cases-from-user-stories",
+      "harness": "Done"
+    },
+    {
+      "id": "D3",
+      "name": "Ambiguous grouping",
+      "command": "/generate-test-cases-from-user-stories",
+      "result": "PASS",
+      "inputs": {
+        "story_title": ""
+      },
+      "steps": [
+        "extract-stories with a blank user story title",
+        "validator on the created row"
+      ],
+      "open_dq": [
+        {
+          "id": "DQ-MSDTC-GROUP-2",
+          "command": "/generate-test-cases-from-user-stories",
+          "condition": "ambiguous_grouping",
+          "blocking": true,
+          "owner": "Operator",
+          "status": "open",
+          "question": "The user story title is empty at ungrouped.xlsx#row-2. Which user story is this row?",
+          "answer": null,
+          "created_at": "2026-11-05T08:46:47.516764+00:00",
+          "resolved_at": null,
+          "scope": "story:ungrouped.xlsx#row-2",
+          "source_path": "C:\\Users\\314653\\AppData\\Local\\Temp\\tmp8okph5qr\\ungrouped.xlsx",
+          "source_locator": "ungrouped.xlsx#row-2",
+          "raised_by": "msd-test-case-xlsx"
+        }
+      ],
+      "grouping_key": "",
+      "story_title": "",
+      "gate_exit": 2,
+      "validator_exit": 2,
+      "workflow_status": "BLOCKED",
+      "audit": "BLOCKED\n\nOpen Questions:\n- DQ-MSDTC-GROUP-2 The user story title is empty at ungrouped.xlsx#row-2. Which user story is this row?\n\nAction Required:\nAnswer or waive the listed DQs.\n\nworkflow_status: BLOCKED\nblocking_row_count: 1\nopen_blocking_ids: DQ-MSDTC-GROUP-2\nopen_blocking_questions: The user story title is empty at ungrouped.xlsx#row-2. Which user story is this row?\ngate_reason: open_blocking\n\n(completion banner withheld)",
+      "harness": "Blocked"
+    },
+    {
+      "id": "D4",
+      "name": "Register created before validation",
+      "command": "/generate-user-stories-from-transcript",
+      "result": "PASS",
+      "inputs": {
+        "register": "C:\\Users\\314653\\Documents\\HEARTSTREAM-PHILIPS\\artifacts\\intake\\2099-01-01-open-dq.json",
+        "historical_flag": "--no-require-register"
+      },
+      "steps": [
+        "write a blocking register where validators discover artifacts/intake/*-open-dq.json",
+        "run the validator with no --register flag",
+        "run the same CSV with --no-require-register"
+      ],
+      "gate_executed": true,
+      "workflow_status": "BLOCKED",
+      "historical_skip": true,
+      "harness": "Blocked",
+      "validator_exit": 2
+    }
+  ],
+  "failed": [
+    1
+  ]
+}

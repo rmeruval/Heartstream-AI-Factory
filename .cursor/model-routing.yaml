@@ -1,0 +1,51 @@
+# Optional model routing matrix for the Cursor factory.
+#
+# Resolution (most specific wins):
+#   overrides.subagents → overrides.agents → tier_by_command → tier_by_agent → defaults.unmatched
+#
+# Use Cursor Task `model` slugs only. Omit or delete this file to skip matrix routing.
+# Catalog is the agents and commands on disk.
+
+schema_version: "1.0"
+enabled: true
+
+defaults:
+  unmatched: inherit
+
+tiers:
+  reasoning:
+    model: claude-opus-4-7-thinking-xhigh
+  coding:
+    model: composer-2.5-fast
+  mechanical:
+    model: gemini-3-flash
+
+tier_by_agent:
+  orchestrator-agent: reasoning
+  business-analyst-agent: coding
+  test-agent: coding
+
+tier_by_command:
+  generate-user-stories-from-transcript: reasoning
+  evaluate-user-stories: reasoning
+  generate-test-cases-from-user-stories: coding
+  execute-test-steps-playwright: coding
+
+overrides:
+  agents:
+    work-item-mapping-agent: reasoning
+    user-story-evaluation-agent: reasoning
+  subagents:
+    audit-trail-writer: mechanical
+    invest-validator: reasoning
+    user-story-csv-compliance-validator: mechanical
+    ado-user-story-csv-writer: coding
+    transcript-story-extractor: reasoning
+    user-story-csv-rulebook-author: reasoning
+    story-matching-evaluator: reasoning
+    coverage-analysis-evaluator: reasoning
+    business-correctness-evaluator: reasoning
+    acceptance-criteria-evaluator: reasoning
+    hallucination-detection-evaluator: reasoning
+    epic-feature-mapping-evaluator: reasoning
+    kpi-aggregation-evaluator: reasoning

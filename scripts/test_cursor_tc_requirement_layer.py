@@ -1,0 +1,599 @@
+#!/usr/bin/env python3
+"""Cursor requirement-layer tests. Claude commands are not part of this path."""
+from __future__ import annotations
+
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+_LAYER = ROOT / "scripts" / "cursor_tc_requirement_layer.py"
+_spec = importlib.util.spec_from_file_location("cursor_tc_requirement_layer", _LAYER)
+if _spec is None or _spec.loader is None:
+    raise RuntimeError(f"cannot load {_LAYER}")
+layer = importlib.util.module_from_spec(_spec)
+sys.modules["cursor_tc_requirement_layer"] = layer
+_spec.loader.exec_module(layer)
+
+_PRIORITY = ROOT / "scripts" / "clarification_priority.py"
+_pspec = importlib.util.spec_from_file_location("clarification_priority", _PRIORITY)
+if _pspec is None or _pspec.loader is None:
+    raise RuntimeError(f"cannot load {_PRIORITY}")
+priority = importlib.util.module_from_spec(_pspec)
+sys.modules["clarification_priority"] = priority
+_pspec.loader.exec_module(priority)
+
+
+def _story(story_id: str, title: str, description: str, acceptance: str) -> dict:
+    return {
+        "id": story_id,
+        "title": title,
+        "description": description,
+        "acceptance_criteria": acceptance,
+        "source_path": "stories.json",
+        "source_locator": "stories.json#row-2",
+    }
+
+
+def _write_stories(path: Path, *stories: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"stories": list(stories)}, indent=2) + "\n", encoding="utf-8")
+
+
+def _paths(folder: Path) -> dict[str, Path]:
+    return {
+        "stories": folder / "stories.json",
+        "corpus": folder / "corpus.json",
+        "gaps": folder / "gaps.json",
+        "clarifications": folder / "clarifications.json",
+        "rules": folder / "rules.json",
+        "manifest": folder / "manifest.json",
+        "register": folder / "open-dq.json",
+        "cases": folder / "cases.json",
+        "trace": folder / "traceability.xlsx",
+    }
+
+
+def _prepare(paths: dict[str, Path], extra: list[str] | None = None) -> int:
+    argv = [
+        "prepare",
+        "--stories",
+        str(paths["stories"]),
+        "--corpus",
+        str(paths["corpus"]),
+        "--gaps",
+        str(paths["gaps"]),
+        "--clarifications",
+        str(paths["clarifications"]),
+        "--rules",
+        str(paths["rules"]),
+        "--manifest",
+        str(paths["manifest"]),
+        "--register",
+        str(paths["register"]),
+        *(extra or []),
+    ]
+    return layer.main(argv)
+
+
+def test_capability_alone_is_not_a_gap(tmp: Path) -> None:
+    paths = _paths(tmp)
+    story = _story(
+        "1842",
+        "Assign Leads to the Correct District Manager by Geography and Coverage",
+        "The user assigns each lead to the district manager for that geography.",
+        "- User selects the lead.\n- User assigns the district manager.\n- The lead shows the selected manager.\n",
+    )
+    _write_stories(paths["stories"], story)
+    original = paths["stories"].read_bytes()
+    assert _prepare(paths) == 0
+    assert paths["stories"].read_bytes() == original
+    gaps = json.loads(paths["gaps"].read_text(encoding="utf-8"))["gaps"]
+    assert gaps == []
+    questions = " ".join(gap["question"] for gap in gaps)
+    assert "is allowed" not in questions
+
+
+def _questions(paths: dict[str, Path]) -> list[str]:
+    return [gap["question"] for gap in json.loads(paths["gaps"].read_text(encoding="utf-8"))["gaps"]]
+
+
+def test_role_questions_require_explicit_security_evidence(tmp: Path) -> None:
+    paths = _paths(tmp)
+    stories = [
+        _story(
+            "1842",
+            "Reactivate Disqualified Leads and Return Them to Nurture",
+            "The user reactivates a disqualified lead and returns it to nurture.",
+            "- User opens the lead.\n- User reactivates the lead.\n",
+        ),
+        _story(
+            "1843",
+            "Capture Complete Lead Inquiry Details for Consistent Qualification",
+            "The user captures the lead inquiry details used for qualification.",
+            "- User opens the lead.\n- User saves the inquiry details.\n",
+        ),
+        _story(
+            "1844",
+            "Assign Leads to the Correct District Manager by Geography",
+            "The user assigns each lead to the district manager.",
+            "- User opens the lead.\n- User assigns the lead.\n",
+        ),
+    ]
+    _write_stories(paths["stories"], *stories)
+    original = paths["stories"].read_bytes()
+    assert _prepare(paths) == 2
+    assert paths["stories"].read_bytes() == original
+    questions = _questions(paths)
+    assert questions == ["What geographic attributes determine district manager assignment?"]
+    assert all("role" not in question.lower() and "authorized" not in question.lower() for question in questions)
+
+    paths = _paths(tmp / "security")
+    stories = [
+        _story(
+            "1845",
+            "Restrict Lead Access and Editing by Region, Role, and Authorization",
+            "Restrict Lead Access and Editing by Region, Role, and Authorization.",
+            "- User opens the lead.\n",
+        ),
+        _story(
+            "1846",
+            "Approve a lead reassignment.",
+            "Only authorized users may approve lead reassignment requests.",
+            "- User opens the request.\n",
+        ),
+        _story(
+            "1847",
+            "Named assignment authority.",
+            "The Sales Manager role is authorized to assign leads.",
+            "- User opens the lead.\n",
+        ),
+    ]
+    _write_stories(paths["stories"], *stories)
+    assert _prepare(paths) == 2
+    questions = _questions(paths)
+    assert questions == ["Which roles can view, create, edit, assign, and delete leads within each region?"]
+    rules = json.loads(paths["rules"].read_text(encoding="utf-8"))["rules"]
+    assert any("Only authorized users may approve lead reassignment requests." in rule["rule"] for rule in rules)
+    assert any(rule.get("coverage") == "generic_authorized_and_unauthorized_user" for rule in rules)
+    assert all("Sales Manager" not in rule["rule"] for rule in rules)
+
+
+def test_generic_authorized_user_is_coverage_not_a_role_gap(tmp: Path) -> None:
+    paths = _paths(tmp)
+    stories = [
+        _story(
+            "1842",
+            "Capture Complete Lead Inquiry Details for Consistent Qualification",
+            "The user captures the lead inquiry details.",
+            "Authorized users can view the saved information.\n",
+        ),
+        _story(
+            "1843",
+            "Reactivate Disqualified Leads and Return Them to Nurture",
+            "The user returns a disqualified lead to nurture.",
+            "An authorized user can reactivate a disqualified lead.\n",
+        ),
+        _story(
+            "1844",
+            "Permit a saved inquiry to be viewed.",
+            "Permitted users can view the saved inquiry.",
+            "- User opens the inquiry.\n",
+        ),
+        _story(
+            "1845",
+            "Approve a saved inquiry.",
+            "Approved users can view the saved inquiry.",
+            "- User opens the inquiry.\n",
+        ),
+    ]
+    _write_stories(paths["stories"], *stories)
+    original = paths["stories"].read_bytes()
+    assert _prepare(paths) == 0
+    assert paths["stories"].read_bytes() == original
+    assert json.loads(paths["gaps"].read_text(encoding="utf-8"))["gaps"] == []
+    rules = json.loads(paths["rules"].read_text(encoding="utf-8"))["rules"]
+    covered = "\n".join(rule["rule"] for rule in rules)
+    assert "Authorized users can view the saved information." in covered
+    assert "An authorized user can reactivate a disqualified lead." in covered
+    assert "Permitted users can view the saved inquiry." in covered
+    assert "Approved users can view the saved inquiry." in covered
+    assert all(rule["coverage"] == "generic_authorized_and_unauthorized_user" for rule in rules)
+    assert all("Which roles" not in rule["rule"] for rule in rules)
+
+
+def test_tester_execution_and_observable_outcome_gaps(tmp: Path) -> None:
+    paths = _paths(tmp)
+    stories = [
+        _story("1842", "Qualification check.", "Mandatory fields are checked before qualification.", "- User opens the lead.\n"),
+        _story("1843", "Assign leads.", "Assign leads based on geography.", "- User opens the lead.\n"),
+        _story("1844", "Score leads.", "Score and prioritize leads.", "- User opens the lead.\n"),
+        _story("1845", "Classify opportunities.", "Classify opportunities by tier.", "- User opens the opportunity.\n"),
+        _story("1846", "Block duplicates.", "Duplicate leads are blocked.", "- User opens the lead.\n"),
+        _story("1847", "Validate assignment.", "Lead assignment is validated before routing.", "- User opens the lead.\n"),
+    ]
+    _write_stories(paths["stories"], *stories)
+    original = paths["stories"].read_bytes()
+    assert _prepare(paths) == 2
+    assert paths["stories"].read_bytes() == original
+    gaps = json.loads(paths["gaps"].read_text(encoding="utf-8"))["gaps"]
+    assert all(gap["blocking"] is True and gap["status"] == "open" for gap in gaps)
+    assert {gap["question"] for gap in gaps} == {
+        "Which fields are mandatory before qualification?",
+        "What should the tester observe when qualification is prevented because a mandatory field is missing?",
+        "Which geographic attributes determine lead assignment?",
+        "What scoring criteria and weighting determine lead priority?",
+        "What values and criteria determine opportunity classification tiers?",
+        "What should the tester observe when a duplicate lead is detected?",
+        "What outcome confirms that assignment validation succeeded or failed?",
+    }
+
+    defined = _paths(tmp / "defined")
+    _write_stories(
+        defined["stories"],
+        _story(
+            "1848",
+            "Qualify leads.",
+            "Qualify leads using budget, timeframe, buyer, quantity, and purchase intent.",
+            "- User opens the lead.\n",
+        ),
+        _story(
+            "1849",
+            "Show a validation error.",
+            "If a mandatory field is missing, the user receives a validation error.",
+            "- User opens the lead.\n",
+        ),
+        _story(
+            "1850",
+            "Score with stated bands.",
+            "Score and prioritize leads using timeframe, budget, and urgency, with Sales Ready at 70+.",
+            "- User opens the lead.\n",
+        ),
+        _story(
+            "1851",
+            "Name the tiers.",
+            "Classify opportunities by tier as Gold, Silver, and Bronze.",
+            "- User opens the opportunity.\n",
+        ),
+    )
+    assert _prepare(defined) == 2
+    defined_questions = _questions(defined)
+    assert defined_questions == ["Which fields are mandatory?"]
+    assert all("observe" not in question.lower() for question in defined_questions)
+    assert all("criteria are used" not in question.lower() for question in defined_questions)
+
+
+def test_evidence_gap_asks_for_the_missing_condition(tmp: Path) -> None:
+    paths = _paths(tmp)
+    evidence = "A disqualified lead may be reactivated."
+    story = _story(
+        "1842",
+        "Reactivate a disqualified lead.",
+        evidence,
+        "- User opens the lead.\n- User reactivates the lead.\n",
+    )
+    _write_stories(paths["stories"], story)
+    original = paths["stories"].read_bytes()
+    assert _prepare(paths) == 2
+    assert paths["stories"].read_bytes() == original
+    gaps = json.loads(paths["gaps"].read_text(encoding="utf-8"))["gaps"]
+    assert len(gaps) == 1
+    assert gaps[0]["kind"] == "missing_condition"
+    assert gaps[0]["evidence_quote"] == evidence
+    assert gaps[0]["question"] == "Under what conditions may a disqualified lead be reactivated?"
+    assert "is allowed" not in gaps[0]["question"]
+    category = priority.classify(gaps[0]["question"], "requirement_gap")
+    assert category == "missing_decision"
+    assert priority.lane_for(category, gaps[0]["question"]) == "business"
+
+
+def test_clarification_is_stored_separately_and_is_immutable(tmp: Path) -> None:
+    paths = _paths(tmp)
+    story = _story(
+        "1842",
+        "User can scrap an asset.",
+        "A disqualified asset may be reactivated.",
+        "- User selects asset.\n- User clicks Scrap.\n- Asset status changes to Scrapped.\n",
+    )
+    _write_stories(paths["stories"], story)
+    original = paths["stories"].read_text(encoding="utf-8")
+    assert _prepare(paths) == 2
+    response = "No. Assets must have Net Book Value = 0 before scrapping."
+    assert layer.main(
+        [
+            "record-clarification",
+            "--gaps",
+            str(paths["gaps"]),
+            "--clarifications",
+            str(paths["clarifications"]),
+            "--rules",
+            str(paths["rules"]),
+            "--gap",
+            "GAP-001",
+            "--response",
+            response,
+        ]
+    ) == 0
+    clarifications = json.loads(paths["clarifications"].read_text(encoding="utf-8"))["clarifications"]
+    rules = json.loads(paths["rules"].read_text(encoding="utf-8"))["rules"]
+    gaps = json.loads(paths["gaps"].read_text(encoding="utf-8"))["gaps"]
+    assert clarifications[0]["clarification_id"] == "CQ-001"
+    assert clarifications[0]["related_gap"] == "GAP-001"
+    assert clarifications[0]["response"] == response
+    assert rules[0]["rule_id"] == "BR-001"
+    assert rules[0]["rule"] == response
+    assert rules[0]["source"] == "CQ-001"
+    assert gaps[0]["status"] == "resolved"
+    assert paths["stories"].read_text(encoding="utf-8") == original
+    assert "Net Book Value" not in json.loads(paths["stories"].read_text(encoding="utf-8"))["stories"][0]["title"]
+    try:
+        layer.main(
+            [
+                "record-clarification",
+                "--gaps",
+                str(paths["gaps"]),
+                "--clarifications",
+                str(paths["clarifications"]),
+                "--rules",
+                str(paths["rules"]),
+                "--gap",
+                "GAP-001",
+                "--response",
+                "A different rule.",
+            ]
+        )
+        raise AssertionError("changed clarification was accepted")
+    except SystemExit as exc:
+        assert exc.code != 0
+    assert layer.main(["generation-gate", "--gaps", str(paths["gaps"])]) == 0
+    assert _prepare(paths) == 0
+    again = json.loads(paths["clarifications"].read_text(encoding="utf-8"))["clarifications"]
+    assert again[0]["response"] == response
+    assert json.loads(paths["gaps"].read_text(encoding="utf-8"))["gaps"][0]["status"] == "resolved"
+    assert paths["stories"].read_text(encoding="utf-8") == original
+    assert layer.main(
+        [
+            "verify-immutable",
+            "--stories",
+            str(paths["stories"]),
+            "--corpus",
+            str(paths["corpus"]),
+            "--manifest",
+            str(paths["manifest"]),
+        ]
+    ) == 0
+
+
+def test_stated_user_story_rule_is_cited_not_rewritten(tmp: Path) -> None:
+    paths = _paths(tmp)
+    description = "Assets must have a net book value equal to zero before scrapping."
+    story = _story(
+        "1842",
+        "User can scrap an asset.",
+        description,
+        "- User selects asset.\n- User clicks Scrap.\n- Asset status changes to Scrapped.\n",
+    )
+    _write_stories(paths["stories"], story)
+    original = paths["stories"].read_bytes()
+    assert _prepare(paths) == 0
+    assert paths["stories"].read_bytes() == original
+    payload = json.loads(paths["gaps"].read_text(encoding="utf-8"))
+    assert payload["gaps"] == []
+    assert payload["cited_requirements"][0]["text"] == description
+    assert payload["cited_requirements"][0]["source_type"] == "US"
+
+
+def test_specific_evidence_questions(tmp: Path) -> None:
+    paths = _paths(tmp)
+    description = "\n".join(
+        [
+            "A lead is classified as a Large Enterprise Lead.",
+            "Lead qualification criteria are referenced.",
+            "Dynamics 365 to ZINFI synchronization runs each night.",
+            "Duplicate leads are detected during create.",
+            "It is unclear whether Corporate Account Manager is a security role or a business role.",
+        ]
+    )
+    story = _story("1842", "Qualify and assign leads.", description, "- User saves the lead.\n")
+    _write_stories(paths["stories"], story)
+    original = paths["stories"].read_bytes()
+    assert _prepare(paths) == 2
+    assert paths["stories"].read_bytes() == original
+    questions = {gap["kind"]: gap["question"] for gap in json.loads(paths["gaps"].read_text(encoding="utf-8"))["gaps"]}
+    assert questions["missing_definition"] == "What criteria determine whether a lead qualifies as a Large Enterprise Lead?"
+    assert questions["missing_validation"] == "What conditions must be satisfied for a lead to be considered qualified?"
+    assert questions["missing_integration"] == (
+        "Which data elements must be synchronized from Dynamics 365 to ZINFI, "
+        "and how should synchronization failures be handled?"
+    )
+    assert questions["missing_exception"] == "What should occur when duplicate leads are detected?"
+    assert questions["ambiguity"] == "Does Corporate Account Manager refer to a security role, a business role, or both?"
+    assert all("is allowed" not in question for question in questions.values())
+
+
+def test_contradiction_does_not_pick_a_side(tmp: Path) -> None:
+    paths = _paths(tmp)
+    story = _story(
+        "1842",
+        "User can scrap an asset.",
+        "",
+        "- User selects asset.\n- User clicks Scrap.\n- Asset status changes to Scrapped.\n",
+    )
+    _write_stories(paths["stories"], story)
+    sdd = tmp / "sdd.txt"
+    fdd = tmp / "fdd.txt"
+    sdd.write_text("The asset must be scrapped when the period is open.\n", encoding="utf-8")
+    fdd.write_text("The asset must not be scrapped when the period is open.\n", encoding="utf-8")
+    code = _prepare(paths, ["--sdd", str(sdd), "--fdd", str(fdd)])
+    assert code == 2
+    gaps = json.loads(paths["gaps"].read_text(encoding="utf-8"))["gaps"]
+    contradictions = [gap for gap in gaps if gap["kind"] == "contradiction"]
+    assert len(contradictions) == 1
+    assert contradictions[0]["evidence_quote"] in sdd.read_text(encoding="utf-8")
+    assert contradictions[0]["conflicting_quote"] in fdd.read_text(encoding="utf-8")
+    rules = json.loads(paths["rules"].read_text(encoding="utf-8"))["rules"]
+    assert rules == []
+    register = json.loads(paths["register"].read_text(encoding="utf-8"))
+    assert register["items"][0]["condition"] == "clarification_conflict"
+
+
+def test_traceability_requires_a_real_source(tmp: Path) -> None:
+    paths = _paths(tmp)
+    story = _story(
+        "1842",
+        "User can scrap an asset.",
+        "A disqualified asset may be reactivated.",
+        "- User selects asset.\n- User clicks Scrap.\n- Asset status changes to Scrapped.\n",
+    )
+    _write_stories(paths["stories"], story)
+    assert _prepare(paths) == 2
+    response = "No. Assets must have Net Book Value = 0 before scrapping."
+    layer.main(
+        [
+            "record-clarification",
+            "--gaps",
+            str(paths["gaps"]),
+            "--clarifications",
+            str(paths["clarifications"]),
+            "--rules",
+            str(paths["rules"]),
+            "--gap",
+            "GAP-001",
+            "--response",
+            response,
+        ]
+    )
+    corpus = json.loads(paths["corpus"].read_text(encoding="utf-8"))
+    ac_ids = [item["id"] for item in corpus["stories"][0]["acceptance_items"]]
+    assert ac_ids == ["AC-1842-01", "AC-1842-02", "AC-1842-03"]
+    bare = {
+        "cases": [
+            {
+                "test_case_id": "TC01-P01",
+                "test_case_title": "Scrap an asset",
+                "traceability": [],
+            }
+        ]
+    }
+    paths["cases"].write_text(json.dumps(bare), encoding="utf-8")
+    assert layer.main(
+        [
+            "validate-traceability",
+            "--corpus",
+            str(paths["corpus"]),
+            "--gaps",
+            str(paths["gaps"]),
+            "--clarifications",
+            str(paths["clarifications"]),
+            "--rules",
+            str(paths["rules"]),
+            "--cases",
+            str(paths["cases"]),
+        ]
+    ) == 1
+    traced = {
+        "cases": [
+            {
+                "test_case_id": "TC01-P01",
+                "test_case_title": "Scrap an asset",
+                "traceability": [
+                    {"source_type": "AC", "source_reference": ac_id, "related_business_rule": None}
+                    for ac_id in ac_ids
+                ],
+            },
+            {
+                "test_case_id": "TC01-N01",
+                "test_case_title": "Reject scrap when net book value is above zero",
+                "traceability": [
+                    {"source_type": "CQ", "source_reference": "CQ-001", "related_business_rule": "BR-001"},
+                    {"source_type": "BR", "source_reference": "BR-001", "related_business_rule": "BR-001"},
+                ],
+            },
+        ]
+    }
+    paths["cases"].write_text(json.dumps(traced), encoding="utf-8")
+    assert layer.main(
+        [
+            "validate-traceability",
+            "--corpus",
+            str(paths["corpus"]),
+            "--gaps",
+            str(paths["gaps"]),
+            "--clarifications",
+            str(paths["clarifications"]),
+            "--rules",
+            str(paths["rules"]),
+            "--cases",
+            str(paths["cases"]),
+        ]
+    ) == 0
+    assert layer.main(["attach-traceability", "--cases", str(paths["cases"]), "--out", str(paths["trace"])]) == 0
+    from openpyxl import load_workbook
+
+    book = load_workbook(paths["trace"])
+    assert book.sheetnames == ["Requirement Traceability"]
+    assert book.active["A1"].value == "Test Case ID"
+    assert book.active["C2"].value == "AC"
+
+
+def test_changed_source_fails_the_immutability_check(tmp: Path) -> None:
+    paths = _paths(tmp)
+    story = _story("1842", "User can scrap an asset.", "The user scraps an asset.", "- User selects asset.\n")
+    _write_stories(paths["stories"], story)
+    _prepare(paths)
+    story["description"] = "User can scrap an asset when Net Book Value = 0."
+    _write_stories(paths["stories"], story)
+    assert layer.main(
+        [
+            "verify-immutable",
+            "--stories",
+            str(paths["stories"]),
+            "--corpus",
+            str(paths["corpus"]),
+            "--manifest",
+            str(paths["manifest"]),
+        ]
+    ) == 1
+
+
+def test_claude_command_does_not_call_this_layer() -> None:
+    command = (ROOT / ".claude" / "commands" / "generate-test-cases-from-user-stories.md").read_text(encoding="utf-8")
+    assert "cursor_tc_requirement_layer" not in command
+    assert "requirement-gap-analyzer" not in command
+    for name in ("msd_test_case_xlsx.py", "enrich-msd-source-stories.py", "validate-msd-test-case-xlsx.py"):
+        text = (ROOT / "scripts" / name).read_text(encoding="utf-8")
+        assert "cursor_tc_requirement_layer" not in text
+
+
+def main() -> None:
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as folder:
+        test_capability_alone_is_not_a_gap(Path(folder) / "capability")
+    with tempfile.TemporaryDirectory() as folder:
+        test_role_questions_require_explicit_security_evidence(Path(folder) / "roles")
+    with tempfile.TemporaryDirectory() as folder:
+        test_generic_authorized_user_is_coverage_not_a_role_gap(Path(folder) / "generic-actor")
+    with tempfile.TemporaryDirectory() as folder:
+        test_tester_execution_and_observable_outcome_gaps(Path(folder) / "tester")
+    with tempfile.TemporaryDirectory() as folder:
+        test_evidence_gap_asks_for_the_missing_condition(Path(folder) / "condition")
+    with tempfile.TemporaryDirectory() as folder:
+        test_specific_evidence_questions(Path(folder) / "evidence")
+    with tempfile.TemporaryDirectory() as folder:
+        test_clarification_is_stored_separately_and_is_immutable(Path(folder) / "clarify")
+    with tempfile.TemporaryDirectory() as folder:
+        test_stated_user_story_rule_is_cited_not_rewritten(Path(folder) / "stated")
+    with tempfile.TemporaryDirectory() as folder:
+        test_contradiction_does_not_pick_a_side(Path(folder) / "conflict")
+    with tempfile.TemporaryDirectory() as folder:
+        test_traceability_requires_a_real_source(Path(folder) / "trace")
+    with tempfile.TemporaryDirectory() as folder:
+        test_changed_source_fails_the_immutability_check(Path(folder) / "mutate")
+    test_claude_command_does_not_call_this_layer()
+    print("PASS")
+
+
+if __name__ == "__main__":
+    main()

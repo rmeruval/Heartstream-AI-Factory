@@ -1,0 +1,1133 @@
+# MSD user-story test case rulebook (permanent runtime contract)
+# Bootstrap: derived once from "sources/workbooks/E2E test execution plan.xlsx" during factory setup.
+# Runtime agents MUST load this file only — never read or require the original bootstrap workbook.
+# Do not copy bootstrap cell content (process names, steps, ISVs, titles) into generated output.
+# One scenario is one user story. Sprint validation covers that story's acceptance criteria.
+
+schema_version: "2.0"
+rulebook_id: "msd-user-story-test-case-xlsx-v2"
+status: Active
+platform: microsoft_dynamics
+
+provenance:
+  behavior_id: RB-MSDTC-002
+  statement: >
+    Public generation writes the ADO import sheet named in and the QA package
+    sheets named in this rulebook. One stated acceptance-criterion branch is
+    one test case. A stated success, condition, and validation failure on the
+    same criterion are separate cases. The title starts with Verify. The
+    traceability token is in Description. An unstated slot required by the
+    story class is a requirement gap, not a case. Domain content comes from
+    that run's user story description, acceptance criteria, and the cited
+    application's sitemap skill. Secondary sources explain intent only. The
+    legacy register sheet remains so /execute-test-steps-playwright can read
+    previously generated TS rows. This command does not write that sheet.
+  source_path: "Test Case Import Template 1.xlsx"
+  source_locator: "sheet in, header row"
+  confidence: explicit
+
+# ---------------------------------------------------------------------------
+# Input: any equivalent User Story Excel (not one workshop's column layout)
+# ---------------------------------------------------------------------------
+input:
+  source_rulebook: docs/intake/user-story-csv-rulebook.yaml
+  accepted_suffixes: [".xlsx", ".csv"]
+  header_match: >
+    Locate the first row that contains every required_bind_keys field under its
+    canonical field_bind name or any field_bind_aliases name. Extra columns are
+    ignored. Source column order does not need to equal source_rulebook
+    csv.column_order. A full column_order match is sufficient but not required.
+  required_bind_keys:
+    - id
+    - work_item_type
+    - title
+  optional_bind_keys:
+    - description
+    - acceptance_criteria
+    - area_path
+    - user_story_type
+  supplemental_sources:
+    statement: >
+      When stakeholders have clarified workshop open items or functional consultants
+      have authored ADO stories, attach those sources before case extraction. Primary
+      User Story Excel remains required; supplements enrich — they do not replace it.
+    optional_paths:
+      - consultant_story_excel
+      - clarification_paths
+      - workshop_prerequisite_kb_json
+      - transcript_path
+      - sdd_path
+      - fdd_path
+      - ado_discussion_path
+    secondary_sources:
+      statement: >
+        User story description and acceptance criteria are the only source of a
+        test case. SDD, FDD, and a supplied ADO discussion extract may explain
+        intent for behavior the story already states. They are not acceptance
+        criteria. Behavior that appears only in a secondary source opens a
+        clarification and does not become a case.
+      kinds: [sdd, fdd, ado_discussion]
+    enrich_script: scripts/enrich-msd-source-stories.py
+    intake_safety: >
+      Scan consultant_story_excel and clarification_paths with intake-safety before enrich.
+    traceability: >
+      Extraction notes must list which cases cite consultant rows, clarification
+      files, or transcript locators versus AI-factory story rows only.
+  field_bind:
+    # Canonical names. Scripts bind through aliases; they must not hardcode workshop headers.
+    id: ID
+    work_item_type: Work Item Type
+    title: Title
+    description: Description
+    acceptance_criteria: Acceptance Criteria
+    area_path: Area Path
+    user_story_type: User Story Type
+  field_bind_aliases:
+    id: [ID, Id]
+    work_item_type: [Work Item Type]
+    title: [Title, Title 3, Title 2, Title 1]
+    description: [Description]
+    acceptance_criteria: [Acceptance Criteria]
+    area_path: [Area Path]
+    user_story_type: [User Story Type]
+  title_resolution:
+    rule: >
+      First non-empty column in the type-specific list wins. Covers both a single
+      Title column (transcript Excel) and ADO-style Title 1/2/3 splits.
+    by_work_item_type:
+      User Story: [Title 3, Title, Title 2, Title 1]
+      Feature: [Title 2, Title, Title 1, Title 3]
+      Epic: [Title 1, Title, Title 2, Title 3]
+      Workshop: [Title 1, Title, Title 2, Title 3]
+    default: [Title, Title 3, Title 2, Title 1]
+  cell_normalize:
+    html_unescape: true
+  row_filter:
+    type_column: Work Item Type
+    include_type_from_source: transcript_output_default
+  grouping:
+    statement: >
+      One group per User Story row. grouping_key is that row's source_locator.
+      nearest_feature_title and nearest_feature_id stay on the story for parent
+      context. They are not the group.
+    keys_in_order:
+      - source_locator
+    nearest_preceding_feature:
+      type_column: Work Item Type
+      type_value: Feature
+      rule: >
+        Default for public Excel from `/generate-user-stories-from-transcript`:
+        User Story ID is blank; each story sits immediately under its Feature row.
+        Walk workbook order and record the nearest preceding Feature (and Epic)
+        on the story. Do not group test cases by that Feature.
+    mapped_feature_id:
+      rule: >
+        When a User Story ID equals a Feature row ID in the same workbook, record
+        that Feature title as nearest_feature_title. The test-case group remains
+        the story locator.
+    area_path_column: Area Path
+    scenario_id: sequential_integers_from_1
+    numbering_prefix_patterns:
+      - "^PR-\\d+\\s*[–—\\-]+\\s*"
+      - "^#\\d+:\\s*"
+      - "^[\\d.#]+(?:\\.\\d+)*\\s+"
+    business_process_name: >
+      The user story title, written in the Business Process column. Do not strip
+      a Feature numbering prefix onto this field. Do not invent a title. An empty
+      title is ambiguous_grouping.
+  story_parse:
+    description_pattern_ref: user_story.description_format.pattern
+    ac_bullet_prefix_ref: acceptance_criteria.format
+    role_from_description: >
+      Capture the <role> in "As a <role>, I need to <need>, so that <benefit>."
+      Use that role as the default step owner when a step does not name another actor.
+      If the description is not in that shape, fall back per generation.ownership.
+
+# ---------------------------------------------------------------------------
+# Workbook (public Excel)
+# ---------------------------------------------------------------------------
+workbook:
+  encoding: utf-8
+  engine: openpyxl
+  include_header_row: true
+  project_label:
+    source: ".cursor/config.yaml project.name"
+    placeholder_tokens: ["<project-name>", ""]
+    fallback: "User stories"
+  sheets:
+    ado_import:
+      key: ado_import
+      name: in
+      visible: true
+      header_row: 1
+      data_start_row: 2
+      freeze_panes: A2
+      work_item_type: Test Case
+      state_default: Design
+      assigned_to: blank
+      id_column: blank
+      generation_output: true
+    story_classification:
+      key: story_classification
+      name: Story Classification
+      visible: true
+      header_row: 1
+      data_start_row: 2
+      freeze_panes: A2
+      generation_output: true
+    requirement_gaps:
+      key: requirement_gaps
+      name: Requirement Gaps
+      visible: true
+      header_row: 1
+      data_start_row: 2
+      freeze_panes: A2
+      generation_output: true
+    scope_clarifications:
+      key: scope_clarifications
+      name: Scope Clarifications
+      visible: true
+      header_row: 1
+      data_start_row: 2
+      freeze_panes: A2
+      generation_output: true
+    coverage_matrix:
+      key: coverage_matrix
+      name: Coverage Matrix
+      visible: true
+      header_row: 1
+      data_start_row: 2
+      freeze_panes: A2
+      generation_output: true
+    coverage:
+      key: coverage
+      name: Test Coverage
+      visible: true
+      generation_output: false
+      title_row: 1
+      subtitle_row: 2
+      merge_title_across_columns: true
+      metrics_header_row: 4
+      metrics_data_start_row: 5
+      table_header_row: 10
+      data_start_row: 11
+      freeze_panes: A11
+      title_template: "{project_label} — User Story Test Coverage"
+      subtitle_template: "Execution-ready coverage across {scenario_count} user stories"
+    register:
+      key: register
+      name: User Story Test Cases
+      visible: true
+      generation_output: false
+      title_row: 1
+      subtitle_row: 2
+      merge_title_across_columns: true
+      table_header_row: 4
+      data_start_row: 5
+      freeze_panes: D5
+      title_template: "{project_label} — User Story Test Cases"
+      subtitle_template: "Scope: {scenario_count} user stories | Positive and key control/exception cases"
+    isv_lookup:
+      key: isv_lookup
+      name: ISV and Purpose
+      visible: false
+      table_header_row: 1
+      data_start_row: 2
+      populate: derived_from_register
+  styling:
+    # Static presentation contract only (fonts, colors, tables, row heights, column widths).
+    # May be hardcoded here and/or in scripts/msd_test_case_xlsx_layout.py fallbacks.
+    # Must NOT embed business data, sample steps, ISV lists, or execution-plan row content.
+    # Styling lives here and in layout-module fallbacks. Do not point at a dated xlsx.
+    font_family: "Aptos Narrow"
+    body_font_size: 12
+    title_font_size: 18
+    title_row_height: 24
+    metrics_header_row_height: 17
+    metrics_value_font_size: 14
+    metrics_value_bold: true
+    title_band_alignment:
+      wrap_text: false
+      vertical: center
+    colors:
+      title_band: "16324F"
+      table_header: "2F75B5"
+      metrics_header: "2F75B5"
+      metrics_row: "EAF2F8"
+      design_basis_row: "F3F6F8"
+      on_dark: "FFFFFF"
+    sheets:
+      coverage:
+        subtitle_font_size: 12
+        table_header_row_height: 17
+        data_row_height: 34
+        excel_table:
+          enabled: true
+          name: TestCoverage
+          display_name: TestCoverage
+          style: TableStyleMedium2
+          show_row_stripes: true
+          show_first_column: false
+          show_last_column: false
+          show_column_stripes: false
+        wrap_roles:
+          - positive_case_id
+          - exception_case_id
+          - primary_systems
+          - coverage_focus
+        table_header:
+          mode: plain
+          bold: false
+          vertical: top
+        column_widths_by_header:
+          "Scenario ID": 10.83203125
+          "Business Process": 31.6640625
+          "Positive Case": 28.0
+          "Exception / Control Case": 28.0
+          "Detailed Steps": 13.0
+          "Critical Steps": 13.0
+          "Primary Systems / ISVs": 35.0
+          "Coverage Focus": 38.33203125
+      register:
+        subtitle_font_size: 10
+        auto_row_height:
+          min: 51
+          max: 119
+          line_height: 17
+        excel_table:
+          enabled: true
+          name: UserStoryTestCases
+          display_name: UserStoryTestCases
+          style: TableStyleMedium2
+          show_row_stripes: true
+          show_first_column: false
+          show_last_column: false
+          show_column_stripes: false
+        table_header:
+          mode: branded
+          vertical: center
+        column_widths_by_header:
+          "Scenario ID": 10.33203125
+          "User Story ID": 16.0
+          "Business Process": 25.0
+          "Test Case ID": 13.0
+          "Test Case Title": 31.6640625
+          "Test Type": 13.6640625
+          "Test Case Description": 43.33203125
+          "Priority": 13.0
+          "Preconditions": 36.6640625
+          "Step #": 8.0
+          "Detailed Test Step": 43.33203125
+          "Step Owner": 21.6640625
+          "Application / ISV": 28.33203125
+          "Test Data / Input": 25.0
+          "Expected Result": 38.33203125
+          "Actual Result": 30.0
+          "Status": 13.6640625
+          "Defect ID": 13.0
+          "Comments": 25.0
+
+# ---------------------------------------------------------------------------
+# Column contracts (layout only — names come from bootstrap headers)
+# ---------------------------------------------------------------------------
+columns:
+  coverage:
+    order:
+      - Scenario ID
+      - Business Process
+      - Positive Case
+      - Exception / Control Case
+      - Detailed Steps
+      - Critical Steps
+      - Primary Systems / ISVs
+      - Coverage Focus
+    roles:
+      scenario_id: Scenario ID
+      business_process: Business Process
+      positive_case_id: Positive Case
+      exception_case_id: Exception / Control Case
+      detailed_step_count: Detailed Steps
+      critical_step_count: Critical Steps
+      primary_systems: Primary Systems / ISVs
+      coverage_focus: Coverage Focus
+  register:
+    order:
+      - Scenario ID
+      - User Story ID
+      - Business Process
+      - Test Case ID
+      - Test Case Title
+      - Test Type
+      - Test Case Description
+      - Priority
+      - Preconditions
+      - "Step #"
+      - Detailed Test Step
+      - Step Owner
+      - Application / ISV
+      - Test Data / Input
+      - Expected Result
+      - Actual Result
+      - Status
+      - Defect ID
+      - Comments
+    roles:
+      scenario_id: Scenario ID
+      user_story_id: User Story ID
+      business_process: Business Process
+      test_case_id: Test Case ID
+      test_case_title: Test Case Title
+      test_type: Test Type
+      test_case_description: Test Case Description
+      priority: Priority
+      preconditions: Preconditions
+      step_number: "Step #"
+      detailed_test_step: Detailed Test Step
+      step_owner: Step Owner
+      application_isv: Application / ISV
+      test_data: Test Data / Input
+      expected_result: Expected Result
+      actual_result: Actual Result
+      status: Status
+      defect_id: Defect ID
+      comments: Comments
+    case_level_roles:
+      - scenario_id
+      - user_story_id
+      - business_process
+      - test_case_id
+      - test_case_title
+      - test_type
+      - test_case_description
+      - priority
+      - preconditions
+    step_level_roles:
+      - step_number
+      - detailed_test_step
+      - step_owner
+      - application_isv
+      - test_data
+      - expected_result
+    execution_roles:
+      - actual_result
+      - status
+      - defect_id
+      - comments
+    wrap_roles:
+      - test_case_description
+      - preconditions
+      - step_number
+      - detailed_test_step
+      - step_owner
+      - application_isv
+      - expected_result
+      - test_data
+      - comments
+  isv_lookup:
+    order:
+      - ISV / Integration Apps
+      - Typical Business Owner
+    roles:
+      application: ISV / Integration Apps
+      typical_owner: Typical Business Owner
+  ado_import:
+    order:
+      - ID
+      - Work Item Type
+      - Title
+      - Test Step
+      - Step Action
+      - Step Expected
+      - Area Path
+      - Assigned To
+      - State
+      - PreTest Setup
+      - Description
+    roles:
+      ado_id: ID
+      work_item_type: Work Item Type
+      title: Title
+      test_step: Test Step
+      step_action: Step Action
+      step_expected: Step Expected
+      area_path: Area Path
+      assigned_to: Assigned To
+      state: State
+      pretest_setup: PreTest Setup
+      description: Description
+    header_roles:
+      - ado_id
+      - work_item_type
+      - title
+      - area_path
+      - assigned_to
+      - state
+      - pretest_setup
+      - description
+    step_roles:
+      - test_step
+      - step_action
+      - step_expected
+  story_classification:
+    order:
+      - User Story ID
+      - Story Title
+      - Story Type
+      - Coverage Summary
+      - Success Criteria
+    roles:
+      user_story_id: User Story ID
+      story_title: Story Title
+      story_type: Story Type
+      coverage_summary: Coverage Summary
+      success_criteria: Success Criteria
+  requirement_gaps:
+    order:
+      - Gap ID
+      - Category
+      - Description
+      - Impact
+      - Information Required
+      - Status
+      - User Story ID
+      - Path
+    roles:
+      gap_id: Gap ID
+      category: Category
+      description: Description
+      impact: Impact
+      information_required: Information Required
+      status: Status
+      user_story_id: User Story ID
+      path_type: Path
+  scope_clarifications:
+    order:
+      - Gap ID
+      - User Story ID
+      - Question
+    roles:
+      gap_id: Gap ID
+      user_story_id: User Story ID
+      question: Question
+  coverage_matrix:
+    order:
+      - User Story ID
+      - Story Title
+      - Story Type
+      - Happy
+      - Conditional
+      - Negative
+      - Edge
+      - Integration
+    roles:
+      user_story_id: User Story ID
+      story_title: Story Title
+      story_type: Story Type
+      happy: Happy
+      conditional: Conditional
+      negative: Negative
+      edge: Edge
+      integration: Integration
+
+row_grain:
+  register: one_row_per_step
+  rule: >
+    Repeat case-level fields on every step row of that Test Case ID.
+    Case-level values MUST be identical across steps of the same Test Case ID.
+    Step # is TS01..TSn with no gaps inside a case. User Story ID may be blank.
+    Test Case Description is the same paragraph on every step of that case.
+
+# ---------------------------------------------------------------------------
+# IDs, types, enums
+# ---------------------------------------------------------------------------
+id_patterns:
+  scenario_id:
+    type: integer
+    start: 1
+  test_case_id:
+    pattern: "TC{scenario:02d}-{polarity}{seq:02d}"
+    polarity:
+      positive: P
+      exception: N
+    seq_start: 1
+    regex: '^TC(\d{2})-([PN])(\d{2})$'
+    rule: >
+      Legacy register id for previously generated TS workbooks. Generation does
+      not write this id. The public title uses ac_case.
+  ac_case:
+    criterion: "AC{n}"
+    case_token: "AC{n}.{k}"
+    title: "Verify {outcome}"
+    trace: "{story_key} AC{n}.{k}"
+    story_key: >
+      The source User Story id when it is present. Otherwise S{scenario:02d}.
+    regex: '^Verify .+'
+    rule: >
+      AC{n} is the nth acceptance criterion on that story. AC{n}.{k} is one
+      test case for one stated branch of that criterion. k starts at 1. The
+      ADO ID column stays blank. Title is Verify {outcome} in business language
+      from that story's acceptance criteria or a stored clarification. The user
+      story id, ACn.k, and the words "story {id}" stay out of the title.
+      Description contains Trace: {story_key} AC{n}.{k}. A case tied to more
+      than one criterion lists every id. Title does not copy the
+      acceptance-criterion sentence. An agent writes the title. A Python
+      script does not compose it.
+
+test_types:
+  positive_default: Positive
+  alternate_default: Negative / Alternate
+  exception_default: Negative / Control
+  allowed:
+    - Positive
+    - Negative / Control
+    - Negative / Exception
+    - Negative / Compliance
+    - Negative / Commercial
+    - Negative / Alternate
+    - Negative / Integration
+  selection_rule: >
+    Use positive_default for the happy-path case. For the exception case, use a
+    more specific Negative / * value only when the user-story AC or description
+    names that class (constraint, compliance, commercial, alternate path,
+    integration). Otherwise use exception_default. Do not invent a class.
+
+priority:
+  allowed: [Critical, High, Medium]
+  default: High
+  rule: >
+    Populate from the user story only when severity is explicit. Otherwise use
+    default. Do not infer Critical from unstated business importance.
+
+status_field:
+  allowed:
+    - Not Run
+    - Pass
+    - Fail / Blocked
+  generation_default: Not Run
+  rule: Generation always writes generation_default. Agents must not mark Pass/Fail.
+
+execution_columns:
+  at_generation:
+    actual_result: empty
+    defect_id: empty
+    comments: empty
+    status: generation_default
+  playwright_gap:
+    source: playwright_gap
+    column: comments
+    rule: >
+      When a case has playwright_gap text, write that text in Comments on the
+      last step of the case only. Earlier steps leave Comments empty. Otherwise
+      Comments stays empty. Actual Result
+      and Defect ID stay empty. Status stays the generation default.
+  operator_updates_later:
+    - actual_result
+    - status
+    - defect_id
+    - comments
+
+# ---------------------------------------------------------------------------
+# Generation logic (from bootstrap Design Basis — rules, not sample rows)
+# ---------------------------------------------------------------------------
+generation:
+  case_model:
+    statement: >
+      One scenario per user story. A stated success, a stated condition, and a
+      stated validation failure are separate cases, including when one
+      acceptance criterion states more than one of them. Do not merge a story
+      into one end-to-end scenario. Do not invent a branch the story does not
+      state. An empty slot required by the story class is a requirement gap
+      with status BLOCKED. That gap is not a test case and does not stop the
+      workbook. Do not merge sibling stories.
+    per_criterion:
+      - path_type: Happy
+        test_type_key: positive_default
+        when: the criterion states the successful outcome
+      - path_type: Conditional
+        test_type_key: alternate_default
+        when: the criterion states a condition or rule-based branch
+      - path_type: Negative
+        test_type_key: exception_default
+        when: the criterion states what the system does on a validation failure, missing input, or invalid transition
+      - path_type: Edge
+        test_type_key: exception_default
+        when: the criterion states a boundary such as a limit, a duplicate, or an empty value, and what the system does
+    exception_if_no_evidence: >
+      A mandatory-field rule that does not say what the system does is not a
+      negative case. Record a requirement gap. missing_branch stays
+      non-blocking. The gap status BLOCKED means that validation was not written.
+  story_classification:
+    module: scripts/msd_story_classification.py
+    classes:
+      - OOB
+      - Configuration
+      - Customization
+      - Integration
+      - Security
+      - Workflow
+      - Report
+      - Conversion
+    depth:
+      OOB: [Happy]
+      Configuration: [Happy, Conditional, Negative, Edge]
+      Customization: [Happy, Conditional, Negative, Edge]
+      Workflow: [Happy, Conditional, Negative, Edge]
+      Security: [Happy, Conditional, Negative, Edge]
+      Integration: [Happy, Conditional, Negative, Edge, Integration]
+      Report: [Happy, Conditional, Negative, Edge]
+      Conversion: [Happy, Conditional, Negative, Edge]
+    unclassified_depth: stated
+    rules:
+      - The need sentence names access, permission, or ownership → Security.
+      - User Story Type Interface → Integration.
+      - User Story Type Configuration → Configuration.
+      - User Story Type Workflow → Workflow.
+      - User Story Type Report → Report. User Story Type Conversion → Conversion.
+      - User Story Type Customization/OOB plus an explicit standard or out-of-box statement → OOB.
+      - User Story Type Customization/OOB without that statement → Customization.
+      - Column and text do not support a class → no class and a gap Story type not identified. Plan only stated branches.
+    oob_rule: >
+      OOB coverage is the happy path plus validations the story states.
+      Do not add a negative, conditional, or edge case the story does not state,
+      and do not open a gap for that unstated slot.
+    integration_facts:
+      - source_system
+      - target_system
+      - trigger
+      - direction
+      - data_elements
+      - expected_response
+    integration_scenarios:
+      - Successful transfer
+      - Missing field validation
+      - Invalid field validation
+      - Error response handling
+      - Retry handling
+      - Duplicate record scenarios
+    integration_rule: >
+      Each integration fact is copied from the story or recorded as a gap.
+      An integration scenario is a case only when the story states that outcome.
+  requirement_gaps:
+    status: BLOCKED
+    blocks_workbook: false
+    categories:
+      - Missing Business Data
+      - Missing Integration Information
+      - Missing Security Details
+      - Missing Testability Information
+    fields:
+      - gap_id
+      - category
+      - description
+      - impact
+      - information_required
+      - status
+    rule: >
+      A gap is not an Azure DevOps test case. Status BLOCKED is the gap status.
+      Grounded cases are still written and can be approved. Uncited setup is a
+      gap. It does not withhold the workbook under precondition_uncited.
+  tester_input_clarification:
+    condition: uncited_term
+    blocking: true
+    when: after extract-stories and before any case row or workbook
+    statement: >
+      Open one blocking uncited_term row for each tester input the story
+      names and does not define. Scope is that story and criterion. The
+      question names the story id, the criterion text, the missing list or
+      rule, and why the tester needs it. An open row withholds the case rows
+      and the workbook. The agent that opens the row cannot answer or waive
+      it. An answer is the only text added to the step, and provenance cites
+      that row. A waive keeps the story sentence and does not invent the list.
+      An observable sentence is not enough when the tester input is unnamed.
+    ask_when:
+      - A subset is called mandatory or required, and the story lists candidates without saying which ones.
+      - An agreed list, agreed fields, status map, weight, eligibility rule, assignment rule, classification values, or pause-versus-stop rule is named and not stated.
+      - The criterion says the action is checked, blocked, or denied and does not say what the tester sees.
+    do_not_ask_when:
+      - That same story already states the list or the rule. A stated budget, timeframe, buyer, quantity, and purchase intent is that list. A stated Lost, Cannot Contact, No Longer Interested, and Canceled is that list.
+      - The missing item is a screen or button the story does not name.
+      - The gap is only a sitemap disagreement.
+    example: >
+      Of customer, location, contact, product, deal size, source, installed
+      base, budget, quantity, and timeline, which are mandatory before
+      qualification, and what does the tester see when one is empty?
+    not_this:
+      - test_data_silent stays non-blocking for a value the step can leave blank.
+      - missing_exception_evidence stays non-blocking when the story never mentions a failure path.
+  acceptance_criteria_coverage:
+    statement: >
+      Each stated acceptance criterion has at least one case. The case
+      description quotes that criterion and contains Trace: {story_key} AC{n}.{k}.
+      A case tied to more than one criterion lists every id. The title starts
+      with Verify and does not copy the criterion sentence.
+      A cited criterion missing from the description fails validation. A stated
+      criterion with no case fails validation when meta.acceptance_criteria
+      lists it. A story with no acceptance criteria is non-blocking ac_uncovered.
+      Do not invent criteria.
+    uncovered_condition: ac_uncovered
+    uncovered_blocking: false
+  precondition_step_coherence:
+    statement: >
+      PreTest Setup uses four headings: Environment, Feature enablement and
+      dependencies, Test Data, and Security Roles. The primary sign-in stays
+      in Environment. A later step may sign in as a different cited role.
+      Repeating the same sign-in fails validation. Navigation that is the
+      action under test stays a step. Entity state the description updates
+      must be established from the story. Uncited setup is a requirement gap
+      and does not withhold the workbook.
+    headings:
+      - "Environment:"
+      - "Feature enablement and dependencies:"
+      - "Test Data:"
+      - "Security Roles:"
+    absent_sentence: "Not stated in the source."
+    session_phrases:
+      - "log in"
+      - "logged in"
+      - "sign in"
+      - "signed in"
+      - "sales hub access"
+      - "open sales hub"
+    rules:
+      - A step action that repeats a session phrase already in PreTest Setup fails validation, except a sign-in as a role that PreTest Setup does not already name.
+      - If the description updates, approves, or changes status on an entity, PreTest Setup must state that entity exists in the required state.
+      - Align Givens from the user-story acceptance criteria with PreTest Setup before numbering steps.
+    aligner_subagent: msd-test-case-precondition-aligner
+  ownership:
+    statement: Swimlane role; application ownership aligned to the ISV lookup sheet.
+    step_owner_source:
+      - actor named in the step or AC
+      - else role parsed from the user-story description (As a <role>)
+      - else last non-empty Area Path segment from the source row
+      - else blank (do not invent an organization name)
+  steps:
+    min_per_case: 1
+    numbering: integer
+    pattern: '^[1-9][0-9]*$'
+    numbering_rule: >
+      Test Step is 1, 2, 3 inside the case with no gaps. The case header row
+      leaves Test Step blank. A TS, PS, or BS label does not pass.
+    test_case_description: >
+      Header-row Description. Quote each covered criterion and list
+      Trace: {story_key} AC{n}.{k} for every criterion that case covers.
+      A case the story ties to more than one criterion lists every id.
+      Integration cases also list each cited integration fact. A missing fact
+      is a gap, not a guessed value.
+    step_action: >
+      One human action a tester who does not know CRM can perform. When the
+      cited entity is in the application's sitemap skill, name the hub, the
+      sitemap item, the search, and the command the skill records. Use a
+      control the story names when the sitemap does not record it. Do not
+      invent a control. A missing command is a requirement gap. Do not restate
+      the requirement as the only step. Do not write a TS label. Step Action
+      and Step Expected are written from that story by the extractor agent.
+      A sentence that only substitutes an id and a criterion number is not a
+      step. A Python script does not compose step text. Name the hub, the
+      sitemap item, the view, the search, and the recorded command, then the
+      Test Data field. Tell the tester to use the value in Test Data for that
+      field. Do not copy a tester value into Step Action or Step Expected.
+      When two records share a field, use the qualified Test Data label.
+      A story outcome the criterion states, such as a stage name or a role
+      list, stays in Step Expected.
+    navigation_verbs:
+      - open
+      - navigate
+      - search
+      - select
+      - save
+      - click
+      - sign in
+    step_expected: >
+      What the tester should see after that action. Use the story's words
+      for the business outcome. Name the Test Data field. Do not copy the
+      tester value. Use a sitemap-recorded heading or column only when the
+      step opens a list or form the skill documents.
+    expected_result: Observable outcome of that story action. Use the story's words. Do not substitute a vague label for the outcome.
+    test_data: >
+      Under Test Data, list only fields the form cannot save or continue
+      without, and records this case states must already exist. A required
+      field is one the sitemap skill or a supplied dictionary marks required.
+      Omit optional fields. When the story states the field and the value,
+      write Field = value. When the field is required and the story states
+      no value, write a workshop tester value on that field label and say
+      the value is tester data, not a story fact. Do not treat that value
+      as a business rule. Include a record this case says must be present,
+      with only its required fields. When two records share a field, qualify
+      the label so a step can name one row. Do not write Field = value not
+      stated for a required field. A missing required control stays a
+      requirement gap.
+    deny_generic_placeholders:
+      ref: .cursor/templates/generic-step-denylist.md
+  playwright_ps:
+    skill: .cursor/skills/ps-step-improviser/SKILL.md
+    author: none
+    statement: >
+      This command does not spawn playwright-step-expander and does not write
+      TS rows. Functional Step Action and Step Expected are the case text.
+      /execute-test-steps-playwright still reads TS rows on a previously
+      generated register. The shapes below stay for that reader.
+    sentence_shapes:
+      - "Open <menu item>."
+      - "Read the browser title <title>."
+      - "Read the view selector <view>."
+      - "Read the view heading <view>."
+      - "Read the column headers <column>, <column>, and <column>."
+    fixed_assets_list:
+      open: "Open Fixed assets."
+      menu_id: AssetTable
+      browser_title: "Read the browser title Fixed assets."
+      view_selector: "Read the view selector Standard view."
+      column_headers: "Read the column headers Fixed asset number, Name, Fixed asset group, Type, Location, and Responsible."
+    accounts_list:
+      open: "Open Accounts."
+      view_heading: "Read the view heading All Accounts."
+      column_headers: "Read the column headers Account Name, Company, Account Number, Main Phone, Address 1: City, Primary Contact, Email (Primary Contact), and Status."
+    reject:
+      - >
+        A TS step that reads one page caption made by joining fields the source
+        stores separately. Reject "Read the page caption Fixed assets Standard view."
+    sources:
+      registry: playwright_execution.applications
+      per_entry:
+        - sitemap_skill
+        - settled_capture
+        - reference
+      splash_ignore: menu-fixed-assets-list.json
+  titles:
+    test_case_title: >
+      Verify {outcome}. The outcome is the branch result in business language
+      from that story's acceptance criteria or a stored clarification.
+      No "As a …" prefix. Do not copy the acceptance-criterion sentence.
+      The user story id, ACn.k, and the words "story {id}" stay out of the title.
+      The ADO ID column stays blank. The trace token is in Description as
+      Trace: {story_key} AC{n}.{k}. A case tied to more than one criterion lists
+      every id. An agent writes the title. A Python script does not compose it.
+    preconditions: >
+      PreTest Setup with the four headings. Environment holds the cited
+      application, hub access, and the primary sign-in. Feature enablement
+      and dependencies are written only when the story cites them. Test Data
+      lists cited characteristics. Security Roles lists the primary role from
+      "As a" and any secondary role the story names. Do not invent environment
+      state. Do not copy the import-template sample area path or assignee.
+  coverage_row:
+    id_list_separator: ", "
+    positive_case_id: >
+      Test Case IDs of the group's positive cases, joined by id_list_separator
+      (blank if none).
+    exception_case_id: >
+      Test Case IDs of the group's exception cases, joined by id_list_separator
+      (blank if none).
+    detailed_step_count: count of register rows for that Scenario ID
+    critical_step_count: count of those rows whose Priority equals Critical
+    primary_systems: unique Application / ISV tokens for that scenario, joined by composite_separator
+    coverage_focus: >
+      Name the acceptance criteria this case covers. Do not name a Feature
+      process or a canonical flow. Do not copy a coverage sentence from the
+      bootstrap execution-plan workbook. Story locators stay in the extraction
+      notes. There is no Source Flow column.
+  isv_lookup_rows:
+    source: unique Application / ISV tokens from the register (split on composite_separator)
+    typical_owner: majority Step Owner among steps that cite that token; else blank
+    do_not: copy bootstrap ISV product names that the user stories do not cite
+
+application_isv:
+  platform: Microsoft Dynamics
+  platform_aliases:
+    - Microsoft Dynamics
+    - Dynamics 365
+    - D365
+    - Dynamics
+  composite_separator: " / "
+  when_uncited:
+    leave_application_empty: true
+    open_dq:
+      condition: missing_application
+      blocking: true
+  rule: >
+    Emit only tokens this story's Title, Description, AC, Area Path, or
+    nearest Feature title cites. If a platform_aliases token is cited, emit
+    that cited token. Named integrations emit as written in the source.
+    Composite steps that span apps join tokens with composite_separator.
+    If this story cites no app and no alias, leave Application / ISV empty.
+    Create an Open DQ with condition missing_application and blocking true.
+    Ask the operator which application to use. Do not invent a platform name.
+    Do not copy bootstrap product catalogs.
+
+metrics:
+  coverage_block:
+    headers: [Coverage Metric, Value]
+    rows:
+      - label: User stories
+        formula: distinct_scenario_id
+      - label: Distinct test cases
+        formula: distinct_test_case_id
+      - label: Detailed test steps
+        formula: count_register_rows
+  execution_block:
+    headers: [Execution Metric, Step Count]
+    rows:
+      - label: Not Run
+        formula: count_status
+        status_value: Not Run
+      - label: Pass
+        formula: count_status
+        status_value: Pass
+      - label: Fail / Blocked
+        formula: count_status
+        status_value: Fail / Blocked
+  design_basis_block:
+    headers: [Design Basis]
+    rows:
+      - label: Case model
+        text_ref: generation.case_model.statement
+      - label: Ownership
+        text_ref: generation.ownership.statement
+      - label: Execution
+        text: Update Actual Result, Status, Defect ID and Comments in the test register
+
+required_fields:
+  register_step:
+    required_roles:
+      - scenario_id
+      - business_process
+      - test_case_id
+      - test_case_title
+      - test_type
+      - priority
+      - preconditions
+      - step_number
+      - detailed_test_step
+      - step_owner
+      - application_isv
+      - expected_result
+      - status
+    optional_roles:
+      - user_story_id
+      - test_case_description
+      - test_data
+      - actual_result
+      - defect_id
+      - comments
+  coverage_row:
+    required_roles:
+      - scenario_id
+      - business_process
+      - detailed_step_count
+  isv_lookup_row:
+    required_roles:
+      - application
+
+formatting_standards:
+  - Preserve exact header spelling and column order from columns.*.order.
+  - Apply workbook.styling via scripts/msd_test_case_xlsx_layout.py (fonts, fills, column widths, wraps).
+  - Do not add columns or sheets that this rulebook does not name.
+  - Do not copy bootstrap workbook cell values into generated output.
+  - RFC4180 if a working CSV of the register is written; public deliverable is xlsx.
+
+validation:
+  acceptance_coverage:
+    enabled: true
+    severity: critical
+    min_token_share: 0.6
+    min_token_length: 4
+    statement: >
+      A case fails when happy_path_criteria lists a criterion whose content
+      tokens are absent from that case's Description. An empty list is not a
+      failure. A stated criterion in meta.acceptance_criteria with no case fails.
+      A title that does not start with Verify fails. A description without the
+      AC{n}.{k} trace token fails. A title that copies the criterion sentence fails.
+      A single step that copies the criterion fails. A step that repeats a session
+      phrase already in PreTest Setup fails, except a sign-in as a new cited role.
+      An OOB negative, conditional, or edge case without branch_stated fails.
+      A business-depth story that omits a required slot and its gap fails.
+      A case marked secondary_only fails.
+    title_verbatim_share: 0.85
+    paraphrase_token_share: 0.85
+  precondition_coherence:
+    enabled: true
+    severity: critical
+    module: scripts/msd_test_case_coherence.py
+  distinct_cases:
+    enabled: true
+    severity: critical
+    module: scripts/msd_test_case_distinct.py
+    min_token_share: 0.6
+    min_token_length: 4
+    statement: >
+      Within one Scenario ID, fail when two cases share a normalized title or a
+      normalized expected-result sentence, when two cases cite the same
+      source_locator set, or when an exception case's expected results restate a
+      positive case's outcome. Shared entity words (quote, order, approval,
+      customer, and the entity_tokens list) do not by themselves fail the case.
+      The exception title is not part of that overlap. Tokens shorter than
+      min_token_length are ignored. A trailing ing, ed, es, s, or e is stripped
+      when at least four characters remain, so delete and deleted match.
+    entity_tokens:
+      - quote
+      - order
+      - approval
+      - customer
+      - account
+      - campaign
+      - lead
+      - contract
+      - invoice
+      - shipment
+      - partner
+      - product
+      - price
+      - discount
+      - credit
+    stopwords:
+      - a
+      - an
+      - the
+      - of
+      - to
+      - and
+      - or
+      - in
+      - on
+      - for
+      - with
+      - from
+      - that
+      - this
+      - is
+      - are
+      - be
+      - do
+      - does
+      - not
+      - when
+      - only
+      - into
+      - by
+      - as
+      - at
+      - it
+      - its
+      - than
+      - then
+  script: scripts/validate-msd-test-case-xlsx.py
+  writer_script: scripts/msd_test_case_xlsx.py
+  layout_module: scripts/msd_test_case_xlsx_layout.py
+  regression_tests: scripts/test_msd_test_case_xlsx_layout.py
+  distinct_regression: scripts/test_msd_test_case_distinct.py
+  rulebook_pointer: docs/intake/msd-test-case-rulebook.yaml
+  mandatory_flow: >
+    Agents must not hand-author the workbook. Persist case objects to JSON, then run
+    `python scripts/msd_test_case_xlsx.py write --json <rows.json> --out <out.xlsx>`,
+    then `python scripts/validate-msd-test-case-xlsx.py --xlsx <out.xlsx> --cases-json <rows.json>`.
+    Exit non-zero blocks Done.
+
+output_paths:
+  extraction_notes: "artifacts/intake/test_cases/<YYYY-MM-DD>-msd-test-case-extraction.md"
+  stories_json: "artifacts/intake/test_cases/<YYYY-MM-DD>-msd-source-stories.json"
+  case_rows_json: "artifacts/intake/test_cases/<YYYY-MM-DD>-msd-test-case-rows.json"
+  # <FeatureName> is the user_story_excel stem. Same stem rules as the user-story public workbook.
+  # A file named <date>_UserStory_<FeatureName>.xlsx keeps that FeatureName.
+  public_xlsx: "artifacts/intake/test_cases/<YYYY-MM-DD>_TestCases_<FeatureName>.xlsx"
+  validation_report: "artifacts/intake/test_cases/<YYYY-MM-DD>-msd-test-case-validation.json"
+  working_register_csv: "artifacts/intake/test_cases/<YYYY-MM-DD>-msd-test-cases-working.csv"
+  clarification_log: "artifacts/intake/test_cases/<YYYY-MM-DD>-msd-clarification-log.md"

@@ -1,0 +1,79 @@
+---
+description: Cursor AI Factory always-on governance
+alwaysApply: true
+---
+
+# Cursor AI Factory — Governance (always-on)
+
+Cursor loads this rule on every chat (`alwaysApply`). Same governance as root `.cursorrules`.
+
+This checkout is the HeartStream workshop intake factory. Catalog on disk: **orchestrator-agent** plus **4 primaries**. Specialists live in `.cursor/subagents/` and are not peer primaries.
+
+Do **not** assume a vendor, warehouse, optical, AS400, or HIPAA domain. This kit writes Excel, CSV, HTML, and JSON. It does not generate product code.
+
+Hard guarantees are enforced by `.cursor/hooks/`.
+
+---
+
+## 1. Prime directives
+
+1. **Provenance over invention.** Never invent business behavior, domain rules, UI copy, API fields, DDL columns, or error semantics. Cite a source or register `ASSUMPTION-<id>`. Uncited behavior is blocked from Ready.
+2. **Plan → Act → Validate → Refine** (build/quality) or **Plan → Act → Observe → Reflect** (intake/reverse). Max 3 is a ceiling: iteration 1 Validate/Observe pass → stop. Refine/Reflect only from findings. Escalate after iteration 3 with a documented gap.
+3. **Resolve before ask.** When a command artifact is supplied, load the command file, rulebook, and config first. Ask only about Open critical gaps or `TBD` bindings. Protocol: `.cursor/templates/plan-as-input-protocol.md`.
+4. **Least privilege.** Destructive or irreversible actions require a human gate. Secrets never enter code, logs, prompts, or artifacts.
+5. **Everything is an artifact.** Persist output to a versioned file with timestamp, iteration count, and validation summary. Write `artifacts/audit/<YYYY-MM-DD>-<agent>-<task>.md`. Only `harness-updater` writes `docs/harness/**`.
+6. **Traceability.** Source → story → SOW feature or catalog Feature → test case → evidence.
+
+## 2. Public commands
+
+These are the only slash commands in `.cursor/commands/`:
+
+```
+/generate-user-stories-from-transcript   → Excel + INVEST CSV
+/generate-test-cases-from-user-stories   → one test-case workbook per user story
+/evaluate-user-stories                   → comparison HTML
+/execute-test-steps-playwright           → run existing TS rows only, then ask whether to execute. Do not author steps. Do not run a BS or PS row
+```
+
+Operator map: `.cursor/PIPELINE.md`. Route any other slash command as absent: refuse and name one of the four.
+
+## 3. Orchestration
+
+- Route slash commands through **orchestrator-agent** (`.cursor/agents/orchestrator-agent.md`) by **explicit name**. Do not rely on description-match auto-delegation across specialists.
+- Primaries on disk: `business-analyst-agent`, `work-item-mapping-agent`, `test-agent`, `user-story-evaluation-agent`. Spawn them from `.cursor/agents/*.md` via the Cursor **Task** tool by explicit name.
+- Spawn specialists from `.cursor/subagents/<name>.md` as the task spec. Specialists must not be selected as slash-command primaries.
+- Prefer a **Skill** (`.cursor/skills/`) for reusable procedure; a hook (`.cursor/hooks/`) for a hard invariant.
+- Subagent returns structured IO + confidence; parent rejects below-gate output (max 3).
+
+## 4. Model routing
+
+Use the operator's Cursor model picker. Do not hardcode a vendor model into product code or factory contracts.
+
+- Stronger / reasoning model — orchestrator, intake judgment, evaluation.
+- Default coding model — artifact generation.
+- Keep collectors and formatters mechanical — no invented metrics or fabricated coverage.
+
+## 5. Human gates (do not auto-proceed)
+
+- An open blocking DQ stops the public write. On `/generate-user-stories-from-transcript`, it also stops Act. User stories, issues, mappings, scorecards, and the workbook wait until every blocking row is answered or waived. An open `gxp_impact_decision` row does not stop or undo story extraction. It stops the working CSV, the scorecard, mapping, and the public Excel until that row is answered or waived.
+- Intake-safety exit 2 → stop. Exit 1 → stop until redaction or a dated waiver in `docs/harness/decisions.md`.
+- An existing public output path → stop and ask **new** vs **overwrite**.
+- `/evaluate-user-stories` stays **Draft — Pending Method Review** while `ASSUMPTION-USEVAL-001` is open.
+- `/execute-test-steps-playwright` requires one application flag from `playwright_execution.applications`. It stops and asks whether to execute that application's `TS` rows in the signed-in browser. Silence is not yes. Do not run a `BS` or `PS` row. Do not accept a Playwright steps markdown as the step source. After a yes it may write Status and Actual Result on the register as rule 07 describes. The Azure DevOps upload waits for `DQ-TC-EXEC-APPROVAL-001`.
+- Any `deny`/`ask` permission, secret access, or destructive op.
+- Agents cannot self-approve waivers.
+
+## 6. Imported always-on rules
+
+These `.mdc` files use `alwaysApply: true` (loaded with this file):
+
+- `.cursor/rules/00-global-governance.mdc`
+- `.cursor/rules/01-project-context.mdc`
+- `.cursor/rules/02-security-and-compliance.mdc`
+- `.cursor/rules/07-testing-and-quality.mdc`
+- `.cursor/rules/09-agent-orchestration.mdc`
+- `.cursor/rules/10-audit-trail.mdc`
+- `.cursor/rules/11-intake-planning-governance.mdc`
+- `.cursor/rules/22-behavior-provenance-and-anti-invention.mdc`
+- `.cursor/rules/30-production-fix-governance.mdc`
+- `.cursor/rules/32-catalog-only-work-item-mapping.mdc`

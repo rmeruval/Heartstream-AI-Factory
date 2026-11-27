@@ -1,0 +1,73 @@
+# Workshop prerequisite scope (runtime contract for /generate-user-stories-from-transcript)
+# Prerequisite document(s) define approved scope; transcript supplies requirements; MoM corroborates or is recorded as silent.
+
+schema_version: '1.0'
+rulebook_id: workshop-prerequisite-scope-v1
+status: Active
+provenance:
+  behavior_id: RB-PREREQ-001
+  statement: User stories from workshop transcripts must cite a transcript span, fit prerequisite scope, and record
+    whether the minutes corroborate or are silent, before ADO export.
+  confidence: explicit
+runtime_contract:
+  statement: Load this rulebook and the persisted knowledge-base JSON before transcript-story-extractor runs. Prerequisite
+    source files are bootstrap inputs only after intake-safety PASS; agents use the JSON + markdown summary at runtime.
+  knowledge_base_json: artifacts/intake/user_stories/<date>-workshop-prerequisite-knowledge-base.json
+  knowledge_base_md: artifacts/intake/user_stories/<date>-workshop-prerequisite-knowledge-base.md
+  prerequisite_analyzer: workshop-prerequisite-analyzer
+  skill: .cursor/skills/workshop-prerequisite-analysis/SKILL.md
+scope_policy:
+  behavior_id: RB-PREREQ-002
+  primary_source: prerequisite knowledge base defines in-scope objectives, modules, processes, terminology, and constraints
+  secondary_source: workshop transcript provides detailed implementable requirements
+  tertiary_source: Minutes of Meeting (MoM) document provides official minuted decisions, agenda topics, and action items for the same session
+  rule: Generate a User Story when (1) the transcript states one implementable need in a contiguous transcript_excerpt, (2) the need aligns with at least one in-scope objective or module, and (3) mom_support is corroborated or silent. Split a discussion that states two testable outcomes into two User Stories. corroborated means the minutes state the same need and the row carries mom_locator plus a mom_excerpt copied from the minutes. silent means the minutes do not mention the need; leave mom_locator and mom_excerpt empty and still set mom_source_path to the minutes that were searched. Do not emit a User Story from a minutes-only need, a prerequisite-only statement, or a SOW topic title. Reject topics that contradict prerequisite out-of-scope statements. An explicit MoM ↔ transcript disagreement is an Open DQ, not a User Story. Silence is not a disagreement. When the prerequisite or pre-read text lists process steps, the knowledge base must record those steps as in_scope_modules with source_path and source_locator. Restating only the SOW topic title is not enough.
+  out_of_scope_action: Do not emit a User Story; record in transcript-story-extraction.md under Out of scope / excluded
+    (prerequisite) with prerequisite and transcript locators.
+msd365_entity_policy:
+  behavior_id: RB-PREREQ-003
+  catalog_json: docs/intake/msd365-business-entity-catalog.json
+  rulebook_ref: docs/intake/msd365-business-entity-scope-rulebook.yaml
+  rule: Every User Story must map to exactly one catalog.entries row (domain, application, business_entity). Use only
+    business_entity names from catalog.business_entities when non-empty. Do not invent entities.
+assignment:
+  behavior_id: RB-PREREQ-004
+  location: artifacts/intake/user_stories/<date>-user-story-rows.json (per User Story; not ADO CSV columns)
+  fields:
+    prerequisite_refs: Non-empty array of scope IDs from knowledge_base.scope.in_scope_objectives or in_scope_modules
+      (e.g. OBJ-001, MOD-003)
+    transcript_locator: Timestamp, line, or speaker tag in the workshop transcript
+    transcript_source_path: Path to transcript file used for the story
+    transcript_excerpt: Contiguous quotation from the normalized transcript, at least 24 characters after whitespace collapse
+    transcript_excerpts: Optional extra contiguous quotations from the same normalized transcript that support the same story. Each span is checked the same way as transcript_excerpt. Do not merge a second implementable need into this array; author another User Story.
+    mom_support: corroborated or silent. conflict is not a User Story value
+    mom_locator: Required when mom_support is corroborated. Empty when silent
+    mom_source_path: Path to the MoM file (or normalized extract) that was searched
+    mom_excerpt: Contiguous quotation from the normalized MoM when mom_support is corroborated. Empty when silent
+    sow_refs: Non-empty array of SOW Workshop codes (for example WS-CE-03) for the topic pass that authored the story
+    msd365_domain: From msd365-business-entity-catalog.json
+    msd365_application: From catalog
+    msd365_business_entity: From catalog; empty string when catalog row has empty business entity
+traceability:
+  behavior_id: RB-PREREQ-005
+  extraction_md: artifacts/intake/user_stories/<date>-transcript-story-extraction.md must include traceability table linking prerequisite
+    ref, transcript locator, transcript excerpt, mom_support, mom locator, story title, sow_refs, and MSD365 triple
+sow_coverage:
+  behavior_id: RB-PREREQ-006
+  ledger_json: artifacts/intake/user_stories/<date>-sow-coverage-ledger.json
+  sow_json: runtime feature_bpm_path
+  rule: transcript-story-extractor runs one pass per row of the run Feature BPM file, in file order. Before authoring, the pass writes a candidate inventory of distinct implementable needs found for that topic. The ledger has one entry per coverage key. The key is the Workshop code, or the Annexure ID when the Workshop cell is empty. disposition stories lists story_titles and a candidates array. Each candidate is disposition story (with story_title) or unauthored (reason not_in_transcript, out_of_scope, conflict, no_implementable_requirement, or duplicate, plus source_locator and source_path). Every story title must appear on a story candidate. disposition excluded records exclusion_reason (not discussed, out of scope, conflict, or no implementable requirement), source_locator, and source_path. A missing ledger entry, a stories disposition without candidates, or a story whose words match a different feature topic more strongly than its sow_refs topic fails validation. A catalog with no topics stops the run and asks for the features. Do not skip this check and continue.
+validation:
+  workshop_scope_script: scripts/validate-user-story-workshop-scope.py
+  sow_coverage_script: scripts/validate-sow-coverage.py
+  business_entity_script: scripts/validate-user-story-business-entity-scope.py
+  compliance_subagent: workshop-scope-compliance-validator
+  mandatory_for: generate-user-stories-from-transcript
+  checks:
+  - Knowledge-base JSON exists and lists at least one in_scope_objectives or in_scope_modules entry
+  - When normalized prerequisite or pre-read text is passed with --prerequisite and that text lists process steps, in_scope_modules is non-empty and each module has id, statement, source_path, and source_locator
+  - Each User Story has non-empty prerequisite_refs with valid IDs
+  - Each User Story has non-empty transcript_locator, transcript_source_path, transcript_excerpt, mom_source_path, and mom_support (use validate-user-story-workshop-scope.py --require-mom --require-excerpts --transcript <normalized transcript> --mom <normalized MoM>)
+  - transcript_excerpt, and mom_excerpt when mom_support is corroborated, are spans of the normalized source text
+  - validate-sow-coverage.py --sow <feature_bpm_path> exits 0 against the coverage ledger and rows JSON
+  - MSD365 triple validates against catalog

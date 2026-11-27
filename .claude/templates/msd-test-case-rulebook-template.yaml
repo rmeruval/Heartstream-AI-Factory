@@ -1,0 +1,120 @@
+# Template for docs/intake/msd-test-case-rulebook.yaml (copy and fill on bootstrap only)
+# Bootstrap from an E2E test-execution workbook. Runtime loads the filled rulebook only.
+
+schema_version: "1.0"
+rulebook_id: "<msd-user-story-test-case-xlsx-vN>"
+status: Active
+platform: microsoft_dynamics
+
+provenance:
+  behavior_id: RB-MSDTC-001
+  statement: "<what this rulebook governs>"
+  source_path: "factory-setup"
+  source_locator: "<setup_xlsx filename — one-time only>"
+  confidence: explicit
+
+input:
+  source_rulebook: docs/intake/user-story-csv-rulebook.yaml
+  accepted_suffixes: [".xlsx", ".csv"]
+  required_bind_keys: [id, work_item_type, title]
+  field_bind:
+    id: ID
+    work_item_type: Work Item Type
+    title: Title
+    description: Description
+    acceptance_criteria: Acceptance Criteria
+    area_path: Area Path
+  field_bind_aliases:
+    title: [Title, Title 3, Title 2, Title 1]
+  title_resolution:
+    by_work_item_type:
+      User Story: [Title 3, Title, Title 2, Title 1]
+      Feature: [Title 2, Title, Title 1, Title 3]
+  grouping:
+    numbering_prefix_patterns: []
+
+workbook:
+  sheets:
+    coverage:
+      name: "<coverage sheet name from bootstrap>"
+    register:
+      name: "<step-register sheet name from bootstrap>"
+    isv_lookup:
+      name: "<lookup sheet name from bootstrap>"
+      visible: false
+  styling:
+    font_family: "Aptos Narrow"
+    body_font_size: 12
+    title_font_size: 18
+    title_row_height: 24
+    colors:
+      title_band: "16324F"
+      table_header: "2F75B5"
+      metrics_header: "2F75B5"
+      metrics_row: "EAF2F8"
+      design_basis_row: "F3F6F8"
+      on_dark: "FFFFFF"
+    sheets:
+      coverage:
+        subtitle_font_size: 12
+        table_header:
+          mode: plain
+        wrap_roles: []
+        column_widths_by_header: {}
+      register:
+        subtitle_font_size: 10
+        table_header:
+          mode: branded
+        column_widths_by_header: {}
+
+columns:
+  coverage:
+    order: []  # exact bootstrap coverage headers
+    roles: {}
+  register:
+    order: []  # exact bootstrap register headers
+    roles: {}
+    case_level_roles: []
+    step_level_roles: []
+    execution_roles: []
+  isv_lookup:
+    order: []
+    roles: {}
+
+id_patterns:
+  test_case_id:
+    pattern: "TC{scenario:02d}-{polarity}{seq:02d}"
+
+generation:
+  case_model:
+    statement: "One scenario per user story. One positive case covers that story's happy-path acceptance criteria. One exception case per constraint stated on that story. Do not merge sibling stories. Do not walk a canonical flow. Do not invent a failure path. A story with one cited action is valid."
+  acceptance_criteria_coverage:
+    statement: "Each happy-path acceptance criterion is a BS step or its expected result. A cited criterion with no step fails validation. A story with no acceptance criteria is non-blocking ac_uncovered."
+    uncovered_condition: ac_uncovered
+    uncovered_blocking: false
+  steps:
+    numbering: bs_then_ps
+    step_bands:
+      business:
+        prefix: BS
+        pattern: '^BS(\d{2})$'
+        required: true
+      playwright:
+        prefix: PS
+        pattern: '^PS(\d{2})$'
+        required: false
+      order: [BS, PS]
+    numbering_rule: "Step # is BS01..BSn then PS01..PSm inside the case. PS may be absent. No gaps inside a band. Every PS row follows every BS row."
+  precondition_step_coherence:
+    statement: "Preconditions must establish state before BS01. PS rows are not setup."
+
+validation:
+  precondition_coherence:
+    enabled: true
+    severity: critical
+  script: scripts/validate-msd-test-case-xlsx.py
+  rulebook_pointer: docs/intake/msd-test-case-rulebook.yaml
+
+output_paths:
+  # <FeatureName> is the user_story_excel stem. Same stem rules as the user-story public workbook.
+  public_xlsx: "artifacts/intake/test_cases/<YYYY-MM-DD>_TestCases_<FeatureName>.xlsx"
