@@ -69,8 +69,13 @@ Plan → Act → Validate → Refine (max 3). Iteration 1 validator PASS → sto
 2. `cursor_tc_requirement_layer.py prepare`. Stop while `generation-gate` exits 2 for a source contradiction or another row that withholds the workbook. An implied unsettled branch does not stop the other cases.
 3. After the operator answers, `mirror-resolutions`, then `generation-gate` must exit 0.
 4. msd-test-case-user-story-author (one case per stated branch; source text unchanged). The title is `{storyId}-AC{n} — Verify: {one outcome}`. Use `AC1/AC2` when one case covers two criteria, `DD` for a dictionary-only field, and `N/A` when the scenario is absent from this story's criteria. The outcome is one branch. A Python script does not compose the sentences.
+<<<<<<< HEAD
+5. msd-test-case-extractor (cases from those sources, with `traceability` on every case). Steps are `1`, `2`, `3`. Description contains `Test Case ID:` and `Requirement:`. A Python script does not compose that text. A story step that names a standard Dynamics 365 action is written as the matching recipe in `.claude/skills/d365-crm-oob-recipes/SKILL.md`, and the case adds an `OOB` traceability row for it.
+6. msd-test-case-precondition-aligner (preconditions vs Step 1). The first step is navigation only. Each later step is one sentence and one action.
+=======
 5. msd-test-case-extractor (cases from those sources, with `traceability` on every case). Steps are `1`, `2`, `3`. Description contains `Test Case ID:` and `Requirement:`. A Python script does not compose that text.
 6. msd-test-case-precondition-aligner (preconditions vs Step 1). The first step is navigation only. Each later step is one sentence and one action: one navigation click, one command, one lookup selection, or one field. Create, Add, Update, Modify, Configure, Maintain, Link, Associate, Capture, Enter Details, and Manage are written as that sequence.
+>>>>>>> 15ba1a333b9ae651e0253d661233a5ef1368b891
 7. Propose one pretest block per case in `artifacts/intake/test_cases/<date>-cursor-pretest-data.json`. Run `scripts/pretest_data_approval.py`. Exit 2 stops the workbook. Approve copies each block onto that case only. A replacement applies to every case. Waive leaves Test Data as `Not stated in the source.`
 8. Do not author `TS` or `PS` rows. Functional Step Action and Step Expected are the case text.
 9. msd-test-case-xlsx-writer + compliance validator (layout + precondition coherence) + `validate-traceability` + `attach-traceability` + `verify-immutable`.

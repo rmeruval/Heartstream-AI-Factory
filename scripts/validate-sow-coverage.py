@@ -15,6 +15,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+import sys as _sys  # noqa: E402
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+from tool_paths import asset  # noqa: E402
+
 SCRIPTS = ROOT / "scripts"
 if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
@@ -32,7 +36,7 @@ from sow_coverage import (  # noqa: E402
 
 
 def _affinity_thresholds() -> tuple[float, float]:
-    config_path = ROOT / ".cursor" / "config.yaml"
+    config_path = asset("config.yaml")
     margin = DEFAULT_AFFINITY_MARGIN
     minimum = DEFAULT_AFFINITY_MIN_OTHER
     if not config_path.is_file():

@@ -164,7 +164,7 @@ Commands below were visible on pages that loaded. Overflow (**More**) commands o
 
 | Menu | `mi` | Process class | Commands and fields that loaded |
 | --- | --- | --- | --- |
-| General journals | LedgerJournalTable | View, create, update, delete, validate, post, print | **Save**, **New**, **Delete**, **Lines**. **Show**: All, Not posted, Posted. **Show user-created only**. View **Standard view**. Header tabs **List**, **General**, **Setup**, **Blocking**, **Financial dimensions**, **History**, **Financial tags**. Columns: Journal batch number, Name, Description, Journal type, Posted, Posted on, Log, In use, In use by, Reversing entry, Reversing date, Modified by, Rejected by. **More**: **Open lines in Excel**, **Validate**, **Post**, **Approval** (disabled), **Inquiries**, **Print**, **Unlock** (disabled), **Options**. |
+| General journals | LedgerJournalTable | View, create, update, delete, validate, post, print | **Save**, **New**, **Delete**, **Lines**. **Show**: All, Not posted, Posted. **Show user-created only**. View **Standard view**. Header tabs **List**, **General**, **Setup**, **Blocking**, **Financial dimensions**, **History**, **Financial tags**. Columns: Journal batch number, Name, Description, Journal type, Posted, Posted on, Log, In use, In use by, Reversing entry, Reversing date, Modified by, Rejected by. **More**: **Open lines in Excel**, **Validate**, **Post**, **Approval** (disabled), **Inquiries**, **Print**, **Unlock** (disabled), **Options**. Action search **Validate** on empty **GenJrn** batch → infolog **Journal is OK.** (2026-11-16). |
 | Exchange rate types | ExchangeRateType | View, create, update, delete | **Edit**, **New**, **Delete**, **Exchange rates**. Columns: Exchange rate type, Name, Calendar. |
 | Currency exchange rates | ExchangeRate | View, create, update, delete | **Show list**, **Edit**, **New**, **Delete**, **Options**. Filter **Exchange rate type** (example value **Default**). Pair grid columns: From currency, To currency, Conversion factor. Detail pane heading **Add or remove exchange rates**; columns **Start date**, **Exchange rate**, **Exchange value**; commands **Add**, **Remove**. |
 | Voucher transactions | LedgerTransVoucher | Inquiry (ranges) | Opens **Inquiry** with **Range** / **Sorting** / **Joins**. Buttons **OK**, **Reset**, **Cancel**. Default ranges include fields **Journal number**, **Voucher**, **Date**, **Main account** on **General journal entry** / **Main account**. Page heading **Voucher transactions Standard view**. |
@@ -174,7 +174,7 @@ Commands below were visible on pages that loaded. Overflow (**More**) commands o
 | Trial balance | LedgerTrialBalanceListPage | Inquiry (parameters) | **From date**, **To date**, **Date interval**, **Financial dimension set**, **Posting layer**, **Calculate balances**. Columns **MainAccount**, **Name**, **Opening balance**, **Debit**, **Credit**, **Closing balance**. |
 | Foreign currency revaluation | LedgerExchAdj | History, run process | **Edit**, **Foreign currency revaluation** (run dialog — see pass 2 below); history columns **Process date**, **Legal entity**, **From date**, **To date**, **Date of rate**, **Main accounts to revalue**, **Currencies revalued**, **Selection query**, **Voucher**, **Reversal**, **Reviewed**, **Notes**. |
 | Accrual schemes | LedgerAccrualTable | View, create, update, delete | **Show list**, **Edit**, **New**, **Delete**, **Options**. Fields **Accrual identification**, **Debit**, **Credit**, **Accrual basis**, **Period frequency**. |
-| Allocation journals | LedgerJournalTable_Allocation | View, validate, post | **Save**, **Delete**, **More**; example name **AllocJrn**. **New** disabled when seen. |
+| Allocation journals | LedgerJournalTable_Allocation | View, validate, post, lines | **Save**, **Delete**, **More**; example name **AllocJrn**. **New** disabled when seen. **Lines** → **Journal voucher** (pass 2026-11-16; see § Opened 2026-11-16). |
 | Process allocation request | Action:LedgerAllocationRequest | Dialog (create allocation) | **Rule**, **As of date**, **Zero source**, **Proposal options**, **GL posting date**, **Reason code**, **Reason comment**, **OK**, **Cancel**. |
 | Legal entities | OMLegalEntities | View, create, update, delete | **Show list**, **Edit**, **New**, **Delete** (disabled on selected row). **Name**, **Company**; fast tabs **Addresses**, **Contact information**, **Bank account information**, **Tax registration**, **Tax information**. |
 | Sales tax codes | TaxTable | View, create, update, delete | **Show list**, **Edit**, **New**, **Delete**. **Sales tax code**, **Name**; fast tabs **General**, **Calculation**, **Report setup**. **Values** sub-page (pass 2). |
@@ -263,6 +263,28 @@ HSUS second pass for FNO.xlsx gap list only. Invalid `mi` URLs: dismiss **Close*
 ### Invoice journal — pass 2 note
 
 **Functions → Ledger accruals** on vendor invoice lines was not opened in pass 2 (action search interrupted by navigation). Pass 3 findings: § partial dialogs pass 3.
+## Opened 2026-11-16 (GL gap closure pass)
+
+Dedicated tab **6d30a6**, `cmp=HSUS`, locked during tour. Parallel factory browser tabs occasionally redirected **6d30a6** to Credit and collections pages between steps; navigation was repeated on **General ledger** targets only.
+
+### Closed this pass
+
+| Gap | HSUS path | What loaded |
+| --- | --- | --- |
+| Allocation journal lines | `LedgerJournalTable_Allocation` → batch **HSUS-000104** / **AllocJrn** → action search **Lines** | **Journal voucher** sub-page (`mi` stays `LedgerJournalTable_Allocation`). Caption **Journal voucher HSUS-000104 : AllocJrn**. Line tabs **Overview**, **General**, **History**. Line columns **Date**, **Voucher**, **Company**, **Account type**, **Account**, **Description**, **Debit**, **Credit**, **Currency**, **Exchange rate**, **Financial tags**. Line commands **Back**; **New**, **Delete**, **Voucher** disabled on posted-style lines; line **More**. Example voucher **HSUS-80000055** with ledger accounts on **601600**. **Budget check results** on line (example **Budget check not performed**). |
+| Validate on general journal batch | `LedgerJournalTable` → **HSUS-000055** / **GenJrn** (empty lines) → action search **Validate** | Infolog: **Operation completed** and **Journal is OK.** (no modal; message center). Action search also lists **Simulate posting Validate**. **Post** not run. |
+
+### Still open (documented in `mapping-gaps.xlsx`)
+
+Duplicate main account error, print journal nested flyout, reverse on posted batch, periodic retrieve into GenJrn, ledger accruals dialog, FC revaluation history reverse, posted transactions by journal menu/`mi`.
+
+### Dummy journals (HS-MAP-FNO-20261116)
+
+No **HS-MAP-FNO-20261116** batch was saved: **New** via action search did not stick before tab contention; validate used existing empty **HSUS-000055**. **Dummy deleted: 0.**
+
+### Allocation journals — lines subpage (`LedgerJournalTable_Allocation`)
+
+From **Allocation journals**, select **HSUS-000104** / **AllocJrn** → **Lines** (action search). Browser title **Journal voucher**; region **Journal voucher: HSUS-000104 : AllocJrn**. URL remains `mi=LedgerJournalTable_Allocation`.
 
 ## Opened 2026-11-13 (partial dialogs pass 3)
 

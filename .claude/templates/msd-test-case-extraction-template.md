@@ -30,9 +30,9 @@
 
 ## Story plan (user-story author)
 
-| Scenario ID | User story locator | Title | Acceptance criteria covered | Positive case | Exception case | Consultant traceability |
-|-------------|--------------------|-------|-----------------------------|---------------|----------------|-------------------------|
-| 1 | | | | | | |
+| Scenario ID | User story locator | Story class | Title | Acceptance criteria covered | Positive case | Gap IDs | Consultant traceability |
+|-------------|--------------------|-------------|-------|-----------------------------|---------------|---------|-------------------------|
+| 1 | | | | | | | |
 
 ## Scenarios
 
@@ -54,7 +54,7 @@
 
 ## Open DQ
 
-This table is a view of `artifacts/intake/test_cases/<YYYY-MM-DD>-msd-open-dq.json`. The JSON wins if the table disagrees. A non-blocking gap such as missing exception evidence stays a register row with `blocking: false`. Do not add a row here that is not in the register.
+This table is a view of `artifacts/intake/test_cases/<YYYY-MM-DD>-msd-open-dq.json`. The JSON wins if the table disagrees. A requirement gap stays on the rows JSON `gaps` array with status `BLOCKED` and `blocking: false`. Do not add a row here that is not in the register.
 
 | ID | Condition | Blocking | Status | Question or answer |
 |----|-----------|----------|--------|--------------------|

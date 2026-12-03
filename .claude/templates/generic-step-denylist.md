@@ -1,6 +1,6 @@
 # Generic step denylist
 
-Fail any TC whose **Steps** or **Expected Result** contain these phrases (substring match, case-insensitive). Shared by `automation-companion-author` / `test-case-generator` (must not emit) and `tc-step-quality-validator` (must fail).
+Fail any TC whose **Steps** or **Expected Result** contain these phrases (substring match, case-insensitive). `/generate-test-cases-from-user-stories` must not emit them. Shared by `automation-companion-author` / `test-case-generator` (must not emit) and `tc-step-quality-validator` (must fail).
 
 | Phrase | Why it fails |
 |--------|----------------|
@@ -16,6 +16,8 @@ Also fail when:
 
 - A Constraint **negative** lists a slash-separated code set instead of the one code owned by that BR.
 - Expected results name no observable UI text, HTTP status, field, or error code, **and** the TC is not Blocked.
-- Steps have fewer than **2** items with a concrete UI route, named action (button / submit), or API path.
+- A Step Action on the MSD workbook path collapses a standard Dynamics 365 action that an OOB recipe defines (for example "Create a call on the opportunity timeline", "Select Close as won"). The recipe's `triggers` in `.claude/skills/d365-crm-oob-recipes/recipes/*.yaml` are the pattern list, so this file does not keep a copy. `scripts/validate-msd-test-case-xlsx.py` enforces it through `generation.steps.oob_recipes`.
+
+There is no step-count floor on the MSD path. `CLAUDE.md` forbids failing a case for one. The earlier "fewer than 2 concrete steps" rule applied to the retired BR/API generators only and is removed.
 
 Allow a denylist phrase only if the **same TC** also contains BR-specific data that makes the phrase unnecessary — in practice, rewrite the step; do not keep the placeholder.

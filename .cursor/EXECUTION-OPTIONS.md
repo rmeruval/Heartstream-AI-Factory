@@ -1,6 +1,6 @@
 # Execution options
 
-This checkout runs the four commands in `.cursor/PIPELINE.md`. There is no product implement spine in `.cursor/commands/`. `/execute-test-steps-playwright` runs existing `PS` rows for one registered application, then asks before any browser run. A supplied steps markdown is not a step source.
+This checkout runs the four commands in `.cursor/PIPELINE.md`. There is no product implement spine in `.cursor/commands/`. `/execute-test-steps-playwright` runs integer `Test Step` rows on the public Test Cases sheet for one registered application, then asks before any browser run. A supplied steps markdown is not a step source.
 
 | Command | When |
 |---------|------|

@@ -1525,7 +1525,7 @@ def step_sentence_count(text: str) -> int:
     return sum(1 for part in parts if part.strip())
 
 
-_ENTRY_ACTION = re.compile(r"(?i)\b(?:enter|type)\b")
+_ENTRY_ACTION = re.compile(r"(?i)\benter\b|\btype\s+(?:in|into)\b|^\s*type\b")
 _NAV_OR_SAVE_ACTION = re.compile(r"(?i)\b(?:open|navigate|search|select|save|click|sign in)\b")
 
 
@@ -1590,6 +1590,34 @@ def _value_in_text(value: str, text: str) -> bool:
     if any(char.isspace() or char in "-./" for char in value):
         return value.lower() in text.lower()
     return re.search(rf"(?i)(?<!\w){re.escape(value)}(?!\w)", text) is not None
+
+
+def check_oob_expansion(case_id: str, steps: list[dict[str, Any]], rulebook: dict[str, Any]) -> list[str]:
+    """Fail a Step Action that still holds the collapsed sentence an OOB recipe replaces.
+
+    Recipes come from `generation.steps.oob_recipes.dir`. The check is off when that
+    key is absent or `enforce` is false. It never counts steps.
+    """
+    cfg = (((rulebook.get("generation") or {}).get("steps") or {}).get("oob_recipes") or {})
+    if not cfg or cfg.get("enforce") is False:
+        return []
+    import oob_recipes
+
+    where = cfg.get("dirs") or cfg.get("dir")
+    recipes = oob_recipes.load_recipes(where)
+    if not recipes:
+        # Fail closed. An empty or missing library would switch the check off without a word.
+        return [f"case {case_id}: OOB recipe library not found at {where}; enforcement cannot run"]
+    findings: list[str] = []
+    for step in steps:
+        action = _step_text(step, "step_action", "detailed_test_step")
+        recipe = oob_recipes.match_composite(action, recipes)
+        if recipe:
+            findings.append(
+                f"case {case_id}: Step Action {action!r} names the standard Dynamics 365 action "
+                f"{recipe.get('id')} ({recipe.get('title')}) and must be written as that recipe's steps"
+            )
+    return findings
 
 
 def check_authoring_contract(
@@ -1712,6 +1740,9 @@ def check_authoring_contract(
                         f"case {cid}: Step copies tester value {concrete!r} from Test Data field {label!r}"
                     )
                     critical += 1
+        for finding in check_oob_expansion(cid, steps, rulebook):
+            findings.append(finding)
+            critical += 1
         for step in steps:
             action = _step_text(step, "step_action", "detailed_test_step")
             if step_sentence_count(action) > 1:

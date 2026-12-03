@@ -21,7 +21,7 @@ The writer emits the single `Test Cases` sheet. Do not add a sheet the rulebook 
 
 `test_case_title` is `{storyId}-AC{n} — Verify: {one outcome}`. Use `AC1/AC2`, `DD`, or `N/A` when that prefix applies. An agent writes the title and the steps. A Python script does not compose them. When `description` already contains `Test Case ID:` and `Execution Status:`, the writer keeps it. Otherwise the writer builds Description from the story, the public id `TC-{storyId}-{nnn}`, Requirement, Priority, Overall Expected Result, and Execution Status. `pretest_setup` uses `1) Pretest Setup`, `2) Test Data`, and `3) Security Role`. Test Data lists only required fields and records the case says must exist. Steps use `step_action` and `step_expected`, name those Test Data fields, and do not copy tester values. The writer numbers them 1, 2, 3. A positive save case ends with a reopen step. `story_class` is the classification. `meta.acceptance_criteria` lists every stated criterion so a missing case fails validation. `gaps` holds requirement gaps. A gap is not a test case. An implied unsettled branch is a blocked shell in the case list. `branch_stated` is true only when the story states that branch.
 
-`traceability` is required on every case. The MSD writer ignores it. `scripts/cursor_tc_requirement_layer.py attach-traceability` writes it to the companion workbook. Source type is `US`, `AC`, `SDD`, `FDD`, `ADO`, `CQ`, or `BR`.
+`traceability` is required on every case. The MSD writer ignores it. `scripts/cursor_tc_requirement_layer.py attach-traceability` writes it to the companion workbook. Source type is `US`, `AC`, `SDD`, `FDD`, `ADO`, `CQ`, `BR`, or `OOB`.
 
 ```json
 {

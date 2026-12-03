@@ -1,6 +1,6 @@
 # BDD Test Case — {{CASE_ID}}
 
-> Expanded from Gherkin. Maps to acceptance criteria.
+> Not used by the four public commands.
 
 | Field | Value |
 |-------|-------|

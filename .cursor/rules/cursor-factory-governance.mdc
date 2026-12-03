@@ -22,7 +22,7 @@ Hard guarantees are enforced by `.cursor/hooks/`.
 3. **Resolve before ask.** When a command artifact is supplied, load the command file, rulebook, and config first. Ask only about Open critical gaps or `TBD` bindings. Protocol: `.cursor/templates/plan-as-input-protocol.md`.
 4. **Least privilege.** Destructive or irreversible actions require a human gate. Secrets never enter code, logs, prompts, or artifacts.
 5. **Everything is an artifact.** Persist output to a versioned file with timestamp, iteration count, and validation summary. Write `artifacts/audit/<YYYY-MM-DD>-<agent>-<task>.md`. Only `harness-updater` writes `docs/harness/**`.
-6. **Traceability.** Source → story → SOW feature or catalog Feature → test case → evidence.
+6. **Traceability.** Source → story → slide 2 Feature → test case → evidence.
 
 ## 2. Public commands
 
@@ -58,6 +58,9 @@ Use the operator's Cursor model picker. Do not hardcode a vendor model into prod
 - An open blocking DQ stops the public write. On `/generate-user-stories-from-transcript`, it also stops Act. User stories, issues, mappings, scorecards, and the workbook wait until every blocking row is answered or waived. An open `gxp_impact_decision` row does not stop or undo story extraction. It stops the working CSV, the scorecard, mapping, and the public Excel until that row is answered or waived.
 - Intake-safety exit 2 → stop. Exit 1 → stop until redaction or a dated waiver in `docs/harness/decisions.md`.
 - An existing public output path → stop and ask **new** vs **overwrite**.
+- The Feature catalog for `/generate-user-stories-from-transcript` is the slide 2 feature BPM file. A missing table is blocking `missing_catalog`. Do not fall back to `SOW.json`, `epic.json`, or `feature.json`.
+- `/generate-test-cases-from-user-stories` plans one scenario per user story and one case per stated branch. It reads requirement gaps before authoring and writes a traceability workbook beside the Test Cases sheet. A source contradiction stops the case JSON. An implied unsettled branch is a blocked shell. Do not group by Feature, match a canonical flow, or fail a case for a step floor. This command does not author `TS` or `PS` rows. `DQ-TC-LINK-001` opens only when a case has no User Story id. A missing parent Feature id does not block. Upload waits for `DQ-TC-APPROVAL-001` answered Approve or waived.
+- Public outputs: `artifacts/intake/user_stories/`, `artifacts/intake/test_cases/`, `artifacts/intake/execution_results/`.
 - `/evaluate-user-stories` stays **Draft — Pending Method Review** while `ASSUMPTION-USEVAL-001` is open.
 - `/execute-test-steps-playwright` requires one application flag from `playwright_execution.applications`. It stops and asks whether to execute that application's integer `Test Step` rows in the signed-in browser. `Application: Sales` matches `--CRM`. A blocked shell is not run. Silence is not yes. Do not search the Test Cases sheet for a `TS`, `BS`, or `PS` label. Do not accept a Playwright steps markdown as the step source. After a yes it writes the results workbook and does not add Status columns to the source sheet. The Azure DevOps upload waits for `DQ-TC-EXEC-APPROVAL-001`.
 - Any `deny`/`ask` permission, secret access, or destructive op.

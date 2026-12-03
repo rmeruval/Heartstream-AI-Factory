@@ -141,8 +141,8 @@ Workflow Metrics Summary
 Command: /generate-user-stories-from-transcript
 Model Used: not reported
 Start: 2026-11-12T08:57:17+00:00
-End: 2026-11-12T09:20:56+00:00
-Duration: 23m 39s
+End: 2026-12-03T14:55:47+00:00
+Duration: 509h 58m 30s
 
 Tokens
 - Prompt Tokens: not reported
@@ -150,15 +150,15 @@ Tokens
 - Total Tokens: not reported
 
 Clarification
-- Blocking questions raised: 12
-- Blocking questions answered: 0
+- Blocking questions raised: 2
+- Blocking questions answered: 1
 
 Human actions
 - Review actions: 0
-- Approval actions: 0
-- Total human interventions: 12
+- Approval actions: 1
+- Total human interventions: 2
 
-Workflow Status: BLOCKED
+Workflow Status: COMPLETE
 ```
 
 ## Next command

@@ -13,7 +13,7 @@ requirements-agent
 - Optional `artifacts/intake/user_stories/<date>-workshop-prerequisite-knowledge-base.json` — when supplied by parent, interpret facts using prerequisite terminology and scope boundaries (do not add requirements from prerequisites alone)
 
 ## Outputs
-- artifacts/intake/<date>-intake-notes.md (facts section)
+- artifacts/intake/user_stories/<date>-transcript-story-extraction.md (facts section)
 - Confidence: high | medium | low
 - Unresolved assumptions list
 

@@ -1,6 +1,6 @@
 # MSD test-case rows JSON (input to `msd_test_case_xlsx.py write`)
 
-> Agents produce this file; **never** hand-author the Excel. Keys under each case/step are **role names** from the rulebook (`columns.register.roles`). The writer maps roles → header labels.
+> Agents produce this file; **never** hand-author the Excel. The writer maps these keys onto the `Test Cases` sheet. The ADO `ID` column stays blank.
 
 ## Path
 
@@ -17,9 +17,11 @@ python scripts/validate-msd-test-case-xlsx.py --xlsx artifacts/intake/test_cases
 
 ## Shape
 
-The writer emits the single `Test Cases` sheet. Do not include extra sheets here.
+The writer emits the single `Test Cases` sheet. Do not add a sheet the rulebook does not name.
 
-`step_number` is `1`, `2`, `3`. This command does not author `BS`, `PS`, or `TS` rows. `test_case_title` is `{storyId}-AC{n} — Verify: {one outcome}`.
+`test_case_title` is `{storyId}-AC{n} — Verify: {one outcome}`. Use `AC1/AC2`, `DD`, or `N/A` when that prefix applies. An agent writes the title and the steps. A Python script does not compose them. When `description` already contains `Test Case ID:` and `Execution Status:`, the writer keeps it. Otherwise the writer builds Description from the story, the public id `TC-{storyId}-{nnn}`, Requirement, Priority, Overall Expected Result, and Execution Status. `pretest_setup` uses `1) Pretest Setup`, `2) Test Data`, and `3) Security Role`. Test Data lists only required fields and records the case says must exist. Steps use `step_action` and `step_expected`, name those Test Data fields, and do not copy tester values. The writer numbers them 1, 2, 3. A positive save case ends with a reopen step. `story_class` is the classification. `meta.acceptance_criteria` lists every stated criterion so a missing case fails validation. `gaps` holds requirement gaps. A gap is not a test case. An implied unsettled branch is a blocked shell in the case list. `branch_stated` is true only when the story states that branch.
+
+`traceability` is required on every case. The MSD writer ignores it. `scripts/cursor_tc_requirement_layer.py attach-traceability` writes it to the companion workbook. Source type is `US`, `AC`, `SDD`, `FDD`, `ADO`, `CQ`, `BR`, or `OOB`.
 
 ```json
 {
@@ -30,16 +32,33 @@ The writer emits the single `Test Cases` sheet. Do not include extra sheets here
   "cases": [
     {
       "scenario_id": 1,
+      "user_story_id": "<source story id or blank>",
       "business_process": "<this user story title>",
       "source_locator": "<story source_locator>",
       "source_story_title": "<this user story title>",
       "happy_path_criteria": ["<each happy-path acceptance criterion>"],
-      "test_case_id": "<from id_patterns.test_case_id>",
-      "test_case_title": "<short headline>",
+      "test_case_id": "<story key> AC1.1",
+      "test_case_title": "<story id>-AC1 — Verify: <one outcome>",
+      "story_class": "Configuration",
+      "branch_stated": true,
+      "path_type": "Happy",
+      "ac_ids": ["AC1"],
+      "ac_text": ["<criterion text>"],
+      "area_path": "<source story area path or blank>",
+      "pretest_setup": "<sign-in, hub access, and any record the criterion assumes>",
+      "description": "User Story: <id> — <title>\nAcceptance Criteria: AC1 <criterion text>\nPath: Happy\nTrace: <story key> AC1.1",
       "test_type": "<allowed test_types value>",
+      "test_case_description": "<business sentences joined with a space>",
       "priority": "<allowed priority value>",
       "preconditions": "<cited setup only>",
       "coverage_focus": "<acceptance criteria this case covers>",
+      "traceability": [
+        {
+          "source_type": "AC",
+          "source_reference": "<AC id from the requirement corpus>",
+          "related_business_rule": null
+        }
+      ],
       "provenance": {
         "behavior_id": "TC-<id>",
         "source_path": "<user-story excel>",
@@ -48,22 +67,23 @@ The writer emits the single `Test Cases` sheet. Do not include extra sheets here
       },
       "steps": [
         {
-          "step_number": "1",
-          "detailed_test_step": "<business handoff cited from AC/need>",
-          "step_owner": "<role from story or named actor>",
-          "application_isv": "<cited Dynamics/integration token(s)>",
-          "test_data": "<cited values or empty>",
-          "expected_result": "<observable outcome>"
-        },
-        {
-          "step_number": "2",
-          "detailed_test_step": "<next cited action>",
-          "step_owner": "<same cited role or blank>",
-          "application_isv": "<same cited token>",
-          "test_data": "<cited values or empty>",
-          "expected_result": "<what that action must show>"
+          "step_action": "On the left-hand list, under the cited area, click the list named in the story.",
+          "step_expected": "The list named in the story opens."
         }
       ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap_id": "GAP-<story key>-01",
+      "category": "Missing Business Data",
+      "description": "<what the story does not state>",
+      "impact": "cannot generate <path> case",
+      "information_required": "<question for the functional SME>",
+      "status": "BLOCKED",
+      "user_story_id": "<story key>",
+      "path_type": "Negative",
+      "question": "<same question>"
     }
   ]
 }

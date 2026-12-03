@@ -6,17 +6,6 @@ During `/generate-user-stories-from-transcript`, load the run's slide 2 feature 
 
 ## Must / Must NOT
 
-- Must: Load `artifacts/work-items/SOW.json` (path from `work_item_mapping.sow_json` in config).
-
-- Must: Run `scripts/map-user-stories-to-sow-features.py` (canonical for `feature_source: sow_json`).
-
-- Must: Leave User Story `ID` blank; place each matched story immediately under its SOW Feature row.
-
-- Must: Feature rows use Title 2 = `<Annexure ID minutes> - <topic>`, Description = topic, **blank ID**, Annexure ID1 = minutes. **Workshop** rows keep Annexure ID1 **empty**.
-
-- Must: Write exactly one workbook: `artifacts/intake/user_stories/<date>_UserStory_<FeatureName>.xlsx`.
-
-- Must NOT: Load or reference `epic.json` / `feature.json` for mapping; insert Epic rows; put catalog numeric IDs in Feature `ID`; modify story narrative fields; write INVEST into the Excel.
 
 
 - Must: Load `artifacts/intake/.pipeline/<date>-feature-bpm.json` (path from `work_item_mapping.feature_bpm` in config).

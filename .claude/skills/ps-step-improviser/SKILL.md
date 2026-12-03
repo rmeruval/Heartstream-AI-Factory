@@ -8,9 +8,9 @@ description: >-
   not write the workbook.
 ---
 
-# PS step improviser
+# TS step improviser
 
-`playwright-step-expander` is the only author of `PS` rows. This skill is the procedure it follows before it writes a confirm step for the application it already matched in `playwright_execution.applications`. It does not start a browser, does not write the workbook, and does not emit a `.spec.ts` or a selector.
+`playwright-step-expander` is the only author of `TS` rows. This skill is the procedure it follows before it writes a confirm step for the application it already matched in `playwright_execution.applications`. It does not start a browser, does not write the workbook, and does not emit a `.spec.ts` or a selector.
 
 Navigation to the hub, module, and sitemap stays in that entry's sitemap skill. This skill does not copy that path.
 
@@ -25,13 +25,13 @@ Optional keys on the entry:
 
 Current entries:
 
-- **FNO.** `settled_capture` is `artifacts/intake/.pipeline/fno-tour-pages/`. `reference` is `.claude/skills/fno-sitemap-map/fixed-assets-reference.md`, `.claude/skills/fno-sitemap-map/general-ledger-reference.md`, and `.claude/skills/fno-sitemap-map/accounts-payable-reference.md`. Sitemap skill is `.claude/skills/fno-sitemap-map/SKILL.md`.
+- **FNO.** `settled_capture` is `artifacts/intake/.pipeline/fno-tour-pages/`. `reference` is `.claude/skills/fno-sitemap-map/fixed-assets-reference.md`, `.claude/skills/fno-sitemap-map/general-ledger-reference.md`, `.claude/skills/fno-sitemap-map/accounts-payable-reference.md`, `.claude/skills/fno-sitemap-map/accounts-receivable-reference.md`, `.claude/skills/fno-sitemap-map/credit-and-collections-reference.md`, and `.claude/skills/fno-sitemap-map/project-management-and-accounting-reference.md`. Sitemap skill is `.claude/skills/fno-sitemap-map/SKILL.md`.
 - **CRM.** `settled_capture` is `artifacts/intake/.pipeline/crm-tour-pages/`. Use those files only when the directory exists. Sitemap skill is `.claude/skills/crm-sitemap-map/SKILL.md`. CRM has no reference table.
-- A later application is another registry key, a sitemap skill, and these optional keys when a tour has written them. An application with no registry row still gets zero `PS` steps. Do not add a host check here.
+- A later application is another registry key, a sitemap skill, and these optional keys when a tour has written them. An application with no registry row still gets zero `TS` steps. Do not add a host check here.
 
 ## Sources, in this order
 
-1. **Settled capture.** For the page being opened, read the JSON in that entry's `settled_capture` directory when the directory exists. Write one `PS` sentence per field the business step needs. Do not join neighboring lines of page text into one caption.
+1. **Settled capture.** For the page being opened, read the JSON in that entry's `settled_capture` directory when the directory exists. Write one `TS` sentence per field the description needs. Do not join neighboring lines of page text into one caption.
 2. **Sitemap skill.** Fields the entry's sitemap skill records are the controls. Use them when the settled capture is absent or does not store that field.
 3. **Reference table.** When the entry sets `reference`, resolve the menu id and the page name from that table. The step text does not contain a URL, a menu id, or a selector.
 4. **Case cell.** A control the source case cell already names.
@@ -88,4 +88,4 @@ Do not write `Read the browser title Accounts.` The CRM sitemap does not record 
 
 ## Reject
 
-Reject a `PS` step that reads one page caption made by joining fields the reference table, the sitemap, or the settled capture stores separately. Reject `Read the page caption Fixed assets Standard view.`
+Reject a `TS` step that reads one page caption made by joining fields the reference table, the sitemap, or the settled capture stores separately. Reject `Read the page caption Fixed assets Standard view.`

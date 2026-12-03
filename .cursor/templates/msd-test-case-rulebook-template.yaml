@@ -89,17 +89,16 @@ generation:
   case_model:
     statement: "One scenario per user story. One positive case covers that story's happy-path acceptance criteria. One exception case per constraint stated on that story. Do not merge sibling stories. Do not walk a canonical flow. Do not invent a failure path. A story with one cited action is valid."
   acceptance_criteria_coverage:
-    statement: "Each happy-path acceptance criterion is a sentence in Test Case Description. A cited criterion missing from that paragraph fails validation. A story with no acceptance criteria is non-blocking ac_uncovered. TS rows do not cover a criterion."
+    statement: "Each stated acceptance criterion has at least one case. A cited criterion missing from the case Description fails validation. A story with no acceptance criteria is non-blocking ac_uncovered."
     uncovered_condition: ac_uncovered
     uncovered_blocking: false
   steps:
-    numbering: ts_only
-    prefix: TS
-    pattern: '^TS(\d{2})$'
-    numbering_rule: "Step # is TS01..TSn inside the case. The prefix is the renamed Playwright band. No gaps. A PS or BS label does not pass."
-    test_case_description: "One paragraph per case. Join that case's business sentences in order with a single space. Do not prefix BS labels."
+    numbering: integer
+    pattern: '^[1-9][0-9]*$'
+    numbering_rule: "Test Step is 1, 2, 3 inside the case with no gaps. The case header row leaves Test Step blank. A TS, PS, or BS label does not pass."
+    test_case_description: "Header-row Description. User Story, Test Case ID, Requirement, Priority, Overall Expected Result, and Execution Status, separated by ' | '."
   precondition_step_coherence:
-    statement: "Preconditions must establish state named in Test Case Description. TS rows are not setup."
+    statement: "Preconditions must establish state before step 1 of the case. The primary sign-in stays in part 1."
 
 validation:
   precondition_coherence:

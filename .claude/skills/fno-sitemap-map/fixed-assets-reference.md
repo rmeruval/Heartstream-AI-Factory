@@ -1,4 +1,4 @@
-# Fixed assets — reference (HSUS, 2026-10-30, extended 2026-11-01)
+# Fixed assets — reference (HSUS, 2026-10-30, extended 2026-11-16)
 
 Source: module flyout text and page loads at `https://heartstreamworkshop.operations.dynamics.com/?cmp=HSUS`.
 
@@ -24,7 +24,10 @@ Groups (not pages): **Workspaces**, **Fixed assets**, **Journal entries**, **Bud
 | Fixed assets locations | AssetLocation | Fixed assets locations |
 | Fixed assets workflows | WorkflowConfigurationFixedAssets | Fixed assets workflows |
 | Fixed asset additions | AssetAddition | Fixed asset additions |
-| Data management | DataManagementWorkspace | Data management |
+| Data management | DM_DataManagementWorkspaceMenuItem | Data management |
+| Fixed asset budget journal | LedgerJournalTableAssetsBudget | Fixed asset budget journal |
+
+**2026-11-16 gap-closure pass:** Direct URL `mi=DataManagementWorkspace` returned *menu item does not exist* in HSUS; use dashboard **Data management** tile. **2026-11-17:** valid workspace `mi=DM_DataManagementWorkspaceMenuItem` via dashboard tile.
 
 Other Fixed assets leaves were enumerated in the module flyout on 2026-10-30; add `mi` and title rows here when each page is opened in a later pass (URL query `mi=` after navigation).
 
@@ -215,6 +218,34 @@ Dummy asset **ITEQ-000000010** (**ZZ EXPLORE DUMMY**, group **IT Equip**) and du
 | **Lines** on Fixed asset journal | Lines page for the journal batch. Columns include **Date**, **Voucher**, **Transaction type**, **Account**, **Book**, **Debit**, **Credit**, **Currency**, **Offset account type**, **Offset account**. Commands **New**, **Delete**, **Voucher**, **Financial dimensions**, **Post**, **Post in batch**. |
 | **Post** | No confirmation dialog on an empty postable set. Messages: **Operation canceled: Validating and posting journal** and **No vouchers in the journal can be posted or checked.** |
 | **Delete** on Fixed asset journal | Dialog: **Delete journal HSUS-000246 completely?** **Yes** / **No**. |
+## Opened 2026-11-16 (gap-closure pass, tab **e2426e**, HSUS)
+
+Dedicated locked tab; **Modules → Fixed assets** scope. Dummy asset **Name** **HS-MAP-FNO-20261116**, **Number** **ITEQ-000000012** (group **IT Equip**, location **HQ_1ST_FL**) was saved for transfer probe on the **not acquired** list (**AssetTableNotAcquiredListPage**), not on **AssetTable** acquired list.
+
+## Opened 2026-11-17 (FA dummy filter + delete, tab **4f68a6**, HSUS)
+
+| List | `mi` | Filter | Result |
+| --- | --- | --- | --- |
+| Fixed assets | AssetTable | **Show filters** → **Fixed asset number** **begins with** **ITEQ-000000012** → **Apply** | **No rows** (headers only) — same as prior pass |
+| Fixed assets not acquired | AssetTableNotAcquiredListPage | Same filter (+ default **Status** = Not yet acquired) | **No rows** after delete |
+
+Tour dummy **ITEQ-000000012** was located only on **Fixed assets not acquired**, opened via list row → **Edit** (form **ITEQ-000000012** / **HS-MAP-FNO-20261116**). **More** → **Delete** → dialog **Delete record?** → **Yes**. Post-delete list shows **ITEQ-000000010**, **ITEQ-000000011** only (workshop rows; not tour-tagged).
+
+| Area | `mi` | What loaded |
+| --- | --- | --- |
+| Fixed asset management | AssetWorkspace | Tab **Analytics - all companies** opened (Power BI / cross-company shell; no entity grid). Tiles on **My work** unchanged. |
+| Fixed assets | AssetTable | **New** / **Save** on dummy **HS-MAP-FNO-20261116**; **Transfer fixed assets** message for **Not yet acquired** book **SLLR** (no form). |
+| Fixed asset budget journal | LedgerJournalTableAssetsBudget | List **Show** = Not posted, rows 0. **Lines** not opened. |
+| Fixed assets parameters | AssetParameters | *(Prior passes)* Purchase orders fast tab documents PO acquisition settings; no separate flyout PO leaves. |
+
+## Partial tour block 2 — opened 2026-11-17 (HSUS, tab **4f68a6**)
+
+| Plan | Target | `mi` / entry | Recorded |
+| --- | --- | --- | --- |
+| F1 | Data management **Import** | Dashboard **Data management** → **Import** | Import page fields + **Selected entities** grid columns; commands **Import now**, **Add file** |
+| F2 | **Disposals** report body | `Output:AssetDisposal` | **Destination** **Screen** → viewer **Fixed asset disposals**; **Back**, **Export**, **Reload**, **Options**, **Refresh** |
+| F3 | **Roll forward** report body | `Output:AssetRollForward` | Params + **Format mapping** **Fixed asset roll forward**; OK → GER **AssetRollForward.xlsx** blob (pop-up toast in embedded browser) |
+| F4 | **Purchase orders** from FA | `AssetParameters` | **Purchase orders** fast tab switches (acquisition from Purchasing, PR/invoice posting, line-entry check); no PO flyout leaves |
 
 ## Workshop cross-reference
 

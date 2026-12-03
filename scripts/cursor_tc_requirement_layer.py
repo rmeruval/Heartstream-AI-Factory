@@ -27,9 +27,10 @@ if str(_SCRIPTS) not in sys.path:
 
 from msd_test_case_xlsx import acceptance_bullets  # noqa: E402
 import open_dq_register  # noqa: E402
+import oob_recipes  # noqa: E402
 
 COMMAND = "/generate-test-cases-from-user-stories"
-SOURCE_TYPES = ("US", "AC", "SDD", "FDD", "ADO", "CQ", "BR")
+SOURCE_TYPES = ("US", "AC", "SDD", "FDD", "ADO", "CQ", "BR", "OOB")
 IMMUTABLE_FIELDS = ("id", "title", "description", "acceptance_criteria")
 GAP_KINDS = (
     "missing_definition",
@@ -1107,6 +1108,7 @@ def _index(corpus: dict[str, Any], clarifications: list[dict[str, Any]], rules: 
     for item in rules:
         if item.get("rule_id"):
             index["BR"].add(str(item["rule_id"]))
+    index["OOB"] = oob_recipes.recipe_ids(oob_recipes.load_recipes())
     return index
 
 
@@ -1135,6 +1137,19 @@ def validate_traceability(
             errors.append(f"{case_id} has no traceability")
             continue
         case_refs: set[tuple[str, str]] = set()
+        step_actions = [
+            str(step.get("step_action") or step.get("detailed_test_step") or "")
+            for step in case.get("steps") or []
+            if isinstance(step, dict)
+        ]
+        cited_oob = {
+            str(row.get("source_reference") or "")
+            for row in rows
+            if isinstance(row, dict) and row.get("source_type") == "OOB"
+        }
+        for recipe in oob_recipes.expanded_recipes(step_actions, oob_recipes.load_recipes()):
+            if str(recipe.get("id")) not in cited_oob:
+                errors.append(f"{case_id} uses recipe {recipe.get('id')} without an OOB traceability row")
         for row in rows:
             if not isinstance(row, dict):
                 errors.append(f"{case_id} has a traceability row that is not an object")
@@ -1223,15 +1238,32 @@ def attach_traceability(cases: list[dict[str, Any]], out_path: Path) -> None:
     book = Workbook()
     sheet = book.active
     sheet.title = "Requirement Traceability"
-    sheet.append(["Test Case ID", "Test Case Title", "Source Type", "Source Reference", "Related Business Rule"])
+    sheet.append(
+        [
+            "Test Case ID",
+            "Test Case Title",
+            "Source Type",
+            "Source Reference",
+            "Related Business Rule",
+            "Test Steps",
+            "Source URL",
+            "Tenant Verified",
+        ]
+    )
+    recipes = oob_recipes.recipe_by_id(oob_recipes.load_recipes())
     for case in cases:
         rows = case.get("traceability") if isinstance(case.get("traceability"), list) else []
         if not rows:
-            sheet.append([case.get("test_case_id") or "", case.get("test_case_title") or "", "", "", ""])
+            sheet.append([case.get("test_case_id") or "", case.get("test_case_title") or "", "", "", "", "", "", ""])
             continue
         for row in rows:
             if not isinstance(row, dict):
                 continue
+            url = verified = ""
+            if row.get("source_type") == "OOB":
+                recipe = recipes.get(str(row.get("source_reference") or ""), {})
+                url = "; ".join(str((s or {}).get("url") or "") for s in recipe.get("sources") or [])
+                verified = "Yes" if recipe.get("tenant_verified") is True else "No (Microsoft Learn only)"
             sheet.append(
                 [
                     case.get("test_case_id") or "",
@@ -1239,6 +1271,9 @@ def attach_traceability(cases: list[dict[str, Any]], out_path: Path) -> None:
                     row.get("source_type") or "",
                     row.get("source_reference") or "",
                     row.get("related_business_rule") or "",
+                    row.get("steps") or "",
+                    url,
+                    verified,
                 ]
             )
     out_path.parent.mkdir(parents=True, exist_ok=True)

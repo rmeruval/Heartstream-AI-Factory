@@ -19,6 +19,10 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
+import sys as _sys  # noqa: E402
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+from tool_paths import asset  # noqa: E402
+
 DEFAULT_RULEBOOK = ROOT / "docs" / "intake" / "msd-test-case-rulebook.yaml"
 DEFAULT_SOURCE_RULEBOOK = ROOT / "docs" / "intake" / "user-story-csv-rulebook.yaml"
 
@@ -283,7 +287,7 @@ def cmd_write(args: argparse.Namespace) -> int:
         meta = payload.get("meta") or {}
     else:
         raise SystemExit("JSON root must be an object with cases[] or an array")
-    project = args.project or meta.get("project_label") or _load_config_project_name(ROOT / ".cursor" / "config.yaml")
+    project = args.project or meta.get("project_label") or _load_config_project_name(asset("config.yaml"))
     csv_path = Path(args.working_csv) if args.working_csv else None
     result = write_workbook(
         Path(args.out),

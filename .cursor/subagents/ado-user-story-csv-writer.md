@@ -8,8 +8,8 @@ business-analyst-agent (mode `transcript-ado-csv`)
 - Must: read `docs/intake/user-story-csv-rulebook.yaml` only for schema; build row dicts and persist `artifacts/intake/user_stories/<date>-user-story-rows.json` (preserve metadata keys on User Story rows: `prerequisite_refs`, `transcript_locator`, `transcript_source_path`, `transcript_excerpt`, `mom_support`, `mom_locator`, `mom_source_path`, `mom_excerpt`, `sow_refs`, `msd365_domain`, `msd365_application`, `msd365_business_entity`), then run `python scripts/ado_user_story_csv.py write --json <rows.json> --out artifacts/intake/user_stories/<date>-user-stories-working.csv` (never hand-write CSV text; working CSV is internal, not a public Excel).
 - Must: emit rows in `ado_export_layout.row_order` — Workshop, then User Stories, then Issue/Risk. Must NOT emit new Epic or Feature rows.
 - Must: put titles in the type-specific column (Workshop `Title 1`, User Story/Issue/Risk `Title 3`); Area Path optional on User Stories when the transcript assigns one; each AC bullet on its own line in the Acceptance Criteria cell; Issue/Risk use Risk/Impact/Mitigation in Description with empty AC.
-- Must: leave **Annexure ID1** empty on Workshop (and User Story) rows; SOW Feature rows get Annexure ID1 only in Phase 5 mapping.
-- Must: leave ID blank on User Stories (and never emit Epic/Feature rows in working CSV); SOW Feature rows are inserted in Phase 5 by **work-item-mapping-agent**. Quote fields per RFC4180.
+- Must: leave **Annexure ID1** empty on Workshop (and User Story) rows; Feature rows get Annexure ID1 only in Phase 5 mapping.
+- Must: leave ID blank on User Stories (and never emit Epic/Feature rows in working CSV); Feature rows are inserted in Phase 5 by **work-item-mapping-agent**. Quote fields per RFC4180.
 - Must NOT: add/remove/rename columns; emit new Epic or Feature rows; embed AC only in Description; read bootstrap setup CSV.
 
 ## Inputs

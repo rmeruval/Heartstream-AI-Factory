@@ -6,8 +6,12 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+import sys as _sys  # noqa: E402
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+from tool_paths import asset  # noqa: E402
+
 JSON_PATH = ROOT / "artifacts" / "intake" / "2026-10-30-fno-fixed-assets-process-map.json"
-MD_PATH = ROOT / ".cursor" / "skills" / "fno-sitemap-map" / "fixed-assets-process-map.md"
+MD_PATH = asset("skills/fno-sitemap-map/fixed-assets-process-map.md")
 
 
 def process_summary(p: dict) -> str:

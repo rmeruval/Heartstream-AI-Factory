@@ -20,7 +20,11 @@ from urllib.parse import urlparse
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_CONFIG = ROOT / ".cursor" / "config.yaml"
+import sys as _sys  # noqa: E402
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+from tool_paths import asset  # noqa: E402
+
+DEFAULT_CONFIG = asset("config.yaml")
 _RESERVED = {"--json", "--config", "--argument"}
 
 

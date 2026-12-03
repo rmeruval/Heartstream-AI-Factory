@@ -50,7 +50,6 @@ Write this section only in Act, after every blocking Open DQ is `answered` or `w
 
 ## SOW coverage ledger
 
-Write this section in Act, with the candidate backlog. One row per `SOW.json` Workshop code. Persist the same rows to `artifacts/intake/user_stories/<date>-sow-coverage-ledger.json`. Clarification does not write the ledger.
 Write this section in Act, with the candidate backlog. One row per slide 2 coverage key in `artifacts/intake/.pipeline/<date>-feature-bpm.json`. A Workshop code that appears once stays the key. A repeated Workshop code is keyed by Annexure ID. Persist the same rows to `artifacts/intake/user_stories/<date>-sow-coverage-ledger.json`. Clarification does not write the ledger. Do not load `artifacts/work-items/SOW.json`.
 
 | Workshop | Annexure ID | BPM | Disposition | Story titles or exclusion reason | Source locator | Source path |

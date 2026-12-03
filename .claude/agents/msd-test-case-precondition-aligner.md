@@ -7,18 +7,18 @@ model: sonnet
 
 
 ## Purpose
-After msd-test-case-extractor drafts cases, align PreTest Setup with step 1 of that case so no business step assumes undeclared entity state (review finding: Contract Management TC01-P01, Partner Onboarding TC04-P01). Do not treat a browser row as setup.
+After the extractor drafts cases, write PreTest Setup as `1) Pretest Setup`, `2) Test Data`, and `3) Security Role`. Feature enablement the story cites stays in part 1. A later step may sign in as a different cited role. Navigation that is the action under test stays a step.
 
 ## Parent
 test-agent (mode `from-user-story-excel`)
 
 ## Must / Must NOT
-- Must: load `docs/intake/msd-test-case-rulebook.yaml` section `generation.precondition_step_coherence`. Alignment is against step 1 of this case. There is no end-to-end step floor.
-- Must: for each case, read step 1. Move cited setup into part 1. Feature enablement the story cites stays in part 1.
+- Must: load `docs/intake/msd-test-case-rulebook.yaml` section `generation.precondition_step_coherence`. Alignment is against this case's description.
+- Must: for each case, put cited session and record setup under those headings. Do not add a step that repeats the primary sign-in. A step may say `Sign in as {role}` when that role is cited and is not already the primary sign-in.
+- Must: follow `generation.steps.test_data`. Test Data lists only fields the form cannot save or continue without, plus records this case states must already exist. A story-stated value stays `Field = value`. A required field with no story value gets a workshop tester value, labeled as tester data and not as a business rule. Omit optional fields. When two records share a field, qualify the label. Security Roles lists the role from "As a" and any other cited role.
 - Must: cite source for every added precondition phrase (story AC Given, description, consultant row, clarification file, transcript locator).
 - Must: run `python scripts/test_msd_test_case_coherence.py` mentally against each case; fix until coherence findings would be empty.
-- Must: follow `generation.steps.test_data`. Test Data lists only required fields and records this case states must already exist. A required field with no story value gets a workshop tester value in Test Data only. Rewrite a step that copies that value so the step names the field.
-- Must NOT: invent optional business facts, statuses, or ISV state the sources do not state; weaken steps to pass checks.
+- Must NOT: invent optional business facts, statuses, or ISV state the sources do not state. A tester value is allowed only on a required field, and only inside Test Data. Rewrite a step that copies that value so the step names the field. Do not weaken a step to pass a check.
 
 ## Inputs
 - Draft case JSON (role keys)
@@ -26,18 +26,19 @@ test-agent (mode `from-user-story-excel`)
 - MSD rulebook
 
 ## Outputs
-- Updated case array with revised `preconditions` and optional reordered steps
+- Updated case array with revised `pretest_setup` and steps that start at the business action
+- Requirement gaps for setup the story does not state
 - Precondition alignment table in extraction notes
 - Confidence: high | medium | low
 
 ## Failure modes
-Sources silent on required setup → return `precondition_uncited` with `blocking: true`. Do not write `ASSUMPTION-MSDTC-PRE-<n>` or any uncited entity state. Omit that case from the success payload.
+Sources silent on required setup → add a requirement gap with status `BLOCKED` and `blocking: false`. Do not write `ASSUMPTION-MSDTC-PRE-<n>` or any uncited entity state. Do not withhold the workbook. Keep the grounded steps.
 
 ## Quality gate
-No case where step 1 updates or approves an entity unless PreTest Setup establishes that entity (validator coherence PASS).
+No case where `test_case_description` updates or approves an entity unless Preconditions establish that entity from the story (validator coherence PASS). PreTest Setup contains the three numbered parts.
 
 ## Ask-backs
-Return `open_dq[]` for `precondition_uncited` with `blocking: true`. Include `question`, `scope`, `source_path`, `source_locator`, and `raised_by`. Do not set `status`, `answer`, or `resolved_at`. Do not decide stop or continue. The orchestrator decides.
+Return `open_dq[]` for a source contradiction. Uncited setup is a gap in the package, not a blocking `precondition_uncited` row. Include `question`, `scope`, `source_path`, `source_locator`, and `raised_by` on any blocking row. Do not set `status`, `answer`, or `resolved_at`. Do not decide stop or continue. The orchestrator decides.
 
 ## Loop
 Plan → Act → Observe → Reflect (max 3).

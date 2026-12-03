@@ -52,8 +52,12 @@ from evaluate_user_stories import (  # noqa: E402 — sibling script
 )
 
 ROOT = Path(__file__).resolve().parents[1]
+import sys as _sys  # noqa: E402
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+from tool_paths import asset  # noqa: E402
+
 DEFAULT_CONTRACT = (
-    ROOT / ".cursor" / "templates" / "user-story-source-analysis-contract.yaml"
+    asset("templates/user-story-source-analysis-contract.yaml")
 )
 TOKEN_RE = re.compile(r"[a-z0-9]+")
 CHUNK_LINES = 40

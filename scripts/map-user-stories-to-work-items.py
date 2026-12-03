@@ -28,6 +28,10 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
+import sys as _sys  # noqa: E402
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+from tool_paths import asset  # noqa: E402
+
 _SCRIPTS = Path(__file__).resolve().parent
 if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
@@ -766,7 +770,7 @@ def main() -> int:
     parser.add_argument("--work-items-dir", default="artifacts/work-items")
     parser.add_argument("--out-xlsx", required=True, help="Public deliverable: one Excel workbook")
     parser.add_argument("--log-json", required=True, help="Internal mapping log (not Excel)")
-    parser.add_argument("--config", default=str(ROOT / ".cursor" / "config.yaml"))
+    parser.add_argument("--config", default=str(asset("config.yaml")))
     parser.add_argument("--threshold", type=float, default=None)
     parser.add_argument("--margin", type=float, default=None)
     args = parser.parse_args()

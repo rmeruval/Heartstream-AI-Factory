@@ -48,7 +48,7 @@ Stop the public write when any of these is true:
 - Intake-safety exit 2, or exit 1 until redaction or a dated waiver (`intake_safety`).
 - A public output path already exists, until the operator chooses **new** or **overwrite** (`output_path_conflict`).
 
-Slice withhold, not a hard stop, for commands other than `/generate-user-stories-from-transcript`: ambiguous parent Feature, ambiguous grouping, missing application, minutes-versus-transcript conflict, clarification conflict, missing catalog, end-to-end steps below `min_steps_positive`, uncited precondition, uncited term, scope boundary, evaluation conflict. Unaffected internal rows may be written. The public workbook is not written. The command is not `COMPLETE`.
+Slice withhold, not a hard stop, for commands other than `/generate-user-stories-from-transcript`: ambiguous parent Feature, ambiguous grouping, missing application, minutes-versus-transcript conflict, clarification conflict, missing catalog, uncited precondition, uncited term, scope boundary, evaluation conflict. Unaffected internal rows may be written. The public workbook is not written. The command is not `COMPLETE`.
 
 On `/generate-user-stories-from-transcript`, those same conditions are not a slice withhold. Clarification writes them before Act. While any of them is `open`, Act does not start. No user-story rows, issues, scorecard, mapping, or workbook are written. The command is not `COMPLETE`.
 

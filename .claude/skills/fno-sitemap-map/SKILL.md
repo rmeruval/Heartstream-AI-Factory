@@ -21,11 +21,11 @@ On **2026-11-01** clicks on **New**, **Delete**, **Post**, **Create journal**, *
 ## Shared start
 
 1. Use the already signed-in session. Default company for this map: **HSUS** (header: **Current company is HSUS**).
-2. Expand the navigation pane (**Expand the navigation pane**) before opening **Modules** → **Fixed assets** or **Modules** → **General ledger**.
+2. Expand the navigation pane (**Expand the navigation pane**) before opening **Modules** → **Fixed assets**, **Modules** → **General ledger**, **Modules** → **Accounts payable**, **Modules** → **Accounts receivable**, **Modules** → **Cash and bank management**, or **Modules** → **Budgeting**.
 3. The module flyout shows **Expand all** / **Collapse all**. Select **Expand all** once, then click the menu item under its section. Record that step as `Click <menu item> under <section>.` The section is the location. Do not click the section header. Do not click **Collapse all**. Do not write `Open <section>, then <item>.`
 4. Global page search placeholder: **Search for a page**. Action pane in-page search: **Search for an action**.
 5. List pages use **Standard view** unless another view name is recorded. Grid filter control label: **Filter** with **Apply filter**.
-6. F&O URLs use `?cmp=<company>&mi=<MenuItemName>`. Only cite `mi` values listed in [fixed-assets-reference.md](fixed-assets-reference.md), [general-ledger-reference.md](general-ledger-reference.md), [accounts-payable-reference.md](accounts-payable-reference.md), or opened in this skill.
+6. F&O URLs use `?cmp=<company>&mi=<MenuItemName>`. Only cite `mi` values listed in [fixed-assets-reference.md](fixed-assets-reference.md), [general-ledger-reference.md](general-ledger-reference.md), [accounts-payable-reference.md](accounts-payable-reference.md), [accounts-receivable-reference.md](accounts-receivable-reference.md), [cash-and-bank-management-reference.md](cash-and-bank-management-reference.md), [budgeting-reference.md](budgeting-reference.md), [project-management-and-accounting-reference.md](project-management-and-accounting-reference.md), or opened in this skill.
 
 Workspaces also appear on the default dashboard under **Workspaces**; **Fixed asset management** is a dashboard tile (`mi=AssetWorkspace`).
 
@@ -389,6 +389,74 @@ FNO **Vendor Aging Report** maps to flyout **Inquiries and reports → Vendor ag
 ### Opened 2026-11-13 (Accounts payable pass 3)
 
 - **Vendor payment proposal** dialog (`Create payment proposal` + **Enter** on **VendPay** lines), invoice **Print journal** (`Invoice journal Print` + **Enter** on posted batch), **Settle transactions** / **Reverse** blocker reasoning — see [accounts-payable-reference.md](accounts-payable-reference.md) § partial dialogs pass 3.
+### Opened 2026-11-16 (Accounts payable gap-closure pass 4)
+
+- **New** vendor **Addresses** / **Contact information** fast tabs (`VendTable`); vendor payment **Print journal** via action search on `LedgerJournalTable5`; posted **APInvoice** line settle/reverse re-check — see [accounts-payable-reference.md](accounts-payable-reference.md) § gap-closure 2026-11-16.
+
+## Module: Accounts receivable — FNO.xlsx (pass 1, 2026-11-16)
+
+Observed from **Modules → Accounts receivable** flyout (**Expand all**) and **FNO.xlsx** sheet **Accounts Receivable** (TC001–TC017 and TC019; the sheet skips TC018). Full flyout inventory, `mi` map, FNO alignment, and gaps: [accounts-receivable-reference.md](accounts-receivable-reference.md).
+
+Path prefix: **Modules → Accounts receivable → …**
+
+### Verified leaves (FNO coverage)
+
+| Menu item | Verified `mi` | Page caption |
+| --- | --- | --- |
+| All customers | CustTable | Customers |
+| All sales orders | SalesTable | Sales order |
+| All free text invoices | CustFreeInvoice | Free text invoice |
+| Customer payment journal | LedgerJournalTable_CustPaym | Customer payment journal |
+| Free text invoice templates | CustInvoiceTemplate | Free text invoice templates |
+| Customer groups | CustGroup | Customer groups |
+| Customer reason codes | CustReasons | Customer reason codes |
+| Methods of payment | CustPaymMode | Methods of payment - customers |
+| Terms of payment | CustPaymTerm | Terms of payment |
+| Credit limit adjustments | CredManCreditLimitAdjTable | Credit limit adjustments |
+| Settle and post sales tax | Action:TaxReport | Dialog **Settle and post sales tax** |
+
+`mi=LedgerJournalTable6` is **Invoice register**. Do not cite it as the customer payment journal.
+
+FNO TC014 and TC015 name Accounts payable payment setup. HSUS Accounts receivable pages are `CustPaymMode` and `CustPaymTerm`. Vendor pages stay `VendPaymMode` and `PaymTerm`.
+
+### All customers (`CustTable`)
+
+- Menu: **Customers → All customers**.
+- Commands: **Edit**, **New**, **Delete**. **Search by** **Telephone** or **Email address**.
+- Columns: **Account**, **Name**, **Invoice account**, **Customer group**, **Currency**, **Telephone**, **Extension**, **Is merged**.
+- **New** opens **Create customer** (**Save**, **Save and open**, **Cancel**). Pass 1 used **Cancel**.
+
+### All free text invoices (`CustFreeInvoice`)
+
+- Menu: **Invoices → All free text invoices**.
+- Commands include **Edit**, **New**, **Delete**, **Post**, **Totals**, **Sales tax**, **New from template**, **Credit invoicing**.
+- **Post**, **Sales tax**, **Totals**, **Credit invoicing**, and **New from template** were not opened.
+
+### Customer payment journal (`LedgerJournalTable_CustPaym`)
+
+- Menu: **Payments → Customer payment journal**.
+- Batch commands include **Lines**, **Validate**, **Post**, **Enter customer payments**.
+- **Lines** and **Settle transactions** were not opened.
+
+### Opened 2026-11-16 (Accounts receivable pass 1)
+
+- Flyout **Expand all** captured. Eleven `mi` values verified. **Create customer** and **Create sales order** cancelled. **Settle and post sales tax** cancelled.
+- Customer hold field, free-text post path, payment **Lines**, and credit-limit **Lines** were still open after pass 1 — see [accounts-receivable-reference.md](accounts-receivable-reference.md).
+
+### Opened 2026-11-16 (Accounts receivable pass 2)
+
+- Customer **ACC-US-001**: **Confirmation, delivery and invoicing on hold** (**No**; list includes **All**). **Sales tax group** and **Tax exempt number** on **Invoice and delivery**. Value not changed.
+- Posted free text **HSUS-000001**: header, lines, financial dimensions (**BusinessUnit**, **CostCenter**, **Department**, **ItemGroup**, **Project**), **Posted sales tax** (`TaxTrans`), **Totals**, **Credit invoicing** (cancelled), **New from template** (closed). **Post** not clicked.
+- Customer payment **Lines** on **CustPay**. **Settle transactions** disabled on empty **HSUS-000273** and posted **HSUS-000004**.
+- Sales order **SO-000222**: **Sell**, **Pick and pack**, and **Invoice** command names. Commands not run.
+- Credit limit **Lines** on a temporary empty **HSUS-000001**, then that journal was deleted. **Post** not clicked.
+
+### Opened 2026-11-16 (Accounts receivable dummy CRUD)
+
+- Customer **C-000118 : ZZ EXPLORE DUMMY** created from **Create customer** (**Organization**, group **50**, **USD**, **Net30**). **Save** used the dialog **Save** button, not **Save and open**.
+- Hold on **C-000118** set to **All**. New free text invoice message: **Customer C-000118 is stopped for All.** Hold saved back to **No**.
+- With hold **No**, **New** free text invoice accepted **C-000118** (name **ZZ EXPLORE DUMMY**, due **12/16/2026**, **Net30**, accounting status **In process**). No stopped warning.
+- Line main account: **Show valid** had no **401100**. **Show all** listed **110110** **Bank Account - USD**. **Save** text: **Field 'Main account' must be filled in.** and **Record saved successfully**. **Post** was not completed. After the mapping write, the not-posted **C-000118** invoice and customer **C-000118** were each deleted (**Record deleted successfully**). Workshop posted invoices were left.
 
 ## General journals (list)
 
@@ -434,6 +502,123 @@ Opened leaves and commands: [general-ledger-reference.md](general-ledger-referen
 - Full-alignment pass (same day): verified `mi` and action panes for **Main accounts**, **Financial dimensions**, **Periodic journals**, **Trial balance**, **Foreign currency revaluation**, **Accrual schemes**, **Process allocation request** dialog, **Allocation journals**, plus cross-module **Legal entities**, **Sales tax codes**, **Invoice journal**.
 - Pass 2 (same day): **Dimension values**, **Sales tax code values**, FC revaluation **run dialog**, **Vendor invoice journal** lines on `LedgerJournalTable9`; see [general-ledger-reference.md](general-ledger-reference.md) § partial dialogs pass 2.
 - Pass 3 (same day): blocker **reasoning** for the five remaining GL gaps (Print flyout, posted **Reverse**, periodic retrieve, accruals placement GenJrn vs APInvoice, empty FC history, posted-by-journal `mi`/page search) — see [general-ledger-reference.md](general-ledger-reference.md) § partial dialogs pass 3. Dialog field capture / valid report `mi` still open where the table says so.
+- **2026-11-16 GL gap closure:** allocation **Lines** on **HSUS-000104**; **Validate** on empty **HSUS-000055** → **Journal is OK.** — see [general-ledger-reference.md](general-ledger-reference.md) § Opened 2026-11-16. Seven GL gaps remain in `artifacts/intake/mapping-gaps.xlsx`.
+
+---
+
+## Module: Cash and bank management — FNO.xlsx (pass 1, 2026-11-16)
+
+Observed from **Modules → Cash and bank management** flyout (**Expand all**) and **FNO.xlsx** sheet **Cash and Bank Management** (TC001–TC008). Full flyout inventory, `mi` map, FNO alignment, AR/AP cross-refs, and gaps: [cash-and-bank-management-reference.md](cash-and-bank-management-reference.md).
+
+Path prefix: **Modules → Cash and bank management → …**
+
+### Verified leaves (FNO coverage)
+
+| Menu item | Verified `mi` | Page caption |
+| --- | --- | --- |
+| Bank groups | BankGroup | Bank groups |
+| Bank accounts (list) | BankAccountTableListPage | Bank accounts |
+| Bank accounts (detail) | BankAccountTable | Bank accounts |
+
+FNO TC003, TC006 route to **Accounts receivable → Customer payment journal** (`LedgerJournalTable_CustPaym`). FNO TC004, TC007 route to **Accounts payable → Vendor payment journal** (`LedgerJournalTable5`). Do not cite Cash and bank `mi` for those payment journals.
+
+FNO TC005: **Bank accounts** (`BankAccountTableListPage`) → **Reconcile → Account reconciliation** opens **Bank statement** sub-workspace (same `mi`). Flyout **Bank statement reconciliation → Bank accounts** also loads `BankAccountTableListPage` (gap closure pass 3). `mi=BankReconciliation` → **Buffer for call of BankReconciliation is not specified.**
+
+### Bank groups (`BankGroup`)
+
+- Menu: **Setup → Bank groups**.
+- Commands: **Show list**, **Edit**, **New**.
+- Fields: **Bank groups**, **Routing number**, **Name**; fast tabs **Address**, **General** (**Currency**, **SWIFT code**, …), **Contact information**, **Reconciliation**.
+
+### Bank accounts (`BankAccountTableListPage` / `BankAccountTable`)
+
+- Menu: **Bank accounts → Bank accounts**.
+- Commands: **Edit**, **New**, **Delete**; **Reconcile** group **Account reconciliation**, **Reconciled transactions**, **Unreconciled transactions**.
+- Columns: **Bank account**, **Name**, **Bank groups**, **Routing number**, **Bank account number**, **Main account**, **Currency**, **CIN**.
+- **New** detail: **General** (**Bank account**, **Main account**, **Currency**, …), **Additional identification** (**SWIFT code**, **Company ID**, …). **Save** without **Main account** → **Field 'Main account' must be filled in.**
+
+### Opened 2026-11-16 (Cash and bank management gap closure pass 3)
+
+- Tab **cc89dc** (locked). Closed flyout **Bank statement reconciliation → Bank accounts** (`BankAccountTableListPage`); reconfirmed payment journal `mi` cross-refs; **`mi` delta +0** — see [cash-and-bank-management-reference.md](cash-and-bank-management-reference.md).
+
+### Opened 2026-11-16 (Cash and bank management pass 2)
+
+- Tab **972e0c**. **TC001** **General** **Currency**; **TC005** **Bank statement** reconciliation workspace; **TC008** validation. **`mi` delta +0** — see [cash-and-bank-management-reference.md](cash-and-bank-management-reference.md).
+
+### Opened 2026-11-16 (Cash and bank management pass 1)
+
+- Flyout **Expand all** captured (**102** leaf labels). Two `mi` pages verified. AR/AP payment paths cross-referenced only.
+
+---
+
+## Module: Budgeting — FNO.xlsx (pass 2, 2026-11-16)
+
+Observed from **Modules → Budgeting** flyout (**Expand all**) and **FNO.xlsx** sheet **Budgeting** (TC001–TC010). Full flyout inventory, `mi` map, FNO alignment, and gaps: [budgeting-reference.md](budgeting-reference.md).
+
+Path prefix: **Modules → Budgeting → …**
+
+### Verified leaves (FNO coverage)
+
+**Workspaces → Budget register entries** → `mi=BudgetTransactions` (flyout click; do not use `BudgetRegisterEntry`). Inquiry leaves **Actual vs. budget** (`BudgetBalancesActualsByFocus`), **Budget control statistics** (`BudgetControlStatisticsByDimension`), **Budget account entries** (`BudgetTransactionInquiry`), and **Draft budget register entries** (`BudgetTransactionDraft`) verified pass 3. Cross-module TC006 uses **General journals** (`LedgerJournalTable`); TC007 uses **All purchase orders** (`PurchTable`).
+
+### Opened 2026-11-16 (Budgeting pass 2)
+
+- Full flyout inventory (Workspaces, Inquiries, Periodic, Setup).
+- `BudgetTransactions` list; **New** / **Revert** / **Delete** on tour draft only. Inquiry **OK**, update-balances batch, and PO budget check not run.
+
+### Gap-closure pass 2026-11-16 (Budgeting mapping-gaps)
+
+- Tab **3a57a3**; `BudgetTransactions` list columns and draft **HSUS-000006** reconfirmed. Four **Budgeting** rows remain in `artifacts/intake/mapping-gaps.xlsx` (see [budgeting-reference.md](budgeting-reference.md) § Gap-closure pass 2026-11-16).
+
+---
+
+## Module: Project management and accounting — FNO.xlsx (pass 1–2, 2026-11-16)
+
+Observed from **Modules → Project management and accounting** flyout (**Expand all**) and **FNO.xlsx** sheet **Project Mgmt and Accounting** (TC001–TC014). Full flyout inventory, `mi` map, FNO alignment, and gaps: [project-management-and-accounting-reference.md](project-management-and-accounting-reference.md).
+
+Path prefix: **Modules → Project management and accounting → …**
+
+### Verified leaves (FNO coverage)
+
+| Menu item | Verified `mi` | Page caption |
+| --- | --- | --- |
+| Project quotations | SalesQuotationsListPage_Proj | Project quotations |
+| Project contracts | ProjProjectContractsListPage | Project contracts |
+| All projects | ProjTable | Projects |
+| Project invoice proposals | ProjInvoiceProposalListPage | Project invoice proposals |
+| Project groups | ProjGroup | Project groups |
+
+**Flyout leaf count (pass 2):** 227. Pass 4 verified **ProjGroup** and **ProjInvoiceProposalListPage**. **All project forecasts** and flyout **Journals → Hour/Expense/Item/Fee** `mi` values remain open. FNO journal post paths from a project (**Manage**) were not opened.
+
+### All projects (`ProjTable`)
+
+- Menu: **Projects → All projects**.
+- Browser title: **Projects**. Region **Projects:**.
+- Commands seen (pass 1): **Edit**, **New**, **Delete**, **Search for an action**; action-pane groups **Project**, **Plan**, **Manage**, **Control** (nested commands not expanded).
+- Quick-filter labels: **Project ID**, **Project name**, **Legal entity**, **Project contract ID**, **Project type**.
+
+### Opened 2026-11-16 (Project management and accounting pass 2)
+
+- Flyout **Expand all** on a dedicated locked tab; **227** leaf labels.
+- Flyout opens verified: **Project quotations**, **Project contracts**. No save, no journal post.
+- Remaining FNO leaves and project-level journals — see reference gap table.
+
+### Opened 2026-11-16 (Project management and accounting pass 3)
+
+- Locked HSUS tab; PMA flyout reopened; target leaf clicks for TC004–TC014 **not** completed — shared browser hijacked to other modules / wrong PMA setup page (`ProjValTableProjCategory`).
+- Verified `mi` count unchanged (**3**). TC verified-`mi` coverage **4/14**. See reference § pass 3.
+
+### Opened 2026-11-16 (Project management and accounting gap-closure)
+
+- Tab **d7aaf6** (dedicated HSUS). **Create quotation**, **New project contract** (funding message), **New project** slide-in (cancel). **HSUS-000011** **Manage → Expense** → `LedgerjournalTable7`. See [project-management-and-accounting-reference.md](project-management-and-accounting-reference.md) § gap-closure pass.
+
+### Opened 2026-11-16 (Project management and accounting pass 4)
+
+- **~8 min** idle before lock; tab `5a0467`. Flyout: **Project groups** (`ProjGroup`), **Project invoice proposals** (`ProjInvoiceProposalListPage`). **5** distinct verified `mi`; TC verified-`mi` **6/14**. Remaining journals/forecasts blocked when tab jumped to **Unposted timesheets**.
+
+### Opened 2026-11-16 (Project management and accounting pass 1)
+
+- **All projects** (`ProjTable`) list captured. Direct `mi=` URL probes failed; see reference.
 
 ---
 

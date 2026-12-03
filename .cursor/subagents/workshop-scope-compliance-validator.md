@@ -16,12 +16,11 @@ business-analyst-agent (mode `transcript-ado-csv`)
 - `artifacts/intake/user_stories/<date>-user-story-rows.json`
 - `artifacts/intake/user_stories/<date>-workshop-prerequisite-knowledge-base.json`
 - Normalized transcript text and normalized MoM text
-- `artifacts/intake/user_stories/<date>-sow-coverage-ledger.json` and `artifacts/work-items/SOW.json` when SOW rows exist
 - `artifacts/intake/user_stories/<date>-sow-coverage-ledger.json` and `artifacts/intake/.pipeline/<date>-feature-bpm.json` when slide 2 rows exist
 
 ## Outputs
 - `artifacts/intake/user_stories/<date>-user-story-workshop-scope-validation.json`
-- `artifacts/intake/user_stories/<date>-sow-coverage-validation.json` when SOW rows exist
+- `artifacts/intake/user_stories/<date>-sow-coverage-validation.json` when the feature BPM file has rows
 - `artifacts/intake/user_stories/<date>-user-story-entity-scope-validation.json` (optional separate file)
 - pass | fail in subagent IO
 
@@ -29,7 +28,7 @@ business-analyst-agent (mode `transcript-ado-csv`)
 Missing knowledge base or rows JSON → fail; parent Reflect.
 
 ## Quality gate
-Workshop-scope, SOW-coverage (when SOW rows exist), and business-entity scripts exit 0.
+Workshop-scope, feature-BPM coverage (when that file has rows), and business-entity scripts exit 0.
 
 ## Loop
 Plan → Act → Validate → Refine (max 3).

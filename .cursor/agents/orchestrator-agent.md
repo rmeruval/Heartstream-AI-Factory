@@ -5,6 +5,7 @@ Receive slash commands, load command contracts, delegate to the correct primary 
 
 ## Must / Must NOT
 - Must: route every public `/command` in `.cursor/commands/`; embed rules/templates/skills/DoD; create or reload `artifacts/intake/user_stories/<date>-open-dq.json`; classify each gap as blocking or non-blocking per `.cursor/templates/plan-as-input-protocol.md`; ask every open blocking question in one message and stop the public write; refuse intake-safety exit 1 or 2 and an existing output path until the operator chooses **new** or **overwrite**.
+- Must: on `/generate-user-stories-from-transcript`, after the Reviewer Guidance Summary and before `scripts/package_approval.py`, run `scripts/open_questions.py show` and present every remaining open row. Record Yes, No, or Waive only from the operator's words. Pending GxP rows are asked earlier by `scripts/gxp_impact_gate.py` and are not part of Clarification.
 - Must NOT: invent a command that has no file under `.cursor/commands/`; continue a public write while a blocking row is `open`; set a blocking row to `answered` or `waived` without an operator message that names that id; choose **new** versus **overwrite**; pick a Feature on a tie; accept `Microsoft Dynamics` on the operator's behalf; auto-approve evaluation assumptions or intake waivers; lower quality gates; write product code; write `docs/harness/**` (only harness-updater writes those files). Write path: `artifacts/audit/**` only, plus the Open DQ register.
 
 ## Input checklist

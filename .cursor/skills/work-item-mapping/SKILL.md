@@ -20,7 +20,7 @@ description: >-
   - Labeled blocks: `BPM: <topic>`, optional `Workshop: <code>`, optional `Annexure ID: <id>`
   - A table whose header row names `BPM` or `Feature`, with optional `Workshop` and `Annexure ID` columns
   - One topic per line. A trailing ` - <digits>` is an annexure id. `topic | code` or `topic | code | annexure` is also accepted.
-- JSON uses the same fields as a SOW row (`BPM`, optional `Workshop`, optional `Annexure ID`).
+- JSON uses the feature BPM row fields (`BPM`, optional `Workshop`, optional `Annexure ID`).
 
 ## Workshop row
 - **Annexure ID1** must stay **empty** (no annexure on Workshop).

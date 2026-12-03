@@ -38,7 +38,11 @@ except ImportError:  # pragma: no cover
     yaml = None  # type: ignore
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_METRICS = ROOT / ".cursor" / "templates" / "user-story-evaluation-metrics.yaml"
+import sys as _sys  # noqa: E402
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+from tool_paths import asset  # noqa: E402
+
+DEFAULT_METRICS = asset("templates/user-story-evaluation-metrics.yaml")
 DEFAULT_RULEBOOK = ROOT / "docs" / "intake" / "user-story-csv-rulebook.yaml"
 
 DESC_RE = re.compile(

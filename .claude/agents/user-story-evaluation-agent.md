@@ -50,7 +50,7 @@ Return `open_dq[]` to the orchestrator. Do not decide stop or continue. Do not i
 
 Blocking (`blocking: true`): a missing required path (`missing_required_input`); CSV headers that differ from the rulebook (`header_bind_mismatch`); disagreement on valid extra versus noise (`evaluation_conflict`). Leave the disputed metric unresolved. Do not average.
 
-Non-blocking (`blocking: false`): `ASSUMPTION-USEVAL-001` and `ASSUMPTION-USHTML-001` (`method_assumption`). The report stays Draft.
+Non-blocking (`blocking: false`): `ASSUMPTION-USEVAL-001` (`method_assumption`). The report stays Draft.
 
 ## Execution loop
 Plan → Act → Observe → Reflect (max 3). Iteration 1 Observe: `validate` exit 0 and HTML written → stop.

@@ -219,7 +219,34 @@ Pass 3 updates **Create payment proposal**, **Print journal** (invoice), and **R
 | TC001/010/011 vendor **New** detail | Address/contact/employees not toured |
 | TC013 duplicate vendor | Error dialog not triggered |
 | TC018 site/warehouse warning | **New** PO without site not attempted |
-| TC019 **Print** | Invoice **Print journal** dialog captured pass 3; payment journal print dialogs open |
+| TC019 **Print** | *(Closed pass 4)* — vendor payment **Print journal** via action search; see § gap-closure 2026-11-16. |
+| TC001/010/011 vendor **New** detail | *(Closed pass 4)* — **New** vendor form fast tabs toured; see § gap-closure 2026-11-16. |
+
+## Opened 2026-11-16 (gap-closure pass 4 — HSUS tab a38c95)
+
+Dedicated HSUS tab (`?cmp=HSUS`). Dummy **HS-MAP-FNO-20261116** not saved (vendor **New** discarded with **Escape** after mapping **V-000131** explore row).
+
+### Vendor **New** — address and contact (TC001, TC010, TC011)
+
+1. **Modules → Accounts payable → Vendors → All vendors** (`VendTable`) → **More** → **New**.
+2. **General** fast tab: **Vendor account** (readonly assigned, e.g. **V-000131**), **Type** (**Organization** / **Person**), **Name**, **Group**, **Number of employees**, **Language**, **Collaboration activation**.
+3. **Addresses** fast tab: **Add**, **Edit**, **Map**, **More options**; grid columns **Name or description**, **Address**, **Purpose**, **Primary**.
+4. **Contact information** fast tab: **Add**, **Remove**, **More**; grid columns **Description**, **Type**, **Contact number/address**, **Extension**, **Primary**, **Contact Type Icon**.
+5. Action pane (edit context): **On hold**, **Contacts**, **Bank accounts**, …
+6. **Save** without **Group** shows infolog **Field 'Group' must be filled in.**
+
+### Vendor payment journal **Print journal** (TC019 payment leg)
+
+1. **Payments → Vendor payment journal** (`LedgerJournalTable5`).
+2. **Search for an action** → **Vendor payment journal Print** → **Enter**.
+3. Dialog heading **Print journal**; **Parameters** → **Printout** switches **Specifications**, **Totals**, **Accrual schemes**; **Destination** → **Print destination** **Screen**, **Change**; **Records to include**, **Run in the background**; **OK**, **Cancel** (tour **Cancel** / **Escape** only).
+
+### Posted **APInvoice** reverse and settle (TC005, TC006 — still open)
+
+1. **Invoices → Invoice journal** (`LedgerJournalTable9`), **Show** = **Posted**; example **HSUS-000005** / **APInvoice**.
+2. **More** → **Lines** → **Vendor invoice journal**; posted line **HSUS-130000000**, **Account** **HSUS-000003**, **Credit** **1,000.00**.
+3. **Settle transactions** on line: **disabled** (posted voucher context).
+4. Action search **Reverse transaction** + **Enter** on lines: no reversal dialog captured.
 
 ---
 

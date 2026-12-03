@@ -850,6 +850,8 @@ Opportunity command overflow also includes **Copy opportunity**, **Recalculate**
 **Chat in Teams right here** is a tab on the opportunity. That pane was not opened.
 
 Service contract **HSSC/202610/0004**, form **Information**. Visible fields: Service Contract No., Contract Start Date, Contract End Date, Status. **Owner** is on the form and is hidden. No extension, renewal, or reminder control loaded.
+<<<<<<< HEAD
+=======
 
 ## Opened 2026-12-03
 
@@ -1089,3 +1091,4 @@ No Field Service app was published. Opening `msdyn_workorder` showed **Error** /
 **Bookable Resources**, view **Active Bookable Resources**. Status **Refresh related Bookable Resource and found 81 records.** Columns: **Name**, **Resource Type**. The loaded rows were **Resource Type** **Contact**, including **Abraham McCormick**, **Allison Dickson**, **Ashley Chinn**, **Bernadette Foley**, **Bob Kozak**, **Brady Hannon**, **Cheri Castaneda**, **Christal Robles**, **Christie Dawson**, **Clarence Desimone**, **Davis Flournoy**, **Dawn Phelps**, **Dianna Woodward**, **Dick Cowley**, **Edgar Dominquez**, **Efrain Schreiner**, **Eva Dawson**, **Faith Charles**, **Faith Ratliff**. Overflow: **Focused view**, **Show Chart**, **New**, **Delete**, **Refresh**, **Visualize this view**, **Email a Link**, **Flow**, **Run Report**, **Excel Templates**, **Export to Excel**, **Import from Excel**. **New** and **Delete** were not clicked.
 
 **Bookable Resource Bookings**, view **Active Bookable Resource Bookings**. **Rows: 0**. Columns: **Resource**, **Start Time**, **End Time**, **Duration**, **Booking Type**, **Booking Status**, **Created On**. **Show As** menu: **CC_Calendar_Name**, **Focused view**. The view was not switched.
+>>>>>>> 15ba1a333b9ae651e0253d661233a5ef1368b891
