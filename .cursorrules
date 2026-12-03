@@ -25,7 +25,7 @@ These are the only slash commands in `.cursor/commands/`:
 /generate-user-stories-from-transcript   → Excel + INVEST CSV
 /generate-test-cases-from-user-stories   → one test-case workbook per user story
 /evaluate-user-stories                   → comparison HTML
-/execute-test-steps-playwright           → run existing TS rows only, then ask whether to execute. Do not author steps. Do not run a BS or PS row
+/execute-test-steps-playwright           → run integer Test Step rows on the Test Cases sheet, then ask whether to execute. Do not author steps. Do not search that sheet for a TS, BS, or PS label
 ```
 
 Operator map: `.cursor/PIPELINE.md`. Route any other slash command as absent: refuse and name one of the four.
@@ -52,7 +52,7 @@ Use the operator's Cursor model picker. Do not hardcode a vendor model into prod
 - Intake-safety exit 2 → stop. Exit 1 → stop until redaction or a dated waiver in `docs/harness/decisions.md`. Exit 2 cannot be waived by a DQ answer.
 - An existing public output path → stop and ask **new** vs **overwrite**.
 - `/evaluate-user-stories` stays **Draft — Pending Method Review** while `ASSUMPTION-USEVAL-001` is open. That method assumption is non-blocking.
-- `/execute-test-steps-playwright` requires one application flag from `playwright_execution.applications`. It stops and asks whether to execute that application's `TS` rows in the signed-in browser. Silence is not yes. Do not run a `BS` or `PS` row. Do not accept a Playwright steps markdown as the step source. After a yes it may write Status and Actual Result on the register as rule 07 describes. The Azure DevOps upload waits for `DQ-TC-EXEC-APPROVAL-001`.
+- `/execute-test-steps-playwright` requires one application flag from `playwright_execution.applications`. It stops and asks whether to execute that application's integer `Test Step` rows in the signed-in browser. `Application: Sales` matches `--CRM`. A blocked shell is not run. Silence is not yes. Do not search the Test Cases sheet for a `TS`, `BS`, or `PS` label. Do not accept a Playwright steps markdown as the step source. After a yes it writes the results workbook and does not add Status columns to the source sheet. The Azure DevOps upload waits for `DQ-TC-EXEC-APPROVAL-001`.
 - Any `deny`/`ask` permission, secret access, or destructive op.
 - Agents cannot self-approve waivers. The agent that opens a blocking DQ cannot set it to `answered` or `waived`. Only an operator message can.
 

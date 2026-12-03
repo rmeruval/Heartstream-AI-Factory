@@ -797,7 +797,8 @@ def _gap(
         "conflicting_quote": conflicting_quote,
         "question": question,
         "status": "open",
-        "blocking": True,
+        "blocking": kind == "contradiction",
+        "withholds_workbook": kind == "contradiction",
         "related_clarification": None,
         "story_locator": story_locator,
     }
@@ -1074,7 +1075,15 @@ def mirror_resolutions(
 
 
 def generation_blocked(gaps: list[dict[str, Any]]) -> bool:
-    return bool(open_blocking_gaps(gaps))
+    """A source contradiction stops Act. An implied unsettled branch is a blocked shell."""
+    for gap in gaps:
+        if gap.get("status") != "open":
+            continue
+        if gap.get("withholds_workbook") is True:
+            return True
+        if gap.get("kind") == "contradiction" and gap.get("blocking") is True:
+            return True
+    return False
 
 
 def _index(corpus: dict[str, Any], clarifications: list[dict[str, Any]], rules: list[dict[str, Any]], cited: list[dict[str, Any]]) -> dict[str, set[str]]:

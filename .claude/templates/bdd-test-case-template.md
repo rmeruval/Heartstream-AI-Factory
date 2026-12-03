@@ -1,6 +1,6 @@
 # BDD Test Case — {{CASE_ID}}
 
-> Expanded from Gherkin for `/expand-test-coverage`. Maps to AC; feeds test-cases.md structure.
+> Not used by the four public commands.
 
 | Field | Value |
 |-------|-------|

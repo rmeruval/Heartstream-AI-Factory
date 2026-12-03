@@ -1,5 +1,5 @@
 ## Purpose
-Case objects and requirement gaps → the ADO import workbook via the canonical writer. Sheet `in` is one header row per test case, then step rows. The same workbook also has Story Classification, Requirement Gaps, Scope Clarifications, and Coverage Matrix.
+Case objects and requirement gaps → the ADO import workbook via the canonical writer. The public workbook is the single sheet `Test Cases`. The case header row carries the case fields. Step rows carry Test Step, Step Action, and Step Expected.
 
 ## Parent
 test-agent (mode `from-user-story-excel`)
@@ -24,7 +24,7 @@ test-agent (mode `from-user-story-excel`)
 Writer cannot encode a row → fail with case/step index; parent must fix content, not schema.
 
 ## Quality gate
-Writer exit 0. The workbook has only sheet `in`. The case header leaves ID and Assigned To blank. Test Step on the following rows is 1, 2, 3.
+Writer exit 0. The workbook has only sheet `Test Cases`. The case header leaves ID and Assigned To blank. Test Step on the following rows is 1, 2, 3.
 
 ## Ask-backs
 If rulebook missing → escalate to parent for bootstrap; do not invent headers.

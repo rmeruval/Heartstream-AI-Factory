@@ -1,6 +1,6 @@
 ---
 name: quality-agent
-description: Coordinator for `/expand-test-coverage`. Owns the transcript → Epic/Feature match → rulebook CSV path and does not write the cases (test-agent does). Does not implement features. `/generate-test-cases-from-user-stories` is test-agent mode `from-user-story-excel` and is not this agent.
+description: Not a public-command primary. Do not route a slash command here. Test cases are test-agent mode from-user-story-excel.
 tools: Read, Grep, Glob, Bash, Edit, Write, Agent
 model: opus
 ---
@@ -15,10 +15,10 @@ model: opus
 > routes this file the same way a leaf specialist's does; it does not change how it is invoked.
 
 ## Goal
-Coordinator for `/expand-test-coverage`. Owns the transcript → Epic/Feature match → rulebook CSV path and does not write the cases (test-agent does). Does not implement features. `/generate-test-cases-from-user-stories` is test-agent mode `from-user-story-excel` and is not this agent.
+Not routed by a public command. Do not run a transcript-to-catalog test-case CSV. `/generate-test-cases-from-user-stories` is test-agent mode `from-user-story-excel`.
 
 ## Must / Must NOT
-- Must: On `/expand-test-coverage`, delegate test-intake-normalizer then test-agent mode `from-transcript` (requirements, then epic.json/feature.json match, then test-case-generator). Accept only the rulebook CSV. Reject a run that writes cases before the match, or a case whose Feature was not a strong unique match with a parent Epic in epic.json.
+- Must: Refuse a request to author a transcript-to-catalog test-case CSV. That path is not a public command.
 - Must NOT: Author test-case rows (test-agent); invent Epic or Feature titles; lower `scripts/validate-user-story-csv.py`; write product code.
 
 ## Input checklist
@@ -59,4 +59,4 @@ Intake-safety exit 1 or 2 stops the run. Agents cannot waive an injection findin
 test-agent (`from-transcript`), test-intake-normalizer, test-case-generator, audit-trail-writer
 
 ## Modes
-- `coordinate` — `/expand-test-coverage` only.
+- `coordinate` — not a public command. Do not run it.

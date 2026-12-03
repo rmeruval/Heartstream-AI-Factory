@@ -62,6 +62,10 @@ def _cases(rulebook: dict) -> list[dict]:
                     "step_action": "Open the cited record and save the alpha value named in the story.",
                     "step_expected": "The record is saved.",
                 },
+                {
+                    "step_action": "Close the record and reopen it from the list.",
+                    "step_expected": "The saved alpha value is still on the record.",
+                },
             ],
         },
         {
@@ -111,15 +115,46 @@ def test_workbook_applies_rulebook_styling() -> None:
         header_fill = sheet.cell(1, 1).fill.fgColor.rgb
         assert header_fill == f"FF{colors['table_header']}"
         assert sheet.cell(1, 1).font.name == styling["font_family"]
-        assert wb.sheetnames == [
-            "in",
-            "Story Classification",
-            "Requirement Gaps",
-            "Scope Clarifications",
-            "Coverage Matrix",
-        ]
+        assert wb.sheetnames == ["Test Cases"]
         findings, critical = validate_workbook(rulebook, xlsx)
         assert critical == 0, findings
+
+
+def test_blocked_clarification_rows_are_highlighted() -> None:
+    from openpyxl import load_workbook
+
+    rulebook = load_rulebook(RB_PATH)
+    colors = (rulebook.get("workbook") or {}).get("styling", {}).get("colors") or {}
+    expected = f"FF{colors['clarification_row']}"
+    cases = _cases(rulebook)
+    blocked = dict(cases[1])
+    blocked["blocked"] = True
+    cases = [cases[0], blocked]
+    with tempfile.TemporaryDirectory() as tmp:
+        xlsx = Path(tmp) / "out.xlsx"
+        write_workbook(xlsx, rulebook, cases, project="Fixture")
+        wb = load_workbook(xlsx)
+        sheet = wb["Test Cases"]
+        highlight = False
+        saw_blocked = False
+        saw_plain = False
+        for row in range(2, sheet.max_row + 1):
+            title = sheet.cell(row, 3).value
+            description = str(sheet.cell(row, 13).value or "")
+            if title or description:
+                highlight = "Execution Status: Blocked - Pending Clarification" in description
+            for col in range(1, sheet.max_column + 1):
+                fill = sheet.cell(row, col).fill
+                painted = (
+                    fill.patternType == "solid"
+                    and fill.fgColor is not None
+                    and str(fill.fgColor.rgb) == expected
+                )
+                assert painted is highlight, (row, col, painted, highlight)
+            saw_blocked = saw_blocked or highlight
+            saw_plain = saw_plain or not highlight
+        assert saw_blocked and saw_plain
+        assert sheet.cell(1, 1).fill.fgColor.rgb == f"FF{colors['table_header']}"
 
 
 def test_id_pattern_and_denorm() -> None:
@@ -134,9 +169,10 @@ def test_id_pattern_and_denorm() -> None:
         "A discount can be limited to a particular opportunity. "
         "Dates, discount value and approval details are saved."
     )
-    assert format_ac_title("83014", 1, 1, "Save the alpha record") == "Verify Save the alpha record"
-    assert format_ac_title("S12", 2, 1, "Close the period") == "Verify Close the period"
-    assert format_ac_title("83014", 1, 1, "Verify the alpha record is saved") == "Verify the alpha record is saved"
+    assert format_ac_title("83014", 1, 1, "Save the alpha record") == "83014-AC1 — Verify: Save the alpha record"
+    assert format_ac_title("S12", 2, 1, "Close the period") == "S12-AC2 — Verify: Close the period"
+    assert format_ac_title("83014", 1, 1, "Verify the alpha record is saved") == "83014-AC1 — Verify: the alpha record is saved"
+    assert format_ac_title("83014", 1, 1, "Link an active account", prefix="AC1/AC2").endswith("AC1/AC2 — Verify: Link an active account")
     from openpyxl import load_workbook
 
     from msd_test_case_xlsx_layout import denormalize_import_rows
@@ -146,23 +182,29 @@ def test_id_pattern_and_denorm() -> None:
         cases = _cases(rulebook)
         write_workbook(xlsx, rulebook, cases, project="Fixture")
         wb = load_workbook(xlsx, data_only=True)
-        ws = wb["in"]
-        headers = [ws.cell(1, col).value for col in range(1, 12)]
+        ws = wb["Test Cases"]
+        headers = [ws.cell(1, col).value for col in range(1, 14)]
         assert headers == rulebook["columns"]["ado_import"]["order"]
-        rows = list(ws.iter_rows(min_row=2, max_col=11, values_only=True))
-        assert len(rows) == 5
+        rows = list(ws.iter_rows(min_row=2, max_col=13, values_only=True))
+        assert len(rows) == 6
         assert rows[0][0] in (None, "")
         assert rows[0][1] == "Test Case"
-        assert rows[0][2] == "Verify Save the alpha record"
+        assert rows[0][2] == "83014-AC1 — Verify: Save the alpha record"
         assert rows[0][8] == "Design"
         assert rows[0][7] in (None, "")
-        assert "The record is saved." in str(rows[0][10])
+        assert rows[0][9] == "Core (AC-Mandated)"
+        assert rows[0][10] == "P1 (High)"
+        assert "1) Pretest Setup:" in str(rows[0][11])
+        assert "2) Test Data:" in str(rows[0][11])
+        assert "3) Security Role:" in str(rows[0][11])
+        assert "The record is saved." in str(rows[0][12])
+        assert "Test Case ID: TC-83014-001" in str(rows[0][12])
         assert str(rows[1][3]) == "1"
-        assert str(rows[2][3]) == "2"
+        assert str(rows[3][3]) == "3"
         assert rows[1][1] in (None, "")
         assert rows[1][2] in (None, "")
-        assert rows[3][2] == "Verify Reject a duplicate alpha record"
-        assert len(denormalize_import_rows(rulebook, cases)) == 5
+        assert rows[4][2] == "83014-AC1 — Verify: Reject a duplicate alpha record"
+        assert len(denormalize_import_rows(rulebook, cases)) == 6
 
 
 def test_session_phrase_in_step_fails() -> None:
@@ -240,7 +282,7 @@ def test_step_gap_fails() -> None:
         xlsx = Path(tmp) / "out.xlsx"
         write_workbook(xlsx, rulebook, _cases(rulebook), project="Fixture")
         wb = load_workbook(xlsx)
-        ws = wb["in"]
+        ws = wb["Test Cases"]
         ws.cell(3, 4, "TS01")
         wb.save(xlsx)
         findings, critical = validate_workbook(rulebook, xlsx)
@@ -250,8 +292,8 @@ def test_step_gap_fails() -> None:
         xlsx = Path(tmp) / "out.xlsx"
         write_workbook(xlsx, rulebook, _cases(rulebook), project="Fixture")
         wb = load_workbook(xlsx)
-        ws = wb["in"]
-        ws.cell(4, 4, 3)
+        ws = wb["Test Cases"]
+        ws.cell(5, 4, 4)
         wb.save(xlsx)
         findings, critical = validate_workbook(rulebook, xlsx)
         assert critical > 0
@@ -266,7 +308,7 @@ def test_assigned_to_fails() -> None:
         xlsx = Path(tmp) / "out.xlsx"
         write_workbook(xlsx, rulebook, _cases(rulebook), project="Fixture")
         wb = load_workbook(xlsx)
-        ws = wb["in"]
+        ws = wb["Test Cases"]
         ws.cell(2, 8, "someone@example.com")
         wb.save(xlsx)
         findings, critical = validate_workbook(rulebook, xlsx)
@@ -441,8 +483,7 @@ def test_classification_and_gaps() -> None:
     assert "Negative" in stated_path_types("The system prevents record save when mandatory fields are blank.")
     assert "Negative" not in stated_path_types("Mandatory fields are configured for the invoice.")
     gaps = gaps_for_story("83014", "Configuration", {"Happy"})
-    assert {gap["path_type"] for gap in gaps} == {"Conditional", "Negative", "Edge"}
-    assert all(gap["status"] == "BLOCKED" for gap in gaps)
+    assert gaps == []
     unidentified = gaps_for_story("83014", "", set())
     assert unidentified[0]["description"] == "Story type not identified."
 
@@ -476,11 +517,13 @@ def test_title_rejects_story_id_and_template_phrase() -> None:
     ]
     findings, critical = check_authoring_contract(blocked, rulebook, meta)
     assert critical > 0
-    assert any("user story id" in finding for finding in findings)
+    assert any("AC title pattern" in finding for finding in findings)
     assert any("template phrase" in finding for finding in findings)
     assert any("criterion number" in finding for finding in findings)
     allowed = _cases(rulebook)
-    allowed[0]["test_case_title"] = "Verify accounts payable policies are configured for the legal entity"
+    allowed[0]["test_case_title"] = format_ac_title(
+        "83014", 1, 1, "accounts payable policies are configured for the legal entity"
+    )
     allowed[0]["steps"] = [
         {
             "step_action": "Open accounts payable parameters and review vendor groups, posting profiles, and methods of payment.",
@@ -530,27 +573,190 @@ def test_tester_value_in_step_fails() -> None:
     assert passed_critical == 0, passed
 
 
-def test_package_gap_sheet() -> None:
-    from msd_story_classification import gaps_for_story
+def test_category_label_and_multi_sentence_fail() -> None:
+    rulebook = load_rulebook(RB_PATH)
+    meta = {"acceptance_criteria": [{"ac_id": "AC1", "text": "The record is saved."}]}
+    labeled = (
+        "Environment:\nSigned in.\n\n"
+        "Feature enablement and dependencies:\nNot stated in the source.\n\n"
+        "Test Data:\nTopic = Workshop opportunity topic (tester data, not a story fact)\n\n"
+        "Security Roles:\nNot stated in the source."
+    )
+    blocked = _cases(rulebook)
+    blocked[0]["ac_text"] = ["The record is saved."]
+    blocked[0]["pretest_setup"] = labeled
+    blocked[0]["steps"] = [
+        {
+            "step_action": "Open the Opportunities view.",
+            "step_expected": "All Opportunities is open.",
+        },
+        {
+            "step_action": "Enter the Topic value in Test Data.",
+            "step_expected": "Topic shows the value from Test Data.",
+        },
+    ]
+    blocked[1]["branch_stated"] = True
+    findings, critical = check_authoring_contract(blocked, rulebook, meta)
+    assert critical > 0
+    assert any("category label" in finding for finding in findings)
+
+    packed = _cases(rulebook)
+    packed[0]["ac_text"] = ["The record is saved."]
+    packed[0]["pretest_setup"] = labeled.replace(
+        "Topic = Workshop opportunity topic (tester data, not a story fact)",
+        "Topic = AED Expansion (tester data, not a story fact)",
+    )
+    packed[0]["steps"] = [
+        {
+            "step_action": "Click New. Enter the Topic value in Test Data.",
+            "step_expected": "The form accepts the Topic value from Test Data.",
+        }
+    ]
+    packed[1]["branch_stated"] = True
+    packed_findings, packed_critical = check_authoring_contract(packed, rulebook, meta)
+    assert packed_critical > 0
+    assert any("more than one sentence" in finding for finding in packed_findings)
+
+    allowed = _cases(rulebook)
+    allowed[0]["ac_text"] = ["The record is saved."]
+    allowed[0]["pretest_setup"] = packed[0]["pretest_setup"]
+    allowed[0]["steps"] = [
+        {
+            "step_action": "Open the Opportunities view.",
+            "step_expected": "All Opportunities is open.",
+        },
+        {
+            "step_action": "Enter the Topic value in Test Data.",
+            "step_expected": "Topic shows the value from Test Data.",
+        },
+    ]
+    allowed[1]["branch_stated"] = True
+    passed, passed_critical = check_authoring_contract(allowed, rulebook, meta)
+    assert passed_critical == 0, passed
+
+    grouped = _cases(rulebook)
+    grouped[0]["ac_text"] = ["The record is saved."]
+    grouped[0]["pretest_setup"] = packed[0]["pretest_setup"]
+    grouped[0]["steps"] = [
+        {
+            "step_action": "Open the Opportunities view.",
+            "step_expected": "All Opportunities is open.",
+        },
+        {
+            "step_action": "Enter Topic, Currency, Company, and Owner using the values in Test Data.",
+            "step_expected": "The entered values should be accepted.",
+        },
+    ]
+    grouped[1]["branch_stated"] = True
+    grouped_findings, grouped_critical = check_authoring_contract(grouped, rulebook, meta)
+    assert grouped_critical > 0
+    assert any("more than one field" in finding for finding in grouped_findings)
+
+    split_fields = _cases(rulebook)
+    split_fields[0]["ac_text"] = ["The record is saved."]
+    split_fields[0]["pretest_setup"] = packed[0]["pretest_setup"]
+    split_fields[0]["steps"] = [
+        {
+            "step_action": "Open the Opportunities view.",
+            "step_expected": "All Opportunities is open.",
+        },
+        {
+            "step_action": "Enter Topic using the values in Test Data.",
+            "step_expected": "Topic shows the value from Test Data.",
+        },
+        {
+            "step_action": "Enter Currency using the values in Test Data.",
+            "step_expected": "Currency shows the value from Test Data.",
+        },
+    ]
+    split_fields[1]["branch_stated"] = True
+    split_findings, split_critical = check_authoring_contract(split_fields, rulebook, meta)
+    assert split_critical == 0, split_findings
+
+    mixed = _cases(rulebook)
+    mixed[0]["ac_text"] = ["The record is saved."]
+    mixed[0]["pretest_setup"] = packed[0]["pretest_setup"]
+    mixed[0]["steps"] = [
+        {
+            "step_action": "Select New and enter Topic, Currency, Company, and Owner using the values in Test Data.",
+            "step_expected": "The entered values should be accepted.",
+        }
+    ]
+    mixed[1]["branch_stated"] = True
+    mixed_findings, mixed_critical = check_authoring_contract(mixed, rulebook, meta)
+    assert mixed_critical > 0
+    assert any("mixes navigation with entry" in finding for finding in mixed_findings)
+
+
+def test_public_workbook_is_only_the_test_cases_sheet() -> None:
     from openpyxl import load_workbook
 
     rulebook = load_rulebook(RB_PATH)
-    gaps = gaps_for_story("83014", "Configuration", {"Happy", "Negative"})
     with tempfile.TemporaryDirectory() as tmp:
         xlsx = Path(tmp) / "out.xlsx"
-        write_workbook(xlsx, rulebook, _cases(rulebook), project="Fixture", package={"gaps": gaps})
+        write_workbook(
+            xlsx,
+            rulebook,
+            _cases(rulebook),
+            project="Fixture",
+            package={"gaps": [{"gap_id": "GAP-83014-01", "status": "BLOCKED", "question": "Which region?"}]},
+        )
         wb = load_workbook(xlsx, data_only=True)
-        ws = wb["Requirement Gaps"]
-        assert ws.cell(1, 1).value == "Gap ID"
-        assert ws.cell(2, 6).value == "BLOCKED"
-        assert wb["Scope Clarifications"].cell(2, 3).value
-        assert "83014" in str(wb["Coverage Matrix"].cell(2, 4).value)
+        assert wb.sheetnames == ["Test Cases"]
+
+
+def test_positive_save_without_reopen_fails() -> None:
+    rulebook = load_rulebook(RB_PATH)
+    cases = _cases(rulebook)
+    cases[0]["steps"] = cases[0]["steps"][:2]
+    with tempfile.TemporaryDirectory() as tmp:
+        xlsx = Path(tmp) / "out.xlsx"
+        write_workbook(xlsx, rulebook, cases, project="Fixture")
+        findings, critical = validate_workbook(rulebook, xlsx)
+        assert critical > 0
+        assert any("reopen" in finding for finding in findings)
+
+
+def test_story_83027_branch_plan() -> None:
+    from msd_case_branches import plan_branches
+
+    criteria = [
+        "Authorized sales, inside sales and customer-master users can create a direct customer contact in Dynamics 365 with the agreed minimum details (first name, last name, account, email or phone, country/region)",
+        "Contacts can be linked to an active account or created independently without an associated account (e.g., B2C customers).",
+        "Contacts can be created from the contact form, quick create on an account or lead qualification.",
+        "Business roles, active status and communication preferences can be maintained after creation. Changes to governed fields are recorded in the audit history.",
+        "This applies globally and would be followed consistently across all regions. Please highlight any regional variations or exceptions that should be considered",
+    ]
+    fields = [
+        {"display_name": "First Name", "logical_name": "firstname", "mandatory": "No", "additional": "Max length: 50"},
+        {"display_name": "Email", "logical_name": "emailaddress1", "mandatory": "No", "additional": "Max length: 100"},
+        {"display_name": "Contact Type", "logical_name": "", "mandatory": "Yes", "additional": "Choice"},
+        {"display_name": "Owner", "logical_name": "ownerid", "mandatory": "Yes", "additional": "Owner"},
+        {"display_name": "Functional Role", "logical_name": "", "mandatory": "No", "additional": "Choice"},
+    ]
+    planned = plan_branches(criteria, story_id="83027", dictionary_fields=fields, unsupported=["duplicate detection"])
+    tags = {row["source_tag"].split("/")[0] if False else row["source_tag"] for row in planned}
+    assert "AC1/AC2" in tags
+    assert "DD" in tags
+    assert "N/A" in tags
+    assert any(row["source_tag"].startswith("AC") for row in planned)
+    inactive = next(row for row in planned if "inactive account" in row["label"])
+    regional = next(row for row in planned if row["label"].startswith("regional"))
+    assert inactive["blocked"] is True and inactive["query_id"].startswith("Q-83027-")
+    assert regional["blocked"] is True and regional["category"] == "Core (AC-Mandated)"
+    assert next(row for row in planned if row["label"] == "Owner")["priority_category"] == "P3 (Low)"
+    assert next(row for row in planned if row["label"] == "Contact Type")["blocked"] is True
+    assert next(row for row in planned if "customer-master" in row["label"])["blocked"] is True
+    assert next(row for row in planned if row["label"].startswith("sales user"))["blocked"] is False
+    assert any(row["partial"] is True and "lead qualification" in row["label"] for row in planned)
+    assert len(planned) >= 18
 
 
 def main() -> int:
     tests = [
         test_good_workbook_passes,
         test_workbook_applies_rulebook_styling,
+        test_blocked_clarification_rows_are_highlighted,
         test_id_pattern_and_denorm,
         test_session_phrase_in_step_fails,
         test_stated_criterion_without_a_case_fails,
@@ -567,7 +773,10 @@ def main() -> int:
         test_oob_unstated_negative_fails,
         test_title_rejects_story_id_and_template_phrase,
         test_tester_value_in_step_fails,
-        test_package_gap_sheet,
+        test_category_label_and_multi_sentence_fail,
+        test_public_workbook_is_only_the_test_cases_sheet,
+        test_positive_save_without_reopen_fails,
+        test_story_83027_branch_plan,
     ]
     failed = 0
     for fn in tests:

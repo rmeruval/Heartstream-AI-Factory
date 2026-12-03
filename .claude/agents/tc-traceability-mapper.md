@@ -12,7 +12,7 @@ model: sonnet
 Build the FR/BR ↔ case ↔ story ↔ automated-test traceability matrix. Canonical path is `docs/test-matrix.md`.
 
 ## Parent
-quality-agent (`/expand-test-coverage` Phase 1b)
+Not a public-command parent. Do not run this specialist from a slash command.
 
 ## Must / Must NOT
 - Must: Map every case to its source FR/BR with explicit `rule_ids` on every matrix row; TC ID column = case_id from `docs/test-cases.md`; carry `execution_layer`, `source_path` from case bodies; mark `NONE — gap for expand-test-coverage` when no automated test exists and the BR is not Blocked; mark `NONE (Blocked)` when the BR is Blocked — **not** an expand gap; emit Layer Summary.

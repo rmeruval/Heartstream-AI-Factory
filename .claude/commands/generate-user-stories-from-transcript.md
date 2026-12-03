@@ -156,10 +156,6 @@ Plan → Clarification → Act → Observe → Reflect (max 3). Clarification wr
   python scripts/package_approval.py --csv artifacts/intake/user_stories/<date>-user-stories-working.csv --rows-json artifacts/intake/user_stories/<date>-user-story-rows.json --register artifacts/intake/user_stories/<date>-open-dq.json --summary-md artifacts/intake/user_stories/<date>-reviewer-guidance-summary.md
   ```
   Record the operator's words with `--record Approve`, `--record Reject`, `--record "Review First"`, or `--record waive`. The agent must not record Approve or waive on its own.
-  After the operator answers, run the GxP reviewer section (it lists any gxp_impact_decision row still open; at this point the gate has cleared, so it reports none):
-  ```
-  python .claude/scripts/gxp_reviewer_guidance.py --register artifacts/intake/user_stories/<date>-open-dq.json --summary-md artifacts/intake/user_stories/<date>-reviewer-guidance-summary.md --rows-json artifacts/intake/user_stories/<date>-user-story-rows.json
-  ```
   Render the Open Question Resolution Log into the audit once the answers are recorded (the audit file must already exist; the script never creates it):
   ```
   python scripts/open_questions.py audit --register artifacts/intake/user_stories/<date>-open-dq.json --audit-md artifacts/audit/<date>-generate-user-stories-from-transcript-<task>.md --rows-json artifacts/intake/user_stories/<date>-user-story-rows.json

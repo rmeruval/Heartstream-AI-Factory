@@ -1,0 +1,69 @@
+======================================================================
+user-story-from-transcript/SKILL.md cursor_only=5 claude_only=0
+-- cursor --
+8. **transcript-story-extractor** — Act, once, only after `scripts/business_reconciliation.py` exits 0 and every blocking row is `answered` or `waived`. One pass per `SOW.json` row, after the cited-fact pass. Read Role and Domain from the operator message. Write Title 3, the Description, and the acceptance criteria as that role, using that domain's expertise. The `As a …` actor stays the person the transcript names. If either value is absent, return blocking `missing_required_input` and write no stories. The agent writes titles, descriptions, and acceptance criteria directly into `artifacts/intake/user_stories/<date>-user-story-rows.json`. Do **not** set `fit_gap_assessment`, `Fit Gap Status`, or `Feasibility`. Do **not** write per-story Reviewer Guidance. Do **not** set `GxP Impact` or `User Story Type`. After the workbook exists, run `scripts/reviewer_guidance_summary.py` and present the consolidated **Reviewer Guidance Summary** (`KIT/templates/reviewer-guidance.md`) in chat immediately before `scripts/package_approval.py`.
+9. **fit-gap-classifier** — after the rows JSON exists and before **gxp-impact-classifier**. Load `KIT/skills/heartstream-fit-gap/SKILL.md` and `docs/intake/business-process-catalog.json`. The agent sets `fit_gap_assessment` and `Fit Gap Status` (`Fit`, `Partial Fit`, or `Gap`) on every User Story. A script does not choose the classification. Leave every other work item type blank. Do not change title, the user-story sentence, or acceptance criteria. Do not set `GxP Impact` or `User Story Type`.
+10. **gxp-impact-classifier** — after Fit Gap Status is set and before **user-story-type-classifier**. Load `KIT/skills/heartstream-gxp-impact/SKILL.md`. Set `GxP Impact` to `Yes` or `No` when the cited text supports that value, and write `GxP Reasoning` that says why. Before Yes or No, reuse a connected story's cited use only when the cited text establishes record identity. When the cited text does not name the use, leave `GxP Impact` blank and write `GxP Reasoning` starting with `Pending question:` and including `Question:`. Do not write `Need Clarification` and do not guess the missing use. Leave both fields blank on every other work item type. Do not change title, description, acceptance criteria, Fit-Gap, or User Story Type. `scripts/gxp_impact_gate.py` asks each pending story after User Story Type and before the working CSV.
+15. **invest-scorecard-evaluator** — write **only** `artifacts/intake/user_stories/<date>-invest-scorecard.csv`.
+16. **work-item-mapping-agent** (after PASS) — match to `SOW.json`; public Excel Workshop → SOW Feature → User Stories (Feature Title 2 / Annexure ID1 per rulebook; no Epic).
+-- claude --
+======================================================================
+msd-test-cases-from-user-stories/SKILL.md cursor_only=17 claude_only=7
+-- cursor --
+Acceptance-criteria coverage, requirement-gap analysis, clarification registers,
+and precondition alignment. Use for /generate-test-cases-from-user-stories. Never read the bootstrap
+- **Case data** (titles, expected results, preconditions, Application / ISV tokens) must come from that user story and **cited** supplemental sources. Steps cover that story's acceptance criteria. The user-story author names the outcome. The extractor writes the title, description, preconditions, and steps. A Python script does not compose that text. The title is `{storyId}-AC{n} — Verify: {one outcome}`. Do not hardcode domain steps, walk a canonical flow, or copy bootstrap execution-plan cells. Do not write a Source Flow column.
+10. **msd-test-case-compliance-validator** — `python scripts/validate-msd-test-case-xlsx.py --cases-json <rows.json>` (includes **acceptance-criteria coverage**, **precondition coherence**, **distinct outcome** inside one story, and the integer step numbering gate). A one-step positive case passes. A cited criterion missing from Test Case Description fails. Then `validate-traceability`, `attach-traceability`, and `verify-immutable`. Parent rejects FAIL. The traceability workbook is separate from the MSD register.
+| Requirement corpus | `artifacts/intake/test_cases/<YYYY-MM-DD>-cursor-requirement-corpus.json` |
+
+| Gap register | `artifacts/intake/test_cases/<YYYY-MM-DD>-cursor-gap-register.json` |
+
+| Clarification register | `artifacts/intake/test_cases/<YYYY-MM-DD>-cursor-clarification-register.json` |
+
+| Derived business rules | `artifacts/intake/test_cases/<YYYY-MM-DD>-cursor-derived-business-rules.json` |
+
+| Input manifest | `artifacts/intake/test_cases/<YYYY-MM-DD>-cursor-input-manifest.json` |
+
+| Traceability workbook | `artifacts/intake/test_cases/<YYYY-MM-DD>-cursor-requirement-traceability.xlsx` |
+Each case in extraction notes: `behavior_id`, statement, `source_path`, `source_locator`, `confidence`, and `traceability` (`US`, `AC`, `SDD`, `FDD`, `ADO`, `CQ`, or `BR`). Name the gap id and clarification id when a case uses them. Do not describe a clarification as merged into the user story.
+- Emit a transcript-to-epic CSV catalog or executable scripts from this skill.
+-- claude --
+Acceptance-criteria coverage, precondition alignment, optional consultant/clarification
+inputs. Use for /generate-test-cases-from-user-stories. Never read the bootstrap
+- **Case data** (titles, expected results, preconditions, Application / ISV tokens) must come from that user story and **cited** supplemental sources. Steps cover that story's acceptance criteria. Do not hardcode domain steps, walk a canonical flow, or copy bootstrap execution-plan cells. Do not write a Source Flow column.
+10. **msd-test-case-compliance-validator** — `python scripts/validate-msd-test-case-xlsx.py --cases-json <rows.json>` (includes **acceptance-criteria coverage**, **precondition coherence**, **distinct outcome** inside one story, and the integer step numbering gate). A one-step positive case passes. A cited criterion with no step fails. Parent rejects FAIL.
+| Enriched stories (optional) | `artifacts/intake/test_cases/<YYYY-MM-DD>-msd-source-stories-enriched.json` |
+Each case in extraction notes: `behavior_id`, statement, `source_path` (user-story excel, consultant excel, clarification, transcript), `source_locator`, `confidence`. List consultant-only merges and post-workshop clarifications used.
+- Emit `/expand-test-coverage` markdown catalogs or executable scripts from this skill.
+======================================================================
+heartstream-gxp-impact/SKILL.md cursor_only=1 claude_only=1
+-- cursor --
+**gxp-impact-classifier** applies this skill after **fit-gap-classifier** has set Fit Gap Status, and before **user-story-type-classifier**. Read every User Story in the rows file before writing **GxP Impact**. Leave Workshop, Feature, Epic, Issue, Risk, Task, and Test Case blank.
+-- claude --
+**gxp-impact-classifier** applies this skill after **fit-gap-classifier** has set Fit Gap Status, and before **user-story-type-classifier**. Read every User Story in the rows file before writing **GxP Impact**. Leave Workshop, Feature, Epic, Issue, Risk, Task, and Test Case blank. `/expand-test-coverage` does not use this skill.
+======================================================================
+heartstream-fit-gap/SKILL.md cursor_only=1 claude_only=1
+-- cursor --
+**fit-gap-classifier** applies this skill after **transcript-story-extractor** has written the user-story rows, and before **gxp-impact-classifier**. Classify each User Story from its Title 3, the Description sentence, acceptance criteria, and the cited transcript excerpt. Leave Workshop, Feature, Epic, Issue, Risk, Task, and Test Case blank.
+-- claude --
+**fit-gap-classifier** applies this skill after **transcript-story-extractor** has written the user-story rows, and before **gxp-impact-classifier**. Classify each User Story from its Title 3, the Description sentence, acceptance criteria, and the cited transcript excerpt. Leave Workshop, Feature, Epic, Issue, Risk, Task, and Test Case blank. `/expand-test-coverage` does not use this skill.
+======================================================================
+heartstream-user-story-type/SKILL.md cursor_only=1 claude_only=1
+-- cursor --
+**user-story-type-classifier** applies this skill after **transcript-story-extractor** has written the user-story rows and after **gxp-impact-classifier** has finished, including when some GxP Impact cells are still pending, and before `scripts/gxp_impact_gate.py` and the CSV writer. Classify each User Story from its Title 3, Description, acceptance criteria, and cited transcript excerpt. Leave Workshop, Feature, Epic, Issue, Risk, Task, and Test Case blank.
+-- claude --
+**user-story-type-classifier** applies this skill after **transcript-story-extractor** has written the user-story rows and after **gxp-impact-classifier** has finished, including when some GxP Impact cells are still pending, and before `scripts/gxp_impact_gate.py` and the CSV writer. Classify each User Story from its Title 3, Description, acceptance criteria, and cited transcript excerpt. Leave Workshop, Feature, Epic, Issue, Risk, Task, and Test Case blank. `/expand-test-coverage` does not use this skill.
+======================================================================
+work-item-mapping/SKILL.md cursor_only=1 claude_only=1
+-- cursor --
+- JSON uses the same fields as a SOW row (`BPM`, optional `Workshop`, optional `Annexure ID`).
+-- claude --
+- JSON uses the feature BPM row fields (`BPM`, optional `Workshop`, optional `Annexure ID`).
+======================================================================
+playwright-steps-from-msd-cases/SKILL.md cursor_only=0 claude_only=0
+-- cursor --
+-- claude --
+======================================================================
+user-story-evaluation/SKILL.md cursor_only=0 claude_only=0
+-- cursor --
+-- claude --

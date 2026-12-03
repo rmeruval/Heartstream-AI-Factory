@@ -52,7 +52,6 @@ Only `harness-updater` writes `docs/harness/progress.md` and `docs/harness/decis
 
 - `/generate-user-stories-from-transcript`
 - `/generate-test-cases-from-user-stories`
-- `/expand-test-coverage`
 - `/execute-test-steps-playwright`
 
-`/process-work-items-csv`, `/evaluate-user-stories`, and `/generate-html-for-user-stories` still require an audit. They call harness-updater only when they move a row on `progress.md`.
+`/evaluate-user-stories` still requires an audit. It calls harness-updater only when it moves a row on `progress.md`.

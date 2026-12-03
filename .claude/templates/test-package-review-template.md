@@ -1,6 +1,6 @@
 # Test package review — {{scope}}
 
-Human gate after `/expand-test-coverage` coverage PASS. Agents set **Pending Approval** only. Orchestrator **refuses** `/run-tests` until a human sets **Approved** (or a dated waiver exists in `docs/harness/decisions.md`).
+Not used by the four public commands. Do not open this gate from a public command.
 
 | Field | Value |
 |-------|-------|

@@ -1,6 +1,6 @@
 # Test-case quality metrics
 
-Required section in every `/expand-test-coverage` audit **companion-quality** subsection. Silence on quality is a **FAIL** (same principle as eval-agent completeness ledger).
+Not used by the four public commands. Do not add this section to a public-command audit.
 
 Thresholds from `config.yaml` → `test_cases.*` when present.
 

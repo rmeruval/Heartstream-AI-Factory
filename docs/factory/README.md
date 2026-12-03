@@ -1,15 +1,13 @@
 # Factory docs
 
-This checkout runs the six commands in `.cursor/PIPELINE.md`.
+This checkout runs the four commands in `.cursor/PIPELINE.md` and `.claude/PIPELINE.md`.
 
 | Command | Output |
 |---------|--------|
 | `/generate-user-stories-from-transcript` | User Story Excel + INVEST CSV |
-| `/generate-test-cases-from-user-stories` | MSD E2E workbook |
-| `/expand-test-coverage` | Test-case CSV matched to `epic.json` and `feature.json` |
-| `/process-work-items-csv` | One JSON per ADO CSV |
+| `/generate-test-cases-from-user-stories` | One test-case workbook per user story, plus a traceability workbook |
 | `/evaluate-user-stories` | Comparison HTML |
-| `/generate-html-for-user-stories` | Two source-traceability HTMLs |
+| `/execute-test-steps-playwright` | Execution results workbook |
 
 ## Design notes
 

@@ -12,25 +12,29 @@ Operator entry point: `README.md` (title HEARTSTREAM-1).
 
 ```
 /generate-user-stories-from-transcript
-        → Excel (Workshop → SOW Feature → User Stories) + INVEST CSV
+        → Excel (Workshop → Feature BPM → User Stories) + INVEST CSV
 /generate-test-cases-from-user-stories
-        → MSD E2E workbook
+        → one test-case workbook per user story, plus a traceability workbook
+/evaluate-user-stories
+        → comparison HTML
+/execute-test-steps-playwright
+        → integer Test Step rows on the public Test Cases sheet
 ```
 
 Every slash command is routed by **orchestrator-agent** to a named primary. The primary loads a skill and a rulebook, spawns subagents, and writes files through Python. Untrusted files are scanned first (`scripts/intake-safety-scan.py`). Existing public outputs are not overwritten unless the operator chooses **new** or **overwrite**. The writers themselves overwrite; the gate is agent-side (`scripts/output-path-gate.py`).
 
 ## What the catalog is
 
-Orchestrator plus six primaries, and the six commands in `.cursor/commands/`. Operator map: `.cursor/PIPELINE.md`.
+Orchestrator plus four primaries, and the four commands in `.cursor/commands/` and `.claude/commands/`. Operator maps: `.cursor/PIPELINE.md` and `.claude/PIPELINE.md`.
 
 | Primary | Commands |
 |---------|----------|
 | business-analyst-agent | `/generate-user-stories-from-transcript` Phases 0–4 |
 | work-item-mapping-agent | Phase 5 of that command |
-| test-agent | `/generate-test-cases-from-user-stories`; `/expand-test-coverage` under quality-agent |
-| quality-agent | `/expand-test-coverage` only |
-| work-item-csv-agent | `/process-work-items-csv` |
-| user-story-evaluation-agent | `/evaluate-user-stories`; `/generate-html-for-user-stories` |
+| test-agent | `/generate-test-cases-from-user-stories`; `/execute-test-steps-playwright` |
+| user-story-evaluation-agent | `/evaluate-user-stories` |
+
+Sections below this catalog that name `/expand-test-coverage`, `/process-work-items-csv`, or `/generate-html-for-user-stories` describe the 2026-10-16 checkout. Those commands are not installed.
 
 `docs/factory/pipeline-phases/` and `docs/factory/lineage-map.md` describe an older 19-primary product SDLC. Those commands are not installed. Do not route work through them. The 2026-10-16 row in `docs/harness/decisions.md` records that lock for this repository.
 

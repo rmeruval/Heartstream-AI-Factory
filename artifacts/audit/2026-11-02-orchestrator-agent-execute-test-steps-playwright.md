@@ -70,9 +70,9 @@ Workflow Metrics Summary
 
 Command: /execute-test-steps-playwright
 Model Used: not reported
-Start: 2026-11-02T09:51:49+00:00
-End: 2026-11-02T17:08:44+00:00
-Duration: 7h 16m 55s
+Start: 2026-12-02T08:19:22+00:00
+End: 2026-12-02T08:19:24+00:00
+Duration: 2s
 
 Tokens
 - Prompt Tokens: not reported
@@ -81,12 +81,12 @@ Tokens
 
 Clarification
 - Blocking questions raised: 1
-- Blocking questions answered: 1
+- Blocking questions answered: 0
 
 Human actions
 - Review actions: 0
 - Approval actions: 0
-- Total human interventions: 1
+- Total human interventions: 0
 
-Workflow Status: COMPLETE
+Workflow Status: BLOCKED
 ```

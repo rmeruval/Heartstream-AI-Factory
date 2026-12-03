@@ -208,6 +208,60 @@ def test_publish_work_items_sets_tag_and_comment_not_a_test_run() -> None:
     ]
 
 
+def test_integer_steps_tag_from_observation_without_status() -> None:
+    rows = [
+        {
+            "Test Case ID": "TC-116767-001",
+            "Test Case Title": "116767-AC1 — Verify: multiple contacts can be added",
+            "Test Case Description": "Test Case ID: TC-116767-001 | Execution Status: Not Executed",
+            "Step #": "2",
+            "Detailed Test Step": "Search for the opportunity.",
+        },
+        {
+            "Test Case ID": "TC-116767-001",
+            "Test Case Title": "116767-AC1 — Verify: multiple contacts can be added",
+            "Test Case Description": "Test Case ID: TC-116767-001 | Execution Status: Not Executed",
+            "Step #": "1",
+            "Detailed Test Step": "Select Opportunities.",
+        },
+        {
+            "Test Case ID": "TC-116767-004",
+            "Test Case Title": "116767-AC4 — Verify: regional variations or exceptions",
+            "Test Case Description": "Execution Status: Blocked - Pending Clarification",
+            "Step #": "1",
+            "Detailed Test Step": "Review contact roles for another region.",
+        },
+    ]
+    cases = cases_from_register(rows, ["TC-116767-001"])
+    assert [step["number"] for step in cases[0]["steps"]] == ["1", "2"]
+    assert all(step["status"] == "Not Run" for step in cases[0]["steps"])
+    try:
+        cases_from_register(rows, ["TC-116767-004"])
+    except UploadError as exc:
+        assert "TC-116767-004" in str(exc)
+    else:
+        raise AssertionError("blocked case must stay out of the upload set")
+    updates = build_work_item_updates(
+        cases,
+        {"TC-116767-001": 501},
+        [],
+        {
+            "TC-116767-001": {
+                "pass_fail_status": "Pass",
+                "actual_result": "- 1. The Opportunities page is displayed.\n- 2. The opportunity is listed.",
+            }
+        },
+    )
+    assert updates == [
+        {
+            "test_case_id": "TC-116767-001",
+            "ado_id": 501,
+            "tag": "Pass",
+            "actual_result": "- 1. The Opportunities page is displayed.\n- 2. The opportunity is listed.",
+        }
+    ]
+
+
 def test_register_round_trip_keeps_other_case() -> None:
     rulebook = load_rulebook(RB_PATH)
     cols = headers(rulebook, "register")
@@ -239,6 +293,7 @@ def main_tests() -> int:
         test_approval_blocks_until_approve_or_waive,
         test_tag_comes_from_case_status_not_each_step,
         test_publish_work_items_sets_tag_and_comment_not_a_test_run,
+        test_integer_steps_tag_from_observation_without_status,
         test_register_round_trip_keeps_other_case,
     ]
     failed = 0

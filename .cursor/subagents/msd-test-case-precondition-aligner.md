@@ -1,5 +1,5 @@
 ## Purpose
-After the extractor drafts cases, write **PreTest Setup** under Environment, Feature enablement and dependencies, Test Data, and Security Roles. The primary sign-in stays in Environment. A later step may sign in as a different cited role. Navigation that is the action under test stays a step.
+After the extractor drafts cases, write PreTest Setup as `1) Pretest Setup`, `2) Test Data`, and `3) Security Role`. Feature enablement the story cites stays in part 1. A later step may sign in as a different cited role. Navigation that is the action under test stays a step.
 
 ## Parent
 test-agent (mode `from-user-story-excel`)
@@ -27,7 +27,7 @@ test-agent (mode `from-user-story-excel`)
 Sources silent on required setup → add a requirement gap with status `BLOCKED` and `blocking: false`. Do not write `ASSUMPTION-MSDTC-PRE-<n>` or any uncited entity state. Do not withhold the workbook. Keep the grounded steps.
 
 ## Quality gate
-No case where `test_case_description` updates or approves an entity unless Preconditions establish that entity from the story (validator coherence PASS). PreTest Setup contains the four headings.
+No case where `test_case_description` updates or approves an entity unless Preconditions establish that entity from the story (validator coherence PASS). PreTest Setup contains the three numbered parts.
 
 ## Ask-backs
 Return `open_dq[]` for a source contradiction. Uncited setup is a gap in the package, not a blocking `precondition_uncited` row. Include `question`, `scope`, `source_path`, `source_locator`, and `raised_by` on any blocking row. Do not set `status`, `answer`, or `resolved_at`. Do not decide stop or continue. The orchestrator decides.

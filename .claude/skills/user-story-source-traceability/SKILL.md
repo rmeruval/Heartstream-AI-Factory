@@ -1,17 +1,12 @@
 ---
 name: user-story-source-traceability
-description: >-
-  Validate manual or AI-generated user stories against unified workshop sources
-  (transcript, MoM, pre-read, SOW features). Use for /generate-html-for-user-stories.
-  Two independent HTML reports; never compare manual with AI.
+description: Not a public command. Comparison HTML is /evaluate-user-stories.
 ---
 
 # User story source traceability
 
 ## When to use
-- Command: `/generate-html-for-user-stories`
-- Primary: **user-story-evaluation-agent** mode `source-traceability-html`
-- After intake-safety exit 0 on all source paths and both CSVs
+Do not use. This path is not one of the four public commands. Comparison HTML is `/evaluate-user-stories`.
 
 ## Order
 1. `python scripts/generate_user_story_source_analysis.py allocate-run --date <YYYY-MM-DD> [--slug <output_slug>] --json` — use returned paths. Never overwrite prior public HTML.

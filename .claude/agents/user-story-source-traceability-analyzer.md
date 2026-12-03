@@ -1,6 +1,6 @@
 ---
 name: user-story-source-traceability-analyzer
-description: SPECIALIST — invoked only by a parent primary agent. Do not auto-select for slash commands. Validate **one** user-story CSV side against the unified knowledge base only. Produce the full analysis JSON for `/generate-html-for-user-stories`.
+description: SPECIALIST — not used by the four public commands. Do not auto-select for slash commands.
 tools: Read, Write, Edit, Grep, Glob, Bash
 model: opus
 ---
@@ -9,7 +9,7 @@ model: opus
 # user-story-source-traceability-analyzer
 
 ## Purpose
-Validate **one** user-story CSV side against the unified knowledge base only. Produce the full analysis JSON for `/generate-html-for-user-stories`.
+Not used by a public command. Do not produce a source-traceability HTML report. Comparison HTML is `/evaluate-user-stories`.
 
 ## Parent
 user-story-evaluation-agent (mode `source-traceability-html`)

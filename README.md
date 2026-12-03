@@ -29,7 +29,7 @@ Every slash command is routed by **orchestrator-agent** to a named primary. The 
 These are the runtime contracts. Agents load them every run. They do not contain story text from a prior workshop.
 
 **`user-story-csv-rulebook.yaml`**  
-Layout contract for the user-story working CSV and public Excel: column order, Title 1/2/3 by work item type, `As a … I need to … so that …`, AC bullets, and Workshop → SOW Feature → User Story row order. Used by `/generate-user-stories-from-transcript` and by `/expand-test-coverage` for test-case CSV columns.
+Layout contract for the user-story working CSV and public Excel: column order, Title 1/2/3 by work item type, `As a … I need to … so that …`, AC bullets, and Workshop → Feature → User Story row order. Used by `/generate-user-stories-from-transcript`.
 
 **`workshop-prerequisite-scope-rulebook.yaml`**  
 Scope contract: a User Story is emitted only when the transcript, the MoM, and the prerequisite knowledge base all support it. Out-of-scope topics are excluded and logged; MoM vs transcript conflicts become Open DQ, not silent choices.
@@ -67,11 +67,9 @@ Story features come from the run’s Feature BPM file: the operator’s file, or
 | Command | What it does | Primary |
 |---------|----------------|---------|
 | `/generate-user-stories-from-transcript` | Transcript + MoM + prerequisites → one Excel + INVEST CSV | business-analyst-agent, then work-item-mapping-agent |
-| `/generate-test-cases-from-user-stories` | User Story Excel → one test-case workbook per user story | test-agent (`from-user-story-excel`) |
-| `/expand-test-coverage` | Transcript requirements matched to `epic.json` / `feature.json` → test-case CSV | quality-agent → test-agent (`from-transcript`) |
-| `/process-work-items-csv` | ADO CSV export → JSON under `artifacts/work-items/` | work-item-csv-agent |
+| `/generate-test-cases-from-user-stories` | User Story Excel → one test-case workbook per user story, plus a traceability workbook | test-agent (`from-user-story-excel`) |
 | `/evaluate-user-stories` | Manual CSV vs AI CSV vs transcript → one HTML report | user-story-evaluation-agent |
-| `/generate-html-for-user-stories` | Manual CSV and AI CSV each vs workshop sources → two HTML reports (no comparison) | user-story-evaluation-agent (`source-traceability-html`) |
+| `/execute-test-steps-playwright` | Integer Test Step rows on the public Test Cases sheet → results workbook | test-agent (`execute-playwright-steps`) |
 
 Required for story generation: `transcript_path`, `mom_paths`, `prerequisite_paths`.
 
@@ -83,11 +81,9 @@ Required for story generation: `transcript_path`, `mom_paths`, `prerequisite_pat
 |-------|------|
 | **orchestrator-agent** | Routes the slash command, enforces gates, announces Next command. Does not write stories. |
 | **business-analyst-agent** | Prerequisite KB → extract → working CSV → validate → INVEST. Does not fill Feature IDs. |
-| **work-item-mapping-agent** | After CSV PASS: match stories to `SOW.json` and write the public Excel. |
-| **test-agent** | `from-user-story-excel`: one test-case workbook per user story. `from-transcript`: catalog-matched test-case CSV. |
-| **quality-agent** | Coordinates `/expand-test-coverage` only. Not used for MSD-from-Excel. |
-| **work-item-csv-agent** | One CSV → one JSON (`epic.json`, `feature.json`, `work-items.json`). |
-| **user-story-evaluation-agent** | Compare-CSV HTML, or two independent source-traceability HTMLs. |
+| **work-item-mapping-agent** | After CSV PASS: match stories to the slide 2 Feature BPM file and write the public Excel. |
+| **test-agent** | `from-user-story-excel`: one test-case workbook per user story. `execute-playwright-steps`: integer Test Step rows for one registered application. |
+| **user-story-evaluation-agent** | Compare-CSV HTML. |
 
 Subagents do one bounded step (extract, write, validate, score) and return to the parent. Parents reject failed validation.
 
@@ -100,12 +96,9 @@ Subagents do one bounded step (extract, write, validate, score) and return to th
 | `intake-safety` | Before any untrusted transcript, MoM, Excel, or CSV is sent to an agent |
 | `workshop-prerequisite-analysis` | Build the prerequisite knowledge base (scope) |
 | `user-story-from-transcript` | Extract and author ADO user stories from transcript + MoM |
-| `work-item-mapping` | Map stories to `SOW.json` and write the public Excel |
+| `work-item-mapping` | Map stories to the slide 2 Feature BPM file and write the public Excel |
 | `msd-test-cases-from-user-stories` | Build one test-case workbook per user story from User Story Excel |
-| `test-cases-from-transcript` | Match transcript requirements to epic/feature JSON, then write test-case CSV |
-| `csv-intake-safety` / `work-item-json-authoring` | `/process-work-items-csv` |
 | `user-story-evaluation` | `/evaluate-user-stories` (plus one skill per metric) |
-| `user-story-source-traceability` | `/generate-html-for-user-stories` |
 
 ---
 

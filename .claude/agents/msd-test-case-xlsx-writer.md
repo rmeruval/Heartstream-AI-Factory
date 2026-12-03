@@ -19,7 +19,7 @@ test-agent (mode `from-user-story-excel`)
 - Must NOT: hand-build xlsx/csv text; add/remove sheets or columns; copy bootstrap workbook values; fill Actual Result, Defect ID, or non-default Status.
 
 ## Inputs
-- Case array after playwright-step-expander appends `PS` rows
+- Case array after pretest confirmation. This command does not append `PS` or `TS` rows
 - MSD rulebook path
 
 ## Outputs
@@ -32,7 +32,7 @@ test-agent (mode `from-user-story-excel`)
 Writer cannot encode a row → fail with case/step index; parent must fix content, not schema.
 
 ## Quality gate
-Writer exit 0; workbook exists; register row count equals the sum of `BS` plus `PS` steps. Pass `step_number` through as `BS01` / `PS01`. Do not renumber to integers.
+Writer exit 0. The workbook has only sheet `Test Cases`. Steps are `1`, `2`, `3`.
 
 ## Ask-backs
 If rulebook missing → escalate to parent for bootstrap; do not invent headers.

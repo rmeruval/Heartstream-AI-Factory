@@ -19,7 +19,7 @@ The value is a delivery-team flag. It is not the client's confirmed classificati
 
 ## When
 
-**gxp-impact-classifier** applies this skill after **fit-gap-classifier** has set Fit Gap Status, and before **user-story-type-classifier**. Read every User Story in the rows file before writing **GxP Impact**. Leave Workshop, Feature, Epic, Issue, Risk, Task, and Test Case blank. `/expand-test-coverage` does not use this skill.
+**gxp-impact-classifier** applies this skill after **fit-gap-classifier** has set Fit Gap Status, and before **user-story-type-classifier**. Read every User Story in the rows file before writing **GxP Impact**. Leave Workshop, Feature, Epic, Issue, Risk, Task, and Test Case blank.
 
 ## Before Yes or No
 

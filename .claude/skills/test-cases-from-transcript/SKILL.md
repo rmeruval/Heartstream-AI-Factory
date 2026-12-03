@@ -1,14 +1,12 @@
 ---
 name: test-cases-from-transcript
-description: >-
-  Transcript requirements matched to epic.json and feature.json, then a rulebook
-  CSV of test cases. Use for /expand-test-coverage and test-agent mode from-transcript.
+description: Not a public command. Test cases are /generate-test-cases-from-user-stories.
 ---
 
 # Test cases from transcript
 
 ## When
-`/expand-test-coverage` before any test case is written.
+Do not use. This path is not one of the four public commands. Test cases come from `/generate-test-cases-from-user-stories`.
 
 ## Steps
 1. Intake-safety scan the transcript (`scripts/intake-safety-scan.py`). Exit 2 stops. Exit 1 stops until redaction or waiver.

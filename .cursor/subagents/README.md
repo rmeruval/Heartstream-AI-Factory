@@ -38,7 +38,7 @@ Parent: `test-agent` mode `from-user-story-excel`. Layout comes only from `docs/
 
 Parent: `test-agent` mode `execute-playwright-steps`. One flag in `playwright_execution.applications` selects the link and the sitemap skill. The browser runs existing `PS` rows for that application only, after an explicit yes. Silence is not yes. A supplied steps markdown is not a step source. This command does not spawn `playwright-step-expander`.
 
-- `playwright-case-reader` — register sheet rows. The handoff keeps `PS` rows for the selected application. It does not write a steps file.
+- `playwright-case-reader` — public Test Cases sheet. The handoff keeps integer Test Step rows for the selected application. It does not write a steps file.
 - `playwright-step-validator` — reject a `BS` label, a missing `PS` row, or a control named by neither the workbook nor the selected sitemap
 
 `playwright-step-expander` belongs to `/generate-test-cases-from-user-stories`. It matches `Application / ISV` to the same registry and appends `PS` rows there. It must not be spawned by this command.

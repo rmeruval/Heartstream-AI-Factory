@@ -209,6 +209,69 @@ class PushTestCasesTest(unittest.TestCase):
         self.assertIn("PreTest Setup: The user is signed in to CRM.", description)
         self.assertIn("On the left-hand list, under Sales, click Leads.", MODULE.steps_xml(cases[0]["steps"]))
 
+    def test_test_cases_sheet_loads_as_one_case(self) -> None:
+        from openpyxl import Workbook
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "cases.xlsx"
+            book = Workbook()
+            sheet = book.active
+            sheet.title = "Test Cases"
+            sheet.append(
+                [
+                    "ID",
+                    "Work Item Type",
+                    "Title",
+                    "Test Step",
+                    "Step Action",
+                    "Step Expected",
+                    "Area Path",
+                    "Assigned To",
+                    "State",
+                    "Test Category",
+                    "Priority Category (P1/P2/P3)",
+                    "PreTest Setup / Test Data / Security Role",
+                    "Description",
+                ]
+            )
+            description = (
+                "User Story: 83027 — Create a contact | Test Case ID: TC-83027-001 | "
+                "Requirement: AC1 | Priority: High | Overall Expected Result: The contact is saved. | "
+                "Execution Status: Not Executed"
+            )
+            sheet.append(
+                [
+                    "",
+                    "Test Case",
+                    "83027-AC1 — Verify: Save the contact",
+                    "",
+                    "",
+                    "",
+                    "Day 2\\CRM",
+                    "",
+                    "Design",
+                    "Core (AC-Mandated)",
+                    "P1 (High)",
+                    "1) Pretest Setup: signed in\n2) Test Data: Topic = AED\n3) Security Role: Sales",
+                    description,
+                ]
+            )
+            sheet.append(["", "", "", "1", "Open the contact form.", "The form opens.", "", "", "", "", "", "", ""])
+            sheet.append(["", "", "", "2", "Save the contact.", "The contact is saved.", "", "", "", "", "", "", ""])
+            book.save(path)
+            book.close()
+            cases = MODULE.group_cases(MODULE.load_register_rows(path))
+        self.assertEqual(len(cases), 1)
+        self.assertEqual(cases[0]["id"], "TC-83027-001")
+        self.assertTrue(cases[0]["import_title"])
+        self.assertEqual(cases[0]["title"], "83027-AC1 — Verify: Save the contact")
+        self.assertEqual(cases[0]["area_path"], "Day 2\\CRM")
+        self.assertEqual(cases[0]["business_process"], "Create a contact")
+        self.assertEqual([step["number"] for step in cases[0]["steps"]], ["1", "2"])
+        ops = MODULE.patch_for_case(cases[0], [])
+        title = next(op["value"] for op in ops if op["path"] == "/fields/System.Title")
+        self.assertEqual(title, "83027-AC1 — Verify: Save the contact")
+
     @staticmethod
     def _write_approval(path: Path, status: str, answer: str | None, item_id: str = "DQ-TC-APPROVAL-001") -> None:
         path.write_text(

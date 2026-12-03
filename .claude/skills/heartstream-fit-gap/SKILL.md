@@ -14,7 +14,7 @@ The agent writes the classification. A script does not choose Fit or Gap.
 
 ## When
 
-**fit-gap-classifier** applies this skill after **transcript-story-extractor** has written the user-story rows, and before **gxp-impact-classifier**. Classify each User Story from its Title 3, the Description sentence, acceptance criteria, and the cited transcript excerpt. Leave Workshop, Feature, Epic, Issue, Risk, Task, and Test Case blank. `/expand-test-coverage` does not use this skill.
+**fit-gap-classifier** applies this skill after **transcript-story-extractor** has written the user-story rows, and before **gxp-impact-classifier**. Classify each User Story from its Title 3, the Description sentence, acceptance criteria, and the cited transcript excerpt. Leave Workshop, Feature, Epic, Issue, Risk, Task, and Test Case blank.
 
 ## Match
 

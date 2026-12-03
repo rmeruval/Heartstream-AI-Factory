@@ -13,22 +13,23 @@ Contracts for the public commands. Use these files — do not invent a parallel 
 | `msd-test-case-extraction-template.md` | `/generate-test-cases-from-user-stories` extraction notes |
 | `msd-test-case-rows-json-template.md` | case JSON before `msd_test_case_xlsx.py write` |
 | `gherkin-story-template.md` | `gherkin-acceptance-criteria-writer` |
-| `work-items-output.schema.json` | `/process-work-items-csv` |
-| `work-items-summary-template.md` | `/process-work-items-csv` enricher |
-| `test-cases-template.md` | legacy case-body shape; `/expand-test-coverage` output is the rulebook CSV |
-| `test-matrix-template.md` | `/expand-test-coverage` |
+| `work-items-output.schema.json` | not used by the four public commands |
+| `work-items-summary-template.md` | not used by the four public commands |
+| `test-cases-template.md` | legacy case-body shape; not a public command output |
+| `test-matrix-template.md` | not used by the four public commands |
 | `test-cases-br-coverage-template.md` | br-coverage-validator |
-| `test-package-review-template.md` | expand Phase 2b human gate |
-| `br-tc-taxonomy.md` / `generic-step-denylist.md` | expand companion quality |
-| `test-case-quality-metrics-template.md` | step-quality validator |
-| `intake-manifest.schema.md` | test-intake-normalizer |
-| `bdd-test-case-template.md` | expand when Gherkin expansion is in scope |
-| `plan-act-validate-refine-loop.md` | expand execution loop |
+| `test-package-review-template.md` | not used by the four public commands |
+| `br-tc-taxonomy.md` | not used by the four public commands |
+| `generic-step-denylist.md` | `/generate-test-cases-from-user-stories` step denylist |
+| `test-case-quality-metrics-template.md` | not used by the four public commands |
+| `intake-manifest.schema.md` | not used by the four public commands |
+| `bdd-test-case-template.md` | not used by the four public commands |
+| `plan-act-validate-refine-loop.md` | build/quality loop for the public commands |
 | `plan-as-input-protocol.md` | orchestrator when a governed plan or story artifact is supplied |
 | `ooda-self-heal-loop.md` | quality-agent (self-heal inner loop only) |
 | `subagent-io-template.md` | subagent return contract |
 | `audit-trail-template.md` | every public command |
 | `user-story-evaluation-metrics.yaml` | `/evaluate-user-stories` metric contract |
 | `user-story-evaluation-report-template.md` | `/evaluate-user-stories` evaluation JSON shape |
-| `user-story-source-analysis-contract.yaml` | `/generate-html-for-user-stories` analysis JSON validation |
-| `user-story-source-analysis-report-template.md` | `/generate-html-for-user-stories` analysis JSON shape |
+| `user-story-source-analysis-contract.yaml` | not used by the four public commands |
+| `user-story-source-analysis-report-template.md` | not used by the four public commands |

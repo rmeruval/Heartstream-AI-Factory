@@ -2,7 +2,7 @@
 
 | Field | Value |
 |-------|-------|
-| **Updated** | 2026-11-25 |
+| **Updated** | 2026-12-02 |
 | **Legend** | **User** = user-locked · **Agent** = agent recommendation accepted |
 
 ## Decisions
@@ -55,5 +55,6 @@
 | 2026-11-19 | `DQ-TC-APPROVAL-001` waived for the Contact and Account Management `/generate-test-cases-from-user-stories` package. The waiver allows the Azure DevOps test-case create. Workbook `artifacts/intake/test_cases/2026-11-19-C&AM-test-cases.xlsx`. Operator message: "Waive". | User | chat: Waive |
 | 2026-11-19 | `DQ-TC-APPROVAL-001` waived for the Opportunity-to-Close `/generate-test-cases-from-user-stories` package. The waiver allows the Azure DevOps test-case push. Workbook `artifacts/intake/test_cases/2026-11-19-OPP2CLOSE-test-cases.xlsx`. ADO Test Cases 2525–2543. Operator message: "Waive". | User | chat: Waive |
 | 2026-11-25 | `DQ-TC-APPROVAL-001` waived for the AP Setup and Mgt `/generate-test-cases-from-user-stories` package. The waiver allows the Azure DevOps test-case create. Workbook `artifacts/intake/test_cases/2026-11-25-msd-user-story-test-cases.xlsx`. ADO Test Cases 2599–2678 in Heartstream_agile. User Story relations did not attach. Operator message: "waive". | User | chat: waive |
+| 2026-12-02 | `DQ-TC-EXEC-APPROVAL-001` waived for `/execute-test-steps-playwright` case `TC-116937-003`. The waiver allows the Fail tag and discussion comment on Azure DevOps work item 2704. Operator message: "Waive". | User | chat: Waive |
 
 Only `harness-updater` appends rows. No secrets or PHI. Never overwrite a prior decision row.

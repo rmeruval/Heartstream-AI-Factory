@@ -25,6 +25,7 @@ from playwright_execution_results_xlsx import (  # noqa: E402
     SHEET_NAME,
     ResultsError,
     build_rows,
+    cases_for_application,
     load_cases_from_workbook,
     main,
     write_results,
@@ -227,6 +228,93 @@ def test_workbook_read_does_not_rewrite_source() -> None:
         assert source.read_bytes() == before
 
 
+def _ado_workbook(path: Path) -> None:
+    headers = [
+        "ID",
+        "Work Item Type",
+        "Title",
+        "Test Step",
+        "Step Action",
+        "Step Expected",
+        "Area Path",
+        "Assigned To",
+        "State",
+        "Test Category",
+        "Priority Category (P1/P2/P3)",
+        "PreTest Setup / Test Data / Security Role",
+        "Description",
+    ]
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Test Cases"
+    ws.append(headers)
+
+    def header(title: str, pretest: str, description: str) -> None:
+        ws.append(["", "Test Case", title, "", "", "", "", "", "Design", "", "", pretest, description])
+
+    def step(number: str, action: str, expected: str) -> None:
+        ws.append(["", "", "", number, action, expected, "", "", "", "", "", "", ""])
+
+    sales = "1) Pretest Setup: Application: Sales. The tester is a sales user."
+    finance = "1) Pretest Setup: Application: Finance and Operations. The tester is a finance user."
+    header(
+        "116767-AC1 — Verify: multiple contacts can be added",
+        sales,
+        "User Story: 116767 — Capture contact roles | Test Case ID: TC-116767-001 | Execution Status: Not Executed",
+    )
+    step("2", "Search for the opportunity.", "The opportunity is listed.")
+    step("1", "From the left navigation menu, select Opportunities.", "The Opportunities page is displayed.")
+    header(
+        "116767-AC4 — Verify: regional variations or exceptions",
+        sales,
+        "User Story: 116767 — Capture contact roles | Test Case ID: TC-116767-004 | "
+        "Execution Status: Blocked - Pending Clarification",
+    )
+    step("1", "Review contact roles for another region.", "To be confirmed.")
+    header(
+        "FA-1 — Verify: a fixed asset opens",
+        finance,
+        "User Story: 100 — Open a fixed asset | Test Case ID: TC-100-001 | Execution Status: Not Executed",
+    )
+    step("1", "Open Fixed assets.", "The Fixed assets list is displayed.")
+    wb.save(path)
+    wb.close()
+
+
+def test_test_cases_sheet_selects_integer_steps_and_omits_blocked() -> None:
+    rulebook = load_rulebook(RB_PATH)
+    with tempfile.TemporaryDirectory() as tmp:
+        source = Path(tmp) / "cases.xlsx"
+        _ado_workbook(source)
+        before = source.read_bytes()
+        cases = load_cases_from_workbook(source, rulebook)
+        assert source.read_bytes() == before
+        ids = [case["test_case_id"] for case in cases]
+        assert ids == ["TC-116767-001", "TC-100-001"]
+        assert "TC-116767-004" not in ids
+        sales = cases[0]
+        assert [step["step_number"] for step in sales["steps"]] == ["1", "2"]
+        assert sales["application"] == "Sales"
+        assert sales["steps"][0]["detailed_test_step"].startswith("From the left navigation menu")
+        selected = cases_for_application(cases, ["CRM", "Sales", "Sales Hub", "Customer Service Hub"])
+        assert [case["test_case_id"] for case in selected] == ["TC-116767-001"]
+        rows = build_rows(
+            selected,
+            [
+                {
+                    "test_case_id": "TC-116767-001",
+                    "actual_result": "- 1. The Opportunities page is displayed.\n- 2. The opportunity is listed.",
+                    "pass_fail_status": "Pass",
+                }
+            ],
+        )
+        assert len(rows) == 1
+        assert rows[0]["Test Steps"].startswith("1. From the left navigation menu")
+        assert "2. Search for the opportunity." in rows[0]["Test Steps"]
+        assert "TS01" not in rows[0]["Test Steps"]
+        assert "Blocked" not in rows[0]["Test Description"]
+
+
 def test_same_path_as_source_is_refused() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         source = Path(tmp) / "source.xlsx"
@@ -260,6 +348,7 @@ def main_tests() -> int:
         test_observation_outside_ps_set_and_empty_actual_fail,
         test_bs_label_inside_a_ps_step_is_refused,
         test_workbook_read_does_not_rewrite_source,
+        test_test_cases_sheet_selects_integer_steps_and_omits_blocked,
         test_same_path_as_source_is_refused,
     ]
     failed = 0

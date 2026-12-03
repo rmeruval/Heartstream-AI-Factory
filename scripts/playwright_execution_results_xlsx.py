@@ -1,19 +1,21 @@
 #!/usr/bin/env python3
 """Write the /execute-test-steps-playwright results workbook.
 
-Copies Test Case ID, Test Case Title, and TS step text from the source MSD
-register (read-only) or from playwright-case-reader case JSON. Merges Actual
-Result and Pass/Fail Status from an observations file. Does not save the
-source workbook and does not write a results markdown file.
+Copies Test Case ID, Test Case Title, and step text from the public Test Cases
+sheet (read-only) or from playwright-case-reader case JSON. A legacy register
+sheet is still read when the workbook is not that layout. Merges Actual Result
+and Pass/Fail Status from an observations file. Does not save the source
+workbook and does not write a results markdown file.
 
 One sheet, one row per executed Test Case ID:
 
     Test Case ID | Test Description | Test Steps | Expected Result
     | Actual Result | Pass/Fail Status
 
-Test Description is the register Test Case Title. Test Steps and Expected
-Result are the TS rows only, in TS01, TS02 order, each line prefixed with
-its Step #.
+On the Test Cases sheet, Test Steps and Expected Result are the integer
+Test Step rows, in 1, 2, 3 order, each line prefixed with that number.
+A legacy register still uses its TS rows. A case whose Description contains
+Execution Status: Blocked - Pending Clarification is omitted.
 
 Usage
 -----
@@ -51,12 +53,14 @@ except ImportError:  # pragma: no cover
     get_column_letter = None  # type: ignore
 
 from msd_test_case_xlsx_layout import (  # noqa: E402
+    BLOCKED_EXECUTION_STATUS,
     cell_str,
     load_rulebook,
     parse_step_band,
     role,
     sheet_name,
 )
+from resolve_playwright_application import application_matches  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_RULEBOOK = ROOT / "docs" / "intake" / "msd-test-case-rulebook.yaml"
@@ -77,8 +81,11 @@ _OTHER_BAND = re.compile(r"^(BS|PS)\d{2}\.")
 _ID_KEYS = ("test_case_id", "Test Case ID")
 _TITLE_KEYS = ("test_case_title", "Test Case Title")
 _STEP_KEYS = ("step_number", "Step #")
-_DETAIL_KEYS = ("detailed_test_step", "Detailed Test Step")
-_EXPECTED_KEYS = ("expected_result", "Expected Result")
+_DETAIL_KEYS = ("detailed_test_step", "Detailed Test Step", "step_action", "Step Action")
+_EXPECTED_KEYS = ("expected_result", "Expected Result", "step_expected", "Step Expected")
+_APP_RE = re.compile(r"Application:\s*([^.\n|]+)")
+_INTEGER_STEP = re.compile(r"^[1-9]\d*$")
+BLOCKED_MARKER = f"Execution Status: {BLOCKED_EXECUTION_STATUS}"
 
 _WIDTHS = {
     "Test Case ID": 18,
@@ -128,6 +135,88 @@ def _as_case(obj: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def application_from_pretest(text: str) -> str:
+    """The Application: value in a PreTest Setup cell, without the trailing period."""
+    match = _APP_RE.search(text or "")
+    return match.group(1).strip() if match else ""
+
+
+def is_blocked_description(text: str) -> bool:
+    return BLOCKED_MARKER in (text or "")
+
+
+def _is_integer_step(value: str) -> bool:
+    return bool(_INTEGER_STEP.fullmatch(str(value or "").strip()))
+
+
+def _ado_parser():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "push_test_cases_to_ado",
+        ROOT / "scripts" / "push-test-cases-to-ado.py",
+    )
+    module = importlib.util.module_from_spec(spec)
+    assert spec and spec.loader
+    spec.loader.exec_module(module)
+    return module
+
+
+def cases_from_ado_rows(rows: list[dict[str, str]]) -> list[dict[str, Any]]:
+    """Integer Test Step rows from the public Test Cases sheet. Blocked shells are omitted."""
+    order: list[str] = []
+    grouped: dict[str, dict[str, Any]] = {}
+    for row in rows:
+        description = row.get("Test Case Description") or ""
+        if is_blocked_description(description):
+            continue
+        cid = (row.get("Test Case ID") or "").strip()
+        if not cid:
+            continue
+        if cid not in grouped:
+            pretest = row.get("Preconditions") or ""
+            grouped[cid] = {
+                "test_case_id": cid,
+                "test_case_title": row.get("Test Case Title") or "",
+                "test_case_description": description,
+                "application": (row.get("Application / ISV") or "").strip() or application_from_pretest(pretest),
+                "business_process": row.get("Business Process") or "",
+                "steps": [],
+            }
+            order.append(cid)
+        number = str(row.get("Step #") or "").strip()
+        if number.endswith(".0") and number[:-2].isdigit():
+            number = str(int(float(number)))
+        if not _is_integer_step(number):
+            continue
+        grouped[cid]["steps"].append(
+            {
+                "step_number": number,
+                "detailed_test_step": row.get("Detailed Test Step") or "",
+                "expected_result": row.get("Expected Result") or "",
+            }
+        )
+    cases: list[dict[str, Any]] = []
+    for cid in order:
+        case = grouped[cid]
+        case["steps"].sort(key=lambda step: int(step["step_number"]))
+        if case["steps"]:
+            cases.append(case)
+    return cases
+
+
+def cases_for_application(cases: list[dict[str, Any]], tokens: list[str]) -> list[dict[str, Any]]:
+    """Keep cases whose PreTest Application matches the resolved registry tokens."""
+    selected: list[dict[str, Any]] = []
+    for case in cases:
+        if is_blocked_description(str(case.get("test_case_description") or "")):
+            continue
+        application = str(case.get("application") or "")
+        if application_matches(application, tokens):
+            selected.append(case)
+    return selected
+
+
 def load_cases_from_json(path: Path) -> list[dict[str, Any]]:
     data = json.loads(path.read_text(encoding="utf-8"))
     if isinstance(data, dict) and isinstance(data.get("cases"), list):
@@ -145,7 +234,7 @@ def load_cases_from_json(path: Path) -> list[dict[str, Any]]:
 
 
 def load_cases_from_workbook(path: Path, rulebook: dict[str, Any]) -> list[dict[str, Any]]:
-    """Read the register sheet. The workbook is not saved."""
+    """Read the public Test Cases sheet, or the legacy register. The workbook is not saved."""
     _require_openpyxl()
     id_header = role(rulebook, "register", "test_case_id")
     title_header = role(rulebook, "register", "test_case_title")
@@ -157,6 +246,10 @@ def load_cases_from_workbook(path: Path, rulebook: dict[str, Any]) -> list[dict[
 
     wb = load_workbook(path, read_only=True, data_only=True)
     try:
+        if "Test Cases" in wb.sheetnames:
+            ado_rows = _ado_parser()._rows_from_ado_grid(list(wb["Test Cases"].iter_rows(values_only=True)))
+            if ado_rows is not None:
+                return cases_from_ado_rows(ado_rows)
         if register_name not in wb.sheetnames:
             raise ResultsError(f"register sheet {register_name!r} is missing")
         ws = wb[register_name]
@@ -248,6 +341,27 @@ def _ts_steps(case: dict[str, Any]) -> list[dict[str, str]]:
     return [step for _, _, step in selected]
 
 
+def _integer_steps(case: dict[str, Any]) -> list[dict[str, str]]:
+    selected: list[tuple[int, int, dict[str, str]]] = []
+    for position, step in enumerate(case.get("steps") or []):
+        number = str(step.get("step_number") or "").strip()
+        if not _is_integer_step(number):
+            continue
+        selected.append((int(number), position, step))
+    selected.sort(key=lambda item: (item[0], item[1]))
+    return [step for _, _, step in selected]
+
+
+def _executable_steps(case: dict[str, Any]) -> list[dict[str, str]]:
+    """Integer Test Step rows on the public sheet. A legacy case still uses its TS rows."""
+    if is_blocked_description(str(case.get("test_case_description") or "")) or case.get("blocked") is True:
+        return []
+    numbered = _integer_steps(case)
+    if numbered:
+        return numbered
+    return _ts_steps(case)
+
+
 def _prefixed(step: dict[str, str], field: str) -> str:
     return f"{step['step_number']}. {step[field]}".rstrip()
 
@@ -263,7 +377,7 @@ def build_rows(cases: list[dict[str, Any]], observations: list[dict[str, str]]) 
         if cid in seen_ids:
             raise ResultsError(f"duplicate Test Case ID {cid}")
         seen_ids.add(cid)
-        steps = _ts_steps(case)
+        steps = _executable_steps(case)
         if not steps:
             continue
         by_id[cid] = (case, steps)
@@ -291,9 +405,12 @@ def build_rows(cases: list[dict[str, Any]], observations: list[dict[str, str]]) 
             continue
         case, steps = by_id[cid]
         for step in steps:
-            parsed = parse_step_band(step["step_number"])
-            if parsed is None or parsed[0] != "TS":
-                raise ResultsError(f"{cid}: step label is not TS")
+            number = str(step.get("step_number") or "").strip()
+            parsed = parse_step_band(number)
+            if parsed is not None and parsed[0] != "TS":
+                raise ResultsError(f"{cid}: step label is not a Test Step")
+            if parsed is None and not _is_integer_step(number):
+                raise ResultsError(f"{cid}: step label is not a Test Step")
         test_steps = "\n".join(_prefixed(step, "detailed_test_step") for step in steps)
         expected = "\n".join(_prefixed(step, "expected_result") for step in steps)
         if any(_OTHER_BAND.match(line.strip()) for line in test_steps.splitlines()):

@@ -58,10 +58,8 @@ pipeline:
   commands:
     - generate-user-stories-from-transcript
     - generate-test-cases-from-user-stories
-    - expand-test-coverage
-    - process-work-items-csv
     - evaluate-user-stories
-    - generate-html-for-user-stories
+    - execute-test-steps-playwright
 
 user_story_pipeline:
   story_command: generate-user-stories-from-transcript
@@ -179,41 +177,6 @@ user_story_evaluation:
   # Jaccard floor proposes candidate pairs only (ASSUMPTION-USEVAL-003). It is not a match threshold.
   candidate_jaccard_floor: 0.28
 
-# Independent source traceability HTML for manual and AI CSVs (/generate-html-for-user-stories).
-user_story_source_analysis:
-  command: generate-html-for-user-stories
-  agent: user-story-evaluation-agent
-  mode: source-traceability-html
-  rulebook: docs/intake/user-story-csv-rulebook.yaml
-  analysis_contract: .claude/templates/user-story-source-analysis-contract.yaml
-  report_template: .claude/templates/user-story-source-analysis-report-template.md
-  script: scripts/generate_user_story_source_analysis.py
-  allocate_run_script: scripts/generate_user_story_source_analysis.py allocate-run
-  new_run_only: true
-  out_dir: artifacts/evaluation
-  pipeline_dir: artifacts/evaluation/.pipeline
-  sow_json: artifacts/work-items/SOW.json
-  public_manual_html: artifacts/evaluation/<date>-manual-user-story-analysis[-slug][-vN].html
-  public_manual_json: artifacts/evaluation/<date>-manual-user-story-analysis[-slug][-vN].json
-  public_ai_html: artifacts/evaluation/<date>-ai-user-story-analysis[-slug][-vN].html
-  public_ai_json: artifacts/evaluation/<date>-ai-user-story-analysis[-slug][-vN].json
-  subagents:
-    knowledge_base: source-knowledge-base-unifier
-    analyzer: user-story-source-traceability-analyzer
-
-# Transcript → matched Feature → rulebook test-case CSV (/expand-test-coverage).
-test_case_pipeline:
-  command: expand-test-coverage
-  agent: test-agent
-  mode: from-transcript
-  epic_json: artifacts/work-items/epic.json
-  feature_json: artifacts/work-items/feature.json
-  rulebook: docs/intake/user-story-csv-rulebook.yaml
-  rows_json: artifacts/intake/test_cases/<date>-test-case-rows.json
-  public_csv: artifacts/intake/test_cases/<date>-test-cases.csv
-  strong_threshold_ref: work_item_mapping.strong_threshold
-  winner_margin_ref: work_item_mapping.winner_margin
-
 # User Story Excel → one workbook per user story (/generate-test-cases-from-user-stories).
 msd_test_case_pipeline:
   command: generate-test-cases-from-user-stories
@@ -223,6 +186,13 @@ msd_test_case_pipeline:
   source_rulebook: docs/intake/user-story-csv-rulebook.yaml
   extract_script: scripts/msd_test_case_xlsx.py
   enrich_script: scripts/enrich-msd-source-stories.py
+  requirement_layer_script: scripts/cursor_tc_requirement_layer.py
+  requirement_corpus: artifacts/intake/test_cases/<date>-cursor-requirement-corpus.json
+  gap_register: artifacts/intake/test_cases/<date>-cursor-gap-register.json
+  clarification_register: artifacts/intake/test_cases/<date>-cursor-clarification-register.json
+  derived_business_rules: artifacts/intake/test_cases/<date>-cursor-derived-business-rules.json
+  input_manifest: artifacts/intake/test_cases/<date>-cursor-input-manifest.json
+  traceability_xlsx: artifacts/intake/test_cases/<date>-cursor-requirement-traceability.xlsx
   coherence_module: scripts/msd_test_case_coherence.py
   coherence_regression: scripts/test_msd_test_case_coherence.py
   validate_script: scripts/validate-msd-test-case-xlsx.py
@@ -249,7 +219,7 @@ msd_test_case_pipeline:
     out_dir: inputs
     header_csv: "67 - Lead Scoring & Qualification Business Process User Stories.csv"
 
-# User-story workbook PS rows → execution results Excel (/execute-test-steps-playwright).
+# Public Test Cases sheet integer steps → execution results Excel (/execute-test-steps-playwright).
 playwright_execution:
   command: execute-test-steps-playwright
   agent: test-agent
@@ -280,6 +250,7 @@ playwright_execution:
       settled_capture: artifacts/intake/.pipeline/crm-tour-pages/
       application_isv_tokens:
         - CRM
+        - Sales
         - Sales Hub
         - Customer Service Hub
     FNO:

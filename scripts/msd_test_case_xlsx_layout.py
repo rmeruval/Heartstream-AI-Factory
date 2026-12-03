@@ -181,6 +181,7 @@ def _style_colors(styling: dict[str, Any]) -> dict[str, str]:
         "metrics_row": "EAF2F8",
         "design_basis_row": "F3F6F8",
         "on_dark": "FFFFFF",
+        "clarification_row": "FFE5B4",
     }
     merged = {**defaults, **(styling.get("colors") or {})}
     return merged
@@ -623,16 +624,22 @@ def ac_title_re(rulebook: dict[str, Any]) -> re.Pattern[str]:
     return re.compile(raw)
 
 
-def format_ac_title(story_key: str, criterion_index: int, branch_index: int, outcome: str) -> str:
-    """Public title. Traceability stays in Description via format_trace_token."""
-    _ = (story_key, criterion_index, branch_index)
+def format_ac_title(
+    story_key: str,
+    criterion_index: int,
+    branch_index: int,
+    outcome: str,
+    *,
+    prefix: str | None = None,
+) -> str:
+    """Public title: {story id}-AC{n} — Verify: {one outcome}."""
+    _ = branch_index
+    tag = (prefix or f"AC{int(criterion_index)}").strip()
     outcome_text = re.sub(r"\s+", " ", (outcome or "").strip())
+    outcome_text = re.sub(r"(?i)^verify:?\s*", "", outcome_text).strip()
     if not outcome_text:
-        return "Verify"
-    if outcome_text.lower().startswith("verify"):
-        rest = outcome_text[6:].lstrip()
-        return f"Verify {rest}".rstrip()
-    return f"Verify {outcome_text}"
+        outcome_text = "the stated outcome"
+    return f"{story_key}-{tag} — Verify: {outcome_text}"
 
 
 def format_trace_token(story_key: str, criterion_index: int, branch_index: int) -> str:
@@ -668,44 +675,99 @@ def trace_token_for(case: dict[str, Any]) -> str:
     return ""
 
 
-def compose_case_description(case: dict[str, Any]) -> str:
-    explicit = cell_str(case.get("description"))
+def priority_word(category: str) -> str:
+    text = cell_str(category)
+    if text.startswith("P1"):
+        return "High"
+    if text.startswith("P3"):
+        return "Low"
+    return "Medium"
+
+
+def default_test_category(case: dict[str, Any]) -> str:
+    explicit = cell_str(case.get("test_category"))
     if explicit:
-        lines = [explicit]
-    else:
-        story_id = cell_str(case.get("user_story_id"))
-        story_title = cell_str(case.get("source_story_title") or case.get("business_process"))
-        lines = [f"User Story: {story_id} — {story_title}".strip()]
-        ac_ids = case.get("ac_ids") or []
-        ac_text = case.get("ac_text") or case.get("happy_path_criteria") or []
-        if isinstance(ac_text, str):
-            ac_text = [ac_text]
-        if not isinstance(ac_ids, list):
-            ac_ids = [ac_ids]
-        if isinstance(ac_text, list):
-            for index, text in enumerate(ac_text):
-                token = cell_str(ac_ids[index]) if index < len(ac_ids) else ""
-                sentence = cell_str(text)
-                if token or sentence:
-                    lines.append(f"Acceptance Criteria: {token} {sentence}".strip())
-        path = cell_str(case.get("path_type"))
-        if path:
-            lines.append(f"Path: {path}")
-        extra = cell_str(case.get("test_case_description"))
-        blob = "\n".join(lines)
-        if extra and extra not in blob:
-            lines.append(extra)
-    token = trace_token_for(case)
-    blob = "\n".join(lines)
-    if token and token not in blob:
-        lines.append(f"Trace: {token}")
-    details = case.get("integration_details")
-    if isinstance(details, dict):
-        for key, value in details.items():
-            text = cell_str(value)
-            if text:
-                lines.append(f"{str(key).replace('_', ' ')}: {text}")
-    return "\n".join(line for line in lines if line)
+        return explicit
+    tag = cell_str(case.get("source_tag")).upper()
+    path = cell_str(case.get("path_type")).lower()
+    if tag in {"DD", "N/A"} or path in {"edge", "negative"}:
+        return "Edge Case / Recommendation"
+    return "Core (AC-Mandated)"
+
+
+def default_priority_category(case: dict[str, Any]) -> str:
+    explicit = cell_str(case.get("priority_category"))
+    if explicit:
+        return explicit
+    tag = cell_str(case.get("source_tag")).upper()
+    path = cell_str(case.get("path_type")).lower()
+    title = cell_str(case.get("test_case_title") or case.get("title")).lower()
+    if "owner" in title:
+        return "P3 (Low)"
+    if tag in {"DD", "N/A"} or path in {"edge", "negative"}:
+        return "P2 (Medium)"
+    return "P1 (High)"
+
+
+BLOCKED_EXECUTION_STATUS = "Blocked - Pending Clarification"
+
+
+def execution_status_for(case: dict[str, Any]) -> str:
+    explicit = cell_str(case.get("execution_status"))
+    if explicit:
+        return explicit
+    if case.get("blocked") is True:
+        return BLOCKED_EXECUTION_STATUS
+    return "Not Executed"
+
+
+def public_case_id(case: dict[str, Any], sequence: int) -> str:
+    explicit = cell_str(case.get("public_case_id"))
+    if explicit:
+        return explicit
+    return f"TC-{story_key_for(case)}-{sequence:03d}"
+
+
+def requirement_label(case: dict[str, Any]) -> str:
+    explicit = cell_str(case.get("requirement"))
+    if explicit:
+        return explicit
+    ac_ids = case.get("ac_ids") or []
+    if isinstance(ac_ids, str):
+        ac_ids = [ac_ids]
+    labels = [cell_str(item) for item in ac_ids if cell_str(item)]
+    if labels:
+        return ", ".join(labels)
+    tag = cell_str(case.get("source_tag")).upper()
+    if tag == "N/A":
+        return "Not referenced in this story's acceptance criteria"
+    if tag == "DD":
+        return "Business Data Dictionary"
+    return "Not referenced"
+
+
+def compose_case_description(case: dict[str, Any], sequence: int = 1) -> str:
+    explicit = cell_str(case.get("description"))
+    if explicit and "Test Case ID:" in explicit and "Execution Status:" in explicit:
+        return explicit
+    story_id = story_key_for(case)
+    story_title = cell_str(case.get("source_story_title") or case.get("business_process"))
+    overall = cell_str(case.get("overall_expected") or case.get("test_case_description")) or "Not stated in the source."
+    comments = cell_str(case.get("comments"))
+    query = cell_str(case.get("query_id"))
+    if query and query not in comments:
+        comments = f"{comments} See {query}.".strip()
+    parts = [
+        f"User Story: {story_id} — {story_title}".strip(),
+        f"Test Case ID: {public_case_id(case, sequence)}",
+        f"Requirement: {requirement_label(case)}",
+        f"Priority: {priority_word(default_priority_category(case))}",
+        f"Overall Expected Result: {overall}",
+        f"Execution Status: {execution_status_for(case)}",
+    ]
+    if comments:
+        parts.append(f"Comments: {comments}")
+    return " | ".join(parts)
 
 
 def pretest_headings(rulebook: dict[str, Any]) -> list[str]:
@@ -717,7 +779,7 @@ def pretest_headings(rulebook: dict[str, Any]) -> list[str]:
 
 
 def ensure_pretest_headings(case: dict[str, Any], rulebook: dict[str, Any]) -> str:
-    """Put cited setup under the four headings. Missing sections record the absence."""
+    """Three numbered parts. Feature enablement the story cites stays in part 1."""
     headings = pretest_headings(rulebook)
     raw = cell_str(case.get("pretest_setup") or case.get("preconditions"))
     if headings and all(heading.lower() in raw.lower() for heading in headings):
@@ -725,15 +787,25 @@ def ensure_pretest_headings(case: dict[str, Any], rulebook: dict[str, Any]) -> s
     absent = cell_str(
         ((rulebook.get("generation") or {}).get("precondition_step_coherence") or {}).get("absent_sentence")
     ) or "Not stated in the source."
-    environment = raw or absent
-    feature = cell_str(case.get("feature_enablement")) or absent
-    test_data = cell_str(case.get("test_data")) or absent
-    roles = cell_str(case.get("security_roles")) or absent
+    setup = raw
+    test_data = cell_str(case.get("test_data"))
+    roles = cell_str(case.get("security_roles"))
+    feature = cell_str(case.get("feature_enablement"))
+    environment = re.search(r"(?is)environment:\s*(.*?)(?:\n\s*feature enablement|\n\s*test data:|$)", raw)
+    if environment:
+        setup = environment.group(1).strip()
+    data_match = re.search(r"(?is)test data:\s*(.*?)(?:\n\s*security roles?:|$)", raw)
+    if data_match and not test_data:
+        test_data = data_match.group(1).strip()
+    role_match = re.search(r"(?is)security roles?:\s*(.*)$", raw)
+    if role_match and not roles:
+        roles = role_match.group(1).strip()
+    if feature:
+        setup = f"{setup} {feature}".strip()
     return (
-        f"Environment:\n{environment}\n\n"
-        f"Feature enablement and dependencies:\n{feature}\n\n"
-        f"Test Data:\n{test_data}\n\n"
-        f"Security Roles:\n{roles}"
+        f"1) Pretest Setup: {setup or absent}\n"
+        f"2) Test Data: {test_data or absent}\n"
+        f"3) Security Role: {roles or absent}"
     )
 
 
@@ -745,15 +817,21 @@ def denormalize_import_rows(rulebook: dict[str, Any], cases: list[dict[str, Any]
     work_item_type = str(cfg.get("work_item_type") or "Test Case")
     state_default = str(cfg.get("state_default") or "Design")
     out: list[dict[str, str]] = []
+    sequence_by_story: dict[str, int] = {}
     for case in cases:
+        story_key = story_key_for(case)
+        sequence_by_story[story_key] = sequence_by_story.get(story_key, 0) + 1
+        sequence = sequence_by_story[story_key]
         header = blank_row(cols)
         title = cell_str(case.get("test_case_title") or case.get("title"))
         header[roles["title"]] = title
         header[roles["work_item_type"]] = work_item_type
         header[roles["state"]] = state_default
         header[roles["area_path"]] = cell_str(case.get("area_path"))
+        header[roles["test_category"]] = default_test_category(case)
+        header[roles["priority_category"]] = default_priority_category(case)
         header[roles["pretest_setup"]] = ensure_pretest_headings(case, rulebook)
-        header[roles["description"]] = compose_case_description(case)
+        header[roles["description"]] = compose_case_description(case, sequence)
         out.append(header)
         steps = case.get("steps") or []
         for index, step in enumerate(steps, start=1):
@@ -959,7 +1037,7 @@ def write_workbook(
     also_csv: Path | None = None,
     package: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Write the ADO import sheet and the QA package sheets."""
+    """Write the public Test Cases sheet. Gap rows stay in the JSON registers."""
     _require_openpyxl()
     styling = _styling(rulebook)
     import_rows = denormalize_import_rows(rulebook, cases)
@@ -970,10 +1048,6 @@ def write_workbook(
 
     wb = Workbook()
     _write_import_sheet(wb, rulebook, styling, import_rows)
-    _write_plain_sheet(wb, rulebook, styling, "story_classification", classification_rows(rulebook, cases, gaps))
-    _write_plain_sheet(wb, rulebook, styling, "requirement_gaps", gap_rows(rulebook, gaps))
-    _write_plain_sheet(wb, rulebook, styling, "scope_clarifications", clarification_rows(rulebook, gaps))
-    _write_plain_sheet(wb, rulebook, styling, "coverage_matrix", matrix_rows(rulebook, cases, gaps))
     path.parent.mkdir(parents=True, exist_ok=True)
     wb.save(path)
 
@@ -1028,29 +1102,51 @@ def _write_import_sheet(
     n = len(cols)
     header_row = int(cfg.get("header_row") or 1)
     _write_table_header_row(ws, header_row, cols, styling, "ado_import")
-    wrap_headers = {"Step Action", "Step Expected", "PreTest Setup", "Description", "Title"}
+    wrap_headers = {
+        "Step Action",
+        "Step Expected",
+        "PreTest Setup / Test Data / Security Role",
+        "Description",
+        "Title",
+        "Test Category",
+        "Priority Category (P1/P2/P3)",
+    }
     wrap_idx = [i for i, name in enumerate(cols, start=1) if name in wrap_headers]
     widths = {
         "ID": 12,
         "Work Item Type": 16,
-        "Title": 42,
+        "Title": 55,
         "Test Step": 12,
         "Step Action": 48,
         "Step Expected": 42,
         "Area Path": 28,
         "Assigned To": 18,
         "State": 12,
-        "PreTest Setup": 36,
-        "Description": 48,
+        "Test Category": 28,
+        "Priority Category (P1/P2/P3)": 24,
+        "PreTest Setup / Test Data / Security Role": 42,
+        "Description": 55,
     }
     for index, name in enumerate(cols, start=1):
         ws.column_dimensions[get_column_letter(index)].width = widths.get(name, 18)
     start = int(cfg.get("data_start_row") or 2)
+    roles = rulebook["columns"]["ado_import"]["roles"]
+    title_key = str(roles["title"])
+    description_key = str(roles["description"])
+    blocked_marker = f"Execution Status: {BLOCKED_EXECUTION_STATUS}"
+    clarification_fill = _solid_fill(_style_colors(styling)["clarification_row"])
+    highlight = False
     for offset, row in enumerate(import_rows):
         excel_row = start + offset
+        title = str(row.get(title_key) or "")
+        description = str(row.get(description_key) or "")
+        if title or description:
+            highlight = blocked_marker in description
         for column, name in enumerate(cols, start=1):
             ws.cell(excel_row, column, row.get(name, ""))
         _apply_data_row_style(ws, excel_row, n, styling, wrap_idx)
+        if highlight:
+            _paint_cells(ws, excel_row, 1, n, clarification_fill)
         _set_auto_data_row_height(ws, excel_row, wrap_idx, styling, "ado_import")
     if cfg.get("freeze_panes"):
         ws.freeze_panes = cfg["freeze_panes"]
@@ -1376,7 +1472,87 @@ _TEMPLATE_PHRASES = (
 )
 _CRITERION_ONLY_STEP = re.compile(r"(?i)\bcriterion\s+\d+\b")
 _FIELD_VALUE = re.compile(r"^([^=\n]+?)\s*=\s*(.+?)\s*$")
-_TEST_DATA_SECTION = re.compile(r"(?is)test data:\s*(.*?)(?:\n\s*security roles:|$)")
+_TEST_DATA_SECTION = re.compile(
+    r"(?is)(?:2\)\s*)?test data:\s*(.*?)(?:\n\s*(?:3\)\s*)?security roles?:|$)"
+)
+_TESTER_NOTE = re.compile(r"(?i)\s*\(tester data, not a story fact\)\s*$")
+_CATEGORY_VALUE = re.compile(
+    r"(?i)^(?:workshop\b.*|value not stated|tester data|not stated(?:\s+in the source)?|tbd|placeholder\b.*|n/?a)$"
+)
+
+
+def tester_value_concrete(value: str) -> str:
+    """Drop the tester-data note so the remaining words are the typed value."""
+    return _TESTER_NOTE.sub("", value or "").strip()
+
+
+def is_category_tester_value(value: str) -> bool:
+    """True when the value names a kind of data instead of a typeable dummy."""
+    concrete = tester_value_concrete(value)
+    if not concrete:
+        return True
+    return _CATEGORY_VALUE.match(concrete) is not None
+
+
+def _missing_reopen(title: str, steps: list[dict[str, Any]], path: str, test_type: str, description: str) -> bool:
+    """A positive case that saves a record ends by reopening it."""
+    if "Blocked - Pending Clarification" in (description or ""):
+        return False
+    if re.search(r"(?i)\breject|clarification|cannot\b", title or ""):
+        return False
+    path_text = (path or "").lower()
+    if path_text and path_text not in {"happy", "positive"}:
+        return False
+    if not path_text and "positive" not in (test_type or "").lower() and test_type:
+        return False
+    actions = [
+        _step_text(step, "step_action", "detailed_test_step")
+        for step in steps
+        if isinstance(step, dict)
+    ]
+    if not actions or not re.search(r"(?i)\bsave\b", " ".join(actions)):
+        return False
+    last = steps[-1] if isinstance(steps[-1], dict) else {}
+    closing = _step_text(last, "step_action", "detailed_test_step") + " " + _step_text(
+        last, "step_expected", "expected_result"
+    )
+    return re.search(r"(?i)re-?open", closing) is None
+
+
+def step_sentence_count(text: str) -> int:
+    """Count sentences in a Step Action. One trailing stop is still one sentence."""
+    parts = re.split(r"[.!?]+", (text or "").strip())
+    return sum(1 for part in parts if part.strip())
+
+
+_ENTRY_ACTION = re.compile(r"(?i)\b(?:enter|type)\b")
+_NAV_OR_SAVE_ACTION = re.compile(r"(?i)\b(?:open|navigate|search|select|save|click|sign in)\b")
+
+
+def step_mixes_navigation_with_entry(text: str) -> bool:
+    """An Enter or Type step names one field.
+
+    It still fails when that sentence also navigates, searches, clicks, or saves.
+    """
+    body = text or ""
+    return _ENTRY_ACTION.search(body) is not None and _NAV_OR_SAVE_ACTION.search(body) is not None
+
+
+_FIELD_LIST_SPLIT = re.compile(r"(?i)\s*(?:,|\band\b)\s*")
+
+
+def step_enters_multiple_fields(text: str) -> bool:
+    """An Enter or Type step names one field. A comma or 'and' list fails."""
+    match = _ENTRY_ACTION.search(text or "")
+    if match is None:
+        return False
+    tail = (text or "")[match.end() :]
+    using = re.search(r"(?i)\busing\b", tail)
+    if using:
+        tail = tail[: using.start()]
+    tail = tail.strip(" .")
+    parts = [part.strip(" .") for part in _FIELD_LIST_SPLIT.split(tail) if part.strip(" .")]
+    return len(parts) >= 2
 
 
 def _template_phrase(text: str) -> str:
@@ -1427,7 +1603,6 @@ def check_authoring_contract(
     findings: list[str] = []
     critical = 0
     title_re = ac_title_re(rulebook)
-    trace_re = re.compile(r"\bAC\d+\.\d+\b")
     covered_ids: set[str] = set()
     cfg = ((rulebook.get("validation") or {}).get("acceptance_coverage") or {})
     try:
@@ -1449,18 +1624,18 @@ def check_authoring_contract(
         if title and not title_re.match(title):
             findings.append(f"case {cid}: Title {title!r} does not match the AC title pattern")
             critical += 1
-        if not trace_re.search(description):
-            findings.append(f"case {cid}: Description is missing the AC trace token")
+        if "Requirement:" not in description or "Test Case ID:" not in description:
+            findings.append(f"case {cid}: Description is missing the requirement and test case id")
             critical += 1
         story_id = cell_str(case.get("user_story_id"))
-        if story_id and re.search(rf"\b{re.escape(story_id)}\b", title):
-            findings.append(f"case {cid}: Title contains the user story id")
+        if story_id and not title.startswith(f"{story_id}-"):
+            findings.append(f"case {cid}: Title does not start with the user story id")
             critical += 1
         title_phrase = _template_phrase(title)
         if title_phrase:
             findings.append(f"case {cid}: Title uses template phrase {title_phrase!r}")
             critical += 1
-        title_body = re.sub(r"(?i)^verify\s+", "", title).strip()
+        title_body = re.sub(r"(?is)^.*?verify:\s*", "", title).strip() or re.sub(r"(?i)^verify\s+", "", title).strip()
         criteria = _criterion_texts(case)
         if title_body and any(_copies_text(title_body, text, verbatim_share) for text in criteria):
             findings.append(f"case {cid}: Title copies the acceptance criterion")
@@ -1488,6 +1663,7 @@ def check_authoring_contract(
                 critical += 1
         story_class = cell_str(case.get("story_class"))
         path = cell_str(case.get("path_type"))
+        test_type = cell_str(case.get("test_type"))
         if story_class == "OOB" and path in {"Negative", "Conditional", "Edge"} and case.get("branch_stated") is not True:
             findings.append(f"case {cid}: OOB {path} case is not a stated branch")
             critical += 1
@@ -1499,9 +1675,11 @@ def check_authoring_contract(
             text = cell_str(token)
             if text:
                 covered_ids.add(text)
-        if trace_re.search(description):
-            for match in re.finditer(r"\b(AC\d+)\.\d+\b", description):
-                covered_ids.add(match.group(1))
+        for match in re.finditer(r"\b(AC\d+)\b", description):
+            covered_ids.add(match.group(1))
+        if _missing_reopen(title, steps, path, test_type, description):
+            findings.append(f"case {cid}: a positive save case must reopen the record")
+            critical += 1
         pretest = ensure_pretest_headings(case, rulebook)
         pairs = _field_values(_test_data_section(case, rulebook))
         if pairs:
@@ -1520,15 +1698,32 @@ def check_authoring_contract(
                 cited.append(described)
             cited_blob = " ".join(cited)
             for label, value in pairs:
-                if _value_in_text(value, cited_blob):
-                    continue
-                if _value_in_text(value, step_blob):
+                concrete = tester_value_concrete(value)
+                if is_category_tester_value(value):
                     findings.append(
-                        f"case {cid}: Step copies tester value {value!r} from Test Data field {label!r}"
+                        f"case {cid}: Test Data field {label!r} uses a category label {concrete!r}"
+                    )
+                    critical += 1
+                    continue
+                if _value_in_text(concrete, cited_blob):
+                    continue
+                if _value_in_text(concrete, step_blob):
+                    findings.append(
+                        f"case {cid}: Step copies tester value {concrete!r} from Test Data field {label!r}"
                     )
                     critical += 1
         for step in steps:
-            phrase = repeated_session_phrase(pretest, _step_text(step, "step_action", "detailed_test_step"), rulebook)
+            action = _step_text(step, "step_action", "detailed_test_step")
+            if step_sentence_count(action) > 1:
+                findings.append(f"case {cid}: Step Action has more than one sentence")
+                critical += 1
+            if step_enters_multiple_fields(action):
+                findings.append(f"case {cid}: Step Action enters more than one field")
+                critical += 1
+            if step_mixes_navigation_with_entry(action):
+                findings.append(f"case {cid}: Step Action mixes navigation with entry")
+                critical += 1
+            phrase = repeated_session_phrase(pretest, action, rulebook)
             if phrase:
                 findings.append(f"case {cid}: Step Action repeats session setup {phrase!r} already in PreTest Setup")
                 critical += 1
@@ -1597,6 +1792,8 @@ def validate_workbook(rulebook: dict[str, Any], xlsx_path: Path) -> tuple[list[s
     work_item_type = str(cfg.get("work_item_type") or "Test Case")
     step_pattern = re.compile(str(((rulebook.get("generation") or {}).get("steps") or {}).get("pattern") or r"^[1-9][0-9]*$"))
     current_title = ""
+    current_description = ""
+    current_steps: list[dict[str, str]] = []
     step_numbers: list[int] = []
     case_count = 0
 
@@ -1613,6 +1810,9 @@ def validate_workbook(rulebook: dict[str, Any], xlsx_path: Path) -> tuple[list[s
                 f"case {current_title!r}: Test Step must be 1..n with no gaps, got {step_numbers}"
             )
             critical += 1
+        if _missing_reopen(current_title, current_steps, "", "", current_description):
+            findings.append(f"case {current_title!r}: a positive save case must reopen the record")
+            critical += 1
 
     for offset, row in enumerate(rows):
         line = data_start + offset
@@ -1622,6 +1822,8 @@ def validate_workbook(rulebook: dict[str, Any], xlsx_path: Path) -> tuple[list[s
             _close_case()
             case_count += 1
             current_title = cell_str(row.get(roles["title"]))
+            current_description = cell_str(row.get(roles["description"]))
+            current_steps = []
             step_numbers = []
             if cell_str(row.get(roles["ado_id"])):
                 findings.append(f"row {line}: ID must be blank")
@@ -1635,11 +1837,12 @@ def validate_workbook(rulebook: dict[str, Any], xlsx_path: Path) -> tuple[list[s
             if not current_title or not title_re.match(current_title):
                 findings.append(f"row {line}: Title {current_title!r} does not match the AC title pattern")
                 critical += 1
-            if not cell_str(row.get(roles["description"])):
+            description = cell_str(row.get(roles["description"]))
+            if not description:
                 findings.append(f"row {line}: Description is empty")
                 critical += 1
-            elif not re.search(r"\bAC\d+\.\d+\b", cell_str(row.get(roles["description"]))):
-                findings.append(f"row {line}: Description is missing the AC trace token")
+            elif "Requirement:" not in description or "Test Case ID:" not in description:
+                findings.append(f"row {line}: Description is missing the requirement and test case id")
                 critical += 1
             pretest = cell_str(row.get(roles["pretest_setup"]))
             for heading in pretest_headings(rulebook):
@@ -1659,10 +1862,27 @@ def validate_workbook(rulebook: dict[str, Any], xlsx_path: Path) -> tuple[list[s
             critical += 1
         else:
             step_numbers.append(int(step_raw))
+        current_steps.append(
+            {
+                "step_action": cell_str(row.get(roles["step_action"])),
+                "step_expected": cell_str(row.get(roles["step_expected"])),
+            }
+        )
         if not cell_str(row.get(roles["step_action"])) or not cell_str(row.get(roles["step_expected"])):
             findings.append(f"row {line}: Step Action and Step Expected are required")
             critical += 1
-        for role_name in ("work_item_type", "title", "area_path", "assigned_to", "state", "pretest_setup", "description", "ado_id"):
+        for role_name in (
+            "work_item_type",
+            "title",
+            "area_path",
+            "assigned_to",
+            "state",
+            "test_category",
+            "priority_category",
+            "pretest_setup",
+            "description",
+            "ado_id",
+        ):
             if cell_str(row.get(roles[role_name])):
                 findings.append(f"row {line}: step row must leave {roles[role_name]!r} blank")
                 critical += 1

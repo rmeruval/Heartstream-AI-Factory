@@ -15,7 +15,7 @@ test-agent (mode `rulebook-bootstrap`)
 ## Must / Must NOT
 - Must: map every bootstrap header to rulebook `columns.*.order`; document sheet visibility, freeze panes, title/subtitle row numbers, register grain (one row per step), case-level vs step-level vs execution columns, ID regex, test-type/priority/status enums, and the Design Basis case model as generation logic.
 - Must: set `provenance` with behavior_id and bootstrap source locator; point `validation.script` to `scripts/validate-msd-test-case-xlsx.py`.
-- Must: record **patterns and rules only**. Persist `generation.steps.numbering: bs_then_ps` from the template: `Step #` is `BS01..BSn` then `PS01..PSm`. Do not copy integer `Step #` samples from the setup workbook into the rule. Do not copy bootstrap process names, step text, titles, or ISV product lists into the rulebook as runtime catalogs.
+- Must: record **patterns and rules only**. Persist public step numbers as `1`, `2`, `3` on sheet `Test Cases`. Do not persist `BS` or `PS` as the generation numbering. Do not copy bootstrap process names, step text, titles, or ISV product lists into the rulebook as runtime catalogs.
 - Must NOT: register the bootstrap workbook as a runtime input; invent columns not present in the setup export; overwrite an Active rulebook without a human harness decision.
 
 ## Inputs

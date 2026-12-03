@@ -12,7 +12,7 @@ model: opus
 FR/BR/AC/OpenAPI → designed automation case bodies in `docs/test-cases.md`. Full steps + expected on every case. Does not write executable scripts, UAT catalog, matrix, or coverage gate file.
 
 ## Parent
-quality-agent (`/expand-test-coverage` Phase 1). May be invoked via test-agent generate (design). Scripts and runners are `/run-tests`, not this subagent.
+Not a public-command parent. Do not run this specialist from a slash command.
 
 ## Must / Must NOT
 - Must: write `docs/test-cases.md` with **full** numbered steps and expected results cited from BRD / stories / OpenAPI / existing `source_path`; cite explicit `rule_ids` on every case; include mandatory `source_path` when automated; set `execution_layer` ∈ {api, IT, uat, integration, blocked}; classify BR Type with `br-tc-taxonomy.md` before authoring negatives.

@@ -1,6 +1,6 @@
 # MSD test-case rows JSON (input to `msd_test_case_xlsx.py write`)
 
-> Agents produce this file; **never** hand-author the Excel. The writer maps these keys onto sheet `in`. The ADO `ID` column stays blank.
+> Agents produce this file; **never** hand-author the Excel. The writer maps these keys onto the `Test Cases` sheet. The ADO `ID` column stays blank.
 
 ## Path
 
@@ -17,9 +17,9 @@ python scripts/validate-msd-test-case-xlsx.py --xlsx artifacts/intake/test_cases
 
 ## Shape
 
-The writer emits sheet `in` and the QA package sheets. Do not add a sheet the rulebook does not name.
+The writer emits the single `Test Cases` sheet. Do not add a sheet the rulebook does not name.
 
-`test_case_title` is `Verify {outcome}` in business language. The example must not contain the user story id. `description` quotes the covered criteria and lists `Trace: {story key} AC{n}.{k}` for every criterion that case covers. A case tied to more than one criterion lists every id. An agent writes the title and the steps. A Python script does not compose them. `pretest_setup` uses Environment, Feature enablement and dependencies, Test Data, and Security Roles. Test Data lists only required fields and records the case says must exist. Steps use `step_action` and `step_expected`, name those Test Data fields, and do not copy tester values. The writer numbers them 1, 2, 3. `story_class` is the classification. `meta.acceptance_criteria` lists every stated criterion so a missing case fails validation. `gaps` holds requirement gaps. A gap is not a test case. `branch_stated` is true only when the story states that branch.
+`test_case_title` is `{storyId}-AC{n} — Verify: {one outcome}`. Use `AC1/AC2`, `DD`, or `N/A` when that prefix applies. An agent writes the title and the steps. A Python script does not compose them. When `description` already contains `Test Case ID:` and `Execution Status:`, the writer keeps it. Otherwise the writer builds Description from the story, the public id `TC-{storyId}-{nnn}`, Requirement, Priority, Overall Expected Result, and Execution Status. `pretest_setup` uses `1) Pretest Setup`, `2) Test Data`, and `3) Security Role`. Test Data lists only required fields and records the case says must exist. Steps use `step_action` and `step_expected`, name those Test Data fields, and do not copy tester values. The writer numbers them 1, 2, 3. A positive save case ends with a reopen step. `story_class` is the classification. `meta.acceptance_criteria` lists every stated criterion so a missing case fails validation. `gaps` holds requirement gaps. A gap is not a test case. An implied unsettled branch is a blocked shell in the case list. `branch_stated` is true only when the story states that branch.
 
 `traceability` is required on every case. The MSD writer ignores it. `scripts/cursor_tc_requirement_layer.py attach-traceability` writes it to the companion workbook. Source type is `US`, `AC`, `SDD`, `FDD`, `ADO`, `CQ`, or `BR`.
 
@@ -38,7 +38,7 @@ The writer emits sheet `in` and the QA package sheets. Do not add a sheet the ru
       "source_story_title": "<this user story title>",
       "happy_path_criteria": ["<each happy-path acceptance criterion>"],
       "test_case_id": "<story key> AC1.1",
-      "test_case_title": "Verify <expected outcome in business language>",
+      "test_case_title": "<story id>-AC1 — Verify: <one outcome>",
       "story_class": "Configuration",
       "branch_stated": true,
       "path_type": "Happy",

@@ -157,7 +157,7 @@ workbook:
   sheets:
     ado_import:
       key: ado_import
-      name: in
+      name: Test Cases
       visible: true
       header_row: 1
       data_start_row: 2
@@ -170,35 +170,35 @@ workbook:
     story_classification:
       key: story_classification
       name: Story Classification
-      visible: true
+      visible: false
       header_row: 1
       data_start_row: 2
       freeze_panes: A2
-      generation_output: true
+      generation_output: false
     requirement_gaps:
       key: requirement_gaps
       name: Requirement Gaps
-      visible: true
+      visible: false
       header_row: 1
       data_start_row: 2
       freeze_panes: A2
-      generation_output: true
+      generation_output: false
     scope_clarifications:
       key: scope_clarifications
       name: Scope Clarifications
-      visible: true
+      visible: false
       header_row: 1
       data_start_row: 2
       freeze_panes: A2
-      generation_output: true
+      generation_output: false
     coverage_matrix:
       key: coverage_matrix
       name: Coverage Matrix
-      visible: true
+      visible: false
       header_row: 1
       data_start_row: 2
       freeze_panes: A2
-      generation_output: true
+      generation_output: false
     coverage:
       key: coverage
       name: Test Coverage
@@ -256,6 +256,7 @@ workbook:
       metrics_row: "EAF2F8"
       design_basis_row: "F3F6F8"
       on_dark: "FFFFFF"
+      clarification_row: "FFE5B4"
     sheets:
       coverage:
         subtitle_font_size: 12
@@ -441,7 +442,9 @@ columns:
       - Area Path
       - Assigned To
       - State
-      - PreTest Setup
+      - Test Category
+      - Priority Category (P1/P2/P3)
+      - PreTest Setup / Test Data / Security Role
       - Description
     roles:
       ado_id: ID
@@ -453,7 +456,9 @@ columns:
       area_path: Area Path
       assigned_to: Assigned To
       state: State
-      pretest_setup: PreTest Setup
+      test_category: Test Category
+      priority_category: Priority Category (P1/P2/P3)
+      pretest_setup: PreTest Setup / Test Data / Security Role
       description: Description
     header_roles:
       - ado_id
@@ -462,6 +467,8 @@ columns:
       - area_path
       - assigned_to
       - state
+      - test_category
+      - priority_category
       - pretest_setup
       - description
     step_roles:
@@ -534,8 +541,9 @@ row_grain:
   rule: >
     Repeat case-level fields on every step row of that Test Case ID.
     Case-level values MUST be identical across steps of the same Test Case ID.
-    Step # is TS01..TSn with no gaps inside a case. User Story ID may be blank.
-    Test Case Description is the same paragraph on every step of that case.
+    The public sheet is Test Cases. A case header row carries the case fields.
+    Step rows carry only Test Step, Step Action, and Step Expected.
+    Test Step is 1, 2, 3 with no gaps. ID and Assigned To stay blank.
 
 # ---------------------------------------------------------------------------
 # IDs, types, enums
@@ -557,19 +565,19 @@ id_patterns:
   ac_case:
     criterion: "AC{n}"
     case_token: "AC{n}.{k}"
-    title: "Verify {outcome}"
-    trace: "{story_key} AC{n}.{k}"
+    title: "{story_key}-{tag} — Verify: {outcome}"
+    trace: "{story_key} {tag}"
     story_key: >
       The source User Story id when it is present. Otherwise S{scenario:02d}.
-    regex: '^Verify .+'
+    regex: '^.+-(?:AC\d+(?:/AC\d+)*|DD|N/A) — Verify: .+'
+    public_id: "TC-{story_key}-{seq:03d}"
     rule: >
-      AC{n} is the nth acceptance criterion on that story. AC{n}.{k} is one
-      test case for one stated branch of that criterion. k starts at 1. The
-      ADO ID column stays blank. Title is Verify {outcome} in business language
-      from that story's acceptance criteria or a stored clarification. The user
-      story id, ACn.k, and the words "story {id}" stay out of the title.
-      Description contains Trace: {story_key} AC{n}.{k}. A case tied to more
-      than one criterion lists every id. Title does not copy the
+      The title is {story id}-AC{n} — Verify: {one outcome}. A case that covers
+      two criteria uses AC1/AC2. A dictionary-only case uses DD. A scenario
+      absent from this story's criteria uses N/A. The ADO ID column stays blank.
+      The Test Case ID in Description is TC-{story id}-{nnn}. Description names
+      the requirement, priority, overall expected result, and execution status.
+      A blocked shell cites Q-{story id}-{nn}. Title does not copy the
       acceptance-criterion sentence. An agent writes the title. A Python
       script does not compose it.
 
@@ -632,13 +640,19 @@ execution_columns:
 generation:
   case_model:
     statement: >
-      One scenario per user story. A stated success, a stated condition, and a
-      stated validation failure are separate cases, including when one
-      acceptance criterion states more than one of them. Do not merge a story
-      into one end-to-end scenario. Do not invent a branch the story does not
-      state. An empty slot required by the story class is a requirement gap
-      with status BLOCKED. That gap is not a test case and does not stop the
-      workbook. Do not merge sibling stories.
+      One scenario per user story. Each stated branch of an acceptance
+      criterion is its own case: each named actor, each or of entry points,
+      each or of fields, each or of association, and each attribute that can
+      be maintained after create. The primary form path can carry the
+      minimum-field create. When the criterion implies a branch and does not
+      say what the system does, write a blocked shell. The expected result
+      says clarification is required, the step expected result says To be
+      confirmed, and the description cites Q-{story id}-{nn}. Do not invent
+      the message, the region, or the list. Do not withhold the cases whose
+      outcomes are already stated. A named actor stays named. Do not collapse
+      named actors to a generic authorized user. Do not open a Negative or
+      Edge case solely because the story class has an empty slot. Do not
+      merge sibling stories.
     per_criterion:
       - path_type: Happy
         test_type_key: positive_default
@@ -754,32 +768,49 @@ generation:
     not_this:
       - test_data_silent stays non-blocking for a value the step can leave blank.
       - missing_exception_evidence stays non-blocking when the story never mentions a failure path.
+  shared_pretest_data:
+    id: DQ-TC-DATA-001
+    condition: pretest_data_confirmation
+    blocking: true
+    when: after generation-gate exit 0 and before the workbook write
+    proposal: artifacts/intake/test_cases/<YYYY-MM-DD>-cursor-pretest-data.json
+    script: scripts/pretest_data_approval.py
+    line: "Field = <concrete value> (tester data, not a story fact)"
+    absent_sentence: "Not stated in the source."
+    statement: >
+      Each case has its own Test Data block. The agent writes the proposal.
+      The script does not invent values. It opens DQ-TC-DATA-001 with those
+      blocks and withholds the workbook. Approve copies each block onto that
+      case only. A replacement answer is stored verbatim and becomes the
+      block for every case. It is not written into the user story. Waive
+      leaves Test Data as the absent sentence. The agent that opens the row
+      cannot answer or waive it. Story-stated outcomes stay in Step Expected.
   acceptance_criteria_coverage:
     statement: >
-      Each stated acceptance criterion has at least one case. The case
-      description quotes that criterion and contains Trace: {story_key} AC{n}.{k}.
-      A case tied to more than one criterion lists every id. The title starts
-      with Verify and does not copy the criterion sentence.
-      A cited criterion missing from the description fails validation. A stated
-      criterion with no case fails validation when meta.acceptance_criteria
+      Each stated acceptance criterion has at least one case. The title is
+      {story id}-AC{n} — Verify: {one outcome}. Description contains
+      Requirement: and Test Case ID: TC-{story id}-{nnn}. A case tied to more
+      than one criterion lists every id. The title does not copy the criterion
+      sentence. A cited criterion missing from the description fails validation.
+      A stated criterion with no case fails validation when meta.acceptance_criteria
       lists it. A story with no acceptance criteria is non-blocking ac_uncovered.
       Do not invent criteria.
     uncovered_condition: ac_uncovered
     uncovered_blocking: false
   precondition_step_coherence:
     statement: >
-      PreTest Setup uses four headings: Environment, Feature enablement and
-      dependencies, Test Data, and Security Roles. The primary sign-in stays
-      in Environment. A later step may sign in as a different cited role.
+      PreTest Setup uses three numbered parts: Pretest Setup, Test Data, and
+      Security Role. Feature enablement the story cites stays in part 1.
+      The primary sign-in stays in part 1. A later step may sign in as a
+      different cited role.
       Repeating the same sign-in fails validation. Navigation that is the
       action under test stays a step. Entity state the description updates
       must be established from the story. Uncited setup is a requirement gap
       and does not withhold the workbook.
     headings:
-      - "Environment:"
-      - "Feature enablement and dependencies:"
-      - "Test Data:"
-      - "Security Roles:"
+      - "1) Pretest Setup:"
+      - "2) Test Data:"
+      - "3) Security Role:"
     absent_sentence: "Not stated in the source."
     session_phrases:
       - "log in"
@@ -808,27 +839,48 @@ generation:
       Test Step is 1, 2, 3 inside the case with no gaps. The case header row
       leaves Test Step blank. A TS, PS, or BS label does not pass.
     test_case_description: >
-      Header-row Description. Quote each covered criterion and list
-      Trace: {story_key} AC{n}.{k} for every criterion that case covers.
+      Header-row Description. User Story, Test Case ID, Requirement, Priority,
+      Overall Expected Result, and Execution Status, separated by " | ".
       A case the story ties to more than one criterion lists every id.
       Integration cases also list each cited integration fact. A missing fact
       is a gap, not a guessed value.
     step_action: >
-      One human action a tester who does not know CRM can perform. When the
-      cited entity is in the application's sitemap skill, name the hub, the
-      sitemap item, the search, and the command the skill records. Use a
-      control the story names when the sitemap does not record it. Do not
-      invent a control. A missing command is a requirement gap. Do not restate
-      the requirement as the only step. Do not write a TS label. Step Action
-      and Step Expected are written from that story by the extractor agent.
-      A sentence that only substitutes an id and a criterion number is not a
-      step. A Python script does not compose step text. Name the hub, the
-      sitemap item, the view, the search, and the recorded command, then the
-      Test Data field. Tell the tester to use the value in Test Data for that
-      field. Do not copy a tester value into Step Action or Step Expected.
-      When two records share a field, use the qualified Test Data label.
-      A story outcome the criterion states, such as a stage name or a role
-      list, stays in Step Expected.
+      One sentence and one action: one navigation click, one command, one
+      lookup selection, or one field. Step 1 is navigation only:
+      "From the left navigation menu, select {sitemap item}." It does not
+      also create, type, or save. Open, New, Save, refresh, and reopen each
+      stay one step, such as "Select New.", "Select Save.", "Refresh the
+      page.", and "Select and open the saved record." Create, Add, Update,
+      Modify, Configure, Maintain, Link, Associate, Capture, Enter Details,
+      and Manage are written as that sequence. Use a control the sitemap
+      skill records, or a control the story names when the sitemap does not
+      record it. Do not invent a control. A missing command is a requirement
+      gap. Name the page, tab, section, and command only when that source
+      records the label. Do not restate the requirement as the only step.
+      Do not write a TS label. Step Action and Step Expected are written
+      from that story by the extractor agent. A sentence that only
+      substitutes an id and a criterion number is not a step. A Python
+      script does not compose step text. Do not copy a tester value into
+      Step Action or Step Expected. Name the field. When two records share
+      a field, use the qualified Test Data label. One Enter or Type step
+      names one field, such as "Enter Topic using the value in Test Data."
+      A step that names Topic, Currency, Company, and Owner together fails.
+      A different form or a later page is a new step. After a create,
+      update, link, associate, or delete, the case includes Save, a success
+      notification, refresh, and reopen.
+    step_expected: >
+      One determined sentence for that action. Navigation: "The {page}
+      should be displayed." Open or New: "The {form} should be displayed."
+      or "The selected record should open." One field: "The field should
+      show the Test Data value." Save: "A success notification should be
+      displayed." Refresh and reopen: "The fields that remain should still
+      be displayed." When the story states a result of that action, include
+      it, as in a save that links the opportunity to the account and the
+      primary contact, or a selected record that appears in the related
+      grid. A story outcome the criterion states, such as a stage name or
+      a role list, stays in Step Expected. Do not copy the tester value.
+      Drop a generic result such as "Record created successfully." A
+      blocked shell keeps "To be confirmed."
     navigation_verbs:
       - open
       - navigate
@@ -837,11 +889,6 @@ generation:
       - save
       - click
       - sign in
-    step_expected: >
-      What the tester should see after that action. Use the story's words
-      for the business outcome. Name the Test Data field. Do not copy the
-      tester value. Use a sitemap-recorded heading or column only when the
-      step opens a list or form the skill documents.
     expected_result: Observable outcome of that story action. Use the story's words. Do not substitute a vague label for the outcome.
     test_data: >
       Under Test Data, list only fields the form cannot save or continue
@@ -849,9 +896,13 @@ generation:
       field is one the sitemap skill or a supplied dictionary marks required.
       Omit optional fields. When the story states the field and the value,
       write Field = value. When the field is required and the story states
-      no value, write a workshop tester value on that field label and say
-      the value is tester data, not a story fact. Do not treat that value
-      as a business rule. Include a record this case says must be present,
+      no value, the run proposes one concrete dummy for the whole workbook,
+      written as Field = value (tester data, not a story fact). The value is
+      typeable. A category label such as Workshop opportunity topic is not a
+      value. Do not treat that value as a business rule. The same block is
+      the Test Data section on every case, and it is copied in only after
+      DQ-TC-DATA-001 is answered Approve or replaced. Include a record this
+      case says must be present,
       with only its required fields. When two records share a field, qualify
       the label so a step can name one row. Do not write Field = value not
       stated for a required field. A missing required control stays a
@@ -895,20 +946,20 @@ generation:
       splash_ignore: menu-fixed-assets-list.json
   titles:
     test_case_title: >
-      Verify {outcome}. The outcome is the branch result in business language
-      from that story's acceptance criteria or a stored clarification.
-      No "As a …" prefix. Do not copy the acceptance-criterion sentence.
-      The user story id, ACn.k, and the words "story {id}" stay out of the title.
-      The ADO ID column stays blank. The trace token is in Description as
-      Trace: {story_key} AC{n}.{k}. A case tied to more than one criterion lists
-      every id. An agent writes the title. A Python script does not compose it.
+      {story id}-AC{n} — Verify: {outcome}. The outcome is one branch in
+      business language from that story's acceptance criteria. A combined case
+      uses AC1/AC2. A dictionary-only case uses DD. A scenario absent from
+      this story's criteria uses N/A. No "As a …" prefix. Do not copy the
+      acceptance-criterion sentence. The ADO ID column stays blank. An agent
+      writes the title. A Python script does not compose it.
     preconditions: >
-      PreTest Setup with the four headings. Environment holds the cited
-      application, hub access, and the primary sign-in. Feature enablement
-      and dependencies are written only when the story cites them. Test Data
-      lists cited characteristics. Security Roles lists the primary role from
-      "As a" and any secondary role the story names. Do not invent environment
-      state. Do not copy the import-template sample area path or assignee.
+      PreTest Setup / Test Data / Security Role, three numbered parts.
+      Part 1 holds the cited application, the primary sign-in, and any feature
+      enablement the story cites. Part 2 is that case's Test Data. Part 3 is
+      the business role the case covers. Not Confirmed when the criterion does
+      not name a Dynamics 365 security role. Do not invent environment state.
+      Do not copy an area path the source story row does not contain. Assignee
+      stays blank.
   coverage_row:
     id_list_separator: ", "
     positive_case_id: >
@@ -1034,8 +1085,10 @@ validation:
       A case fails when happy_path_criteria lists a criterion whose content
       tokens are absent from that case's Description. An empty list is not a
       failure. A stated criterion in meta.acceptance_criteria with no case fails.
-      A title that does not start with Verify fails. A description without the
-      AC{n}.{k} trace token fails. A title that copies the criterion sentence fails.
+      A title that does not match {story id}-AC{n} — Verify: {outcome} fails.
+      A description without Requirement and Test Case ID fails. A title that
+      copies the criterion sentence fails. A positive case that saves a record
+      and does not reopen it fails.
       A single step that copies the criterion fails. A step that repeats a session
       phrase already in PreTest Setup fails, except a sign-in as a new cited role.
       An OOB negative, conditional, or edge case without branch_stated fails.

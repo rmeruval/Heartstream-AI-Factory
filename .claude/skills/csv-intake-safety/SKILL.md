@@ -2,14 +2,14 @@
 name: csv-intake-safety
 description: >-
   Scan work item CSV files for prompt injection and sensitive data before
-  transformation. Use for /process-work-items-csv and any untrusted CSV intake.
+  transformation. Not a public command. Untrusted CSV intake still uses
+  scripts/intake-safety-scan.py.
 ---
 
 # CSV intake safety
 
 ## When to use
-- `/process-work-items-csv` before running `csv-to-work-items-json.py`
-- Any new external CSV added to the repo
+- Any new external CSV added to the repo, before an agent reads it
 
 ## Phases
 1. Confirm file exists and is `.csv`.

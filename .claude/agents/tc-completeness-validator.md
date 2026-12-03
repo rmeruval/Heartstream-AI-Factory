@@ -12,7 +12,7 @@ model: haiku
 Validate structural completeness: every in-scope FR/BR maps to at least one case (or is Blocked with owner+reason), required negatives exist **per taxonomy**, index matches case bodies, and layer/source_path rules hold. Silence (no case, no Block) is a finding — not a pass.
 
 ## Parent
-quality-agent (`/expand-test-coverage` Phase 1c)
+Not a public-command parent. Do not run this specialist from a slash command.
 
 ## Must / Must NOT
 - Must: Load rule source, `docs/test-cases.md`, `docs/test-matrix.md`, and `.claude/templates/br-tc-taxonomy.md`. Check: every FR/BR has ≥1 case_id **or** is Blocked with owner; every BR the taxonomy marks **negative-required** has at least one negative case, or a note `Negative: N/A — {reason}`; BRs the taxonomy **forbids** a negative for do **not** have a failure-path negative; index rows and case bodies agree; `execution_layer` ∈ {api, IT, uat, integration, blocked}; `source_path` required when Automated ≠ NONE and not Blocked; case rows have steps + expected (matrix-only rows FAIL); every matrix row lists explicit `rule_ids`. Return structured pass/fail with a gap list.

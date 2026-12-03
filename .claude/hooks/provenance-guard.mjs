@@ -8,7 +8,7 @@
  * (the completion banner is legal only when workflow_status is COMPLETE and every blocking Open
  * DQ row is answered or waived).
  *
- * MODE: ADVISORY ONLY (always exits 0). HeartStream's seven public commands have not yet run
+ * MODE: ADVISORY ONLY (always exits 0). HeartStream's four public commands have not yet run
  * end-to-end inside Claude Code (see cursor-to-claude-p4-parity-report.md). A new PostToolUse
  * hook that could BLOCK an artifact write, before that end-to-end validation exists, risks
  * stopping a legitimate run on a false positive this hook cannot yet be proven not to produce.

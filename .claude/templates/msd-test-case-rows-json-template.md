@@ -17,9 +17,9 @@ python scripts/validate-msd-test-case-xlsx.py --xlsx artifacts/intake/test_cases
 
 ## Shape
 
-Coverage and ISV sheets are **derived by the writer**. Do not include them here.
+The writer emits the single `Test Cases` sheet. Do not include extra sheets here.
 
-`step_number` is `BS01`, `BS02`, … then `PS01`, `PS02`, …. `PS` rows follow every `BS` row. `PS` may be absent. Do not use integer step numbers.
+`step_number` is `1`, `2`, `3`. This command does not author `BS`, `PS`, or `TS` rows. `test_case_title` is `{storyId}-AC{n} — Verify: {one outcome}`.
 
 ```json
 {
@@ -48,7 +48,7 @@ Coverage and ISV sheets are **derived by the writer**. Do not include them here.
       },
       "steps": [
         {
-          "step_number": "BS01",
+          "step_number": "1",
           "detailed_test_step": "<business handoff cited from AC/need>",
           "step_owner": "<role from story or named actor>",
           "application_isv": "<cited Dynamics/integration token(s)>",
@@ -56,12 +56,12 @@ Coverage and ISV sheets are **derived by the writer**. Do not include them here.
           "expected_result": "<observable outcome>"
         },
         {
-          "step_number": "PS01",
-          "detailed_test_step": "<sitemap-grounded Playwright action>",
+          "step_number": "2",
+          "detailed_test_step": "<next cited action>",
           "step_owner": "<same cited role or blank>",
-          "application_isv": "<same cited token as the BS rows>",
+          "application_isv": "<same cited token>",
           "test_data": "<cited values or empty>",
-          "expected_result": "<what that screen must show>"
+          "expected_result": "<what that action must show>"
         }
       ]
     }

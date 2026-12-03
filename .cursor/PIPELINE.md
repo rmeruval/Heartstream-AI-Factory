@@ -10,7 +10,7 @@ Public commands are the four files in `.cursor/commands/`. Orchestrator routes e
 /evaluate-user-stories
         → comparison HTML (Draft — Pending Method Review)
 /execute-test-steps-playwright
-        → run existing TS rows from a user-story test-case workbook, then Excel results (one row per executed case). Each case is one user story. Do not author steps. Do not run a BS or PS row. Ask before the browser starts
+        → run integer Test Step rows from the public Test Cases sheet, then Excel results (one row per executed case). Each case is one user story. Do not author steps. Do not search that sheet for a TS, BS, or PS label. Ask before the browser starts
 ```
 
 Story Features come from the run’s Feature BPM input: the operator’s file, or slide 2 of the pre-read when that file is not supplied.

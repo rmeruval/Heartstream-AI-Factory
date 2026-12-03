@@ -75,4 +75,3 @@ story-matching-evaluator, hallucination-detection-evaluator, coverage-analysis-e
 
 ## Modes
 - `compare-csv` — `/evaluate-user-stories` default.
-- `source-traceability-html` — `/generate-html-for-user-stories`: two independent source-validation HTML reports (manual CSV and generated CSV). Load `.claude/skills/user-story-source-traceability/SKILL.md`. Spawn **source-knowledge-base-unifier** then **user-story-source-traceability-analyzer** twice (manual, then generated). Do not spawn story-matching-evaluator or compare CSVs. Use `scripts/generate_user_story_source_analysis.py` for prepare-kb, prepare-stories, validate, and render.

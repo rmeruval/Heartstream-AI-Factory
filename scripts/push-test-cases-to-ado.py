@@ -63,10 +63,70 @@ def register_sheet_names() -> list[str]:
     return names
 
 
+_CASE_ID_RE = re.compile(r"Test Case ID:\s*(TC-[^\s|]+)")
+_STORY_TITLE_RE = re.compile(r"User Story:\s*\S+\s+[—-]\s*([^|]+)")
+
+
+def _rows_from_ado_grid(grid: list[tuple]) -> list[dict[str, str]] | None:
+    """Register-shaped rows from the public Test Cases sheet. None when that sheet is not this layout."""
+    header_index = None
+    for index, raw in enumerate(grid):
+        headers = [_cell(cell) for cell in raw]
+        if "Work Item Type" in headers and "Step Action" in headers and "Title" in headers:
+            header_index = index
+            break
+    if header_index is None:
+        return None
+    header = [_cell(cell) for cell in grid[header_index]]
+    pretest_header = next(
+        (name for name in header if name.startswith("PreTest Setup")),
+        "PreTest Setup / Test Data / Security Role",
+    )
+    priority_header = next((name for name in header if name.startswith("Priority Category")), "")
+    rows: list[dict[str, str]] = []
+    current: dict[str, str] | None = None
+    for raw in grid[header_index + 1 :]:
+        values = {
+            header[i]: _cell(raw[i] if i < len(raw) else "")
+            for i in range(len(header))
+            if header[i]
+        }
+        title = values.get("Title") or ""
+        step = values.get("Test Step") or ""
+        action = values.get("Step Action") or ""
+        if title and not step:
+            description = values.get("Description") or ""
+            match = _CASE_ID_RE.search(description)
+            story = _STORY_TITLE_RE.search(description)
+            current = {
+                "Test Case ID": match.group(1) if match else title,
+                "Test Case Title": title,
+                "Test Case Description": description,
+                "Preconditions": values.get(pretest_header) or "",
+                "Priority": values.get(priority_header) or "",
+                "Business Process": story.group(1).strip() if story else "",
+                "Area Path": values.get("Area Path") or "",
+                "_import_title": "yes",
+            }
+            continue
+        if current and (step or action):
+            row = dict(current)
+            row["Step #"] = step
+            row["Detailed Test Step"] = action
+            row["Expected Result"] = values.get("Step Expected") or ""
+            rows.append(row)
+    return rows
+
+
 def load_register_rows(path: Path) -> list[dict[str, str]]:
     from openpyxl import load_workbook
 
     wb = load_workbook(path, read_only=True, data_only=True)
+    if "Test Cases" in wb.sheetnames:
+        ado_rows = _rows_from_ado_grid(list(wb["Test Cases"].iter_rows(values_only=True)))
+        if ado_rows is not None:
+            wb.close()
+            return ado_rows
     sheet_name = next((name for name in register_sheet_names() if name in wb.sheetnames), "")
     if not sheet_name:
         names = ", ".join(wb.sheetnames)
@@ -108,6 +168,8 @@ def group_cases(rows: list[dict[str, str]]) -> list[dict[str, Any]]:
                 "business_process": row.get("Business Process") or "",
                 "application": row.get("Application / ISV") or "",
                 "test_case_description": row.get("Test Case Description") or "",
+                "area_path": row.get("Area Path") or "",
+                "import_title": row.get("_import_title") == "yes",
                 "steps": [],
             }
         step_no = row.get("Step #") or str(len(grouped[case_id]["steps"]) + 1)

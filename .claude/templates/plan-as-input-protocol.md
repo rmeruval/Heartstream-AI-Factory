@@ -10,10 +10,8 @@ Register path: `artifacts/intake/user_stories/<YYYY-MM-DD>-open-dq.json`. Schema
 |---------|-----------------|
 | `/generate-user-stories-from-transcript` | One readable business source: `transcript_path`, `mom_paths`, `preread_paths`, or an existing workshop knowledge base. `prerequisite_paths` is not a Plan stop and is not a file-selection question. |
 | `/generate-test-cases-from-user-stories` | `user_story_excel` |
-| `/expand-test-coverage` | `transcript_path`, `artifacts/work-items/epic.json`, `artifacts/work-items/feature.json` |
-| `/process-work-items-csv` | `source_csv` |
 | `/evaluate-user-stories` | `manual_csv`, `generated_csv`, `transcript_path` |
-| `/generate-html-for-user-stories` | `manual_csv`, `generated_csv`, `transcript_paths`, `mom_paths`, `preread_paths`, `sow_json` |
+| `/execute-test-steps-playwright` | `msd_e2e_excel` and one application flag from `playwright_execution.applications` |
 
 ## Blocking DQ
 
@@ -21,7 +19,9 @@ A blocking DQ is a gap where the public artifact would have to choose a business
 
 The agent that opens the row cannot set `answered` or `waived`. Only an operator message can. A blanket "proceed" does not waive every row. Intake-safety exit 2 cannot be waived by a DQ answer.
 
-Condition ids: `missing_required_input`, `header_bind_mismatch`, `ambiguous_parent_feature`, `ambiguous_grouping`, `missing_application`, `transcript_mom_conflict`, `clarification_conflict`, `missing_catalog`, `e2e_below_floor`, `precondition_uncited`, `missing_required_column`, `output_path_conflict`, `intake_safety`, `evaluation_conflict`, `uncited_term`, `scope_boundary`, `gxp_impact_decision`, `human_package_approval`, `human_ado_push_scope`, `human_execution_upload`, `unresolved_ado_link`. `e2e_below_floor` stays in the enum for older registers. `/generate-test-cases-from-user-stories` does not raise it.
+Condition ids: `missing_required_input`, `header_bind_mismatch`, `ambiguous_parent_feature`, `ambiguous_grouping`, `missing_application`, `transcript_mom_conflict`, `clarification_conflict`, `missing_catalog`, `e2e_below_floor`, `precondition_uncited`, `missing_required_column`, `output_path_conflict`, `intake_safety`, `evaluation_conflict`, `uncited_term`, `requirement_gap`, `scope_boundary`, `gxp_impact_decision`, `human_package_approval`, `human_ado_push_scope`, `human_execution_upload`, `unresolved_ado_link`. `e2e_below_floor` stays in the enum for older registers. `/generate-test-cases-from-user-stories` does not raise it.
+
+`requirement_gap` is raised by `scripts/cursor_tc_requirement_layer.py` on `/generate-test-cases-from-user-stories` when a source names a definition, condition, validation, permission, approval outcome, integration behavior, or exception and does not state that missing detail. It is also raised when a tester cannot execute a referenced field list, rule, mapping, or decision, or cannot see the result of a stated check, validation, block, or calculation. A story that already states that list, rule, or visible result does not open the question. A capability, activity, or action name alone does not open a gap. A role, access, or permission question is raised only when the cited sentence itself names access, permission, role, or authorization and does not name who is allowed. A generic authorized, permitted, or approved user is a stated actor. It does not open that question. It is recorded for generic authorized-user and unauthorized-user coverage. A question remains when the sentence depends on a role, permission set, security group, or approval authority and does not identify it. The question asks for the missing detail and does not ask when the capability is allowed. Scope is `gap:GAP-###`. An open row stops Act: no case JSON and no workbook. The answer is stored in the clarification register. It is not written into the user story, the description, or the acceptance criteria. A contradiction uses `clarification_conflict` and does not pick a side.
 
 ## Non-blocking DQ
 
@@ -35,7 +35,7 @@ Condition ids: `missing_optional_input`, `mom_silent`, `missing_exception_eviden
 
 `gxp_impact_decision` is blocking and is opened by `scripts/gxp_impact_gate.py` after the stories exist and after GxP classification, one row per user story whose GxP Impact is still pending. It does not stop or undo story extraction. It does not appear in the Clarification message. It stops the working CSV, the INVEST scorecard, mapping, and the public Excel. The question shows the title, the description, and asks Yes or No. Yes or No writes that value with a reason that says why. Waive writes Need Clarification and why the cited text does not name the use. The agent cannot answer or waive it.
 
-`ASSUMPTION-USEVAL-*` and `ASSUMPTION-USHTML-001` are `method_assumption`. The report stays **Draft — Pending Method Review**. They do not stop the command.
+`ASSUMPTION-USEVAL-*` is `method_assumption`. The report stays **Draft — Pending Method Review**. It does not stop the command.
 
 ## Stop criteria
 

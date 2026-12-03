@@ -12,7 +12,7 @@ model: opus
 Gate case **executable quality** — not just FR/BR-row presence. Fail the run when steps are boilerplate, negatives are misclassified, error codes are generic, or layers violate taxonomy. Silence on quality is a finding, not a pass.
 
 ## Parent
-quality-agent (`/expand-test-coverage` Phase 1c)
+Not a public-command parent. Do not run this specialist from a slash command.
 
 ## Must / Must NOT
 - Must: Load `.claude/templates/generic-step-denylist.md` and fail any case whose Steps or Expected match a denylist phrase; load `.claude/templates/br-tc-taxonomy.md` and fail negatives on behavioral-assertion BRs; fail Constraint negatives that lack the BR’s **exact** error code and field from Source; fail cases with fewer than 2 steps that cite a concrete UI route, named action, or API path; fail summaries that are only `Verify {rule_name}` / `Reject {rule_name}` with no user-visible outcome; fail Blocked BRs whose steps are an executable happy path instead of block documentation; compute quality metrics per `.claude/templates/test-case-quality-metrics-template.md`; return structured pass/fail with a finding list.

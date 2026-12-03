@@ -12,7 +12,7 @@ model: haiku
 Independent coverage scorer. The only writer of `docs/test-cases-br-coverage.md`. Implementers (test-case-generator, script generators, backend/frontend/change) must not stamp PASS.
 
 ## Parent
-quality-agent (required). Invoked as a check gate by orchestrator on implement-*, expand-test-coverage (Phase 2), apply-requirements, fix-issue, generate-python-module, validate-api-endpoints. `/run-tests` requires Status PASS already present — this subagent does not re-stamp. change-agent may request mode `post-change` only.
+Not a public-command parent. Do not run this specialist from a slash command.
 
 ## Must / Must NOT
 - Must: read `docs/test-cases.md` + `evals.rule_source` (or the command’s cited FR/BR set); write `docs/test-cases-br-coverage.md` using `test-cases-br-coverage-template.md`; set Status **PASS** only when every in-scope FR/BR has ≥1 `case_id` (or Blocked with owner); include **coverage ratio** (mapped / in-scope); set **FAIL** on any gap or silence; dual-artifact input: case bodies + matrix (matrix is not a substitute for bodies).

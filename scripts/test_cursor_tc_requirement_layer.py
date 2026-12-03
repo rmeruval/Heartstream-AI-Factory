@@ -123,7 +123,7 @@ def test_role_questions_require_explicit_security_evidence(tmp: Path) -> None:
     ]
     _write_stories(paths["stories"], *stories)
     original = paths["stories"].read_bytes()
-    assert _prepare(paths) == 2
+    assert _prepare(paths) == 0
     assert paths["stories"].read_bytes() == original
     questions = _questions(paths)
     assert questions == ["What geographic attributes determine district manager assignment?"]
@@ -151,7 +151,7 @@ def test_role_questions_require_explicit_security_evidence(tmp: Path) -> None:
         ),
     ]
     _write_stories(paths["stories"], *stories)
-    assert _prepare(paths) == 2
+    assert _prepare(paths) == 0
     questions = _questions(paths)
     assert questions == ["Which roles can view, create, edit, assign, and delete leads within each region?"]
     rules = json.loads(paths["rules"].read_text(encoding="utf-8"))["rules"]
@@ -215,10 +215,10 @@ def test_tester_execution_and_observable_outcome_gaps(tmp: Path) -> None:
     ]
     _write_stories(paths["stories"], *stories)
     original = paths["stories"].read_bytes()
-    assert _prepare(paths) == 2
+    assert _prepare(paths) == 0
     assert paths["stories"].read_bytes() == original
     gaps = json.loads(paths["gaps"].read_text(encoding="utf-8"))["gaps"]
-    assert all(gap["blocking"] is True and gap["status"] == "open" for gap in gaps)
+    assert all(gap["blocking"] is False and gap["withholds_workbook"] is False and gap["status"] == "open" for gap in gaps)
     assert {gap["question"] for gap in gaps} == {
         "Which fields are mandatory before qualification?",
         "What should the tester observe when qualification is prevented because a mandatory field is missing?",
@@ -257,7 +257,7 @@ def test_tester_execution_and_observable_outcome_gaps(tmp: Path) -> None:
             "- User opens the opportunity.\n",
         ),
     )
-    assert _prepare(defined) == 2
+    assert _prepare(defined) == 0
     defined_questions = _questions(defined)
     assert defined_questions == ["Which fields are mandatory?"]
     assert all("observe" not in question.lower() for question in defined_questions)
@@ -275,7 +275,7 @@ def test_evidence_gap_asks_for_the_missing_condition(tmp: Path) -> None:
     )
     _write_stories(paths["stories"], story)
     original = paths["stories"].read_bytes()
-    assert _prepare(paths) == 2
+    assert _prepare(paths) == 0
     assert paths["stories"].read_bytes() == original
     gaps = json.loads(paths["gaps"].read_text(encoding="utf-8"))["gaps"]
     assert len(gaps) == 1
@@ -298,7 +298,7 @@ def test_clarification_is_stored_separately_and_is_immutable(tmp: Path) -> None:
     )
     _write_stories(paths["stories"], story)
     original = paths["stories"].read_text(encoding="utf-8")
-    assert _prepare(paths) == 2
+    assert _prepare(paths) == 0
     response = "No. Assets must have Net Book Value = 0 before scrapping."
     assert layer.main(
         [
@@ -398,7 +398,7 @@ def test_specific_evidence_questions(tmp: Path) -> None:
     story = _story("1842", "Qualify and assign leads.", description, "- User saves the lead.\n")
     _write_stories(paths["stories"], story)
     original = paths["stories"].read_bytes()
-    assert _prepare(paths) == 2
+    assert _prepare(paths) == 0
     assert paths["stories"].read_bytes() == original
     questions = {gap["kind"]: gap["question"] for gap in json.loads(paths["gaps"].read_text(encoding="utf-8"))["gaps"]}
     assert questions["missing_definition"] == "What criteria determine whether a lead qualifies as a Large Enterprise Lead?"
@@ -447,7 +447,7 @@ def test_traceability_requires_a_real_source(tmp: Path) -> None:
         "- User selects asset.\n- User clicks Scrap.\n- Asset status changes to Scrapped.\n",
     )
     _write_stories(paths["stories"], story)
-    assert _prepare(paths) == 2
+    assert _prepare(paths) == 0
     response = "No. Assets must have Net Book Value = 0 before scrapping."
     layer.main(
         [
@@ -557,9 +557,10 @@ def test_changed_source_fails_the_immutability_check(tmp: Path) -> None:
     ) == 1
 
 
-def test_claude_command_does_not_call_this_layer() -> None:
+def test_claude_command_uses_the_requirement_layer() -> None:
     command = (ROOT / ".claude" / "commands" / "generate-test-cases-from-user-stories.md").read_text(encoding="utf-8")
-    assert "cursor_tc_requirement_layer" not in command
+    assert "cursor_tc_requirement_layer" in command
+    assert "Do not run `scripts/enrich-msd-source-stories.py`" in command
     assert "requirement-gap-analyzer" not in command
     for name in ("msd_test_case_xlsx.py", "enrich-msd-source-stories.py", "validate-msd-test-case-xlsx.py"):
         text = (ROOT / "scripts" / name).read_text(encoding="utf-8")
@@ -591,7 +592,7 @@ def main() -> None:
         test_traceability_requires_a_real_source(Path(folder) / "trace")
     with tempfile.TemporaryDirectory() as folder:
         test_changed_source_fails_the_immutability_check(Path(folder) / "mutate")
-    test_claude_command_does_not_call_this_layer()
+    test_claude_command_uses_the_requirement_layer()
     print("PASS")
 
 

@@ -76,11 +76,17 @@ class UploadError(ValueError):
     """The execution results cannot be posted."""
 
 
+_INTEGER_STEP = re.compile(r"^[1-9]\d*$")
+BLOCKED_MARKER = "Execution Status: Blocked - Pending Clarification"
+
+
 def _step_sort(value: str) -> tuple[int, int, str]:
     text = str(value or "").strip()
     match = re.match(r"^(TS)(\d+)$", text)
     if match:
         return (0, int(match.group(2)), text)
+    if _INTEGER_STEP.fullmatch(text):
+        return (0, int(text), text)
     return (2, 10**9, text)
 
 
@@ -108,6 +114,8 @@ def cases_from_register(rows: list[dict[str, str]], case_ids: list[str]) -> list
     wanted = list(dict.fromkeys(case_ids))
     grouped: dict[str, dict[str, Any]] = {}
     for row in rows:
+        if BLOCKED_MARKER in (row.get("Test Case Description") or ""):
+            continue
         case_id = row.get("Test Case ID") or ""
         if case_id not in wanted:
             continue
@@ -118,11 +126,14 @@ def cases_from_register(rows: list[dict[str, str]], case_ids: list[str]) -> list
         if row.get("Test Case Title"):
             case["title"] = row["Test Case Title"]
         label = (row.get("Step #") or "").strip()
+        if label.endswith(".0") and label[:-2].isdigit():
+            label = str(int(float(label)))
         match = re.match(r"^(TS)", label)
+        integer = bool(_INTEGER_STEP.fullmatch(label))
         case["steps"].append(
             {
                 "number": label,
-                "band": match.group(1) if match else "",
+                "band": match.group(1) if match else ("STEP" if integer else ""),
                 "status": (row.get("Status") or "").strip() or NOT_RUN,
                 "actual_result": (row.get("Actual Result") or "").strip(),
             }
@@ -133,7 +144,9 @@ def cases_from_register(rows: list[dict[str, str]], case_ids: list[str]) -> list
     cases = [grouped[case_id] for case_id in wanted]
     for case in cases:
         case["steps"].sort(key=lambda step: _step_sort(step["number"]))
-        if not any(step["band"] == "TS" and step["status"] in {PASS, FAIL} for step in case["steps"]):
+        executed_ts = any(step["band"] == "TS" and step["status"] in {PASS, FAIL} for step in case["steps"])
+        sheet_steps = any(step["band"] == "STEP" for step in case["steps"])
+        if not executed_ts and not sheet_steps:
             raise UploadError(f"{case['id']} has no executed TS row")
     return cases
 

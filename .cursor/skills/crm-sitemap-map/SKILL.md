@@ -2,9 +2,13 @@
 name: crm-sitemap-map
 description: >-
   HeartStream workshop Dynamics 365 CRM navigation observed on 2026-10-27,
-  2026-11-16, 2026-11-17, and 2026-11-19.
-  Use when writing Dynamics 365 CRM Playwright steps or when naming Sales Hub
-  or Customer Service Hub sitemap items, views, columns, or tabs.
+  2026-11-16, 2026-11-17, 2026-11-19, and 2026-12-03.
+  Use when writing Dynamics 365 CRM Playwright steps or when naming Sales Hub,
+  Customer Service Hub, Copilot Service workspace, or Resource Scheduling
+  sitemap items, views, columns, or tabs.
+  Field Service and Customer Insights were not Published Apps on 2026-12-03.
+  Microsoft Learn MB-910 topic names are not HeartStream control names unless
+  a tour section lists that same control.
 ---
 
 # CRM sitemap map
@@ -202,6 +206,7 @@ Home, Recent, and Pinned are sitemap chrome. They are not entity modules. Pages 
 ### Tier 1 Dashboard
 
 - Landing dashboard id `d201a642-6283-4f1d-81b7-da4b1685e698`.
+- The 2026-12-03 tour of this same dashboard is in **Opened 2026-12-03**. Use that section for the command bar, dashboard list, visual filter, sort fields, and card layout.
 - Filter: **Created On**, **This Quarter**, 10/1/2026–12/31/2026.
 - Card text: **Number of Active Cases records: 23**.
 - Case titles on the dashboard: Test AED product SLA, Issue with AED device, Battery drains too fast, Pediatric use eligibility, Issue with AED, Test SLA case, High priority case 2.
@@ -211,6 +216,7 @@ Home, Recent, and Pinned are sitemap chrome. They are not entity modules. Pages 
 ### Cases
 
 - Sitemap: **Cases**.
+- On 2026-12-03 the grid column is **Brief Summary**. **Active Cases** also shows **Owner**. Use **Opened 2026-12-03** for the case views, the unsaved **New Case** form, and the saved-case commands.
 - Session default **My Active Cases**: Rows 0.
 - View with rows: **Active Cases**. Rows: 24.
 - Search: **Case Filter by keyword**.
@@ -844,3 +850,242 @@ Opportunity command overflow also includes **Copy opportunity**, **Recalculate**
 **Chat in Teams right here** is a tab on the opportunity. That pane was not opened.
 
 Service contract **HSSC/202610/0004**, form **Information**. Visible fields: Service Contract No., Contract Start Date, Contract End Date, Status. **Owner** is on the form and is hidden. No extension, renewal, or reminder control loaded.
+
+## Opened 2026-12-03
+
+Signed-in Customer Service Hub (`appid` `a9bea9a8-a199-f111-b8da-7ced8d70f0f9`) from the supplied dashboard URL. Dashboard id `d201a642-6283-4f1d-81b7-da4b1685e698`. Page title **Tier 1 Dashboard - Dynamics 365**. Signed-in account manager **# Santhosh Madhavan Andarpillai Krishnakumari**. No record was saved. No Copilot prompt was sent. **Resolve Case**, **Cancel Case**, **Assign**, **Add to Queue**, **Create Child**, **Convert To**, and **To Knowledge Article** were opened only as menu labels and were not run.
+
+### Tier 1 Dashboard
+
+Stream text: **Tier 1 Dashboard, Stream view has views and queues for Cases, filtered by Created On for This Quarter**.
+
+Command bar: **Show Visual Filter** (toggles to **Hide Visual Filter**), **More commands**, **Share**.
+
+**More commands**: **Show Global Filter**, **Switch to Tile View**, **New** (**Create a dashboard.**). That item opens **Create a Dynamics 365 Dashboard** and **Back To Previous Menu**. Also **Set As Default** and **Refresh All**. No dashboard was created.
+
+**Share**: **Email link**, **Copy link**. Neither was used.
+
+Dashboard switcher listbox **Select a view.** Options: **Connected Customer Service Dashboard**, **Customer Service Manager Dashboard**, **Customer Service Operations Dashboard**, **Customer Service Performance Dashboard**, **Customer Service Representative Dashboard**, **Customer Service Representative Social Dashboard**, **Knowledge Manager**, **My Knowledge Dashboard**, **Tier 1 Dashboard** (selected), **Tier 2 Dashboard**. The selected dashboard was not changed.
+
+Date filter button: **Created On : This Quarter 10/1/2026 To 12/31/2026**. Options: **Today**, **Yesterday**, **This Week**, **Last Week**, **This Month**, **Last Month**, **Month To Date**, **This Quarter**, **Last Quarter**, **Custom Time Frame**. The filter was not changed.
+
+**Show Visual Filter** charts that loaded:
+
+- **Cases by Priority**. Doughnut chart with 2 doughnuts: **P1-High** 2, **P2-Medium** 22. **Show Previous** was disabled. **Show Next** did not add another doughnut.
+- **Case Mix (By Origin)**. Pie chart. Legend: **(blank)**, **(blank)**, **B2B Portal**, **CFMS**, **Zinfi**. Chart text included **Active Cases** and the sequence **6 3 5 4 6**. Series toggles were pressed for those legend items.
+
+Streams: **Active Cases** (**Filtered**, **Number of Active Cases records: 24**), **My Resolved Cases** (**No data available.**), **My Draft Emails** (**No data available.**), **My Activities** (**No data available.**), **Copilot**.
+
+Active Cases sort control **Sort Records By Modified On**. The loaded order text was **Descending order** / **Modified On**. Sort listbox **Sort**: **Sort by Priority**, **Sort by Case Type**, **Sort by Owner**, **Sort by Brief Summary**, **Sort by Contact**, **Sort by Customer**, **Sort by Status**, **Sort by Modified On**, **Sort by Resolve By SLA Status**, **Close Sort Popup**. The sort was not changed.
+
+Card controls: **Select multiple records to perform bulk actions**, owner link, **More options**, case title link, **Expand list card**. The four cards that loaded:
+
+- **P2-Medium**, case type **Report a device problem, repair or service event**, customer **CFMS**, owner **# Ansar Ali Shaik**, title **Install base Case regarding ALS**, status **On Hold**. The description rendered as stored HTML source. Readable phrases in that source: **Any other problem found on this device? YES** and **Type of service activity * TDE-203**.
+- **P1-High**, case type **Get technical help from Heartstream (PSE / Tier 3)**, owner **# Ansar Ali Shaik**, title **High priority case 2**, status **In Progress**.
+- **P2-Medium**, case type **Report a device problem, repair or service event**, customer **Zinfi**, owner **# Md Ashif Hussain**, title **Query regarding equipment**, status **In Progress**.
+- **P2-Medium**, case type **Something else**, owner **# Anil Kumar Meda**, title **Device is not working**, status **In Progress**.
+
+Right rail tabs: **Chat in Teams right here** (collapsed), **Copilot** (opened, then collapsed). Copilot heading **Customer Support**. Tabs **Ask a question** and **Write an email**. Agent **Agent: Customer Support**. **Intent-based suggestions**: **Suggestions unavailable.** Prompt buttons: **Summarize**, **Ask**, **Discover**, **View prompts**. Text box **Describe what you need** (**2,000 characters remaining**). **Send**. Links **Learn more** and **Read terms**. Banner before it was closed: **Connect Copilot to your organization's knowledge for tailored insights.**
+
+Area switcher **Service (change area)** radios: **Service** (checked), **Scheduling**, **Help and Support**. The area was not changed.
+
+Sitemap leaves on this pass match the 2026-11-16 Service list, including a second **Customer Assets** label under the **Customer Assets** group. Global command **Search** label: **Search for records across multiple entities sorted by relevance.** The search flyout was not opened.
+
+### Cases grid
+
+Sitemap **Cases** opens entity `incident`. Session view **My Active Cases** is marked **Default**. Rows: 0. Empty text: **We didn't find anything to show here.** Status text: **Refresh related Case and no data is available**. Search: **Case Filter by keyword**. Columns: **Brief Summary**, **Case Number**, **Priority**, **Origin**, **Customer**, **Status Reason**, **Created On**. Commands: **Show As**, **Show Chart**, **More commands for Case**, **Share**, **Edit columns**, **Edit filters**.
+
+**More commands for Case** on the grid: **New Case** (**Create a new Case record.**), **Delete** (**Delete these Cases. This action cannot be undone.**), **Refresh**, **Run Report**, **Email a Link**, **Visualize this view** (**Visualize this view in Power BI**), **Run Flow**, **Excel Templates**, **Export to Excel**, **Import from Excel**, **Open Dashboards**.
+
+View search: **Search views 26 results found**. Views: **Active Cases**, **Active Cases from IoT Alert**, **Active Cases Opened in the Last 7 days**, **Active Cases with Parent Child Status**, **Agent Supervisor**, **All Cases**, **All Cases from IoT Alerts**, **Case introduction message view**, **Cases Being Followed**, **Cases for Recent Records**, **Cases I Follow**, **Cases Opened in the Last 7 days**, **Cases Resolved By Me in the last 7 days**, **Cases Resolved in the last 7 days**, **Enhanced Active Cases**, **My Active Cases** (**Default**, checked on arrival), **My Active Cases from IoT Alert**, **My Active Cases Opened in the Last 7 days**, **My Active Cases with Parent Child Status**, **My Cases**, **My Cases for Recent Records**, **My Connections**, **My Resolved Cases**, **My Team Members' Resolved Cases**, **Recent Cases**, **Resolved Cases**, **Manage and share views**.
+
+**Active Cases** status text: **Refresh related Case and found 25 records**. Columns add **Owner** after **Customer**. Visible rows included Amber status light meaning (CAS-01014-Q7M4B5, Northwest Medical Supply), Annual maintenance visit (CAS-01012-P3S7G6, origin **CFMS**, Emerald Health Network), azaz (CAS-01000-K1L6Z0, Alexis Fry, owner Charulata Bendale), Battery drained prematurely (CAS-01013-T6L1H5, origin **Zinfi**, B2B Default Customer), Battery drains too fast (CAS-01025-D8X8H4, origin **Zinfi**, Cascade Regional Medical Center), Battery storage guidance (CAS-01015-Z5R1J6, origin **B2B Portal**, Rainier Medical Partners), Device is not working (CAS-01033-V9H1P6, Air India Company pvt ltd, owner **# Anil Kumar Meda**), Firmware upgrade (CAS-01011-N4M7G3, origin **CFMS**, Pacific MedTech Services Canada), High priority case 2 (CAS-01022-R1Y4K1, **P1-High**, Cascade Regional Medical Center, owner **# Ansar Ali Shaik**), Install base Case (CAS-01003-T2B7S7, B2B Default Customer).
+
+### New Case
+
+**New Case** opens **Case: Case for Interactive experience: New Case**. Form was not saved. Back returned to **My Active Cases**.
+
+Commands: **Save (CTRL+S)** (**Save this Case.**), **Save & Close**, **Save & Route** (**Save and route this case based on the active routing rule set.**), **New** inside **More commands for Case**, **Run Flow**. Also **Open in new window** and **Show form fill assist toolbar**.
+
+Header **More Header Editable Fields**: **Priority** (default **P2-Medium**), **Created On** (read-only, **---**), **Status** (default **In Progress**), **Owner** (required, the signed-in user). Priority options: **--Select--**, **P1-High**, **P2-Medium**, **P3-Low**. Status options: **Investigation**, **In Progress**, **On Hold**, **Waiting for Details**.
+
+Business process **Case Process**. Text **Active for less than one minute**. Stages: **Identify** (current, **(< 1 Min)**), **Investigate**, **Resolve**. **Move to the previous stage** was **Disabled** on Identify. **Move to the next stage** was present.
+
+**Identify** flyout: **Find Customer** (required), **Find Contact**.
+
+**Investigate** flyout: heading **Inactive**, **Escalated?** **No**, **Assign to Others** (required, signed-in user).
+
+**Resolve** flyout: heading **Inactive**, **Pin the stage flyout. Stage: Resolve.**, **Close**. No extra field label loaded in that flyout.
+
+Tabs: **Summary**, **Details**, **Case Relationships**, **SLA**. Side tabs: **Recent cases and Entitlements**, **Knowledge**, **Similar Cases**.
+
+Summary fields: **Brief Summary** (required), **Case Number** (read-only), **Subject** (**Look for subject**), **Customer** (required lookup), **Origin**, **Product** (lookup), **Entitlement** (lookup), **Description**. Timeline text: **Almost there**, **Select Save to see your timeline.**, **To enable this content, create the record.**
+
+**Origin** options: **--Select--** (selected), **Zinfi**, **CFMS**, **B2B Portal**, **B2C portal**, **Phone**, **Email**, **Web**.
+
+**Details** section **CASE DETAILS**: **Brief Summary** (required), **ID** (read-only), **Customer** (required), **Subject**, **Origin**, **Contact** (lookup), **Product**, **Entitlement**. Further section headings: **DESCRIPTION**, **ADDITIONAL DETAILS**, **APPLICABLE SLA**, **SOCIAL DETAILS**. **SLA** tab heading: **SLA KPI INSTANCES**. **Case Relationships** was selected and did not show a subgrid label on the unsaved form.
+
+### Saved case High priority case 2
+
+Opened from **Active Cases**. Id `2722ba25-e9aa-45a1-966e-5dc83ef14be4`. Title **High priority case 2**. Header **Saved**. Priority **P1-High**. Created On **10/19/2026 10:30 PM**. Status **In Progress**. Owner **# Ansar Ali Shaik**. Customer **Cascade Regional Medical Center**. Origin **---**.
+
+**Case Process**. **Active for 44 days**. Current stage **Investigate** **(14 D)**. **Identify** showed a completed mark. **Resolve** follows. **Move to the previous stage** was available. **Move to the next stage** was available.
+
+SLA text on the form: **First response in** **Expired**. **Resolve in** **15d 14h 10m 6s** **Nearing Expiry**. That timer is a live value from this pass.
+
+**Recent cases** for the customer, **1 - 7 of 7**: High priority case 2 (**Active**), Test AED product SLA (**Active**), High priority case (**Cancelled**), Test SLA case (**Resolved**), Battery drains too fast (**Active**), Issue with AED device (**Active**), AED product issue 2 (**Resolved**). **Entitlements**: **No data available**, **0 - 0 of 0**.
+
+Tabs: **Summary**, **Details**, **Case Relationships**, **More Tabs**. **More Tabs**: **SLA**, **Activities**, **Connections**, **Audit History**, **Case Management Agent for case closure Activities**, **Case Management Agent for case closure Monitoring**, **AI Agent Statuses**, **Case Coaching Results**, **Email Coaching Results**, **Next Actions**, **Swarms**, **Originating Queue Mappings**.
+
+Saved-case overflow: **Save**, **Save & Close**, **Save & Route**, **Refresh**, **New**, **Resolve Case** (**Close this case as resolved. All related activities must be closed before this case can be closed.**), **Cancel Case** (**Cancel this case. After it is canceled, it can no longer be assigned. You can reactivate a canceled case.**), **Assign** (**Make someone else the owner of these Cases. If you want to keep ownership of the Cases, yet let someone else work with them, select Share instead.**), **Add to Queue**, **Queue Item Details**, **Create Child** (**Create a child case for a parent case.**), **Delete**, **Don't decrement entitlement terms.**, **Process**, **Convert To**, **Follow**, **Run Flow**, **Word Templates**, **Run Report**, **Check Access**.
+
+**Process** submenu: **Switch Process** (**Switches the process.**), **Abandon** (**Abandon the process.**).
+
+**Convert To** submenu: **To Knowledge Article** (**Convert this case to a knowledge article. The case is automatically closed, and can be viewed in the new knowledge article record in the Closed cases section.**). It was not clicked.
+
+## MB-910 out-of-box topics (Microsoft Learn)
+
+These names come from the educator path [Prepare to teach MB-910](https://learn.microsoft.com/en-us/training/paths/prepare-teach-mb-910-microsoft-dynamics-365-fundamentals/), the module [Get tips and tricks for teaching MB-910](https://learn.microsoft.com/en-us/training/modules/get-tips-tricks-teach-mb-910-dynamics-365-fundamentals/), and the study guide that unit **Explore objective domains** names as the current breakdown: [Study guide for Exam MB-910](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/mb-910). The study guide says the exam was retired on December 31, 2025, and lists skills measured as of December 17, 2024.
+
+A Playwright step must not use a name from the study-guide list below unless a HeartStream tour lists that same control. The 2026-12-03 topic tour is the next section. Customer Insights and Field Service were not Published Apps on that tour. `msdynmkt_journey` and `msdyn_workorder` each returned **Entity descriptor is not available**.
+
+Teaching-module objective domains:
+
+- Module 1 **Core Capabilities**: navigate Dynamics 365 customer engagement apps; common activities and integration options; Microsoft Dataverse.
+- Module 2 **Dynamics 365 Marketing**: Customer insights click-through; event management click-through.
+- Module 3 **Dynamics 365 Sales**: sales lifecycle; difference between a quote and an invoice; Sales Insights; LinkedIn Sales Navigator; reasons a lead or opportunity is qualified or disqualified.
+- Module 4 **Dynamics 365 Customer Service**: case lifecycle; create and route cases with queues and routing rules; service level agreements; knowledge management. The module demo title on that page is **Connected field service**.
+- Module 5 **Dynamics 365 Field Service**: work order lifecycle; scheduling; asset and inventory management; resource, location, and inventory on a work order. The module demo title on that page is **Connected field service**.
+
+Study-guide skill areas, as published:
+
+- **Customer Insights - Journeys**: lead generation and qualification, marketing forms, segments, email marketing, customer journeys, event management, Microsoft 365 Copilot.
+- **Customer Insights - Data**: unified customer profiles, measures, segments, predictions.
+- **Sales**: leads and qualifying leads, opportunity management, quote lifecycle, order management and invoice management, guided selling and business process flows, product catalog, price lists, unit groups, Sales accelerator, pipeline and forecasting, Sales Insights, LinkedIn Sales Insights, Sales mobile app, Microsoft 365 Copilot for Sales.
+- **Customer Service**: cases, basic routing rulesets (basic queues), Unified Routing, inbox for agents, knowledge management, case lifecycle, service-level agreements, entitlements, Copilot, Omnichannel, reporting and data visualization, agent productivity tools.
+- **Field Service**: work order lifecycle, inspections, Field Service mobile app, Copilot, resource management and scheduling, asset management and customer assets, Connected Field Service.
+- **Shared customer engagement**: customers and activities, search and filters, dashboards, charts, and views, Microsoft Teams, Outlook, Excel and Word, SharePoint, Microsoft Dataverse, Power Platform, navigation inside customer engagement apps.
+
+## Opened 2026-12-03 — MB-910 topics
+
+Signed in as Account manager **# Santhosh Madhavan Andarpillai Krishnakumari**. No record was saved, created, deactivated, assigned, published, or deleted on this pass. A control listed here loaded. A study-guide name that is not repeated here is not a HeartStream control.
+
+### Published Apps (24)
+
+Page **Apps - Dynamics 365**. Search box **Search my apps...**. Commands **Create new App**, **Refresh**, **Filter**. **Published Apps (24)**. **Apps Being Edited (0)**.
+
+Tiles, in the order loaded: **(Production ready Preview) Expense Entry Agent Workflow**, **Asset Management**, **Authentication & Anti-Fraud**, **Business performance analytics**, **Business performance planning**, **Channel Integration Framework**, **Copilot Service admin center**, **Copilot Service workspace**, **Customer Service Hub**, **Dataverse Accelerator App**, **Demand Planning**, **Dynamics 365 App for Outlook**, **Finance and Operation Package Manager**, **Invoice capture**, **Power Pages Management**, **Power Platform Environment Settings**, **Project**, **Project Operations**, **Project Operations Team Member**, **Resource Scheduling**, **Sales Hub**, **Sales Team Member**, **Solution Health Hub**, **Test**.
+
+There was no **Field Service** tile and no **Customer Insights** tile. **Sales Hub** app id `ee7be923-bc99-f111-b8da-7ced8d70f0f9`. **Customer Service Hub** app id `a9bea9a8-a199-f111-b8da-7ced8d70f0f9`. **Copilot Service workspace** app id `b6c4c3f4-c299-f111-b8da-7ced8d70f0f9`. **Resource Scheduling** app id `52925553-1b9a-f111-b8db-7ced8d6fba94`.
+
+### Sales
+
+Sales Hub areas, unchanged: **Sales**, **App Settings**, **Sales Insights settings**, **Personal settings**, **Help and Support**.
+
+**Sales** sitemap, in order: **Home**, **Recent**, **Pinned**, **My Work** (**Sales accelerator**, **Activities**, **Dashboards**, **Sales Research Agent**), **Customers** (**Accounts**, **Contacts**, **Parties**), **Sales** (**Leads**, **Opportunities**, **Competitors**), **Collateral** (**Quotes**, **Orders**, **Invoices**, **Products**, **Sales Literature**, **Installed Bases**, **Service Contracts**), **Product Configuration** (**Product Categories**, **Price Lists**, **Price List Items**), **Marketing** (**Marketing Lists**, **Campaigns**, **Quick Campaigns**), **Performance** (**Goals**, **Forecasts**), **Service** (**Cases**).
+
+**Sales accelerator** opened on **My work list**. Text: **Activities will appear here**. **Create sequences to populate the work items.** **Create sequences**. **0 items**. **Last updated at 8:28 AM**. View selector **Choose your sales accelerator view**. Commands: **Search work items**, **Filter work items**, **Sort work items**, **More options**.
+
+**Filter work items**: **Clear**, **Unopened**, **Followed**. **Due by**: **Today**, **From tomorrow**, **Overdue**. **Record type**: **Leads**, **Opportunities**, **Accounts**, **Contacts**. **Activity type**: **Tasks**, **Email Messages**, **Phone Calls**, **Appointments**, **LinkedIn**, **Text message**. The filter was not applied.
+
+**Sort work items**: **Sort by** **Due date** (selected), **Score**, **Name**, **Activity type**, **Record type**, **Sequence name**. **Sort order**: **Due first on top** (selected), **Due last on top**. The sort was not changed.
+
+**More options**: **Bulk email**, **Refresh** (**Refresh work list**), **Settings**. **Bulk email** was not clicked.
+
+**App Settings** sitemap, in order: **Home**, **Recent**, **Pinned**, **General Settings** (**Overview**, **Dynamics 365 AI hub**, **Copilot**, **Lead + opportunity management**, **Productivity tools**, **Chat and collaborate**, **Teams Meetings (preview)**, **Linkedin integration**, **Org chart**, **Visual hierarchy**, **Sales usage reports**, **Teams calls**, **Opportunity pipeline view**, **SMS providers**, **Data improvement**, **Duplicate detection**, **Email validation**), **Sales Administration** (**Sales Territories**), **Marketing Settings**, **Product Catalog** (**Product Catalog Settings**, **Families and products**, **Discount Lists**, **Price Lists**, **Unit Groups**), **Performance management** (**Goal Settings**, **Goals**, **Goal Metrics**, **Rollup Queries**, **Forecast configurations**), **App Extensions** (**Partner Apps**). No setting was changed.
+
+**Sales Insights settings** sitemap: **Home**, **Recent**, **Pinned**, **Sales Insights**, **Global settings**. The page title was **Sales Insights settings - Overview**. Left navigation:
+
+- **Overview**
+- **Sales accelerator**: **Workspace**, **Sequences**, **Work assignment**
+- **Assistant studio**: **Home**, **Insight cards**
+- **Productivity**: **Conversation intelligence**, **Insights (preview)**, **Auto capture**, **Email engagement**
+
+**Overview** cards: **Assistant (premium)**, **Notes analysis**, **Relationship analytics**, **Who knows whom**, **Predictive lead scoring**, **Predictive opportunity scoring**, **Premium forecasting**, **Conversation intelligence**. **Try Premium** and **I agree to the terms and conditions** were not clicked.
+
+**Workspace** heading **Sales accelerator workspace**. The page text names **Manage permissions**, **Use sequences**, and **Customize workspace**. **Quick setup** and **Watch intro** were not clicked.
+
+**Sequences**. Commands: **Learn about sequences**, **New sequence**, **Tag manager**, **Settings**, **Edit columns**. Columns: **Name**, **Status**, **Record type**, **Max. steps**, **Owner**, **Last modified**, **Modified by**, **Tags**. Rows:
+
+- **Acc renewal**. Description **The goal of this sequence is to remind account executives about upcoming renewal and recommend steps. You can customize the templates and steps.** **Inactive**. Record type **Account**. Max. steps **0**. Owner **Ashwini Banerjee**.
+- **Opportunity Qualification**. Description **This inbound sequence helps you get a meeting with users who have requested for a product demo.** **Active**. Record type **Opportunity**. Max. steps **6**. Owner **Ashwini Banerjee**.
+- **Channel Partners Lead Followup**. **Active**. Record type **Lead**. Max. steps **2**. Owner **Ashwini Banerjee**.
+- **AED Opportunity Discovery & Qualification**. Description **The goal of this sequence is to meet prospects and understand their needs and requirements.** **Active**. Record type **Lead**. Max. steps **6**. Owner **Ashwini Banerjee**.
+
+Selecting **AED Opportunity Discovery & Qualification** showed **View sequence**, **Create a copy**, **Edit tags**, **Assign**, **Deactivate**, **Delete**. **View sequence** was opened. The other five were not clicked.
+
+**Create a sequence** dialog, then **Cancel**: **Filter**, **6 results were found**, templates **Follow up when contacts don't show up**, **High volume outbound prospecting**, **Invite to an upcoming event**, **Meeting for product demo requests**, **Upcoming account renewal**, **Webinar follow up**. Buttons **Details**, **Start from blank**, **Use a template**, **Cancel**. No sequence was created.
+
+**AED Opportunity Discovery & Qualification** designer. Status **Active**. Commands: **Edit tags**, **Properties**, **Exit criteria**, **Deactivate**, **Create a copy**, **Edit sequence**. Tabs **Designer**, **Connected leads**. Banners: **Email engagement must be turned on to add email engagement conditions**. **LinkedIn integration must be turned on to add LinkedIn steps**. **Wait for automated emails will not wait with email engagement disabled.** **Edit and create a new version of this sequence to enable the detailed analytics experience.** Designer steps, in order: **Sequence start** / **Sequence starts here**; **Send an email** / **Automated introductory email**; **Set wait time** / **Wait for 4 hours**; **Make a phone call** / **Call the customer**; **Advanced phone condition** with **Yes** **Complete a task** / **Setup a meeting and move to the next stage** and **No** **Set wait time** / **Wait for 2 days**; **Send an automated email** / **Automatic follow up email**; **Set wait time** / **Wait for 3 days**; **Make a phone call** / **Follow up call**; **Advanced phone condition** with the same **Yes** task and **No** **Set wait time** / **Wait for 2 days**; **Make a phone call** / **Last call attempt**; **Advanced phone condition** with **Yes** **Complete a task** / **Setup a meeting and move to the next stage** and **No** **Complete a task** / **Disqualify the lead**. **Edit sequence** was not clicked.
+
+**Work assignment**. Record type selector **Select record type to view segments** showed **Leads (2)**. It was not changed. Pivots **All**, **Created by me**. Commands: **New segment**, **Monitor leads**, **Add assignment rule**, **Edit columns**, **Settings**. Columns: **Priority**, **Segment name**, **Status**, **Assignment rules**, **Previously-segmented records**, **Sequence connected**, **Unassigned records**, **Run schedule**, **Last modified**, **Owner**, **Created on**. Rows: **Partner Leads** (**Active**, **None**, **Not allowed**, sequence **Channel Partners Lead Followup**, unassigned **5**, owner **Ashwini Banerjee**); **Default segment for leads** with the line **All leads that don’t meet other segment conditions** (**Active**, **1 rule**, **Not allowed**, sequence **None**, owner **SYSTEM**). A coach mark **Categorize better with segments**, **1 of 3**, **Next** was closed. No segment or rule was added.
+
+**Insight cards** text: **You’ve got Premium!** **Go to the assistant studio**. That button was not clicked.
+
+**Auto capture** text: **Capture emails and meetings from Outlook to simplify data entry for your sellers.** Requirements listed on the page: **Connect Dynamics 365 to Exchange Online (server-side sync)**, **Approve each user's email address manually**, **Enable basic auto capture**. The enable control was not clicked.
+
+**Email engagement** text: **Enable read receipts and follow-up reminders to help sellers keep track of engagement with customers.** Button **Enable email engagement**. It was not clicked.
+
+**Conversation intelligence**. Sections: **Microsoft Teams call recordings**, **Call recording storage** (**Microsoft storage**, **90 day retention policy**), **Business settings** (**Tracking 2 competitors**, **Tracking 1 keywords**), **Data consent and privacy**, **New and upcoming features**. Buttons **Publish**, **Clear changes**. Neither was clicked.
+
+**Insights (preview)**. Banner **Please enable Sales Accelerator before enabling Insights.** Sections: **Configure access** (**Configure**), **Set up how insights will be generated** (**Set up a rule-based framework**, **Connect a custom model**), **Assign insights to sellers** (**Change assignment rules**), **Recommended next steps** (**Create a Sequence**, **Create a Segment**, **Configure filters**), **Enable**. **Enable** was not clicked.
+
+### Customer Insights
+
+No Customer Insights app was published. Opening `msdynmkt_journey` from Sales Hub showed **Error** / **Something has gone wrong.** / **Entity descriptor is not available**. **OK** closed the dialog.
+
+The Sales Hub **Marketing** group is the marketing surface that did load.
+
+**Marketing Lists**. Default view **My Active Marketing Lists**, **Rows: 0**. Columns: **Name**, **Type**, **Marketing List Member Type**, **Last Used On**, **Purpose**. Views: **Active Marketing Lists**, **Campaign Marketing Lists**, **Inactive Marketing Lists**, **Lists Associated With The Owner**, **Marketing Lists Used in Last 6 Months**, **My Active Marketing Lists** (Default), **My Connections**, **Unused Marketing Lists**. **Active Marketing Lists** was also **Rows: 0**.
+
+**Campaigns**. Default view **My Campaigns**, **Rows: 0**. Columns: **Name**, **Template**, **Status Reason**, **Created On**. Views: **All Campaigns and Campaign Templates**, **All Campaigns for Current Fiscal Year**, **Campaign Templates**, **Inactive Campaigns**, **Launched Campaigns**, **List campaigns**, **My Campaigns** (Default), **My Connections**. **All Campaigns and Campaign Templates** had **Rows: 1**: **abc**, Template **No**, Status Reason **Proposed**, Created On **11/17/2026 8:36 AM**.
+
+Campaign **abc**. Page **Campaign: Campaign: abc**. Header **Saved**. **Template** **No**. **Estimated Revenue** **$0.00**. **Status Details** **Proposed**. **Owner** **# Anil Kumar Meda**. Commands on the bar: **Save**, **Save & Close**, **Share**. Overflow: **New**, **Deactivate**, **Delete**, **Refresh**, **Check Access**, **Copy as Campaign**, **Copy as Template**, **Process**, **Assign**, **Flow**, **Word Templates**, **Run Report**. **Process** submenu: **Switch Process**. None of those overflow commands were used.
+
+Tabs: **Summary**, **Details**, **Related**. **Summary** section **CAMPAIGN**: **Name** (required), **Campaign Code** (read-only), **Currency** (required, **US Dollar**), **Campaign Type** **Advertisement**, **Expected Response(%)**. **Campaign Type** options: **---**, **Advertisement**, **Direct Marketing**, **Event**, **Co-branding**, **Other**. The value stayed **Advertisement**. Section **SCHEDULES**: **Proposed Start**, **Proposed End**, **Actual Start**. Section heading **OFFER**. **Details** sections: **FINANCIALS** (**Activity Cost**, **Misc. Cost**, **Allocated Budget**, **Total Cost** read-only), **ADMINISTRATION** (**Owner** required **# Anil Kumar Meda**, **Modified By**, **Created On**, **Modified On**), **RESPONSES**, **DESCRIPTION**. **Related** groups: **Related - Common** (**Planning Activities**, **Campaign Activities**, **Campaign Responses**, **Connections**, **Audit History**), **Related - Sales** (**Target Products**, **Sales Literature**, **Opportunities**), **Related - Marketing** (**Target Marketing Lists**, **Related Campaigns**, **Leads**), **Related - Process Sessions** (**Background Processes**).
+
+### Customer Service
+
+Customer Service Hub cases, the Tier 1 Dashboard, and the case form from earlier on 2026-12-03 stay in **Opened 2026-12-03**. This pass opened **Copilot Service workspace**.
+
+Home session **Customer Service Representative Dashboard**. Text **This dashboard has 3 components**. **Share**.
+
+- **My Active Cases**. Columns **Brief Summary**, **Case Number**, **Priority**, **Origin**, **Customer**, **Status Reason**, **Created On**. **Rows: 0**.
+- **Cases Available to Work On**. Columns **Title**, **Entered Queue**, **Queue**, **Worked By**. **Rows: 1**: **Issue with AED device**, Entered Queue **10/19/2026 10:35 PM**, Queue **Global Service Queue**.
+- The third component's columns were **Activity Type**, **Subject**, **Regarding**, **Priority**, **Start Date**, **Due Date**. Its heading was not read.
+
+Sitemap, under **Service**: **Dashboards**, **Customer Service historical analytics**, **Knowledge analytics**, **Cases**, **Real-time analytics for record routing**, **Personalization**, **Social Profiles**, **Conversations**, **Queues**, **Activities**, **Contacts**, **Accounts**, **Installed Bases**, **Service Contracts**, **Knowledge Articles**, **Knowledge Search**, **Email Templates**, **Email Signatures**, **Evaluations**, **Evaluation Criteria**, **Evaluation Plans**, **Governance**, **IoT Alerts**, **Maintenance Assets**, **Service Activities**, **Scheduling**, **Screen Recordings**. **Recent** and **Pinned** were collapsed. Also on the shell: **Home**, **Copilot**, **Copilot workload**, **Inbox views panel - No unread items**, presence **Available**.
+
+Presence menu: **Available** (current), **Appear away**, **Busy**, **Do not disturb**, **Offline**. It was not changed. Side tools on the knowledge article session: **Copilot**, **Timeout Rules**, **Agent scripts**, **Knowledge search**. Copilot prompts on that session: **Summarize**, **Ask**, **Discover**, **View prompts**. No prompt was sent.
+
+**Queues** opened **Queue Items** view **Items I am working on** (Default), **Rows: 0**. Columns: **Title**, **Entered Queue**, **Type**, **Queue**. Queue filter **Select a queue filter**, input title **Queues I'm a member of**. The filter list did not open. Views: **All Cases in Selected Queues**, **All Items**, **Cases Available to Work On**, **Cases I am Working On**, **Items available to work on**, **Items I am working on** (Default), **Manage and share views**. **Items available to work on** was **Rows: 0**. Commands: **Show Chart**, **Refresh**, **Share**, **More commands for Queue Item**, **Edit columns**, **Edit filters**.
+
+**Knowledge Articles**. Default **My Active Articles**, **Rows: 0**. Columns: **Article Public Number**, **Title**, **Status**, **Creation Mode**, **Major Version Number**, **Minor Version Number**, **Knowledge Article Views**, **Modified On**, **Language**. Views: **Active Articles**, **All Articles**, **All Published Translations**, **All Versions for Active Articles**, **Approved Articles**, **Archived Articles**, **Articles created by copilot**, **Articles drafted by Copilot**, **Articles Expiring This Month**, **Articles to revise**, **Copilot generated draft articles**, **Discarded Articles**, **Draft Articles**, **Draft Articles Needs Review**, **Expired Articles Needs Review**, **External Articles**, **Highest Rated Articles**, **Internal Articles**, **Knowledge Articles Being Followed**, **Knowledge Articles I Follow**, **Most Popular Articles**, **My Active Articles** (Default), **My Articles Expiring This Month**, **My Expired Articles**, **My Published Articles**, **Proposed Articles**, **Published Articles**, **Scheduled Articles**, **Manage and share views**.
+
+**Published Articles**, **Rows: 2**. Columns add **Expiration Date** and omit **Status** and **Creation Mode**. Rows: **KA-01058** **HeartStream AED Installation Checklist**, major **1**, minor **0**, views **4**, Modified On **10/8/2026 7:16 AM**, **English - United States**; **KA-01059** **Tempus ALS Emergency Care Monitor/Defibrillator Overview**, major **1**, minor **0**, views **0**, Modified On **10/21/2026 9:24 PM**, **English - United States**.
+
+Article **HeartStream AED Installation Checklist**. Header **Saved**. Form **Knowledge Article for Interactive experience**. **Language** **English - United States**. **Status Reason** **Published**. Business process **New Process**, **Active for 56 days**. Stages **Author**, **Review**, **Publish**. The bar showed **Author** **(56 D)**. **Move to the previous stage** was **Disabled**. Commands: **Save (CTRL+S)**, **Save & Close**, **New**, **Share**, **More commands for Knowledge Article**. Overflow: **New From Template**, **Add to Queue**, **Refresh**, **Check Access**, **Process**, **View version history**, **Create major version**, **Create minor version**, **Associate Category**, **Translate**, **Archive**, **Send to Trash**, **Revert to Draft**, **Update**, **Relate Article**, **Relate Product**, **Mark Internal**, **Queue Item Details**, **Follow**, **Flow**, **Run Report**. **Process** submenu: **Switch Process**, **Abandon**. None of those were used.
+
+Tabs: **Content**, **Summary**, **Analytics**, **Related**. **Content** section **ARTICLE CONTENT**: **Title** (required), **Keywords**, **Description**, **CONTENT**. **Summary** showed **RELATED INFORMATION** / **Related Versions**: **English - United States**, major **1**, minor **0**, **1 - 1 of 1**. **Analytics**: **Views**, **Last updated: 12/3/2026 1:21 PM**, **Views by day and location** columns **Day**, **Knowledge Article View**, **Location**. Rows: **10/26/2026** **2** **Internal**; **10/21/2026** **2** **Internal**. Subtabs **Feedback**, **Cases**. **Related**: **Related - Common** (**Activities**, **Connections**, **Audit History**, **Feedback**, **Training Assignment Items**, **Training Knowledge Checks**, **Copilot knowledge interactions**, **Harvest Work Items**, **Interim Update Knowledge Articles**, **Knowledge Article Custom Entities**, **Bulk Harvest Run Logs**, **Knowledge Article Images**, **Intent Solution Maps**, **Intent Family Solution Maps**), **Related - Process Sessions** (**Background Processes**).
+
+### Field Service
+
+No Field Service app was published. Opening `msdyn_workorder` showed **Error** / **Something has gone wrong.** / **Entity descriptor is not available**. **OK** closed the dialog. The scheduling app that did load is **Resource Scheduling**.
+
+**Resource Scheduling** area. Sitemap: **Home**, **Recent**, **Pinned**, **Scheduling** (**Resource Requirements**, **Bookings**, **Resources**, **Requirement Groups**), **Tools** (**Schedule Board**).
+
+**Active Resource Requirements**. View id `887aa16c-c5cd-4447-90b5-113de222d73e`. **Rows: 0**. Columns: **Name**, **From Date**, **To Date**, **Duration**, **Priority**, **Time From Promised**, **Time To Promised**, **Status**, **Created On**.
+
+**Settings** area sitemap: **Home**, **Recent**, **Pinned**, **Resource** (**Resources**, **Roles**, **Characteristics**, **Rating Models**, **Organizational Units**, **Work Hours Templates**), **Scheduling** (**Administration**, **Requirement Priorities**, **Requirement Statuses**, **Booking Statuses**, **Fulfillment Preferences**, **Business Closures**, **Requirement Group Templates**). No setting was changed.
+
+**Schedule Board**. Tab **Initial public view**. Commands: **New schedule board tab**, **Filters**, time scale **Hourly**, **Details panel**, **Booking Alerts**, **Open Map View**, **Focus mode**, **More Options**, **Sort resources by**. Time scale menu: **Hourly** (selected), **Daily**, **Weekly**, **Monthly**. It was not changed. **More Options**: **What's new**, **Legend**, **Scheduler settings**, **Copy link**. **Scheduler settings** was not opened.
+
+**Filters** panel **Resource filters**: **Characteristics - rating**, **Roles**, **Territories**, **Organizational units**, **Resource types**, **Pool types**, **Teams**, **Business units**, **Apply**. **Apply** was not clicked. The board date was **Thursday - 12/3/2026**. Visible hours started at **8:00 AM** and **9:00 AM**. Page **1 - 30 of 81**. Each visible resource line read **(0m booked) 0%**. Names on that first page included **Abraham McCormick**, **Allison Dickson**, **Ashley Chinn**, **Bernadette Foley**, **Bob Kozak**, **Brady Hannon**, **Cheri Castaneda**, **Christal Robles**, **Christie Dawson**, **Clarence Desimone**, **Davis Flournoy**, **Dawn Phelps**, **Dianna Woodward**, **Dick Cowley**.
+
+**Legend**: **Booking Status** **Canceled**, **Committed**, **Hard**, **Proposed**, **Soft**. **Timeline** **Non-working hours**.
+
+**Open Requirements** panel. **No data available.** **0 - 0 of 0**. Columns: **Name**, **From Date**, **To Date**, **Duration**, **Proposed Duration**, **Fulfilled Duration**, **Remaining Duration**, **Priority**, **Territory**, **Time From Promised**, **Time To Promised**, **Status**, **Created On**. A **Project** panel was also on the board.
+
+**Bookable Resources**, view **Active Bookable Resources**. Status **Refresh related Bookable Resource and found 81 records.** Columns: **Name**, **Resource Type**. The loaded rows were **Resource Type** **Contact**, including **Abraham McCormick**, **Allison Dickson**, **Ashley Chinn**, **Bernadette Foley**, **Bob Kozak**, **Brady Hannon**, **Cheri Castaneda**, **Christal Robles**, **Christie Dawson**, **Clarence Desimone**, **Davis Flournoy**, **Dawn Phelps**, **Dianna Woodward**, **Dick Cowley**, **Edgar Dominquez**, **Efrain Schreiner**, **Eva Dawson**, **Faith Charles**, **Faith Ratliff**. Overflow: **Focused view**, **Show Chart**, **New**, **Delete**, **Refresh**, **Visualize this view**, **Email a Link**, **Flow**, **Run Report**, **Excel Templates**, **Export to Excel**, **Import from Excel**. **New** and **Delete** were not clicked.
+
+**Bookable Resource Bookings**, view **Active Bookable Resource Bookings**. **Rows: 0**. Columns: **Resource**, **Start Time**, **End Time**, **Duration**, **Booking Type**, **Booking Status**, **Created On**. **Show As** menu: **CC_Calendar_Name**, **Focused view**. The view was not switched.

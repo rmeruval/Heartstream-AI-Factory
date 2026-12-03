@@ -39,6 +39,7 @@ def test_crm_and_fno_resolve_to_sitemap_hosts() -> None:
     assert crm["host"] == "heartstreamworkshop.crm.dynamics.com"
     assert crm["sitemap_skill"].endswith("crm-sitemap-map/SKILL.md")
     assert "Sales Hub" in crm["application_isv_tokens"]
+    assert "Sales" in crm["application_isv_tokens"]
     assert "unclicked" not in crm
 
     fno = resolve(apps, ["--fno"])
@@ -56,6 +57,8 @@ def test_composite_token_matches_fno_and_not_crm() -> None:
     assert application_matches("Finance and Operations / Excel", fno_tokens)
     assert not application_matches("Finance and Operations / Excel", crm_tokens)
     assert application_matches("Customer Service Hub", crm_tokens)
+    assert application_matches("Sales", crm_tokens)
+    assert not application_matches("Sales", fno_tokens)
     assert not application_matches("", crm_tokens)
     assert not application_matches("SCM", fno_tokens)
 

@@ -12,7 +12,7 @@ This skill is the runtime authority for **User Story Type**. Write one allowed v
 
 ## When
 
-**user-story-type-classifier** applies this skill after **transcript-story-extractor** has written the user-story rows and after **gxp-impact-classifier** has finished, including when some GxP Impact cells are still pending, and before `scripts/gxp_impact_gate.py` and the CSV writer. Classify each User Story from its Title 3, Description, acceptance criteria, and cited transcript excerpt. Leave Workshop, Feature, Epic, Issue, Risk, Task, and Test Case blank. `/expand-test-coverage` does not use this skill.
+**user-story-type-classifier** applies this skill after **transcript-story-extractor** has written the user-story rows and after **gxp-impact-classifier** has finished, including when some GxP Impact cells are still pending, and before `scripts/gxp_impact_gate.py` and the CSV writer. Classify each User Story from its Title 3, Description, acceptance criteria, and cited transcript excerpt. Leave Workshop, Feature, Epic, Issue, Risk, Task, and Test Case blank.
 
 ## Allowed values
 

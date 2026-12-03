@@ -5,7 +5,7 @@ Governance: root [`CLAUDE.md`](../CLAUDE.md). Cursor keeps its own governance co
 | Path | Role |
 |------|------|
 | `../CLAUDE.md` | Always-on factory governance |
-| PIPELINE.md | The seven public commands |
+| PIPELINE.md | The four public commands |
 | AGENTS.md | Catalog pointer |
 | EXECUTION-OPTIONS.md | When to run each command |
 | config.yaml | Paths, thresholds, and script names for those commands |

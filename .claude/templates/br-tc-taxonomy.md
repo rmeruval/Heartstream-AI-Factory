@@ -1,6 +1,6 @@
 # BR → Test-Case Taxonomy
 
-Canonical classification for `/expand-test-coverage` case design. All agents and subagents **load this file** — do not restate a divergent rule in a local prompt.
+Not used by the four public commands. Do not load this file for `/generate-test-cases-from-user-stories`.
 
 Classify from the checklist or BRD **`Type` column first**. Do not keyword-scan statement text for `"validation"`, `"error"`, or `"gate"` unless the Type already permits a negative (see below).
 

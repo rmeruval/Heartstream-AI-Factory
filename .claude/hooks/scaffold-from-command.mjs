@@ -14,7 +14,7 @@ function ensure(p) {
   if (!fs.existsSync(gk)) fs.writeFileSync(gk, "");
 }
 
-if (/\/(expand-test-coverage|generate-user-stories-from-transcript|generate-test-cases-from-user-stories|process-work-items-csv|evaluate-user-stories|generate-html-for-user-stories|execute-test-steps-playwright)/.test(prompt)) {
+if (/\/(generate-user-stories-from-transcript|generate-test-cases-from-user-stories|evaluate-user-stories|execute-test-steps-playwright)/.test(prompt)) {
   for (const d of ["artifacts/audit", "artifacts/intake", "docs/intake", "docs/harness"]) {
     ensure(path.join(root, d));
   }

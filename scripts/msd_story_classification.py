@@ -118,12 +118,8 @@ def classify_story(
 
 
 def required_slots(story_class: str) -> list[str]:
-    if story_class == "OOB":
-        return ["Happy"]
-    if story_class == "Integration":
-        return ["Happy", "Conditional", "Negative", "Edge", "Integration"]
-    if story_class in BUSINESS_DEPTH:
-        return ["Happy", "Conditional", "Negative", "Edge"]
+    """Do not demand a Negative or Edge case the acceptance criteria do not state."""
+    _ = story_class
     return []
 
 
@@ -209,21 +205,7 @@ def gaps_for_story(
             )
         )
         return gaps
-    for slot in required_slots(story_class):
-        if slot in stated_set:
-            continue
-        gaps.append(
-            make_gap(
-                story_key=story_key,
-                index=index,
-                category=slot_category(slot),
-                description=f"{slot} behavior is not stated for this story.",
-                impact=f"cannot generate {slot} case",
-                information_required=f"Which {slot.lower()} outcome should the tester validate, and what does the system do?",
-                path_type=slot,
-            )
-        )
-        index += 1
+    _ = stated_set
     if story_class == "Integration":
         facts = integration_facts or {}
         for fact in INTEGRATION_FACTS:
