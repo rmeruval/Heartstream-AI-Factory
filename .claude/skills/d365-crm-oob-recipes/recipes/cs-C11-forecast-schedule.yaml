@@ -1,0 +1,1358 @@
+area: cs-forecast-schedule
+recipes:
+  - id: OOB-VOLFORECAST-TAB-001
+    title: Open a case, conversation, or representative volume forecast tab
+    entity: case
+    app: Copilot Service workspace
+    preconditions:
+      - The Forecast dashboard is open in Copilot Service workspace.
+    triggers:
+      - '(?i)^\s*(open|show) (the )?(case volumes|conversation volumes|agents for conversations) tab\b'
+    required_fields: []
+    steps:
+      - action: Select the Case volumes, Conversation volumes, or Agents for conversations tab.
+        expected: The selected forecast tab should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-volume-forecasting
+        title: Forecast case and conversation volumes, and service representatives for conversations
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says this forecasting is deprecated effective October 30, 2026, with support ending that day, and points supervisors to forecast scenarios in workforce engagement management.
+      - The hamburger Forecast item and the enhanced-multisession sitemap Forecast item are site map navigation and are not steps.
+      - Case information on this report applies to Customer Service only.
+      - Learn requires Read privileges on msdyn_dataanalyticsreport_forecast.
+
+  - id: OOB-VOLFORECAST-MODE-001
+    title: Switch the volume forecast between Daily and Intraday
+    entity: case
+    app: Copilot Service workspace
+    preconditions:
+      - The Forecast dashboard is open in Copilot Service workspace.
+    triggers:
+      - '(?i)^\s*switch (the )?volume forecast (report )?to (daily|intraday)\b'
+      - '(?i)^\s*show (the )?(daily|intraday) volume forecast\b'
+    required_fields: []
+    steps:
+      - action: Switch the Daily or Intraday toggle button.
+        expected: The report should show the selected Daily or Intraday mode.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-volume-forecasting
+        title: Forecast case and conversation volumes, and service representatives for conversations
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Daily shows up to six months and Intraday shows 15-minute intervals for up to six weeks, depending on past case or conversation history.
+      - Learn says this forecasting is deprecated effective October 30, 2026.
+      - Hovering the chart to read confidence is described as a pointer action and is not a separate recipe.
+
+  - id: OOB-VOLFORECAST-FILTER-001
+    title: Filter the volume forecast by duration, channel, and queue
+    entity: case
+    app: Copilot Service workspace
+    preconditions:
+      - A Case volumes, Conversation volumes, or Agents for conversations tab is open on the Forecast dashboard.
+    triggers:
+      - '(?i)^\s*filter (the )?(case |conversation |service representative )?volume forecast( report)?\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} for the Duration dates using Test Data.
+        expected: The Duration date range should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select one or more channels in the Channel filter.
+        expected: The Channel filter should show the selected channels.
+        fixed: true
+      - action: Select one or more queues in the Queue filter.
+        expected: The Queue filter should show the selected queues.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-volume-forecasting
+        title: Forecast case and conversation volumes, and service representatives for conversations
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also allows sliders for Duration. This recipe uses date entry because the same filter cannot mix an entry step with a slider step.
+      - Learn says report data refreshes monthly on a day the administrator configures.
+      - Learn says this forecasting is deprecated effective October 30, 2026.
+
+  - id: OOB-VOLFORECAST-DRILL-001
+    title: Drill the volume forecast number grid
+    entity: case
+    app: Copilot Service workspace
+    preconditions:
+      - A volume forecast tab is open and the number grid is visible.
+    triggers:
+      - '(?i)^\s*drill (up|down) (on |in )?(the )?(volume forecast|case volume forecast|conversation volume forecast) (number )?grid\b'
+      - '(?i)^\s*drill (up|down) (the )?(case|conversation) volume forecast\b'
+    required_fields: []
+    steps:
+      - action: Select All up, Channel, or Queue on the number grid.
+        expected: The number grid should slice by the selected option.
+        fixed: true
+      - action: Select the drill-down hierarchy button.
+        expected: The number grid should drill down one level.
+        fixed: true
+      - action: Select the drill up button.
+        expected: The number grid should return to the previous level.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-volume-forecasting
+        title: Forecast case and conversation volumes, and service representatives for conversations
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also calls these controls the up or down arrows at the top-right of the number grid.
+      - Daily drill levels are day, week, month, or year. Intraday adds minute and hour.
+      - Learn says this forecasting is deprecated effective October 30, 2026.
+
+  - id: OOB-VOLFORECAST-ROLLUP-001
+    title: Select the rollup method on Agents for conversations
+    entity: case
+    app: Copilot Service workspace
+    preconditions:
+      - The Agents for conversations tab of the forecast report is open.
+    triggers:
+      - '(?i)^\s*(set|change) (the )?(agents for conversations )?(rollup method|rollup)\b'
+      - '(?i)^\s*select (the )?(agents for conversations )?rollup (method|mode)\b'
+    required_fields: []
+    steps:
+      - action: Select Average, Maximum, Minimum, or Sum.
+        expected: The number grid should use the selected rollup method.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-volume-forecasting
+        title: Forecast case and conversation volumes, and service representatives for conversations
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Maximum is the rollup selected the first time the report is opened.
+      - Learn says All up rollup sums the chosen method across each channel and queue combination, which differs from a regular rollup.
+      - This control is only on the Agents for conversations report.
+      - Learn says this forecasting is deprecated effective October 30, 2026.
+
+  - id: OOB-VOLFORECAST-EXPORT-001
+    title: Export volume forecast report data
+    entity: case
+    app: Copilot Service workspace
+    preconditions:
+      - The Forecast dashboard is open in Copilot Service workspace.
+    triggers:
+      - '(?i)^\s*export (the )?(case |conversation |volume |service representative )?forecast (report )?data\b'
+    required_fields: []
+    steps:
+      - action: On the command bar, select Export data.
+        expected: The report data export should start.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-volume-forecasting
+        title: Forecast case and conversation volumes, and service representatives for conversations
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to export by selecting Export data and does not describe the file type or the next dialog.
+      - Learn says this forecasting is deprecated effective October 30, 2026.
+
+  - id: OOB-REPORTVIS-EDIT-001
+    title: Customize the visual display of an analytics report
+    entity: dashboard
+    app: Copilot Service workspace
+    preconditions:
+      - An Omnichannel real-time analytics, Omnichannel historical analytics, or Customer Service historical analytics report is open in Copilot Service workspace.
+    triggers:
+      - '(?i)^\s*customize (the )?visual display( of (an |the )?analytics report)?\b'
+      - '(?i)^\s*edit (the )?(customer service |omnichannel )?(historical |real-time |realtime )?analytics report visuals?\b'
+    required_fields: []
+    steps:
+      - action: Select Edit report.
+        expected: The embedded Power BI editor should open.
+        fixed: true
+      - action: In the Visualizations pane, select the visualizations to show.
+        expected: The selected visualizations should be shown on the report.
+        fixed: true
+      - action: In the Data pane, select the KPIs, measures, dimensions, and attributes to show.
+        expected: The selected data should be available on the report.
+        fixed: true
+      - action: In the Filters pane, select Advanced filtering.
+        expected: Advanced filtering should be available for the report.
+        fixed: true
+      - action: Select the Or option.
+        expected: Another filter condition should be available.
+        fixed: true
+      - action: Select Save.
+        expected: The customizations should be saved.
+        fixed: true
+      - action: Select Publish.
+        expected: The published customizations should become visible to users in the organization.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customize-reports
+        title: Customize visual display
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Or option is for the out-of-the-box Omnichannel real-time analytics and Omnichannel historical analytics reports.
+      - Learn says unified routing and knowledge analytics reports cannot be customized here.
+      - Real-time analytics for record routing is listed as customizable in the introduction. The numbered procedure names the three reports in the precondition.
+      - The Analytics Report Author role is required.
+      - Learn says not to add more than 20 metrics or tiles.
+      - Learn says no extra license is required for the Customer Service historical, Omnichannel historical, and Omnichannel real-time analytics reports embedded in Copilot Service workspace.
+
+  - id: OOB-REPORTVIS-RESET-001
+    title: Reset an analytics report to the original visual display
+    entity: dashboard
+    app: Copilot Service workspace
+    preconditions:
+      - A customized analytics report is open in Copilot Service workspace.
+    triggers:
+      - '(?i)^\s*reset (the )?(analytics )?report (visuals|customizations) to (the )?default\b'
+      - '(?i)^\s*revert (the )?analytics report (visuals|customizations)\b'
+    required_fields: []
+    steps:
+      - action: Select Edit report.
+        expected: The embedded Power BI editor should open.
+        fixed: true
+      - action: Select Checkout default report.
+        expected: The default-report choice should be displayed.
+        fixed: true
+      - action: Select Reset.
+        expected: The report should return to the original settings.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customize-reports
+        title: Customize visual display
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Reset permanently removes the customizations.
+      - The path Learn prints is Edit report, then Checkout default report, then Reset.
+
+  - id: OOB-REPORTVIS-RESUME-001
+    title: Resume editing a published analytics report
+    entity: dashboard
+    app: Copilot Service workspace
+    preconditions:
+      - A published customized analytics report is open in Copilot Service workspace.
+    triggers:
+      - '(?i)^\s*resume editing (the )?(published )?(analytics )?report\b'
+    required_fields: []
+    steps:
+      - action: Select Resume editing.
+        expected: The report should open for more editing.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customize-reports
+        title: Customize visual display
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Resume editing is how to continue after the report is published.
+      - Learn does not describe the screen that Resume editing opens beyond continuing the edit.
+
+  - id: OOB-REPORTVIS-EXPORT-001
+    title: Export published visual customizations
+    entity: dashboard
+    app: Copilot Service workspace
+    preconditions:
+      - A published Customer Service historical, Omnichannel historical, Omnichannel real-time, or Real-time analytics for record routing report is open.
+    triggers:
+      - '(?i)^\s*export (the )?(published )?(dashboard|visual|report visual) customizations?\b'
+    required_fields: []
+    steps:
+      - action: Select Edit on the report.
+        expected: The Export and Import options should be displayed.
+        fixed: true
+      - action: Select Export.
+        expected: The Export a dashboard customization dialog should be displayed.
+        fixed: true
+      - action: In the Export a dashboard customization dialog, select Download export.
+        expected: The current published dashboard should download as a file.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/export-import-visual-customization
+        title: Export and import visual customizations
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says only published visual customizations can be exported. Drafts cannot.
+      - This page does not name the app. The four dashboards match the Copilot Service workspace analytics reports.
+      - The Analytics Report Author role is required. System Administrator already has it.
+      - The Export API and the feature-id table are not UI clicks and are not steps.
+
+  - id: OOB-REPORTVIS-IMPORT-001
+    title: Import published visual customizations
+    entity: dashboard
+    app: Copilot Service workspace
+    preconditions:
+      - A Customer Service historical, Omnichannel historical, Omnichannel real-time, or Real-time analytics for record routing report is open in the target organization.
+    triggers:
+      - '(?i)^\s*import (the )?(published )?(dashboard|visual|report visual) customizations?\b'
+    required_fields: []
+    steps:
+      - action: Select Edit on the report.
+        expected: The Export and Import options should be displayed.
+        fixed: true
+      - action: Select Import.
+        expected: The Import a dashboard customization dialog should be displayed.
+        fixed: true
+      - action: In the Import a dashboard customization dialog, select Upload.
+        expected: The customization file should be available to upload.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/export-import-visual-customization
+        title: Export and import visual customizations
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Upload applies the file and does not print the file-picker label.
+      - Learn says the target organization must enable the out-of-the-box feature and be the same or a higher version than the source.
+      - Learn says an older report can be imported into a newer organization, and a newer report into an older organization might not work.
+      - The Import API is not a UI sequence.
+
+  - id: OOB-BOTDASH-FALLOUT-001
+    title: Build a conversation fallout table on the historical bot dashboard
+    entity: dashboard
+    app: Copilot Service workspace
+    preconditions:
+      - The Omnichannel historical analytics Bot page is open in Copilot Service workspace.
+    triggers:
+      - '(?i)^\s*(create|build) (a |the )?conversation fallout report( on (the )?bot dashboard)?\b'
+      - '(?i)^\s*analyze conversation fallout on (the )?bot dashboard\b'
+    required_fields: []
+    steps:
+      - action: Select Edit report.
+        expected: The full report should open with data measures, tables, and filters.
+        fixed: true
+      - action: Select the PVA Topic Detail tab.
+        expected: Topic and node-level data should be available.
+        fixed: true
+      - action: In the Data pane, find the table named FactBotSessionNodedetail.
+        expected: The FactBotSessionNodedetail table should be available.
+        fixed: true
+      - action: Review the fields NodeName, AbandonedCount, and SuccessCount.
+        expected: Those fields should be visible for the table visual.
+        fixed: true
+      - action: Select a new Table visual or an existing Table visual.
+        expected: A table visual should be selected.
+        fixed: true
+      - action: Drag NodeName to the Rows field.
+        expected: NodeName should appear in Rows.
+        fixed: true
+      - action: Drag AbandonedCount or SuccessCount to the Columns or Values field.
+        expected: The chosen metric should appear on the table visual.
+        fixed: true
+      - action: Select Save.
+        expected: The report edits should be saved.
+        fixed: true
+      - action: Select Publish.
+        expected: The report should be available to viewers.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/dynamics365/contact-center/use/customize-agent-dashboard
+        title: Customize the bot dashboard
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customize-reports
+        title: Customize visual display
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The bot page says Save and publish and does not print two button labels. Save and Publish are the labels on Customize visual display.
+      - Sitemap navigation to Omnichannel historical analytics and then Bot is not a step.
+      - Add filters and fallback-action cards point at other articles and are not steps on this page.
+      - Learn says only the question node is supported for fallout, and administrators must enable node-level logging in Microsoft Copilot Studio.
+      - Learn says advanced historical analytics for voice and chat Copilot agents must be enabled.
+      - Number of Turns, Speech Confidence Score, and Input Mode are extra metrics and are not a required sequence.
+
+  - id: OOB-BOTDASH-VARIABLE-001
+    title: Add custom reporting variables to the historical bot dashboard
+    entity: dashboard
+    app: Copilot Service workspace
+    preconditions:
+      - The Omnichannel historical analytics Bot page is open in Copilot Service workspace.
+    triggers:
+      - '(?i)^\s*add (custom )?reporting variables to (the )?(bot|omnichannel historical bot) dashboard\b'
+      - '(?i)^\s*(create|build) (a |the )?custom reporting variable report\b'
+    required_fields: []
+    steps:
+      - action: Select Edit report.
+        expected: The full report should open with data measures, tables, and filters.
+        fixed: true
+      - action: Select the Bot Detail tab.
+        expected: Bot details should be available.
+        fixed: true
+      - action: In the Data pane, search for FactBotReportingVariableDetail.
+        expected: The FactBotReportingVariableDetail table should be available.
+        fixed: true
+      - action: Review the Value column.
+        expected: The final value of each variable should be visible.
+        fixed: true
+      - action: Select a new Table visual or an existing Table visual.
+        expected: A table visual should be selected.
+        fixed: true
+      - action: Drag the Value column to the Columns field.
+        expected: The Value column should appear on the table.
+        fixed: true
+      - action: Drag the ConversationId_FBRVD column to the Columns field.
+        expected: The ConversationId_FBRVD column should appear on the table.
+        fixed: true
+      - action: In the filter panel, drag the Name column.
+        expected: The Name column should be available as a filter.
+        fixed: true
+      - action: Select the variable name for the filter.
+        expected: The table should filter to that variable name.
+        fixed: true
+      - action: Select Save.
+        expected: The report edits should be saved.
+        fixed: true
+      - action: Select Publish.
+        expected: The report should be available to viewers.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/dynamics365/contact-center/use/customize-agent-dashboard
+        title: Customize the bot dashboard
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customize-reports
+        title: Customize visual display
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints FactBotReportingVariableDetail.Value, FactBotReportingVariableDetail.Name, and FactBotReportingVariableDetail.ConversationId_FBRVD. Those dotted names are not copied into actions.
+      - The example filter name msdyn_rvSelfServiceStart is an example, not a step value.
+      - Learn says the columns can be renamed, for example to Conversation Count and Self Service Status, and does not make rename a required control.
+      - Save and Publish are taken from Customize visual display because this page only says Save and publish.
+      - Learn allows up to 15 variables and says to use the same custom variable name as in Microsoft Copilot Studio.
+      - A bare customize-the-bot-dashboard sentence is not a trigger because this page has more than one sequence.
+
+  - id: OOB-CSMODEL-NEWREPORT-001
+    title: Create a Power BI report from the Customer Service dataset
+    entity: dashboard
+    app: Power BI Desktop
+    preconditions:
+      - Power BI desktop is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?custom report from (the )?(out-of-the-box |customer service )?data model\b'
+      - '(?i)^\s*create (a |the )?power bi report from (the )?customer service dataset\b'
+    required_fields: []
+    steps:
+      - action: Select File.
+        expected: The File menu should be displayed.
+        fixed: true
+      - action: Select New.
+        expected: A new Power BI report should be created.
+        fixed: true
+      - action: Select Get data.
+        expected: The get-data choices should be displayed.
+        fixed: true
+      - action: Select Microsoft Fabric (Preview).
+        expected: The Microsoft Fabric choices should be displayed.
+        fixed: true
+      - action: Select Power BI dataset.
+        expected: The dataset list should be displayed.
+        fixed: true
+      - action: Select the historical or real-time dataset from a managed workspace.
+        expected: The tables and attributes from that data model should be available in the data panel.
+        fixed: true
+      - action: Select Connect.
+        expected: The report should connect to the selected dataset.
+        fixed: true
+      - action: Select File.
+        expected: The File menu should be displayed.
+        fixed: true
+      - action: Select Publish.
+        expected: The new report should be published back to Power BI.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-datamodel
+        title: Use the out-of-the-box data model in your custom reports
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the dataset display name. It says to pick the historical or real-time data model from managed workspaces.
+      - Learn also allows Search for Power BI datasets instead of selecting Power BI dataset from the list.
+      - Learn says not to use hidden out-of-the-box facts or dimension fields.
+      - An administrator must enable data model customization, and the user needs Power BI permissions.
+      - Publishing the report into Copilot Service workspace is described as administrator access work and has no click sequence.
+
+  - id: OOB-CSMODEL-ADDDATA-001
+    title: Add the Customer Service dataset to an existing Power BI report
+    entity: dashboard
+    app: Power BI Desktop
+    preconditions:
+      - The Power BI service is open.
+    triggers:
+      - '(?i)^\s*add (the )?(dynamics 365 )?customer service dataset to (an |a |the )?existing report\b'
+    required_fields: []
+    steps:
+      - action: Select the report from the custom workspace.
+        expected: The report should open.
+        fixed: true
+      - action: Select File.
+        expected: The File menu should be displayed.
+        fixed: true
+      - action: Select Download this file.
+        expected: The download choices should be displayed.
+        fixed: true
+      - action: Select the option to download a copy of the report with a live connection to data online.
+        expected: A copy with a live connection should download.
+        fixed: true
+      - action: Select Get data.
+        expected: The get-data choices should be displayed.
+        fixed: true
+      - action: Select Power BI datasets.
+        expected: The dataset list should be displayed.
+        fixed: true
+      - action: Select the historical or real-time dataset from a managed workspace.
+        expected: The tables and attributes from that data model should be available in the data panel.
+        fixed: true
+      - action: Select File.
+        expected: The File menu should be displayed.
+        fixed: true
+      - action: Select Publish.
+        expected: The updated report should be published back to Power BI.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-datamodel
+        title: Use the out-of-the-box data model in your custom reports
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The numbered steps say custom workspace. A bullet also says customer workspace for the out-of-the-box copy. Learn does not reconcile the two words.
+      - Learn does not print the live-connection option label beyond that description.
+      - This numbered path does not say to select Connect after the dataset.
+
+  - id: OOB-CSMODEL-MEASURE-001
+    title: Add a measure on the Customer Service data model
+    entity: dashboard
+    app: Power BI Desktop
+    preconditions:
+      - The report is open in Power BI desktop and is connected to the Customer Service dataset.
+    triggers:
+      - '(?i)^\s*add (a |the )?(dax )?measure to (a |the )?customer service report\b'
+      - '(?i)^\s*create (a |the )?measure on (the )?customer service data model\b'
+    required_fields: []
+    steps:
+      - action: Right-click the entity for the new metric.
+        expected: The entity menu should be displayed.
+        fixed: true
+      - action: Select New measure.
+        expected: The measure formula box should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The measure formula should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save for the measure.
+        expected: The measure should be saved.
+        fixed: true
+      - action: Select File.
+        expected: The File menu should be displayed.
+        fixed: true
+      - action: Select Publish.
+        expected: The newer report version should be published to Power BI.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-datamodel
+        title: Use the out-of-the-box data model in your custom reports
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The general steps say to select required attributes such as name and data type and then enter DAX. The example prints New measure on FactConversation.
+      - The example formula for Service level of 150 seconds is not copied. Learn does not state it as the only measure.
+      - The example also sets the format to Percentage, replaces Service level of 60 seconds, and selects Save again. Those are example-only.
+      - Learn says renaming an existing column requires a new local model.
+
+  - id: OOB-CSMODEL-LOCAL-001
+    title: Create a local model and connect Dataverse for a Customer Service report
+    entity: dashboard
+    app: Power BI Desktop
+    preconditions:
+      - The report is open in Power BI desktop and is connected to the Customer Service dataset.
+    triggers:
+      - '(?i)^\s*create (a |the )?local model for (a |the )?customer service report\b'
+    required_fields: []
+    steps:
+      - action: Select the Modeling tab.
+        expected: The Modeling commands should be displayed.
+        fixed: true
+      - action: Select Make changes to this model.
+        expected: Power BI may ask to create a local model.
+        fixed: true
+      - action: Select Add a local model.
+        expected: The Connect to your data dialog should be displayed.
+        fixed: true
+      - action: On the Connect to your data dialog, select Submit.
+        expected: The local model should be created for the report.
+        fixed: true
+      - action: Select Dataverse.
+        expected: The Dataverse source should be selected.
+        fixed: true
+      - action: On the Navigator pane, select the entity.
+        expected: The entity should be selected.
+        fixed: true
+      - action: Select Transform data.
+        expected: The transform view should open.
+        fixed: true
+      - action: On the Connection Settings dialog, select the preferred connection.
+        expected: The connection choice should be selected.
+        fixed: true
+      - action: On the Connection Settings dialog, select OK.
+        expected: The connection settings should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-datamodel
+        title: Use the out-of-the-box data model in your custom reports
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select Dataverse for more Dynamics attributes and the appropriate source for other applications.
+      - Learn does not print the connection names on the Connection Settings dialog.
+      - Learn does not print the entity name in the general steps. The title example later uses the system user entity and suggests the name UserTitle.
+      - The rest of this procedure, from Get data through Publish, is a second recipe because the full click list is longer than 12 steps.
+
+  - id: OOB-CSMODEL-EXTEND-001
+    title: Add external data to the Customer Service local model and publish
+    entity: dashboard
+    app: Power BI Desktop
+    preconditions:
+      - The local model for the Customer Service report exists in Power BI desktop.
+    triggers:
+      - '(?i)^\s*add external data to (the )?customer service local model\b'
+    required_fields: []
+    steps:
+      - action: Select Get data.
+        expected: The get-data choices should be displayed.
+        fixed: true
+      - action: Select the data source.
+        expected: The selected data source should be available.
+        fixed: true
+      - action: On the Modeling tab, select Manage relationship.
+        expected: Relationship choices for the new entities should be displayed.
+        fixed: true
+      - action: Right-click the entity for the new metric.
+        expected: The entity menu should be displayed.
+        fixed: true
+      - action: Select the measure name and the data attributes.
+        expected: The measure attributes should be selected.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The measure formula should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save for the measure.
+        expected: The measure should be saved.
+        fixed: true
+      - action: Select File.
+        expected: The File menu should be displayed.
+        fixed: true
+      - action: Select Publish.
+        expected: The newer report version should be published to Power BI.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-datamodel
+        title: Use the out-of-the-box data model in your custom reports
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to include the measure in the visualization and does not name that control.
+      - Learn does not name the external data source.
+      - The title example uses Manage relationship between DimAgent and UserTitle on the agent id, then Save and File then Publish. Those names are the example, not the general control labels.
+
+  - id: OOB-CLOSURE-NEW-001
+    title: Schedule a new business closure
+    entity: service activity
+    app: Copilot Service admin center
+    preconditions:
+      - The Service Scheduling page is open in Copilot Service admin center.
+    triggers:
+      - '(?i)^\s*(schedule|create) (a |the )?(new )?business closure\b'
+    required_fields: []
+    steps:
+      - action: In the Business closure section, select Manage.
+        expected: The business closure list should be displayed.
+        fixed: true
+      - action: On the command bar, select New.
+        expected: The Schedule a Business Closure dialog should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The closure values should be accepted in the dialog.
+        fixed: false
+        fields_from: story
+      - action: In the Schedule a Business Closure dialog, select OK.
+        expected: The business closure should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/set-when-business-closed-csh
+        title: Set business closures
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Site map selection of Service Scheduling in Operations is not a step.
+      - Learn also allows New from the business closure grid.
+      - Learn names Name, All Day Event, Start, End, and Duration. It does not mark them required.
+      - Learn says leave All Day Event as Yes for an all-day closure, and select No when it is not all day. The application fills a one-day duration or the end time.
+      - The first 12 characters of Name appear on the calendar view of the affected resource Work Hours.
+      - Learn says the user needs the required security role and does not name it on this page.
+
+  - id: OOB-SVCACT-CREATE-001
+    title: Create a service activity in the new scheduling experience
+    entity: activity
+    app: Customer Service Hub
+    preconditions:
+      - The My Service Activities view is open in Copilot Service workspace or Customer Service Hub.
+    triggers:
+      - '(?i)^\s*create (a |the )?service activity in (the )?new scheduling experience\b'
+      - '(?i)^\s*create (a |the )?service activity from (the )?my service activities view\b'
+      - '(?i)^\s*create (a |the )?service activity and (then )?book it on (the )?schedule board\b'
+    required_fields: []
+    steps:
+      - action: On the command bar, select Service Activity.
+        expected: A new service activity form should be displayed.
+        fixed: true
+      - action: Enter {fields} in the Service Activity section using Test Data.
+        expected: The Service Activity section should accept the values.
+        fixed: false
+        fields_from: story
+      - action: On the command bar, select Save.
+        expected: The service activity should be saved.
+        fixed: true
+      - action: Enter {fields} in the Details section using Test Data.
+        expected: The Details section should accept the values.
+        fixed: false
+        fields_from: story
+      - action: View the bookings in the Bookings section.
+        expected: The Bookings section should show the bookings scheduled for this activity.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/schedule-service-activity-csh
+        title: Schedule a service activity in Service Scheduling for Dynamics 365 Customer Service
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - A bare schedule-a-service-activity sentence is not a trigger. Other Learn pages use that title for a different form.
+      - Copilot Service workspace uses Service Activities in Service. Customer Service Hub uses Scheduling, then Service Activities. Both are site map paths and are not steps.
+      - Learn names Subject, Service, Customers, Location, Show Time As, and Organizational Business Unit before Save, then Owner, Priority, Category, and Sub-category.
+      - Learn says Show Time As is Requested or Tentative.
+      - Learn says a recurring service activity cannot be created.
+      - Learn says manual resource selection is not supported in the new scheduling experience in Customer Service Hub.
+      - Learn says the booking status stays unchanged until the Bookings tab is manually refreshed, and does not name that refresh control.
+
+  - id: OOB-SVCACT-BOOK-001
+    title: Book a service activity on the schedule board
+    entity: activity
+    app: Customer Service Hub
+    preconditions:
+      - The service activity record is open.
+    triggers:
+      - '(?i)^\s*book (a |the )?service activity\b'
+      - '(?i)^\s*schedule (a |the )?service activity on (the )?schedule board\b'
+    required_fields: []
+    steps:
+      - action: On the service activity form, select Book.
+        expected: The Schedule Board should be displayed.
+        fixed: true
+      - action: In the Create Resource Booking panel, select the service start and end date and time.
+        expected: The selected start and end should show in the panel.
+        fixed: true
+      - action: Select the Booking Status from the drop-down menu.
+        expected: The selected Booking Status should show in the panel.
+        fixed: true
+      - action: In the Create Resource Booking panel, select Book.
+        expected: The booking should appear on the Bookings tab.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/schedule-service-activity-csh
+        title: Schedule a service activity in Service Scheduling for Dynamics 365 Customer Service
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also offers Book and Exit to schedule and leave the tab. That alternative is not a second required click.
+      - The trigger requires Book, or schedule plus the schedule board, so it does not match a bare schedule-a-service-activity sentence.
+      - Learn says the list of services and associated resources is visible on the Schedule Board.
+
+  - id: OOB-SVCACT-CLOSE-001
+    title: Close a service activity
+    entity: activity
+    app: Customer Service Hub
+    preconditions:
+      - The service activity record is open.
+    triggers:
+      - '(?i)^\s*close (a |the )?service activity\b'
+    required_fields: []
+    steps:
+      - action: On the command bar, select Close Service Activity.
+        expected: The Close Service Activity dialog box should be displayed.
+        fixed: true
+      - action: In the Close Service Activity dialog box, select Closed.
+        expected: Closed should be selected as the status.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/schedule-service-activity-csh
+        title: Schedule a service activity in Service Scheduling for Dynamics 365 Customer Service
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select the status Closed or Canceled and does not print a confirm button after the status.
+      - Cancel is a separate recipe so the status click stays one choice.
+
+  - id: OOB-SVCACT-CANCEL-001
+    title: Cancel a service activity
+    entity: activity
+    app: Customer Service Hub
+    preconditions:
+      - The service activity record is open.
+    triggers:
+      - '(?i)^\s*cancel (a |the )?service activity\b'
+    required_fields: []
+    steps:
+      - action: On the command bar, select Close Service Activity.
+        expected: The Close Service Activity dialog box should be displayed.
+        fixed: true
+      - action: In the Close Service Activity dialog box, select Canceled.
+        expected: Canceled should be selected as the status.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/schedule-service-activity-csh
+        title: Schedule a service activity in Service Scheduling for Dynamics 365 Customer Service
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn spells the status Canceled.
+      - Learn does not print a confirm button after the status.
+
+  - id: OOB-SVCACT-COMPLETE-001
+    title: Mark a service activity complete
+    entity: activity
+    app: Customer Service Hub
+    preconditions:
+      - The service activity record is open.
+    triggers:
+      - '(?i)^\s*mark (a |the )?service activity (as )?complete\b'
+      - '(?i)^\s*mark complete (a |the )?service activity\b'
+    required_fields: []
+    steps:
+      - action: On the command bar, select Mark Complete.
+        expected: The Mark Complete command should be applied.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/schedule-service-activity-csh
+        title: Schedule a service activity in Service Scheduling for Dynamics 365 Customer Service
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select Mark Complete when the service activity is completed and does not describe the next screen.
+
+  - id: OOB-FULFILL-CREATE-001
+    title: Create a fulfillment preference
+    entity: service activity
+    app: Resource Scheduling
+    preconditions:
+      - The Fulfillment Preferences list is open in Resource Scheduling.
+    triggers:
+      - '(?i)^\s*create (a |the )?fulfillment preference\b'
+    required_fields: []
+    steps:
+      - action: On the Fulfillment Preferences list, select New.
+        expected: A new fulfillment preference form should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The Name should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the command bar, select Save.
+        expected: The fulfillment preference should be saved.
+        fixed: true
+      - action: Select the Interval tab.
+        expected: The Interval tab should be displayed.
+        fixed: true
+      - action: Enter {fields} on the Interval tab using Test Data.
+        expected: The interval values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/common-scheduler/fulfillment-preferences
+        title: Set fulfillment preferences to determine how results are shown in Universal Resource Scheduling
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Settings, then Scheduling, then Fulfillment Preferences is navigation and is not a step.
+      - Learn names Name on the form, and Interval, Intervals Begin, and Results per Interval on the Interval tab.
+      - Learn says not to set Interval Begins when an interval and a time group are combined, because the interval begins at the earliest time group.
+      - Learn describes Reset Interval per Time Group Detail as a consideration and does not put it in the numbered clicks.
+
+  - id: OOB-FULFILL-TIMEGROUP-001
+    title: Add a time group detail to a fulfillment preference
+    entity: service activity
+    app: Resource Scheduling
+    preconditions:
+      - The fulfillment preference record is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?time group detail\b'
+      - '(?i)^\s*create (a |the )?time group detail\b'
+    required_fields: []
+    steps:
+      - action: Select the Details tab.
+        expected: The Details tab should be displayed.
+        fixed: true
+      - action: Select New Time Group Detail.
+        expected: A new time group detail form should be displayed.
+        fixed: true
+      - action: Enter {fields} for the time group detail using Test Data.
+        expected: The time group values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/common-scheduler/fulfillment-preferences
+        title: Set fulfillment preferences to determine how results are shown in Universal Resource Scheduling
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Name, Start Time, and End Time for the time group detail.
+      - Learn does not print a save control after those fields.
+      - Requirement groups support intervals only. Time groups are not supported for requirement groups.
+
+  - id: OOB-FULFILL-REQUIREMENT-001
+    title: Set the fulfillment preference on a requirement
+    entity: service activity
+    app: Resource Scheduling
+    preconditions:
+      - The requirement record is open.
+    triggers:
+      - '(?i)^\s*(set|choose) (the )?fulfillment preference for (a |the )?requirement\b(?! group)'
+    required_fields: []
+    steps:
+      - action: Select the Scheduling tab.
+        expected: The Scheduling tab should be displayed.
+        fixed: true
+      - action: On the Scheduling tab, choose the fulfillment preference.
+        expected: The fulfillment preference should be chosen on the requirement.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/common-scheduler/fulfillment-preferences
+        title: Set fulfillment preferences to determine how results are shown in Universal Resource Scheduling
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to open a requirement and go to the Scheduling tab. Opening the requirement is the precondition.
+      - Learn does not print the control label beyond Fulfillment Preference.
+
+  - id: OOB-FULFILL-REQGROUP-001
+    title: Set the fulfillment preference on a requirement group
+    entity: service activity
+    app: Resource Scheduling
+    preconditions:
+      - The requirement group is open.
+    triggers:
+      - '(?i)^\s*(set|choose) (the )?fulfillment preference for (a |the )?requirement group\b'
+    required_fields: []
+    steps:
+      - action: In the Fulfillment Preference column, select the fulfillment preference.
+        expected: The fulfillment preference should be selected for the requirement group.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/common-scheduler/fulfillment-preferences
+        title: Set fulfillment preferences to determine how results are shown in Universal Resource Scheduling
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says requirement groups only support intervals.
+
+  - id: OOB-FULFILL-BOOK-001
+    title: Book a resource requirement
+    entity: service activity
+    app: Resource Scheduling
+    preconditions:
+      - The resource requirement is open.
+    triggers:
+      - '(?i)^\s*book (a |the )?resource requirement\b'
+      - '(?i)^\s*book (a |the )?requirement using (a |the )?fulfillment preference\b'
+    required_fields: []
+    steps:
+      - action: On the resource requirement, select Book.
+        expected: Booking options that match the fulfillment preference should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/common-scheduler/fulfillment-preferences
+        title: Set fulfillment preferences to determine how results are shown in Universal Resource Scheduling
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the start and end times match the fulfillment preference and does not print the schedule assistant controls on this page.
+
+  - id: OOB-SCHEDBOARD-FILTER-001
+    title: Choose resources for a schedule board tab
+    entity: service activity
+    app: Customer Service Hub
+    preconditions:
+      - The schedule board is open in Customer Service.
+    triggers:
+      - '(?i)^\s*(filter|choose) (the )?resources on (the )?schedule board\b'
+      - '(?i)^\s*select resources for (a |the )?schedule board tab\b'
+    required_fields: []
+    steps:
+      - action: Expand the filter pane.
+        expected: The filter pane should be displayed.
+        fixed: true
+      - action: Choose Select Resources.
+        expected: The available-resources list should be displayed.
+        fixed: true
+      - action: Move the resources to display from the left list to the right.
+        expected: The chosen resources should appear on the right.
+        fixed: true
+      - action: Select Apply.
+        expected: The schedule board should show the selected resources.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-schedule-board-configure-service-activity
+        title: Use the schedule board to configure service activity (Dynamics 365 Customer Service)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not name the control that moves a resource from the left list to the right list.
+      - The next generation schedule board requires Dynamics 365 Customer Service and is supported on Microsoft Edge, Chrome, and Firefox, in Unified Interface web, not on tablets or phones.
+      - Daily-view hover or double-click, ghost booking, and color opacity are described behaviors and are not click recipes.
+      - The uninstall steps and the custom-sitemap XML are administrator or developer work and are not recipes.
+
+  - id: OOB-SCHEDBOARD-CARD-001
+    title: View a resource card on the schedule board
+    entity: service activity
+    app: Customer Service Hub
+    preconditions:
+      - The schedule board is open.
+    triggers:
+      - '(?i)^\s*view (a |the )?resource card on (the )?schedule board\b'
+    required_fields: []
+    steps:
+      - action: Right-click a resource name.
+        expected: The resource menu should be displayed.
+        fixed: true
+      - action: Select View Resource Card.
+        expected: The resource card should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-schedule-board-configure-service-activity
+        title: Use the schedule board to configure service activity (Dynamics 365 Customer Service)
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the card shows skills, called characteristics, and roles, and that a message, email, or phone call can be started from it. Those later labels are not printed as a sequence.
+
+  - id: OOB-SCHEDBOARD-MAP-001
+    title: Open the schedule board map
+    entity: service activity
+    app: Customer Service Hub
+    preconditions:
+      - The schedule board is open.
+    triggers:
+      - '(?i)^\s*(open|show) (the )?schedule board map\b'
+    required_fields: []
+    steps:
+      - action: Select the map icon on the upper-right side of the schedule board.
+        expected: The map view of resources and requirements should be displayed.
+        fixed: true
+      - action: Select a resource name on the map.
+        expected: The route for that resource should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-schedule-board-configure-service-activity
+        title: Use the schedule board to configure service activity (Dynamics 365 Customer Service)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print a text label for the map icon.
+      - Learn says the numbers on the route are the arrival order, and a zoomed-out map groups requirements and resources into a count.
+
+  - id: OOB-SCHEDBOARD-DRAGPIN-001
+    title: Drag an unscheduled requirement pin onto a resource timeline
+    entity: service activity
+    app: Customer Service Hub
+    preconditions:
+      - The schedule board map is open.
+    triggers:
+      - '(?i)^\s*drag (an |a |the )?unscheduled requirement (pin )?to (a |the )?resource\b'
+    required_fields: []
+    steps:
+      - action: On the map, drag an unscheduled requirement pin to the resource timeline.
+        expected: The requirement should be scheduled to that resource.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-schedule-board-configure-service-activity
+        title: Use the schedule board to configure service activity (Dynamics 365 Customer Service)
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn states this drag as the way to schedule the pin and does not name another confirm button.
+
+  - id: OOB-SCHEDBOARD-DRAGROUTE-001
+    title: Drag a resource route to an unscheduled requirement
+    entity: service activity
+    app: Customer Service Hub
+    preconditions:
+      - The schedule board map is open and a resource route is visible.
+    triggers:
+      - '(?i)^\s*drag (a |the )?resource route to (an |a |the )?unscheduled requirement\b'
+    required_fields: []
+    steps:
+      - action: On the map, drag the resource route to a nearby unscheduled requirement.
+        expected: The requirement should be added to that resource route.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-schedule-board-configure-service-activity
+        title: Use the schedule board to configure service activity (Dynamics 365 Customer Service)
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not name a confirm button after this drag.
+
+  - id: OOB-SCHEDBOARD-PANEL-001
+    title: Open the booking panel from a weekly or monthly schedule board view
+    entity: service activity
+    app: Customer Service Hub
+    preconditions:
+      - The schedule board is open.
+    triggers:
+      - '(?i)^\s*open (the )?booking panel on (the )?schedule board\b'
+      - '(?i)^\s*schedule (a |the )?service activity across multiple days on (the )?schedule board\b'
+    required_fields: []
+    steps:
+      - action: On the schedule board, switch to the weekly or monthly view.
+        expected: The weekly or monthly view should be displayed.
+        fixed: true
+      - action: Select a resource time slot.
+        expected: The time slot should be selected.
+        fixed: true
+      - action: Select a requirement.
+        expected: The booking panel should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-schedule-board-configure-service-activity
+        title: Use the schedule board to configure service activity (Dynamics 365 Customer Service)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the booking panel schedules a service activity across multiple days and divides the work each day, and it does not print those field labels on this page.
+      - Learn does not print the control labels for the weekly and monthly views beyond those words.
+
+  - id: OOB-SCHEDBOARD-MOVE-001
+    title: Move a booking on the current schedule board tab
+    entity: service activity
+    app: Customer Service Hub
+    preconditions:
+      - The schedule board is open with a booking on the current tab.
+    triggers:
+      - '(?i)^\s*move (a |the )?booking on (the )?current schedule board tab\b'
+    required_fields: []
+    steps:
+      - action: Right-click a booking.
+        expected: The booking menu should be displayed.
+        fixed: true
+      - action: Select Move to.
+        expected: The move choices should be displayed.
+        fixed: true
+      - action: Change the resource, the start date, or the start time.
+        expected: The new resource, start date, or start time should be shown.
+        fixed: true
+      - action: Select Update.
+        expected: The booking change should be applied.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-schedule-board-configure-service-activity
+        title: Use the schedule board to configure service activity (Dynamics 365 Customer Service)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the field labels for resource, start date, or start time in the move pane.
+      - This recipe stays on the current tab. Moving to a resource on another tab is a separate sequence.
+
+  - id: OOB-SCHEDBOARD-MOVEALL-001
+    title: Move a booking to a resource on any schedule board tab
+    entity: service activity
+    app: Customer Service Hub
+    preconditions:
+      - The schedule board is open with a booking.
+    triggers:
+      - '(?i)^\s*move (a |the )?booking to (a |the )?resource on (any|another) schedule board tab\b'
+    required_fields: []
+    steps:
+      - action: Right-click a booking.
+        expected: The booking menu should be displayed.
+        fixed: true
+      - action: Select Move to.
+        expected: The move choices should be displayed.
+        fixed: true
+      - action: Select the filter icon in the resource field.
+        expected: The resource filter choices should be displayed.
+        fixed: true
+      - action: Select All resources.
+        expected: Resources from any tab should be available.
+        fixed: true
+      - action: Change the resource, the start date, or the start time.
+        expected: The new resource, start date, or start time should be shown.
+        fixed: true
+      - action: Select Update.
+        expected: The booking change should be applied.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-schedule-board-configure-service-activity
+        title: Use the schedule board to configure service activity (Dynamics 365 Customer Service)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to change the filter from Resources on this tab to All resources.
+      - Learn does not print a text label for the filter icon.
+      - Learn does not print the field labels for resource, start date, or start time.
+
+  - id: OOB-SCHEDBOARD-SUGGEST-001
+    title: Suggest resources for requirements on the schedule board
+    entity: service activity
+    app: Customer Service Hub
+    preconditions:
+      - The schedule board is open.
+      - Resource Scheduling Optimization is in use.
+    triggers:
+      - '(?i)^\s*suggest resources on (the )?schedule board\b'
+    required_fields: []
+    steps:
+      - action: Select one or more requirements on the schedule board.
+        expected: The requirements should be selected.
+        fixed: true
+      - action: Select Suggest resources.
+        expected: Recommended resources should be displayed in the right panel.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-schedule-board-configure-service-activity
+        title: Use the schedule board to configure service activity (Dynamics 365 Customer Service)
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Suggest resources and Book resources are in Preview for organizations that use Resource Scheduling Optimization.
+      - Learn says schedulers can edit the optimization goal after suggested resources are selected, including a system default, a schedule-board default, and the goal for one request. It does not print those edit controls.
+
+  - id: OOB-SCHEDBOARD-BOOKRES-001
+    title: Book resources for requirements on the schedule board
+    entity: service activity
+    app: Customer Service Hub
+    preconditions:
+      - The schedule board is open.
+      - Resource Scheduling Optimization is in use.
+    triggers:
+      - '(?i)^\s*book resources on (the )?schedule board\b'
+    required_fields: []
+    steps:
+      - action: Select one or more requirements on the schedule board.
+        expected: The requirements should be selected.
+        fixed: true
+      - action: Select Book resources.
+        expected: The requirements should be booked without another scheduler action.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-schedule-board-configure-service-activity
+        title: Use the schedule board to configure service activity (Dynamics 365 Customer Service)
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Book resources finds the resources and books them without further actions from the scheduler.
+      - Learn says this command is in Preview for organizations that use Resource Scheduling Optimization.
+
+  - id: OOB-SCHEDBOARD-OPTIMIZE-001
+    title: Optimize one resource schedule on the schedule board
+    entity: service activity
+    app: Customer Service Hub
+    preconditions:
+      - The schedule board is open.
+    triggers:
+      - '(?i)^\s*optimize (a |the )?(single )?resource schedule on (the )?schedule board\b'
+    required_fields: []
+    steps:
+      - action: Right-click a resource.
+        expected: The resource menu should be displayed.
+        fixed: true
+      - action: Select Optimize Schedule.
+        expected: The resource schedule optimization should start.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-schedule-board-configure-service-activity
+        title: Use the schedule board to configure service activity (Dynamics 365 Customer Service)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Optimize Schedule reoptimizes one resource schedule and travel route after changes during the day.
+      - Learn places the command in the resource scheduling optimization section and does not print a separate prerequisite.
+
+  - id: OOB-SCHEDBOARD-EDITDAYS-001
+    title: Edit hours on a multi-day booking
+    entity: service activity
+    app: Customer Service Hub
+    preconditions:
+      - A multi-day booking is visible on the schedule board.
+    triggers:
+      - '(?i)^\s*edit (the )?hours on (a |the )?multi-day booking\b'
+    required_fields: []
+    steps:
+      - action: Right-click the multi-day booking.
+        expected: The booking menu should be displayed.
+        fixed: true
+      - action: Select Edit.
+        expected: The booking panel should be displayed.
+        fixed: true
+      - action: In the booking panel, change the hours for each day, week, or month.
+        expected: The booking panel should show the changed hours.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-schedule-board-configure-service-activity
+        title: Use the schedule board to configure service activity (Dynamics 365 Customer Service)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the field labels for the hours in the booking panel.
+      - Appointments on the schedule board are described on another page and are not steps here.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oob-data-models
+    reason: The page is a data dictionary of historical report entities, attributes, and report mappings and prints no click sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/datamapping-realtime
+    reason: The page lists DAX formulas for real-time metrics and prints no click sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/uci-scheduling-overview
+    reason: The page is an overview whose only clicks are the site map entries for Service Activities and Scheduling, and its other actions are links to separate pages.

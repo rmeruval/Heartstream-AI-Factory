@@ -1,0 +1,154 @@
+area: ai-agents-copilot
+recipes:
+  - id: OOB-SDAGENT-SUPERVISOR-001
+    title: Grant Supervisor access to the Sales Development agent
+    entity: sales development agent
+    app: Microsoft Teams (Sales Development agent)
+    preconditions:
+      - The person is signed in to Microsoft Teams as the Manager of the Sales Development agent.
+    triggers:
+      - '(?i)^\s*(grant|give) .*supervisor (access|role)\b'
+    required_fields: []
+    steps:
+      - action: Open your private one-to-one chat with the Sales Development agent in Microsoft Teams.
+        expected: The one-to-one chat with the agent should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The request should appear in the message box.
+        fixed: false
+        fields_from: story
+      - action: Send the message to the agent.
+        expected: The message should appear in the chat.
+        fixed: true
+      - action: Wait for the agent to confirm the change.
+        expected: The agent should reply that the change was made.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-dev-agent/multi-users
+        title: Use the Sales Development agent with multiple users (preview)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn gives the example requests "Give @Jane Doe Supervisor access." and "Grant @Jane Doe and @Carlos Ruiz the Supervisor role." using a Teams @mention to identify each person; the person is named by the story.
+      - Learn lists the numbered steps as Grant Supervisor access, create or open a group chat, then collaborate; only the grant part is covered here.
+      - Learn does not print a send control label, so the send step is derived.
+      - Learn says only a manager can grant access and that it must be requested in the private one-to-one chat, not a group chat.
+      - Learn says a Grant Supervisor Access card may arrive instead; the card might not appear if the capability is not enabled for the tenant.
+      - Feature is marked preview by Learn.
+
+  - id: OOB-SDAGENT-CONFIGEXPORT-001
+    title: Export the configuration of a Sales Development agent
+    entity: sales development agent
+    app: Microsoft Teams (Sales Development agent)
+    preconditions:
+      - The person is a manager or owner of the source agent and can use it in Microsoft Teams.
+    triggers:
+      - '(?i)^\s*export (the )?(sales development )?agent(.s)? (configuration|setup)\b'
+    required_fields: []
+    steps:
+      - action: Open the chat with the source agent in Microsoft Teams.
+        expected: The chat with the source agent should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The request should appear in the message box.
+        fixed: false
+        fields_from: story
+      - action: Send the message to the agent.
+        expected: The agent should reply with a link to the configuration file.
+        fixed: true
+      - action: Download the file from the link in the response.
+        expected: The file should be downloaded.
+        fixed: true
+      - action: Save the file locally without renaming, unzipping, or editing it.
+        expected: The file should be stored as downloaded.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-dev-agent/copy-configuration
+        title: Copy configuration from one Sales Development agent to another (preview)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn gives the example prompts "Save your configuration so I can apply it to another agent.", "Export your playbook, guidelines, and settings." and "Package your setup as a file for another agent."; the story supplies the text.
+      - Learn does not print a send control label or a download control label, so those steps are derived.
+      - Learn says the export filename typically includes a timestamp, for example config-export-20260803-145900.zip.
+      - Learn says knowledge sources are not included in the export.
+      - Feature is marked preview by Learn.
+
+  - id: OOB-SDAGENT-CONFIGIMPORT-001
+    title: Import a configuration file into a Sales Development agent
+    entity: sales development agent
+    app: Microsoft Teams (Sales Development agent)
+    preconditions:
+      - The exported configuration file is saved locally and unchanged.
+      - The person is a manager or owner of the target agent, and the target agent is already hired and ready to configure.
+    triggers:
+      - '(?i)^\s*import (the )?(a )?(sales development )?agent(.s)? (configuration|setup)\b'
+    required_fields: []
+    steps:
+      - action: Open the chat with the target agent in Microsoft Teams.
+        expected: The chat with the target agent should be displayed.
+        fixed: true
+      - action: Attach the exported configuration file to the message.
+        expected: The file should appear attached to the message.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The import request should appear in the same message as the file.
+        fixed: false
+        fields_from: story
+      - action: Send the message to the agent.
+        expected: The agent should start the import.
+        fixed: true
+      - action: Wait for the agent to confirm that the import completed.
+        expected: The agent should reply that the import completed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-dev-agent/copy-configuration
+        title: Copy configuration from one Sales Development agent to another (preview)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn gives the example prompt "Take this configuration and apply it."; the story supplies the text.
+      - Learn does not print an attach control label or a send control label, so those steps are derived.
+      - Learn says the import request must be in the same message as the file.
+      - Learn says to stay in chat until final completion is confirmed, then review playbook, guidelines and language settings, persona and email footer, follow-up cadence and send-window settings, default product and locale settings, and knowledge sources; the review is not covered here.
+      - Learn says copy is one-time, with no ongoing sync.
+      - Feature is marked preview by Learn.
+
+  - id: OOB-SDAGENT-SIGNATURE-001
+    title: Update the email signature of the Sales Development agent
+    entity: sales development agent
+    app: Microsoft Teams (Sales Development agent)
+    preconditions:
+      - The signature details and a direct HTTPS image URL that needs no sign-in are ready.
+    triggers:
+      - '(?i)^\s*(update|customi[sz]e|change) (the )?(sales development )?agent(.s)? email signature\b'
+    required_fields: []
+    steps:
+      - action: Open your one-to-one Teams chat with the Sales Development agent.
+        expected: The one-to-one chat with the agent should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The prompt with the HTML signature should appear as text in the message box.
+        fixed: false
+        fields_from: story
+      - action: Send the completed prompt to the agent as text.
+        expected: The message should appear in the chat.
+        fixed: true
+      - action: Review the agent's response and complete any confirmation it requests.
+        expected: The agent should confirm that it updated the saved email signature setting.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-dev-agent/email-signatures
+        title: Customize email signatures with images
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn gives an example prompt that begins "Update your saved email signature setting with the following HTML." followed by name, company, email address, image URL and alt text placeholders; the story supplies the values.
+      - Learn says to include the HTML as text, not as a screenshot or image attachment.
+      - Learn says to verify the agent confirms it updated the saved setting, rather than only showing a proposed signature.
+      - Learn does not print a send control label.
+      - Testing the signature (ask the agent to "Send a test email") is not part of this recipe.

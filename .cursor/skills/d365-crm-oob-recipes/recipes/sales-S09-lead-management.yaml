@@ -1,0 +1,410 @@
+area: lead-management
+recipes:
+  - id: OOB-LEAD-CREATE-001
+    title: Create a lead
+    entity: lead
+    app: Sales Hub
+    preconditions:
+      - The Leads list is open in the sales app.
+    triggers:
+      - '(?i)^\s*(create|add|log) (a|an|the) (new )?lead\b'
+    required_fields: [Topic, Last name]
+    steps:
+      - action: Select New on the Leads list command bar.
+        expected: A new lead form should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: required_fields
+      - action: Select Save & Close on the lead form.
+        expected: The lead form should close and the new lead should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/create-edit-lead-sales
+        title: Create or edit leads
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn states "Only the Topic and Last name are required. All other details are optional."
+      - Learn prints Select New and Select Save & Close; it does not name the command bar that holds them, so the command bar wording is derived.
+      - The story may name more fields than Topic and Last name; use the story fields when it names them.
+      - Learn says the steps apply to the out-of-the-box Sales Hub and Sales Professional apps.
+
+  - id: OOB-LEAD-STAKEHOLDER-001
+    title: Add a stakeholder to a lead
+    entity: lead
+    app: Sales Hub
+    preconditions:
+      - The lead record is open on its main form.
+    triggers:
+      - '(?i)^\s*add (a|an) (contact|stakeholder)( as a stakeholder)? (to|on) (the|a) lead\b'
+    required_fields: []
+    steps:
+      - action: Scroll down to the Stakeholders section on the lead form.
+        expected: The Stakeholders section should be displayed.
+        fixed: true
+      - action: Select New Connection in the Stakeholders section.
+        expected: A search for a contact to connect should be displayed.
+        fixed: true
+      - action: Search for the contact using Test Data and select the contact.
+        expected: The contact should be connected to the lead with the Stakeholder role.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/create-edit-lead-sales
+        title: Create or edit leads
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says "Search for and select a contact to connect and assign the Stakeholder role"; the search control label is not printed, so the third step is derived.
+      - Learn says the connected contact is assigned the Stakeholder role by default.
+      - Learn offers New Contact as an alternative that creates a contact, connects it, and assigns it the Stakeholder role; it is not covered here.
+      - Learn says the New Connection button on a Connection sub-grid is supported only for the out-of-box Stakeholders views on the Lead entity.
+
+  - id: OOB-LEAD-DUPVIEW-001
+    title: View the duplicates of a lead
+    entity: lead
+    app: Sales Hub
+    preconditions:
+      - The administrator has enabled duplicate lead detection.
+      - The Leads list is open in the Sales Hub app.
+    triggers:
+      - '(?i)^\s*(view|identify|find|check for) (the )?(possible )?duplicate leads?\b'
+    required_fields: []
+    steps:
+      - action: Select one lead in the list that has duplicates.
+        expected: The View duplicates option should be displayed on the toolbar.
+        fixed: false
+        fields_from: story
+      - action: Select View duplicates on the toolbar.
+        expected: The duplicate page should open with a list of duplicate leads.
+        fixed: true
+      - action: Read the leads shown beside the selected lead, which is suffixed with (current).
+        expected: The duplicate leads should be displayed with the similar attributes highlighted and a count such as Showing 1-2 of 4 duplicates.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/manage-duplicate-leads
+        title: Manage duplicate leads
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn states the prerequisite as "Contact your administrator to enable duplicate lead detection for your organization".
+      - Learn says to select only one lead to view the duplicates.
+      - Learn gives a second path: open a lead and, when a message shows the number of duplicates, select View possible duplicates. That path is not written as steps here.
+      - Learn says only two duplicate leads are visible on the page and the right arrow shows others.
+      - Learn names the site map path as Sales > Leads; the case's step 1 handles navigation.
+
+  - id: OOB-LEAD-DUPMERGE-001
+    title: Merge duplicate leads
+    entity: lead
+    app: Sales Hub
+    preconditions:
+      - The administrator has enabled duplicate lead detection.
+      - The duplicate records dialog for the lead is open.
+    triggers:
+      - '(?i)^\s*merge (the |two |several )?(possible )?duplicate leads?\b'
+    required_fields: []
+    steps:
+      - action: Select the current lead and the duplicate leads to merge, up to four duplicates.
+        expected: The Merge option should become active.
+        fixed: false
+        fields_from: story
+      - action: Select Merge in the duplicate records dialog.
+        expected: The Merge dialog should be displayed with the primary record and the selected duplicates.
+        fixed: true
+      - action: Select Merge in the Merge dialog.
+        expected: A confirmation message should be displayed.
+        fixed: true
+      - action: Select Continue in the confirmation message.
+        expected: The primary record should be updated and the other records should be deactivated.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/manage-duplicate-leads
+        title: Manage duplicate leads
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn states that the Merge option is active only when the current record and at least one duplicate record are selected.
+      - Learn describes optional controls in the Merge dialog that are not written as steps - Make primary, Fill the empty fields of the primary record (selected by default), and Hide fields with same data (selected by default).
+      - Learn says the primary record is the lead with the most related activities or the most recent update, and that Make primary asks for Continue.
+      - Learn says related records of the deactivated duplicates are moved under the primary record.
+      - Learn does not print the label of the first Merge button location beyond "Select Merge"; the dialog wording is derived.
+
+  - id: OOB-LEAD-DUPDELETE-001
+    title: Delete a duplicate lead
+    entity: lead
+    app: Sales Hub
+    preconditions:
+      - The administrator has enabled duplicate lead detection.
+      - The duplicate list for the lead is open.
+    triggers:
+      - '(?i)^\s*delete (a |the )?duplicate leads?\b'
+    required_fields: []
+    steps:
+      - action: Select the duplicate lead to remove.
+        expected: The duplicate lead should be marked as selected.
+        fixed: false
+        fields_from: story
+      - action: Select Delete.
+        expected: A confirmation message should be displayed.
+        fixed: true
+      - action: Select Delete permanently in the confirmation message.
+        expected: The duplicate lead should be removed from the organization.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/manage-duplicate-leads
+        title: Manage duplicate leads
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says a lead can be deleted only by its owner or a user with the delete permission for the lead.
+      - Learn does not say which control holds Delete on the duplicate page.
+
+  - id: OOB-LEAD-DUPDETACH-001
+    title: Remove a lead from the duplicates list
+    entity: lead
+    app: Sales Hub
+    preconditions:
+      - The administrator has enabled duplicate lead detection.
+      - The duplicate list for the lead is open.
+    triggers:
+      - '(?i)^\s*(detach|remove) (a |the )?lead from the duplicates? list\b'
+    required_fields: []
+    steps:
+      - action: Select the lead that is not a duplicate.
+        expected: The lead should be marked as selected.
+        fixed: false
+        fields_from: story
+      - action: Select Detach.
+        expected: The lead should be detached from the duplicate list of the actual lead.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/manage-duplicate-leads
+        title: Manage duplicate leads
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says that if the detached lead occurs in the duplicates list of other leads, it must be removed from each list individually.
+
+  - id: OOB-LEAD-SCOREVIEW-001
+    title: Read lead scores in the My Open Leads Scored view
+    entity: lead
+    app: Sales Hub
+    preconditions:
+      - The administrator has configured predictive lead scoring.
+      - The Leads list is open in the sales app.
+    triggers:
+      - '(?i)^\s*(view|review|prioriti[sz]e) (the )?leads? (by|using|through|with) (the )?(predictive )?(lead )?scores?\b'
+    required_fields: []
+    steps:
+      - action: Select the My Open Leads Scored view.
+        expected: The list should show the leads with lead score, lead grade, and lead score trend.
+        fixed: true
+      - action: Read the Score, Score Trend, and Grade columns for each lead.
+        expected: The columns should display a score, a trend, and a grade for the leads.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/work-predictive-lead-scoring
+        title: Prioritize leads through predictive scores
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the My Open Leads Scored system view is available when predictive lead scoring is enabled in the organization; it does not print how to switch views, so the selection step is derived.
+      - Learn names the columns Score, Score Trend (also called Lead Score Trend), and Grade.
+      - Learn describes Score Trend values Improving, Declining, Steady, and Not enough info, and Grades A, B, C, and D.
+      - Learn says scores are refreshed every 24 hours and that real-time scoring applies only to new leads.
+      - Learn says to ask the system administrator to configure predictive lead scoring.
+
+  - id: OOB-LEAD-SCOREDETAIL-001
+    title: Read the lead score reasons on the lead form
+    entity: lead
+    app: Sales Hub
+    preconditions:
+      - The administrator has configured predictive lead scoring.
+      - The lead record is open on its main form.
+    triggers:
+      - '(?i)^\s*(view|review|read) the lead score (widget|details|reasons)\b'
+    required_fields: []
+    steps:
+      - action: Locate the Lead score widget on the lead form.
+        expected: The widget should show the lead score, lead grade, and score trend with the top reasons.
+        fixed: true
+      - action: Select Details in the Lead score widget.
+        expected: The Lead score pane should list all factors that improved the score and those that harmed it, with a graph of the score trend.
+        fixed: true
+      - action: Select the About tab in the Lead score pane.
+        expected: The About tab should show What does it mean and What impacts the score.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/work-predictive-lead-scoring
+        title: Prioritize leads through predictive scores
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the widget shows only the top five positive and negative reasons.
+      - Learn says hovering over a reason shows a tooltip with an insight; that is not written as a step.
+      - Learn does not say where on the lead form the widget sits, so the location is not stated.
+
+  - id: OOB-LEAD-QUALIFY-001
+    title: Qualify a lead
+    entity: lead
+    app: Sales Hub
+    preconditions:
+      - The lead record is open on its main form.
+    triggers:
+      - '(?i)^\s*qualify (a|an|the) lead\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} in the Qualify section of the process bar using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Qualify on the command bar.
+        expected: The lead should move to the next stage of the business process, or the Qualify lead pane or dialog should be displayed, depending on how the administrator configured the qualification experience.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/qualify-lead-convert-opportunity-sales
+        title: Qualify and convert a lead to opportunity
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn marks the Qualify section entries as optional and names Existing Account, Existing Contact, purchase time frame, and estimated budget; skip the first step when the story names no fields.
+      - Learn says the result depends on the lead qualification experience the administrator configured (new or legacy) and on automatic record creation settings.
+      - Learn says that when automatic creation is on, the system creates the records and shows a Processing message, then opens the opportunity record.
+      - Learn says the qualified lead is removed from the My Open Leads view and added to the Closed Leads view.
+      - Learn says that if no opportunity is created, the business process flow does not progress although the lead status becomes Qualified.
+      - Learn says a duplicate detection dialog appears when a similar account or contact already exists.
+
+  - id: OOB-LEAD-QUALIFYNEWOPP-001
+    title: Add more opportunities in the Qualify lead pane
+    entity: lead
+    app: Sales Hub
+    preconditions:
+      - The administrator turned on the new qualification experience and multiple opportunity creation.
+      - The Qualify lead side pane is open.
+    triggers:
+      - '(?i)^\s*create (additional|multiple|more) opportunities (for|from|when qualifying) (a|the) lead\b'
+    required_fields: []
+    steps:
+      - action: Select + New Opportunity in the Qualify lead side pane.
+        expected: A Quick create form for the opportunity should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save on the Quick create form.
+        expected: The opportunity should be added to the Qualify lead side pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/qualify-lead-convert-opportunity-sales
+        title: Qualify and convert a lead to opportunity
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says up to five opportunities can be created for each lead and a default opportunity is already in the pane.
+      - Learn says the system does not create the records until Qualify is selected, and none are created if the pane is closed first.
+      - Learn says the + New Opportunity button can be unavailable and points to its FAQ.
+      - Learn says only "Save the opportunity record"; the Save label and the pane's result are derived.
+      - Learn says the business process flow is available only on the default opportunity record.
+
+  - id: OOB-LEAD-QUALIFYBULK-001
+    title: Qualify several leads at the same time
+    entity: lead
+    app: Sales Hub
+    preconditions:
+      - The Leads page is open in a read-only grid view.
+    triggers:
+      - '(?i)^\s*qualify (multiple|several|more than one) leads\b'
+    required_fields: []
+    steps:
+      - action: Select the leads to qualify in the grid.
+        expected: The selected leads should be marked as selected.
+        fixed: false
+        fields_from: story
+      - action: Select Qualify on the command bar.
+        expected: The records should be created automatically, or a dialog for choosing which records to create should be displayed, depending on the administrator configuration.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/qualify-lead-convert-opportunity-sales
+        title: Qualify and convert a lead to opportunity
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says automatic creation in the legacy experience creates the records without a dialog; turning it off or using the new experience shows a dialog.
+
+  - id: OOB-LEAD-DISQUALIFY-001
+    title: Disqualify a lead
+    entity: lead
+    app: Sales Hub
+    preconditions:
+      - The lead is selected in the Leads list or open on its form.
+      - No opportunity is associated with the lead.
+    triggers:
+      - '(?i)^\s*disqualify (a|an|the) lead\b'
+    required_fields: []
+    steps:
+      - action: Select Disqualify on the command bar.
+        expected: The lead should be disqualified.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/qualify-lead-convert-opportunity-sales
+        title: Qualify and convert a lead to opportunity
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn states "You can disqualify a lead only if no opportunity is associated with it."
+      - Learn prints only "select the lead, and then, on the command bar, select Disqualify" and no dialog; any status reason prompt is not stated, so the expected text is derived.
+
+  - id: OOB-LEAD-REACTIVATE-001
+    title: Reopen a disqualified lead
+    entity: lead
+    app: Sales Hub
+    preconditions:
+      - The Leads list is open in the sales app.
+      - The lead was disqualified and not deleted.
+    triggers:
+      - '(?i)^\s*(reopen|reactivate|re-open) (a|an|the) (disqualified |closed )?lead\b'
+    required_fields: []
+    steps:
+      - action: Select the down arrow beside the view name on the list of leads.
+        expected: A list of views should be displayed.
+        fixed: true
+      - action: Select the Closed Leads view.
+        expected: The list should show the closed leads.
+        fixed: true
+      - action: Select the lead to reopen.
+        expected: The lead should be marked as selected.
+        fixed: false
+        fields_from: story
+      - action: Select Reactivate Lead.
+        expected: The lead should be reactivated.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/re-open-lead-sales
+        title: Reopen leads
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says "select the down arrow" on the list of leads; the exact control beside the view name is not described.
+      - Learn does not state what the user sees after Reactivate Lead, so the expected text is derived.
+      - Learn says the lead can be reopened only if it was disqualified instead of deleted.
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/sales/lead-management-overview
+    reason: The page is a concept overview with links and no click-by-click user sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/sales/populate-predictive-scores
+    reason: The page is a developer reference of POST and PATCH requests to msdyn_predictivescores, with no user interface steps.

@@ -1,0 +1,958 @@
+area: productivity-document-management
+recipes:
+  - id: OOB-OUTLOOK-PANE-001
+    title: Open the Dynamics 365 App for Outlook pane
+    entity: activity
+    app: Dynamics 365 App for Outlook
+    preconditions:
+      - Outlook is open on the desktop client.
+      - The administrator has installed App for Outlook.
+    triggers:
+      - '(?i)^\s*open the dynamics 365 (app for outlook )?pane in outlook\b'
+    required_fields: []
+    steps:
+      - action: In the Outlook desktop client, select Dynamics 365.
+        expected: The Dynamics 365 App for Outlook pane should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/dynamics365/outlook-app/user/basic-navigation
+        title: Basic navigation in App for Outlook (Dynamics 365 apps)
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn gives a different path for Outlook Web Access, which is to open an email and then select More (...) followed by Dynamics 365; only the desktop client path is written here.
+      - Learn says a first-time user is prompted to sign in, selects Allow in the confirmation message, and follows the on-screen steps; the sign-in is not a step because Learn prints no further labels.
+      - Learn says the administrator usually pushes the app to the user, otherwise the user installs it; this is a precondition.
+      - This page describes App for Outlook, not the Sales Hub site map.
+
+  - id: OOB-ACTIVITY-KANBAN-OPEN-001
+    title: Show activities in the Kanban view
+    entity: activity
+    app: Sales Hub
+    preconditions:
+      - The Activities list is open.
+      - The Kanban control is added to the Activity table by the system customizer.
+    triggers:
+      - '(?i)^\s*(show|view|switch) (the )?activities (as|in) (a |the )?kanban\b'
+    required_fields: []
+    steps:
+      - action: Select Show As on the command bar.
+        expected: A menu of display options should be displayed.
+        fixed: true
+      - action: Select Kanban from the Show As menu.
+        expected: The activities should be shown as cards in lanes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/activity-kanban-view
+        title: Work with activities in the Kanban view in Dynamics 365 Sales
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints Show As > Kanban on the command bar and says the Kanban view is available only when the Kanban control is added to the Activity entity by the customizer.
+      - Learn says each lane header shows a count such as 10/30 and only the first 10 cards load per lane.
+      - Learn says the Kanban view is not supported in the Dynamics 365 for Phones app.
+      - Learn names the lanes only as the default statuses of activities, with Open, Completed and Canceled mentioned for out-of-the-box types.
+
+  - id: OOB-ACTIVITY-KANBAN-MOVE-001
+    title: Move an activity card to another Kanban lane
+    entity: activity
+    app: Sales Hub
+    preconditions:
+      - The Activities list is shown in the Kanban view.
+      - An open activity card is visible in a lane.
+    triggers:
+      - '(?i)^\s*(move|drag) (an? |the )?activity (card )?(to|into) (an?other|the \w+) (kanban )?lane\b'
+    required_fields: []
+    steps:
+      - action: Drag the activity card from its current lane to the target lane.
+        expected: The lanes where the card cannot be dropped should appear dimmed while dragging.
+        fixed: true
+      - action: Release the card in the target lane.
+        expected: The activity status should change to match the target lane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/activity-kanban-view
+        title: Work with activities in the Kanban view in Dynamics 365 Sales
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says an out-of-the-box activity card can move from Open to Completed or Canceled; once moved there the status becomes closed, the card is inactive and a lock icon appears, and its fields cannot be changed.
+      - Learn says an inactive card cannot be reopened except for a Campaign Response activity, and that custom activity cards have no movement restriction.
+      - The release step is derived; Learn says only that you drag a card to another lane.
+
+  - id: OOB-EMAIL-ENHANCED-001
+    title: Compose and send an email with the enhanced email experience
+    entity: email
+    app: Sales Hub
+    preconditions:
+      - An account, contact, lead, or opportunity record is open on its main form.
+      - The Timeline is shown on the form.
+      - The administrator has enabled the enhanced email experience.
+    triggers:
+      - '(?i)^\s*(compose|send) (an? )?email (using|with|in) the enhanced email\b'
+    required_fields: []
+    steps:
+      - action: Select + on the Timeline.
+        expected: A menu of timeline record types should be displayed with an Activities group.
+        fixed: true
+      - action: Select Email under Activities.
+        expected: A new email pop-up window should open with the From and To fields filled in.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Send in the email pop-up window.
+        expected: The email should be sent.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/enhanced-email
+        title: Send email using the enhanced email experience in Dynamics 365 Sales
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the From and To fields are filled automatically from the user and the account and contact of the original record.
+      - Learn lists optional actions Insert Template, Attach file and Insert signature, which are not steps here.
+      - Learn says the pop-up opens only when the screen is at least 400 x 650 pixels, otherwise the standard form opens.
+      - Learn says the enhanced experience is available only for email activities created from the Timeline and needs the administrator to enable it.
+      - Learn does not state required fields, so required_fields is empty.
+
+  - id: OOB-EMAIL-FOLLOWEDLIST-001
+    title: View all followed emails with their interaction counts
+    entity: email
+    app: Sales Hub
+    preconditions:
+      - The administrator has turned on email engagement and the assistant.
+    triggers:
+      - '(?i)^\s*(view|show|open) (the )?(list of )?(all )?followed emails\b'
+    required_fields: []
+    steps:
+      - action: Go to Sales and select Activities.
+        expected: The Activities list should be displayed.
+        fixed: true
+      - action: Select Email and then All Followed Emails from the view selector.
+        expected: The list should show followed emails with columns for opens, attachment views, link clicks, and replies.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/email-engagement
+        title: Use email engagement to view message interactions
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints Go to Sales > Activities, then from the view selector Email > All Followed Emails.
+      - Learn says email open and link counts can be inflated when the recipient's email client scans the message.
+      - Learn says email interaction data should be treated as approximate.
+      - The column names in the expected result come from Learn's description of the number of opens, attachment views, link clicks and replies; the exact header labels in this list are not printed for this view.
+
+  - id: OOB-EMAIL-MESSAGEDETAIL-001
+    title: View the interaction details of a delivered email
+    entity: email
+    app: Sales Hub
+    preconditions:
+      - An Activities or Emails list that includes a delivered followed message is shown.
+    triggers:
+      - '(?i)^\s*(view|read|check) (the )?(message )?(interaction|engagement) (details|history) of (an?|the) (delivered )?(followed )?email\b'
+    required_fields: []
+    steps:
+      - action: Select the subject of the delivered message in the list.
+        expected: A read-only view of the message details should be displayed.
+        fixed: true
+      - action: Read the KPIs and the interaction timeline at the top of the message details.
+        expected: The total opens, attachment views, clicks, and replies should be shown with events newest first.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/email-engagement
+        title: Use email engagement to view message interactions
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says only the most recent and first occurrence of each event type are shown, for example the first and last open.
+      - Learn also says followed messages show their current interaction status on their tile in the Timeline Activities tab, with View more opening the full message page.
+      - Learn prints no label for the KPI area beyond the total opens, attachment views, clicks and replies.
+
+  - id: OOB-EMAIL-SEND-001
+    title: Create and send an email message from a record Timeline
+    entity: email
+    app: Sales Hub
+    preconditions:
+      - A contact, opportunity, lead, or account record is open on its main form.
+      - The Timeline is shown on the form.
+    triggers:
+      - '(?i)^\s*create and send (an? )?email( message)?\b'
+    required_fields: []
+    steps:
+      - action: Select + (Create a timeline record) in the Timeline section.
+        expected: A menu of timeline record types should be displayed.
+        fixed: true
+      - action: Select Email from the menu.
+        expected: A new email form should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Send on the email form.
+        expected: The email should be sent and added as an email activity on the record.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/create-send-email-message
+        title: Create and send an email message
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn lists the steps as select a recipient and enter the message subject, then enter the body or insert an email template; recipient, subject and body are the fields and are not named as required.
+      - Learn says select Save instead of Send to keep the message as a draft.
+      - Learn says the record the email was composed from is set as the Regarding value.
+      - Learn says email engagement features such as Follow, Send Later and Set a Reminder appear only when the administrator turned on email engagement.
+      - Learn says email engagement is not supported for bulk email.
+
+  - id: OOB-EMAIL-TEMPLATE-001
+    title: Insert an email template into an email message
+    entity: email
+    app: Sales Hub
+    preconditions:
+      - A new email message form is open.
+    triggers:
+      - '(?i)^\s*(insert|apply) (an? )?email template\b'
+    required_fields: []
+    steps:
+      - action: Select Insert Template on the command bar.
+        expected: The Email templates window should be displayed.
+        fixed: true
+      - action: In the Email templates window, select the language if needed and then select a template.
+        expected: The chosen template should be highlighted.
+        fixed: true
+      - action: Select Apply template.
+        expected: The template content should be inserted into the message body.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/create-send-email-message
+        title: Create and send an email message
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to search for a template in the window; the search control label is not printed.
+      - Learn says to customize the inserted content as needed and then select Send or Save, which are not part of this recipe.
+      - Learn says email engagement highlights the templates that generate the most opens, replies or sales.
+
+  - id: OOB-EMAIL-SENDLATER-001
+    title: Schedule a delivery time for an email message
+    entity: email
+    app: Sales Hub
+    preconditions:
+      - A new email message form is open.
+      - The user's personal time zone in the app matches the current time zone.
+    triggers:
+      - '(?i)^\s*(schedule|delay) (the )?(delivery of (an? |the )?)?email( message)?( delivery)?\b'
+    required_fields: []
+    steps:
+      - action: Select Send Later under the Email Engagement section.
+        expected: The Schedule email dialog box should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The delivery date and time should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Schedule email in the Schedule email dialog box.
+        expected: The Delay Send indicator should turn green.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/create-send-email-message
+        title: Create and send an email message
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the delivery time uses the user's local time, not the recipient's, and the date picker uses the app's personal time zone.
+      - Learn says the system may recommend a delivery time only when there is one recipient with a physical address and Bing Maps is turned on; otherwise the date is blank.
+      - Learn says sending might be delayed up to 30 minutes, and Change Schedule or Remove Delay are available afterwards.
+      - Learn does not print the date and time field labels in the Schedule email dialog box.
+      - Learn says to select Send afterwards, or Save to keep a draft.
+
+  - id: OOB-EMAIL-REMINDER-001
+    title: Set a follow-up reminder on an email message
+    entity: email
+    app: Sales Hub
+    preconditions:
+      - A new email message form is open.
+    triggers:
+      - '(?i)^\s*set (an? )?(follow-up )?reminder (on|for) (an? |the )?email( message)?\b'
+    required_fields: [Condition, Remind by]
+    steps:
+      - action: Select Set a reminder in the Email Engagement section.
+        expected: The Set Reminder dialog box should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: required_fields
+      - action: Select OK in the Set Reminder dialog box.
+        expected: The Set Reminder indicator should turn blue and show a short summary of the reminder.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/create-send-email-message
+        title: Create and send an email message
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn lists Condition, Remind by and an optional Comment as the dialog fields; Learn does not say which are required, so Condition and Remind by are taken as the fields that define the reminder.
+      - Learn lists the Condition options If I do not receive a reply by, If the email is not opened by (both only for followed messages) and Remind me anyway at.
+      - Learn says the reminder is available only for sent email, and the reminder shows as an action card in the assistant when triggered.
+      - Learn says the date picker uses the app's personal time zone.
+
+  - id: OOB-EMAIL-ATTACH-001
+    title: Attach a file to an email message and follow it
+    entity: email
+    app: Sales Hub
+    preconditions:
+      - A new email message form is open.
+      - Email engagement is turned on and the enhanced attachment feature is disabled by the administrator.
+      - All recipients allow following.
+    triggers:
+      - '(?i)^\s*(attach|add) (an? )?(file|attachment) to (an? |the )?email( message)?\b'
+    required_fields: []
+    steps:
+      - action: Select + in the Attachment section.
+        expected: A file selection window should be displayed.
+        fixed: true
+      - action: Locate and select the file to attach in the file selection window.
+        expected: The file should be highlighted.
+        fixed: true
+      - action: Select Open in the file selection window.
+        expected: The file should be attached and listed in the Attachment section.
+        fixed: true
+      - action: Select the attachment to track and then select more options.
+        expected: A menu that includes Follow should be displayed.
+        fixed: true
+      - action: Select Follow.
+        expected: The Followed column for the attachment should show Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/create-send-email-message
+        title: Create and send an email message
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Follow option is available only when the enhanced attachment feature is disabled, which needs the administrator.
+      - Learn says attachments are not followed by default and each one must be followed manually.
+      - Learn says attaching might take several seconds depending on file size.
+      - The last two steps apply only when the user wants to track the attachment; Learn prints more options without a distinct label.
+
+  - id: OOB-CONTACT-FOLLOWPREF-001
+    title: Set the Follow Email preference on a contact, account, or lead
+    entity: contact
+    app: Sales Hub
+    preconditions:
+      - The contact, account, or lead record is open on its main form.
+    triggers:
+      - '(?i)^\s*(set|change) (the )?follow email (preference|setting|option)\b'
+    required_fields: [Follow Email]
+    steps:
+      - action: Open the Details tab on the record.
+        expected: The Details tab should be displayed with a Contact Preferences section.
+        fixed: true
+      - action: Set Follow Email to Do Not Allow or Allow in the Contact Preferences section.
+        expected: The Follow Email field should show the chosen value.
+        fixed: true
+      - action: Select Save.
+        expected: The record should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/configure-individuals-privacy-preferences
+        title: Honor individuals' privacy preferences
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says email following is on by default for all records, so Do Not Allow must be set explicitly.
+      - The story chooses between Do Not Allow and Allow; Learn prints both labels.
+      - Learn says that when a recipient does not allow following, the message has no web beacon, files are attached directly, no links are redirected, and scheduling and template recommendations still work.
+
+  - id: OOB-EMAIL-RECIPIENTPREF-001
+    title: View the follow preferences of the recipients of an email
+    entity: email
+    app: Sales Hub
+    preconditions:
+      - A new email message form is open with recipients entered.
+    triggers:
+      - '(?i)^\s*(view|check) (the )?recipients.? (follow(ing)? )?preferences\b'
+    required_fields: []
+    steps:
+      - action: Select View Recipients' Preferences above the body of the message.
+        expected: A separate window should show the name and follow preference of each recipient.
+        fixed: true
+      - action: Select a recipient name in the window.
+        expected: The recipient's record should open.
+        fixed: false
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/configure-individuals-privacy-preferences
+        title: Honor individuals' privacy preferences
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/create-send-email-message
+        title: Create and send an email message
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The privacy page prints View Recipients' Preferences, while the create-and-send page prints View Preferences for the blocked state; the label may differ by state.
+      - Learn does not say where the control sits other than above the body of the message.
+      - The second step is optional and opens a record chosen by name, so fixed is false.
+
+  - id: OOB-ACTIVITY-AUTOCAPTURE-TRACK-001
+    title: Track an auto-captured email or meeting on the Timeline
+    entity: activity
+    app: Sales Hub
+    preconditions:
+      - The record is open on its main form.
+      - The administrator has enabled auto capture.
+      - The Timeline shows an untracked auto-captured email or meeting.
+    triggers:
+      - '(?i)^\s*track (an? |the )?(auto-?captured|untracked) (email|meeting)\b'
+    required_fields: []
+    steps:
+      - action: Select the Track icon on the untracked email or meeting tile.
+        expected: The tile should show a Tracking pending message.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/free-auto-capture
+        title: Auto capture in Dynamics 365 Sales
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/auto-capture
+        title: Auto capture customer-related activities
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn calls the control a Track link and also the Track icon; the label is Track.
+      - Learn says it might take a few minutes for the activity to become tracked, after which it shows the envelope symbol and is visible to everyone with access to the record.
+      - Learn says auto-captured items stay private to the user until tracked, show suggestions for up to 50 recent emails and meetings from the last three days, and that appointment suggestions appear three days before the meeting.
+      - Learn says users with conditional access policies on the tenant may not see untracked items from version 9.2.24031.00102.
+      - The auto-capture overview page (SALES-0121) has no click sequence and is skipped; the administrator enables the feature.
+
+  - id: OOB-HIERARCHY-OPEN-001
+    title: Open the visual hierarchy of a record
+    entity: record
+    app: Sales Hub
+    preconditions:
+      - The administrator has designed and published a hierarchy for the table.
+      - A record such as an account or contact is open on its main form, or one record is selected in a grid.
+    triggers:
+      - '(?i)^\s*(open|view) (the )?(visual )?hierarchy (of|for) (an? |the )?(record|account|contact)\b'
+    required_fields: []
+    steps:
+      - action: Select Visual hierarchy on the command bar.
+        expected: The record should open in the hierarchy viewer as a tree of tiles.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/view-hierarchy-visualizations
+        title: View and use a visual hierarchy
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn uses the label View hierarchy in the introduction and Visual hierarchy for the button; either may be shown.
+      - Learn says the button may be under More commands for the table (the three-dot menu) when it is not directly on the command bar.
+      - Learn says the button is disabled when more than one record is selected in a grid and is absent when the record has no parent-child relationships to show.
+      - Learn says the hierarchy searches only the first and second level tables of published hierarchies.
+
+  - id: OOB-HIERARCHY-ADDNEW-001
+    title: Add a new record under a tile in a visual hierarchy
+    entity: record
+    app: Sales Hub
+    preconditions:
+      - The visual hierarchy of the record is open in the hierarchy viewer.
+    triggers:
+      - '(?i)^\s*add (an? )?(new )?(child )?(record|account) (under|to) (a |the )?hierarchy\b'
+    required_fields: []
+    steps:
+      - action: Select the More options icon on the parent tile.
+        expected: A menu should list the options for the tile, such as Add new and Add existing for an Account table hierarchy.
+        fixed: true
+      - action: Select Add new from the menu.
+        expected: A form for the new record should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/view-hierarchy-visualizations
+        title: View and use a visual hierarchy
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the new record is added under the selected parent tile and gives Add new and Add existing as the options for a tile in the Account table hierarchy.
+      - Learn does not describe the new record form, its fields, or how it is saved, so those steps are not written.
+      - The options for other tables are not stated.
+
+  - id: OOB-NOTE-SUGGEST-001
+    title: Create an appointment from a notes analysis suggestion
+    entity: note
+    app: Sales Hub
+    preconditions:
+      - A record with a note that contains actionable text is open.
+      - The administrator has configured notes analysis.
+    triggers:
+      - '(?i)^\s*create (an? )?(appointment|phone call|activity) from (a |the )?(notes? analysis )?suggestion\b'
+    required_fields: []
+    steps:
+      - action: Select the highlighted text in the note on the Timeline.
+        expected: One or more suggestion cards should be displayed.
+        fixed: true
+      - action: Use the arrow icon to switch to the New Appointment suggestion card if more than one suggestion is shown.
+        expected: The New Appointment suggestion card should be displayed.
+        fixed: true
+      - action: Select Edit and Create on the New Appointment suggestion card.
+        expected: The Quick Create Appointment form should open with information prefilled from the note.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The edited values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save on the Quick Create Appointment form.
+        expected: The appointment should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/notes-analysis
+        title: How notes analysis assists you with suggestion
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints the card name New Appointment suggestion and the form title Quick Create Appointment; the colon style in the page is Quick Create followed by Appointment.
+      - Learn says the same steps apply to a New phone call suggestion.
+      - Learn says suggestions include creating activities, tasks, contacts, meetings, content requests and issue detection, and the Timeline is available on contact, opportunity, lead, account and case forms.
+      - Learn does not state which text produces a suggestion beyond its examples, and does not print the appointment fields.
+
+  - id: OOB-LITERATURE-CREATE-001
+    title: Create a sales literature record
+    entity: sales literature
+    app: Sales Hub
+    preconditions:
+      - The user has one of the security roles Learn lists, such as System Administrator, System Customizer, Sales Manager, Vice President of Sales, Vice President of Marketing, or CEO-Business Manager.
+      - The Sales Literature list is open.
+    triggers:
+      - '(?i)^\s*create (an? )?(new )?sales literature( record)?\b'
+    required_fields: [Title, Subject, Type]
+    steps:
+      - action: Select New on the command bar.
+        expected: A blank Sales Literature form should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: required_fields
+      - action: Select Save on the Sales Literature form.
+        expected: The sales literature record should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/create-sales-literature
+        title: Manage sales literature in Dynamics 365 Sales
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints the site map path Collaterals > Sales Literature and the information Title, Subject and Type, but does not say which are required.
+      - The user opens the list from the site map in case step 1, so navigation is not repeated here.
+      - Learn lists the security roles as an example set or equivalent permissions.
+      - Learn says a sales literature can be associated with a competitor or a product.
+
+  - id: OOB-LITERATURE-ATTACH-001
+    title: Add a sales attachment to a sales literature record
+    entity: sales literature
+    app: Sales Hub
+    preconditions:
+      - The sales literature record is saved and open on its form.
+    triggers:
+      - '(?i)^\s*add (an? )?(new )?sales attachment\b'
+    required_fields: [Title, Abstract]
+    steps:
+      - action: Select More Commands in the Sales Attachments section.
+        expected: A menu that includes New Sales Attachment should be displayed.
+        fixed: true
+      - action: Select New Sales Attachment.
+        expected: The New Sales Attachment form should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: required_fields
+      - action: Select Choose File on the New Sales Attachment form.
+        expected: A file selection window should be displayed.
+        fixed: true
+      - action: Select the file to attach in the file selection window.
+        expected: The file name should appear on the form.
+        fixed: false
+      - action: Select Save or Save & Close on the New Sales Attachment form.
+        expected: The sales attachment should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/create-sales-literature
+        title: Manage sales literature in Dynamics 365 Sales
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints Title and Abstract for the attachment but does not say they are required.
+      - Learn prints no label for the file selection window action beyond Choose File.
+      - Learn says to select the More Commands button, shown as an icon, in the Sales Attachments section.
+      - Learn also says the literature can be sent with the Send as Email option on the Sales Literature form or the Add Sales Literature option in App for Outlook; neither is written here.
+
+  - id: OOB-DOC-ONEDRIVE-VIEW-001
+    title: View documents by location on a record
+    entity: document
+    app: Sales Hub
+    preconditions:
+      - A row such as a contact is open on its main form.
+      - The administrator has enabled OneDrive for Business.
+    triggers:
+      - '(?i)^\s*(view|filter) (the )?documents (by|in) (a )?(document )?location\b'
+    required_fields: []
+    steps:
+      - action: Select the Related tab on the open row.
+        expected: A menu of related items should be displayed.
+        fixed: true
+      - action: Select Documents from the Related menu.
+        expected: The Document Associated Grid view should be displayed.
+        fixed: true
+      - action: Select Document Location on the command bar.
+        expected: A list of locations should be displayed.
+        fixed: true
+      - action: Select OneDrive, Documents on Default Site, Shared with me, or All Locations from the list.
+        expected: The documents saved in the selected location should be shown.
+        fixed: false
+    sources:
+      - url: https://learn.microsoft.com/powerapps/user/one-drive
+        title: Use OneDrive for Business - Power Apps
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints the location names OneDrive, Documents on Default Site, Shared with me and All Locations.
+      - Learn says the first time a user views documents after OneDrive is enabled, a dialog offers Change folder location or Continue to accept the default folder location.
+      - Learn says the folders are created in the user's current Dataverse language, and shared documents might be delayed.
+      - Learn does not say which app the page applies to; it is a Power Apps page for Dataverse apps.
+      - Learn prints Documents on Default Site 1 on the SharePoint page and Documents on Default Site on this page.
+
+  - id: OOB-DOC-ONEDRIVE-NEW-001
+    title: Create a new document in OneDrive from a record
+    entity: document
+    app: Sales Hub
+    preconditions:
+      - A row such as a contact is open on its main form.
+      - The administrator has enabled OneDrive for Business.
+    triggers:
+      - '(?i)^\s*create (an? )?(new )?(word|powerpoint|excel)? ?document in onedrive\b'
+    required_fields: []
+    steps:
+      - action: Select the Related tab on the open row.
+        expected: A menu of related items should be displayed.
+        fixed: true
+      - action: Select Documents from the Related menu.
+        expected: The Document Associated Grid view should be displayed.
+        fixed: true
+      - action: Select Document Location and change the location to OneDrive.
+        expected: The list should show documents stored in OneDrive for Business.
+        fixed: true
+      - action: Select New and then choose a document type.
+        expected: A name prompt for the new document should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The document name should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save in the name prompt.
+        expected: The new document should be created in OneDrive.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/powerapps/user/one-drive
+        title: Use OneDrive for Business - Power Apps
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn gives PowerPoint and Word as examples of document types.
+      - The prompt that asks for the document name is not named by Learn; it says only enter a document name and select Save.
+      - Learn says the Change folder location or Continue dialog may appear when creating a new document the first time.
+
+  - id: OOB-DOC-ONENOTE-NEW-001
+    title: Start a new OneNote notebook from a record
+    entity: document
+    app: Sales Hub
+    preconditions:
+      - A row such as a contact is open on its main form.
+      - The administrator has set up OneNote integration.
+    triggers:
+      - '(?i)^\s*(start|create) (an? )?(new )?onenote notebook\b'
+    required_fields: []
+    steps:
+      - action: Select the Related tab on the open row.
+        expected: A menu of related items should be displayed.
+        fixed: true
+      - action: Select Documents from the Related menu.
+        expected: The Document Associated Grid view should be displayed.
+        fixed: true
+      - action: Select Document Location and then the location where the notebook will be stored.
+        expected: The list should show documents in the chosen location.
+        fixed: false
+      - action: Select New and then OneNote.
+        expected: A name prompt for the notebook should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The notebook name should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save in the name prompt.
+        expected: A new notebook should be created and opened.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/powerapps/user/onenote
+        title: Use OneNote in Microsoft Dataverse - Power Apps
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not name the locations in this page and points to View existing OneDrive documents for them.
+      - The prompt that asks for the notebook name is not named by Learn.
+      - Learn says OneNote integration must be enabled by the system administrator.
+
+  - id: OOB-DOC-ONENOTE-OPEN-001
+    title: Open an existing OneNote notebook from a record
+    entity: document
+    app: Sales Hub
+    preconditions:
+      - A row such as a contact is open on its main form.
+      - The administrator has set up OneNote integration and a notebook exists.
+    triggers:
+      - '(?i)^\s*open (an? )?(the )?existing onenote notebook\b'
+    required_fields: []
+    steps:
+      - action: Select the Related tab on the open row.
+        expected: A menu of related items should be displayed.
+        fixed: true
+      - action: Select Documents from the Related menu.
+        expected: The Document Associated Grid view should be displayed.
+        fixed: true
+      - action: Select Document Location and then the location of the notebook.
+        expected: The notebooks in that location should be listed.
+        fixed: false
+      - action: Select the notebook in the list.
+        expected: The notebook should open so notes can be added.
+        fixed: false
+    sources:
+      - url: https://learn.microsoft.com/powerapps/user/onenote
+        title: Use OneNote in Microsoft Dataverse - Power Apps
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn gives OneDrive as an example location for a notebook.
+      - Learn does not describe how notes are typed inside the notebook.
+
+  - id: OOB-DOC-SHAREPOINT-NEW-001
+    title: Create a new document in SharePoint from a record
+    entity: document
+    app: Sales Hub
+    preconditions:
+      - A row such as a contact is open on its main form.
+      - The administrator has enabled SharePoint document management for the table.
+    triggers:
+      - '(?i)^\s*create (an? )?(new )?(word|excel|powerpoint)? ?document in sharepoint\b'
+    required_fields: []
+    steps:
+      - action: Select the Related tab on the open row.
+        expected: A menu of related items should be displayed.
+        fixed: true
+      - action: Select Documents from the Related menu.
+        expected: The Document Associated Grid view should be displayed.
+        fixed: true
+      - action: Select Document Location and change the location to Documents on Default Site 1.
+        expected: The list should show documents in the default SharePoint site location.
+        fixed: true
+      - action: Select New and then choose a document type.
+        expected: A name prompt for the new document should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The document name should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save in the name prompt.
+        expected: The new document should be created and stored on SharePoint.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/powerapps/user/collaborate-using-sharepoint
+        title: Collaborate using SharePoint - Power Apps
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn gives Word, Excel and PowerPoint as examples of document types.
+      - Learn says when SharePoint is enabled the location defaults to Documents on Default Site 1.
+      - Learn says the Files tab on the main form is an alternative way to reach documents, and the first visit to it creates the SharePoint subfolder.
+      - Learn warns that deleting a SharePoint managed document in the app permanently deletes it from the SharePoint site.
+      - The prompt that asks for the document name is not named by Learn.
+
+  - id: OOB-DOC-SHAREPOINT-FOLDER-001
+    title: Create a new folder in the default SharePoint site location
+    entity: document
+    app: Sales Hub
+    preconditions:
+      - A row such as a contact is open on its main form.
+      - The administrator has enabled SharePoint document management for the table.
+    triggers:
+      - '(?i)^\s*create (an? )?(new )?folder in (the )?(default )?sharepoint\b'
+    required_fields: []
+    steps:
+      - action: Select the Related tab on the open row.
+        expected: A menu of related items should be displayed.
+        fixed: true
+      - action: Select Documents from the Related menu.
+        expected: The Document Associated Grid view should be displayed.
+        fixed: true
+      - action: Select Document Location and change the location to Documents on Default Site 1.
+        expected: The list should show documents in the default SharePoint site location.
+        fixed: true
+      - action: Select New and then choose Folder.
+        expected: A name prompt for the new folder should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The folder name should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save in the name prompt.
+        expected: The new folder should be created.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/powerapps/user/collaborate-using-sharepoint
+        title: Collaborate using SharePoint - Power Apps
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - The prompt that asks for the folder name is not named by Learn.
+
+  - id: OOB-DOC-SHAREPOINT-UPLOAD-001
+    title: Upload an existing document to SharePoint from a record
+    entity: document
+    app: Sales Hub
+    preconditions:
+      - A row such as a contact is open on its main form.
+      - The administrator has enabled SharePoint document management for the table.
+    triggers:
+      - '(?i)^\s*upload (an? )?(existing )?(document|file) to sharepoint\b'
+    required_fields: []
+    steps:
+      - action: Select the Related tab on the open row.
+        expected: A menu of related items should be displayed.
+        fixed: true
+      - action: Select Documents from the Related menu.
+        expected: The Document Associated Grid view should be displayed.
+        fixed: true
+      - action: Select Upload on the command bar.
+        expected: A file selection window should be displayed.
+        fixed: true
+      - action: Choose the file to upload in the file selection window.
+        expected: The upload should begin for the chosen file.
+        fixed: false
+      - action: Select whether to overwrite files that have the same name if prompted.
+        expected: The overwrite choice should be recorded.
+        fixed: false
+      - action: Select OK.
+        expected: The document should be created in the current document location.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/powerapps/user/collaborate-using-sharepoint
+        title: Collaborate using SharePoint - Power Apps
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says only one file can be chosen at a time and the file can be up to 50 MB, and a slow connection might cause an error on large files.
+      - Learn does not print the labels of the overwrite choices in the prompt.
+      - Learn says the overwrite question appears if files with the same name exist in SharePoint.
+
+  - id: OOB-DOC-SHAREPOINT-ADDLOC-001
+    title: Add a new SharePoint document location from a record
+    entity: document
+    app: Sales Hub
+    preconditions:
+      - A row such as a contact is open on its main form.
+      - The administrator has enabled SharePoint document management for the table.
+    triggers:
+      - '(?i)^\s*add (an? )?(new )?sharepoint (document )?location\b'
+    required_fields: []
+    steps:
+      - action: Select the Related tab on the open row.
+        expected: A menu of related items should be displayed.
+        fixed: true
+      - action: Select Documents from the Related menu.
+        expected: The Document Associated Grid view should be displayed.
+        fixed: true
+      - action: Select Add Location on the command bar.
+        expected: The Add Location dialog box should be displayed with the display name, parent site and folder name filled in.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The changed details should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save in the Add Location dialog box.
+        expected: The new location should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/powerapps/user/collaborate-using-sharepoint
+        title: Collaborate using SharePoint - Power Apps
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says display name, parent site and folder name are filled automatically and are changed only if necessary.
+      - Learn does not say which fields are required.
+
+  - id: OOB-DOC-SHAREPOINT-EDITLOC-001
+    title: Edit an existing SharePoint document location from a record
+    entity: document
+    app: Sales Hub
+    preconditions:
+      - A row such as a contact is open on its main form.
+      - The administrator has enabled SharePoint document management for the table.
+    triggers:
+      - '(?i)^\s*edit (an? )?(the )?(existing )?sharepoint (document )?location\b'
+    required_fields: []
+    steps:
+      - action: Select the Related tab on the open row.
+        expected: A menu of related items should be displayed.
+        fixed: true
+      - action: Select Documents from the Related menu.
+        expected: The Document Associated Grid view should be displayed.
+        fixed: true
+      - action: Select Edit Location on the command bar and then a SharePoint site location.
+        expected: The Edit Location dialog box should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The new location details should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save in the Edit Location dialog box.
+        expected: The location should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/powerapps/user/collaborate-using-sharepoint
+        title: Collaborate using SharePoint - Power Apps
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says display name, parent site and folder name are filled in automatically before the user enters details about the new location.
+      - Learn does not print how the SharePoint site location is chosen after Edit Location.
+      - Learn does not say which fields are required.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/sales/auto-capture
+    reason: Concept page with no user click sequence; enabling auto capture is administrator work and the Track action is covered by OOB-ACTIVITY-AUTOCAPTURE-TRACK-001 from the Use auto capture page.

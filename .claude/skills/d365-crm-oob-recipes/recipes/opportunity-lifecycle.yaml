@@ -1,0 +1,151 @@
+area: opportunity-lifecycle
+recipes:
+  - id: OOB-OPP-CLOSE-WON-001
+    title: Close an open opportunity as won
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The open opportunity record is open on its main form.
+    triggers:
+      - '(?i)^\s*(click|select|choose|press)\s+(the\s+)?close\s+as\s+won\b'
+      - '(?i)^\s*close\s+(the\s+)?(open\s+)?opportunity\s+as\s+won\b'
+    required_fields: []
+    steps:
+      - action: At the top of the Opportunity form, click Close as Won.
+        expected: The Close Opportunity form should be displayed with fields such as actual revenue, close date, and description.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted on the Close Opportunity form.
+        fixed: false
+        fields_from: story
+      - action: Click OK.
+        expected: The Close Opportunity form should close and the opportunity should be shown as closed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/close-opportunity-won-lost-sales
+        title: Close opportunities as won or lost
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn prints "Close as Won" and says the Close Opportunity form lets you "verify and update the details such as actual revenue, competitor, close date, and description". It does not list an exact field set for the won dialog, so required_fields is empty and the story names the fields.'
+      - 'The story word "Status reason" is not printed by Learn for this form. Use the story label only if the tenant dialog shows it.'
+      - 'Learn does not print the confirm button label (OK). The OK step is derived from the existing case wording. Confirm on a Playwright capture.'
+      - 'Learn says all quotes on the Quotes tab must be Closed before closing. That is a precondition the story must settle, not a step here.'
+      - 'Learn says the forecast category updates automatically to Won. This recipe does not assert any status or outcome.'
+      - 'Learn calls the form "Close Opportunity form"; the story may say dialog.'
+  - id: OOB-OPP-CLOSE-LOST-001
+    title: Close an open opportunity as lost
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The open opportunity record is open on its main form.
+    triggers:
+      - '(?i)^\s*(click|select|choose|press)\s+(the\s+)?close\s+as\s+lost\b'
+      - '(?i)^\s*close\s+(the\s+)?(open\s+)?opportunity\s+as\s+lost\b'
+    required_fields: []
+    steps:
+      - action: At the top of the Opportunity form, click Close as Lost.
+        expected: The Close Opportunity form should be displayed with fields such as competitor, close date, and description.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted on the Close Opportunity form.
+        fixed: false
+        fields_from: story
+      - action: Click OK.
+        expected: The Close Opportunity form should close and the opportunity should be shown as closed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/close-opportunity-won-lost-sales
+        title: Close opportunities as won or lost
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn does not list a separate field set for the lost form; it names actual revenue, competitor, close date, and description for both. Status reason is not printed by Learn.'
+      - 'Learn does not print the confirm button label (OK). Derived from existing case wording; confirm on a Playwright capture.'
+      - 'Learn says the forecast category updates automatically to Lost. This recipe does not assert any status or outcome.'
+      - 'Quotes must be Closed before closing per Learn; settle in the story precondition.'
+  - id: OOB-OPP-REOPEN-001
+    title: Reopen a closed opportunity
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The Opportunities list is open in Sales Hub.
+    triggers:
+      - '(?i)^\s*reopen\s+(the\s+)?(closed\s+)?opportunity\b'
+      - '(?i)^\s*(click|select|choose)\s+(the\s+)?reopen\s+opportunity\b'
+    required_fields: []
+    steps:
+      - action: Select the view selector in the Opportunities list.
+        expected: A list of opportunity views should be displayed.
+        fixed: true
+      - action: Select Closed Opportunities.
+        expected: The list should show the closed opportunities.
+        fixed: true
+      - action: Select the opportunity whose Topic matches the Topic value in Test Data.
+        expected: The opportunity row should be selected and the command bar should show Reopen Opportunity.
+        fixed: false
+        fields_from: story
+      - action: On the command bar, click Reopen Opportunity.
+        expected: The opportunity should be reopened.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/close-opportunity-won-lost-sales
+        title: Close opportunities as won or lost
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn selects the record in the list and then Reopen Opportunity on the command bar. It does not say whether a confirmation dialog appears, nor what the user sees afterward. The last expected is deliberately minimal.'
+      - 'Learn names the view "Closed Opportunities" and the sitemap item "Opportunities". crm-sitemap-map records only My Open Opportunities as the loaded view; the Closed Opportunities view is not tenant-observed.'
+      - 'Learn does not state how to find the row by Topic. Selecting by Topic is derived from the story.'
+      - 'Unlike the other recipes this one starts on the list, not on an open form. The case step 1 sitemap click remains first.'
+  - id: OOB-OPP-NEXT-STAGE-001
+    title: Move an opportunity to the next stage of the business process flow
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The open opportunity record is open on its main form with the process bar displayed at the top.
+    triggers:
+      - '(?i)^\s*(click|select|choose)\s+(the\s+)?(move\s+to\s+(the\s+)?)?next\s+stage\b'
+      - '(?i)^\s*move\s+(the\s+)?(open\s+)?opportunity\s+to\s+(the\s+)?next\s+stage\b'
+    required_fields: []
+    steps:
+      - action: In the process bar at the top of the Opportunity form, select Next Stage.
+        expected: The opportunity should move to the next stage shown in the process bar.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/move-opportunity-stages
+        title: Move the opportunity through different stages
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn prints the button as "Next Stage" (Qualify stage) and "Next stage" (Develop and Propose stages). The story says "Move to the next stage"; that label is not printed by Learn.'
+      - 'Learn stages: Qualify, Develop, Propose, Close. The Close stage ends with "Finished", not Next Stage.'
+      - 'Learn says required stage columns must be filled before moving. Which fields are required is not stated for this tenant; do not add steps for them unless the story names them.'
+      - 'The story sentence "named by the story" implies a target stage; Learn describes only sequential movement. Selecting a stage name directly in the process bar is described only for entering stage details, not as a move.'
+  - id: OOB-OPP-READ-STAGE-001
+    title: Read the business process stage bar on an open opportunity
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The open opportunity record is open on its main form with the process bar displayed at the top.
+    triggers:
+      - '(?i)^\s*read\s+(the\s+)?(business[- ]process(\s+flow)?\s+)?(stage|process)\s+bar\b'
+      - '(?i)^\s*(read|check|verify|confirm)\s+(the\s+)?(current\s+)?(business[- ]process\s+)?stage\s+(bar\s+)?(on|of)\s+the\s+(open\s+)?opportunity\b'
+    required_fields: []
+    steps:
+      - action: At the top of the Opportunity form, read the process bar.
+        expected: The process bar should display the stages of the opportunity process.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/move-opportunity-stages
+        title: Move the opportunity through different stages
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn calls the control the "process bar". The story says "business-process stage bar".'
+      - 'Learn names stages Qualify, Develop, Propose, Close but does not describe how the active stage is highlighted. Do not state which stage is current.'

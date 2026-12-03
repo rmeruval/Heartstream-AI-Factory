@@ -1,0 +1,951 @@
+area: sales-mobile
+recipes:
+  - id: OOB-MOBILE-INSTALL-IOS-001
+    title: Install the Dynamics 365 Sales mobile app on iOS
+    entity: mobile app
+    app: Dynamics 365 Sales mobile
+    preconditions:
+      - An iOS device is available and the Apple App Store is on screen.
+    triggers:
+      - '(?i)^\s*install the (dynamics 365 )?sales mobile app on ios\b'
+    required_fields: []
+    steps:
+      - action: Search for Dynamics 365 Sales in the Apple App Store.
+        expected: The Dynamics 365 Sales app should be listed in the results.
+        fixed: true
+      - action: Tap Get to install the app.
+        expected: The app should begin to install on the device.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-mobile/install-mobile-app
+        title: Install the Dynamics 365 Sales mobile app on iOS and Android
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also offers a QR code and a "tap here" link as alternatives to searching the store.
+      - Learn does not describe what is shown after Get is tapped, so the expected text is derived.
+      - This is a device action outside the browser and is not executable by the Playwright step runner.
+
+  - id: OOB-MOBILE-INSTALL-ANDROID-001
+    title: Install the Dynamics 365 Sales mobile app on Android
+    entity: mobile app
+    app: Dynamics 365 Sales mobile
+    preconditions:
+      - An Android device is available and the Google Play Store is on screen.
+    triggers:
+      - '(?i)^\s*install the (dynamics 365 )?sales mobile app on android\b'
+    required_fields: []
+    steps:
+      - action: Search for Dynamics 365 Sales in the Google Play Store.
+        expected: The Dynamics 365 Sales app should be listed in the results.
+        fixed: true
+      - action: Tap Install to install the app.
+        expected: The app should begin to install on the device.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-mobile/install-mobile-app
+        title: Install the Dynamics 365 Sales mobile app on iOS and Android
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also offers a QR code and a "tap here" link as alternatives to searching the store.
+      - Learn does not describe what is shown after Install is tapped, so the expected text is derived.
+      - This is a device action outside the browser and is not executable by the Playwright step runner.
+
+  - id: OOB-MOBILE-SIGNIN-001
+    title: Sign in to the Dynamics 365 Sales mobile app
+    entity: mobile app
+    app: Dynamics 365 Sales mobile
+    preconditions:
+      - The Dynamics 365 Sales mobile app is installed on the device.
+    triggers:
+      - '(?i)^\s*sign in to the (dynamics 365 )?sales mobile app\b'
+    required_fields: [email, password]
+    steps:
+      - action: Search for Dynamics 365 Sales on the mobile device and tap the app.
+        expected: The app should start and the welcome screen should be displayed.
+        fixed: true
+      - action: Tap Sign in on the welcome screen.
+        expected: A sign-in screen should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: required_fields
+      - action: Tap the app you want to use from the list of apps.
+        expected: The chosen app should start.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-mobile/use-sales-mobile-app
+        title: Using the Dynamics 365 Sales mobile app
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to enter "your email and password" and does not print field labels, so the two required_fields names are Learn's words, not control labels.
+      - Learn says to use the work email address used for Dynamics 365 and to contact the administrator for sign-in help.
+      - Learn does not describe the screens shown after each tap, so the expected text is derived.
+
+  - id: OOB-MOBILE-SIGNOUT-001
+    title: Sign out from the Dynamics 365 Sales mobile app
+    entity: mobile app
+    app: Dynamics 365 Sales mobile
+    preconditions:
+      - The user is signed in to the Dynamics 365 Sales mobile app.
+    triggers:
+      - '(?i)^\s*sign out (from|of) the (dynamics 365 )?sales mobile app\b'
+    required_fields: []
+    steps:
+      - action: Tap your profile picture at the top left of the screen.
+        expected: A panel with the app settings should be displayed.
+        fixed: true
+      - action: Tap Settings.
+        expected: The Settings panel should be displayed.
+        fixed: true
+      - action: Tap Sign out under the Account section.
+        expected: The user should be signed out of the app.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-mobile/use-sales-mobile-app
+        title: Using the Dynamics 365 Sales mobile app
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-mobile/app-settings
+        title: Modify settings for the Dynamics 365 Sales mobile app
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not describe what is shown after each tap, so the expected text is derived.
+
+  - id: OOB-MOBILE-SETTINGS-001
+    title: Open the Settings panel in the Dynamics 365 Sales mobile app
+    entity: mobile app
+    app: Dynamics 365 Sales mobile
+    preconditions:
+      - The user is signed in to the Dynamics 365 Sales mobile app.
+    triggers:
+      - '(?i)^\s*(open|view) the settings (panel|page) in the (dynamics 365 )?sales mobile app\b'
+    required_fields: []
+    steps:
+      - action: Tap your profile picture at the top left of the screen.
+        expected: A panel with the app settings should be displayed.
+        fixed: true
+      - action: Tap Settings.
+        expected: The Settings panel should be displayed.
+        fixed: true
+      - action: Read the Help and feedback, About, and Account categories on the Settings panel.
+        expected: The three categories should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-mobile/app-settings
+        title: Modify settings for the Dynamics 365 Sales mobile app
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn lists Report an issue, Submit an idea, Dynamics 365 Community, and Copy session ID under Help and feedback, and Version, Terms of use, Open-source licenses, and Privacy statement under About; these are not used as steps.
+      - The expected text for the first tap is derived because Learn does not describe the panel shown.
+
+  - id: OOB-MOBILE-NONPROD-001
+    title: Show non-production apps in the Dynamics 365 Sales mobile app
+    entity: mobile app
+    app: Dynamics 365 Sales mobile
+    preconditions:
+      - The user is signed in and no app module is currently in use.
+    triggers:
+      - '(?i)^\s*(show|view) non-production apps in the (dynamics 365 )?sales mobile app\b'
+    required_fields: []
+    steps:
+      - action: Tap the filter icon at the upper right of the screen.
+        expected: A list of filter options should be displayed.
+        fixed: true
+      - action: Tap Show non-production apps.
+        expected: A confirmation message should be displayed.
+        fixed: true
+      - action: Tap Confirm in the confirmation message.
+        expected: The confirmation message should close.
+        fixed: true
+      - action: Pull down the Apps screen to refresh it.
+        expected: The Apps screen should refresh.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-mobile/use-sales-mobile-app
+        title: Using the Dynamics 365 Sales mobile app
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn gives two options for this case; this recipe follows Option 1 (filter icon). Option 2 uses the Show non-production apps toggle under the profile picture and is not written.
+      - Learn describes the confirmation message only for Option 2; its use after the filter option is derived.
+      - Learn says to wait for at least a few minutes after refreshing and says the setting turns off when the app is closed.
+      - Learn does not print a label for the filter icon.
+
+  - id: OOB-MOBILE-MEETING-VIEW-001
+    title: View meetings in the Dynamics 365 Sales mobile app
+    entity: meeting
+    app: Dynamics 365 Sales mobile
+    preconditions:
+      - The user is signed in to the Dynamics 365 Sales mobile app.
+    triggers:
+      - '(?i)^\s*view (the |my )?meetings in the (dynamics 365 )?sales mobile app\b'
+    required_fields: []
+    steps:
+      - action: Tap Meetings on the navigation bar.
+        expected: The calendar view should be displayed.
+        fixed: true
+      - action: Tap a date in the calendar.
+        expected: The meetings for that date should be displayed, or nothing if none are scheduled.
+        fixed: true
+      - action: Tap a meeting record.
+        expected: The meeting details should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-mobile/view-agenda
+        title: View meetings in the Dynamics 365 Sales mobile app
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to do one of two things after the calendar opens (tap a meeting, or tap a date); this recipe writes both as separate steps.
+      - Learn states a meeting cannot be created from the app and the meeting information cannot be edited.
+      - Learn says the Meetings section only includes meetings with at least one participant outside the organization's domain, and that meetings scheduled in Microsoft Outlook are shown.
+
+  - id: OOB-MOBILE-MEETING-REGARDING-CHANGE-001
+    title: Change the regarding record of a meeting in the mobile app
+    entity: meeting
+    app: Dynamics 365 Sales mobile
+    preconditions:
+      - A meeting that has a regarding record is open on the meeting details page.
+    triggers:
+      - '(?i)^\s*change the (regarding|connected) record (of|on|in) (a|the) meeting in the (dynamics 365 )?sales mobile app\b'
+    required_fields: []
+    steps:
+      - action: Tap the options button on the record card.
+        expected: A list of options should be displayed.
+        fixed: true
+      - action: Tap Change connected record.
+        expected: The Regarding page should be displayed.
+        fixed: true
+      - action: Choose a recent record on the Regarding page or tap Search to find the record.
+        expected: The chosen record should be marked as selected.
+        fixed: true
+      - action: Tap Done.
+        expected: The connected record details should be displayed in the Regarding section.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-mobile/view-agenda
+        title: View meetings in the Dynamics 365 Sales mobile app
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the regarding record can be set only if server-side synchronization is enabled and the email address is approved; the administrator does this.
+      - Learn suggests uninstalling and reinstalling the app if a regarding record cannot be added after settings are in place.
+      - Learn does not print a label for the options button.
+
+  - id: OOB-MOBILE-MEETING-REGARDING-ADD-001
+    title: Add a regarding record to a meeting in the mobile app
+    entity: meeting
+    app: Dynamics 365 Sales mobile
+    preconditions:
+      - A meeting with no regarding record is open on the meeting details page.
+    triggers:
+      - '(?i)^\s*(add|connect) a (regarding )?record (to|on|in) (a|the) meeting in the (dynamics 365 )?sales mobile app\b'
+    required_fields: []
+    steps:
+      - action: Tap Connect a record on the meeting details page.
+        expected: The Regarding page should be displayed.
+        fixed: true
+      - action: Choose a recent record on the Regarding page or tap Search to find the record.
+        expected: The chosen record should be marked as selected.
+        fixed: true
+      - action: Tap Done.
+        expected: The connected record should be displayed in the Regarding section.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-mobile/view-agenda
+        title: View meetings in the Dynamics 365 Sales mobile app
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says that once a regarding record is added it cannot be deleted, only updated.
+      - Learn says the regarding record can be set only if server-side synchronization is enabled and the email address is approved.
+
+  - id: OOB-MOBILE-MEETING-REGARDING-REMOVE-001
+    title: Disconnect the regarding record from a meeting in the mobile app
+    entity: meeting
+    app: Dynamics 365 Sales mobile
+    preconditions:
+      - A meeting that has a regarding record is open on the meeting details page.
+    triggers:
+      - '(?i)^\s*disconnect the (regarding )?record (from|on|in) (a|the) meeting in the (dynamics 365 )?sales mobile app\b'
+    required_fields: []
+    steps:
+      - action: Tap the options button on the record card.
+        expected: A list of options should be displayed.
+        fixed: true
+      - action: Tap Disconnect record.
+        expected: The record should be disconnected and the Connect a record button should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-mobile/view-agenda
+        title: View meetings in the Dynamics 365 Sales mobile app
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not print a label for the options button.
+      - Learn's text on adding a regarding record says an added record cannot be deleted, while this section describes disconnecting; Learn does not reconcile the two.
+
+  - id: OOB-MOBILE-SEARCH-001
+    title: Search for records in the Dynamics 365 Sales mobile app
+    entity: record
+    app: Dynamics 365 Sales mobile
+    preconditions:
+      - The user is signed in to the Dynamics 365 Sales mobile app.
+    triggers:
+      - '(?i)^\s*search (for )?(a )?records? in the (dynamics 365 )?sales mobile app\b'
+    required_fields: [search text]
+    steps:
+      - action: Tap Search on the navigation bar at the bottom of the screen.
+        expected: A search box should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: Suggested records that include the text should be displayed.
+        fixed: false
+        fields_from: required_fields
+      - action: Tap a record in the search results.
+        expected: The details of the record should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-mobile/search-records
+        title: Search records in the Dynamics 365 Sales mobile app
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says relevance search must be enabled for the environment in which the mobile app is enabled.
+      - Learn says to enter complete words for better results and that results are grouped by table type, with a See all option per category.
+      - Learn does not print a label for the search box.
+
+  - id: OOB-MOBILE-SEARCH-FILTER-001
+    title: Filter search results in the Dynamics 365 Sales mobile app
+    entity: record
+    app: Dynamics 365 Sales mobile
+    preconditions:
+      - Search results are displayed in the Dynamics 365 Sales mobile app.
+    triggers:
+      - '(?i)^\s*filter the search results in the (dynamics 365 )?sales mobile app\b'
+    required_fields: []
+    steps:
+      - action: Tap the filter icon next to the results count.
+        expected: The filter options Owner, Record Type, Modified On, and Created On should be displayed.
+        fixed: true
+      - action: Tap a filter option and then choose the value to refine the results.
+        expected: The search results should be refined by the chosen value.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-mobile/search-records
+        title: Search records in the Dynamics 365 Sales mobile app
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Modified On and Created On use From and To time periods, for example From one week ago and To Today.
+      - Learn does not print a label for the filter icon.
+      - Learn's example record types are leads, opportunities, email messages, accounts, contacts, attachments, and notes.
+
+  - id: OOB-MOBILE-RECORD-CREATE-001
+    title: Create a record or activity in the Dynamics 365 Sales mobile app
+    entity: record
+    app: Dynamics 365 Sales mobile
+    preconditions:
+      - The user is signed in to the Dynamics 365 Sales mobile app.
+    triggers:
+      - '(?i)^\s*create (a|an) (new )?(record|activity) in the (dynamics 365 )?sales mobile app\b'
+    required_fields: []
+    steps:
+      - action: Tap the plus icon on the navigation bar at the bottom of the screen.
+        expected: A list of table types should be displayed.
+        fixed: true
+      - action: Tap a table type from the list.
+        expected: The Create new form for that table should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Tap Save.
+        expected: The new record should be created.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-mobile/open-record
+        title: Manage records in the Dynamics 365 Sales mobile app
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names the form Create new (table); the table name is not printed.
+      - Learn says supported table types depend on the configuration of tables for quick creation.
+      - Learn does not state fields or required fields, so required_fields is empty.
+      - Learn does not describe what is shown after Save, so the expected text is derived.
+
+  - id: OOB-MOBILE-RECORD-VIEW-001
+    title: View record details from the home page in the mobile app
+    entity: record
+    app: Dynamics 365 Sales mobile
+    preconditions:
+      - The home page of the Dynamics 365 Sales mobile app is displayed with recent records.
+    triggers:
+      - '(?i)^\s*view (the )?(record|contact) details (from|on) the home page in the (dynamics 365 )?sales mobile app\b'
+    required_fields: []
+    steps:
+      - action: Tap a record in the Recent records section.
+        expected: The record details should be displayed in the bottom half of the screen.
+        fixed: true
+      - action: Tap the expand quick view icon.
+        expected: The complete record details should be displayed in a lightweight form.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-mobile/open-record
+        title: Manage records in the Dynamics 365 Sales mobile app
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-mobile/create-contact
+        title: Manage contacts in the Dynamics 365 Sales mobile app
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says scrolling up is an alternative to tapping the expand quick view icon.
+      - Learn says the fields on the compact form come from the quick view form of the table and the lightweight view does not include all attributes.
+      - Learn does not print a label for the expand quick view icon.
+
+  - id: OOB-MOBILE-RECORD-EDIT-001
+    title: Edit a record from the home page in the mobile app
+    entity: record
+    app: Dynamics 365 Sales mobile
+    preconditions:
+      - A record is open in the quick view form from the home page.
+    triggers:
+      - '(?i)^\s*edit (a|the) record in the (dynamics 365 )?sales mobile app\b'
+    required_fields: []
+    steps:
+      - action: Tap the edit icon in the upper-right corner of the quick view form.
+        expected: The Edit form should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Tap Save.
+        expected: The changes should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-mobile/open-record
+        title: Manage records in the Dynamics 365 Sales mobile app
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says an open record icon in the same form opens the record in the Sales Hub app.
+      - On the Meeting page the edit icon is on the record card, and Learn names Open Opportunity as the way to edit the whole record in Sales Hub; those paths are not written.
+      - Learn does not describe what is shown after Save, so the expected text is derived.
+
+  - id: OOB-MOBILE-CONTACT-CREATE-001
+    title: Create a contact from the home page in the mobile app
+    entity: contact
+    app: Dynamics 365 Sales mobile
+    preconditions:
+      - The user is signed in to the Dynamics 365 Sales mobile app.
+    triggers:
+      - '(?i)^\s*create (a|an) (new )?contact (from|on) the home page in the (dynamics 365 )?sales mobile app\b'
+    required_fields: []
+    steps:
+      - action: Tap the plus icon on the navigation bar at the bottom of the screen.
+        expected: A list of table types should be displayed.
+        fixed: true
+      - action: Tap Contact.
+        expected: The Create new Contact form should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Tap Save.
+        expected: The new contact should be created.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-mobile/create-contact
+        title: Manage contacts in the Dynamics 365 Sales mobile app
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not state the contact fields or required fields, so required_fields is empty.
+      - Learn does not describe what is shown after Save, so the expected text is derived.
+
+  - id: OOB-MOBILE-CONTACT-CREATE-MEETING-001
+    title: Create a contact from a meeting participant in the mobile app
+    entity: contact
+    app: Dynamics 365 Sales mobile
+    preconditions:
+      - A meeting is open on the meeting details page with a participant who is not already a contact.
+    triggers:
+      - '(?i)^\s*create (a|an) (new )?contact from a (meeting )?participant in the (dynamics 365 )?sales mobile app\b'
+    required_fields: []
+    steps:
+      - action: Tap the name of a participant in the participant list.
+        expected: The participant options should be displayed.
+        fixed: true
+      - action: Tap Create new contact.
+        expected: The Create new contact form should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Tap Save.
+        expected: The new contact should be created.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-mobile/create-contact
+        title: Manage contacts in the Dynamics 365 Sales mobile app
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says a contact can be created from a participant only if the participant is not already a contact in the organization.
+      - Learn does not state the contact fields or required fields, so required_fields is empty.
+      - Learn does not describe what is shown after Save, so the expected text is derived.
+
+  - id: OOB-MOBILE-CONTACT-EDIT-001
+    title: Edit contact details in the mobile app
+    entity: contact
+    app: Dynamics 365 Sales mobile
+    preconditions:
+      - An existing contact is open in the quick view form.
+    triggers:
+      - '(?i)^\s*(edit|update) (a|the) contact (details )?in the (dynamics 365 )?sales mobile app\b'
+    required_fields: []
+    steps:
+      - action: Tap the edit icon in the upper-right corner of the quick view form.
+        expected: The Edit form should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Tap Save.
+        expected: The changes should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-mobile/create-contact
+        title: Manage contacts in the Dynamics 365 Sales mobile app
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn gives mobile number and business email as examples of details that can be updated.
+      - Learn does not describe what is shown after Save, so the expected text is derived.
+
+  - id: OOB-MOBILE-NOTE-ADD-001
+    title: Add a note from the navigation bar in the mobile app
+    entity: note
+    app: Dynamics 365 Sales mobile
+    preconditions:
+      - The user is signed in to the Dynamics 365 Sales mobile app.
+    triggers:
+      - '(?i)^\s*(add|create) (a|an) (new )?note in the (dynamics 365 )?sales mobile app\b'
+    required_fields: [title, text]
+    steps:
+      - action: Tap the plus icon on the navigation bar at the bottom of the screen.
+        expected: A list of table types should be displayed.
+        fixed: true
+      - action: Tap Note.
+        expected: The Note form should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: required_fields
+      - action: Tap Next.
+        expected: A page to choose the record the note is regarding should be displayed.
+        fixed: true
+      - action: Tap the record to associate the note with.
+        expected: The record should be marked as selected.
+        fixed: true
+      - action: Tap Save.
+        expected: The note should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-mobile/view-edit-add-note
+        title: View, edit, or add a note in the Dynamics 365 Sales mobile app
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to "enter a title and the text of your note" without printing field labels.
+      - Learn says a note added from the navigation bar must be connected to a record via Next; the order of Next, the record choice, and Save is derived because Learn does not number them.
+      - Learn lists other starting points (Add a note on a record, or the add note icon on the Notes page) that are not written here.
+      - Learn lists a paper clip, a camera, and a copy icon on the bottom command bar for attachments; not used.
+
+  - id: OOB-MOBILE-NOTE-EDIT-001
+    title: Open and edit a note in the mobile app
+    entity: note
+    app: Dynamics 365 Sales mobile
+    preconditions:
+      - The Notes section of a record is displayed and contains a note.
+    triggers:
+      - '(?i)^\s*(edit|update) (a|the) note in the (dynamics 365 )?sales mobile app\b'
+    required_fields: []
+    steps:
+      - action: Tap the note card.
+        expected: The note should be displayed for editing.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Tap Save.
+        expected: The changes should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-mobile/view-edit-add-note
+        title: View, edit, or add a note in the Dynamics 365 Sales mobile app
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says "make changes as you want" and does not name the fields.
+      - Learn does not describe what is shown after Save, so the expected text is derived.
+
+  - id: OOB-MOBILE-NOTE-DELETE-001
+    title: Delete a note in the mobile app
+    entity: note
+    app: Dynamics 365 Sales mobile
+    preconditions:
+      - The Notes section of a record is displayed and contains a note.
+    triggers:
+      - '(?i)^\s*delete (a|the) note in the (dynamics 365 )?sales mobile app\b'
+    required_fields: []
+    steps:
+      - action: Tap the options button on the note card.
+        expected: A list of options should be displayed.
+        fixed: true
+      - action: Tap Delete.
+        expected: The note should be removed from the Notes section.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-mobile/view-edit-add-note
+        title: View, edit, or add a note in the Dynamics 365 Sales mobile app
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not describe a confirmation prompt or the result of Delete, so the expected text is derived.
+      - Learn does not print a label for the options button.
+
+  - id: OOB-MOBILE-NOTE-REGARDING-001
+    title: Change the connected record of a note in the mobile app
+    entity: note
+    app: Dynamics 365 Sales mobile
+    preconditions:
+      - The Notes section of a record is displayed and contains a note.
+    triggers:
+      - '(?i)^\s*change the connected record (of|for|on) (a|the) note in the (dynamics 365 )?sales mobile app\b'
+    required_fields: []
+    steps:
+      - action: Tap the options button on the note card.
+        expected: A list of options should be displayed.
+        fixed: true
+      - action: Tap Change connected record.
+        expected: The Regarding page should be displayed.
+        fixed: true
+      - action: Choose a recent record on the Regarding page or tap Search to find the record.
+        expected: The chosen record should be marked as selected.
+        fixed: true
+      - action: Tap Done.
+        expected: The note should be removed from the current record and attached to the chosen record.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-mobile/view-edit-add-note
+        title: View, edit, or add a note in the Dynamics 365 Sales mobile app
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not print a label for the options button.
+
+  - id: OOB-MOBILE-ACTIVITY-VIEW-001
+    title: View activities for a record in the mobile app
+    entity: activity
+    app: Dynamics 365 Sales mobile
+    preconditions:
+      - A record or contact is open in the quick view form.
+    triggers:
+      - '(?i)^\s*view (the )?activities (for|of|on) (a|the) record in the (dynamics 365 )?sales mobile app\b'
+    required_fields: []
+    steps:
+      - action: Tap To Do at the top of the form.
+        expected: A list of upcoming and overdue activities should be displayed, sorted by due date.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-mobile/view-activities-record
+        title: View activities for a record in the Dynamics 365 Sales mobile app
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the mobile app supports only task and phone call activities and that all activity types are viewable in the Sales Hub app.
+      - Each activity card shows an option button, the activity name, the owner, the due date, and a more actions control.
+
+  - id: OOB-MOBILE-ACTIVITY-ADD-RECORD-001
+    title: Add a task or phone call from a record in the mobile app
+    entity: activity
+    app: Dynamics 365 Sales mobile
+    preconditions:
+      - A record or contact is open in the quick view form.
+    triggers:
+      - '(?i)^\s*(add|create) (a|an) (task|phone call) (from|on) (a|the) record in the (dynamics 365 )?sales mobile app\b'
+    required_fields: []
+    steps:
+      - action: Tap To Do at the top of the form.
+        expected: A list of activities should be displayed.
+        fixed: true
+      - action: Tap the add activity icon at the lower-right corner of the form.
+        expected: The options Add a task and Add a phone call should be displayed.
+        fixed: true
+      - action: Tap Add a task or Add a phone call.
+        expected: The Create new form should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Tap Save at the upper-right corner of the form.
+        expected: The activity should be created and displayed on the To Do tab.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-mobile/view-activities-record
+        title: View activities for a record in the Dynamics 365 Sales mobile app
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says an activity added from the quick view form is automatically associated with the record.
+      - Learn does not state the task or phone call fields or required fields, so required_fields is empty.
+      - Learn does not print a label for the add activity icon.
+
+  - id: OOB-MOBILE-ACTIVITY-ADD-HOME-001
+    title: Add a task or phone call from the home page in the mobile app
+    entity: activity
+    app: Dynamics 365 Sales mobile
+    preconditions:
+      - The home page of the Dynamics 365 Sales mobile app is displayed.
+    triggers:
+      - '(?i)^\s*(add|create) (a|an) (task|phone call) (from|on) the home page in the (dynamics 365 )?sales mobile app\b'
+    required_fields: []
+    steps:
+      - action: Tap the plus icon on the navigation bar at the bottom of the screen.
+        expected: A list of table types should be displayed.
+        fixed: true
+      - action: Tap Phone Call or Task.
+        expected: The Create new form should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the record in the Regarding field.
+        expected: The record should be shown in the Regarding field.
+        fixed: true
+      - action: Tap Save at the upper-right corner of the form.
+        expected: The activity should be created.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-mobile/view-activities-record
+        title: View activities for a record in the Dynamics 365 Sales mobile app
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Regarding field is not required, but selecting a value associates the activity with a record.
+      - Learn does not state the task or phone call fields or required fields, so required_fields is empty.
+      - Learn does not describe what is shown after Save, so the expected text is derived.
+
+  - id: OOB-MOBILE-ACTIVITY-EDIT-001
+    title: Open and edit an activity in the mobile app
+    entity: activity
+    app: Dynamics 365 Sales mobile
+    preconditions:
+      - The To Do tab of a record or contact is displayed and contains an activity.
+    triggers:
+      - '(?i)^\s*(edit|update) (a|the) (task|phone call|activity) in the (dynamics 365 )?sales mobile app\b'
+    required_fields: []
+    steps:
+      - action: Tap an activity on the To Do tab.
+        expected: The Edit form should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Tap the save icon at the upper-right corner of the form.
+        expected: The changes should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-mobile/view-activities-record
+        title: View activities for a record in the Dynamics 365 Sales mobile app
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also allows the more options control on an activity card, then Edit; not written.
+      - Learn prints the save control as an icon without a label.
+      - Learn does not describe what is shown after saving, so the expected text is derived.
+
+  - id: OOB-MOBILE-ACTIVITY-FILTER-001
+    title: Filter activities by type in the mobile app
+    entity: activity
+    app: Dynamics 365 Sales mobile
+    preconditions:
+      - The To Do tab of a record or contact is displayed.
+    triggers:
+      - '(?i)^\s*filter (the )?activities (by type )?in the (dynamics 365 )?sales mobile app\b'
+    required_fields: []
+    steps:
+      - action: Tap the filter icon at the upper-right corner of the form.
+        expected: The options Tasks and Phone calls should be displayed.
+        fixed: true
+      - action: Tap Tasks or Phone calls.
+        expected: The list should show only the chosen activity type.
+        fixed: true
+      - action: Tap the remove filter icon on the Filtered by bar.
+        expected: The filter should be removed from the list.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-mobile/view-activities-record
+        title: View activities for a record in the Dynamics 365 Sales mobile app
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints the filter and remove filter controls as icons without labels.
+
+  - id: OOB-MOBILE-ACTIVITY-COMPLETE-001
+    title: Mark an activity as complete in the mobile app
+    entity: activity
+    app: Dynamics 365 Sales mobile
+    preconditions:
+      - The To Do tab of a record or contact is displayed and contains an activity.
+    triggers:
+      - '(?i)^\s*(mark|complete) (a|the) (task|phone call|activity) (as complete )?in the (dynamics 365 )?sales mobile app\b'
+    required_fields: []
+    steps:
+      - action: Tap the option button on the activity card.
+        expected: The activity should be marked as complete.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-mobile/view-activities-record
+        title: View activities for a record in the Dynamics 365 Sales mobile app
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn also allows the more options control on the activity card, then Complete; not written.
+      - Learn does not describe what is shown after completing, so the expected text is derived.
+
+  - id: OOB-MOBILE-ACTIVITY-CANCEL-001
+    title: Cancel an activity in the mobile app
+    entity: activity
+    app: Dynamics 365 Sales mobile
+    preconditions:
+      - The To Do tab of a record or contact is displayed and contains an activity.
+    triggers:
+      - '(?i)^\s*cancel (a|the) (task|phone call|activity) in the (dynamics 365 )?sales mobile app\b'
+    required_fields: []
+    steps:
+      - action: Tap the more options control on the activity card.
+        expected: A list of options should be displayed.
+        fixed: true
+      - action: Tap Cancel.
+        expected: The activity should be removed from the To Do view.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-mobile/view-activities-record
+        title: View activities for a record in the Dynamics 365 Sales mobile app
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says canceling keeps a record of the activity but removes it from the To Do view.
+
+  - id: OOB-MOBILE-ACTIVITY-DELETE-001
+    title: Delete an activity in the mobile app
+    entity: activity
+    app: Dynamics 365 Sales mobile
+    preconditions:
+      - The To Do tab of a record or contact is displayed and contains an activity.
+    triggers:
+      - '(?i)^\s*delete (a|the) (task|phone call|activity) in the (dynamics 365 )?sales mobile app\b'
+    required_fields: []
+    steps:
+      - action: Tap the more options control on the activity card.
+        expected: A list of options should be displayed.
+        fixed: true
+      - action: Tap Delete.
+        expected: The activity should be deleted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-mobile/view-activities-record
+        title: View activities for a record in the Dynamics 365 Sales mobile app
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not describe a confirmation prompt or the result of Delete, so the expected text is derived.
+
+  - id: OOB-MOBILE-ACTIVITY-ASSIGN-001
+    title: Reassign an activity to a user or team in the mobile app
+    entity: activity
+    app: Dynamics 365 Sales mobile
+    preconditions:
+      - An activity is open in the Edit form in the mobile app.
+    triggers:
+      - '(?i)^\s*(reassign|assign) (a|the) (task|phone call|activity) in the (dynamics 365 )?sales mobile app\b'
+    required_fields: [user or team]
+    steps:
+      - action: Tap the open record icon at the upper-right corner of the form.
+        expected: The activity should be displayed in Unified Interface.
+        fixed: true
+      - action: Tap More at the lower-right corner of the form.
+        expected: A list of commands should be displayed.
+        fixed: true
+      - action: Tap Assign.
+        expected: The Assign to Team or User window should be displayed.
+        fixed: true
+      - action: Tap the Assign to field and choose User or team.
+        expected: The User or team field should be displayed.
+        fixed: true
+      - action: Browse the User or team field and tap the user or team to assign the activity to.
+        expected: The chosen user or team should be shown in the field.
+        fixed: false
+        fields_from: required_fields
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-mobile/view-activities-record
+        title: View activities for a record in the Dynamics 365 Sales mobile app
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print a confirming button for the Assign to Team or User window, so no final confirm step is written.
+      - Learn prints the open record icon without a label.
+      - Learn says the assignment is done from Unified Interface.
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/sales/features-in-mobile-offline
+    reason: The page is a reference table of actions supported online and offline for the Dynamics 365 for phones and tablets app, with no click-by-click user sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-mobile/mobile-apps-difference
+    reason: The page is a capability comparison of two mobile apps with no user procedure.

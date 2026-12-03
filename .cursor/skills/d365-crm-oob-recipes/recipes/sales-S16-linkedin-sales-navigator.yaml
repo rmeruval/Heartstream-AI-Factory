@@ -1,0 +1,181 @@
+area: linkedin-sales-navigator
+recipes:
+  - id: OOB-LINKEDIN-UPDATECONTACT-001
+    title: Update a contact's company from the Verify Contact Details pane
+    entity: contact
+    app: Dynamics 365 Sales
+    preconditions:
+      - The Verify Contact Details pane is open for the contact.
+      - An administrator has enabled CRM sync and data validation in LinkedIn Sales Navigator.
+    triggers:
+      - '(?i)^\s*update the (contact''s|contact) (company|account) (from|using) (linkedin|the verify contact details)'
+      - '(?i)^\s*change the (contact''s|contact) account in the verify contact details pane\b'
+    required_fields: [Change Account]
+    steps:
+      - action: Locate the LinkedIn Sales Navigator widget in the Verify Contact Details pane.
+        expected: The widget should be visible with the Change Account field.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered account should be accepted in the field.
+        fixed: false
+        fields_from: required_fields
+      - action: Select Update contact.
+        expected: The company information of the contact should be changed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/linkedin/data-validation
+        title: Data validation capabilities of LinkedIn Sales Navigator
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to search for the new account by using the Change Account field; it prints no search button label, so the entry step is one Enter step.
+      - Learn lists prerequisites as administrator activation of CRM sync, administrator enablement of data validation in Sales Navigator, a Microsoft Relationship Sales solution Plus license, and the data validation setting under Settings > Business Management > LinkedIn sales navigator.
+      - Learn lists ways to reach the pane (org chart red dot, Relationship Assistant card, Opportunities > All Opportunities at Risk - Contact left view, Contacts > All Contacts Not at Company view) but does not print how the Verify Contact Details pane itself opens from them, so the pane is a precondition.
+
+  - id: OOB-LINKEDIN-IGNOREUPDATE-001
+    title: Ignore a proposed contact company update
+    entity: contact
+    app: Dynamics 365 Sales
+    preconditions:
+      - The Verify Contact Details pane is open for the contact.
+      - An administrator has enabled the Personnel and employment changes setting in the Sales Navigator Integration Settings.
+    triggers:
+      - '(?i)^\s*ignore the (proposed )?(contact )?(company |employment )?(update|change)\b'
+    required_fields: []
+    steps:
+      - action: Select Ignore Update in the Verify Contact Details pane.
+        expected: The current proposed update should be ignored.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/linkedin/data-validation
+        title: Data validation capabilities of LinkedIn Sales Navigator
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says this ignores only the current update and the user is notified again if the contact changes in the future.
+      - Learn says that when an administrator enables the Hide employment notification setting, selecting Ignore Updates ignores all current and future updates; Learn prints the label as Ignore Update in one sentence and Ignore Updates in the next.
+      - Learn requires the administrator to enable the Personnel and employment changes setting in the Sales Navigator Integration Settings.
+
+  - id: OOB-LINKEDIN-SIGNIN-001
+    title: Sign in to LinkedIn Sales Navigator from a form control
+    entity: lead
+    app: Dynamics 365 Sales
+    preconditions:
+      - A form that has a LinkedIn Sales Navigator control is open in the Sales app.
+      - The user has not signed in to LinkedIn Sales Navigator.
+      - The browser allows pop-ups from the organization's URL.
+    triggers:
+      - '(?i)^\s*sign in to (linkedin )?sales navigator\b'
+    required_fields: []
+    steps:
+      - action: Select Sign in in the LinkedIn Sales Navigator control.
+        expected: A pop-up dialog asking for consent to the permissions the app requires should be displayed.
+        fixed: true
+      - action: Select Allow in the consent dialog.
+        expected: The consent dialog should close and the control should be signed in.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/linkedin/view-sales-navigator-forms
+        title: View LinkedIn Sales Navigator controls on forms
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn requires an administrator to enable the Sales Navigator integration and the user to be a LinkedIn Sales Navigator Seat Holder.
+      - Learn says a customizer must add the controls to the form; the controls appear only on forms where that was done.
+      - Learn does not print what the control shows after Allow, so the second expected result is derived.
+      - Learn prints a Sign in dialog screenshot but no entry fields for credentials, so none are written.
+
+  - id: OOB-LINKEDIN-MATCHPROFILE-001
+    title: Select the right profile match in a Sales Navigator control
+    entity: lead
+    app: Dynamics 365 Sales
+    preconditions:
+      - A form that has a LinkedIn Sales Navigator control is open and the user is signed in.
+      - The control shows suggested potential matches because no unique match was found.
+    triggers:
+      - '(?i)^\s*match the (lead|contact|person) (to|with) (the |a )?linkedin profile\b'
+    required_fields: []
+    steps:
+      - action: Select Match on the correct profile in the control.
+        expected: The profile should be mapped to the related record.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/linkedin/view-sales-navigator-forms
+        title: View LinkedIn Sales Navigator controls on forms
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the control matches on last name (primary), first name, email, job title, company name and more LinkedIn fields.
+      - Learn says once a match is found the control persists it when the form loads again.
+
+  - id: OOB-LINKEDIN-CHANGEMATCH-001
+    title: Change an incorrect LinkedIn profile match
+    entity: lead
+    app: Dynamics 365 Sales
+    preconditions:
+      - A form that has a LinkedIn Sales Navigator control is open and the user is signed in.
+      - The control loaded a profile that is not the correct one.
+    triggers:
+      - '(?i)^\s*change the (incorrect|wrong) (linkedin )?(profile )?match\b'
+    required_fields: []
+    steps:
+      - action: Select the more commands menu shown as "…" in the control.
+        expected: A menu of options should be displayed.
+        fixed: true
+      - action: Select the Not the right person option.
+        expected: A search interface for finding the correct match on LinkedIn should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered details should be accepted in the search interface.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/linkedin/view-sales-navigator-forms
+        title: View LinkedIn Sales Navigator controls on forms
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says "Find the correct match on LinkedIn with the search interface" but prints no field names, search button label, or result list, so the entry step names no fixed fields and the final match selection is not written.
+      - Learn says the change is permanent and that users can optionally send a LinkedIn member a Connect request or a Message using InMail in Sales Navigator.
+      - Learn prints the menu as "…" (more commands).
+
+  - id: OOB-LINKEDIN-MATCHCOMPANY-001
+    title: Find and match a company profile to an account
+    entity: account
+    app: Dynamics 365 Sales
+    preconditions:
+      - A form that has a LinkedIn Sales Navigator Account control is open and the user is signed in.
+      - No company profile is suggested for the account.
+    triggers:
+      - '(?i)^\s*match a (linkedin )?company (profile )?to the account\b'
+    required_fields: [Name]
+    steps:
+      - action: Enter {fields} and other known company details using Test Data.
+        expected: The entered details should be accepted in the company search interface.
+        fixed: false
+        fields_from: required_fields
+      - action: Select Search in the company search interface.
+        expected: A suggested company match should be displayed.
+        fixed: true
+      - action: Select Match on the suggested company.
+        expected: The company should be associated with the related account.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/linkedin/view-sales-navigator-forms
+        title: View LinkedIn Sales Navigator controls on forms
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to enter "the Name and other known details of the company" and does not name the other fields.
+      - Learn says the Account control matches on company name (primary) and company website among other fields.
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/sales/linkedin/integrate-sales-navigator
+    reason: Concept and licensing overview of the Sales Navigator controls with no click-by-click user sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/sales/linkedin/see-profile-pictures
+    reason: Its only numbered steps are an administrator configuration in Settings > Advanced Settings, which is not a user action in a case.

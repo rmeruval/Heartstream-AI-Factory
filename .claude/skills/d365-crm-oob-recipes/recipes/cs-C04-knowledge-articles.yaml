@@ -1,0 +1,1097 @@
+area: cs-knowledge-articles
+recipes:
+  - id: OOB-KA-PUBLISH-001
+    title: Publish an approved knowledge article
+    entity: knowledge article
+    app: Customer Service Hub
+    preconditions:
+      - An approved knowledge article is open on its main form.
+    triggers:
+      - '(?i)^\s*publish (an? |the )?(approved )?knowledge article(?!\s+version\b)'
+      - '(?i)^\s*schedule (a |the )?knowledge article (for |to )?(publish|publication)\b'
+    required_fields: []
+    steps:
+      - action: On the Business process bar, select the Publish stage.
+        expected: The Publish stage should be selected.
+        fixed: true
+      - action: In the Set Product Associations field, select Mark as Complete.
+        expected: Set Product Associations should show Mark as Complete.
+        fixed: true
+      - action: Select Finish.
+        expected: The Publish dialog should appear.
+        fixed: true
+      - action: Enter {fields} in the Publish dialog using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Publish dialog, select Publish.
+        expected: The Publish command should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/publish-ka
+        title: Publish knowledge articles
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Copilot Service Workspace and Customer Service Hub for the same path.
+      - Learn says Publish and Update permissions are required, and they are added by default to knowledge manager, customer service manager, customer service representative, and system administrator.
+      - Changing the state of a published article also needs the Publish permission.
+      - The Publish dialog appears only for the default business process flow whose final stage is Publish.
+      - Learn names Publish, Publish On, Published Status, Expiration Date, Expiration Status, and Publish Approved related translations with Article, and does not mark any of them required.
+      - Learn says Published is selected by default in Published Status.
+      - Publish On and Expiration Status are conditional on a future publish and an expiration date.
+      - Those dialog choices are one entry step because they are the same dialog, and Learn does not describe the screen after Publish.
+      - Scheduling can also be done on the Summary tab in Publish On before Finish.
+      - On the interactive experience form, an active customization layer over msdynce_KnowledgeManagementFeatures hides the quick form publish dialog.
+      - Publishing a new version from More is OOB-KA-PUBLISHMORE-001.
+      - Applies to Dynamics 365 Customer Service and Dynamics 365 Contact Center standalone only.
+
+  - id: OOB-KA-RELATEPRODUCT-001
+    title: Relate a product to a knowledge article
+    entity: knowledge article
+    app: Customer Service Hub
+    preconditions:
+      - A knowledge article is open on its main form.
+    triggers:
+      - '(?i)^\s*relate (a |the )?product to (a |the )?knowledge article\b'
+      - '(?i)^\s*associate (a |the )?product with (a |the )?knowledge article\b'
+    required_fields: []
+    steps:
+      - action: On the command bar, select More.
+        expected: The command menu should be displayed.
+        fixed: true
+      - action: Select Relate Product.
+        expected: The Select Product to Associate with field should be displayed.
+        fixed: true
+      - action: In the Select Product to Associate with field, select the Lookup button.
+        expected: The lookup should open.
+        fixed: true
+      - action: Select the product named in Test Data.
+        expected: The product should be selected.
+        fixed: false
+      - action: Select Associate.
+        expected: The associated article should appear in the Related Products list in the Related Information section of the Summary tab.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/publish-ka
+        title: Publish knowledge articles
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print a text label for the More menu or describe the lookup results.
+      - Learn says the associated article appears in the Related Products list after a product is associated.
+      - Applies to Dynamics 365 Customer Service and Dynamics 365 Contact Center standalone only.
+
+  - id: OOB-KA-UPDATEPUB-001
+    title: Update a published knowledge article
+    entity: knowledge article
+    app: Customer Service Hub
+    preconditions:
+      - A published or scheduled knowledge article is open on its main form.
+    triggers:
+      - '(?i)^\s*update (a |the )?(published|scheduled) knowledge article\b'
+    required_fields: []
+    steps:
+      - action: On the command bar, select Update.
+        expected: The Update command should be accepted.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/publish-ka
+        title: Publish knowledge articles
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says only users with the Publish privilege can update a Published or Scheduled article.
+      - Learn says to update the article based on the feedback and names no fields.
+      - Learn does not describe the screen after Update and does not say to select Save on this path.
+      - Updating from the feedback page, including Save, is OOB-KA-FEEDBACKEDIT-001.
+      - Applies to Dynamics 365 Customer Service and Dynamics 365 Contact Center standalone only.
+
+  - id: OOB-KA-RELATEARTICLE-001
+    title: Relate a knowledge article to another article
+    entity: knowledge article
+    app: Customer Service Hub
+    preconditions:
+      - A knowledge article is open on its main form.
+    triggers:
+      - '(?i)^\s*relate (an |a |the )?existing knowledge article\b'
+      - '(?i)^\s*associate (a |an |the )?knowledge article with (the |an )?article\b'
+    required_fields: []
+    steps:
+      - action: On the command bar, select More.
+        expected: The command menu should be displayed.
+        fixed: true
+      - action: Select Relate Article.
+        expected: The Select Article to Associate field should be displayed.
+        fixed: true
+      - action: In the Select Article to Associate field, select the Lookup button.
+        expected: The lookup should open.
+        fixed: true
+      - action: Select the existing article named in Test Data.
+        expected: The article should be selected.
+        fixed: false
+      - action: Select Associate.
+        expected: The associated article should appear in the Related Articles list in the Related Information section of the Summary tab.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/publish-ka
+        title: Publish knowledge articles
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print a text label for the More menu or describe the lookup results.
+      - Applies to Dynamics 365 Customer Service and Dynamics 365 Contact Center standalone only.
+
+  - id: OOB-KA-VERSION-001
+    title: Create a major or minor knowledge article version
+    entity: knowledge article
+    app: Customer Service Hub
+    preconditions:
+      - A knowledge article is open on its main form.
+    triggers:
+      - '(?i)^\s*create (a )?(new )?(major|minor) version of (a |the )?knowledge article\b'
+      - '(?i)^\s*create (a )?(major|minor) knowledge article version\b'
+    required_fields: []
+    steps:
+      - action: On the command bar, select Create Major Version or Create Minor Version.
+        expected: The new version should keep the same content, information, and permissions, and Version Major or Version Minor should update.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/ka-versions
+        title: Manage knowledge article versions
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says in the application and does not name Customer Service Hub or Copilot Service workspace.
+      - Learn describes a major version as a new feature and a minor version as a user-interface change with no functionality change.
+      - Learn says Title, content, keywords, and description can be changed, and Major Version Number, Minor Version Number, Language, and Article Public Number cannot.
+      - Learn does not mark Title, content, keywords, or description as required.
+      - Publishing the new version is OOB-KA-PUBLISHMORE-001.
+      - Applies to Dynamics 365 Customer Service and Dynamics 365 Contact Center standalone only.
+
+  - id: OOB-KA-PUBLISHMORE-001
+    title: Publish a knowledge article version from More
+    entity: knowledge article
+    app: Customer Service Hub
+    preconditions:
+      - A new knowledge article version is open on its main form.
+    triggers:
+      - '(?i)^\s*publish (a |the )?(approved |new )?(major |minor )?knowledge article version\b'
+    required_fields: []
+    steps:
+      - action: On the command bar, select More.
+        expected: The command menu should be displayed.
+        fixed: true
+      - action: Select Publish.
+        expected: The Publish dialog should be displayed.
+        fixed: true
+      - action: Enter {fields} in the Publish dialog using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Publish dialog, select Publish.
+        expected: The Publish command should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/ka-versions
+        title: Manage knowledge article versions
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/publish-ka
+        title: Publish knowledge articles
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The version page says to select More, then Publish, and to publish immediately, schedule a future date, or leave the version as a draft.
+      - The version page does not print the dialog labels, and the publish page names Publish, Publish On, Published Status, Expiration Date, Expiration Status, and Publish Approved related translations with Article.
+      - Learn says only one version of an article can be published at a time.
+      - Learn does not describe the screen after Publish.
+      - The business-process Finish path for an approved article is OOB-KA-PUBLISH-001.
+      - Applies to Dynamics 365 Customer Service and Dynamics 365 Contact Center standalone only.
+
+  - id: OOB-KA-VERSIONTRASH-001
+    title: Send a knowledge article version to trash
+    entity: knowledge article
+    app: Customer Service Hub
+    preconditions:
+      - A knowledge article is open on its main form.
+    triggers:
+      - '(?i)^\s*send (a |the )?knowledge article version to trash\b'
+      - '(?i)^\s*delete (a |the )?knowledge article version\b'
+    required_fields: []
+    steps:
+      - action: Select the Summary tab.
+        expected: The Summary tab should be displayed.
+        fixed: true
+      - action: In the Related Information section, select the Related Versions button.
+        expected: A list of major and minor versions should be displayed.
+        fixed: true
+      - action: In the Related versions list, open the version named in Test Data.
+        expected: That version should open.
+        fixed: false
+      - action: Select the More button.
+        expected: The command menu should be displayed.
+        fixed: true
+      - action: Select Send to Trash.
+        expected: A prompt should be displayed.
+        fixed: true
+      - action: When prompted, select OK.
+        expected: The prompt should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/ka-versions
+        title: Manage knowledge article versions
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says deleting a version cannot be undone and that version cannot be opened again.
+      - Learn does not describe the screen after OK.
+      - Applies to Dynamics 365 Customer Service and Dynamics 365 Contact Center standalone only.
+
+  - id: OOB-KA-TRANSLATE-001
+    title: Create a knowledge article translation
+    entity: knowledge article
+    app: Copilot Service workspace
+    preconditions:
+      - A knowledge article is open on its main form in Copilot Service workspace.
+    triggers:
+      - '(?i)^\s*translate (a |the )?knowledge article\b'
+      - '(?i)^\s*create (a |the )?knowledge article translation\b'
+    required_fields: []
+    steps:
+      - action: On the command bar, select Translate.
+        expected: The Create new translation dialog should be displayed.
+        fixed: true
+      - action: Enter {fields} in the Create new translation dialog using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Create.
+        expected: The translation should open so translated text can be entered.
+        fixed: true
+      - action: Enter {fields} for the translated article text using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/translate-ka
+        title: Translate knowledge articles
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to search for and select a language from Pick a Language, and to select Major or Minor in Create new version.
+      - The dialog entry step does not use the word search.
+      - Learn says the language must be supported by the Dynamics 365 instance and does not mark the dialog fields required.
+      - Translated text can be entered for Title, Keywords, Article Description, and Content, and Learn does not mark them required.
+      - Publishing the translation from More is OOB-KA-PUBLISHMORE-001.
+      - Applies to Dynamics 365 Customer Service and Dynamics 365 Contact Center standalone only.
+
+  - id: OOB-KA-TRANSLATION-001
+    title: Open a related knowledge article translation
+    entity: knowledge article
+    app: Copilot Service workspace
+    preconditions:
+      - A knowledge article is open on its main form.
+    triggers:
+      - '(?i)^\s*(view|open) (a |the )?related knowledge article translations?\b'
+      - '(?i)^\s*open (a |the )?translation of (a |the )?knowledge article\b'
+    required_fields: []
+    steps:
+      - action: In the Related Information section, select Related Translations.
+        expected: The related translations should be displayed.
+        fixed: true
+      - action: In the Related Translations list, open the translation named in Test Data.
+        expected: The translation should open.
+        fixed: false
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/translate-ka
+        title: Translate knowledge articles
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to start from the Summary tab, and the numbered steps start at Related Translations.
+      - Learn says each language may have multiple versions and that column headers sort the list.
+      - Learn says the list can be used to edit a translation, create a major or minor version, or delete a translation, and it does not print those control labels.
+      - Creating a version is OOB-KA-VERSION-001.
+      - Applies to Dynamics 365 Customer Service and Dynamics 365 Contact Center standalone only.
+
+  - id: OOB-KA-FEEDBACK-001
+    title: Add feedback to a knowledge article
+    entity: knowledge article
+    app: Copilot Service workspace
+    preconditions:
+      - A knowledge article is open on its main form in Copilot Service workspace.
+    triggers:
+      - '(?i)^\s*add feedback to (a |the )?knowledge article\b'
+      - '(?i)^\s*create feedback (for|on) (a |the )?knowledge article\b'
+    required_fields: []
+    steps:
+      - action: In the Feedback subgrid, select Create Feedback.
+        expected: The Quick Create Feedback dialog should be displayed.
+        fixed: true
+      - action: Enter {fields} in the Quick Create Feedback dialog using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save and Close.
+        expected: The Quick Create Feedback dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/feedback-sla
+        title: Manage feedback for knowledge articles
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Title, Regarding, Source, Comments, Rating, Minimum Rating, Maximum Rating, and Created by (Contact), and does not mark them required.
+      - Learn says Source is Internal or portal, and phone-call feedback uses Internal.
+      - Learn says Created By and Closed By are filled with the user who creates or deactivates the feedback.
+      - Learn says Normalized Rating is calculated from Rating, Minimum Rating, and Maximum Rating.
+      - Learn also mentions a navigation-bar path to Feedback and does not print that control label.
+      - Learn says the feedback owner can be updated in the flyout and does not print that control.
+      - Applies to Dynamics 365 Customer Service and Dynamics 365 Contact Center standalone only.
+
+  - id: OOB-KA-FEEDBACKEDIT-001
+    title: Update a knowledge article from feedback
+    entity: knowledge article
+    app: Copilot Service workspace
+    preconditions:
+      - A knowledge article is open on its main form in Copilot Service workspace.
+    triggers:
+      - '(?i)^\s*update (a |the )?knowledge article (from|based on) (the )?feedback\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the knowledge article, select Save.
+        expected: The Save command should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/feedback-sla
+        title: Manage feedback for knowledge articles
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says reviewer suggestions appear as notes in the Timeline and names no fields to edit.
+      - Learn does not describe the screen after Save.
+      - Assigning the article back to a reviewer is OOB-KA-ASSIGN-001.
+      - Applies to Dynamics 365 Customer Service and Dynamics 365 Contact Center standalone only.
+
+  - id: OOB-KA-ASSIGN-001
+    title: Assign a knowledge article to a user or team
+    entity: knowledge article
+    app: Copilot Service workspace
+    preconditions:
+      - A knowledge article is open on its main form.
+    triggers:
+      - '(?i)^\s*assign (a |the )?knowledge article( to (a |an )?(user|team|reviewer))?\b'
+    required_fields: []
+    steps:
+      - action: On the knowledge article command bar, select Assign.
+        expected: A choice of user or team should be displayed.
+        fixed: true
+      - action: Select the user or team named in Test Data.
+        expected: The selected user or team should be chosen.
+        fixed: false
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/feedback-sla
+        title: Manage feedback for knowledge articles
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says select Assign and then select a user or a team, and it does not print the dialog fields.
+      - Learn does not describe the screen after the user or team is selected.
+      - Applies to Dynamics 365 Customer Service and Dynamics 365 Contact Center standalone only.
+
+  - id: OOB-KA-TEMPLATE-001
+    title: Create a knowledge article template
+    entity: knowledge article
+    app: Copilot Service admin center
+    preconditions:
+      - The Knowledge page is open on the Article Templates section in Copilot Service admin center.
+    triggers:
+      - '(?i)^\s*create (a |the )?knowledge article template\b'
+    required_fields: []
+    steps:
+      - action: Select Manage.
+        expected: The Manage command should be accepted.
+        fixed: true
+      - action: On the article templates list, select New.
+        expected: The Choose Language dialog box should be displayed.
+        fixed: true
+      - action: In the Choose Language dialog box, select the language named in Test Data.
+        expected: The language should be selected.
+        fixed: false
+      - action: In the Choose Language dialog box, select OK.
+        expected: The New Knowledge Article Template page should be displayed.
+        fixed: true
+      - action: Enter {fields} on the New Knowledge Article Template page using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the New Knowledge Article Template page, select Save.
+        expected: A template should be created and available for knowledge authors.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/create-templates-knowledge-article
+        title: Create templates for knowledge articles
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the knowledge manager needs privileges to create, edit, or delete templates.
+      - Learn does not describe the screen after Manage.
+      - Learn's language example is English - United States and is not a required value.
+      - Learn says to enter the required fields and names Name, Owner, Title, Keywords, Subject, and Content, without marking which of them are required.
+      - Learn says Owner shows your name by default.
+      - Learn says templates can also be edited or deleted from Service Management and does not print those steps.
+      - The Settings, Advanced Settings, Customizations path that adds a form library is admin configuration and is not a step here.
+      - Applies to Dynamics 365 Customer Service and Dynamics 365 Contact Center standalone only.
+
+  - id: OOB-KA-SEARCHCSH-001
+    title: Search the knowledge base in Customer Service Hub
+    entity: knowledge article
+    app: Customer Service Hub
+    preconditions:
+      - The Knowledge Search page is open in Customer Service Hub.
+    triggers:
+      - '(?i)^\s*search (the )?knowledge (base|articles?) in customer service hub\b'
+      - '(?i)^\s*run (a )?knowledge search in customer service hub\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: Matching words should be highlighted in yellow when the keyword matches knowledge base content.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/search-knowledge-articles-csh
+        title: Search knowledge articles
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn's first step is under Knowledge, select Knowledge Search, which is sitemap navigation and is not a step here.
+      - Learn calls the control the search box, and the entry step omits that word.
+      - crm-sitemap-map records the Knowledge Search controls as Search knowledge articles, Filter applied, and Sort search results by.
+      - Learn says a full-text search of Title, Content, Keywords, Description, and Article Public Number is used when Dataverse search is off.
+      - Suggest-as-you-type, external sources, and recently accessed articles are described without a separate click sequence.
+      - Applies to Dynamics 365 Customer Service and Dynamics 365 Contact Center standalone only.
+
+  - id: OOB-KA-SEARCHCASE-001
+    title: Search related knowledge articles for a case in Customer Service Hub
+    entity: knowledge article
+    app: Customer Service Hub
+    preconditions:
+      - A case or conversation is open in Customer Service Hub.
+    triggers:
+      - '(?i)^\s*search related knowledge articles? (for|on|from) (a |the )?(case|conversation) in customer service hub\b'
+      - '(?i)^\s*search related knowledge articles? (for|on|from) (a |the )?(case|conversation) in (the )?reference pane\b'
+    required_fields: []
+    steps:
+      - action: In the reference pane to the right of the timeline, select the Knowledge search (book) icon.
+        expected: The case title should be used as the search term and results should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The results should use the keywords that were entered.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/search-knowledge-articles-csh
+        title: Search knowledge articles
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the case title is the default search term and that your own keywords are optional.
+      - Learn calls the keyword control the search box, and the entry step omits that word.
+      - crm-sitemap-map records a Knowledge area on the case form and does not record a Knowledge search book icon in a reference pane.
+      - Learn says to select the pop-out option in the Knowledge Search reference pane and does not print a button label.
+      - Applies to Dynamics 365 Customer Service and Dynamics 365 Contact Center standalone only.
+
+  - id: OOB-KA-SEARCHCSW-001
+    title: Search related knowledge articles for a case in Copilot Service workspace
+    entity: knowledge article
+    app: Copilot Service workspace
+    preconditions:
+      - A case or conversation is open in Copilot Service workspace.
+    triggers:
+      - '(?i)^\s*search related knowledge articles? (for|on|from) (a |the )?(case|conversation) in copilot service( workspace)?\b'
+      - '(?i)^\s*search related knowledge articles? (for|on|from) (a |the )?(case|conversation) in (the )?app side pane\b'
+    required_fields: []
+    steps:
+      - action: In the app side pane, select the Knowledge search (book) icon.
+        expected: Up to 10 results should be displayed, using the case title as the search term.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The results should use the keywords that were entered.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/search-knowledge-articles-csh
+        title: Search knowledge articles
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says a successful search displays up to 10 results by default and that the case title is the default term.
+      - Learn calls the keyword control the search box, and the entry step omits that word.
+      - Learn says select Show more to view more results from an integrated provider, and the provider name appears on the card.
+      - Learn says More options includes Email Content and Send URL, while the email article page names an ellipsis with Email URL.
+      - Send URL pastes the link in the conversation window, and Email URL opens an email form.
+      - Applies to Dynamics 365 Customer Service and Dynamics 365 Contact Center standalone only.
+
+  - id: OOB-KA-SMARTASSIST-001
+    title: View suggested knowledge articles in Smart assist
+    entity: knowledge article
+    app: Copilot Service workspace
+    preconditions:
+      - A conversation is open in Copilot Service workspace.
+    triggers:
+      - '(?i)^\s*(view|open) smart assist knowledge (article )?suggestions\b'
+      - '(?i)^\s*view suggested knowledge articles? (during|for) (a |the )?conversation\b'
+    required_fields: []
+    steps:
+      - action: In the app side pane, select the Smart assist (light bulb) icon.
+        expected: Suggestions of knowledge articles related to the conversation should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/search-knowledge-articles-csh
+        title: Search knowledge articles
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Smart assist suggests articles in real time from the ongoing conversation.
+      - Applies to Dynamics 365 Customer Service and Dynamics 365 Contact Center standalone only.
+
+  - id: OOB-KA-FAVORITE-001
+    title: Mark a knowledge article as a favorite
+    entity: knowledge article
+    app: Customer Service Hub
+    preconditions:
+      - Knowledge article search results are displayed.
+    triggers:
+      - '(?i)^\s*(mark|add) (a |the )?knowledge article as (a )?favorite\b'
+      - '(?i)^\s*(remove|clear) (a |the )?favorite (from )?(a |the )?knowledge article\b'
+    required_fields: []
+    steps:
+      - action: Select an article from the list of search results.
+        expected: The article should be selected in the search results.
+        fixed: true
+      - action: Select the Favorite (heart) icon.
+        expected: The article should be added to favorites, or removed when it is already a favorite.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/search-knowledge-articles-csh
+        title: Search knowledge articles
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says up to 50 articles can be marked as favorites.
+      - Learn says the My favorites tab shows them, most recently marked first, in the language in which they were marked.
+      - A new major or minor version replaces the earlier favorite, and a deleted article leaves the list.
+      - In Copilot Service workspace a favorite opens on an application tab, and in Customer Service Hub it opens in a new browser window.
+      - Applies to Dynamics 365 Customer Service and Dynamics 365 Contact Center standalone only.
+
+  - id: OOB-KA-FAVORITELIST-001
+    title: Open the My favorites tab for knowledge articles
+    entity: knowledge article
+    app: Customer Service Hub
+    preconditions:
+      - A knowledge search control is open.
+    triggers:
+      - '(?i)^\s*(view|open) (my )?favorite knowledge articles\b'
+      - '(?i)^\s*open (the )?my favorites tab for knowledge articles\b'
+    required_fields: []
+    steps:
+      - action: On the knowledge search control, select the My favorites tab.
+        expected: Favorite articles should be displayed, with the most recently marked article first.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/search-knowledge-articles-csh
+        title: Search knowledge articles
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the My favorites tab is available in the app side pane, the standalone search control, the form-embedded control, and the reference pane.
+      - Applies to Dynamics 365 Customer Service and Dynamics 365 Contact Center standalone only.
+
+  - id: OOB-KA-COPYLINK-001
+    title: Copy a knowledge article link from the search control
+    entity: knowledge article
+    app: Customer Service Hub
+    preconditions:
+      - A knowledge article is open inline in the Customer Service Hub search control.
+      - The article is published on an external portal.
+    triggers:
+      - '(?i)^\s*copy (the |a )?knowledge article link\b'
+    required_fields: []
+    steps:
+      - action: On the inline knowledge article, select the Copy Link icon.
+        expected: The external URL of the article should be copied.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/search-knowledge-articles-csh
+        title: Search knowledge articles
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Copy Link and email are available only when the article is published on an external portal.
+      - Learn also says Select Copy URL on an application tab, and the email article page says Copy URL on the ellipsis.
+      - Copy URL from the ellipsis is OOB-KA-COPYURL-001.
+      - Applies to Dynamics 365 Customer Service and Dynamics 365 Contact Center standalone only.
+
+  - id: OOB-KA-EMAIL-001
+    title: Email a knowledge article with the Email button
+    entity: knowledge article
+    app: Customer Service Hub
+    preconditions:
+      - A published or expired knowledge article is shown for a case.
+    triggers:
+      - '(?i)^\s*email (a |the )?knowledge article(?!\s+(url|content)\b)'
+      - '(?i)^\s*send (a |the )?knowledge article (by|in|via) email\b'
+    required_fields: []
+    steps:
+      - action: Select the Email button.
+        expected: The article should be linked to the current case, and an email form should open with the article link and the article content in the body.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the email command bar, select Send.
+        expected: The Send command should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/email-articles
+        title: Email knowledge articles in Dynamics 365 Customer Service
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says these actions are available only for published or expired articles.
+      - Learn says the fields are populated from the case and customer details and names no extra fields.
+      - Learn does not describe the screen after Send.
+      - Learn does not name the app on this page.
+      - Applies to Dynamics 365 Customer Service and Dynamics 365 Contact Center standalone only.
+
+  - id: OOB-KA-EMAILURL-001
+    title: Email a knowledge article URL
+    entity: knowledge article
+    app: Customer Service Hub
+    preconditions:
+      - A published or expired knowledge article is listed.
+    triggers:
+      - '(?i)^\s*(email|send) (a |the )?knowledge article url\b'
+    required_fields: []
+    steps:
+      - action: Next to the knowledge article, select the ellipsis.
+        expected: Copy URL, Email URL, and Email Content should be displayed.
+        fixed: true
+      - action: Select Email URL.
+        expected: The new email form should open with the link to the article.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/email-articles
+        title: Email knowledge articles in Dynamics 365 Customer Service
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says ellipsis and does not print a text label for that icon.
+      - The search page says More options and Send URL, which pastes the link in the conversation window, while this page says Email URL opens an email form.
+      - Learn does not say to select Send after Email URL.
+      - Applies to Dynamics 365 Customer Service and Dynamics 365 Contact Center standalone only.
+
+  - id: OOB-KA-EMAILBODY-001
+    title: Email knowledge article content
+    entity: knowledge article
+    app: Customer Service Hub
+    preconditions:
+      - A published or expired knowledge article is listed.
+    triggers:
+      - '(?i)^\s*email (a |the )?knowledge article content\b'
+      - '(?i)^\s*send (a |the )?knowledge article content\b'
+    required_fields: []
+    steps:
+      - action: Next to the knowledge article, select the ellipsis.
+        expected: Copy URL, Email URL, and Email Content should be displayed.
+        fixed: true
+      - action: Select Email Content.
+        expected: The article content should be populated in the mail body.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/email-articles
+        title: Email knowledge articles in Dynamics 365 Customer Service
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the ellipsis has no text label printed, and the fields are populated from the case and customer details.
+      - Learn does not say to select Send after Email Content.
+      - The search page also names Email Content under More options.
+      - Applies to Dynamics 365 Customer Service and Dynamics 365 Contact Center standalone only.
+
+  - id: OOB-KA-COPYURL-001
+    title: Copy a knowledge article URL from the ellipsis
+    entity: knowledge article
+    app: Customer Service Hub
+    preconditions:
+      - A published or expired knowledge article is listed.
+    triggers:
+      - '(?i)^\s*copy (the |a )?knowledge article url\b'
+    required_fields: []
+    steps:
+      - action: Next to the knowledge article, select the ellipsis.
+        expected: Copy URL, Email URL, and Email Content should be displayed.
+        fixed: true
+      - action: Select Copy URL.
+        expected: The knowledge article link should be copied.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/email-articles
+        title: Email knowledge articles in Dynamics 365 Customer Service
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says you can copy the URL to share the article link and does not describe a confirmation.
+      - The ellipsis has no printed text label.
+      - The inline Copy Link icon is OOB-KA-COPYLINK-001.
+      - Applies to Dynamics 365 Customer Service and Dynamics 365 Contact Center standalone only.
+
+  - id: OOB-KA-LINKSUBGRID-001
+    title: Add an existing knowledge article from the subgrid
+    entity: knowledge article
+    app: Customer Service Hub
+    preconditions:
+      - A record is open on the Summary tab and shows a Linked Knowledge Articles subgrid.
+    triggers:
+      - '(?i)^\s*add (an? |the )?existing knowledge article\b'
+      - '(?i)^\s*link (an? |the )?existing knowledge article (from|in) (the )?subgrid\b'
+    required_fields: []
+    steps:
+      - action: On the Summary tab, scroll to the Linked Knowledge Articles subgrid.
+        expected: The Linked Knowledge Articles subgrid should be displayed.
+        fixed: true
+      - action: Select More commands.
+        expected: The command menu should be displayed.
+        fixed: true
+      - action: Select Add Existing Knowledge Article.
+        expected: A way to choose a knowledge article should be displayed.
+        fixed: true
+      - action: Enter {fields} for the knowledge article to link using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Link.
+        expected: The article should be chosen for linking.
+        fixed: true
+      - action: After Link, select Done.
+        expected: The article should appear in the Linked Knowledge Articles subgrid.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/link-articles
+        title: Link and unlink knowledge articles in Dynamics 365 Customer Service
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn uses an account as the example and says the subgrid exists only when an administrator added it.
+      - Learn says the subgrid name can vary.
+      - Learn prints More commands with a vertical ellipsis and says to search for the article, and it does not print the box label.
+      - The entry step omits the word search.
+      - Linking from the search result icon is OOB-KA-LINKICON-001.
+
+  - id: OOB-KA-LINKICON-001
+    title: Link or unlink a knowledge article on the search result
+    entity: knowledge article
+    app: Customer Service Hub
+    preconditions:
+      - Knowledge search results are displayed for a case or conversation.
+    triggers:
+      - '(?i)^\s*link (a |the )?knowledge article to (a |the )?(case|conversation|record)\b'
+      - '(?i)^\s*unlink (a |the )?knowledge article from (a |the )?(case|conversation|record)\b'
+    required_fields: []
+    steps:
+      - action: On the knowledge article result, select the link icon.
+        expected: The link icon should change and Linked to Case should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/link-articles
+        title: Link and unlink knowledge articles in Dynamics 365 Customer Service
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print a text label for the link icon.
+      - The search page describes the same control as link or unlink and does not print a text label.
+      - Learn says articles are not linked to the case by default.
+
+  - id: OOB-KA-LINKEDIT-001
+    title: Open a linked knowledge article from the subgrid
+    entity: knowledge article
+    app: Customer Service Hub
+    preconditions:
+      - A Linked Knowledge Articles subgrid is displayed.
+    triggers:
+      - '(?i)^\s*(edit|open) (a |the )?linked knowledge article\b'
+    required_fields: []
+    steps:
+      - action: In the linked articles list, double-click the knowledge article named in Test Data.
+        expected: The knowledge article should open for editing.
+        fixed: false
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/link-articles
+        title: Link and unlink knowledge articles in Dynamics 365 Customer Service
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says you can edit a knowledge article by double-clicking it and does not describe the form that opens.
+
+  - id: OOB-KA-FILTER-001
+    title: Filter knowledge articles
+    entity: knowledge article
+    app: Customer Service Hub
+    preconditions:
+      - Knowledge article search results are displayed.
+    triggers:
+      - '(?i)^\s*filter knowledge articles?( by (status|visibility|language|modified on))?\b'
+    required_fields: []
+    steps:
+      - action: On the knowledge search results, select the filter icon.
+        expected: The Filter by menu should be displayed.
+        fixed: true
+      - action: Select the filter value named in Test Data.
+        expected: The articles should be limited to that filter value.
+        fixed: false
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/filter-articles
+        title: Filter knowledge articles
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print a text label for the filter icon.
+      - Status values are Draft, Approved, Published, and Scheduled.
+      - Visibility values are Internal, External, and All.
+      - Modified On values are Last 7 days, Last 30 days, Last 6 months, Last year, and All.
+      - Language lists only languages that have articles.
+      - crm-sitemap-map records Filter applied, Select to open or close filter pane, on Knowledge Search.
+      - Applies to Dynamics 365 Customer Service and Dynamics 365 Contact Center standalone only.
+
+  - id: OOB-KA-FILTERPRESET-001
+    title: Preselect a knowledge article filter
+    entity: knowledge article
+    app: Customer Service Hub
+    preconditions:
+      - The Knowledge Personalization page is open.
+    triggers:
+      - '(?i)^\s*preselect (a |the )?knowledge article filters?\b'
+      - '(?i)^\s*personalize (the )?knowledge article filters?\b'
+    required_fields: []
+    steps:
+      - action: On the knowledge article filter, select the ellipsis in the top-right corner.
+        expected: Preselects should be available.
+        fixed: true
+      - action: Select Preselects.
+        expected: The preset next to the filter should be displayed.
+        fixed: true
+      - action: Toggle the preset next to the filter to the right.
+        expected: Preselected should appear next to the filter name.
+        fixed: true
+      - action: Select Done.
+        expected: The selection should be ready to save.
+        fixed: true
+      - action: On the Knowledge Personalization page, select Save.
+        expected: The Save command should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/filter-articles
+        title: Filter knowledge articles
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says representative application and Service, Knowledge, Knowledge Personalization, which is sitemap navigation and is not a step here.
+      - Learn does not print a text label for the ellipsis or describe the screen after Save.
+      - Only filters an administrator configured are visible, and the choice also applies to the form-based knowledge control and the standalone knowledge base search page.
+      - Applies to Dynamics 365 Customer Service and Dynamics 365 Contact Center standalone only.
+
+  - id: OOB-KA-FILTEROFF-001
+    title: Deactivate a knowledge article filter
+    entity: knowledge article
+    app: Customer Service Hub
+    preconditions:
+      - The Knowledge Personalization page is open.
+    triggers:
+      - '(?i)^\s*deactivate (a |the )?knowledge article filter\b'
+    required_fields: []
+    steps:
+      - action: On the knowledge article filter, select the ellipsis in the top-right corner.
+        expected: Deactivate should be available.
+        fixed: true
+      - action: Select Deactivate.
+        expected: Deactivate should be selected.
+        fixed: true
+      - action: Select Done.
+        expected: The selection should be ready to save.
+        fixed: true
+      - action: On the Knowledge Personalization page, select Save.
+        expected: The filter should appear as deactivated.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/filter-articles
+        title: Filter knowledge articles
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says a deactivated filter appears as deactivated and keeps its configuration if it is activated again.
+      - If an administrator deactivates a filter, it disappears without notice.
+      - If every filter is disabled, Learn shows the message that no filters have been configured and to contact the administrator.
+      - Applies to Dynamics 365 Customer Service and Dynamics 365 Contact Center standalone only.
+
+  - id: OOB-KA-FILTERON-001
+    title: Activate a knowledge article filter
+    entity: knowledge article
+    app: Customer Service Hub
+    preconditions:
+      - The Knowledge Personalization page is open.
+    triggers:
+      - '(?i)^\s*activate (a |the )?knowledge article filter\b'
+    required_fields: []
+    steps:
+      - action: On the knowledge article filter, select the ellipsis in the top-right corner.
+        expected: Activate should be available.
+        fixed: true
+      - action: Select Activate.
+        expected: The previous filter configuration should be reinstated.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/filter-articles
+        title: Filter knowledge articles
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says select Activate and that all previous configurations are reinstated, and it does not repeat Done and Save for this path.
+      - Applies to Dynamics 365 Customer Service and Dynamics 365 Contact Center standalone only.
+
+  - id: OOB-KA-SORT-001
+    title: Sort knowledge search results
+    entity: knowledge article
+    app: Customer Service Hub
+    preconditions:
+      - Knowledge article search results are displayed.
+    triggers:
+      - '(?i)^\s*sort knowledge articles? by (relevance|views|modified date|last modified)\b'
+      - '(?i)^\s*sort (the )?knowledge search results\b'
+    required_fields: []
+    steps:
+      - action: On the knowledge search results, select the up-arrow icon.
+        expected: The sorting options should be displayed.
+        fixed: true
+      - action: Select the sort option named in Test Data.
+        expected: The articles should be sorted by that option.
+        fixed: false
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/filter-articles
+        title: Filter knowledge articles
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print a text label for the up-arrow icon.
+      - The options are Relevance, Number of views, Last modified date (newest first), and Last modified date (oldest first).
+      - crm-sitemap-map records Sort search results by on Knowledge Search.
+      - Applies to Dynamics 365 Customer Service and Dynamics 365 Contact Center standalone only.
+
+  - id: OOB-KA-AUTOFILTER-001
+    title: Turn off automatic knowledge article filtering
+    entity: knowledge article
+    app: Customer Service Hub
+    preconditions:
+      - Auto-filtered knowledge article results are displayed for a case.
+    triggers:
+      - '(?i)^\s*(turn off|disable|deselect) auto-filter(ed)? knowledge (article )?results\b'
+      - '(?i)^\s*turn off automatic filtering (of|for) knowledge articles\b'
+    required_fields: []
+    steps:
+      - action: Deselect Auto-filter results.
+        expected: Articles from the entire knowledge base should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/filter-articles
+        title: Filter knowledge articles
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also writes Auto filter results for the same checkbox.
+      - The option is only on single session, and an administrator must enable Users can turn off automatic filtering.
+      - The search that shows the results is OOB-KA-SEARCHCASE-001 or OOB-KA-SEARCHCSW-001.
+      - Applies to Dynamics 365 Customer Service and Dynamics 365 Contact Center standalone only.
+
+  - id: OOB-KA-RATE-001
+    title: Rate a knowledge article and submit feedback
+    entity: knowledge article
+    app: Copilot Service workspace
+    preconditions:
+      - A knowledge article is open from the Knowledge Search tab or on the preview pane in Copilot Service workspace.
+    triggers:
+      - '(?i)^\s*rate (a |the )?knowledge article\b'
+      - '(?i)^\s*submit (a )?(rating|feedback) (for|on) (a |the )?knowledge article\b'
+    required_fields: []
+    steps:
+      - action: On the knowledge article preview, select Thumbs up or Thumbs down.
+        expected: Thumbs down should show a Comments box.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/submit-feedback
+        title: Submit ratings and feedback for knowledge articles
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Comments box appears after Thumbs down, so the entry step applies to that path.
+      - The number beside Thumbs up is an average from 0 to 1, not a count of likes, and rating and view counts are rollup fields that are not updated instantly.
+      - Representatives can create, view, or edit only their own feedback unless an administrator allows more, and customer service managers or knowledge managers can view all representative feedback.
+      - Sitemap navigation to Knowledge Search is not a step here.
+      - Applies to Dynamics 365 Customer Service and Dynamics 365 Contact Center standalone only.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/dup-workflows-ka
+    reason: The page configures a workflow under Settings, Advanced Settings, Processes, which is admin configuration and not a Customer Service user click sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/dashboards-ka
+    reason: The page describes analytics tabs and dashboards and does not give a numbered click sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/knowledge-base-search-methods
+    reason: The page describes portal search methods and has no click sequence, and the numbered steps are Portal Management site settings, which are admin configuration.

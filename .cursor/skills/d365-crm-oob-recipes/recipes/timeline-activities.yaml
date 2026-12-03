@@ -1,0 +1,236 @@
+area: timeline-activities
+recipes:
+  - id: OOB-TIMELINE-OPEN-001
+    title: Open the Timeline on the opportunity form
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The opportunity record is open on its main form.
+    triggers:
+      - '(?i)^\s*open the (opportunity )?timeline\b'
+      - '(?i)^\s*(open|view|show) the timeline on the notes pane\b'
+      - '(?i)^\s*(open|view|go to) the (opportunity )?notes pane\b'
+    required_fields: []
+    steps:
+      - action: Scroll to the Timeline section on the opportunity form.
+        expected: The Timeline section should be displayed with its activity list.
+        fixed: true
+      - action: Locate the Create a timeline record icon at the top of the Timeline.
+        expected: The icon should be visible beside the other Timeline icons.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/timeline-activities
+        title: Track activities in timeline
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/en-us/power-apps/user/add-activities
+        title: Timeline Overview for Users - Power Apps
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn states "Open a record to view the timeline control" but does not describe where on the form it sits, so the scroll and locate steps are derived.
+      - Learn does not use the term "Notes pane"; it names the Timeline control, which can show a Note field under its Search bar.
+      - Learn lists the timeline icons as Create a timeline record, Filter, Work with row, More commands, Search row and Add attachments, and says they show only when the administrator enables them.
+
+  - id: OOB-TIMELINE-CALL-001
+    title: Create a phone call on the opportunity timeline
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The opportunity record is open on its main form.
+      - The Timeline is shown on the form.
+    triggers:
+      - '(?i)^\s*create (a|an) (opportunity )?(phone )?call\b'
+      - '(?i)^\s*(log|add) (a|an) (opportunity )?(phone )?call\b'
+    required_fields: []
+    steps:
+      - action: Select the + (Create a timeline record) icon at the top of the Timeline.
+        expected: A menu listing the types of timeline record should be displayed.
+        fixed: true
+      - action: Select Phone Call from the list of timeline record types.
+        expected: A form for the new phone call should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save and Close on the phone call form.
+        expected: The form should close and the new phone call should appear on the Timeline.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/manage-activities
+        title: Track and manage activities
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/en-us/power-apps/user/add-activities
+        title: Timeline Overview for Users - Power Apps
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn calls the item "Phone Call"; the story says "call".
+      - Learn names the icon "Create a timeline record" and, for notes, "+". It does not list the menu items for the desktop Sales Hub timeline, and Phone Call appears only among the activity types and in Activities commands.
+      - Learn does not state the fields or required fields of a phone call from the Timeline, so required_fields is empty.
+      - Learn prints Save and Close for the Quick Create pane opened from Related > Activities, not for the Timeline; the save step is derived.
+      - Learn says the Create a timeline record menu shows only the types the administrator enabled.
+
+  - id: OOB-TIMELINE-EMAIL-001
+    title: Create an email on the opportunity timeline
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The opportunity record is open on its main form.
+      - The Timeline is shown on the form.
+    triggers:
+      - '(?i)^\s*create (a|an) (opportunity )?email\b'
+      - '(?i)^\s*(draft|add) (a|an) (opportunity )?email\b'
+    required_fields: []
+    steps:
+      - action: Select the + (Create a timeline record) icon at the top of the Timeline.
+        expected: A menu listing the types of timeline record should be displayed.
+        fixed: true
+      - action: Select Email from the list of timeline record types.
+        expected: A form for the new email should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save on the email form.
+        expected: The email should be saved and the new email should appear on the Timeline.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/power-apps/user/add-activities
+        title: Timeline Overview for Users - Power Apps
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/use-sales-hub-on-dynamics-365-mobile
+        title: Use Dynamics 365 for phones and Dynamics 365 for tablets apps
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the Create a timeline record feature can "send emails"; the menu label is not printed, so Email is taken from the activity type name.
+      - Learn does not state the email fields or required fields, so required_fields is empty.
+      - The Save label comes from the mobile article ("tap Save at the top-right"); the desktop label is not stated.
+      - Sending is a separate action (Send on the command bar in the mobile article) and is not part of this recipe because the story says create.
+      - Learn says a saved draft email shows only Open Row and Delete on the timeline.
+
+  - id: OOB-TIMELINE-APPOINTMENT-001
+    title: Create an appointment on the opportunity timeline
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The opportunity record is open on its main form.
+      - The Timeline is shown on the form.
+    triggers:
+      - '(?i)^\s*create (a|an) (opportunity )?(meeting|appointment)\b'
+      - '(?i)^\s*(schedule|add) (a|an) (opportunity )?(meeting|appointment)\b'
+    required_fields: []
+    steps:
+      - action: Select the + (Create a timeline record) icon at the top of the Timeline.
+        expected: A menu listing the types of timeline record should be displayed.
+        fixed: true
+      - action: Select Appointment from the list of timeline record types.
+        expected: The Quick Create Appointment form should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save and Close on the Quick Create Appointment form.
+        expected: The form should close and the new appointment should appear on the Timeline.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/use-sales-hub-on-dynamics-365-mobile
+        title: Use Dynamics 365 for phones and Dynamics 365 for tablets apps
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/manage-activities
+        title: Track and manage activities
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn calls the item "Appointment"; the story says "meeting". Learn itself uses "meeting" only in prose.
+      - The mobile article states Timeline > Create a timeline record > Appointment, opening the "Quick Create - Appointment" form; the desktop path is assumed to match.
+      - The mobile article says only "save the appointment"; Save and Close is the label Learn prints for Quick Create elsewhere, so the save step is derived.
+      - Learn does not state the appointment fields or required fields, so required_fields is empty.
+
+  - id: OOB-TIMELINE-TASK-001
+    title: Create a task on the opportunity timeline
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The opportunity record is open on its main form.
+      - The Timeline is shown on the form.
+    triggers:
+      - '(?i)^\s*create (a|an) (opportunity )?task\b'
+      - '(?i)^\s*add (a|an) (opportunity )?task\b'
+    required_fields: []
+    steps:
+      - action: Select the + (Create a timeline record) icon at the top of the Timeline.
+        expected: A menu listing the types of timeline record should be displayed.
+        fixed: true
+      - action: Select Task from the list of timeline record types.
+        expected: A form for the new task should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save and Close on the task form.
+        expected: The form should close and the new task should appear on the Timeline.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/power-apps/user/add-activities
+        title: Timeline Overview for Users - Power Apps
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/manage-activities
+        title: Track and manage activities
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the Create a timeline record feature can create tasks; the menu label Task is taken from the activity type name.
+      - Learn does not state the task fields or required fields, so required_fields is empty.
+      - Save and Close is printed by Learn for the Quick Create pane and for activities created from the site map; its use from the Timeline is derived.
+      - The story phrase "from the activity commands" refers to the Activities command bar (Email, Phone Call, Task in Learn); Learn does not describe an opportunity-level activity command bar, so that path is not covered here.
+
+  - id: OOB-TIMELINE-NOTE-001
+    title: Create a note on the opportunity timeline
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The opportunity record is open on its main form.
+      - The Timeline is shown on the form.
+    triggers:
+      - '(?i)^\s*(add|create) (a|an) (opportunity )?note\b'
+      - '(?i)^\s*(add|create) (a|an) note on the timeline\b'
+    required_fields: []
+    steps:
+      - action: Select the + (Create a timeline record) icon at the top of the Timeline.
+        expected: A menu listing the types of timeline record should be displayed.
+        fixed: true
+      - action: Select Note from the list of timeline record types.
+        expected: A note box with a title field and a message body should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Add note below the note box.
+        expected: The note should be saved and shown on the Timeline.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/manage-activities
+        title: Track and manage activities
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/en-us/power-apps/user/add-activities
+        title: Timeline Overview for Users - Power Apps
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - manage-activities states "In the Timeline pane, select + and then select Note" and prints the Add note button; the note title and message body come from the Power Apps timeline page.
+      - The Power Apps timeline page also contains the line "The Notes feature isn't available from the timeline" while describing notes on the timeline; Learn is inconsistent, so a tenant capture should confirm.
+      - The Power Apps page says the Note field can appear under the Search bar on the timeline when enabled by the administrator, so the + menu may be unnecessary in some tenants.
+      - Learn does not state required fields for a note, so required_fields is empty.
+      - Learn says Ctrl+S also saves a note and shows "Save successful"; not used as a step.

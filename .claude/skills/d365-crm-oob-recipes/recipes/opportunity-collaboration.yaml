@@ -1,0 +1,246 @@
+area: opportunity-collaboration
+recipes:
+  - id: OOB-OPP-STAKEHOLDER-ADD-001
+    title: Add a contact as a stakeholder on the opportunity
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The opportunity record is open on its main form in Sales Hub.
+      - The opportunity uses the out-of-box Stakeholders view, because Learn says New Connection is supported only for the out-of-box Stakeholders and Sales Team views.
+    triggers:
+      - '(?i)^add (the |all )?(first |second |each )?contacts?\b.*\b(to|on) (the |that |this )?(open )?opportunity\b'
+      - '(?i)^add (the |all )?(first |second )?contacts? named in test data\b'
+      - '(?i)^add (a |the )?stakeholders?\b.*\bopportunity\b'
+    required_fields: []
+    steps:
+      - action: Select the Summary tab on the opportunity form.
+        expected: The Summary tab sections, including Stakeholders, should be displayed.
+        fixed: true
+      - action: Go to the Stakeholders section.
+        expected: The Stakeholders section with its list of connections should be displayed.
+        fixed: true
+      - action: Select More commands for Connection in the Stakeholders section.
+        expected: A menu of commands should be displayed.
+        fixed: true
+      - action: Select New Connection.
+        expected: The Lookup Records pane should open.
+        fixed: true
+      - action: Select the Contact named in Test Data in the Lookup Records pane.
+        expected: The chosen contact should be highlighted in the pane.
+        fixed: false
+        fields_from: story
+      - action: Select Add.
+        expected: The pane should close and the contact should be listed in the Stakeholders section.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/add-stakeholder
+        title: Add stakeholders, sales team, and competitors for the opportunity
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says a person already selected in the opportunity Contact field is added to the Stakeholders section automatically.
+      - Learn says to browse and select a Contact in the Lookup Records pane; it prints no search box label, so none is named.
+      - Learn says if custom views are used the New Connection button does not appear, and the Connect button on the Connection Associated view is used instead. That path is not expanded here.
+      - The story says "contact"; Learn says "stakeholder" and prints the control as Stakeholders section.
+      - Learn is silent on required fields for the connection.
+
+  - id: OOB-OPP-STAKEHOLDER-ROLE-001
+    title: Set the role of a stakeholder on the opportunity
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The opportunity record is open on its main form in Sales Hub.
+      - The contact is already listed in the Stakeholders section.
+    triggers:
+      - '(?i)^set (a |the )?deal-specific role\b'
+      - '(?i)^enter (the |a )?deal-specific role\b'
+      - '(?i)^(set|enter|change|update) (the |a )?(contact|stakeholder)(''s)? role\b'
+    required_fields: []
+    steps:
+      - action: Select the Summary tab on the opportunity form.
+        expected: The Summary tab sections, including Stakeholders, should be displayed.
+        fixed: true
+      - action: Select the stakeholder record for the contact named in Test Data in the Stakeholders section.
+        expected: The stakeholder record should be selected.
+        fixed: false
+        fields_from: story
+      - action: Select Edit.
+        expected: The connection record should open for editing.
+        fixed: true
+      - action: Remove Stakeholder from the As this role field.
+        expected: The As this role field should no longer show Stakeholder.
+        fixed: true
+      - action: Select the role named in Test Data in the As this role field.
+        expected: The selected role should appear in the As this role field.
+        fixed: false
+        fields_from: story
+      - action: Go back to the opportunity.
+        expected: The opportunity form should be displayed.
+        fixed: true
+      - action: Read the role shown for the contact in the Stakeholders section.
+        expected: The contact should be listed with the updated role.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/add-stakeholder
+        title: Add stakeholders, sales team, and competitors for the opportunity
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not use the term "deal-specific role". The closest documented mechanism is the connection role in the As this role field, changed from Stakeholder to another role such as Decision Maker.
+      - Learn names the roles champion, decision maker, end user, economic buyer, influencer, and technical buyer. It does not print a full list of role options or say which are available in the tenant.
+      - Learn does not mention a Save step after Edit. The author must not add one without a Playwright capture.
+      - Learn says to verify on return to the opportunity that the role is updated; it does not print the label of the column that shows the role.
+      - Per Learn the out-of-box Stakeholders subgrid shows only connections whose role category is Stakeholder (Learn troubleshooting article, not fetched here); whether a changed role still appears in that subgrid is not settled.
+
+  - id: OOB-OPP-STAKEHOLDER-READ-001
+    title: Read the contacts and roles listed on the opportunity
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The opportunity record is open on its main form in Sales Hub.
+    triggers:
+      - '(?i)^read (the )?(contacts?|stakeholders?)\b.*\b(on|for) (the |that |this )?(open )?opportunity\b'
+      - '(?i)^(view|review|check|verify) (the )?(contacts?|stakeholders?) and (their )?roles?\b'
+    required_fields: []
+    steps:
+      - action: Select the Summary tab on the opportunity form.
+        expected: The Summary tab sections, including Stakeholders, should be displayed.
+        fixed: true
+      - action: Read the contacts and roles listed in the Stakeholders section.
+        expected: Each stakeholder should be listed with its role.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/add-stakeholder
+        title: Add stakeholders, sales team, and competitors for the opportunity
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn describes the Stakeholders section and says to verify the role there after an update, but prints no column labels. No column is named.
+      - Learn does not say how many rows or which roles appear.
+
+  - id: OOB-OPP-TEAMS-CHAT-001
+    title: Start a connected Teams chat from the opportunity
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The opportunity record is open on its main form in Sales Hub.
+      - Learn says the administrator must have enabled Teams chat in Dynamics 365, and browser settings must allow pop-ups for the Dynamics website. Whether this holds in the HeartStream tenant is not known.
+    triggers:
+      - '(?i)^(on the opportunity, )?(click|select|open|start) (the )?chat in teams\b'
+      - '(?i)^start (a |the )?(connected )?teams chat\b'
+    required_fields: [Participants]
+    steps:
+      - action: Select the Teams chats and channels integration icon at the upper right of the page.
+        expected: The Teams chats pane should open.
+        fixed: true
+      - action: Select New connected chat in the Chats connected to record section.
+        expected: A form with a Participants field should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The participants should appear in the Participants field.
+        fixed: false
+        fields_from: required_fields
+      - action: Select Start chat.
+        expected: The chat should open and be listed under Chats connected to record.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/teams-integration/using-teams-chat-in-dynamics
+        title: Use Microsoft Teams chat in Sales Hub
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints no "Chat in Teams" button on the opportunity; the story phrase differs. The documented control is the Teams chats and channels integration icon, which has no text label in Learn.
+      - Learn says a Suggested contacts list can also fill Participants, and that it appears only if the administrator turned on suggested contacts.
+      - Learn says the chat name uses the record name or the participants' names depending on administrator configuration, and can be modified.
+      - A separate Learn path starts a connected chat with online members via a user icon on the command bar and Start Teams chat; it needs co-presence enabled. It is not expanded here.
+      - Learn also describes Compose chat, which starts a chat that is not connected to the record.
+
+  - id: OOB-OPP-TEAMS-CHANNEL-001
+    title: Connect a Teams channel to the opportunity
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The opportunity record is open on its main form in Sales Hub.
+      - Learn (deprecations page, updated 2026-11-10) says that effective May 2026 the ability to link Dynamics 365 records to Microsoft Teams channels is deprecated, and recommends using Dynamics 365 directly in the browser. Whether the feature still works in the HeartStream tenant is not known.
+      - Learn says the administrator must have enabled Teams chat in Dynamics 365.
+    triggers:
+      - '(?i)^link (a |the )?teams (workspace|channel|team)\b'
+      - '(?i)^connect (a |the )?teams (workspace|channel|team)\b'
+    required_fields: []
+    steps:
+      - action: Select the Teams chats and channels integration icon at the upper right of the page.
+        expected: The Teams chats pane should open.
+        fixed: true
+      - action: Select the Channel tab in the Teams chats pane.
+        expected: The channels already connected to the record should be listed.
+        fixed: true
+      - action: Select the Connect a Teams channel to this record icon in the upper right corner of the Teams chats pane.
+        expected: The Collaborate with Microsoft Teams dialog should open.
+        fixed: true
+      - action: Select the channel named in Test Data from the list in the Collaborate with Microsoft Teams dialog.
+        expected: The channel should be highlighted in the list.
+        fixed: false
+        fields_from: story
+      - action: Select Start collaboration.
+        expected: The channel should be listed on the Channel tab.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/teams-integration/using-teams-chat-in-dynamics
+        title: Use Microsoft Teams chat in Sales Hub
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/deprecations-sales
+        title: Removed or deprecated features in Dynamics 365 Sales
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The story says "Teams workspace"; Learn says "Teams channel" and prints no "workspace" term. This recipe uses the channel path as the closest documented mechanism.
+      - Learn offers Create a new connection as an alternative to selecting an existing channel; that branch is not expanded.
+      - Learn says channel conversations cannot be accessed from within Dynamics 365, only in Teams.
+      - Learn's Teams chat page (updated 2026-06-22) still prints these channel steps while the deprecations page says the feature is deprecated from May 2026. The conflict is not resolved by Learn; a Playwright capture is needed.
+      - Learn does not print the label of the icon on the Teams chats pane beyond "Connect a Teams channel to this record".
+
+  - id: OOB-OPP-COPILOT-SUMMARY-001
+    title: View the Copilot opportunity summary
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The opportunity record is open on its main form in Sales Hub.
+      - Learn says the summary insight banner is available by default for opportunities. If Microsoft 365 Copilot is enabled for the organization, Learn says the banner shows the summary generated by the Sales agent in Microsoft 365 Copilot instead.
+      - Learn says the opportunity summary widget appears by default above the Up next widget on the Opportunity form, and that an administrator can turn it on if it is not displayed.
+      - Learn does not state licensing requirements on the page fetched; whether Copilot is available in the HeartStream tenant is not known.
+    triggers:
+      - '(?i)^(on the open opportunity, )?look for (the )?(copilot[- ]generated )?opportunity summary\b'
+      - '(?i)^open (the )?(copilot( opportunity)? summary|opportunity summary)\b'
+      - '(?i)^(view|read) (the )?(copilot[- ]generated )?opportunity summary\b'
+    required_fields: []
+    steps:
+      - action: Read the summary insight banner at the top of the opportunity record.
+        expected: A high-level overview of the opportunity should be displayed.
+        fixed: true
+      - action: Expand the summary insight banner.
+        expected: The insights for the opportunity should be displayed.
+        fixed: true
+      - action: Select See full summary.
+        expected: The complete opportunity summary should open in a pop-up window.
+        fixed: true
+      - action: Read the sections in the summary pop-up window.
+        expected: The summary should show Basic information, Key information, Product insights, Quote insights, and Competitor insights, for the information available on the record.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/copilot-summarize-records
+        title: Summarize records with Copilot
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints no label for the expand control on the banner and says only to expand the summary insight banner. Confidence is derived for that step.
+      - Learn also says the summary can be requested in the Copilot side pane by asking Copilot to summarize the opportunity; that path is not expanded.
+      - Learn says the sections shown depend on information available in the opportunity record and on administrator configuration of summary fields.
+      - Where the Sales agent summary is shown, Learn points to a different page (View insights from Sales agent in the record summary insight banner); its content was not fetched, so its labels are unsettled.
+      - Learn also says deeper research insights appear only if the Sales Opportunity Agent is configured; that page is not expanded.
+      - The story says "Opportunity summary" and "Copilot summary"; Learn calls the control the summary insight banner and the pop-up "See full summary".

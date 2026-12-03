@@ -1,0 +1,1253 @@
+area: customer-service-agent-workspace
+recipes:
+  - id: OOB-CONTACT-SUGGEST-001
+    title: View suggested contacts for a connected chat
+    entity: contact
+    app: Copilot Service workspace
+    preconditions:
+      - A case or other record enabled for connected chats is open.
+      - Learn says the administrator must enable suggested contacts.
+    triggers:
+      - '(?i)^\s*(view|show|use) suggested contacts\b'
+      - '(?i)^\s*collaborate with suggested contacts\b'
+    required_fields: []
+    steps:
+      - action: Open the collaboration pane.
+        expected: The collaboration pane should be displayed.
+        fixed: true
+      - action: Select New connected chat.
+        expected: A dropdown of suggested contacts should be displayed in the Participants section.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/teams-use-suggested-contacts
+        title: Use suggested contacts in Teams chats
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the control that opens the collaboration pane.
+      - Learn also names Customer Service Hub and custom apps.
+      - Learn says case suggestions can be AI or rules-based, and other record types are rules-based only.
+      - Learn says rules-based suggestions include only contacts the administrator enabled, in the administrator's order.
+      - Learn says Case is applicable to Customer Service only.
+      - Typing a participant name and Start chat is OOB-OPP-TEAMS-CHAT-001.
+      - View more is OOB-CONTACT-VIEWMORE-001.
+
+  - id: OOB-CONTACT-VIEWMORE-001
+    title: View more suggested contacts
+    entity: contact
+    app: Copilot Service workspace
+    preconditions:
+      - The suggested contacts dropdown is displayed in the Participants section.
+    triggers:
+      - '(?i)^\s*view more suggested contacts\b'
+      - '(?i)^\s*show more suggested contacts\b'
+    required_fields: []
+    steps:
+      - action: Select View more.
+        expected: More than three suggestions in a section should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/teams-use-suggested-contacts
+        title: Use suggested contacts in Teams chats
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-ai-suggested-contacts-teams
+        title: Collaborate with AI-suggested contacts in Microsoft Teams
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says a maximum of three suggestions per section are displayed until View more is selected.
+      - The AI-suggested contacts page repeats View more for the top three suggestions.
+
+  - id: OOB-CONTACT-AICHAT-001
+    title: Start a chat with an AI-suggested contact
+    entity: contact
+    app: Copilot Service workspace
+    preconditions:
+      - A case or support conversation is open in Copilot Service workspace or Omnichannel for Customer Service.
+      - Learn says the administrator enabled AI suggestions for similar cases, chats connected to Dynamics 365 records, and collaboration with other contacts in Microsoft Teams.
+    triggers:
+      - '(?i)^\s*collaborate with (an |the )?ai-?suggested contacts?\b'
+      - '(?i)^\s*start (a )?chat with (an |the )?ai-?suggested contacts?\b'
+      - '(?i)^\s*select (an |the )?ai-?suggested contact\b'
+    required_fields: []
+    steps:
+      - action: Select New connected chat.
+        expected: A dropdown of suggested contacts who worked on similar and related cases should be displayed.
+        fixed: true
+      - action: Select a contact in the suggested contacts list.
+        expected: The contact should be included for the chat.
+        fixed: true
+      - action: Select Start chat.
+        expected: The chat should start.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-ai-suggested-contacts-teams
+        title: Collaborate with AI-suggested contacts in Microsoft Teams
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says you can select more than one contact before Start chat.
+      - Learn says a Resolved similar cases section is displayed when AI-suggested contacts are enabled, and AI and rules-based contacts are both listed when the administrator enabled both.
+      - Learn says each AI-suggested contact shows a full name, a display picture if available, a link, and a confidence score.
+      - Learn says you can optionally edit the group name and does not print that control.
+      - Learn says participants receive a link to the case when the chat is for an active case.
+      - Learn says a message is displayed when no similar cases exist, and a message is displayed when Join chat is not enabled. The full message text is not printed.
+      - Opening the collaboration pane and View more are OOB-CONTACT-SUGGEST-001 and OOB-CONTACT-VIEWMORE-001.
+      - Typing a participant name is OOB-OPP-TEAMS-CHAT-001.
+
+  - id: OOB-CONTACT-SIMILAR-001
+    title: Open the similar case for an AI-suggested contact
+    entity: contact
+    app: Copilot Service workspace
+    preconditions:
+      - The AI-suggested contacts dropdown is displayed.
+    triggers:
+      - '(?i)^\s*open (the )?similar case for (an |the )?ai-?suggested contact\b'
+      - '(?i)^\s*view (the )?similar case from (an |the )?ai-?suggested contact\b'
+    required_fields: []
+    steps:
+      - action: Select the Worked on similar case link under the suggested contact.
+        expected: The similar case should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-ai-suggested-contacts-teams
+        title: Collaborate with AI-suggested contacts in Microsoft Teams
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints the link as Worked on similar case followed by the similar case title.
+
+  - id: OOB-CONTACT-CONFIDENCE-001
+    title: View the confidence score for an AI-suggested contact
+    entity: contact
+    app: Copilot Service workspace
+    preconditions:
+      - An AI-suggested contact is displayed in the suggested contacts dropdown.
+    triggers:
+      - '(?i)^\s*(view|show) (the )?confidence score for (an |the )?ai-?suggested contact\b'
+      - '(?i)^\s*hover over (the )?ai-?suggested contact confidence score\b'
+    required_fields: []
+    steps:
+      - action: Hover over the confidence score of an AI-suggested contact.
+        expected: The confidence score details should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-ai-suggested-contacts-teams
+        title: Collaborate with AI-suggested contacts in Microsoft Teams
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn lists the factors behind the score and does not print the explanation text in the article body.
+
+  - id: OOB-VIEW-CALLPLAY-001
+    title: Play a call recording
+    entity: view
+    app: Customer Service Hub
+    preconditions:
+      - The Details tab of the Conversation form is open and the call audio recording is displayed.
+      - Learn says the administrator enabled call recordings and transcripts, and playback controls are for the voice channel only.
+    triggers:
+      - '(?i)^\s*play (the )?(call|conversation) (audio|recording)\b'
+      - '(?i)^\s*listen to (the )?(call|conversation) recording\b'
+    required_fields: []
+    steps:
+      - action: On the call audio recording playback, select Play.
+        expected: The conversation audio should play.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/voice-channel-call-recordings-transcripts
+        title: View conversation transcripts and call recordings
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn presents Play as a playback control and says to select the button. It does not show the button text in a sentence separate from that glossary.
+      - Learn says representatives view closed conversations from the Inbox and supervisors use the Activities view filtered by Conversations, and it does not print those clicks.
+      - Learn applies this page to Dynamics 365 Customer Service and Dynamics 365 Contact Center standalone.
+      - Learn says Omnichannel agent or Omnichannel supervisor is required, and other roles need read access to the Activity table.
+
+  - id: OOB-VIEW-CALLREWIND-001
+    title: Rewind a call recording
+    entity: view
+    app: Customer Service Hub
+    preconditions:
+      - The call audio recording playback is displayed on the Conversation form.
+    triggers:
+      - '(?i)^\s*rewind (the )?(call|conversation) recording\b'
+    required_fields: []
+    steps:
+      - action: On the call audio recording playback, select Rewind.
+        expected: The recording should move backward in 10-second increments.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/voice-channel-call-recordings-transcripts
+        title: View conversation transcripts and call recordings
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Rewind or Fast-forward as buttons and states the 10-second rewind increment.
+
+  - id: OOB-VIEW-CALLFFWD-001
+    title: Fast-forward a call recording
+    entity: view
+    app: Customer Service Hub
+    preconditions:
+      - The call audio recording playback is displayed on the Conversation form.
+    triggers:
+      - '(?i)^\s*fast-?forward (the )?(call|conversation) recording\b'
+    required_fields: []
+    steps:
+      - action: On the call audio recording playback, select Fast-forward.
+        expected: The recording should move forward in 30-second increments.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/voice-channel-call-recordings-transcripts
+        title: View conversation transcripts and call recordings
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn states the fast-forward increment as 30 seconds.
+
+  - id: OOB-VIEW-CALLVOLUME-001
+    title: Change call recording volume
+    entity: view
+    app: Customer Service Hub
+    preconditions:
+      - The call audio recording playback is displayed on the Conversation form.
+    triggers:
+      - '(?i)^\s*(change|adjust|set) (the )?(call|conversation) recording volume\b'
+    required_fields: []
+    steps:
+      - action: Move the Volume slider on the call audio recording playback.
+        expected: The volume should change.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/voice-channel-call-recordings-transcripts
+        title: View conversation transcripts and call recordings
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to move the Volume slider and does not print a numeric scale.
+
+  - id: OOB-VIEW-CALLSPEED-001
+    title: Change call playback speed
+    entity: view
+    app: Customer Service Hub
+    preconditions:
+      - The call audio recording playback is displayed on the Conversation form.
+    triggers:
+      - '(?i)^\s*(change|set) (the )?(call|conversation) playback speed\b'
+    required_fields: []
+    steps:
+      - action: On the Speed dropdown, select the playback speed.
+        expected: The playback speed should change.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/voice-channel-call-recordings-transcripts
+        title: View conversation transcripts and call recordings
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Normal is the default and the menu offers slower or faster speeds, and it does not print the option labels.
+
+  - id: OOB-VIEW-CALLSEEK-001
+    title: Move the conversation scroll bar on a call recording
+    entity: view
+    app: Customer Service Hub
+    preconditions:
+      - The call audio recording playback is displayed on the Conversation form.
+    triggers:
+      - '(?i)^\s*move (the )?conversation scroll bar\b'
+      - '(?i)^\s*seek (in|through) (the )?(call|conversation) recording\b'
+    required_fields: []
+    steps:
+      - action: On the call audio recording playback, move the conversation scroll bar.
+        expected: The playback should move to that point in the conversation.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/voice-channel-call-recordings-transcripts
+        title: View conversation transcripts and call recordings
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says selecting a location in the recording visualization also moves the transcript to the same place.
+
+  - id: OOB-VIEW-CALLAUDIO-001
+    title: Download call audio
+    entity: view
+    app: Customer Service Hub
+    preconditions:
+      - The call audio recording playback is displayed on the Conversation form.
+    triggers:
+      - '(?i)^\s*download (the )?(call|conversation) (audio|recording)\b'
+    required_fields: []
+    steps:
+      - action: Select Download audio.
+        expected: An mp4 audio file of the complete call should be downloaded.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/voice-channel-call-recordings-transcripts
+        title: View conversation transcripts and call recordings
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the file is an mp4 of the complete call.
+
+  - id: OOB-VIEW-TRANSCRIPTDL-001
+    title: Download a conversation transcript
+    entity: view
+    app: Customer Service Hub
+    preconditions:
+      - The transcript is displayed on the Details tab of the Conversation form.
+    triggers:
+      - '(?i)^\s*download (the )?conversation transcript\b'
+    required_fields: []
+    steps:
+      - action: Select Download transcript.
+        expected: An HTML file of the conversation transcript should open in the browser.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/voice-channel-call-recordings-transcripts
+        title: View conversation transcripts and call recordings
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says inline images and rendering of videos are not supported in downloaded transcripts.
+
+  - id: OOB-VIEW-TRANSCRIPTSCH-001
+    title: Find text in a conversation transcript
+    entity: view
+    app: Customer Service Hub
+    preconditions:
+      - The transcript is displayed on the Details tab of the Conversation form.
+    triggers:
+      - '(?i)^\s*find (a |the )?keyword in (the )?conversation transcript\b'
+      - '(?i)^\s*search (the )?conversation transcript\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} on the transcript viewer using Test Data.
+        expected: The matching sections of the conversation should be located.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/voice-channel-call-recordings-transcripts
+        title: View conversation transcripts and call recordings
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to enter keywords in the Search field. That word is omitted from the entry step.
+      - Learn says to refresh the page when the summary is not ready because transcription is still processing, and it does not print a refresh control in the product.
+
+  - id: OOB-CASE-AGENTNEW-001
+    title: Create a case with Case Management Agent from a conversation
+    entity: case
+    app: Customer Service Hub
+    preconditions:
+      - The Active Conversation form is open for an ongoing conversation.
+      - Learn says the administrator has set up Case Management Agent to create and update cases.
+    triggers:
+      - '(?i)^\s*use (the )?case management agent to create (a |the )?case from (a |the )?conversation\b'
+      - '(?i)^\s*let (the )?case management agent fill (a |the )?new case from (a |the )?conversation\b'
+    required_fields: []
+    steps:
+      - action: On the Active Conversation form, select New Case.
+        expected: The case should appear in a new tab with predicted values marked by a visual indicator.
+        fixed: true
+      - action: Select Accept suggestions.
+        expected: All predicted values should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-case-creation-agent
+        title: Use Case Management Agent to create and update cases
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also describes autonomous case creation and updates, which the agent performs without a representative click.
+      - Learn names Copilot form fill assistance and Provide feedback on the AI toolbar and does not print those control labels.
+      - Learn does not name Customer Service Hub or Copilot Service workspace on this page. It names the Active Conversation form and the Email form.
+      - A story that only says create a case stays with OOB-CASE-CREATE-001.
+
+  - id: OOB-CASE-AGENTCONVERT-001
+    title: Convert an email to a case with Case Management Agent
+    entity: case
+    app: Customer Service Hub
+    preconditions:
+      - The Email form is open for an email conversation.
+      - Learn says the administrator has set up Case Management Agent to create and update cases.
+    triggers:
+      - '(?i)^\s*convert (an |the )?email to (a )?case with (the )?case management agent\b'
+      - '(?i)^\s*use (the )?case management agent to convert (an |the )?email to (a )?case\b'
+    required_fields: []
+    steps:
+      - action: On the Email form, select Convert to case.
+        expected: The case should appear in a new tab with predicted values marked by a visual indicator.
+        fixed: true
+      - action: Select Accept suggestions.
+        expected: All predicted values should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-case-creation-agent
+        title: Use Case Management Agent to create and update cases
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says a visual indicator identifies values that the AI agent predicted.
+      - Hovering one predicted field is OOB-CASE-AGENTFIELD-001.
+
+  - id: OOB-CASE-AGENTFIELD-001
+    title: Review one predicted field from Case Management Agent
+    entity: case
+    app: Customer Service Hub
+    preconditions:
+      - A case form is open with values predicted by Case Management Agent.
+    triggers:
+      - '(?i)^\s*(accept|reject) (a |one |the )?predicted field from (the )?case management agent\b'
+      - '(?i)^\s*hover over (a |the )?case management agent predicted field\b'
+    required_fields: []
+    steps:
+      - action: Hover over a field the Case Management Agent predicted.
+        expected: That field should be available to accept or reject.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-case-creation-agent
+        title: Use Case Management Agent to create and update cases
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to hover over a field to accept or reject its predicted value and does not print those control labels.
+      - Accepting every predicted value is Select Accept suggestions on OOB-CASE-AGENTNEW-001 and OOB-CASE-AGENTCONVERT-001.
+
+  - id: OOB-CASE-AGENTAUDIT-001
+    title: Open Audit History from the Case Management Agent toolbar
+    entity: case
+    app: Customer Service Hub
+    preconditions:
+      - A case form is open and the AI toolbar is displayed.
+    triggers:
+      - '(?i)^\s*(open|view|review) (the )?audit history (of|for|from) (the )?case management agent\b'
+      - '(?i)^\s*review fields (the )?case management agent updated\b'
+    required_fields: []
+    steps:
+      - action: On the AI toolbar, select the link that opens Audit History.
+        expected: Audit History should open for the fields the AI agent updated.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-case-creation-agent
+        title: Use Case Management Agent to create and update cases
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select the link to open Audit History and does not print the link text.
+      - Learn says you need permission to view audit history.
+      - Learn says the same link appears after autonomous case creation and after autonomous case updates.
+      - Learn names Agent Feed and Agent Supervisor views for supervisors and does not print the clicks that open them.
+
+  - id: OOB-CASE-AGENTMAIL-001
+    title: Open an email sent by Case Management Agent
+    entity: case
+    app: Customer Service Hub
+    preconditions:
+      - A case is open and the timeline shows an email sent by the AI agent.
+    triggers:
+      - '(?i)^\s*open (an |the )?email sent by (the )?case management agent\b'
+      - '(?i)^\s*view (an |the )?ai-generated email from (the )?case management agent\b'
+    required_fields: []
+    steps:
+      - action: In the case timeline, select an email sent by the AI agent.
+        expected: The email should open in a new tab with a message that it is AI-generated.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-case-resolution-agent
+        title: Use Case Management Agent to resolve cases
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-case-follow-up-closure
+        title: Use autonomous follow-up and closure of cases
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says emails sent by Copilot have a distinct visual indicator and does not print that indicator's label.
+      - Learn says you can provide feedback in the email tab and does not print that control.
+      - The follow-up page repeats this same timeline click for fully automated follow-up.
+
+  - id: OOB-CASE-AGENTREVMAIL-001
+    title: Review a Case Management Agent email draft
+    entity: case
+    app: Customer Service Hub
+    preconditions:
+      - A case is open and the Timeline shows an Upcoming actions card.
+    triggers:
+      - '(?i)^\s*review (the )?case management agent email\b'
+      - '(?i)^\s*review (the )?email draft from (the )?case management agent\b'
+    required_fields: []
+    steps:
+      - action: On the Upcoming actions card, select Review email.
+        expected: A Copilot-generated draft should open and the email editor should show the template used.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-case-resolution-agent
+        title: Use Case Management Agent to resolve cases
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names the card actions Send email to customer, Reply to customer, and Suggest a resolution, and each one uses Review email.
+      - Learn says to use the response as is, edit it, or select another template, and does not print the send control or the template picker label on this page.
+      - Learn says citations appear under Agent Sources when the agent uses knowledge articles.
+      - Learn names Edit AI Automation with levels Fully autonomous, Semi-autonomous, and Disabled, and does not print where that option sits or the dialog controls.
+      - Learn says Edit AI Automation applies only to case resolution.
+      - A story that only says resolve a case stays with OOB-CASE-RESOLVE-001.
+
+  - id: OOB-CASE-AGENTFOLLOW-001
+    title: Review a Case Management Agent follow-up email
+    entity: case
+    app: Customer Service Hub
+    preconditions:
+      - A case is open and the Suggested actions card shows Send follow-up or Send next follow-up.
+      - Learn says this article is prerelease documentation and a production-ready preview.
+    triggers:
+      - '(?i)^\s*review and send (a |the )?case management agent follow-up\b'
+      - '(?i)^\s*send (a |the )?(next )?follow-up with (the )?case management agent\b'
+    required_fields: []
+    steps:
+      - action: On the Suggested actions card, select Review and send email.
+        expected: The agent draft should open in a new tab.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-case-follow-up-closure
+        title: Use autonomous follow-up and closure of cases
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to edit the email and send it, and does not print the send control on this page.
+      - Learn says the card shows an AI-generated summary and that you can hide or expand the summary, and it does not print those control labels.
+      - Opening an email the agent already sent is OOB-CASE-AGENTMAIL-001.
+
+  - id: OOB-CASE-AGENTDRAFT-001
+    title: Draft a reply from the Case Management Agent follow-up card
+    entity: case
+    app: Customer Service Hub
+    preconditions:
+      - A case is open and the Suggested actions card shows Reply to customer.
+    triggers:
+      - '(?i)^\s*draft (a |the )?reply with (the )?case management agent\b'
+      - '(?i)^\s*draft (a |the )?case management agent follow-up reply\b'
+    required_fields: []
+    steps:
+      - action: On the Suggested actions card, select Draft reply.
+        expected: The agent draft should open in a new tab.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-case-follow-up-closure
+        title: Use autonomous follow-up and closure of cases
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Reply to customer appears when the customer responded within the follow-up duration but the response is negative or the agent cannot process it.
+      - Learn says to edit the draft and send it, and does not print the send control.
+      - Draft email from the case canvas remains OOB-CASE-DRAFTMAIL-001.
+
+  - id: OOB-CASE-AGENTRESOLVE-001
+    title: Open resolution from the Case Management Agent follow-up card
+    entity: case
+    app: Customer Service Hub
+    preconditions:
+      - A case is open and the Suggested actions card shows Resolve case.
+    triggers:
+      - '(?i)^\s*use (the )?case management agent to resolve (a |the )?case\b'
+      - '(?i)^\s*open (the )?case resolution dialog from (the )?case management agent follow-up\b'
+    required_fields: []
+    steps:
+      - action: On the Suggested actions card, select Resolve case.
+        expected: The Case Resolution dialog should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-case-follow-up-closure
+        title: Use autonomous follow-up and closure of cases
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to close any open activities and resolve the case in that dialog. Those dialog steps are OOB-CASE-RESOLVE-001.
+      - A story that only says resolve a case stays with OOB-CASE-RESOLVE-001 because that recipe loads first.
+
+  - id: OOB-CASE-AGENTTHUMB-001
+    title: Give feedback on the Case Management Agent follow-up summary
+    entity: case
+    app: Customer Service Hub
+    preconditions:
+      - The Suggested actions card is displayed on the case form.
+    triggers:
+      - '(?i)^\s*(give|provide) feedback on (the )?case management agent (follow-up )?summary\b'
+      - '(?i)^\s*rate (the )?case management agent follow-up summary\b'
+    required_fields: []
+    steps:
+      - action: On the Suggested actions card, select Thumbs up or Thumbs down.
+        expected: Feedback on the summary should be provided.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-case-follow-up-closure
+        title: Use autonomous follow-up and closure of cases
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not describe another screen after Thumbs up or Thumbs down.
+
+  - id: OOB-KA-REVIEW-001
+    title: Review a knowledge draft from the Customer Knowledge Management Agent
+    entity: knowledge article
+    app: Customer Service Hub
+    preconditions:
+      - A resolved case is open and the out-of-the-box Timeline is shown.
+      - Learn says the administrator configured Review permissions.
+    triggers:
+      - '(?i)^\s*review (a |the )?knowledge articles? created by (the )?customer knowledge management agent\b'
+      - '(?i)^\s*review (a |the )?knowledge draft from (the )?customer knowledge management agent\b'
+    required_fields: []
+    steps:
+      - action: Select the Suggested actions tab.
+        expected: The suggested action should be displayed.
+        fixed: true
+      - action: Select Review draft.
+        expected: The Review knowledge draft dialog should be displayed.
+        fixed: true
+      - action: Select Mark as reviewed.
+        expected: The draft should be marked as reviewed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/admin-km-agent-review
+        title: Review knowledge articles created by the Customer Knowledge Management Agent
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Suggested actions tab appears only if there is a suggested action.
+      - Learn says you can review and edit the article with rich text edits and does not print the editor field labels.
+      - Learn says the agent creates the draft when a case is resolved if it finds a knowledge gap.
+      - Revising with instructions is OOB-KA-REVISE-001. Split and publish is OOB-KA-SPLIT-001.
+
+  - id: OOB-KA-REVISE-001
+    title: Revise a knowledge draft with Customer Knowledge Management Agent
+    entity: knowledge article
+    app: Customer Service Hub
+    preconditions:
+      - The Review knowledge draft dialog is open.
+    triggers:
+      - '(?i)^\s*revise (a |the )?knowledge draft with (the )?customer knowledge management agent\b'
+      - '(?i)^\s*re-generate (a |the )?knowledge draft from (the )?customer knowledge management agent\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} in Revise with instructions using Test Data.
+        expected: The instructions should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Re-generate.
+        expected: The article should be regenerated from those instructions.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/admin-km-agent-review
+        title: Review knowledge articles created by the Customer Knowledge Management Agent
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn gives the example of prompting Copilot to make the content more concise and does not list required fields.
+
+  - id: OOB-KA-SPLIT-001
+    title: Split and publish a Customer Knowledge Management Agent article
+    entity: knowledge article
+    app: Customer Service Hub
+    preconditions:
+      - The Review knowledge draft dialog is open.
+      - Learn says Split and publish requires the permissions for that command.
+    triggers:
+      - '(?i)^\s*split and publish (a |the )?knowledge article from (the )?customer knowledge management agent\b'
+    required_fields: []
+    steps:
+      - action: Select Split and publish.
+        expected: The article should be split and published.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/admin-km-agent-review
+        title: Review knowledge articles created by the Customer Knowledge Management Agent
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select Split and publish the article and does not describe the next screen.
+
+  - id: OOB-DASH-SETDEFAULT-001
+    title: Set the agent dashboard as the default view
+    entity: dashboard
+    app: Copilot Service workspace
+    preconditions:
+      - A dashboard is open in Copilot Service workspace.
+    triggers:
+      - '(?i)^\s*set (a |the |any )?(omnichannel )?agent dashboard as (the )?default\b'
+      - '(?i)^\s*set as default (the )?(omnichannel )?agent dashboard\b'
+    required_fields: []
+    steps:
+      - action: Select Set As Default.
+        expected: The dashboard should become the default view.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-agent-dashboard
+        title: Omnichannel Agent Dashboard in Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not say which control hosts Set As Default.
+      - Learn says the Omnichannel Agent Dashboard is the default view when you sign in.
+      - Learn says the Omnichannel dashboard experiences in Copilot Service workspace will be deprecated on December 1, 2025, and support will end on December 1, 2026.
+      - Learn lists sort categories Modified On, Work distribution mode, Customer, Work stream, Created On, and Transfer Count, and does not print the sort control.
+
+  - id: OOB-DASH-MYWORK-001
+    title: Open a work item from My work items
+    entity: dashboard
+    app: Copilot Service workspace
+    preconditions:
+      - The Omnichannel Agent Dashboard is open.
+    triggers:
+      - '(?i)^\s*open (a |the )?work item from (the )?my work items\b'
+      - '(?i)^\s*open (a |the )?my work items conversation\b'
+    required_fields: []
+    steps:
+      - action: In the My work items section, select the ellipsis.
+        expected: The Open option should be displayed.
+        fixed: true
+      - action: Select Open.
+        expected: The work item should open in a session.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-agent-dashboard
+        title: Omnichannel Agent Dashboard in Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn describes the ellipsis and does not print a text label for that icon.
+      - Learn says My work items shows conversations you are actively working on.
+
+  - id: OOB-DASH-ASSIGNME-001
+    title: Assign an open work item from the agent dashboard
+    entity: dashboard
+    app: Copilot Service workspace
+    preconditions:
+      - The Omnichannel Agent Dashboard is open on Open work items.
+    triggers:
+      - '(?i)^\s*assign (an |the )?open work item to me from (the )?agent dashboard\b'
+      - '(?i)^\s*pick (an |the )?open work item from (the )?agent dashboard\b'
+    required_fields: []
+    steps:
+      - action: In the Open work items section, select the ellipsis.
+        expected: The Assign to me option should be displayed.
+        fixed: true
+      - action: Select Assign to me.
+        expected: A session should start for the pick action.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-agent-dashboard
+        title: Omnichannel Agent Dashboard in Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the picked work item moves from Open work items to My work items.
+      - Learn says Open work items are open conversations from queues you belong to.
+      - Selecting the work item card itself is OOB-DASH-SELECTWORK-001.
+      - The ellipsis has no text label in Learn.
+
+  - id: OOB-DASH-SELECTWORK-001
+    title: Select an open work item on the agent dashboard
+    entity: dashboard
+    app: Copilot Service workspace
+    preconditions:
+      - The Omnichannel Agent Dashboard is open on Open work items.
+    triggers:
+      - '(?i)^\s*select (an |the )?open work item on (the )?(omnichannel )?agent dashboard\b'
+    required_fields: []
+    steps:
+      - action: In the Open work items section, select a work item.
+        expected: A notification should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-agent-dashboard
+        title: Omnichannel Agent Dashboard in Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says accepting the notification starts a session and loads the Active Conversation or case page. Accept is OOB-NOTIF-ACCEPT-001.
+      - Learn says rejecting the request leaves the work item in Open work items and does not print the reject label on this page.
+
+  - id: OOB-DASH-CLOSEDWORK-001
+    title: Open a closed work item from the agent dashboard
+    entity: dashboard
+    app: Copilot Service workspace
+    preconditions:
+      - The Omnichannel Agent Dashboard is open on Closed work items.
+    triggers:
+      - '(?i)^\s*open (a |the )?closed work item from (the )?agent dashboard\b'
+      - '(?i)^\s*view (a |the )?closed work item on (the )?omnichannel agent dashboard\b'
+    required_fields: []
+    steps:
+      - action: In the Closed work items section, select the ellipsis.
+        expected: The Open option should be displayed.
+        fixed: true
+      - action: Select Open.
+        expected: The closed conversation attributes should be displayed and the conversation should stay closed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-agent-dashboard
+        title: Omnichannel Agent Dashboard in Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn calls the control the ellipsis button and shows it as an unlabeled icon.
+      - Learn says Closed work items are conversations you closed on the same day.
+      - Learn says this action will not reopen or reactivate the conversation.
+
+  - id: OOB-NOTIF-ALLOW-001
+    title: Allow the browser to show agent notifications
+    entity: view
+    app: Copilot Service workspace
+    preconditions:
+      - A browser prompt to show notifications is displayed.
+    triggers:
+      - '(?i)^\s*allow (the )?browser to show (agent |desktop )?notifications\b'
+      - '(?i)^\s*allow desktop notifications in (the )?copilot service workspace\b'
+    required_fields: []
+    steps:
+      - action: On the browser notification prompt, select Allow.
+        expected: The browser should be allowed to show notifications.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-notifications
+        title: View notifications in Customer Service
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says desktop notifications are not supported in the embedded experience.
+      - Learn says the Always option for Show Desktop Notifications is in preview.
+      - Learn applies this page to Dynamics 365 Contact Center embedded, Dynamics 365 Contact Center standalone, and Dynamics 365 Customer Service.
+
+  - id: OOB-NOTIF-ACCEPT-001
+    title: Accept an agent notification
+    entity: view
+    app: Copilot Service workspace
+    preconditions:
+      - An agent notification with Accept is displayed.
+    triggers:
+      - '(?i)^\s*accept (an |the )?(incoming )?(agent |conversation |chat |sms )?notification\b'
+      - '(?i)^\s*accept (an |the )?incoming (chat|sms|conversation) (request|notification)\b'
+    required_fields: []
+    steps:
+      - action: On the notification, select Accept.
+        expected: A screen with the active conversation details should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-notifications
+        title: View notifications in Customer Service
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints Accept for alert notifications. For a chat, the Active Conversation page opens and a session starts. For SMS, a session starts and the communication panel appears.
+      - Learn says desktop notifications have buttons to accept or reject and does not print those button labels.
+      - Learn says a case-assignment notification has an open item option, cannot be rejected, and does not print that option's label. Case information is applicable to Customer Service only.
+      - Learn says reject is not always available and does not print a Reject label.
+      - Learn describes missed, maximum-session, and agent-reject alerts without button labels.
+      - Learn points voice-call controls to another article and does not print them here.
+
+  - id: OOB-COMM-MINIMIZE-001
+    title: Minimize the communication panel
+    entity: view
+    app: Customer Service Hub
+    preconditions:
+      - The communication panel is open after an accepted conversation.
+    triggers:
+      - '(?i)^\s*minimize (the )?communication panel\b'
+    required_fields: []
+    steps:
+      - action: Select Minimize.
+        expected: The communication panel should collapse to a window in the left corner of the Active Conversation form.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-conversation-control
+        title: View the communication panel for conversations in Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the panel is hidden until you accept an incoming conversation.
+      - Learn applies this page to Dynamics 365 Contact Center embedded, Dynamics 365 Contact Center standalone, and Dynamics 365 Customer Service, and it does not name Customer Service Hub.
+
+  - id: OOB-COMM-RESIZE-001
+    title: Resize the communication panel
+    entity: view
+    app: Customer Service Hub
+    preconditions:
+      - The communication panel is expanded.
+      - Learn says the Resizable Communication Panel check box must be selected in Copilot Service admin center, under Operations, Miscellaneous, New and upcoming features.
+    triggers:
+      - '(?i)^\s*resize (the )?communication panel\b'
+    required_fields: []
+    steps:
+      - action: Use the right edge of the communication panel to resize it.
+        expected: The panel width for that channel should change.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-conversation-control
+        title: View the communication panel for conversations in Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not name a resize handle. It says to use the right edge, only while the panel is expanded, and that width is kept per channel.
+
+  - id: OOB-COMM-QUICK-001
+    title: Send a quick reply from the communication panel
+    entity: view
+    app: Customer Service Hub
+    preconditions:
+      - The communication panel is open for an accepted conversation.
+    triggers:
+      - '(?i)^\s*send (a |the )?quick repl(y|ies) from (the )?communication panel\b'
+      - '(?i)^\s*use (a |the )?quick repl(y|ies) in (the )?communication panel\b'
+    required_fields: []
+    steps:
+      - action: Select the Quick replies button.
+        expected: The quick replies should be listed.
+        fixed: true
+      - action: Select a quick reply in the list.
+        expected: The quick reply should be sent to the customer.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-conversation-control
+        title: View the communication panel for conversations in Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also says to type /q or /1, and to select View all to show quick replies in the right pane.
+      - Personal quick replies are OOB-COMM-PERSONALQR-001.
+      - Learn says a reconnection link can be shared as a quick response only when End has not been used, and it does not print a separate reconnection control.
+      - Learn says the browser focus moves into the quick replies interface after /q.
+
+  - id: OOB-COMM-QRALL-001
+    title: View all quick replies in the communication panel
+    entity: view
+    app: Customer Service Hub
+    preconditions:
+      - The communication panel is open for an accepted conversation.
+    triggers:
+      - '(?i)^\s*view all quick replies (in|on|from) (the )?communication panel\b'
+    required_fields: []
+    steps:
+      - action: Select View all.
+        expected: The quick replies should be displayed in the right pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-conversation-control
+        title: View the communication panel for conversations in Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says you can choose a language and search in that pane, and it does not print those control labels.
+
+  - id: OOB-COMM-PERSONALQR-001
+    title: Find a personal quick reply in the communication panel
+    entity: view
+    app: Customer Service Hub
+    preconditions:
+      - The communication panel is open and personal quick replies are enabled.
+    triggers:
+      - '(?i)^\s*(find|use) (a |the )?personal quick repl(y|ies) in (the )?communication panel\b'
+      - '(?i)^\s*open (the )?personal tab of quick replies in (the )?communication panel\b'
+    required_fields: []
+    steps:
+      - action: Select the quick responses icon at the bottom of the conversation window.
+        expected: The Quick replies panel should display the All and Personal tabs.
+        fixed: true
+      - action: Select the Personal tab.
+        expected: The Personal tab should be displayed.
+        fixed: true
+      - action: "Type # in the compose box."
+        expected: The tags for personal quick replies should be listed.
+        fixed: true
+      - action: Select the more option.
+        expected: The complete text of the quick reply should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-conversation-control
+        title: View the communication panel for conversations in Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print a text label for the quick responses icon.
+      - Learn says to type the number sign in the compose box to list tags. That character is the control Learn names, not a test-data value.
+      - Learn prints more option and does not print another label.
+      - Learn says administrator quick replies are on the All tab and personal quick replies are on the Personal tab.
+
+  - id: OOB-COMM-CONSULT-001
+    title: Consult from the communication panel
+    entity: view
+    app: Customer Service Hub
+    preconditions:
+      - The communication panel is open for an accepted conversation.
+    triggers:
+      - '(?i)^\s*consult (a |an |the )?(representative|supervisor) from (the )?communication panel\b'
+      - '(?i)^\s*use consult on (the )?communication panel\b'
+    required_fields: []
+    steps:
+      - action: On the communication panel, select Consult.
+        expected: A list of available representatives should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-conversation-control
+        title: View the communication panel for conversations in Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select and invite a representative and then start a consultation, and it does not print the invite or start labels.
+      - Learn prints keyboard alternates /c, /4, /caq, /cq, and /5.
+      - Adding the consulted representative to the customer conversation is OOB-COMM-ADDCHAT-001.
+
+  - id: OOB-COMM-ADDCHAT-001
+    title: Add a consulted representative from the communication panel
+    entity: view
+    app: Customer Service Hub
+    preconditions:
+      - A consult is in progress and the second representative has accepted.
+    triggers:
+      - '(?i)^\s*add (a |the )?consulted representative to (the )?(customer )?conversation\b'
+      - '(?i)^\s*add (a |the )?representative to (the )?chat from (the )?communication panel\b'
+    required_fields: []
+    steps:
+      - action: Select the people icon on the communication panel.
+        expected: The secondary representative should be able to join the customer conversation.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-conversation-control
+        title: View the communication panel for conversations in Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Add to chat is enabled when the second representative accepts, and the control is the people icon with no text label.
+      - Learn says the secondary representative joins only after the primary representative uses that icon.
+
+  - id: OOB-COMM-TRANSFER-001
+    title: Transfer a conversation from the communication panel
+    entity: view
+    app: Customer Service Hub
+    preconditions:
+      - The communication panel is open for an accepted conversation.
+    triggers:
+      - '(?i)^\s*transfer (a |the )?conversation from (the )?communication panel\b'
+      - '(?i)^\s*transfer (the )?work item to (a |an |the )?(representative|queue) from (the )?communication panel\b'
+    required_fields: []
+    steps:
+      - action: On the communication panel, select the transfer icon.
+        expected: The transfer list should be displayed.
+        fixed: true
+      - action: Select the Representatives or Queues tab.
+        expected: That tab's list should be displayed.
+        fixed: true
+      - action: Select the representative or the queue from the list.
+        expected: The conversation should be transferred.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-conversation-control
+        title: View the communication panel for conversations in Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn calls the first control the transfer icon and does not print a text label.
+      - Learn says the Representatives tab appears when Transfer to representatives is enabled in Copilot Service admin center.
+      - Learn prints keyboard alternates /t, /tq, /2, /3, and /taq.
+      - Learn says the representative who started the transfer cannot participate after the transfer completes.
+
+  - id: OOB-COMM-REROUTE-001
+    title: Reroute a conversation from the communication panel
+    entity: view
+    app: Customer Service Hub
+    preconditions:
+      - An ongoing conversation is open and the administrator has enabled reroute.
+    triggers:
+      - '(?i)^\s*reroute (a |the )?conversation from (the )?communication panel\b'
+      - '(?i)^\s*use reroute on (the )?communication panel\b'
+    required_fields: []
+    steps:
+      - action: On the communication panel, select the reroute option.
+        expected: The Reroute command should be available.
+        fixed: true
+      - action: Select Reroute.
+        expected: You should be removed from the conversation.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-conversation-control
+        title: View the communication panel for conversations in Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select the reroute option and then select Reroute, and it does not print a different label for the first control.
+      - Learn says to update conversation details before reroute and does not print those fields on this page.
+
+  - id: OOB-COMM-NOTES-001
+    title: Launch notes from the communication panel
+    entity: view
+    app: Customer Service Hub
+    preconditions:
+      - The communication panel is open for an accepted conversation.
+    triggers:
+      - '(?i)^\s*launch notes from (the )?communication panel\b'
+      - '(?i)^\s*take notes on (a |the )?conversation from (the )?communication panel\b'
+    required_fields: []
+    steps:
+      - action: In the communication panel, select More commands.
+        expected: The notes for the conversation should launch.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-conversation-control
+        title: View the communication panel for conversations in Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says More commands launches the notes and points to another article for the note steps. It does not print the notes control label here.
+      - This is not OOB-TIMELINE-NOTE-001, which creates a note on the opportunity timeline.
+
+  - id: OOB-COMM-CLOSE-001
+    title: Close the communication panel
+    entity: view
+    app: Customer Service Hub
+    preconditions:
+      - The communication panel is open.
+    triggers:
+      - '(?i)^\s*close (the )?communication panel\b'
+    required_fields: []
+    steps:
+      - action: Select the close button (X) on the communication panel.
+        expected: A confirmation message should appear that the session will end.
+        fixed: true
+      - action: Select Close.
+        expected: The session should end.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-conversation-control
+        title: View the communication panel for conversations in Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn describes the first control as the close button (X) and the dialog command as Close.
+
+  - id: OOB-COMM-END-001
+    title: End a conversation from the communication panel
+    entity: view
+    app: Customer Service Hub
+    preconditions:
+      - The communication panel is open for an accepted conversation.
+    triggers:
+      - '(?i)^\s*end (a |the )?conversation from (the )?communication panel\b'
+      - '(?i)^\s*end (the )?customer conversation in (the )?communication panel\b'
+    required_fields: []
+    steps:
+      - action: On the communication panel, select End.
+        expected: The conversation should end and the customer should receive a message that the service representative ended it.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-conversation-control
+        title: View the communication panel for conversations in Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says conversation behavior after End depends on the channel and points to another article.
+
+  - id: OOB-COMM-PIN-001
+    title: Pin a contact or queue during consult or transfer
+    entity: view
+    app: Customer Service Hub
+    preconditions:
+      - A consult or transfer is open on an active voice or chat conversation.
+      - Learn says the administrator enabled pins.
+    triggers:
+      - '(?i)^\s*pin (a |an |the )?(external )?contact during (a |the )?(consult|transfer) on (the )?communication panel\b'
+      - '(?i)^\s*pin (a |the )?queue during (a |the )?(consult|transfer) on (the )?communication panel\b'
+    required_fields: []
+    steps:
+      - action: Select the pin icon in the right corner of the contact or queue.
+        expected: The personal pin should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-conversation-control
+        title: View the communication panel for conversations in Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print a text label for the pin icon.
+      - Learn says only personal pins can be changed, administrator pins are greyed out, and the same icon unpins a personal pin.
+      - Learn says the Pinned tab lists administrator pins first.
+
+  - id: OOB-COMM-LINK-001
+    title: Start linking a conversation from the communication panel
+    entity: view
+    app: Customer Service Hub
+    preconditions:
+      - The communication panel is open for a conversation that is not the embedded experience.
+    triggers:
+      - '(?i)^\s*link (a |the )?conversation to (a |the )?(case|account|contact) from (the )?communication panel\b'
+      - '(?i)^\s*use (the )?link option on (the )?communication panel\b'
+    required_fields: []
+    steps:
+      - action: Select the link option at the bottom of the conversation control.
+        expected: The conversation should be ready to link to a case, account, or contact.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-conversation-control
+        title: View the communication panel for conversations in Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says link option and does not print a shorter label.
+      - Learn says the link and unlink steps are on another article.
+      - Learn says link to conversation is not applicable to the embedded experience.
+      - Learn shows a sentiment icon and does not describe a click for it.
+
+skipped:
+  - url: https://learn.microsoft.com/dynamics365/sales/teams-integration/add-chat-d365
+    reason: The manifest URL returns the Sales removed-or-deprecated features article, which says adding a chat message with Add to Dynamics 365 is deprecated and prints no click sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/admin-km-agent-insights
+    reason: The page describes Overall performance report metrics on the Knowledge analytics dashboard and prints no control to click.

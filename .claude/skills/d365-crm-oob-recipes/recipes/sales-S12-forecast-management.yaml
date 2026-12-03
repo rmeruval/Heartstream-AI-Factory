@@ -1,0 +1,427 @@
+area: forecast-management
+recipes:
+  - id: OOB-FORECAST-VIEW-001
+    title: View a forecast and choose its forecast and period
+    entity: forecast
+    app: Sales Hub
+    preconditions:
+      - The Forecasts page is open from Performance in the Sales Hub sitemap.
+    triggers:
+      - '(?i)^\s*(view|review|open) (a|an|the|my) (configured )?forecast\b'
+    required_fields: []
+    steps:
+      - action: Select a forecast from the dropdown list on the left.
+        expected: The forecast grid should show the selected forecast.
+        fixed: true
+      - action: Select the forecast period from the dropdown list on the right.
+        expected: The forecast grid should show the selected period.
+        fixed: true
+      - action: Read the Last updated time stamp.
+        expected: The time stamp should show when the forecast was last recalculated successfully.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/view-forecasts
+        title: View and manage a forecast
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn states that if no forecast is configured or accessible, an out-of-the-box forecast for the current month is shown, so the two dropdown steps apply to a configured forecast only.
+      - Learn says the forecasts in the left dropdown are those the user has permissions for, and the periods in the right dropdown reflect the periods in the forecast configuration.
+      - Learn prints the Last updated time stamp without naming its location in one step and on the command bar in the recalculate article.
+      - crm-sitemap-map observed in the HeartStream tenant that the Forecasts sitemap item opened a page titled Dynamics 365 Sales Forecasting Grid showing Error loading control; this recipe is not tenant-confirmed.
+      - Learn says forecasting is not supported on mobile devices.
+      - Learn says the forecast is available to users with the necessary license, security role, and the feature turned on by the administrator.
+
+  - id: OOB-FORECAST-SHARE-001
+    title: Share a forecast or forecast hierarchy with a user
+    entity: forecast
+    app: Sales Hub
+    preconditions:
+      - The Forecasts page is open from Performance in the Sales Hub sitemap.
+      - The signed-in user owns the forecast and forecast sharing is enabled.
+    triggers:
+      - '(?i)^\s*share (a|an|the|my) (forecast|forecast hierarchy)\b'
+    required_fields: []
+    steps:
+      - action: Select the Share icon next to the forecast record or hierarchy to share.
+        expected: The Sharing dialog should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The users to share with should be accepted in the Sharing dialog.
+        fixed: false
+        fields_from: story
+      - action: Select the pencil icon next to a user to specify the access level.
+        expected: The access levels Read and Read and adjust should be offered.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/share-forecasts
+        title: Share a forecast
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says only the forecast owner can share a forecast and that the Share icon is not shown if the user is not the owner or sharing is not enabled.
+      - Learn says the Read and adjust option must be enabled by the administrator in the forecast configuration.
+      - Learn prints Read and Read and adjust as the access levels, and says a different level can be set per user.
+      - Learn does not print a confirm or Save control for the Sharing dialog and says the forecast is shared with the specified users after the access level is specified, so no save step is written.
+      - Learn does not print how users are entered into the Sharing dialog, so the user entry step is derived and its fields come from the story.
+      - Learn does not state the expected result after selecting the Share icon beyond naming the Sharing dialog.
+
+  - id: OOB-FORECAST-UNSHARE-001
+    title: Stop sharing a forecast with a user
+    entity: forecast
+    app: Sales Hub
+    preconditions:
+      - The Forecasts page is open from Performance in the Sales Hub sitemap.
+      - The signed-in user owns the forecast and it is shared with the user.
+    triggers:
+      - '(?i)^\s*stop sharing (a|an|the|my) forecast\b'
+      - '(?i)^\s*(remove|revoke) (a|an|the) user''?s? (access|sharing) (to|on|from) (a|the|my) forecast\b'
+    required_fields: []
+    steps:
+      - action: Select the Share icon next to the forecast record.
+        expected: The Sharing dialog should be displayed.
+        fixed: true
+      - action: Select the Delete icon next to the username of the user to stop sharing with.
+        expected: The user should no longer be listed with access to the forecast.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/share-forecasts
+        title: Share a forecast
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says stopping sharing with all users on the whole hierarchy requires the administrator to disable the sharing option in the forecast configuration, which is not covered here.
+      - Learn does not print the result shown after Delete, so the expected text is derived.
+
+  - id: OOB-OPP-FORECASTCAT-001
+    title: Set the forecast category on an opportunity
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The opportunity record is open on its main form.
+    triggers:
+      - '(?i)^\s*(set|capture|update|change) (the )?(opportunity )?forecast category\b'
+    required_fields: []
+    steps:
+      - action: Switch to the Opportunity form if it is not already shown.
+        expected: The Opportunity form should be displayed with the Forecast Category field.
+        fixed: true
+      - action: Select the category in the Forecast Category drop-down list.
+        expected: The chosen category should be shown in the Forecast Category field.
+        fixed: false
+        fields_from: story
+      - action: Select Save on the opportunity form.
+        expected: The opportunity should be saved with the chosen forecast category.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/capture-forecast-category-opportunity
+        title: Capture forecast category for opportunity
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn lists the categories Pipeline (default), Best case, Committed, Omitted, Won, and Lost. Learn says not to select Won or Lost manually and to close the opportunity with the Close Opportunity dialog instead.
+      - The category value comes from the story; this recipe names none.
+      - Learn says the Forecast Category field is available by default only on the Opportunity form.
+      - Learn says the opportunity revenue then appears in the matching forecast grid column, but that is a forecast outcome and is not stated as an expected result here.
+      - The drop-down step has fixed false because the category comes from the story.
+
+  - id: OOB-FORECAST-DRILLDOWN-001
+    title: Break down a forecast by a drill-down option
+    entity: forecast
+    app: Sales Hub
+    preconditions:
+      - A forecast that has drill-down options added by the administrator is open.
+    triggers:
+      - '(?i)^\s*(drill down|break down) (a|the|my)? ?forecast\b'
+      - '(?i)^\s*(view|show) (a|the|my)? ?forecast (drill-down|drill down)\b'
+    required_fields: []
+    steps:
+      - action: Select the drill-down option in the Drill down by list.
+        expected: The forecast data should be grouped by the chosen option and the icon on each row should turn blue and become active.
+        fixed: false
+        fields_from: story
+      - action: Select the drill-down icon on the row of the user to review.
+        expected: The records that contribute to that user's forecast values should be listed for the chosen option.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/view-understand-data-through-drill-down
+        title: View and understand data through drill-down entities
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says an administrator or forecast manager must add the drill-down options first, and the Drill down by list appears below the Grid tab.
+      - Learn gives Account and Product as example options; the option comes from the story.
+      - Learn says no option is selected by default and the row icons are disabled until one is chosen.
+      - Learn says Quota and Prediction values show Not applicable in drill-down, and a blank row holds opportunities not related to an account.
+      - Learn says drill-down uses live data and Select Recalculate may be needed to make forecast and drill-down values match; Learn does not describe this as a rule for any outcome here.
+      - Learn says edits to underlying opportunities in drill-down view do not show until the drill-down selection is closed and opened again.
+
+  - id: OOB-FORECAST-UNDERLYING-001
+    title: View the opportunities underlying a forecast row or cell
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - A forecast is open on the Forecasts page.
+    triggers:
+      - '(?i)^\s*(view|show|list) (the )?(underlying|contributing) opportunities\b'
+    required_fields: []
+    steps:
+      - action: Select a row in the forecast grid to show all opportunities regardless of forecast category.
+        expected: A table of the underlying opportunities for that row should be displayed with a heading naming the user and All opportunities.
+        fixed: true
+      - action: Select a cell in the forecast grid to show only the opportunities that match the roll-up column value.
+        expected: A table of the underlying opportunities for that cell should be displayed with a heading naming the user and the column.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/view-and-manage-underlying-opportunities
+        title: View and manage underlying opportunities
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn presents the row and cell options as two alternatives; a case may use either step.
+      - Learn says underlying opportunities are not shown for Quota and simple column types.
+      - Learn says the opportunities visible depend on the user's role in the hierarchy.
+      - Learn prints the heading formats Username (Group) - All opportunities, Username - All opportunities, Username (Group) - Column name, and Username - Column name.
+      - Learn says the table view shows a view selector, a Group by option, and Filters, with the configured view shown by default.
+
+  - id: OOB-FORECAST-UNDERLYING-FILTER-001
+    title: Group and filter the opportunities underlying a forecast row
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - A forecast is open on the Forecasts page.
+    triggers:
+      - '(?i)^\s*(group|filter) (the )?(underlying|contributing) opportunities\b'
+    required_fields: []
+    steps:
+      - action: Select a row in the forecast grid.
+        expected: The underlying opportunities that contribute to the selected row should be displayed.
+        fixed: true
+      - action: Select the entity in the Group by field.
+        expected: The underlying opportunities should be grouped by the chosen entity.
+        fixed: false
+        fields_from: story
+      - action: Select the View underlying rollup records plus sign next to a group.
+        expected: The opportunities associated with that group should be displayed.
+        fixed: true
+      - action: Select Filters.
+        expected: A filter panel for adding conditions should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The filter condition should be accepted and the opportunities should be filtered.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/view-and-manage-underlying-opportunities
+        title: View and manage underlying opportunities
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn marks the Group by step as optional; with Group by set to None, Filters apply directly to the underlying opportunities.
+      - Learn's example uses Filters then Add then Add row; the intermediate controls and the filter column labels are not printed as a general procedure, so the filter entry is one derived step.
+      - Learn says the opportunity filter persists across recurrences of the same forecast until cleared manually.
+      - Learn's example condition values (Address2 Country, Est Revenue) are example data and are not copied.
+      - Learn prints the plus sign control as View underlying rollup records.
+
+  - id: OOB-FORECAST-KANBAN-001
+    title: Show the opportunities underlying a forecast as a kanban view
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - A forecast is open on the Forecasts page.
+    triggers:
+      - '(?i)^\s*(show|view|switch) (the )?(underlying|contributing) opportunities (as|in) (a )?kanban\b'
+    required_fields: []
+    steps:
+      - action: Select a row or a cell for the hierarchy level to review.
+        expected: The underlying opportunities should be displayed in a table by default.
+        fixed: true
+      - action: Select Show as Kanban.
+        expected: The table should change to a kanban view with the opportunities as cards in their forecast categories.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/view-and-manage-underlying-opportunities
+        title: View and manage underlying opportunities
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the kanban columns follow the order of the option set, and each card shows editable attributes such as the opportunity name, Owner, Est. Revenue, and Est. Close Date in its example.
+      - Learn says cards in the Won and Lost columns are locked and cannot be edited directly.
+      - Learn says dragging a card to another forecast category and editing card values saves to the opportunity; that edit is not written as a recipe step because the page gives no further labels.
+
+  - id: OOB-FORECAST-ADJUST-001
+    title: Adjust a value in a forecast
+    entity: forecast
+    app: Sales Hub
+    preconditions:
+      - A forecast is open on the Forecasts page.
+      - The column to adjust is set as adjustable in the forecast configuration.
+    triggers:
+      - '(?i)^\s*adjust (a|the|my)? ?(forecast|forecast value|value in (a|the) forecast)\b'
+    required_fields: []
+    steps:
+      - action: Hover over the cell to adjust until the pencil icon appears.
+        expected: A pencil icon should appear in the cell.
+        fixed: true
+      - action: Select the pencil icon.
+        expected: The adjustment dialog should be displayed with an Adjustment tab.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The adjusted value and the note should be accepted on the Adjustment tab.
+        fixed: false
+        fields_from: story
+      - action: Select Adjust.
+        expected: The new value should be shown in the column and rolled up the hierarchy.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/adjust-values-in-forecast
+        title: Adjust values in a forecast
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the pencil icon appears only on columns the administrator sets as adjustable with the Allow adjustments option in the Layout section of the forecast configuration.
+      - Learn says a user cannot adjust values for users or territories above their level in the hierarchy.
+      - Learn says to enter the value and add a note on the Adjustment tab; it does not name the two input fields.
+      - Learn's example value 20000 for Pipeline is example data and is not copied.
+      - Learn names the adjustment types Direct Adjustment, Indirect Adjustment, and Calculated value; none is asserted as an outcome here.
+
+  - id: OOB-FORECAST-ADJUST-RESET-001
+    title: Reset an adjusted value in a forecast
+    entity: forecast
+    app: Sales Hub
+    preconditions:
+      - A forecast is open on the Forecasts page.
+      - The cell holds a direct adjustment.
+    triggers:
+      - '(?i)^\s*(reset|roll back|revert) (an? )?(adjusted|adjustment|forecast adjustment)\b'
+    required_fields: []
+    steps:
+      - action: Open the adjustment dialog for the adjusted cell.
+        expected: The adjustment dialog should be displayed.
+        fixed: true
+      - action: Select Reset.
+        expected: A dialog asking for the reason for resetting should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The reason for resetting should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Reset in the dialog that asks for the reason.
+        expected: The value should return to the system-calculated value and the note should be added to the adjustment history.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/adjust-values-in-forecast
+        title: Adjust values in a forecast
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says a direct adjustment can be reverted and the indirect adjustment values rolled up the hierarchy are also rolled back.
+      - Learn does not print how the adjustment dialog is opened for a reset beyond saying to open it; the pencil icon from the adjust recipe is the only control Learn names.
+      - Learn does not name the reason field in the Reset dialog.
+
+  - id: OOB-FORECAST-ADJUST-HISTORY-001
+    title: View the adjustment history of a forecast value
+    entity: forecast
+    app: Sales Hub
+    preconditions:
+      - A forecast is open on the Forecasts page.
+      - The column is adjustable.
+    triggers:
+      - '(?i)^\s*(view|show|read) (the )?(forecast )?adjustment history\b'
+    required_fields: []
+    steps:
+      - action: Open the adjustment dialog for the cell.
+        expected: The adjustment dialog should be displayed.
+        fixed: true
+      - action: Select the History tab.
+        expected: The history of adjustments should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/adjust-values-in-forecast
+        title: Adjust values in a forecast
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Indirect Adjustment changes are visible in the adjustment History tab.
+      - Learn does not describe the columns or rows shown in the history.
+
+  - id: OOB-FORECAST-RECALC-001
+    title: Recalculate forecast data manually
+    entity: forecast
+    app: Sales Hub
+    preconditions:
+      - A forecast is open on the Forecasts page.
+    triggers:
+      - '(?i)^\s*(recalculate|refresh) (a|the|my)? ?forecast( data)?\b'
+    required_fields: []
+    steps:
+      - action: Read the Last updated time stamp on the command bar.
+        expected: The time stamp should show when the forecast was last recalculated successfully.
+        fixed: true
+      - action: Select Recalculate data.
+        expected: A notification confirming the recalculation should appear at the top of the screen.
+        fixed: true
+      - action: Select Refresh page on the notification that appears after recalculation.
+        expected: The forecast data should be refreshed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/keep-forecast-data-up-to-date
+        title: Recalculate forecasts manually
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/forecast-recalculation-methods
+        title: Forecast recalculation methods
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says recalculation runs in the background and the user can continue to work while it is in progress.
+      - Learn says a manual recalculation can also refresh past and future periods, which are not automatically recalculated.
+      - Learn says the Prediction column is not changed by recalculation and cannot be recalculated manually.
+      - The drill-down article calls the control Recalculate; the recalculate article prints Recalculate data, which is used here.
+
+  - id: OOB-FORECAST-PREDICT-001
+    title: View the prediction details in a forecast
+    entity: forecast
+    app: Sales Hub
+    preconditions:
+      - A forecast is open on the Forecasts page.
+      - Premium forecasting and predictive opportunity scoring are enabled.
+    triggers:
+      - '(?i)^\s*(view|open|read) (the )?(forecast )?prediction details\b'
+      - '(?i)^\s*(view|read) (the )?(predicted revenue|prediction column)\b'
+    required_fields: []
+    steps:
+      - action: Locate the Prediction column in the forecast grid.
+        expected: The predicted revenue should be displayed for each seller or manager.
+        fixed: true
+      - action: Hover over the information icon on the Prediction column header.
+        expected: The last recalculation date of the prediction should be shown.
+        fixed: true
+      - action: Select a value in the Prediction column.
+        expected: The Prediction details pane should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/analyze-revenue-outcome-using-predictive-forecasting
+        title: Analyze revenue outcome using predictive forecasting
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says predictive opportunity scoring must be enabled with at least one model configured and premium forecasting must be enabled, which requires a specific Dynamics 365 Sales license.
+      - Learn says if data is insufficient an error message is shown and the Prediction column is left empty.
+      - Learn says predictions are recalculated every seven days and cannot be recalculated manually.
+      - Learn says the Prediction details pane shows Closed won, Predicted from open, Predicted from new, and Total prediction, and top factors only if the administrator enables prediction factors.
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/sales/forecast-recalculation-methods
+    reason: The page describes when automatic and manual recalculation happen and gives no click-by-click sequence beyond the manual recalculation already covered by OOB-FORECAST-RECALC-001.

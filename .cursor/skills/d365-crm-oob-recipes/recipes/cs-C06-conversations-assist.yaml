@@ -1,0 +1,935 @@
+area: cs-conversations-assist
+recipes:
+  - id: OOB-CONV-REFRESH-001
+    title: Refresh the Active Conversation form
+    entity: conversation
+    app: Copilot Service workspace
+    preconditions:
+      - The Active Conversation form is open.
+      - The administrator enabled Customise active conversation form in Copilot Service admin center.
+    triggers:
+      - '(?i)^\s*refresh (the )?active conversation( form)?\b'
+    required_fields: []
+    steps:
+      - action: On the Active Conversation form, select Refresh.
+        expected: The data in the form should be refreshed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-customer-summary
+        title: View Active Conversation in Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Customer Summary form is renamed as the Active Conversation form.
+      - Learn also names Queue and Start time on this form and does not give them a select step.
+      - Related is named only as a way to select and navigate to the required entities, and those entities are not listed.
+      - The form selector is hidden on the enhanced form unless an administrator enables it, and Learn says switching to the closed conversation form shows errors.
+      - Adding or removing skills is OOB-SKILL-ADD-001 and OOB-SKILL-REMOVE-001.
+      - Linking a contact, account, or case is OOB-CONV-INLINELOOKUP-001, OOB-CONV-RELSEARCH-001, and OOB-CONV-RELLINK-001.
+      - Learn says some logical column names are not supported when saving, and the retrieved page did not include that list.
+
+  - id: OOB-CONV-SAVE-001
+    title: Save edits on the Active Conversation form
+    entity: conversation
+    app: Copilot Service workspace
+    preconditions:
+      - The Active Conversation form is open.
+      - The administrator enabled Customise active conversation form in Copilot Service admin center.
+    triggers:
+      - '(?i)^\s*save (the )?active conversation( form)?\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} on the Active Conversation form using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Active Conversation form, select Save.
+        expected: The edited field values should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-customer-summary
+        title: View Active Conversation in Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Save edits standard and custom fields the administrator added, and it does not name those fields.
+      - Learn says a default value already set for a field appears on the form automatically.
+      - Learn says the enhanced customer and case cards can be edited inline, and it does not say whether that edit uses this Save command.
+      - Learn says some logical column names are not supported, and the retrieved page did not include that list.
+
+  - id: OOB-CONV-DISPOSITION-001
+    title: Set a disposition code on the Active Conversation form
+    entity: conversation
+    app: Copilot Service workspace
+    preconditions:
+      - The Active Conversation form is open.
+      - The administrator enabled disposition codes, so the Disposition Code section is shown.
+    triggers:
+      - '(?i)^\s*(set|choose) (a |the )?disposition code on (the )?active conversation\b'
+      - '(?i)^\s*select (a |the )?disposition code on (the )?active conversation\b'
+    required_fields: []
+    steps:
+      - action: In the Disposition Code section, set Category.
+        expected: The available disposition codes should be filtered.
+        fixed: true
+      - action: In Search codes, select the disposition code.
+        expected: The disposition code should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-customer-summary
+        title: View Active Conversation in Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not name the Category values.
+      - Learn says only the primary representative can add disposition codes, and a supervisor who joins to monitor sees the UI disabled.
+      - Learn says the maximum number of codes is set by the administrator.
+      - Learn says a mandatory disposition code must be selected before the primary representative ends the conversation.
+      - Learn says a closed conversation shows the disposition codes on the Conversation Form.
+
+  - id: OOB-CONV-ADDRECORD-001
+    title: Add a contact, account, or case from the Active Conversation form
+    entity: conversation
+    app: Copilot Service workspace
+    preconditions:
+      - The Active Conversation form is open.
+      - The contact, account, or case to add does not already exist.
+    triggers:
+      - '(?i)^\s*add (a |an )?contact (on|from|to) (the )?active conversation\b'
+      - '(?i)^\s*add (an |a )?account (on|from|to) (the )?active conversation\b'
+      - '(?i)^\s*add (a |an )?case (on|from|to) (the )?active conversation\b'
+    required_fields: []
+    steps:
+      - action: Select Add Contact, Add Account, or Add Case.
+        expected: Creation of that contact, account, or case record should start.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-customer-summary
+        title: View Active Conversation in Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names the buttons and does not print the form, fields, or save control that follows.
+      - Creating a contact in Sales Hub is OOB-CONT-CREATE-001, creating an account is OOB-ACCT-CREATE-001, and creating a case from the representative dashboard is OOB-CASE-CREATE-001.
+      - After the record exists, Learn says to find it and select it to link it, which is OOB-CONV-INLINELOOKUP-001.
+
+  - id: OOB-CONV-LINKEDREC-001
+    title: Switch the Active Conversation timeline with Linked records
+    entity: conversation
+    app: Copilot Service workspace
+    preconditions:
+      - The Active Conversation form is open.
+      - A case, contact, or account is linked to the conversation.
+    triggers:
+      - '(?i)^\s*switch the active conversation timeline\b'
+      - '(?i)^\s*view the timeline for the linked (case|contact|account) on the active conversation\b'
+    required_fields: []
+    steps:
+      - action: Select the Linked records field.
+        expected: A dropdown of the records linked to the conversation should be displayed.
+        fixed: true
+      - action: Select Contact, Case, or Account in the Linked records list.
+        expected: The timeline should switch to the selected record.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-customer-summary
+        title: View Active Conversation in Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the dropdown shows the linked record, and its example is Contact and Case.
+      - Learn says quick notes can be created from the timeline and does not name that control.
+      - A note in the communication panel is OOB-CONV-NOTE-001.
+      - A note on the opportunity timeline is OOB-TIMELINE-NOTE-001.
+
+  - id: OOB-CONV-SUMMARYTAB-001
+    title: Open a tab on the Active Conversation summary
+    entity: conversation
+    app: Copilot Service workspace
+    preconditions:
+      - The Active Conversation form is open and the Conversation summary section is shown.
+    triggers:
+      - '(?i)^\s*view the conversation summary tabs? on the active conversation\b'
+      - '(?i)^\s*view the (pre-chat survey|self service|visitor details|additional details) on the active conversation\b'
+    required_fields: []
+    steps:
+      - action: In the Conversation summary section, select the Pre-chat survey, Self service, Visitor details, or Additional details tab.
+        expected: The information for that tab should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-customer-summary
+        title: View Active Conversation in Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn first calls the last tab Other details and later calls it the Additional details tab.
+      - Learn says Additional details appears for live chat when context variables exist.
+      - Learn lists Self service action types as Page visited, Phrase searched, Knowledge article viewed, and Custom action performed, and it does not name a control on those rows.
+      - Learn says Visitor details includes an Authenticated field of Yes or No.
+
+  - id: OOB-CONV-INLINELOOKUP-001
+    title: Link a contact, account, or case with the inline lookup
+    entity: conversation
+    app: Dynamics 365 Contact Center
+    preconditions:
+      - The Active Conversation page is open.
+      - The customer (Contact or Account) section or the Case section is shown.
+    triggers:
+      - '(?i)^\s*link (a |an |the )?(contact|account|case) to (the |a )?conversation\b'
+      - '(?i)^\s*link (a |the )?record to (the |a )?active conversation\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} in the customer (Contact or Account) section or the Case section using Test Data.
+        expected: Active views of matching records should be displayed.
+        fixed: false
+        fields_from: story
+      - action: Select the record to link.
+        expected: The Active Conversation page should be updated with the details of the selected record.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-search-link-unlink-record
+        title: Search, link, and unlink records in Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn calls this the inline search option and does not print a text-box label, so the entry step omits that word.
+      - Learn says one contact or account can be linked in the customer section and one case in the Case section.
+      - Learn lists default lookup fields for Account as Account Name, Account Number, Email, and Main Phone.
+      - Learn lists default lookup fields for Contact as Company Name, Email, First Name, Last Name, Middle Name, Full Name, and Mobile Phone.
+      - Learn lists default lookup fields for Case as Case Number and Case Title.
+      - Learn says closing a linked conversation does not close the case.
+      - Learn says Dynamics 365 Contact Center cannot link a case when case management is not available.
+      - Learn's Applies to line also names Dynamics 365 Customer Service.
+      - The same customer and case sections are described on the Active Conversation page, which does not repeat these controls.
+
+  - id: OOB-CONV-RELSEARCH-001
+    title: Find records with relevance search
+    entity: record
+    app: Dynamics 365 Contact Center
+    preconditions:
+      - The Dynamics 365 Contact Center application is open.
+    triggers:
+      - '(?i)^\s*use relevance search for (a |the )?(case|account|contact|record)\b'
+      - '(?i)^\s*find (a |the )?(case|account|contact) with relevance search\b'
+    required_fields: []
+    steps:
+      - action: On the application, select Search so the Relevance Search tab opens.
+        expected: The Relevance Search tab should open.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered details should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Relevance Search tab, select Search.
+        expected: The results should appear in a list.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-search-link-unlink-record
+        title: Search, link, and unlink records in Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The numbered steps say Select Search, and an earlier sentence says selecting the search icon opens the search page.
+      - Learn says the box takes entity or attribute details and does not name a field.
+      - Learn says an administrator enables which case, account, contact, and associated fields can be found.
+      - Learn's Applies to line also names Dynamics 365 Customer Service.
+
+  - id: OOB-CONV-RELLINK-001
+    title: Link a relevance search result to the conversation
+    entity: conversation
+    app: Dynamics 365 Contact Center
+    preconditions:
+      - A conversation is open in the communication panel.
+      - Relevance search results are displayed.
+    triggers:
+      - '(?i)^\s*link (a |the )?(record|case|account|contact) to (the |a )?conversation from relevance search\b'
+    required_fields: []
+    steps:
+      - action: Select the record from the list of results.
+        expected: The record should open in the application tab.
+        fixed: true
+      - action: In the communication panel, select More options.
+        expected: Link to conversation should be available.
+        fixed: true
+      - action: Select Link to conversation.
+        expected: The Active Conversation page should be refreshed with details from the record.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-search-link-unlink-record
+        title: Search, link, and unlink records in Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says only one record can be linked to a conversation from this path.
+      - Learn says one contact or account and one case can be linked or unlinked in their sections.
+      - More options here is the communication panel command, not More commands on the live chat call menu.
+
+  - id: OOB-CONV-UNLINK-001
+    title: Unlink the customer from the Active Conversation page
+    entity: conversation
+    app: Dynamics 365 Contact Center
+    preconditions:
+      - The Active Conversation page is open during a conversation in the communication panel.
+      - A customer record is linked in the customer (Contact or Account) section.
+    triggers:
+      - '(?i)^\s*unlink (a |the )?(contact|account|customer|record) from (the |a )?conversation\b'
+    required_fields: []
+    steps:
+      - action: Select Close next to the customer name in the customer (Contact or Account) section.
+        expected: The record should be removed and the customer (Contact or Account) section should be blank.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-search-link-unlink-record
+        title: Search, link, and unlink records in Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Close only beside the customer name.
+      - Learn says a case can be unlinked and does not name that control.
+      - Close here removes the linked customer and is not described as ending the conversation.
+
+  - id: OOB-CONV-NOTE-001
+    title: Take notes for a conversation in the communication panel
+    entity: conversation
+    app: Dynamics 365 Contact Center
+    preconditions:
+      - A conversation is open in the communication panel.
+      - For an unauthenticated conversation, a contact is already linked.
+    triggers:
+      - '(?i)^\s*take notes? for (a |the )?conversation\b'
+      - '(?i)^\s*add (a |an )?conversation note in (the )?communication panel\b'
+      - '(?i)^\s*capture notes? in (the )?communication panel\b'
+    required_fields: []
+    steps:
+      - action: In the communication panel, select the notes option.
+        expected: The notes panel should open next to the communication panel.
+        fixed: true
+      - action: Enter {fields} in the notes panel using Test Data.
+        expected: The entered points should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Add note.
+        expected: The note should appear on the case timeline when a case is linked, or on the customer account or contact when no case is linked.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-take-notes
+        title: Take notes specific to conversations
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says notes option and does not print a button label, and it mentions a shortcut key without naming the key.
+      - Learn does not name the note fields.
+      - Learn says case information applies to Customer Service only.
+      - Learn says that if you switch sessions before Add note, the notes are still saved and the Recent activities timeline is updated, and a later note is appended.
+      - A note on the opportunity timeline is OOB-TIMELINE-NOTE-001.
+      - Call summary notes in Conversation intelligence are OOB-CI-NOTES-001 and in Sales Hub are OOB-ACT-CALLSUMMARY-002.
+      - Learn's Applies to line names Dynamics 365 Contact Center embedded, Dynamics 365 Contact Center standalone, and Dynamics 365 Customer Service.
+
+  - id: OOB-CHAT-CALLSTART-001
+    title: Start a voice or video call during live chat
+    entity: conversation
+    app: Dynamics 365 Contact Center
+    preconditions:
+      - A live chat conversation is open in the communication panel.
+    triggers:
+      - '(?i)^\s*start (a )?(voice|video) call (in|during|from) (a |the )?(live )?chat\b'
+      - '(?i)^\s*(make|place) (a )?(voice|video) call (in|during) (a |the )?(live )?chat\b'
+    required_fields: []
+    steps:
+      - action: In the communication panel, beside the End button, select More commands.
+        expected: Voice Call and Video Call, or Voice call, should be displayed.
+        fixed: true
+      - action: Select Voice Call or Video Call.
+        expected: The flyout call control should be displayed for a voice call.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/call-options-visual-engagement
+        title: Call options and visual engagement in live chat
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints Voice Call and Video Call, and also says the menu may show only Voice call.
+      - Learn describes the flyout call control for a voice call and does not describe a separate flyout for Video Call.
+      - Learn says the End button is the landmark beside More commands and does not give steps to end the chat.
+      - Learn says a voice or video call consumes representative capacity until hang-up, and a supervisor can still assign conversations.
+      - Learn says a Government Community Cloud organization transmits the audio and video through a North American data center.
+      - Learn says the browser needs camera access for video and microphone access for audio.
+      - The customer portal accept, reject, and call buttons are not representative steps.
+
+  - id: OOB-CHAT-CALLVIDEO-001
+    title: Turn video on or off during a live chat call
+    entity: conversation
+    app: Dynamics 365 Contact Center
+    preconditions:
+      - A voice call started from live chat is in progress.
+      - The flyout call control is displayed.
+    triggers:
+      - '(?i)^\s*turn (on|off) video (in|during) (a |the )?(live )?chat call\b'
+    required_fields: []
+    steps:
+      - action: On the flyout call control, select Turn on video or Turn off video.
+        expected: The video should turn on or off.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/call-options-visual-engagement
+        title: Call options and visual engagement in live chat
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints the representative button name as Turn on video/Turn off video.
+      - The customer table prints Turn on video / Turn off video with spaces around the slash.
+
+  - id: OOB-CHAT-CALLMUTE-001
+    title: Mute or unmute a live chat voice or video call
+    entity: conversation
+    app: Dynamics 365 Contact Center
+    preconditions:
+      - A voice call started from live chat is in progress.
+      - The flyout call control is displayed.
+    triggers:
+      - '(?i)^\s*(mute|unmute) (a |the )?(live )?chat (voice|video )?call\b'
+    required_fields: []
+    steps:
+      - action: On the flyout call control, select Mute or Unmute.
+        expected: The call should be muted or unmuted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/call-options-visual-engagement
+        title: Call options and visual engagement in live chat
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints the representative button name as Mute / Unmute.
+
+  - id: OOB-CHAT-CALLEND-001
+    title: End a voice or video call started from live chat
+    entity: conversation
+    app: Dynamics 365 Contact Center
+    preconditions:
+      - A voice call started from live chat is in progress.
+      - The flyout call control is displayed.
+    triggers:
+      - '(?i)^\s*end (a |the )?(voice|video) call (in|during) (a |the )?(live )?chat\b'
+    required_fields: []
+    steps:
+      - action: On the flyout call control, select End call.
+        expected: The call should end.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/call-options-visual-engagement
+        title: Call options and visual engagement in live chat
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names this button End call, separate from the End button beside More commands.
+
+  - id: OOB-CHAT-COBROWSE-001
+    title: Start cobrowse or screen share during live chat
+    entity: conversation
+    app: Dynamics 365 Contact Center
+    preconditions:
+      - A live chat conversation is open in the communication panel.
+      - The administrator selected a third-party screen sharing or cobrowse provider.
+    triggers:
+      - '(?i)^\s*start (a )?(cobrowse|screen share|screen sharing)( session)? (in|during) (a |the )?(live )?chat\b'
+      - '(?i)^\s*(cobrowse|share) (the )?customer screen (in|during) (a |the )?(live )?chat\b'
+    required_fields: []
+    steps:
+      - action: Select the computer icon (cobrowse or screen share) next to the End button in the communication panel.
+        expected: An app tab should open for the third-party provider.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/call-options-visual-engagement
+        title: Call options and visual engagement in live chat
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn describes the control as the computer icon and does not print a text label.
+      - Learn says the sign-in experience varies by provider, so no sign-in steps are written.
+      - Learn says to share the password or PIN in the communication panel and does not name that control.
+      - Learn says non-Microsoft cobrowse or screen share providers may have separate pricing and licensing.
+      - Learn says a cobrowse session can show the customer screen, use a laser pointer, and navigate in the customer browser, and a screen share session can show the screen and use a laser pointer, without naming those controls.
+
+  - id: OOB-CONV-TRANSCRIPT-001
+    title: Search for a conversation transcript
+    entity: conversation
+    app: Copilot Service workspace
+    preconditions:
+      - The Copilot Service workspace app is open.
+    triggers:
+      - '(?i)^\s*search for (a |the )?(conversation |chat )?transcripts?\b'
+      - '(?i)^\s*find (a |the )?conversation transcript\b'
+    required_fields: []
+    steps:
+      - action: On the navigation bar, select Search.
+        expected: The Search tab should open in the application tab panel.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The phrase should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the search icon.
+        expected: The results should appear as a list.
+        fixed: true
+      - action: Select a result.
+        expected: The Conversation Form should open in the application tab panel with the Transcript section.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-search-transcipts
+        title: Search for transcripts in Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn's first numbered step is sign-in, which is already assumed, and the next step is Search on the navigation bar rather than the site map.
+      - Learn says to type a phrase and does not name the box or the field.
+      - The search icon has no text label.
+      - Learn says a System Administrator can open conversations handled by other representatives.
+      - Learn says transcripts cannot be saved when the administrator blocks the .txt MIME type.
+      - A comment on a Sales Hub call transcript is OOB-ACT-TRANSCRIPT-001 and is a different page.
+
+  - id: OOB-SOCIAL-PROFILES-001
+    title: View active social profiles
+    entity: social profile
+    app: Copilot Service workspace
+    preconditions:
+      - The Copilot Service workspace app is open.
+    triggers:
+      - '(?i)^\s*view (the |active )?social profiles\b'
+      - '(?i)^\s*view related social profiles\b'
+    required_fields: []
+    steps:
+      - action: Select the Search box.
+        expected: A list should be displayed.
+        fixed: true
+      - action: Scroll to the bottom of that list.
+        expected: Search for rows in a table using advanced filters should be displayed.
+        fixed: true
+      - action: From the bottom of that list, select Search for rows in a table using advanced filters.
+        expected: The Select a table to search flyout menu should be displayed.
+        fixed: true
+      - action: In that flyout, select Social Profiles.
+        expected: Social Profiles should be selected.
+        fixed: true
+      - action: In that flyout, select Continue.
+        expected: The Active Social Profiles page should display the list of active profiles.
+        fixed: true
+      - action: Select the profile to view.
+        expected: The profile should open and the RELATED SOCIAL PROFILES section should display the related social profiles.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/supported-channels-social-profiles
+        title: View social profiles of contacts
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the first customer message on a channel must be linked manually before a social profile is created, and later conversations link to that profile.
+      - Learn says you can update and save the profile, and deactivate or activate it, and it does not name those controls.
+      - Learn lists supported channels as Apple Messages for Business, Facebook, LINE, WhatsApp with Twilio, and WhatsApp through Azure Communication Services.
+      - The case-management article View a social profile is a different page and is not expanded here.
+      - crm-sitemap-map shows Customers, then Social Profiles, with the Active Social Profiles view and Social Profile Filter by keyword, columns Social Channel, Profile Name, Customer, Blocked, and Influence Score, and commands Show Chart, Refresh, Delete, and Excel Templates, with no New.
+
+  - id: OOB-PRODPANE-MODE-001
+    title: Expand or collapse the productivity pane
+    entity: record
+    app: Copilot Service workspace
+    preconditions:
+      - A session is open in Copilot Service workspace and the productivity pane is available.
+    triggers:
+      - '(?i)^\s*(expand|collapse) (the )?productivity pane\b'
+      - '(?i)^\s*(change|set) (the )?productivity pane mode\b'
+    required_fields: []
+    steps:
+      - action: Select the arrow on the productivity pane.
+        expected: The productivity pane should switch between expanded and collapsed mode.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/csw-productivity-pane
+        title: Overview of productivity pane Dynamics 365 Copilot Service workspace
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print a text label for the arrow.
+      - Learn says the chosen mode is kept for that session when you switch sessions.
+      - Learn says the pane stays collapsed for a table with no productivity controls, and focus order is smart assist, then scripts and macros, then knowledge.
+      - Learn says the out-of-box app has only Smart assist and knowledge article search until a custom profile enables scripts.
+      - This page does not give click steps for scripts, macros, or knowledge article search.
+      - Smart assist card actions are OOB-KA-ASSIST-OPEN-001, OOB-KA-ASSIST-SEND-001, OOB-KA-ASSIST-YES-001, OOB-KA-ASSIST-NO-001, OOB-KA-ASSIST-COPY-001, OOB-CASE-ASSIST-OPEN-001, OOB-CASE-ASSIST-LINK-001, OOB-CASE-ASSIST-KEYWORDS-001, and OOB-CASE-ASSIST-MORE-001.
+      - Learn says the productivity pane shows suggestions for the anchor tab of an active case session.
+
+  - id: OOB-PRODPANE-RECORD-001
+    title: Start a manual screen recording from the productivity pane
+    entity: record
+    app: Copilot Service workspace
+    preconditions:
+      - The productivity pane is available in Copilot Service workspace.
+      - The administrator enabled screen recording.
+    triggers:
+      - '(?i)^\s*start (a |the )?manual screen recording\b'
+      - '(?i)^\s*record (the )?screen from (the )?productivity pane\b'
+    required_fields: []
+    steps:
+      - action: Select the recording icon in the productivity pane.
+        expected: The manual screen recording should start and run continuously.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/csw-productivity-pane
+        title: Overview of productivity pane Dynamics 365 Copilot Service workspace
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn calls the control the recording icon and does not print a text label.
+      - Learn says a manual recording cannot be paused and does not name a stop control.
+      - Learn says automated recording starts when a voice call is accepted and stops when the call ends, with a red border unless the administrator turns the indicator off.
+      - Learn says monitors can be chosen when multi-screen capture is enabled, and it does not name that control.
+      - All monitors are recorded by default when that setting is not enabled.
+
+  - id: OOB-TIMEOUT-OPEN-001
+    title: Open the Timeout Rules panel
+    entity: conversation
+    app: Customer Service workspace
+    preconditions:
+      - A conversation is open in Customer Service workspace.
+      - The administrator enabled timeout rules.
+      - The Productivity pane is available.
+    triggers:
+      - '(?i)^\s*(open|view) (the )?timeout rules( panel)?\b'
+    required_fields: []
+    steps:
+      - action: On the Productivity pane, select the Timeout Rules icon.
+        expected: The Timeout Rules panel should be displayed, or it should remain blank when no timeout rules apply.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-timeout-rules
+        title: Use timeout rules
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn calls the control the Timeout Rules icon and does not say whether those words are printed on it.
+      - This article says Customer Service workspace, while the productivity pane article says Copilot Service workspace.
+      - Learn lists rule states as Active, Started, Halfway, Almost, Can't turn off, Inactive, Just Ran, and Turned Off.
+      - Learn says Can't turn off applies when less than one minute remains, and that rule cannot be disabled.
+      - Learn says to scroll when more rules exist than the panel can show, which is not a required step.
+      - The panel refreshes for the conversations that are open.
+
+  - id: OOB-TIMEOUT-RETRY-001
+    title: Refresh the Timeout Rules panel
+    entity: conversation
+    app: Customer Service workspace
+    preconditions:
+      - The Timeout Rules panel is open.
+    triggers:
+      - '(?i)^\s*refresh (the )?timeout rules\b'
+    required_fields: []
+    steps:
+      - action: On the Timeout Rules panel, select Retry.
+        expected: The current state of each timeout rule should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-timeout-rules
+        title: Use timeout rules
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Retry shows the most accurate state of each timeout rule.
+
+  - id: OOB-TIMEOUT-REMAIN-001
+    title: View the remaining time on a timeout rule
+    entity: conversation
+    app: Customer Service workspace
+    preconditions:
+      - The Timeout Rules panel is open and a timeout rule is displayed.
+    triggers:
+      - '(?i)^\s*view (the )?remaining time (on|for) (a |the )?timeout rule\b'
+    required_fields: []
+    steps:
+      - action: Hover over the hourglass icon on the timeout rule.
+        expected: The exact remaining time should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-timeout-rules
+        title: Use timeout rules
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn calls the control the hourglass icon and does not print a text label.
+
+  - id: OOB-TIMEOUT-TOGGLE-001
+    title: Turn a timeout rule on or off
+    entity: conversation
+    app: Customer Service workspace
+    preconditions:
+      - The Timeout Rules panel is open and a timeout rule is displayed.
+      - The rule is not in the Can't turn off state.
+    triggers:
+      - '(?i)^\s*(enable|disable) (a |the )?timeout rule\b'
+      - '(?i)^\s*turn (on|off) (a |the )?timeout rule\b'
+    required_fields: []
+    steps:
+      - action: Select the toggle for the timeout rule.
+        expected: The countdown should halt when the rule is turned off, or resume from the previous timer state when the rule is turned on.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-timeout-rules
+        title: Use timeout rules
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to disable the rule with the toggle and does not print Turn on or Turn off as button labels.
+      - Learn says a rule in the Can't turn off state cannot be disabled.
+
+  - id: OOB-KA-ASSIST-OPEN-001
+    title: Open a smart assist knowledge article
+    entity: knowledge article
+    app: Dynamics 365 Contact Center
+    preconditions:
+      - An ongoing conversation is open.
+      - A knowledge article suggestion is displayed in the Smart assist pane.
+    triggers:
+      - '(?i)^\s*open (a |the )?smart assist knowledge article\b'
+      - '(?i)^\s*open (a |the )?suggested knowledge article from smart assist\b'
+    required_fields: []
+    steps:
+      - action: Select the title of the knowledge article on the smart assist card.
+        expected: The knowledge article should open in an application tab.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-view-ai-suggested-cases-articles
+        title: View smart assist suggestions for knowledge articles and similar cases using AI
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says case and knowledge suggestions will no longer be supported starting June 02, 2025.
+      - Learn says up to three knowledge articles are shown and the cards refresh with the conversation.
+      - Learn also calls this surface the productivity pane.
+      - Learn's Applies to line names Dynamics 365 Customer Service and Dynamics 365 Contact Center standalone.
+      - Learn says the productivity pane is enabled by default.
+
+  - id: OOB-KA-ASSIST-SEND-001
+    title: Send a smart assist knowledge article into the conversation
+    entity: knowledge article
+    app: Dynamics 365 Contact Center
+    preconditions:
+      - An ongoing conversation is open.
+      - A knowledge article suggestion is displayed in the Smart assist pane.
+    triggers:
+      - '(?i)^\s*send (a |the )?smart assist knowledge article\b'
+      - '(?i)^\s*paste (a |the )?smart assist knowledge article into (the )?conversation\b'
+    required_fields: []
+    steps:
+      - action: Select the send icon on the knowledge article card.
+        expected: The knowledge article link should be pasted in the conversation window.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-view-ai-suggested-cases-articles
+        title: View smart assist suggestions for knowledge articles and similar cases using AI
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn calls the control the send icon and does not print a text label.
+      - Learn says case and knowledge suggestions will no longer be supported starting June 02, 2025.
+
+  - id: OOB-KA-ASSIST-YES-001
+    title: Mark a smart assist knowledge article suggestion Yes
+    entity: knowledge article
+    app: Dynamics 365 Contact Center
+    preconditions:
+      - A knowledge article suggestion is displayed in the Smart assist pane.
+    triggers:
+      - '(?i)^\s*accept (a |the )?smart assist knowledge article suggestion\b'
+      - '(?i)^\s*mark (a |the )?smart assist knowledge article suggestion yes\b'
+    required_fields: []
+    steps:
+      - action: On the knowledge article suggestion, select Yes.
+        expected: The Yes label should be highlighted and the card should remain on the pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-view-ai-suggested-cases-articles
+        title: View smart assist suggestions for knowledge articles and similar cases using AI
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the feedback retrains the suggestions.
+      - Learn says case and knowledge suggestions will no longer be supported starting June 02, 2025.
+
+  - id: OOB-KA-ASSIST-NO-001
+    title: Mark a smart assist knowledge article suggestion No
+    entity: knowledge article
+    app: Dynamics 365 Contact Center
+    preconditions:
+      - A knowledge article suggestion is displayed in the Smart assist pane.
+    triggers:
+      - '(?i)^\s*reject (a |the )?smart assist knowledge article suggestion\b'
+      - '(?i)^\s*mark (a |the )?smart assist knowledge article suggestion no\b'
+    required_fields: []
+    steps:
+      - action: On the knowledge article suggestion, select No.
+        expected: The card should be replaced with a new suggestion when one exists.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-view-ai-suggested-cases-articles
+        title: View smart assist suggestions for knowledge articles and similar cases using AI
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says case and knowledge suggestions will no longer be supported starting June 02, 2025.
+      - Dismissing a smart assist card without a named control is described on the View smart assist suggestions page, which has no click sequence.
+
+  - id: OOB-KA-ASSIST-COPY-001
+    title: Copy a smart assist knowledge article link on a voice call
+    entity: knowledge article
+    app: Dynamics 365 Contact Center
+    preconditions:
+      - A voice call is in progress.
+      - A knowledge article suggestion is displayed in the Smart assist pane.
+    triggers:
+      - '(?i)^\s*copy (a |the )?smart assist knowledge article (url|link)\b'
+    required_fields: []
+    steps:
+      - action: On the Smart assist pane, select Copy URL.
+        expected: The article link should be copied to the clipboard.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-view-ai-suggested-cases-articles
+        title: View smart assist suggestions for knowledge articles and similar cases using AI
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the copied link can then be emailed, and it does not name the email controls on this page.
+      - Learn says case and knowledge suggestions will no longer be supported starting June 02, 2025.
+      - Learn says a confidence score above 80 percent is typically highly relevant and the minimum shown is 65 percent.
+
+  - id: OOB-CASE-ASSIST-OPEN-001
+    title: Open a similar case from smart assist
+    entity: case
+    app: Dynamics 365 Contact Center
+    preconditions:
+      - An ongoing conversation is open.
+      - A similar case suggestion is displayed in the Smart assist pane.
+    triggers:
+      - '(?i)^\s*open (a |the )?similar case from smart assist\b'
+    required_fields: []
+    steps:
+      - action: Select the title of the similar case on the smart assist card.
+        expected: The Active Conversation form should open in an application tab.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-view-ai-suggested-cases-articles
+        title: View smart assist suggestions for knowledge articles and similar cases using AI
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says selecting the similar case title opens the Active Conversation form, not a case form.
+      - Learn says up to three similar cases are shown.
+      - Learn says that when no case matches, the card can show a message such as No suggestions found for similar cases.
+      - Learn says case information applies to Customer Service only.
+      - Learn says case and knowledge suggestions will no longer be supported starting June 02, 2025.
+      - A blue bar means the card has not been used, and the status and confidence score are not select steps.
+
+  - id: OOB-CASE-ASSIST-LINK-001
+    title: Link or unlink a similar case from smart assist
+    entity: case
+    app: Dynamics 365 Contact Center
+    preconditions:
+      - A similar case suggestion is displayed in the Smart assist pane.
+    triggers:
+      - '(?i)^\s*(link|unlink) (a |the )?similar case (in|from) smart assist\b'
+    required_fields: []
+    steps:
+      - action: Select the unlabeled control that links the similar case to the current active case or removes that link.
+        expected: The similar case should be linked to the current active case, or the existing link should be removed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-view-ai-suggested-cases-articles
+        title: View smart assist suggestions for knowledge articles and similar cases using AI
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn numbers this control as 5 and does not print a label.
+      - Learn says case and knowledge suggestions will no longer be supported starting June 02, 2025.
+
+  - id: OOB-CASE-ASSIST-KEYWORDS-001
+    title: View the keywords for a smart assist similar case
+    entity: case
+    app: Dynamics 365 Contact Center
+    preconditions:
+      - A similar case suggestion is displayed in the Smart assist pane.
+    triggers:
+      - '(?i)^\s*view (the )?smart assist keywords for (a |the )?similar case\b'
+    required_fields: []
+    steps:
+      - action: Select the unlabeled control that shows the keywords for the similar case suggestion.
+        expected: The keywords used by the model should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-view-ai-suggested-cases-articles
+        title: View smart assist suggestions for knowledge articles and similar cases using AI
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn numbers this control as 6 and does not print a label.
+      - Learn's similar-case table says the keywords were used to match the article.
+      - Learn says case and knowledge suggestions will no longer be supported starting June 02, 2025.
+
+  - id: OOB-CASE-ASSIST-MORE-001
+    title: Open more commands on a smart assist similar case
+    entity: case
+    app: Dynamics 365 Contact Center
+    preconditions:
+      - A similar case suggestion is displayed in the Smart assist pane.
+    triggers:
+      - '(?i)^\s*open more commands on (a |the )?similar case suggestion\b'
+    required_fields: []
+    steps:
+      - action: On the similar case card, select more commands.
+        expected: The actions for that card should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-view-ai-suggested-cases-articles
+        title: View smart assist suggestions for knowledge articles and similar cases using AI
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select more commands and does not name the actions in that menu.
+      - More commands on the live chat call menu is OOB-CHAT-CALLSTART-001 and is a different control.
+      - Learn says case and knowledge suggestions will no longer be supported starting June 02, 2025.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-view-activity-types
+    reason: The only clicks open the site map from the plus icon and then Activities, and the rest is a field list for Conversation and Session with no control label for choosing those types or adding a session participant.
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-view-customer-summary-incoming-conversation-request
+    reason: The page describes accepting an incoming notification and then seeing the Active Conversation page, and it prints no control label for accept, create, or link.
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-smart-assist
+    reason: The page says smart assist cards appear on the productivity pane and that a card can be dismissed, and it prints no control label or numbered click sequence.

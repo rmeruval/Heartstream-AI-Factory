@@ -1,0 +1,572 @@
+area: get-started
+recipes:
+  - id: OOB-DATA-TEMPLATE-001
+    title: Download an Excel template for data import
+    entity: table
+    app: Model-driven app
+    preconditions:
+      - The app is open and a table has been selected from the left navigation menu.
+    triggers:
+      - '(?i)^\s*download (an? |the )?(excel )?(import )?template\b'
+    required_fields: []
+    steps:
+      - action: Select Excel Templates on the command bar.
+        expected: A menu that includes Download Template should be displayed.
+        fixed: true
+      - action: Select Download Template.
+        expected: A dialog for choosing the table type and view should be displayed.
+        fixed: true
+      - action: Select the table type and view to download using Test Data.
+        expected: The chosen table type and view should be shown.
+        fixed: false
+        fields_from: story
+      - action: Select Download in the template dialog.
+        expected: The Excel template file should be downloaded.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/import-data
+        title: Import data in model-driven apps
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also offers Edit Columns in the dialog to choose the rows to include; that branch is not a step here.
+      - Learn says not to add or modify columns in the downloaded template.
+      - Learn describes this for model-driven apps in general, not Sales Hub specifically.
+
+  - id: OOB-DATA-IMPORT-001
+    title: Import records from an Excel file
+    entity: table
+    app: Model-driven app
+    preconditions:
+      - The app is open and a table has been selected from the left navigation menu.
+      - The Excel file to import is saved on the local computer.
+    triggers:
+      - '(?i)^\s*import (the )?(data|records?|rows?|an? excel file|an? file|from excel)\b'
+    required_fields: []
+    steps:
+      - action: Select Import from Excel on the command bar.
+        expected: The import wizard should be displayed with a Choose File button.
+        fixed: true
+      - action: Select Choose File.
+        expected: A file browser window should be displayed.
+        fixed: true
+      - action: Select the Excel file to import in the file browser window.
+        expected: The file name should be shown as selected.
+        fixed: true
+      - action: Select Open in the file browser window.
+        expected: The file name should be shown in the import wizard.
+        fixed: true
+      - action: Select Next.
+        expected: The wizard should move to the next page, which includes the Allow Duplicates choice.
+        fixed: true
+      - action: Choose whether to Allow Duplicates as the story states.
+        expected: The Allow Duplicates choice should show the chosen value.
+        fixed: true
+      - action: Select Review Mapping.
+        expected: The mapping page should be displayed with Primary Fields and Optional Fields.
+        fixed: true
+      - action: Read the column mapping to confirm that each source column shows a green check mark.
+        expected: Mapped columns should show a green check mark and unmatched columns should show a red exclamation point.
+        fixed: true
+      - action: Select Finish Import.
+        expected: The last page of the import wizard should be displayed with a Track Progress button.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/import-data
+        title: Import data in model-driven apps
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn lists Import from Excel, Import from CSV, and Import from XML; this recipe covers Excel only. CSV and XML add a delimiter and alternate key step.
+      - Learn does not say whether the wizard has a button between Allow Duplicates and Review Mapping, and does not name the wizard page titles.
+      - Learn says Allow Duplicates is selected "or not" without printing the option labels, so the choice step is not given a label.
+      - Learn says the import file must not exceed 8 MB for non-zip formats and only one file can be imported at a time.
+      - Learn describes this for model-driven apps in general, not Sales Hub specifically.
+
+  - id: OOB-DATA-IMPORTLOG-001
+    title: Track the progress of a data import
+    entity: import
+    app: Model-driven app
+    preconditions:
+      - The last page of the import wizard is displayed after Finish Import.
+    triggers:
+      - '(?i)^\s*(track|view|check) (the )?(progress|status) of (an |the )?import\b'
+    required_fields: []
+    steps:
+      - action: Select Track Progress.
+        expected: The import log should be displayed with My Imports.
+        fixed: true
+      - action: Read the Status column for the import job.
+        expected: The Status should show one of Submitted, Parsing, Transforming, Importing, or Completed.
+        fixed: true
+      - action: Read the Success, Failures, and Partial Failures columns once the import finishes.
+        expected: Each column should show the number of records in that outcome.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/import-data
+        title: Import data in model-driven apps
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also describes opening the import log by appending parameters to the app URL when Track Progress was missed; that is not a click path and is not a step.
+      - Learn describes selecting an import job to see failed rows and Export Error Rows on the Failures tab; not covered here.
+
+  - id: OOB-DATA-EXPORT-001
+    title: Export a table to Excel
+    entity: table
+    app: Model-driven app
+    preconditions:
+      - The app is open and the table to export has been selected from the left navigation menu.
+    triggers:
+      - '(?i)^\s*export (the )?(data|records?|rows?|list|view|grid)?\s*to excel\b'
+    required_fields: []
+    steps:
+      - action: Select Export to Excel on the command bar.
+        expected: The Excel file should be downloaded.
+        fixed: true
+      - action: Go to the location of the downloaded file.
+        expected: The downloaded Excel file should be visible.
+        fixed: true
+      - action: Open the downloaded Excel file.
+        expected: The Excel file should open, possibly with the warning External Data Connections have been disabled.
+        fixed: true
+      - action: Select Enable Content if the warning External Data Connections have been disabled is shown.
+        expected: The exported data should be displayed in the workbook.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/powerapps/user/export-data-excel
+        title: Export data to Excel in Power Apps
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also lists Excel Online, Static Worksheet, Dynamics Worksheet, and Dynamics PivotTable options; the menu path to them is not printed, so they are not covered.
+      - Learn says the file should save automatically and gives a fix for a memory error when it does not.
+      - Learn says the export can time out depending on rows, columns, and lookup fields.
+      - Learn does not state which format the Excel Export to Excel button produces beyond the .xlsx mention in Known issues.
+
+  - id: OOB-GRID-KEYWORD-001
+    title: Filter a grid page by keyword
+    entity: table
+    app: Model-driven app
+    preconditions:
+      - A grid page for the table is open with a view displayed.
+    triggers:
+      - '(?i)^\s*(filter|search) (the )?(grid|view|list) (page )?(by|using|with) (a )?(keyword|quick find)\b'
+      - '(?i)^\s*(use|run) (a )?(quick find|keyword filter)\b'
+    required_fields: []
+    steps:
+      - action: Select the Filter by keyword box above the grid.
+        expected: A tooltip should list the columns on which a begins-with match is applied.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered keyword should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Press Enter to apply the keyword.
+        expected: The grid should show only the rows in the current view that match the keyword.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/grid-filters
+        title: Explore data on a grid page
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the box is labeled Filter by keyword by default and Quick find when the administrator turned on quick find; the label depends on configuration.
+      - Learn does not state that Enter applies the keyword; it says only that the system filters the view when text is entered, so that step is derived.
+      - Learn says keywords beginning with an asterisk show a slow-search warning.
+      - Filter by keyword shows results in the current view columns; Quick find uses the columns of the quick find view.
+
+  - id: OOB-GRID-VIEW-001
+    title: Change the view on a grid page
+    entity: table
+    app: Model-driven app
+    preconditions:
+      - A grid page for the table is open.
+    triggers:
+      - '(?i)^\s*(change|switch) (the )?(grid )?view\b'
+      - '(?i)^\s*(change|switch) to (a|the) (\w+ )?view\b'
+    required_fields: []
+    steps:
+      - action: Open the view selector on the grid page.
+        expected: A list of views should be displayed under My Views and System Views.
+        fixed: true
+      - action: Choose the view named in the story from the list.
+        expected: The grid should show the rows of the chosen view.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/grid-filters
+        title: Explore data on a grid page
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn describes the view selector and its lists but gives no numbered steps; both steps are derived.
+      - Learn says the list is not divided into My Views and System Views when the modern advanced find experience is turned on.
+      - Learn says the view selector has a search box for finding a view in a long list.
+
+  - id: OOB-GRID-SORT-001
+    title: Sort a grid page by a column
+    entity: table
+    app: Model-driven app
+    preconditions:
+      - A grid page for the table is open with a view displayed.
+    triggers:
+      - '(?i)^\s*sort (the )?(grid|list|view|records|rows)\b'
+    required_fields: []
+    steps:
+      - action: Open the dropdown on the header of the column to sort by.
+        expected: A menu of column actions should be displayed.
+        fixed: true
+      - action: Choose the sort action in the column dropdown.
+        expected: The grid should be ordered by that column.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/grid-filters
+        title: Explore data on a grid page
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says sorting actions are in the dropdown column headers and does not print the sort option labels, so no label is written.
+      - Learn says holding the Shift key while sorting a different column adds a sort condition instead of replacing the existing sort.
+      - Learn says selecting a sort replaces any existing sorting criteria by default.
+
+  - id: OOB-REC-ASSIGN-001
+    title: Assign a record to a user or team
+    entity: record
+    app: Model-driven app
+    preconditions:
+      - A list of records for the table is displayed.
+    triggers:
+      - '(?i)^\s*(re)?assign (the |an? |this )?(selected )?(record|row|lead|opportunity|account|contact|quote|order|invoice)s?\b'
+    required_fields: []
+    steps:
+      - action: Select the row to assign in the list of rows.
+        expected: The row should be shown as selected.
+        fixed: true
+      - action: Select Assign on the command bar.
+        expected: The assign dialog box should be displayed.
+        fixed: true
+      - action: Choose User or Team in the Assign to column of the dialog box.
+        expected: A box for the name of the user or team should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The name of the user or team should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Assign in the dialog box.
+        expected: The dialog box should close and the row should be assigned.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/powerapps/user/assign-or-share-records
+        title: Assign a row to someone else
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says more than one row can be selected, and a row can be assigned to a user or team.
+      - Learn offers Me in the Assign to column; only a system administrator can assign a row owned by someone else to themselves.
+      - Learn says the lookup can be used to find the user or team, and + New creates a new user or team row.
+      - Learn uses the word row; the story word may be record.
+      - The Advanced Find path and the administrator Reassign Rows path are not covered here.
+
+  - id: OOB-REC-SHARE-001
+    title: Share a record with a user or team
+    entity: record
+    app: Model-driven app
+    preconditions:
+      - A list of records for the table is displayed.
+    triggers:
+      - '(?i)^\s*share (the |an? |this )?(selected )?(record|row|lead|opportunity|account|contact|quote|order|invoice)s?\b'
+    required_fields: []
+    steps:
+      - action: Select the row to share in the list of rows.
+        expected: The row should be shown as selected.
+        fixed: true
+      - action: Select Share on the command bar.
+        expected: The share dialog box should be displayed.
+        fixed: true
+      - action: Select the search icon in the share dialog box.
+        expected: A dialog box with a choice of User or Team should be displayed.
+        fixed: true
+      - action: Choose User or Team from the drop-down menu.
+        expected: A list of names should be displayed.
+        fixed: true
+      - action: Select the name of the user or team from the list.
+        expected: The name should be added to the share dialog box.
+        fixed: true
+      - action: Choose the type of permissions for the user or team in the share dialog box.
+        expected: The chosen permissions should be shown.
+        fixed: false
+        fields_from: story
+      - action: Select Share in the share dialog box.
+        expected: The dialog box should close and the row should be shared.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/powerapps/user/assign-or-share-records
+        title: Assign a row to someone else
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not print the names of the permission types.
+      - Learn says the owner keeps ownership of the row when it is shared, and that more than one row can be selected.
+      - Learn notes that users on early access see an updated sharing experience and links to a separate Share a row article that was not used here.
+      - Learn uses the word row; the story word may be record.
+
+  - id: OOB-REC-UNSHARE-001
+    title: Remove a user or team from a shared record
+    entity: record
+    app: Model-driven app
+    preconditions:
+      - A list of records owned by the signed-in user is displayed.
+      - The row is shared with the user or team to remove.
+    triggers:
+      - '(?i)^\s*(unshare|stop sharing|remove sharing)\b'
+      - '(?i)^\s*remove (a |the )?(user|team|someone) from (a |the )?shared (record|row)\b'
+    required_fields: []
+    steps:
+      - action: Select the shared row in the list of rows that you own.
+        expected: The row should be shown as selected.
+        fixed: true
+      - action: Select Share on the command bar.
+        expected: The share dialog box should be displayed.
+        fixed: true
+      - action: Select the user or team to remove sharing from in the share dialog box.
+        expected: The user or team should be shown as selected.
+        fixed: true
+      - action: Select Share in the share dialog box.
+        expected: The dialog box should close and the user or team should no longer have the row shared.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/powerapps/user/assign-or-share-records
+        title: Assign a row to someone else
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says only the assigned owner can remove another user from a shared row.
+      - Learn does not say how selecting the user marks them for removal, nor what the dialog shows afterward, so those outcomes are derived.
+
+  - id: OOB-REC-PDFEXPORT-001
+    title: Export a sales record to PDF and download it
+    entity: sales record
+    app: Sales Hub
+    preconditions:
+      - The sales record to print is open, for example a quote or an invoice.
+    triggers:
+      - '(?i)^\s*(export|print|download) (the |an? |this )?(\w+ )?(record |quote |invoice |order )?(to|as|a) pdf\b'
+      - '(?i)^\s*print (the |an? |this )?(quote|invoice|order|record)\b'
+    required_fields: []
+    steps:
+      - action: Select Export to PDF on the command bar.
+        expected: The Export to PDF dialog box should be displayed with a preview and a file name.
+        fixed: true
+      - action: Choose the template in the Select a template to generate PDF document box.
+        expected: The preview should refresh to show the chosen template.
+        fixed: true
+      - action: Select Download in the Export to PDF dialog box.
+        expected: The PDF file should be downloaded to the local drive.
+        fixed: true
+      - action: Open the downloaded PDF file.
+        expected: The PDF file should open and can be printed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/print-records
+        title: Print quote, invoice, or other records
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/create-quote-pdf
+        title: Export sales records to PDF
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the administrator must enable PDF generation from sales records and provide Word templates; out-of-the-box templates exist for Account, Opportunity, Order, Quote, and Invoice.
+      - Learn says Export to PDF may be under More commands if it is not on the command bar.
+      - Learn says the first template is selected by default when several exist, so choosing a template is optional.
+      - Learn does not describe a print command; printing is done from the opened PDF.
+      - Learn describes Create PDF and Email as PDF for the phone app; those are not covered here.
+
+  - id: OOB-REC-PDFEMAIL-001
+    title: Email a sales record as a PDF
+    entity: sales record
+    app: Sales Hub
+    preconditions:
+      - The sales record is open.
+      - The Export to PDF dialog box is displayed.
+    triggers:
+      - '(?i)^\s*(email|send) (the |an? |this )?(\w+ )?(record |quote |invoice |order )?(as|a|in) (a )?pdf\b'
+    required_fields: []
+    steps:
+      - action: Select Email in the Export to PDF dialog box.
+        expected: The email form should open with the important fields populated and the PDF attached.
+        fixed: true
+      - action: Read the Regarding field on the email form.
+        expected: The Regarding field should show the record from which the email was triggered, when the Sending email flag is enabled.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/create-quote-pdf
+        title: Export sales records to PDF
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn stops at the email form being populated and does not print the steps to send it.
+      - Learn says Regarding is populated only when the Sending email flag on the primary entity is enabled in the Customization area.
+      - Learn does not say which fields are populated beyond Regarding.
+
+  - id: OOB-REC-PDFSAVE-001
+    title: Save a sales record PDF to SharePoint or Dynamics
+    entity: sales record
+    app: Sales Hub
+    preconditions:
+      - The sales record is open.
+      - The Export to PDF dialog box is displayed.
+    triggers:
+      - '(?i)^\s*save (the |an? |this )?(\w+ )?pdf to (sharepoint|dynamics|the record)\b'
+    required_fields: []
+    steps:
+      - action: Select Save to SharePoint or Save to Dynamics in the Export to PDF dialog box.
+        expected: The PDF file should be saved to the SharePoint site or as a note on the record.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/create-quote-pdf
+        title: Export sales records to PDF
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn shows Save to SharePoint only when SharePoint integration and Document Management are enabled for the entity; otherwise Save to Dynamics shows, which saves the PDF as a note on the primary record if notes are enabled.
+      - Learn does not print a confirmation message for either save.
+      - Learn contradicts itself on choice, saying the buttons are selected in a list and in the FAQ that the destination cannot be chosen when SharePoint is enabled; the button shown depends on configuration.
+
+  - id: OOB-VIEW-FOCUSED-OPEN-001
+    title: Open an entity grid in focused view
+    entity: table
+    app: Sales Hub
+    preconditions:
+      - Focused view is enabled for the entity by the administrator.
+    triggers:
+      - '(?i)^\s*(open|view|show|switch to) (the )?(\w+ )?(grid |records? |list )?(in|to) (the )?focused view\b'
+      - '(?i)^\s*(open|switch to) (the )?focused view\b'
+    required_fields: []
+    steps:
+      - action: Read the entity grid that opens from the site map.
+        expected: The grid should be displayed in focused view with a work list of cards and a record details area.
+        fixed: true
+      - action: Select a record card in the work list.
+        expected: The details of the record should be displayed on the same page with the work list still visible.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/focused-view
+        title: View and manage records in focused view
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the lead grid opens in focused view by default and that other entities need the administrator to enable and set it as default.
+      - Learn says the app remembers the last view used for an entity grid.
+      - The first step starts after the site map selection, which the case step 1 covers.
+      - Learn does not print a numbered procedure for opening a record from the work list.
+
+  - id: OOB-VIEW-FOCUSED-SWITCH-001
+    title: Switch from focused view to the list view
+    entity: table
+    app: Sales Hub
+    preconditions:
+      - The entity grid is open in focused view.
+    triggers:
+      - '(?i)^\s*(switch|change) (from|out of) focused view\b'
+      - '(?i)^\s*(switch|change) (the )?focused view to (the )?(list|grid)\b'
+    required_fields: []
+    steps:
+      - action: Select Read Only Grid on the command bar.
+        expected: The entity should be displayed in the list view.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/focused-view
+        title: View and manage records in focused view
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Read Only Grid shows only when the entity has one control; with multiple controls the Show As option is displayed and a view is chosen from it.
+      - Learn says Show As is the first command bar option for users in early access updates.
+
+  - id: OOB-VIEW-FOCUSED-FILTER-001
+    title: Create an advanced filter in focused view
+    entity: table
+    app: Sales Hub
+    preconditions:
+      - The entity grid is open in focused view.
+    triggers:
+      - '(?i)^\s*(create|add|apply) (an? )?advanced filter (in|on) (the )?focused view\b'
+    required_fields: []
+    steps:
+      - action: Select Edit filters above the work list.
+        expected: The expression builder should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The filter conditions should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Apply in the expression builder.
+        expected: The filter icon should be filled blue and an advanced filter tag should be displayed under the filter options.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/focused-view
+        title: View and manage records in focused view
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says only one advanced filter can be defined for an entity in focused view.
+      - Learn says the attributes available as filters come from workspace customizations and work list card customization; some attribute types are not supported.
+      - Learn does not describe how conditions are built in the expression builder, so fields come from the story.
+
+  - id: OOB-VIEW-FOCUSED-CARD-001
+    title: Customize the work list card in focused view
+    entity: table
+    app: Sales Hub
+    preconditions:
+      - The entity grid is open in focused view.
+      - The signed-in user has read permission on the Work list user setting entity.
+    triggers:
+      - '(?i)^\s*customi[sz]e (the )?work (list|item) (card|appearance)\b'
+    required_fields: []
+    steps:
+      - action: Select More options in the work list pane.
+        expected: A menu that includes Settings should be displayed.
+        fixed: true
+      - action: Select Settings.
+        expected: The Settings dialog box should be displayed.
+        fixed: true
+      - action: Select Work item appearance in the Settings dialog box.
+        expected: The Customize section and a Preview section should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The preview should reflect the chosen work item content.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The work list card should show the customization.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/focused-view
+        title: View and manage records in focused view
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Settings icon is shown only to users with read permission on the Work list user setting entity.
+      - Learn says Switch to admin mode and Lock customization are available only for administrators.
+      - Learn says the customization is specific to the entity type and also affects the sales accelerator work list.
+      - Learn describes icon choices, up to three fields or icons per row, up to four rows, and Reset to default; the fields step covers these as Test Data.
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/sales/set-focused-view-as-default
+    reason: The page is administrator configuration (System Administrator role and Customize the System) and has no end-user action sequence.

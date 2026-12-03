@@ -1,0 +1,931 @@
+area: cs-email-inbox-timeline
+recipes:
+  - id: OOB-EMAIL-DYNTEXT-001
+    title: Insert dynamic text in an email template
+    entity: email
+    app: Power Apps
+    preconditions:
+      - The email template editor is open.
+    triggers:
+      - '(?i)^\s*insert dynamic text in (an? |the )?email template\b'
+      - '(?i)^\s*personalize (an? |the )?email template with dynamic text\b'
+    required_fields: []
+    steps:
+      - action: Place the cursor where the personalized content should appear in the template editor.
+        expected: The cursor should be in the template editor.
+        fixed: true
+      - action: Select Insert dynamic text.
+        expected: The Record type and Field name choices should be displayed.
+        fixed: true
+      - action: Pick the Record type.
+        expected: The fields for that record type should be available.
+        fixed: true
+      - action: Select the Field name.
+        expected: The dynamic text placeholder should be inserted at the cursor.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/email-dynamic-text
+        title: Personalize emails with dynamic text
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select Email Template before the editor is open, and that step is the precondition.
+      - Learn says to select the Record type and the Field name.
+      - Learn says the category chosen when the template was created determines which record types appear, and the chosen record type determines the fields.
+      - Learn says dynamic text in a hyperlink or an anchor tag is not supported.
+      - Typing a custom-entity placeholder is OOB-EMAIL-DYNCUSTOM-001.
+
+  - id: OOB-EMAIL-DYNCUSTOM-001
+    title: Type a custom field placeholder in an email template
+    entity: email
+    app: Power Apps
+    preconditions:
+      - The email template editor is open.
+    triggers:
+      - '(?i)^\s*type (a )?custom field placeholder in (an? |the )?email template\b'
+      - '(?i)^\s*insert (a )?custom field placeholder in (an? |the )?email template\b'
+    required_fields: []
+    steps:
+      - action: Enter the custom field placeholder using Test Data.
+        expected: The placeholder text should appear in the email template.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/email-dynamic-text
+        title: Personalize emails with dynamic text
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to type the placeholder directly and does not name a control for this path.
+      - Learn prints the syntax {!EntityLogicalName:FieldLogicalName;} for single line of text, currency, multiple lines of text, decimal number, and floating number.
+      - Learn prints {!EntityLogicalName:FieldLogicalName/@name;} for lookup, multi-select option set, and option set.
+      - Learn prints {!EntityLogicalName:FieldLogicalName/@date;} for date and {!EntityLogicalName:FieldLogicalName/@time;} for time.
+      - Learn's examples are {{!User:CustomerId;}} and {{!User:ModifiedOn/@date;}}.
+
+  - id: OOB-EMAIL-CONVERT-001
+    title: Convert an email to an email template
+    entity: email
+    app: model-driven apps
+    preconditions:
+      - An email message is open and composed.
+    triggers:
+      - '(?i)^\s*convert (an? |the )?email( message)? (in)?to (an? |the )?email template\b'
+      - '(?i)^\s*save (an? |the )?composed email as (an? |the )?email template\b'
+    required_fields: []
+    steps:
+      - action: Select the downward-facing caret (v) next to Insert Template.
+        expected: A drop-down list should be displayed.
+        fixed: true
+      - action: Select Convert to an email template.
+        expected: A window of template details should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Convert.
+        expected: The composed email should be saved as an email template.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/email-template-convert
+        title: Convert an email to a template in model-driven apps
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print a text label for the downward-facing caret next to Insert Template.
+      - Learn names the window fields Template name, Permission level, Category, and Language.
+      - Learn says Permission level is Organization or Individual, and that the default for Category is User.
+      - Learn says Language can show the installed language packs.
+      - Learn does not describe the screen after Convert.
+      - Going to the Templates section on the left-hand pane and selecting Email templates is site-map navigation and is not a step here.
+      - Adding data fields on the template form is OOB-EMAIL-TMPFIELDS-001.
+
+  - id: OOB-EMAIL-TMPFIELDS-001
+    title: Add data fields on an email template form
+    entity: email
+    app: model-driven apps
+    preconditions:
+      - The email template form for dynamic text is open.
+    triggers:
+      - '(?i)^\s*add data fields to (an? |the )?email template\b'
+      - '(?i)^\s*insert data fields (in|into|on) (an? |the )?email template\b'
+    required_fields: []
+    steps:
+      - action: Select Add data fields.
+        expected: Record type and Field name should appear below.
+        fixed: true
+      - action: Pick the Record type.
+        expected: The record type should be selected.
+        fixed: true
+      - action: Select the Field name.
+        expected: The field name should be selected.
+        fixed: true
+      - action: Select Insert.
+        expected: The data fields should be inserted and the form should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/email-template-convert
+        title: Convert an email to a template in model-driven apps
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Insert inserts and saves the form, and that clicking an area that does not support dynamic text displays Unable to insert.
+      - Learn says to select the Record type and the Field name, and that the default Record type is account and the default Field name is account name.
+      - Learn says the More commands icon can Move Up or Move down the record types, and that Default text sets the style of the subject and body.
+      - Those reorder and style commands are not steps in this recipe.
+      - This form is not the Insert dynamic text command in OOB-EMAIL-DYNTEXT-001.
+
+  - id: OOB-EMAIL-INSSIGN-001
+    title: Insert an email signature into an email
+    entity: email
+    app: Power Apps
+    preconditions:
+      - An email is open while it is being composed.
+    triggers:
+      - '(?i)^\s*insert (an? |the )?email signature\b'
+      - '(?i)^\s*add (an? |the )?email signature to (an? |the )?email\b'
+    required_fields: []
+    steps:
+      - action: On the command bar, select Insert Signature.
+        expected: A drop-down list of signatures should be displayed.
+        fixed: true
+      - action: From the drop-down list, select an existing signature.
+        expected: The signature should be inserted for the sender in the From field.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/email-signature
+        title: Use an email signature
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says dynamic placeholders are replaced from the user when From is a user, from the queue owner when that owner is a user, or from the team administrator when the queue owner is a team.
+      - Creating a signature from this menu is OOB-EMAIL-NEWSIGN-001.
+      - This is not the Sales Development agent email signature.
+
+  - id: OOB-EMAIL-NEWSIGN-001
+    title: Create an email signature while composing an email
+    entity: email
+    app: Power Apps
+    preconditions:
+      - An email is open while it is being composed.
+    triggers:
+      - '(?i)^\s*create (a |an )?(new )?email signature\b'
+      - '(?i)^\s*add (a |an )?new email signature\b'
+    required_fields: []
+    steps:
+      - action: On the command bar, select Insert Signature.
+        expected: A drop-down list of signatures should be displayed.
+        fixed: true
+      - action: Select New Email Signature.
+        expected: The signature details and signature editor should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save in the signature editor.
+        expected: The email signature should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/email-signature
+        title: Use an email signature
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn lists New Email Signature on the Insert Signature menu, then describes a Details section for the name and a Signature editor with Save, and it does not print one sentence that joins those screens.
+      - Learn says an inline image must be under 1 MB and might not render in the Outlook desktop app.
+      - Learn says dynamic placeholders in a signature can use only fields linked to the record type user, and that signatures can also be created for queues.
+
+  - id: OOB-EMAIL-DEFSIGN-001
+    title: Edit the default email signature
+    entity: email
+    app: Power Apps
+    preconditions:
+      - The My Email Signatures list is open.
+    triggers:
+      - '(?i)^\s*set (the )?default email signature\b'
+      - '(?i)^\s*change (the )?default email signature\b'
+    required_fields: []
+    steps:
+      - action: Select the email signature to set as the default.
+        expected: The command bar should display Edit.
+        fixed: true
+      - action: Select Edit.
+        expected: A page should open where the email default setting can be updated.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/email-signature
+        title: Use an email signature
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to open the list under Templates by selecting Email signatures, and that site-map step is the precondition.
+      - Learn says only one signature per user can be set as Is Default, and that signatures are Viewable By the individual user.
+      - Learn does not print the control that sets Is Default on the page opened by Edit.
+      - Learn says one or multiple signatures can be deleted on that page by selecting them, and it does not print a Delete label.
+
+  - id: OOB-INBOX-OPEN-001
+    title: Open an assigned item from the inbox
+    entity: inbox
+    app: Copilot Service workspace
+    preconditions:
+      - The Inbox is open.
+    triggers:
+      - '(?i)^\s*open (an? |the )?(assigned )?(case|conversation|item) from the inbox\b'
+      - '(?i)^\s*work (an? |the )?(assigned )?(case|conversation) in the inbox\b'
+    required_fields: []
+    steps:
+      - action: Select Cases or Conversations.
+        expected: A list of assigned items for that choice should be displayed.
+        fixed: true
+      - action: Select the item to work on.
+        expected: The item should open in a new tab.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-inbox
+        title: Use the inbox
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Inbox on the site map in Copilot Service workspace or Contact Center workspace, and that step is the precondition.
+      - Learn says the inbox view depends on administrator configuration and may show Live chat, Asynchronous chat, Records, Case, Email, or Voice.
+      - Learn says Case applies to Customer Service only.
+      - Opening the same item with the new session icon is OOB-INBOX-SESSION-001.
+      - Learn mentions promoting an inbox session to a regular session and prints no control for it.
+
+  - id: OOB-INBOX-SESSION-001
+    title: Open an inbox item with the new session icon
+    entity: inbox
+    app: Copilot Service workspace
+    preconditions:
+      - The Inbox is open on a list of items.
+    triggers:
+      - '(?i)^\s*open (an? |the )?inbox item in (a )?new session\b'
+      - '(?i)^\s*open (an? |the )?inbox item with the new session icon\b'
+    required_fields: []
+    steps:
+      - action: Select the new session icon on the inbox item.
+        expected: The item should open in a new tab.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-inbox
+        title: Use the inbox
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says an item can be opened in a new tab by selecting the new session icon, and it does not print a text label for that icon.
+      - Learn also names Contact Center workspace for the inbox.
+
+  - id: OOB-INBOX-FILTER-001
+    title: Filter or sort the inbox
+    entity: inbox
+    app: Copilot Service workspace
+    preconditions:
+      - The Inbox is open.
+    triggers:
+      - '(?i)^\s*filter (the )?inbox\b'
+      - '(?i)^\s*(show|filter) (unread|read) items in the inbox\b'
+      - '(?i)^\s*sort (the )?inbox\b'
+    required_fields: []
+    steps:
+      - action: In the inbox, select the Filter icon.
+        expected: The filter views should be displayed.
+        fixed: true
+      - action: Select Filter All, Unread, Read, Sort by Customer, Date, Oldest on top, or Latest on top.
+        expected: The inbox list should show items for the selected filter or sort.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-inbox
+        title: Use the inbox
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn lists Filter All, Unread, Read, Sort by Customer, Date, Oldest on top, and Latest on top in one filter step.
+      - Learn says Filter All displays read and unread items, Unread shows unread items, and Read displays opened items.
+      - Learn says Sort by Customer uses the customer record, Date uses the created date, Oldest on top shows oldest first, and Latest on top shows most recent first.
+      - Learn does not print a separate control name that groups sort apart from the Filter icon.
+      - The views page names My work items, Open work items, and Closed work items and does not print a control that selects those views.
+
+  - id: OOB-INBOX-SAVEVIEW-001
+    title: Save a personalized inbox view
+    entity: inbox
+    app: Copilot Service workspace
+    preconditions:
+      - The Cases page is open.
+    triggers:
+      - '(?i)^\s*create (a |an )?(personalized |personal )?inbox view\b'
+      - '(?i)^\s*save (a |the )?(personalized |personal )?inbox view\b'
+    required_fields: []
+    steps:
+      - action: Select Inbox view on the ribbon.
+        expected: The personalized view should appear in the left pane.
+        fixed: true
+      - action: Select the ellipsis next to the personalized view.
+        expected: The commands for that view should be displayed.
+        fixed: true
+      - action: Select Save view.
+        expected: The personalized view should be kept.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/inbox-create-personalized-view
+        title: Create personalized inbox views
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn's first step is the Copilot Service workspace site map, Cases under Service, and that step is the precondition.
+      - Learn says the administrator must enable the inbox view.
+      - Learn says Save view is optional and that an unsaved view is removed when the session ends.
+      - Learn does not print a text label for the ellipsis, and it does not describe the screen after Save view.
+      - Learn says personal views are available only to the user unless shared, and it prints no share steps on this page.
+
+  - id: OOB-INBOX-DELVIEW-001
+    title: Delete a personalized inbox view
+    entity: inbox
+    app: Copilot Service workspace
+    preconditions:
+      - A personalized inbox view is shown in the left pane.
+    triggers:
+      - '(?i)^\s*delete (a |the )?(personalized |personal )?inbox view\b'
+    required_fields: []
+    steps:
+      - action: Select the ellipsis next to the personalized view.
+        expected: The commands for that view should be displayed.
+        fixed: true
+      - action: Select Delete view.
+        expected: The personalized inbox view should be removed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/inbox-create-personalized-view
+        title: Create personalized inbox views
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select the ellipsis next to the view and then Delete view.
+      - Learn does not print a text label for the ellipsis and does not describe the screen after Delete view.
+
+  - id: OOB-TIMELINE-FILTER-001
+    title: Filter rows on the timeline
+    entity: activity
+    app: Power Apps
+    preconditions:
+      - A table record is open and the timeline is shown.
+    triggers:
+      - '(?i)^\s*filter (the )?(rows|activities|notes|posts) on the timeline\b'
+      - '(?i)^\s*filter the timeline by (row type|activity type|activity status)\b'
+    required_fields: []
+    steps:
+      - action: Select the Filter icon in the top-right navigation on the timeline.
+        expected: The filter pane should be displayed.
+        fixed: true
+      - action: Select the box next to the item in the filter pane.
+        expected: That row or activity type should be included in the filter.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/powerapps/user/add-activities
+        title: Timeline Overview for Users
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select the box next to the item, and that the items are row and activity types when an administrator enables them.
+      - Learn lists row type Notes, Posts, and Activities, activity status Active, Overdue, and Closed, and activity due date and modified date ranges.
+      - Learn says carats expand or minimize selections and does not print a text label for those carats.
+      - Learn says an icon in the filter pane clears every filter selection and does not print its label.
+      - Learn says a transparent Filter icon means nothing is applied and a dark Filter icon means filters are applied.
+      - Learn says to select the ellipses and then Remember my filters, and later says the bookmarks feature replaces the Remember my filters button.
+      - Creating the timeline row types is already covered by OOB-TIMELINE-CALL-001, OOB-TIMELINE-EMAIL-001, OOB-TIMELINE-APPOINTMENT-001, OOB-TIMELINE-TASK-001, and OOB-TIMELINE-NOTE-001.
+      - The same page says the Notes feature is not available from the timeline and also describes adding notes on the timeline.
+
+  - id: OOB-TIMELINE-BOOKMARK-001
+    title: Add a timeline bookmark
+    entity: activity
+    app: Power Apps
+    preconditions:
+      - A table record is open, the timeline is shown, and the filter selections for the bookmark are already chosen.
+    triggers:
+      - '(?i)^\s*(create|add) (a |an )?timeline bookmark\b'
+      - '(?i)^\s*save (a |an )?timeline bookmark\b'
+    required_fields: []
+    steps:
+      - action: Select the bookmark icon in the timeline action bar.
+        expected: The bookmark commands should be displayed.
+        fixed: true
+      - action: Select Add bookmark.
+        expected: A place to name the bookmark should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered name should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The bookmark should be saved and shown in the bookmark list.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/powerapps/user/add-activities
+        title: Timeline Overview for Users
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print a text label for the bookmark icon.
+      - Learn says to enter a bookmark name and does not print the name field label.
+      - Learn says the Set as default bookmark checkbox can apply to the current form or globally, and that a default bookmark shows a star icon.
+      - Learn says a form-default bookmark overrides a global one, and that a bookmark cannot be both.
+      - Learn says selecting Delete in More options deletes the bookmark directly, and that a bookmark can be renamed or updated from More options.
+      - Learn says this bookmarks section replaces the Remember my filters button, while an earlier section still says to select Remember my filters.
+      - Learn says the maximum is 15 bookmarks.
+      - This is not a report bookmark.
+
+  - id: OOB-TIMELINE-THREAD-001
+    title: Show emails as conversations on the timeline
+    entity: activity
+    app: Power Apps
+    preconditions:
+      - A table record is open and the timeline is shown.
+    triggers:
+      - '(?i)^\s*show emails as conversations on the timeline\b'
+      - '(?i)^\s*(enable|turn on) threaded emails? on the timeline\b'
+    required_fields: []
+    steps:
+      - action: Select the More commands icon on the timeline.
+        expected: A flyout menu should be displayed.
+        fixed: true
+      - action: Select Always show email as conversations.
+        expected: Emails with multiple responses should be grouped as threaded emails.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/powerapps/user/add-activities
+        title: Timeline Overview for Users
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The numbered steps say Always show email as conversations, while the More commands legend says Show email as.
+      - Learn also says to open Settings, then Personalization Settings, select the Email tab, select the Show emails as conversation on Timeline check box, and select OK.
+      - That personal-options path is not this recipe.
+      - Learn says Show more in a thread displays the rest of the responses, and that the most recent 10 responses show when a thread is expanded.
+      - Learn says the preference applies to all of the user's timeline views.
+
+  - id: OOB-TIMELINE-POST-001
+    title: Add an attachment to a timeline post
+    entity: activity
+    app: Power Apps
+    preconditions:
+      - A table record is open and the timeline shows the Create a post section.
+    triggers:
+      - '(?i)^\s*add (an? |the )?(attachment|file) to (a |the )?timeline post\b'
+      - '(?i)^\s*(add|create) (a |an )?post on the timeline\b'
+    required_fields: []
+    steps:
+      - action: In the Create a post section, select the Attach icon in the lower-left corner.
+        expected: A way to choose a file should be displayed.
+        fixed: true
+      - action: Select the file to attach to the post.
+        expected: The file should be chosen for the post.
+        fixed: true
+      - action: Select Add post.
+        expected: The post should be added on the timeline.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/powerapps/user/add-activities
+        title: Timeline Overview for Users
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print a text label for the Attach icon and does not print the file-window button labels.
+      - Learn says the supported post attachment formats are JPG, PNG, and PDF.
+      - Learn says a note or post has a maximum size of 100,000 characters, and that an administrator must enable posts.
+      - Learn says typing @ mentions a system user and typing # references a row, and those gestures are not separate steps here.
+
+  - id: OOB-TIMELINE-PIN-001
+    title: Pin a record on the timeline
+    entity: activity
+    app: Power Apps
+    preconditions:
+      - A table record is open, the timeline is shown, and the administrator has enabled pinning.
+    triggers:
+      - '(?i)^\s*pin (a |an |the )?(record|activity|note|post) (on|to|in) the timeline\b'
+    required_fields: []
+    steps:
+      - action: Select the pin icon next to the timeline record.
+        expected: The record should move to the Pinned section at the top of the timeline.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/powerapps/user/add-activities
+        title: Timeline Overview for Users
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print a text label for the pin icon.
+      - Learn says the same pin icon unpins a record and returns it to its original place.
+      - Learn says notes can be pinned by default, other activities depend on administrator setup, and the maximum is 15 pinned records.
+      - Learn says pinned records stay at the top for a year unless unpinned, and that the user needs write and delete access.
+      - Learn names other row commands that are not this recipe, including Assign, Close Activity, Add to Queue, Open Row, Delete, Reply, Reply All, Forward, Like this post, and Edit this note.
+      - Learn says View more shows an email or a conversation transcript inline, and that Preview on an attachment opens the Attachment preview dialog.
+
+  - id: OOB-NOTE-LINKREC-001
+    title: Link a timeline note to an existing record
+    entity: activity
+    app: Copilot Service workspace
+    preconditions:
+      - A case, account, or contact record is open and its timeline shows the note to link.
+    triggers:
+      - '(?i)^\s*link (a |the )?timeline note to (an? |the )?existing (table )?record\b'
+      - '(?i)^\s*move (a |the )?timeline note to (an? |the )?(existing )?(table )?record\b'
+    required_fields: []
+    steps:
+      - action: On the timeline, select the note to link.
+        expected: The note should be selected.
+        fixed: true
+      - action: Select Link to record.
+        expected: A dialog should be displayed.
+        fixed: true
+      - action: In the dialog, search for the case to move the note to.
+        expected: The matching case should be available to choose.
+        fixed: true
+      - action: Select OK.
+        expected: The note should appear only on the timeline it was moved to.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/link-note-to-entity-task
+        title: Link timeline notes with table records
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn's example moves a note from the Contoso Coffee account to the case Issue with coffee machine, and those names are examples.
+      - The first scenario says Link to record button and the second says Link to record.
+      - Learn says the confirmation asks whether the note must be unlinked from the original table, and that after OK the note appears only on the destination timeline.
+      - Learn does not print the search box label in the dialog.
+      - Learn does not name the app module, and the scenarios are an account timeline and the Active Conversation form.
+      - Creating a new record from the note is OOB-NOTE-NEWREC-001.
+
+  - id: OOB-NOTE-NEWREC-001
+    title: Create a table record from a timeline note
+    entity: activity
+    app: Copilot Service workspace
+    preconditions:
+      - A timeline note is shown on the open record.
+    triggers:
+      - '(?i)^\s*create (a |an )?table record from (a |the )?timeline note\b'
+      - '(?i)^\s*link (a |the )?timeline note to (a |an )?new (table )?record\b'
+    required_fields: []
+    steps:
+      - action: On the timeline, select the note.
+        expected: The note should be selected.
+        fixed: true
+      - action: Select Link to record.
+        expected: A window should be displayed.
+        fixed: true
+      - action: Select Add a new record.
+        expected: The configured table options should be displayed.
+        fixed: true
+      - action: Select Case, Account, or Contact.
+        expected: The form for the selected table should open.
+        fixed: true
+      - action: Enter {fields} on the quick create form using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save on the quick create form.
+        expected: The new record details should be saved.
+        fixed: true
+      - action: Select OK.
+        expected: The note should appear on the timeline of the new record.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/link-note-to-entity-task
+        title: Link timeline notes with table records
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Case, Account, or Contact appear according to administrator configuration.
+      - Learn's example selects Case and says the case form opens with fields prepopulated from the note, such as Case Title and Description when an administrator configured that copy.
+      - Learn says to add the information on the quick create case form and save the details, and it does not print the Save label.
+      - Learn says to select OK when prompted to unlink the note from the original record.
+      - A story that starts with create a case is matched by OOB-CASE-CREATE-001 before this recipe, so these triggers keep the words timeline note.
+
+  - id: OOB-KA-CREATE-001
+    title: Create a knowledge article
+    entity: knowledge article
+    app: Copilot Service workspace
+    preconditions:
+      - The Knowledge Articles list is open.
+    triggers:
+      - '(?i)^\s*create (a |an )?(new )?knowledge article\b(?! (from|template|translation|version)\b)'
+      - '(?i)^\s*author (a |an )?(new )?knowledge article\b(?! (from|template|translation|version)\b)'
+    required_fields: []
+    steps:
+      - action: Select New on the command bar.
+        expected: The New Knowledge Article page should appear.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save on the knowledge article.
+        expected: The Business Process flow bar should appear.
+        fixed: true
+      - action: On the Business Process flow bar, select Author.
+        expected: The Author stage should be displayed.
+        fixed: true
+      - action: Enter {fields} in the Author stage using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Mark for Review dropdown list, select Mark Complete.
+        expected: The author stage should be marked complete.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customer-service-hub-user-guide-knowledge-article
+        title: Create and manage knowledge articles
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn's first step is the Copilot Service workspace site map, Service then Knowledge Articles, and that step is the precondition.
+      - Learn also says knowledge management is available through the Customer Service Hub, and that articles created there are read-only in the Dynamics 365 Customer Service app.
+      - Learn names Title, Keywords, and Description in the ARTICLE CONTENT section and says to add the article content in the CONTENT section.
+      - Learn names Set Keywords, the Article Subject dropdown list, and the Assign Primary Author dropdown list on the Author stage.
+      - Learn says the Business Process flow stages are New Process, Author, Review, and Publish.
+      - Learn says Create and Read permission on Knowledge Article is required, and that knowledge manager, customer service manager, and customer service representative include it by default.
+      - Learn says to select an icon to pin the stage flyout and does not print that icon's label.
+      - Learn says Copilot can generate keywords and description and prints no control for that on this page.
+      - The rich text editor tabs Designer, HTML, and Preview, and the named formatting commands, are not a separate recipe.
+
+  - id: OOB-KA-FROMTPL-001
+    title: Create a knowledge article from a template
+    entity: knowledge article
+    app: Copilot Service workspace
+    preconditions:
+      - The Knowledge Articles list is open.
+    triggers:
+      - '(?i)^\s*create (a |an )?(new )?knowledge article from (a |the )?template\b'
+      - '(?i)^\s*use (a |the )?knowledge article template\b'
+    required_fields: []
+    steps:
+      - action: Select + New From Template.
+        expected: The Select Knowledge Article Template dialog should be displayed.
+        fixed: true
+      - action: In the Select Knowledge Article Template dialog, select the template.
+        expected: The template should be selected.
+        fixed: true
+      - action: Select OK in the Select Knowledge Article Template dialog.
+        expected: The New Knowledge Article page should open with some fields prepopulated.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save on the knowledge article.
+        expected: The knowledge article should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customer-service-hub-user-guide-knowledge-article
+        title: Create and manage knowledge articles
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn's example template name is Getting Started With Template, and that name is an example.
+      - Learn says some fields are prepopulated as defined in the template and does not list which fields.
+      - Learn points template authoring to a separate article that is not this page.
+
+  - id: OOB-KA-ATTACH-001
+    title: Attach a file to a knowledge article
+    entity: knowledge article
+    app: Copilot Service workspace
+    preconditions:
+      - A saved knowledge article is open on the Content tab.
+    triggers:
+      - '(?i)^\s*attach (a |the )?file to (a |the )?knowledge article\b'
+      - '(?i)^\s*add (an? |the )?attachment to (a |the )?knowledge article\b'
+    required_fields: []
+    steps:
+      - action: On the Content tab, select Attach Files From.
+        expected: The file location choices should be displayed.
+        fixed: true
+      - action: Select My Device or Previous Uploads.
+        expected: My Device should open local files, and Previous Uploads should open a search pane.
+        fixed: true
+      - action: Select the file to attach.
+        expected: The file should be attached to the knowledge article.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customer-service-hub-user-guide-knowledge-article
+        title: Create and manage knowledge articles
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the article must be saved before files are attached.
+      - Learn says there is no limit on the number of files and that a file must not exceed 32 MB, and that an administrator may limit the size.
+      - Learn says uploads and downloads are supported up to 4 MB for Dynamics 365 Customer Engagement on-premise and for Customer Managed Key organizations.
+      - Learn does not print the local file-window button labels or the search control label in Previous Uploads.
+      - Learn says attached files show in the Attached files section, with Select, Remove, Download, and Sort.
+
+  - id: OOB-KA-MARKREV-001
+    title: Mark a knowledge article for review
+    entity: knowledge article
+    app: Copilot Service workspace
+    preconditions:
+      - The knowledge article to mark for review is open.
+    triggers:
+      - '(?i)^\s*mark (a |the )?knowledge article for review\b'
+      - '(?i)^\s*set (a |the )?knowledge article status to needs review\b'
+    required_fields: []
+    steps:
+      - action: In the Status Reason dropdown list, select Needs Review.
+        expected: The status reason should show Needs Review.
+        fixed: true
+      - action: On the Business process flow, select Author.
+        expected: The Author stage should be displayed.
+        fixed: true
+      - action: In the Mark for Review field, select Mark Complete.
+        expected: The article should start appearing for the knowledge manager to review.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customer-service-hub-user-guide-knowledge-article
+        title: Create and manage knowledge articles
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the knowledge manager can then assign the article to team members or a queue.
+      - Learn also says to select Assign on the command bar and select a user or team, or to select Add to Queue and then select the queue.
+      - Those assign and queue choices are separate from this mark-for-review path.
+
+  - id: OOB-KA-APPROVE-001
+    title: Approve a knowledge article
+    entity: knowledge article
+    app: Copilot Service workspace
+    preconditions:
+      - The knowledge article is open on the Review stage.
+    triggers:
+      - '(?i)^\s*approve (a |the )?knowledge article\b'
+      - '(?i)^\s*approve (the )?content of (a |the )?knowledge article\b'
+    required_fields: []
+    steps:
+      - action: On the Business process bar, in the Review stage, in the Review field, select Approve.
+        expected: The article should be ready to be published.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/review-ka
+        title: Review knowledge articles
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Approve permission on the knowledge article record type is required, and that knowledge manager, customer service manager, customer service representative, and system administrator include it by default.
+      - Learn says to find an assigned article from Dashboard, My Knowledge Dashboard, and the My Active Articles stream, or from Queues and the Items available to work on view.
+      - Those paths are not steps here because the article is already open.
+      - The review page says in the application and applies to Dynamics 365 Customer Service and Dynamics 365 Contact Center standalone.
+      - The authoring article places this Business process bar in Copilot Service workspace.
+
+  - id: OOB-KA-REJECT-001
+    title: Reject a knowledge article
+    entity: knowledge article
+    app: Copilot Service workspace
+    preconditions:
+      - The knowledge article is open on the Review stage.
+    triggers:
+      - '(?i)^\s*reject (a |the )?knowledge article\b'
+      - '(?i)^\s*suggest review feedback on (a |the )?knowledge article\b'
+    required_fields: []
+    steps:
+      - action: On the Business process bar, in the Review stage, in the Review field, select Reject.
+        expected: The Reject Knowledge Article flyout should be displayed.
+        fixed: true
+      - action: Enter {fields} in the Reject Knowledge Article flyout using Test Data.
+        expected: The rejection reason should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Summary tab.
+        expected: The Summary tab should be displayed.
+        fixed: true
+      - action: In the Timeline section, select + to add a note.
+        expected: The control to add a note should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/review-ka
+        title: Review knowledge articles
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to give the reason for rejection in the Reject Knowledge Article flyout and does not print the reason field label or a confirm label.
+      - Learn says the rejected article is assigned back to the primary author.
+      - Learn says to use + in the Timeline section on the Summary tab to add a note about the requested changes, and it does not describe the note form.
+      - The + control has no text label on this page.
+
+  - id: OOB-KA-LANGORG-001
+    title: Use the organization language for knowledge articles
+    entity: knowledge article
+    app: Copilot Service workspace
+    preconditions:
+      - The Knowledge Personalization page is open.
+      - The administrator has enabled language personalization.
+    triggers:
+      - '(?i)^\s*use (the )?organization language for (authoring )?knowledge articles\b'
+      - '(?i)^\s*set (the )?knowledge article authoring language to (the )?organization language\b'
+    required_fields: []
+    steps:
+      - action: Select the Authoring tab.
+        expected: The Authoring tab should be displayed.
+        fixed: true
+      - action: Set Use organization's language value to Yes.
+        expected: The organization language should be selected for authoring.
+        fixed: true
+      - action: Select Save.
+        expected: The language preference should be saved for new knowledge articles.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/set-knowledge-article-authoring-language
+        title: Configure a default knowledge article authoring language for your organization
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Knowledge Personalization in Service in Copilot Service workspace, and that site-map step is the precondition.
+      - Learn says the organization default is set in the Copilot Service admin center, and that administrator path is not this recipe.
+      - Learn says these settings do not apply to a knowledge article created by converting a case, which is created in English.
+      - Learn says a user can either set the organization language or select a language from the list, not both at once.
+      - Choosing a language from the list is OOB-KA-LANGPICK-001.
+
+  - id: OOB-KA-LANGPICK-001
+    title: Choose a personal knowledge article authoring language
+    entity: knowledge article
+    app: Copilot Service workspace
+    preconditions:
+      - The Knowledge Personalization page is open on the Authoring tab.
+      - The administrator has enabled language personalization.
+    triggers:
+      - '(?i)^\s*choose (a |the )?preferred language for authoring knowledge articles\b'
+      - '(?i)^\s*set (a |the )?personal knowledge article authoring language\b'
+    required_fields: []
+    steps:
+      - action: Select the preferred language from the dropdown list.
+        expected: The preferred language should be selected.
+        fixed: true
+      - action: Select Save.
+        expected: The selected language should be used when a new knowledge article is created.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/set-knowledge-article-authoring-language
+        title: Configure a default knowledge article authoring language for your organization
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select the preferred language from the dropdown list and does not print that dropdown's label.
+      - Learn says the Authoring tab is under Personalization.
+      - Changing the language of one existing article is OOB-KA-LANGART-001.
+
+  - id: OOB-KA-LANGART-001
+    title: Change the language of one knowledge article
+    entity: knowledge article
+    app: Copilot Service workspace
+    preconditions:
+      - The knowledge article is open.
+    triggers:
+      - '(?i)^\s*change (the )?language of (a |the |one )?knowledge article\b'
+      - '(?i)^\s*set (the )?language field on (a |the )?knowledge article\b'
+    required_fields: []
+    steps:
+      - action: Select the Summary tab.
+        expected: The Summary tab should be displayed.
+        fixed: true
+      - action: In the Language field, select the preferred language.
+        expected: The Language field should show the selected language.
+        fixed: true
+      - action: Select Save on the knowledge article.
+        expected: The article should be saved with that language.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/set-knowledge-article-authoring-language
+        title: Configure a default knowledge article authoring language for your organization
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says this changes the language for that article only.
+      - Learn says language settings do not apply to articles created by converting a case.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/inbox-views-filters
+    reason: The page is a reference of default inbox view names, table filters, and applied conditions, and it prints no click sequence.

@@ -1,0 +1,600 @@
+area: relationship-conversation-intelligence
+recipes:
+  - id: OOB-LEAD-RELANALYTICS-001
+    title: View relationship analytics and KPIs on a lead
+    entity: lead
+    app: Sales Hub
+    preconditions:
+      - The lead record is open.
+    triggers:
+      - '(?i)^\s*(view|show|read) (the )?relationship analytics( and kpis)?( on| for)? (a|the) lead\b'
+    required_fields: []
+    steps:
+      - action: Select the Sales Insights form from the form selector on the lead.
+        expected: The Sales Insights form of the lead should be displayed.
+        fixed: true
+      - action: Select the Relationship Analytics tab.
+        expected: The relationship analytics widgets and KPIs for the lead should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/relationship-analytics
+        title: View relationship analytics and KPIs
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/relationship-analytics-overview
+        title: Relationship analytics and KPIs overview
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says "Select the Sales Insights form" and does not print where the form selector sits; the form selector wording is derived. For opportunity it says "In the views list, select the Sales Insights form".
+      - For contact records Learn says to select the AI for Sales form instead of Sales Insights.
+      - Learn says the steps for account, contact, and opportunity are similar to the lead steps.
+      - Learn says basic or enhanced insights appear depending on the Dynamics 365 Sales license and configuration, and enhanced insights need the administrator to enable and configure relationship intelligence.
+      - Learn describes the widgets as Summary, Most contacted and Most contacted by, Customer interactions, Email engagement, Email sent/received ratio, and Relationship activities for basic insights; enhanced adds Relationship health, Hourly investment, and others.
+
+  - id: OOB-LEAD-RELVIEW-001
+    title: Open the My Open Leads by Relationship view
+    entity: lead
+    app: Sales Hub
+    preconditions:
+      - The Leads list is displayed in the Sales Hub app.
+    triggers:
+      - '(?i)^\s*(open|view|show) (the )?my open leads by relationship( view)?\b'
+    required_fields: []
+    steps:
+      - action: Select My Open Leads by Relationship in the views list.
+        expected: The list should show open leads with relationship KPIs and health indicators.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/relationship-analytics
+        title: View relationship analytics and KPIs
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the relationship analytics view lists activity history and KPIs, health score and health trend, and previous and next activity; it does not print the column names.
+      - Learn says the steps for opportunity, account, and contact are similar; it prints the view name only for leads.
+      - Learn does not state how to open the views list, so the step names only the view.
+
+  - id: OOB-OPP-RELPIPELINE-001
+    title: Show the Relationship Pipeline chart on opportunities
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The Opportunities list is displayed in the Sales Hub app.
+    triggers:
+      - '(?i)^\s*(show|view|open) (the )?relationship pipeline( chart| view)?\b'
+    required_fields: []
+    steps:
+      - action: Select My Open Opportunities by Relationship in the views list.
+        expected: The list of open opportunities with relationship information should be displayed.
+        fixed: true
+      - action: Select Show Chart in the command bar.
+        expected: A chart area should be displayed with a charts list.
+        fixed: true
+      - action: Select Relationship Pipeline in the charts list.
+        expected: A bubble chart should plot each upcoming opportunity by estimated close date and relationship health.
+        fixed: true
+      - action: Read the bubble sizes and colors on the chart.
+        expected: Bubble size should show estimated revenue and color should show relationship health.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/relationship-analytics
+        title: View relationship analytics and KPIs
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Go to Sales > Opportunities first; that navigation is the case's step 1 and is left out here.
+      - Learn states health is on the y-axis, estimated close date on the x-axis, and colors green for good, amber for fair, red for poor, blue for pending computation, and gray for no computation.
+      - Learn says opportunities with a past or missing estimated close date are not shown.
+      - Learn says hovering over a bubble shows the opportunity name and selecting a bubble opens its record; these are not separate steps here.
+
+  - id: OOB-OPP-SIMILARWON-001
+    title: View similar won deals on the opportunity relationship analytics tab
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The opportunity record is open.
+      - The administrator has set up enhanced relationship analytics.
+    triggers:
+      - '(?i)^\s*(compare|view|show) (the )?(kpis (of|for) (an|the) opportunity with )?similar won (deals|opportunities)\b'
+    required_fields: []
+    steps:
+      - action: Select the Sales Insights form from the form selector on the opportunity.
+        expected: The Sales Insights form of the opportunity should be displayed.
+        fixed: true
+      - action: Select the Relationship Analytics tab.
+        expected: The enhanced relationship analytics for the opportunity should be displayed.
+        fixed: true
+      - action: Read the Similar won deals list.
+        expected: A list of similar opportunities closed as won should be displayed with activities count, time spent, response time, and response ratio.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/relationship-analytics
+        title: View relationship analytics and KPIs
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/relationship-analytics-overview
+        title: Relationship analytics and KPIs overview
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says "In the views list, select the Sales Insights form"; the form selector wording is derived.
+      - The Similar won deals widget name and its columns come from the overview page; the relationship-analytics page only names the Relationship Analytics tab.
+      - Learn says similar deals won in the past two years are compared and, if none are detected, KPIs of the top 100 won opportunities are shown.
+      - Learn says the Similar won deals list is refreshed every seven days.
+      - Learn says the administrator must set up enhanced relationship analytics.
+
+  - id: OOB-LEAD-WKW-001
+    title: Switch the Who Knows Whom widget between graph and list on a lead
+    entity: lead
+    app: Sales Hub
+    preconditions:
+      - The lead record is open.
+      - The user has permission to view the Who Knows Whom widget.
+    triggers:
+      - '(?i)^\s*(view|show|read) (the )?who knows whom( widget)?\b'
+    required_fields: []
+    steps:
+      - action: On the lead form, read the Who Knows Whom widget.
+        expected: Up to five people in the organization who communicated with the lead should be displayed with connection strength.
+        fixed: true
+      - action: Select the icon in the upper-right corner of the Who Knows Whom widget.
+        expected: The widget should switch between the graph view and the list view.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/who-knows-whom
+        title: Who knows whom in Dynamics 365 Sales
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the widget is available on the Sales Insights form and on the main Contact and Lead form.
+      - Learn does not print a name for the icon.
+      - Learn says that without sufficient privileges a message is shown and the administrator must grant access.
+      - Learn says basic suggestions use Dynamics 365 emails and meetings; enhanced suggestions need server-side synchronization and a specific license.
+      - Learn also describes the same widget on a contact; this recipe is written for the lead.
+
+  - id: OOB-LEAD-WKW-002
+    title: Get introduced to a lead through a colleague
+    entity: lead
+    app: Sales Hub
+    preconditions:
+      - The lead record is open.
+      - The Who Knows Whom widget is displayed on the lead.
+    triggers:
+      - '(?i)^\s*get introduced to (a|the) (lead|contact)\b'
+    required_fields: []
+    steps:
+      - action: Read the connection strength of each colleague in the Who Knows Whom widget.
+        expected: Each colleague should be shown with a connection strength.
+        fixed: true
+      - action: Select Get introduced for the chosen colleague.
+        expected: A template email requesting an introduction should be displayed.
+        fixed: true
+      - action: Enter the email changes using Test Data.
+        expected: The edited email content should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/who-knows-whom
+        title: Who knows whom in Dynamics 365 Sales
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to identify a colleague by connection strength and select Get introduced; it does not say how the colleague is picked beside the button.
+      - Learn says "Refine the template email and send it" and does not print the send control label, so no send step is written.
+      - Learn does not describe how the template email is displayed, so the expected result is derived.
+      - Learn says that if the Get introduced button is not shown, the administrator must set up server-side synchronization.
+
+  - id: OOB-CI-HOME-001
+    title: Filter the conversation intelligence home page by time period
+    entity: conversation intelligence
+    app: Conversation intelligence
+    preconditions:
+      - The user is signed in to the Conversation intelligence app and its home page is displayed.
+    triggers:
+      - '(?i)^\s*(filter|change) the (conversation intelligence )?home page (by|to) (a )?time period\b'
+    required_fields: []
+    steps:
+      - action: Select a value in the Time period filter.
+        expected: The Base KPIs, What are customers talking about, What characterizes top sellers, and Are my team's deals on track sections should show the chosen period.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/dynamics365-sales-insights-app-home-page
+        title: View overall insights of your sales and sellers
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn lists the time periods as the last 24 hours, the last seven days, this month, all time, or a custom time period, and prints This month as a label.
+      - Learn does not print the control type of the Time period filter.
+      - Learn says the app is at sales.ai.dynamics.com and is a separate app from Sales Hub.
+      - By default the page shows information from the day the application was configured for the organization.
+
+  - id: OOB-CI-HOME-002
+    title: Open Show details for the customer sentiment insight
+    entity: conversation intelligence
+    app: Conversation intelligence
+    preconditions:
+      - The user is signed in to the Conversation intelligence app and its home page is displayed.
+    triggers:
+      - '(?i)^\s*(view|open) (the )?customer sentiment details\b'
+    required_fields: []
+    steps:
+      - action: Select Show details in the customer sentiment insight under What are customers talking about.
+        expected: A details page should show sentiment trends over time and the calls included in the analysis.
+        fixed: true
+      - action: Select a call in the list of calls included in the analysis.
+        expected: The summary of the selected call should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/dynamics365-sales-insights-app-home-page
+        title: View overall insights of your sales and sellers
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn lists Show details for tracked keywords, tracked competitors, and other brands and organizations in the same way; only customer sentiment is written here.
+      - Learn does not print the label of the list of calls on the details page.
+      - Learn says the insight depends on the license and on the security role of the user.
+
+  - id: OOB-CI-TEAM-001
+    title: Open Team Overview and change the time filter
+    entity: conversation intelligence
+    app: Conversation intelligence
+    preconditions:
+      - The user is signed in to the Conversation intelligence app.
+    triggers:
+      - '(?i)^\s*(view|open) (the )?team overview( page)?\b'
+    required_fields: []
+    steps:
+      - action: Select Team Overview.
+        expected: The Team overview page should display Team insights, Customer sentiment, and Conversation style.
+        fixed: true
+      - action: Select a period in the time filter.
+        expected: The data on the page should be shown for the chosen period.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/conversation-intelligence-team-overview
+        title: Understand team overview feature in conversation intelligence
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn gives the periods as the last 7 days, last 30 days, or last 90 days and does not print the label of the time filter control.
+      - Learn describes the page for sales managers.
+      - Learn lists Overall customer sentiment, Customer sentiment over time, Customer sentiment by sales rep, Talk to listen ratio, Talking speed, Switches per hour, Pause before speaking, and Longest customer monologue.
+
+  - id: OOB-CI-SELLER-001
+    title: View seller details as a sales manager
+    entity: conversation intelligence
+    app: Conversation intelligence
+    preconditions:
+      - The user is signed in to the Conversation intelligence app as a sales manager.
+    triggers:
+      - '(?i)^\s*(view|open) (the )?seller details( page)?\b'
+    required_fields: []
+    steps:
+      - action: Select Seller Details.
+        expected: The Seller details page should be displayed.
+        fixed: true
+      - action: Select a timeline in the date filter.
+        expected: The page should show data for the chosen timeline.
+        fixed: true
+      - action: Select a seller from the drop-down list in the basic information section.
+        expected: The insights, statistics, and call history of the chosen seller should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/conversation-intelligence-seller-details
+        title: Work with call intelligence feature
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the page content varies by role; a seller sees their own information and has no seller drop-down.
+      - Learn prints the sections as Date filter, Basic information, Insights, Statistics, and Call history.
+      - Learn says a manager can comment on call transcripts and send an email or chat with the seller from the basic information section; the icon names are email icon and chat icon and are not written as steps.
+
+  - id: OOB-CI-CALLSUMMARY-001
+    title: Open a call summary from Seller Details in the Conversation intelligence app
+    entity: phone call
+    app: Conversation intelligence
+    preconditions:
+      - The Seller Details page is displayed in the Conversation intelligence app.
+      - The administrator has configured conversation intelligence to process call recordings.
+    triggers:
+      - '(?i)^\s*(view|open) (the )?call summary (in|from) (the )?(conversation intelligence app|seller details)\b'
+    required_fields: []
+    steps:
+      - action: Go to the Call history section on the Seller Details page.
+        expected: A list of calls should be displayed.
+        fixed: true
+      - action: Select a call in the Call history section.
+        expected: The call summary page should be displayed with its Overview, Notes, Mentions, and Transcript tabs.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/view-and-understand-call-summary
+        title: View and understand call summary page in Conversation Intelligence app
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says that if no call data is shown, change the time period at the top of the page.
+      - Learn prints Overview, Notes, Mentions, and Transcript as tabs of the call summary page.
+      - Learn says call processing requires the Teams setup for conversation intelligence.
+
+  - id: OOB-CI-NOTES-001
+    title: Write a call summary on the Notes tab in the Conversation intelligence app
+    entity: phone call
+    app: Conversation intelligence
+    preconditions:
+      - The call summary page is open in the Conversation intelligence app.
+    triggers:
+      - '(?i)^\s*(write|add) (a )?call (summary|notes)\b'
+    required_fields: []
+    steps:
+      - action: Go to the Notes tab.
+        expected: Any notes taken during the meeting should be displayed.
+        fixed: true
+      - action: Enter the call notes using Test Data.
+        expected: The entered notes should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Add next to an item in the Suggested notes pane.
+        expected: The item should be added to the call summary notes.
+        fixed: true
+      - action: Select Save on the Notes tab.
+        expected: The call summary should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/view-and-understand-call-summary
+        title: View and understand call summary page in Conversation Intelligence app
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Add all option is under More options (…) of Suggested notes; it is not written as a step here.
+      - Learn says call highlights are not generated if the meeting recording exceeds 70 minutes.
+      - Learn says the Action items tab was removed from June 2024 and the Notes tab now includes action items.
+      - Learn says selecting a timestamp on a note goes to that point in the transcript and playback.
+      - The Suggested notes step is optional in Learn; a story that adds no suggested note skips it.
+
+  - id: OOB-CI-NOTES-002
+    title: Copy a call summary to the clipboard in the Conversation intelligence app
+    entity: phone call
+    app: Conversation intelligence
+    preconditions:
+      - The call summary page is open in the Conversation intelligence app.
+      - The call notes are saved.
+    triggers:
+      - '(?i)^\s*(copy|share) (the |a )?call (summary|notes)\b'
+    required_fields: []
+    steps:
+      - action: Select Copy to clipboard in the notes section.
+        expected: The call summary should be copied with Subject, Participants, Call date and time, Related records, and Summary.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/view-and-understand-call-summary
+        title: View and understand call summary page in Conversation Intelligence app
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/view-and-understand-call-summary-sales-app
+        title: View and understand the call summary page
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - The Sales Hub page says the Copy to clipboard option does not appear if notes are not saved.
+      - Learn says to paste the summary into the email body; pasting happens outside Dynamics 365 and is not a step.
+
+  - id: OOB-CI-SYSMON-001
+    title: Open System Monitoring and review failed calls
+    entity: conversation intelligence
+    app: Conversation intelligence
+    preconditions:
+      - The user is signed in to the Conversation intelligence app.
+    triggers:
+      - '(?i)^\s*(monitor|review) (call|failed call)s? (processing|status)\b'
+      - '(?i)^\s*(open|view) (the )?system monitoring( page)?\b'
+    required_fields: []
+    steps:
+      - action: Select System Monitoring.
+        expected: The System monitoring page should show the Completion rate, Total call status, and a list of calls.
+        fixed: true
+      - action: Select the Failed tab above the list of calls.
+        expected: The list should show only calls whose processing failed.
+        fixed: true
+      - action: Select the error shown for a failed call.
+        expected: A pop-up window should show why the call failed, what to do to resolve it, and an Activity ID.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/monitor-call-insight-processing
+        title: Monitor call and insight processing in conversation intelligence
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the calls shown depend on the role, which is administrator, sales manager, or seller.
+      - Learn prints the list columns as Call process date, File name, Seller, and Status.
+      - Learn prints the tabs as Completed, In progress, and Failed.
+      - Learn says the Activity ID can be copied and given to the support team; copying is not written as a step.
+
+  - id: OOB-ACT-CALLSUMMARY-001
+    title: Open the Call summary tab of a phone call activity in the Sales Hub app
+    entity: phone call
+    app: Sales Hub
+    preconditions:
+      - The Sales Hub app is open.
+      - The phone call has ended and its recording has been processed by conversation intelligence.
+      - The administrator has configured conversation intelligence to process call recordings.
+    triggers:
+      - '(?i)^\s*(view|open) (the )?call summary (of|for|on) (a|the) phone call( activity)?\b'
+    required_fields: []
+    steps:
+      - action: Select Change area at the lower left of the Sales Hub app and then select Sales.
+        expected: The Sales area should be displayed.
+        fixed: true
+      - action: Select Activities.
+        expected: The list of activities should be displayed.
+        fixed: true
+      - action: Select the phone call activity for which the call summary is needed.
+        expected: The phone call activity should be displayed.
+        fixed: true
+      - action: Select the Call summary tab.
+        expected: The call summary page should show the Overview, Notes, Mentions, and Transcript tabs.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/view-and-understand-call-summary-sales-app
+        title: View and understand the call summary page
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn writes "select Change area > Sales, and then select Activities"; the location of Change area is not printed and is derived.
+      - Learn says that if opportunities are associated with the call, the Related opportunity tab shows them and an opportunity can be added by searching for it.
+      - Learn says the Mentions tab items and Highlights tab names differ between the Conversation intelligence app page and this page.
+      - This path replaces the case's step 1 navigation only when the story names the Activities list.
+
+  - id: OOB-ACT-CALLSUMMARY-002
+    title: Write a call summary on the Notes tab in the Sales Hub app
+    entity: phone call
+    app: Sales Hub
+    preconditions:
+      - The Call summary tab of the phone call activity is open.
+    triggers:
+      - '(?i)^\s*(write|add) (a )?call summary (in|on) (the )?sales hub\b'
+    required_fields: []
+    steps:
+      - action: Go to the Notes tab on the call summary.
+        expected: Any notes taken during the call should be displayed.
+        fixed: true
+      - action: Select the bulb icon to show the Suggested notes pane.
+        expected: The Suggested notes pane should list call highlights and action items.
+        fixed: true
+      - action: Select Add for a call highlight or action item.
+        expected: The item should be added to the call summary.
+        fixed: true
+      - action: Enter the call notes using Test Data.
+        expected: The entered notes should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save on the Notes tab.
+        expected: The call summary should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/view-and-understand-call-summary-sales-app
+        title: View and understand the call summary page
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select the bulb icon only if the Suggested notes pane is not shown.
+      - Learn says the Add all option is under More options (…) and a timestamp opens that point in the transcript.
+      - Learn says the Notes tab cannot create tasks, calls, or emails from action items.
+
+  - id: OOB-ACT-TRANSCRIPT-001
+    title: Add a comment on a call transcript in the Sales Hub app
+    entity: phone call
+    app: Sales Hub
+    preconditions:
+      - The Call summary tab of the phone call activity is open.
+    triggers:
+      - '(?i)^\s*(add|post) (a )?comment (to|on) (a |the )?(call )?transcript\b'
+    required_fields: []
+    steps:
+      - action: Go to the Transcript tab on the call summary.
+        expected: A timeline and written record of the call should be displayed.
+        fixed: true
+      - action: Hover over the part of the transcript that needs a comment.
+        expected: An Add comment option should be displayed.
+        fixed: true
+      - action: Select Add comment.
+        expected: A box for the comment should be displayed.
+        fixed: true
+      - action: Enter the comment using Test Data.
+        expected: The entered comment should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save under the comment.
+        expected: The comment should be saved and a comment icon should appear on the timeline.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/view-and-understand-call-summary-sales-app
+        title: View and understand the call summary page
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/view-and-understand-call-summary
+        title: View and understand call summary page in Conversation Intelligence app
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says managers can comment and sellers can reply to or add their own comments.
+      - Learn says a comment icon is added on the timeline and selecting it goes to the comment in the transcript.
+      - The Conversation intelligence app page gives the same Add comment and Save actions.
+
+  - id: OOB-CALL-TEAMSREC-001
+    title: Record a Teams call for real-time analysis
+    entity: phone call
+    app: Sales Hub
+    preconditions:
+      - A call is connected through the Teams dialer.
+      - The administrator has configured Microsoft Teams for conversation intelligence.
+    triggers:
+      - '(?i)^\s*(record|analyze) (a )?teams call\b'
+    required_fields: []
+    steps:
+      - action: Turn on the Record option on the connected call.
+        expected: Real-time analysis of the call should start.
+        fixed: true
+      - action: Go to the Notes tab on the call.
+        expected: A place to take meeting notes should be displayed.
+        fixed: true
+      - action: Enter the call notes using Test Data.
+        expected: The entered notes should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Go to the Transcript tab on the call.
+        expected: A real-time transcript with a timeline of who said what should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/get-real-time-call-data-through-teams-call
+        title: Get real-time call data through Teams calls in Dynamics 365 Sales
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to choose the call language on the dialer before the call starts.
+      - Learn says the Record option appears when the call is connected.
+      - Learn says added notes are saved automatically to the activity timeline and appear on the Call summary tab of the phone call activity.
+      - Learn says defined keywords and competitors are shown in bold in the transcript.
+      - Learn also names a Details tab to connect and edit the relevant record; it is not written as a step.
+
+  - id: OOB-CALL-TEAMSREC-002
+    title: Open the full summary after a Teams call ends
+    entity: phone call
+    app: Sales Hub
+    preconditions:
+      - A Teams call recorded with the Record option has ended.
+    triggers:
+      - '(?i)^\s*(view|open) (the )?full summary (of|for) (a |the )?teams call\b'
+    required_fields: []
+    steps:
+      - action: Select Full summary after the call ends.
+        expected: The call summary page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/get-real-time-call-data-through-teams-call
+        title: Get real-time call data through Teams calls in Dynamics 365 Sales
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not print where Full summary appears.
+      - Learn points to the Sales Hub call summary page for what the summary contains.
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/sales/relationship-analytics-overview
+    reason: Concept page that describes the basic and enhanced relationship insight widgets and has no click-by-click user sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/sales/relationship-analytics-kpi-calculations
+    reason: Reference page on how KPIs and the health score are calculated by the system, with no user sequence.

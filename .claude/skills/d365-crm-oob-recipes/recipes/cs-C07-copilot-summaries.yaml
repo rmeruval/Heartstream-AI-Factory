@@ -1,0 +1,897 @@
+area: cs-copilot-summaries
+recipes:
+  - id: OOB-SCHEDCAL-VIEW-001
+    title: Change the Schedule Calendar view
+    entity: activity
+    app: Copilot Service workspace
+    preconditions:
+      - The Schedule Calendar page is open in Copilot Service workspace.
+    triggers:
+      - '(?i)^\s*(change|switch) (the )?schedule calendar view\b'
+      - '(?i)^\s*show (the )?schedule calendar (agenda|day|week|month) view\b'
+    required_fields: []
+    steps:
+      - action: In the top-right menu, select Agenda, Day, Week, or Month.
+        expected: The Schedule Calendar should show the selected view.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-agent-calendar
+        title: Use the Schedule Calendar
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn's first step selects Schedule Calendar under Workforce Management in the Copilot Service workspace site map. The recipe starts with that page open.
+      - Learn does not print a label for the top-right menu. The view names it prints are Agenda, Day, Week, and Month.
+      - Learn says those views are read-only.
+      - Learn says the Schedule Calendar is not supported in the Government Community Cloud (GCC) or sovereign clouds.
+      - The manifest classifies this page as Service Activity. Learn describes the workforce Schedule Calendar.
+
+  - id: OOB-RICHMSG-SEND-001
+    title: Send a rich message
+    entity: record
+    app: Dynamics 365 Customer Service
+    preconditions:
+      - The compose surface where Rich messages can be selected is open.
+    triggers:
+      - '(?i)^\s*send (a |the )?rich message\b'
+    required_fields: []
+    steps:
+      - action: Select Rich messages.
+        expected: The rich message panel should be displayed.
+        fixed: true
+      - action: Enter {fields} in the rich message panel using Test Data.
+        expected: Matching rich messages should be listed.
+        fixed: false
+        fields_from: story
+      - action: Select the rich message.
+        expected: The rich message should open in the Rich media message application pane.
+        fixed: true
+      - action: Read the preview tab.
+        expected: The contents of the selected rich message should be displayed.
+        fixed: true
+      - action: Select Send to customer.
+        expected: The rich message should be sent to the customer.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/rich-messages-conversation-control
+        title: Send rich messages
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not name Customer Service Hub, Copilot Service workspace, or another app on this page.
+      - The manifest entity is Product. Learn describes rich messages, not the product record.
+      - Learn also says to select the rich message icon. It prints no text label for that icon beyond Rich messages.
+      - Learn calls the lookup box the search bar. The entry step omits that word.
+      - Learn names rich media message type filters and does not print the filter option labels.
+      - Learn says some Live chat and WhatsApp rich messages can be customized when an administrator enables that configuration, and it prints no edit controls. Those customizations are single-use.
+      - Keyboard shortcuts that add a keyword or tag after /rm are described as optional text, not a separate control sequence.
+
+  - id: OOB-RICHMSG-RM-001
+    title: List rich messages with the rm command
+    entity: record
+    app: Dynamics 365 Customer Service
+    preconditions:
+      - The compose surface where a rich message command can be typed is open.
+    triggers:
+      - '(?i)^\s*list rich messages with /rm\b'
+      - '(?i)^\s*review rich messages with /rm\b'
+    required_fields: []
+    steps:
+      - action: Type /rm.
+        expected: The list of rich messages should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/rich-messages-conversation-control
+        title: Send rich messages
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints the command as /rm.
+      - Learn does not name the app on this page.
+
+  - id: OOB-EXTDATA-UPLOAD-001
+    title: Upload an external workforce data file
+    entity: record
+    app: Copilot Service workspace
+    preconditions:
+      - The Active File uploads page is open in Copilot Service workspace.
+    triggers:
+      - '(?i)^\s*upload (an |the )?external data file\b'
+      - '(?i)^\s*import historical data\b'
+    required_fields: []
+    steps:
+      - action: On the Active File uploads page, select New.
+        expected: The New WEM File Upload page should appear.
+        fixed: true
+      - action: Enter {fields} on the New WEM File Upload page using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the New WEM File Upload page, select Save.
+        expected: The File field should become editable.
+        fixed: true
+      - action: For File, select Choose File.
+        expected: The file choice should be displayed.
+        fixed: true
+      - action: Select the CSV file.
+        expected: The CSV file should be shown in File.
+        fixed: true
+      - action: On the file upload record, select Save.
+        expected: Validation should run and Validation Status should be set.
+        fixed: true
+      - action: Read Validation Status.
+        expected: Validation Status should show Not Validated, In Progress, Successful, or Error.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/dynamics365/contact-center/use/workforce-management-import-historical-data
+        title: Manage external data
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn's first step selects Manage External Data under Workforce Management in the Copilot Service workspace site map. The recipe starts on the Active File uploads page.
+      - Learn names Name, File data interval, and File Type as the values entered before the first save. It does not mark them required.
+      - File data interval values Learn prints are Intraday (short term) and Daily (long term).
+      - File Type values Learn prints are External historical data for forecast scenario, External forecast data for capacity planning, and Capacity plan parameter override.
+      - Learn says the File field is locked until the record exists, and that the maximum upload size is 128 MB.
+      - Learn does not name the file-choice dialog or a confirm button after Choose File.
+      - Learn says a failed file can be corrected and uploaded again on the same record, and that Error Details lists the row messages. That retry uses the same Choose File and Save path.
+      - Learn says the WFM Forecaster or WFM Administrator role is required, and that an administrator installed the Workforce Management package.
+      - The CSV column templates, sample rows, and validation rules on this page are reference text, not a click sequence.
+      - New and Save are qualified with the page name so they are not the ordinary New and Save steps.
+
+  - id: OOB-EXTDATA-FORECAST-001
+    title: Use an external file on a forecast scenario
+    entity: record
+    app: Copilot Service workspace
+    preconditions:
+      - A forecast scenario is open to create or edit.
+    triggers:
+      - '(?i)^\s*use (an |the )?external data file (in|on|for) (a |the )?forecast scenario\b'
+    required_fields: []
+    steps:
+      - action: In historical data source, select External.
+        expected: External should be shown as the historical data source.
+        fixed: true
+      - action: In Forecast external data file, select the validated file.
+        expected: The validated file should be shown in Forecast external data file.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/dynamics365/contact-center/use/workforce-management-import-historical-data
+        title: Manage external data
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to set the historical data source to External. It prints that phrase in a sentence and does not show the field caption casing.
+      - Learn says the file appears in the data source list only after validation and only for a matching file type and data interval.
+
+  - id: OOB-EXTDATA-CAPACITY-001
+    title: Use an external file on a capacity plan
+    entity: record
+    app: Copilot Service workspace
+    preconditions:
+      - A capacity plan is open to create or edit.
+    triggers:
+      - '(?i)^\s*use (an |the )?external file (in|on|for) (a |the )?capacity plan\b'
+    required_fields: []
+    steps:
+      - action: Select the external file source.
+        expected: The external file source should be selected.
+        fixed: true
+      - action: In External forecast file, select the validated file.
+        expected: The validated file should be shown in External forecast file.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/dynamics365/contact-center/use/workforce-management-import-historical-data
+        title: Manage external data
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select the external file source and does not print a separate button caption for that choice.
+      - Parameter overrides are OOB-EXTDATA-OVERRIDE-001.
+
+  - id: OOB-EXTDATA-OVERRIDE-001
+    title: Select a capacity plan parameter override file
+    entity: record
+    app: Copilot Service workspace
+    preconditions:
+      - A capacity plan is open to create or edit.
+    triggers:
+      - '(?i)^\s*override (the )?capacity plan parameters with (an |the )?external file\b'
+    required_fields: []
+    steps:
+      - action: In Capacity plan parameter override, select a validated parameter override file.
+        expected: The parameter override file should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/dynamics365/contact-center/use/workforce-management-import-historical-data
+        title: Manage external data
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select the override file separately from External forecast file.
+      - Learn does not describe another confirm control after that selection.
+
+  - id: OOB-ADHREP-VIEW-001
+    title: View the adherence history report
+    entity: dashboard
+    app: Copilot Service workspace
+    preconditions:
+      - The adherence history report is open in Copilot Service workspace.
+    triggers:
+      - '(?i)^\s*(view|open|filter) (the )?adherence history report\b'
+    required_fields: []
+    steps:
+      - action: Set the date range.
+        expected: The reporting period should be shown.
+        fixed: true
+      - action: Select one or more customer service representatives.
+        expected: The selected representatives should be shown.
+        fixed: true
+      - action: Select Apply.
+        expected: The report should update to display adherence data for those selections.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/dynamics365/contact-center/use/workforce-management-use-adherence-history-report
+        title: Use the adherence history report
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn's first step selects Adherence historical analytics under Workforce management in the Copilot Service workspace site map. The recipe starts with the report open.
+      - The filter table names Duration for the reporting period and Agent for the representative filter. The numbered steps say date range and customer service representatives, and do not print those filter titles in the procedure.
+      - Learn also names Time Zone, Shift Plan, and Planning group. It does not give a separate click sequence for them beyond using the filter.
+      - Summary cards, the representative grid, the activity summary grid, status values, and the calculation example are report reference, not extra clicks.
+      - Learn says an administrator installed the Workforce Management for Customer Service package and enabled Workforce Management in Copilot Service admin center.
+
+  - id: OOB-INTRA-VIEW-001
+    title: View the intraday performance report
+    entity: dashboard
+    app: Copilot Service workspace
+    preconditions:
+      - The intraday performance report is open in Copilot Service workspace.
+    triggers:
+      - '(?i)^\s*(view|open) (the )?intraday performance report\b'
+    required_fields: []
+    steps:
+      - action: Select a Planning group.
+        expected: The planning group should be selected.
+        fixed: true
+      - action: Select a Shift Plan.
+        expected: The shift plan should be selected.
+        fixed: true
+      - action: Select Channels.
+        expected: The chosen channels should be shown.
+        fixed: true
+      - action: Select Queues.
+        expected: The chosen queues should be shown.
+        fixed: true
+      - action: Use the date box or the arrows to select the day.
+        expected: The report should show a row for each interval in that day.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/dynamics365/contact-center/use/workforce-management-use-performance-report
+        title: Use the intraday performance report (preview)
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - This is a preview feature.
+      - Learn's first step selects Intraday Performance under Workforce management in the Copilot Service workspace site map. The recipe starts with the report open.
+      - Learn puts Planning group and Shift Plan in one numbered step, and Channels and Queues in one numbered step. They are split here so each control is its own step.
+      - Learn says that when there is no active planning group, the Planning group filter is hidden and the Shift Plan is selected directly.
+      - Learn says the current day opens by default.
+      - Column groups, metric definitions, the Columns control, the horizontal scroll bar, and the Updated time are report reference, not this sequence.
+      - Learn says an administrator installed the Workforce Management for Customer Service package and enabled Intraday Performance, and that a published shift plan with a capacity plan and forecast scenario is required.
+
+  - id: OOB-INTRA-REFRESH-001
+    title: Refresh the intraday performance report
+    entity: dashboard
+    app: Copilot Service workspace
+    preconditions:
+      - The intraday performance report is open.
+    triggers:
+      - '(?i)^\s*refresh (the )?intraday performance report\b'
+    required_fields: []
+    steps:
+      - action: Select Refresh on the intraday performance report.
+        expected: The latest values should be retrieved without reloading the page.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/dynamics365/contact-center/use/workforce-management-use-performance-report
+        title: Use the intraday performance report (preview)
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Refresh to retrieve the latest values immediately, and that Updated shows when the data was last retrieved.
+      - The step names the report so it is not the ordinary refresh wording used on a row summary.
+
+  - id: OOB-INTRA-EXPORT-001
+    title: Export the intraday performance report
+    entity: dashboard
+    app: Copilot Service workspace
+    preconditions:
+      - The intraday performance report is open.
+    triggers:
+      - '(?i)^\s*export (the )?intraday performance report\b'
+    required_fields: []
+    steps:
+      - action: Select Export on the intraday performance report.
+        expected: The current grid, including the filter selections, should be exported to a Microsoft Excel workbook.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/dynamics365/contact-center/use/workforce-management-use-performance-report
+        title: Use the intraday performance report (preview)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn describes Export as a control that exports the current grid to a Microsoft Excel workbook. It does not print the imperative Select Export.
+
+  - id: OOB-CASESUM-EXPAND-001
+    title: Expand the Copilot case summary card
+    entity: case
+    app: Copilot Service workspace
+    preconditions:
+      - A case is open in Copilot Service workspace.
+    triggers:
+      - '(?i)^\s*(view|expand) (the )?copilot case summary\b'
+      - '(?i)^\s*expand (the )?case summary card\b'
+    required_fields: []
+    steps:
+      - action: Select the case summary card.
+        expected: The case summary card should expand.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/copilot-use-summary
+        title: Use Copilot-generated case summaries
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the card is collapsed by default. The model-driven page at https://learn.microsoft.com/power-apps/user/copilot-case-summary says a new session starts with the card expanded until it is collapsed once, and then it stays collapsed. The two Learn pages disagree. This recipe follows the Copilot Service workspace page.
+      - Learn says the card location and the paragraph or structured format depend on the case form and administrator configuration.
+      - Learn says you can copy the summary, refresh it, and provide feedback, and it prints no control labels for those actions.
+      - Learn says a summary is not generated when the source descriptions Copilot uses are fewer than 38 words in English, not counting spaces.
+      - Learn says a summary can also be generated for resolved or canceled cases, and from the Ask a question tab. That tab's clicks are on another article.
+      - Learn says an administrator enabled the Copilot case summary feature. The page applies to Dynamics 365 Customer Service only.
+      - This card is not the opportunity summary insight banner, and Learn does not print See full summary on this page.
+
+  - id: OOB-CASESUM-RELATED-001
+    title: Show more related record summaries on a case
+    entity: case
+    app: Copilot Service workspace
+    preconditions:
+      - The case summary card is expanded and related record summaries are displayed.
+    triggers:
+      - '(?i)^\s*show more related records on (the )?case summary\b'
+    required_fields: []
+    steps:
+      - action: Select Show more related records.
+        expected: Two more related record summaries should load.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/copilot-use-summary
+        title: Use Copilot-generated case summaries
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Copilot displays two related record summaries by default and that Show more related records loads two more. Repeat uses the same control.
+      - Learn says an administrator enabled the Related record summary feature.
+      - Learn says the summaries appear at the top of the case summary card or custom record summary card.
+
+  - id: OOB-CASESUM-RELOPEN-001
+    title: Open a related record from the case summary
+    entity: case
+    app: Copilot Service workspace
+    preconditions:
+      - A related record summary is displayed on the case summary card.
+    triggers:
+      - '(?i)^\s*open (a |the )?related record from (the )?case summary\b'
+    required_fields: []
+    steps:
+      - action: Select the record ID or header.
+        expected: The full record should open in a new view.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/copilot-use-summary
+        title: Use Copilot-generated case summaries
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the header is such as a record ID or title, and it does not print one header label.
+
+  - id: OOB-EMAILCOPILOT-OPEN-001
+    title: Open Write an email in the Copilot help pane
+    entity: email
+    app: Copilot Service workspace
+    preconditions:
+      - Copilot Service workspace is open.
+    triggers:
+      - '(?i)^\s*write an email with copilot\b'
+      - '(?i)^\s*open copilot email drafting\b'
+    required_fields: []
+    steps:
+      - action: Open the Copilot help pane.
+        expected: The Copilot help pane should be displayed.
+        fixed: true
+      - action: Select Write an email.
+        expected: The Write an email tab should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/dynamics365/contact-center/use/use-copilot-email
+        title: Draft emails with Copilot
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says this applies to Dynamics 365 Contact Center—embedded, and the steps name Copilot Service workspace.
+      - Learn says an administrator enabled the feature and the user needs permission to use Copilot.
+      - Draft an email with Copilot on the email canvas is OOB-EMAILCANVAS-COPILOT-001. This recipe does not use that trigger.
+      - A timeline email is OOB-TIMELINE-EMAIL-001. This trigger is not a bare draft email sentence.
+
+  - id: OOB-EMAILCOPILOT-PROMPT-001
+    title: Draft an email from a Copilot prompt
+    entity: email
+    app: Copilot Service workspace
+    preconditions:
+      - The Write an email tab is open in the Copilot help pane.
+    triggers:
+      - '(?i)^\s*draft (an |the )?copilot email from (a |the )?prompt\b'
+      - '(?i)^\s*use (a |the )?copilot email prompt\b'
+    required_fields: []
+    steps:
+      - action: Select Suggest a call, Request more information, Empathize with feedback, Provide product/service details, Resolve customer's problem, or Custom.
+        expected: A suggested reply should be displayed.
+        fixed: true
+      - action: In the rich text editor, select Keep it.
+        expected: The draft should be shown in the rich text editor.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/dynamics365/contact-center/use/use-copilot-email
+        title: Draft emails with Copilot
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says that when the knowledge base is not enabled, only Suggest a call, Request more information, Empathize with feedback, and Custom appear.
+      - Learn says that when Regarding is empty, only Suggest a call, Empathize with feedback, and Custom appear.
+      - In the Copilot pane, Learn also prints Edit, Translate, and Copy. This recipe follows the rich text editor path, Keep it.
+      - Learn also prints Filters, Check sources, Stop Responding, Start over, and Show original. Those commands are not this sequence.
+      - Learn says to review the draft before sending it. Sending is not on this page.
+      - Custom lets the user provide a prompt. Learn does not print the prompt box label, so this recipe does not add an entry step.
+
+  - id: OOB-EMAILCOPILOT-PARTIAL-001
+    title: Generate a partial email draft with Copilot
+    entity: email
+    app: Copilot Service workspace
+    preconditions:
+      - An email body is open in the editor.
+    triggers:
+      - '(?i)^\s*generate (a |the )?partial email draft\b'
+    required_fields: []
+    steps:
+      - action: Place the cursor in the email body where the partial text should be generated.
+        expected: The cursor should be in the email body.
+        fixed: true
+      - action: In the email body, select Draft with Copilot.
+        expected: The Draft with Copilot card should appear.
+        fixed: true
+      - action: Enter {fields} on the Draft with Copilot card using Test Data.
+        expected: The prompt should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Generate.
+        expected: The partial draft should be generated.
+        fixed: true
+      - action: Turn on Use knowledge sources.
+        expected: Knowledge sources should be included for the draft.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/dynamics365/contact-center/use/use-copilot-email
+        title: Draft emails with Copilot
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn's example prompt is not copied into the step.
+      - Learn says the draft can be used as-is or adjusted before it is added to the email, and it does not print an add-to-email label.
+      - OOB-EMAILCANVAS-COPILOT-001 selects Draft with Copilot in the message body and then Keep it. This page's partial path uses Generate and does not print Keep it in the numbered steps.
+      - Learn says the Use knowledge sources toggle and multiturn responses are not available when a template generates the draft.
+      - Learn says up to five prompts can refine a draft. That follow-up is not a separate labeled sequence.
+
+  - id: OOB-EMAILCOPILOT-TONE-001
+    title: Adjust Copilot email length and tone
+    entity: email
+    app: Copilot Service workspace
+    preconditions:
+      - A Copilot email draft is displayed.
+    triggers:
+      - '(?i)^\s*adjust (the )?copilot email (length|tone)\b'
+    required_fields: []
+    steps:
+      - action: Select the Adjust with Copilot icon.
+        expected: The length and tone choices should be displayed.
+        fixed: true
+      - action: Select Short, Medium, or Long.
+        expected: The selected length should be shown.
+        fixed: true
+      - action: Select Friendly, Professional, or Formal.
+        expected: The selected tone should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/dynamics365/contact-center/use/use-copilot-email
+        title: Draft emails with Copilot
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn calls the control the Adjust with Copilot icon.
+      - Learn says length and tone changes apply in the English language.
+
+  - id: OOB-EMAILCOPILOT-TEMPLATE-001
+    title: Choose a different Copilot email template
+    entity: email
+    app: Copilot Service workspace
+    preconditions:
+      - A Copilot email draft that used a template is displayed.
+    triggers:
+      - '(?i)^\s*choose (a |the )?different copilot email template\b'
+    required_fields: []
+    steps:
+      - action: Select Choose a different template.
+        expected: The Copilot recommended templates dialog should appear.
+        fixed: true
+      - action: Select one of the recommended templates.
+        expected: The selected template should be shown for the draft.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/dynamics365/contact-center/use/use-copilot-email
+        title: Draft emails with Copilot
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the dialog displays five templates.
+      - Learn also says a template can be found and inserted from another article. This recipe does not include that path, and the step omits the word search.
+      - Learn says Copilot can choose a line-of-business template automatically when templates are tagged, and that no template for that line of business produces a draft without a template. That automatic path has no extra click on this page.
+      - Learn says recommended templates can be used only when the editor has no text.
+
+  - id: OOB-KADRAFT-RESOLVE-001
+    title: Propose a knowledge article while resolving a case
+    entity: knowledgearticle
+    app: Copilot Service workspace
+    preconditions:
+      - The Resolve Case dialog is open in Copilot Service workspace.
+    triggers:
+      - '(?i)^\s*propose (a |the )?new knowledge article (for|from) (a |the )?case\b'
+    required_fields: []
+    steps:
+      - action: Select the Propose new knowledge article for this case checkbox.
+        expected: The checkbox should be selected.
+        fixed: true
+      - action: On the Resolve Case dialog, select Resolve.
+        expected: The Propose new knowledge (preview) dialog should appear.
+        fixed: true
+      - action: Select a template.
+        expected: The template should be shown.
+        fixed: true
+      - action: Select a language.
+        expected: The language should be shown.
+        fixed: true
+      - action: Select Generate draft.
+        expected: The draft should be created in a rich text editor.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-copilot-knowledge-from-cases
+        title: Use Copilot to generate knowledge drafts from cases (preview)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - This is a preview feature.
+      - Learn's first step selects and opens the case from the active case list. The recipe starts on the Resolve Case dialog.
+      - Resolving a case without this checkbox is OOB-CASE-RESOLVE-001. This trigger is not a bare resolve case sentence.
+      - Learn says to select a template and language if required. If no template is selected, Learn says Copilot uses the default template with sections for title, issue, cause, and resolution.
+      - Learn does not print the template or language control captions beyond those words.
+      - Learn says an administrator enabled generation of knowledge drafts from cases.
+
+  - id: OOB-KADRAFT-COMMAND-001
+    title: Propose a knowledge article from a resolved case
+    entity: knowledgearticle
+    app: Copilot Service workspace
+    preconditions:
+      - A resolved case is open in Copilot Service workspace.
+    triggers:
+      - '(?i)^\s*propose (a |the )?knowledge article from (a |the )?resolved case\b'
+    required_fields: []
+    steps:
+      - action: On the command menu, select Propose Knowledge Article.
+        expected: Copilot should start drafting the proposal.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-copilot-knowledge-from-cases
+        title: Use Copilot to generate knowledge drafts from cases (preview)
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open the resolved case and then select Propose Knowledge Article on the command menu. The recipe starts with the case open.
+      - Stopping the draft is OOB-KADRAFT-STOP-001. Revising or saving the proposal is OOB-KADRAFT-REVISE-001.
+
+  - id: OOB-KADRAFT-STOP-001
+    title: Stop a knowledge article draft
+    entity: knowledgearticle
+    app: Copilot Service workspace
+    preconditions:
+      - Copilot is drafting a knowledge proposal.
+    triggers:
+      - '(?i)^\s*stop drafting (the )?knowledge (article|proposal)\b'
+    required_fields: []
+    steps:
+      - action: Select stop drafting.
+        expected: Drafting of the knowledge proposal should stop.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-copilot-knowledge-from-cases
+        title: Use Copilot to generate knowledge drafts from cases (preview)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints stop drafting in lowercase and does not print a title-case button label.
+
+  - id: OOB-KADRAFT-REVISE-001
+    title: Revise a knowledge draft and create the proposal
+    entity: knowledgearticle
+    app: Copilot Service workspace
+    preconditions:
+      - A knowledge draft proposal is displayed.
+    triggers:
+      - '(?i)^\s*revise (the )?knowledge draft with instructions\b'
+      - '(?i)^\s*create (the )?knowledge proposal from (the )?draft\b'
+    required_fields: []
+    steps:
+      - action: Select Revise with instructions.
+        expected: The draft should be ready to revise.
+        fixed: true
+      - action: Select Create proposal.
+        expected: The Copilot generated knowledge draft should be saved as a proposal.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-copilot-knowledge-from-cases
+        title: Use Copilot to generate knowledge drafts from cases (preview)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Revise with instructions can be used up to five times.
+      - Learn does not print the instruction field or a confirm control for a revision, so no entry step is written.
+      - Learn also says to use the editor to format the content and does not print those editor control labels.
+
+  - id: OOB-CSCHART-OPEN-001
+    title: Open the Customer Service chart pane
+    entity: dashboard
+    app: Dynamics 365 Customer Service
+    preconditions:
+      - A grid page is open in Dynamics 365 Customer Service.
+    triggers:
+      - '(?i)^\s*visuali[sz]e customer service (grid|view) data in a chart\b'
+      - '(?i)^\s*open (the )?customer service chart pane\b'
+    required_fields: []
+    steps:
+      - action: At the top of the grid page, select Visualize.
+        expected: The chart pane should open next to the grid.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/visualize-data-using-copilot
+        title: Visualize your data as a chart with Copilot in Customer Service and Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints the command Visualize. It does not print Visualize this view, and it does not print Copilot Service on this page.
+      - OOB-CHART-VISUALIZE-001 uses Visualize for Sales and opens a chart pane. OOB-DASH-VISUALIZE-001 uses Visualize this view and opens a Power BI dialog. This trigger is not a bare Visualize sentence.
+      - Learn also applies this page to Dynamics 365 Contact Center—standalone.
+      - Learn says an existing default chart is shown when the table has charts, and otherwise a visualization is generated. An asterisk beside the name means the chart is not saved.
+      - Learn says the modern refreshed look must be turned on, and that the control is hidden without a Dynamics 365 enterprise or premium license or a Power Apps premium license.
+      - Expand, Close, Copy, the chart-type list, Edit chart columns, and Thumbs up or Thumbs Down are named on the chart pane and are not the open sequence.
+
+  - id: OOB-CSCHART-SAVE-001
+    title: Save a Customer Service chart from the chart pane
+    entity: dashboard
+    app: Dynamics 365 Customer Service
+    preconditions:
+      - The chart pane is open for a Customer Service grid.
+    triggers:
+      - '(?i)^\s*save (a |the )?customer service (ai |copilot )?chart\b'
+    required_fields: []
+    steps:
+      - action: In the chart pane, select the three dots in the upper-right corner.
+        expected: The chart commands should be displayed.
+        fixed: true
+      - action: Select Save As.
+        expected: The chart name and description should be displayed for editing.
+        fixed: true
+      - action: Enter {fields} for the chart name and description using Test Data.
+        expected: The name and description should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save to save the chart.
+        expected: The chart should be saved and available in the chart switcher.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/visualize-data-using-copilot
+        title: Visualize your data as a chart with Copilot in Customer Service and Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints three dots and does not print a text label for that icon.
+      - Learn says the chart name and description are filled in automatically and can be edited.
+      - Learn says a Visualize icon beside the chart name marks a generated chart.
+      - The save step says Select Save to save the chart so it is not the ordinary Select Save step.
+      - This trigger is not the Sales trigger that saves an AI chart from the chart pane.
+
+  - id: OOB-CSCHART-MANAGE-001
+    title: Delete, assign, or share a Customer Service chart
+    entity: dashboard
+    app: Dynamics 365 Customer Service
+    preconditions:
+      - The chart pane is open and a saved chart is available.
+    triggers:
+      - '(?i)^\s*(delete|assign|share) (a |the )?customer service chart\b'
+    required_fields: []
+    steps:
+      - action: In the chart switcher, select the chart.
+        expected: The selected chart should be displayed in the chart pane.
+        fixed: true
+      - action: In the chart pane, select the three dots in the upper-right corner.
+        expected: The commands for the saved chart should be displayed.
+        fixed: true
+      - action: Select Delete, Assign, or Share.
+        expected: The chosen command should open for that chart.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/visualize-data-using-copilot
+        title: Visualize your data as a chart with Copilot in Customer Service and Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not describe the screens that follow Delete, Assign, or Share.
+      - Learn does not print a text label for the three dots.
+      - This trigger requires the words customer service so it does not take the Sales saved-chart trigger.
+
+  - id: OOB-CSCHART-DRILL-001
+    title: Drill into a Customer Service chart
+    entity: dashboard
+    app: Dynamics 365 Customer Service
+    preconditions:
+      - The chart pane is open beside a Customer Service grid.
+    triggers:
+      - '(?i)^\s*drill into (the )?customer service chart\b'
+    required_fields: []
+    steps:
+      - action: Select a chart element to drill into the data.
+        expected: The grid should filter to the selected area, and selecting that area again should remove the filter.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/visualize-data-using-copilot
+        title: Visualize your data as a chart with Copilot in Customer Service and Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also says hovering a chart shows the data points and does not name a separate hover control.
+      - This trigger requires the words customer service so it does not take the Sales drill-into-chart trigger.
+
+  - id: OOB-CSCHART-PROMPT-001
+    title: Ask the Customer Service grid prompt for a chart
+    entity: dashboard
+    app: Dynamics 365 Customer Service
+    preconditions:
+      - A grid page is open in Dynamics 365 Customer Service.
+    triggers:
+      - '(?i)^\s*visuali[sz]e customer service data as (a |an )?\w+ chart\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} in the grid prompt using Test Data.
+        expected: The view should be visualized as the requested chart.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/visualize-data-using-copilot
+        title: Visualize your data as a chart with Copilot in Customer Service and Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn calls the box the search bar. The step omits that word.
+      - Learn's examples include a bar chart, a column chart, a bubble chart, and a table-by-column prompt. The step does not copy those sentences.
+      - A sentence that starts with visualize data as a chart stays with OOB-CHART-PROMPT-001. This trigger requires the words customer service.
+
+  - id: OOB-CSROWSUM-VIEW-001
+    title: Open a Customer Service row summary from a view
+    entity: record
+    app: Dynamics 365 Customer Service
+    preconditions:
+      - A view of records is open in Dynamics 365 Customer Service.
+    triggers:
+      - '(?i)^\s*open (the )?customer service row summary\b'
+      - '(?i)^\s*view (the )?copilot row summary in customer service\b'
+    required_fields: []
+    steps:
+      - action: Select the inline Summary action next to the record.
+        expected: The row summary should open in a modal popup.
+        fixed: true
+      - action: Select Copy.
+        expected: The summary should be copied to the clipboard in markdown.
+        fixed: true
+      - action: Select the thumbs up or the thumbs down icon.
+        expected: The selected rating should be recorded for the summary.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/record-summaries
+        title: View Copilot-generated row summaries in Customer Service and Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print text labels for the thumb icons.
+      - Learn does not print See full summary on this page. That label belongs to the opportunity summary insight banner.
+      - OOB-ROWSUM-GRID-001 is the Sales view path and uses Summary action rather than inline Summary action.
+      - Refresh and expand are described for forms only.
+      - An administrator must enable Row summaries under Copilot, Settings, Power Apps, Summary. That admin path is not a Customer Service step.
+      - Learn requires a Dynamics 365 enterprise or premium license, or a Power Apps premium license, and says the feature is hidden without it.
+      - Learn also applies this page to Dynamics 365 Contact Center—standalone.
+
+  - id: OOB-CSROWSUM-FORM-001
+    title: Read and refresh a Customer Service row summary on a form
+    entity: record
+    app: Dynamics 365 Customer Service
+    preconditions:
+      - A saved record is open on its main form in Dynamics 365 Customer Service.
+    triggers:
+      - '(?i)^\s*(read|refresh) (the )?customer service row summary\b'
+    required_fields: []
+    steps:
+      - action: Expand the insights bar to see more details.
+        expected: The row summary should be displayed beyond the one-line peek.
+        fixed: true
+      - action: Select Copy.
+        expected: The summary should be copied to the clipboard in markdown.
+        fixed: true
+      - action: Select the Refresh button.
+        expected: The summary should be regenerated from the latest record updates.
+        fixed: true
+      - action: Select the thumbs up or the thumbs down icon.
+        expected: The selected rating should be recorded for the summary.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/record-summaries
+        title: View Copilot-generated row summaries in Customer Service and Dynamics 365 Contact Center
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the insights bar is collapsed by default and stays hidden until a new record is saved.
+      - Learn does not print a text label for the expand control or the thumb icons.
+      - Learn prints Refresh button on this page. The Sales form recipe uses Refresh without the word button.
+      - This insights bar is not the opportunity summary insight banner, and Learn does not print See full summary here.
+      - OOB-ROWSUM-FORM-001 remains the Sales form path. This trigger requires the words customer service.
+
+skipped:
+  - url: https://learn.microsoft.com/power-apps/user/copilot-case-summary
+    reason: The page says the case summary card appears on model-driven case forms and that users can copy, refresh, regenerate, translate, and give feedback, but it prints no control label and no click sequence.
+  - url: https://learn.microsoft.com/dynamics365/contact-center/use/copilot-chat-customer-service-data
+    reason: The page explains the Customer Service plugin for Microsoft 365 Copilot and lists example prompts, with no click-by-click control sequence.

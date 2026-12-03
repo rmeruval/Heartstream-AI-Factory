@@ -1,0 +1,823 @@
+area: remaining-open-sales
+recipes:
+  - id: OOB-PBI-SDAGENT-CONNECT-001
+    title: Connect Power BI Desktop to the Sales Development agent endpoint
+    entity: dashboard
+    app: Power BI Desktop
+    preconditions:
+      - Power BI Desktop is open.
+      - The Sales Development agent has already returned the reporting endpoint URL.
+    triggers:
+      - '(?i)^\s*connect power bi to (the )?sales development agent\b'
+    required_fields: []
+    steps:
+      - action: On the Home ribbon, select Get data.
+        expected: The get-data choices should be displayed.
+        fixed: true
+      - action: Search for OData Feed.
+        expected: OData Feed should appear in the results.
+        fixed: true
+      - action: Select OData Feed.
+        expected: OData Feed should be selected.
+        fixed: true
+      - action: Select Connect.
+        expected: The OData feed dialog should be displayed.
+        fixed: true
+      - action: Select Basic.
+        expected: The URL box should be displayed.
+        fixed: true
+      - action: Enter {fields} in the URL box using Test Data.
+        expected: The endpoint URL should be accepted in the URL box.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: Power BI should ask how to connect.
+        fixed: true
+      - action: Select Organizational account.
+        expected: The sign-in choice should be displayed.
+        fixed: true
+      - action: Select Sign in.
+        expected: The work-account sign-in should be displayed.
+        fixed: true
+      - action: Select Organizational for the privacy level.
+        expected: The privacy level should be set when Power BI asks for one.
+        fixed: true
+      - action: Select Connect.
+        expected: The Navigator window should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-dev-agent/power-bi-report
+        title: Create a Power BI report for the Sales Development agent
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - This sequence is in Power BI Desktop, not Sales Hub.
+      - Learn says to ask the agent "What is the Power BI reporting endpoint for this agent" and prints no chat control for that question.
+      - Learn says to sign in with the work account assigned as the agent manager and does not print the sign-in fields.
+      - The privacy-level step appears only when Power BI prompts for it.
+      - Learn says not to change the host or identifiers in the endpoint URL.
+      - Reporting data can include prospect names, email addresses, companies, and engagement activity.
+
+  - id: OOB-PBI-SDAGENT-LOAD-001
+    title: Load Sales Development agent tables in Power BI
+    entity: dashboard
+    app: Power BI Desktop
+    preconditions:
+      - The Power BI Navigator window is open on the Sales Development agent endpoint.
+    triggers:
+      - '(?i)^\s*load (the )?sales development agent (prospects|engagements|tables)\b'
+    required_fields: []
+    steps:
+      - action: Select the prospects table, the engagements table, or both.
+        expected: The selected tables should be marked in the Navigator window.
+        fixed: true
+      - action: Select Load or Transform Data.
+        expected: Load should add the data to the report, and Transform Data should open the Power Query Editor.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-dev-agent/power-bi-report
+        title: Create a Power BI report for the Sales Development agent
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to relate the tables on EngagementId when both are loaded, and that EngagementId stays blank until the agent creates an engagement.
+      - The starter-visual section names chart fields and slicers and is not a separate click sequence.
+
+  - id: OOB-PBI-SDAGENT-EMAILS-001
+    title: Expand Sales Development agent email history in Power Query
+    entity: dashboard
+    app: Power BI Desktop
+    preconditions:
+      - The engagements query is open in the Power Query Editor.
+    triggers:
+      - '(?i)^\s*(view|expand) (the )?sales development agent (email|conversation) history\b'
+    required_fields: []
+    steps:
+      - action: Right-click the engagements query and select Reference.
+        expected: A new query based on engagements should be created.
+        fixed: true
+      - action: Enter {fields} for the new query name using Test Data.
+        expected: The query name should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Remove the columns other than EngagementId and Emails.
+        expected: EngagementId and Emails should remain.
+        fixed: true
+      - action: Select the expand icon in the Emails column header.
+        expected: Expand to New Rows should be offered when the column contains lists.
+        fixed: true
+      - action: Select Expand to New Rows.
+        expected: One row per message should be displayed.
+        fixed: true
+      - action: Filter the Sent column to true.
+        expected: Queued messages should be excluded.
+        fixed: true
+      - action: Select Close & Apply.
+        expected: The query should load into the report.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-dev-agent/power-bi-report
+        title: Create a Power BI report for the Sales Development agent
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to name the referenced query ConversationHistory.
+      - Learn also allows keeping prospect identification fields with EngagementId and Emails.
+      - When the Emails column contains nested tables instead of lists, Learn says to select the message fields rather than Expand to New Rows.
+      - Learn says to clear Use original column name as prefix when Power Query offers it.
+      - Learn says not to sum EmailsSentCount on the expanded query.
+      - Learn says a relationship on EngagementId is created in the report model after the query loads, and it does not print that button label.
+
+  - id: OOB-PBI-SDAGENT-REFRESH-001
+    title: Refresh the Sales Development agent Power BI report
+    entity: dashboard
+    app: Power BI Desktop
+    preconditions:
+      - The Sales Development agent report is open in Power BI Desktop.
+    triggers:
+      - '(?i)^\s*refresh (the )?sales development agent power bi report\b'
+    required_fields: []
+    steps:
+      - action: Select Refresh.
+        expected: Power BI should retrieve the latest reporting data.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-dev-agent/power-bi-report
+        title: Create a Power BI report for the Sales Development agent
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Power BI may prompt to sign in again with the agent manager work account.
+      - Learn says the endpoint is paged and Power BI follows the paging links.
+
+  - id: OOB-PBI-SDAGENT-CLEAR-001
+    title: Clear saved Power BI permissions for the Sales Development agent endpoint
+    entity: dashboard
+    app: Power BI Desktop
+    preconditions:
+      - Power BI Desktop is open.
+    triggers:
+      - '(?i)^\s*clear (the )?power bi permissions for (the )?sales development agent\b'
+    required_fields: []
+    steps:
+      - action: Select File.
+        expected: The File menu should be displayed.
+        fixed: true
+      - action: Select Options and settings.
+        expected: The settings choices should be displayed.
+        fixed: true
+      - action: Select Data source settings.
+        expected: The data source settings should be displayed.
+        fixed: true
+      - action: Select Global permissions.
+        expected: The global permissions list should be displayed.
+        fixed: true
+      - action: Select the reporting endpoint or its regional host.
+        expected: The saved permissions for that source should be available.
+        fixed: true
+      - action: Select Clear Permissions.
+        expected: The saved permissions for that source should be cleared.
+        fixed: true
+      - action: Select Organizational account.
+        expected: The work-account sign-in for a new connection should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-dev-agent/power-bi-report
+        title: Create a Power BI report for the Sales Development agent
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn gives this path when Power BI repeatedly prompts to sign in.
+      - Learn says the signed-in account must be the manager configured for the agent.
+      - The other troubleshoot items on the page are checks and messages, not a second click sequence.
+
+  - id: OOB-BANNER-SALESAGENT-001
+    title: Open the Sales agent summary from the record banner
+    entity: record
+    app: Sales Hub
+    preconditions:
+      - An account, lead, or opportunity record is open.
+    triggers:
+      - '(?i)^\s*view (the )?sales agent insights in (the )?summary banner\b'
+    required_fields: []
+    steps:
+      - action: Expand the banner at the top of the record.
+        expected: A quick summary of the record should be displayed.
+        fixed: true
+      - action: Select See full summary.
+        expected: Sales agent chat in Microsoft 365 Copilot should open with the complete summary.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-agent-banner-summary
+        title: View insights from Sales agent in the record summary insight banner
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print a text label for the expand control.
+      - OOB-OPP-COPILOT-SUMMARY-001, from the summarize-records page, expects See full summary to open a pop-up. This page says it opens Sales agent chat. The two Learn pages disagree.
+      - Learn says another summary agent, or admin-configured summary fields, can keep the Copilot in Dynamics 365 Sales banner instead of Sales agent chat.
+      - Learn requires a Dynamics 365 Sales license that includes Microsoft 365 Copilot, or a separate Microsoft 365 Copilot license, plus admin consent, the Sales agent install, and Microsoft 365 Copilot turned on for Sales Hub.
+
+  - id: OOB-COPILOT-SPFILES-001
+    title: Show SharePoint files from the Copilot prompt menu
+    entity: record
+    app: Sales Hub
+    preconditions:
+      - The Copilot chat window is open.
+    triggers:
+      - '(?i)^\s*show files from sharepoint\b'
+    required_fields: []
+    steps:
+      - action: Select View Prompts above the Copilot chat box.
+        expected: The prompt list should be displayed.
+        fixed: true
+      - action: Select Get info.
+        expected: The Get info prompts should be displayed.
+        fixed: true
+      - action: Select Show files from SharePoint.
+        expected: SharePoint documents related to the sales record should be listed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/copilot-get-doc-suggestions
+        title: Use Copilot to get content recommendations and answers from SharePoint
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also says to type a slash to pick a record, or to remove the words related to from the prompt. That typing is not a separate step because it is an alternative to this menu.
+      - Supported records are account, contact, lead, opportunity, quote, order, and invoice.
+      - Learn lists Word, Excel, PowerPoint, and PDF files, ranked by SharePoint search.
+      - A SharePoint Online license and read permission are required. An admin may limit the folders Copilot searches.
+
+  - id: OOB-COPILOT-SPFOLLOW-001
+    title: Show related SharePoint files from a Copilot follow-up prompt
+    entity: record
+    app: Sales Hub
+    preconditions:
+      - A Copilot response is displayed for a supported sales record.
+    triggers:
+      - '(?i)^\s*show (related|product-related) files from sharepoint\b'
+    required_fields: []
+    steps:
+      - action: Select the follow-up prompt Show related files from SharePoint or Show product-related files.
+        expected: The related SharePoint documents should be listed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/copilot-get-doc-suggestions
+        title: Use Copilot to get content recommendations and answers from SharePoint
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Show product-related files appears when the record has associated products, and Show related files from SharePoint is the other follow-up it names.
+      - The follow-up is not shown for every record.
+
+  - id: OOB-COPILOT-SPANSWER-001
+    title: Ask Copilot for an answer from SharePoint
+    entity: record
+    app: Sales Hub
+    preconditions:
+      - The Copilot chat window is open.
+    triggers:
+      - '(?i)^\s*get info from sharepoint\b'
+    required_fields: []
+    steps:
+      - action: Select View Prompts above the Copilot chat box.
+        expected: The prompt list should be displayed.
+        fixed: true
+      - action: Select Get info.
+        expected: The Get info prompts should be displayed.
+        fixed: true
+      - action: Select Get info from SharePoint.
+        expected: The prompt should be ready for a question.
+        fixed: true
+      - action: Enter {fields} in the Copilot chat box using Test Data.
+        expected: The question should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/copilot-get-doc-suggestions
+        title: Use Copilot to get content recommendations and answers from SharePoint
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says that without the word SharePoint in the question, Copilot searches Dataverse first.
+      - Learn says a SharePoint answer includes a summary and links to the documents.
+      - Learn says the question and the document language can differ from the preferred language, and the answer may then be missing or inaccurate.
+
+  - id: OOB-COPILOT-SPSEARCH-001
+    title: Search SharePoint after a Copilot answer
+    entity: record
+    app: Sales Hub
+    preconditions:
+      - Copilot has displayed an answer from Dataverse.
+    triggers:
+      - '(?i)^\s*search for the answer in sharepoint\b'
+    required_fields: []
+    steps:
+      - action: Select the follow-up prompt Search for the answer in SharePoint.
+        expected: Copilot should show a SharePoint summary and links when a document answer exists.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/copilot-get-doc-suggestions
+        title: Use Copilot to get content recommendations and answers from SharePoint
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to type the question in natural language before this follow-up appears, and that a record does not have to be open.
+      - Learn says pressing Enter submits the question and does not print a separate send-button label.
+
+  - id: OOB-COPILOT-SPCHAT-001
+    title: Ask Copilot in chat for SharePoint files
+    entity: record
+    app: Sales Hub
+    preconditions:
+      - The Copilot chat window is open.
+    triggers:
+      - '(?i)^\s*ask copilot for (the )?sharepoint files\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} in the Copilot chat box using Test Data.
+        expected: SharePoint documents related to the question should be listed.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/copilot-get-doc-suggestions
+        title: Use Copilot to get content recommendations and answers from SharePoint
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn's examples are "Show me the product-related files", "Get files related to this", and "Display documents for the opportunity name". The step does not copy those sentences.
+      - Learn does not print a send-button label for the chat box.
+
+  - id: OOB-CHART-VISUALIZE-001
+    title: Open chart visualization for a grid
+    entity: dashboard
+    app: Sales Hub
+    preconditions:
+      - A grid page is open.
+    triggers:
+      - '(?i)^\s*open (the )?chart visualization pane\b'
+    required_fields: []
+    steps:
+      - action: Select Visualize at the top of the grid page.
+        expected: The chart pane should open beside the grid.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/visualize-data-in-copilot
+        title: Visualize data as charts with Copilot in Dynamics 365 Sales (preview)
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - OOB-DASH-VISUALIZE-001 uses the label Visualize this view and opens a Power BI dialog. This page uses Visualize and opens a chart pane. The labels disagree.
+      - Learn says an existing default chart is shown when the table has charts, and otherwise AI generates one. An asterisk beside the name means the chart is not saved.
+      - The chart pane also offers Expand, Close, Copy, a chart-type list, Edit chart columns, and thumbs up or thumbs down. Those labels are not a required sequence after Visualize.
+      - This is a preview feature. Learn requires a Dynamics 365 enterprise or premium license, or a Power Apps premium license, and says the control is hidden without it.
+      - Learn says the modern refreshed look must be turned on.
+
+  - id: OOB-CHART-SAVE-001
+    title: Save an AI-generated chart from the chart pane
+    entity: dashboard
+    app: Sales Hub
+    preconditions:
+      - The chart pane is open for a grid.
+    triggers:
+      - '(?i)^\s*save (the |an )?ai chart from (the )?chart pane\b'
+    required_fields: []
+    steps:
+      - action: Select the three dots in the upper-right corner of the chart pane.
+        expected: The chart commands should be displayed.
+        fixed: true
+      - action: Select Save As.
+        expected: The chart name and description should be displayed for editing.
+        fixed: true
+      - action: Enter {fields} for the chart name and description using Test Data.
+        expected: The name and description should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save on the chart pane.
+        expected: The chart should be saved and available in the chart switcher.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/visualize-data-in-copilot
+        title: Visualize data as charts with Copilot in Dynamics 365 Sales (preview)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints three dots and does not print a text label for that icon.
+      - Learn says the chart name and description are filled in automatically and can be edited.
+      - Learn says a Visualize icon beside the chart name marks an AI-generated chart.
+      - The save step says Select Save on the chart pane so it is not the ordinary Select Save step.
+
+  - id: OOB-CHART-MANAGE-001
+    title: Delete, assign, or share a saved chart
+    entity: dashboard
+    app: Sales Hub
+    preconditions:
+      - The chart pane is open and a saved chart is available.
+    triggers:
+      - '(?i)^\s*(delete|assign|share) (the |a )?saved chart\b'
+    required_fields: []
+    steps:
+      - action: Select the chart in the chart switcher.
+        expected: The selected chart should be displayed in the chart pane.
+        fixed: true
+      - action: Select the three dots in the upper-right corner of the chart pane.
+        expected: The commands for the saved chart should be displayed.
+        fixed: true
+      - action: Select Delete, Assign, or Share.
+        expected: The chosen command should open for that saved chart.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/visualize-data-in-copilot
+        title: Visualize data as charts with Copilot in Dynamics 365 Sales (preview)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not describe the screens that follow Delete, Assign, or Share.
+      - Assigning a record from the command bar is OOB-REC-ASSIGN-001 and is a different control.
+
+  - id: OOB-CHART-DRILL-001
+    title: Drill into a chart visualization
+    entity: dashboard
+    app: Sales Hub
+    preconditions:
+      - The chart pane is open beside a grid.
+    triggers:
+      - '(?i)^\s*drill into (the )?(copilot |ai )?chart\b'
+    required_fields: []
+    steps:
+      - action: Select a chart element.
+        expected: The grid should filter to the selected area, and selecting that area again should clear the filter.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/visualize-data-in-copilot
+        title: Visualize data as charts with Copilot in Dynamics 365 Sales (preview)
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also says hovering a chart shows the data points and does not name a separate hover control.
+
+  - id: OOB-CHART-PROMPT-001
+    title: Ask the grid prompt to visualize data as a chart
+    entity: dashboard
+    app: Sales Hub
+    preconditions:
+      - A grid page is open.
+    triggers:
+      - '(?i)^\s*visuali[sz]e data as (a |an )?\w+ chart\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} in the grid prompt using Test Data.
+        expected: The view should be visualized as the requested chart.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/visualize-data-in-copilot
+        title: Visualize data as charts with Copilot in Dynamics 365 Sales (preview)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn calls the box the search bar. The step does not use that word because an entry step cannot contain it.
+      - Learn's examples include a bar chart, a column chart, a bubble chart, and a table-by-column prompt. The step does not copy those sentences.
+
+  - id: OOB-ROWSUM-GRID-001
+    title: Open a row summary from a view
+    entity: record
+    app: Sales Hub
+    preconditions:
+      - A view of records is open.
+    triggers:
+      - '(?i)^\s*open (the )?row summary from (the )?view\b'
+    required_fields: []
+    steps:
+      - action: Select the Summary action next to the record.
+        expected: The row summary should open in a modal popup.
+        fixed: true
+      - action: Select Copy.
+        expected: The summary should be copied to the clipboard in markdown.
+        fixed: true
+      - action: Select the thumbs up icon or the thumbs down icon.
+        expected: The selected rating should be recorded for the summary.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/record-summaries
+        title: View Copilot-generated row summaries in Dynamics 365 Sales
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print text labels for the thumb icons.
+      - Refresh and expand are described for forms only, not for this popup.
+      - An administrator must enable Row summaries under Copilot, Settings, Power Apps, Summary. That admin path is not a Sales Hub step.
+      - Learn requires a Dynamics 365 enterprise or premium license, or a Power Apps premium license, and says the feature is hidden without it.
+
+  - id: OOB-ROWSUM-FORM-001
+    title: Read and refresh a row summary on a form
+    entity: record
+    app: Sales Hub
+    preconditions:
+      - A saved record is open on its main form.
+    triggers:
+      - '(?i)^\s*(read|refresh) (the )?row summary on (the )?form\b'
+    required_fields: []
+    steps:
+      - action: Expand the insights bar.
+        expected: The row summary should be displayed beyond the one-line peek.
+        fixed: true
+      - action: Select Copy.
+        expected: The summary should be copied to the clipboard in markdown.
+        fixed: true
+      - action: Select Refresh.
+        expected: The summary should be regenerated from the latest record updates.
+        fixed: true
+      - action: Select the thumbs up icon or the thumbs down icon.
+        expected: The selected rating should be recorded for the summary.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/record-summaries
+        title: View Copilot-generated row summaries in Dynamics 365 Sales
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the insights bar is collapsed by default and stays hidden until a new record is saved.
+      - Learn does not print a text label for the expand control or the thumb icons.
+      - This insights bar is not the summary insight banner in OOB-BANNER-SALESAGENT-001. The two pages use different names.
+
+  - id: OOB-MEETNOTE-ADD-001
+    title: Add a note in a Teams meeting
+    entity: activity
+    app: Sales Hub
+    preconditions:
+      - A Teams meeting is open with the Dynamics 365 side panel, and the record is linked to the meeting.
+    triggers:
+      - '(?i)^\s*add (a |an )?note in (a |the )?teams meeting\b'
+    required_fields: []
+    steps:
+      - action: In the Notes section, select the add control.
+        expected: The Add note form should be displayed.
+        fixed: true
+      - action: Enter {fields} on the Add note form using Test Data.
+        expected: The title and description should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The note should appear in the Notes section.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/teams-integration/work-with-notes
+        title: Work with notes in a Teams meeting
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - This topic is pre-release documentation and is subject to change.
+      - Learn shows an image for the add control and prints no text label.
+      - Learn says to enter a title and description and does not print those as field labels.
+      - Adding a note on the opportunity timeline is OOB-TIMELINE-NOTE-001 and is a different control.
+      - The Dynamics 365 app must already be added to the meeting.
+
+  - id: OOB-MEETNOTE-ATTACH-001
+    title: Attach a file to a Teams meeting note
+    entity: activity
+    app: Sales Hub
+    preconditions:
+      - The Add note form or the Edit note form is open in the Teams meeting side panel.
+    triggers:
+      - '(?i)^\s*attach (a |the )?file to (a |the )?teams meeting note\b'
+    required_fields: []
+    steps:
+      - action: Select Attach file.
+        expected: The file choice should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/teams-integration/work-with-notes
+        title: Work with notes in a Teams meeting
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the label of the file picker that follows Attach file.
+
+  - id: OOB-MEETNOTE-EDIT-001
+    title: Edit a note in a Teams meeting
+    entity: activity
+    app: Sales Hub
+    preconditions:
+      - A note is displayed in the Notes section of the Teams meeting side panel.
+    triggers:
+      - '(?i)^\s*edit (a |the )?note in (a |the )?teams meeting\b'
+    required_fields: []
+    steps:
+      - action: In the Notes section, hover over the note and select the edit control.
+        expected: The Edit note form should be displayed.
+        fixed: true
+      - action: Enter {fields} on the Edit note form using Test Data.
+        expected: The updated title and description should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The updated note should be displayed in the Notes section.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/teams-integration/work-with-notes
+        title: Work with notes in a Teams meeting
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn shows an image for the edit control and prints no text label.
+      - Learn says changes in the side panel sync to the Dynamics 365 record.
+
+  - id: OOB-MEETNOTE-DELETE-001
+    title: Delete a note in a Teams meeting
+    entity: activity
+    app: Sales Hub
+    preconditions:
+      - A note is displayed in the Notes section of the Teams meeting side panel.
+    triggers:
+      - '(?i)^\s*delete (a |the )?note in (a |the )?teams meeting\b'
+    required_fields: []
+    steps:
+      - action: In the Notes section, hover over the note and select the delete control.
+        expected: A confirmation message should be displayed.
+        fixed: true
+      - action: In the confirmation message, select Delete.
+        expected: The note should be removed from the Notes section.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/teams-integration/work-with-notes
+        title: Work with notes in a Teams meeting
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn shows an image for the delete control and prints no text label.
+      - Learn does not print the other button on the confirmation message.
+
+  - id: OOB-MEETNOTE-MORE-001
+    title: Show more notes in a Teams meeting
+    entity: activity
+    app: Sales Hub
+    preconditions:
+      - The Dynamics 365 side panel is open in a Teams meeting.
+    triggers:
+      - '(?i)^\s*show more notes in (a |the )?teams meeting\b'
+    required_fields: []
+    steps:
+      - action: In the Notes section, select Show more notes.
+        expected: The rest of the notes should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/teams-integration/work-with-notes
+        title: Work with notes in a Teams meeting
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the latest note is shown until Show more notes is selected.
+
+  - id: OOB-MEETACT-MORE-001
+    title: Show more activities in a Teams meeting
+    entity: activity
+    app: Sales Hub
+    preconditions:
+      - The Dynamics 365 side panel is open in a Teams meeting, and the record is linked to the meeting.
+    triggers:
+      - '(?i)^\s*show more activities in (a |the )?teams meeting\b'
+    required_fields: []
+    steps:
+      - action: Select Show more activities.
+        expected: The rest of the activities for the linked record should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/teams-integration/work-with-activities
+        title: Work with activities in a Teams meeting
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - This topic is pre-release documentation and is subject to change.
+      - Learn calls the area both the Activity section and the Activities section.
+      - Learn says only appointment, email, and phone call activities are shown here.
+
+  - id: OOB-MEETACT-OPEN-001
+    title: Open an activity from a Teams meeting
+    entity: activity
+    app: Sales Hub
+    preconditions:
+      - Activities are displayed in the Teams meeting side panel.
+    triggers:
+      - '(?i)^\s*open (an |the )?activity from (a |the )?teams meeting\b'
+    required_fields: []
+    steps:
+      - action: In the Activities section, select an activity.
+        expected: The activity record should open in the web browser.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/teams-integration/work-with-activities
+        title: Work with activities in a Teams meeting
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says other activity types are viewed in the customer engagement app, not in this side panel.
+
+  - id: OOB-TEAMSCARD-OPEN-001
+    title: Open a shared record card inside Teams
+    entity: record
+    app: Sales Hub
+    preconditions:
+      - A Dynamics 365 record card is displayed in a Teams chat.
+    triggers:
+      - '(?i)^\s*open (a |the )?record card in teams\b'
+    required_fields: []
+    steps:
+      - action: On the record card, select Open.
+        expected: The record should open in a new window inside Teams.
+        fixed: true
+      - action: Enter {fields} on the record using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Save the updated record details.
+        expected: The saved record should show the updated details.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/teams-integration/view-update-dynamics-records
+        title: View and update record details within Microsoft Teams
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - This topic is pre-release documentation and is subject to change.
+      - Learn says to update the details and save the changes, and it does not print the save button label or the field names.
+      - Learn says a recipient without Dynamics 365 permission sees a permission error.
+
+  - id: OOB-TEAMSCARD-D365-001
+    title: Open a shared record card in Dynamics 365
+    entity: record
+    app: Sales Hub
+    preconditions:
+      - A Dynamics 365 record card is displayed in a Teams chat.
+    triggers:
+      - '(?i)^\s*open (a |the )?record card in dynamics 365\b'
+    required_fields: []
+    steps:
+      - action: On the record card, select Open in Dynamics 365.
+        expected: The record should open in the customer engagement app.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/teams-integration/view-update-dynamics-records
+        title: View and update record details within Microsoft Teams
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Updating the opened record uses the same unlabeled save action as OOB-TEAMSCARD-OPEN-001.
+
+  - id: OOB-TEAMSCARD-REFRESH-001
+    title: Refresh a shared record card in Teams
+    entity: record
+    app: Sales Hub
+    preconditions:
+      - A Dynamics 365 record card is displayed in a Teams chat.
+    triggers:
+      - '(?i)^\s*refresh (a |the )?record card in teams\b'
+    required_fields: []
+    steps:
+      - action: Hover over the card and select More options.
+        expected: The card menu should be displayed.
+        fixed: true
+      - action: Select Refresh.
+        expected: The card should show the updated record details.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/teams-integration/view-update-dynamics-records
+        title: View and update record details within Microsoft Teams
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints the menu label as More options followed by an ellipsis.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-dev-agent/email-conversation-patterns
+    reason: The page describes how the Sales Development agent continues email threads and prints no control for a person to select.
+  - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-dev-agent/get-reports
+    reason: The page only gives chat sentences to type to the agent and prints no control label.

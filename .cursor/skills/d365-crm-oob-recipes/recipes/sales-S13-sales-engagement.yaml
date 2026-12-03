@@ -1,0 +1,957 @@
+area: sales-engagement
+recipes:
+  - id: OOB-WORKLIST-FILTER-001
+    title: Filter the sales accelerator work list by due date
+    entity: sales accelerator
+    app: Sales Hub
+    preconditions:
+      - The work list page is open under My Work, Sales accelerator.
+    triggers:
+      - '(?i)^\s*filter the (sales accelerator )?work list\b'
+    required_fields: []
+    steps:
+      - action: Select the filter control on the work list command bar.
+        expected: The list of work list filter options should be displayed.
+        fixed: true
+      - action: Select the Due by option Today, From tomorrow, or Overdue as the story states.
+        expected: The work list should show only the records that match the selected Due by option.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/prioritize-sales-pipeline-through-work-list
+        title: Prioritize sales pipeline with work lists
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints the filter names Unopened, Followed, Due by (Today, From tomorrow, Overdue), Record type and Activity type but never names the control that opens them; the Filter button name appears only on the seller insights page, so the first step is derived.
+      - Learn says Record type and Activity type options are all selected by default and at least one must stay selected; this recipe does not use them.
+      - Learn says custom filters are created by the administrator.
+      - The step with a story-dependent choice is marked fixed false because the story names the option.
+
+  - id: OOB-WORKLIST-BULKEMAIL-001
+    title: Send a bulk email from the sales accelerator work list
+    entity: sales accelerator
+    app: Sales Hub
+    preconditions:
+      - The work list page is open under My Work, Sales accelerator.
+      - The leads share the same email step from the same sequence and that step is pending.
+    triggers:
+      - '(?i)^\s*send (a )?bulk email\b'
+    required_fields: []
+    steps:
+      - action: Select More options (⋮) on the work list and then Bulk email.
+        expected: The work list records should be grouped by sequence and then by step, and Bulk email in the upper-right corner should be unavailable.
+        fixed: true
+      - action: Select the step name or the individual leads to receive the email.
+        expected: Bulk email in the upper-right corner should become available.
+        fixed: true
+      - action: Select Bulk email on the command bar.
+        expected: The email composer should be displayed, with the template if one was chosen for the step.
+        fixed: true
+      - action: Select Send to all.
+        expected: The email should be sent to all selected recipients.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/prioritize-sales-pipeline-through-work-list
+        title: Prioritize sales pipeline with work lists
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn states the user needs the delete permission for the activity entity.
+      - Learn states each recipient needs Email set to Allow under CONTACT METHOD on the Details tab and a valid email address under CONTACT on the Summary tab.
+      - Learn lists optional Preview and Schedule actions before Send to all; they are not in this recipe.
+      - Learn says that after the work list is refreshed the records move to the next step.
+
+  - id: OOB-WORKITEM-CUSTOMIZE-001
+    title: Customize how work items appear in the work list
+    entity: sales accelerator
+    app: Sales Hub
+    preconditions:
+      - The work list page is open under My Work, Sales accelerator.
+      - The administrator has turned on work item customization.
+    triggers:
+      - '(?i)^\s*customi[sz]e the (work list|work item)\b'
+    required_fields: []
+    steps:
+      - action: Select More options on the work list page and then Settings.
+        expected: The Settings page should be displayed.
+        fixed: true
+      - action: Select Work item appearance on the Settings page.
+        expected: The Work item appearance settings page should be displayed.
+        fixed: true
+      - action: Choose the record kind to customize in the Select record type list.
+        expected: The customization options for that record kind should be displayed under Customize.
+        fixed: true
+      - action: Select the pencil icon and then choose Record image, Record initials, Record type, or Activity type.
+        expected: The work item icon should change to the chosen option.
+        fixed: false
+        fields_from: story
+      - action: Select Save on the Work item appearance page.
+        expected: The customization should be stored.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/customize-work-list-card
+        title: Customize the appearance of work items in sales accelerator
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Work item appearance is missing from the Settings list when the administrator has not turned on work item customization.
+      - Learn describes more options in this step (add a field, add an icon, add a row, change the actions, Remove, Reset to default); only the icon change is written here.
+      - Learn states the Lock customization setting can prevent sellers from overriding administrator customizations.
+      - Learn does not describe the result of Save on screen; the expected text is derived.
+
+  - id: OOB-UPNEXT-CALL-001
+    title: Call a customer from the work list
+    entity: sales accelerator
+    app: Sales Hub
+    preconditions:
+      - The work list page is open under My Work, Sales accelerator.
+      - A work list record has a phone call activity.
+    triggers:
+      - '(?i)^\s*(call|phone) (the|a) (customer|lead|contact) (from|through) the (work list|up next widget)\b'
+    required_fields: []
+    steps:
+      - action: Select the phone icon on the My work list record.
+        expected: The app should call the business phone number, else the mobile phone number, else show the softphone dialer.
+        fixed: true
+      - action: Select Mark complete on the Phone Call activity after the call.
+        expected: The activity should be closed and the next activity should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/connect-with-customers
+        title: Connect with customers through your work list or the Up next widget
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says a warning appears if the contact does not want to be contacted by phone.
+      - Learn says the app creates a Phone Call activity with Subject, Call From, Call To, Phone Number and Direction (always Outgoing).
+      - Learn prints Mark complete for activities in general and for the Up next widget call; the second step is derived for the work list path.
+      - Learn requires a softphone and Channel Integration Framework on the prioritize page prerequisites.
+
+  - id: OOB-UPNEXT-EMAIL-001
+    title: Send an email to a customer from the work list
+    entity: sales accelerator
+    app: Sales Hub
+    preconditions:
+      - The work list page is open under My Work, Sales accelerator.
+      - A work list record has an email activity.
+    triggers:
+      - '(?i)^\s*email (the|a) (customer|lead|contact) (from|through) the (work list|up next widget)\b'
+    required_fields: []
+    steps:
+      - action: Select the email icon on the My work list record.
+        expected: An email form should be displayed, or a warning if no email address is found.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Send on the email form.
+        expected: The email should be sent and an Email activity should be linked to the record.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/connect-with-customers
+        title: Connect with customers through your work list or the Up next widget
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints the email icon but does not print the email form fields or the Send label for this path; both are derived.
+      - Learn says the app warns the user to save the email first when leaving a record mid-composition.
+      - Learn describes a Suggested send time and Schedule email path in the Up next widget; it is not in this recipe.
+
+  - id: OOB-UPNEXT-TEXT-001
+    title: Send a text message to a customer from the work list
+    entity: sales accelerator
+    app: Sales Hub
+    preconditions:
+      - The work list page is open under My Work, Sales accelerator.
+      - The contact has a phone number.
+      - The text message feature is enabled.
+    triggers:
+      - '(?i)^\s*(send|text) (a )?(text message|sms) to (the|a) (customer|lead|contact)\b'
+    required_fields: []
+    steps:
+      - action: Hover over the work list card and then select the message icon.
+        expected: The conversation pane should open.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the control that sends the message in the conversation pane.
+        expected: The message should appear in the conversation history linked to the record.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/connect-with-customers
+        title: Connect with customers through your work list or the Up next widget
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the label of the send control; the step is written from "compose your message ... to send".
+      - Learn says a warning appears when the contact has no phone number.
+      - Learn says a template can be selected through the text box and a sending and receiving number can be chosen when several exist.
+      - Learn says the text message feature is supported only in web browsers.
+
+  - id: OOB-UPNEXT-NOTE-001
+    title: Add a note to an activity in the Up next widget
+    entity: sales accelerator
+    app: Sales Hub
+    preconditions:
+      - A record with an activity in progress is open and the Up next widget is shown.
+    triggers:
+      - '(?i)^\s*add (a )?note to (the|an) (activity|up next)\b'
+    required_fields: []
+    steps:
+      - action: Select the More options icon (three dots) on the activity in the Up next widget and then + Note.
+        expected: A box for entering the note should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save below the note.
+        expected: The note should appear on the timeline of the record.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/connect-with-customers
+        title: Connect with customers through your work list or the Up next widget
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says a note can be added only while the activity is in progress.
+      - Learn also describes Mark complete, then entering a note, then Got it; that path is not in this recipe.
+      - Learn does not print the note field label.
+
+  - id: OOB-UPNEXT-SKIP-001
+    title: Skip an activity in the Up next widget
+    entity: sales accelerator
+    app: Sales Hub
+    preconditions:
+      - A record with an activity is open and the Up next widget is shown.
+    triggers:
+      - '(?i)^\s*skip (the|an|a) (activity|step)\b'
+    required_fields: []
+    steps:
+      - action: Select the More actions icon (three dots) on the activity in the Up next widget and then Skip.
+        expected: The skipped activity should move to the completed list and the next activity in the sequence should take its place.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/connect-with-customers
+        title: Connect with customers through your work list or the Up next widget
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says a skipped manual task that is not part of a sequence is marked as canceled.
+      - Learn also describes Snooze (More actions, Snooze, choose a date and time, Save); it is not written as a recipe here and a manual task cannot be snoozed.
+      - Learn names the menu More options in one place and More actions in another for the same control.
+
+  - id: OOB-LINKEDIN-RESEARCH-001
+    title: Research a customer through a LinkedIn activity in the Up next widget
+    entity: activity
+    app: Sales Hub
+    preconditions:
+      - A record is open with a LinkedIn Research step shown in the Up next widget.
+    triggers:
+      - '(?i)^\s*research (the|a) (customer|contact|lead) (on|through|using) linkedin\b'
+    required_fields: []
+    steps:
+      - action: Select Show profile in the Research activity of the Up next widget.
+        expected: The LinkedIn research pane should open on the right side with the customer profile and account information.
+        fixed: true
+      - action: Select Mark complete in the Up next widget.
+        expected: The step should close and the next step should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/work-with-linkedin-activities
+        title: Work with LinkedIn Activities in Sequences
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the same action in the work list is to hover over the item and select the LinkedIn icon.
+      - Learn lists Skip, Snooze and Assign under More options (...) as alternatives to Mark complete.
+      - Learn requires a LinkedIn Sales Navigator instance for LinkedIn activities; licensing is not detailed on this page.
+
+  - id: OOB-LINKEDIN-INMAIL-001
+    title: Send an InMail through a LinkedIn activity in the Up next widget
+    entity: activity
+    app: Sales Hub
+    preconditions:
+      - A record is open with a Send InMail step shown in the Up next widget.
+    triggers:
+      - '(?i)^\s*send (an )?inmail\b'
+    required_fields: []
+    steps:
+      - action: Select InMail in the Send InMail activity of the Up next widget.
+        expected: The Send InMail pane should open in the lower-right corner.
+        fixed: true
+      - action: Go to the Send InMail tab of the pane.
+        expected: The subject and message fields should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Send in the Send InMail pane.
+        expected: The InMail message should be sent to the customer.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/work-with-linkedin-activities
+        title: Work with LinkedIn Activities in Sequences
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to enter a subject and message and add attachments if necessary.
+      - Learn says Show profile can be selected to view the customer profile.
+      - Learn describes the Connect and Get introduced activities with their own panes; they are not written here.
+
+  - id: OOB-SALESACC-TIMEOFF-001
+    title: Add time off in the sales accelerator work list settings
+    entity: sales accelerator
+    app: Sales Hub
+    preconditions:
+      - The work list page is open under My Work, Sales accelerator.
+      - The organization uses the Sales Premium license, as Learn states for this path.
+    triggers:
+      - '(?i)^\s*(configure|set) (my|your) (work )?availability\b'
+      - '(?i)^\s*add (my )?time off\b'
+    required_fields: []
+    steps:
+      - action: Select More options on the work list and then Settings.
+        expected: The Personal settings page should be displayed.
+        fixed: true
+      - action: Select Availability on the Personal settings page.
+        expected: The availability calendar settings should be displayed.
+        fixed: true
+      - action: Select New and then Time off.
+        expected: A form for the time off should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Save the time off configuration.
+        expected: The time off should be saved to the calendar.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/personalize-sales-accelerator
+        title: Personalize sales accelerator settings
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Sales Enterprise uses Change area, Personal settings, Calendar instead of work list settings.
+      - Learn says the user needs read and write privileges to the Calendar entity and the administrator must enable availability configuration.
+      - Learn describes the Time off options as All-day, start and end dates, a description, and a time zone; it does not name a required field or the Save control label.
+      - Learn also describes Working hours and Non-working hours options; they are not written here.
+
+  - id: OOB-SALESACC-AUTOADVANCE-001
+    title: Set the auto advance behavior in the sales accelerator
+    entity: sales accelerator
+    app: Sales Hub
+    preconditions:
+      - The work list page is open under My Work, Sales accelerator.
+    triggers:
+      - '(?i)^\s*(set|configure|change) (the )?auto advance\b'
+    required_fields: []
+    steps:
+      - action: Select More options on the work list and then Settings.
+        expected: The Personal settings page should be displayed.
+        fixed: true
+      - action: Select Auto advance on the Personal settings page.
+        expected: The options for what happens when an activity is completed or skipped should be displayed.
+        fixed: true
+      - action: Choose Ask before moving to the next work item, Automatically go to the next work item, or Stay on the same record as the story states.
+        expected: The chosen option should be marked.
+        fixed: false
+        fields_from: story
+      - action: Save and close the settings page.
+        expected: The settings page should close and the choice should be kept.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/personalize-sales-accelerator
+        title: Personalize sales accelerator settings
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says with Ask before moving to the next work item a message with Go to next and Stay here is shown when an activity is skipped.
+      - Learn prints Save and close the settings page without naming the control.
+
+  - id: OOB-SALESACC-HIDEFILTER-001
+    title: Hide a work list filter in the sales accelerator
+    entity: sales accelerator
+    app: Sales Hub
+    preconditions:
+      - The work list page is open under My Work, Sales accelerator.
+    triggers:
+      - '(?i)^\s*hide (a |the )?(work list )?filter\b'
+    required_fields: []
+    steps:
+      - action: Select More options on the work list and then Settings.
+        expected: The Personal settings page should be displayed.
+        fixed: true
+      - action: Select Filters on the Personal settings page.
+        expected: The list of filters and groups with toggles should be displayed.
+        fixed: true
+      - action: Turn off the toggle of the filter or group named in the story.
+        expected: The toggle should show as off.
+        fixed: false
+        fields_from: story
+      - action: Select Save on the Filters page.
+        expected: The filter should be hidden from the work list filter list.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/personalize-sales-accelerator
+        title: Personalize sales accelerator settings
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says filters or groups hidden by the administrator cannot be shown by the user.
+      - Learn says turning off a group toggle hides the group.
+
+  - id: OOB-SEQUENCE-CREATE-001
+    title: Create a sequence from Sales Insights settings
+    entity: sequence
+    app: Sales Hub
+    preconditions:
+      - The user has access to create sequences, as Learn states for the Salesperson role or the permitted security roles.
+    triggers:
+      - '(?i)^\s*create (a|my|your) (new )?sequence\b'
+    required_fields: []
+    steps:
+      - action: Select Change area in the lower-left corner and then Sales Insights settings.
+        expected: The Sales Insights settings page should be displayed.
+        fixed: true
+      - action: Select New sequence under Sales accelerator and Sequences.
+        expected: The Create a sequence dialog should open.
+        fixed: true
+      - action: Select Use template or Start from blank in the Create a sequence dialog.
+        expected: The Define sequence properties dialog should be displayed.
+        fixed: false
+        fields_from: story
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Next in the Define sequence properties dialog.
+        expected: The sequence designer page should open with Sequence starts here as the first step.
+        fixed: true
+      - action: Select Add (+) after the Sequence starts here step and then choose a step from Steps, Conditions, Commands, or LinkedIn.
+        expected: The chosen step should be added to the sequence.
+        fixed: false
+        fields_from: story
+      - action: Save the sequence.
+        expected: The sequence should be saved and ready to activate.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/create-sequence-seller
+        title: Create and connect sequences for yourself
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn lists the Define sequence properties parameters as Sequence name, Description (optional) and Entity (lead by default); it does not call any other field required.
+      - Learn says the sequence designer can also be reached from the Up next widget or a record grid view with Connect sequence.
+      - Learn does not print the Save control label.
+      - Learn says Set wait time cannot be the last activity of a sequence to activate it.
+      - Learn says an organization can have up to 250 active sequences.
+
+  - id: OOB-SEQUENCE-ACTIVATE-001
+    title: Activate a sequence
+    entity: sequence
+    app: Sales Hub
+    preconditions:
+      - The sequence is open in the sequence designer and has been saved.
+    triggers:
+      - '(?i)^\s*activate (the|a|my) sequence\b'
+    required_fields: []
+    steps:
+      - action: Select Activate on the sequence.
+        expected: A confirmation message should be displayed.
+        fixed: true
+      - action: Select Activate in the confirmation message.
+        expected: The status beside the sequence name should show it is active and a confirmation message should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/create-sequence-seller
+        title: Create and connect sequences for yourself
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says an error occurs when Set wait time is the last activity; delete it, save, and activate again.
+      - Learn says an organization can have up to 250 active sequences.
+
+  - id: OOB-SEQUENCE-DETAILS-001
+    title: View the details and connected records of a sequence
+    entity: sequence
+    app: Sales Hub
+    preconditions:
+      - The user has access to Sales Insights settings.
+    triggers:
+      - '(?i)^\s*view (the )?(details|connected records) of (a|the) sequence\b'
+    required_fields: []
+    steps:
+      - action: Select Change area in the lower-left corner and then Sales Insights settings.
+        expected: The Sales Insights settings page should be displayed.
+        fixed: true
+      - action: Select Sequences under Sales accelerator.
+        expected: The Sequences page should be displayed.
+        fixed: true
+      - action: Select the sequence named in the story from the list.
+        expected: The sequence should open with the Designer tab showing its activities.
+        fixed: false
+        fields_from: story
+      - action: Select the Connected tab for the record type of the sequence.
+        expected: The Connected segments and the connected records list with Progress, Current step and Days elapsed should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/manage-sequences-seller
+        title: Manage your sequences in the sales accelerator
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names the tab Connected followed by the record name in italics, for example the lead record type; the tab label is not printed in full.
+      - Learn says Properties shows name, description, record type and owner and, for an active sequence, is view-only.
+
+  - id: OOB-SEQUENCE-CLONE-001
+    title: Create a copy of a sequence
+    entity: sequence
+    app: Sales Hub
+    preconditions:
+      - The Sequences page under Sales Insights settings is open.
+    triggers:
+      - '(?i)^\s*(clone|copy|create a copy of) (the|a) sequence\b'
+    required_fields: []
+    steps:
+      - action: Select the sequence to copy from the list.
+        expected: The sequence should open.
+        fixed: false
+        fields_from: story
+      - action: Select Create a copy on the sequence.
+        expected: The Create a copy dialog should open.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save and edit or Save and close in the Create a copy dialog.
+        expected: Save and edit should open the sequence editor and Save and close should create the sequence.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/manage-sequences-seller
+        title: Manage your sequences in the sales accelerator
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to enter a name and a description in the Create a copy dialog.
+      - Learn says the same action can be reached by hovering over a sequence and selecting More options, then Create a copy.
+      - Learn says cloning copies all steps and configurations.
+
+  - id: OOB-SEQUENCE-DELETE-001
+    title: Delete a sequence
+    entity: sequence
+    app: Sales Hub
+    preconditions:
+      - The Sequences page under Sales Insights settings is open.
+    triggers:
+      - '(?i)^\s*delete (the|a) sequence\b'
+    required_fields: []
+    steps:
+      - action: Hover over the sequence to delete and then select More options and Delete.
+        expected: A confirmation message should be displayed.
+        fixed: true
+      - action: Select Delete permanently in the confirmation message.
+        expected: The sequence should be removed from the list.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/manage-sequences-seller
+        title: Manage your sequences in the sales accelerator
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says for an active sequence the confirmation message explains it is deactivated and deleted, and the button is Deactivate and delete.
+      - Learn does not print the result after deleting; the expected text is derived.
+
+  - id: OOB-SEQUENCE-TAG-001
+    title: Apply tags to a sequence
+    entity: sequence
+    app: Sales Hub
+    preconditions:
+      - The Sequences page under Sales Insights settings is open.
+      - A sales manager or administrator has created tags.
+    triggers:
+      - '(?i)^\s*(apply|add) tags? to (the|a) sequence\b'
+    required_fields: []
+    steps:
+      - action: Select the sequence to tag and then Edit tags.
+        expected: The Edit sequence tags pane should open.
+        fixed: false
+        fields_from: story
+      - action: Select Add tags to sequence on the Edit sequence tags pane.
+        expected: A list of tags should be displayed.
+        fixed: true
+      - action: Select the tags named in the story.
+        expected: The selected tags should be highlighted in blue and listed with their hierarchy path under Selected tags.
+        fixed: false
+        fields_from: story
+      - action: Select Add in the tag list.
+        expected: The tags should be listed in the sequence with their hierarchy path.
+        fixed: true
+      - action: Select Apply on the Edit sequence tags pane.
+        expected: The tags should be applied to the sequence.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/manage-sequences-seller
+        title: Manage your sequences in the sales accelerator
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Salesperson role cannot create, edit or delete tags.
+      - Learn says Edit tags is also available after opening the sequence.
+      - Learn describes removal by selecting X next to the tag and then Apply; it is not written here.
+
+  - id: OOB-SEQUENCE-INSIGHTS-001
+    title: View insights for an active sequence
+    entity: sequence
+    app: Sales Hub
+    preconditions:
+      - Sequences are configured and active in the organization.
+      - The sequence was created or updated after the insights feature rolled out, or was reactivated.
+    triggers:
+      - '(?i)^\s*view (the )?(insights|performance) (for|of) (an? |the )?(active )?sequence\b'
+    required_fields: []
+    steps:
+      - action: Select the active sequence from the sequence list.
+        expected: The sequence should open as a Sankey diagram showing how many records passed through each step.
+        fixed: false
+        fields_from: story
+      - action: Select All data in the upper-right corner of the page and then a duration.
+        expected: The diagram should show data for the chosen duration.
+        fixed: false
+        fields_from: story
+      - action: Select a step in the diagram.
+        expected: The insights for that step should be displayed, including step status and disconnect reasons.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sequence-insights
+        title: Improve sequence efficiency with insights
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to open an active sequence but does not say which menu lists the sequences; the Sales Insights settings, Sequences path comes from the manage sequences page.
+      - Learn says the Sankey numbers might omit some records because of data processing delays.
+      - Learn says analytics are not available for condition steps.
+      - Learn requires version 9.0.23041.10001 or later of the sales accelerator.
+
+  - id: OOB-SMSTEMPLATE-CREATE-001
+    title: Create a text message template
+    entity: text message template
+    app: Sales Hub
+    preconditions:
+      - The text message feature is enabled in the organization.
+    triggers:
+      - '(?i)^\s*create (a|the) text message template\b'
+    required_fields: []
+    steps:
+      - action: Select Change area in the lower-left corner, then Personal settings, and then Text message templates.
+        expected: The list of text message templates should be displayed.
+        fixed: true
+      - action: Select New on the toolbar.
+        expected: The Create a text message template dialog should open.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Create in the dialog.
+        expected: The template editor should open.
+        fixed: true
+      - action: Enter {fields} in the Message section using Test Data.
+        expected: The message text should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Save and close the template.
+        expected: The template should be added to the list of text message templates.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/create-text-message-templates
+        title: Personalize text messages through templates
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn lists the dialog fields as Template name, Category (Account, Contact, Lead, or Opportunity) and Language; it does not state which are required.
+      - Learn does not print the label of the save and close control.
+      - Learn says placeholders are added with the Personalization icon; this is a separate recipe.
+
+  - id: OOB-SMSTEMPLATE-PLACEHOLDER-001
+    title: Insert a placeholder in a text message template
+    entity: text message template
+    app: Sales Hub
+    preconditions:
+      - The Text message template page is open with the Message section shown.
+    triggers:
+      - '(?i)^\s*(insert|add) (a )?(dynamic content|placeholder) (in|to) (the|a) text message template\b'
+    required_fields: []
+    steps:
+      - action: Select the Personalization icon in the Message section.
+        expected: Brackets should be inserted and the Personalization dialog box should open.
+        fixed: true
+      - action: Select Choose an attribute and then the required field.
+        expected: The chosen field should be shown in the dialog.
+        fixed: false
+        fields_from: story
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save in the Personalization dialog box.
+        expected: The placeholder should be added to the message.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/create-text-message-templates
+        title: Personalize text messages through templates
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn lists the optional fields Display name and Default value.
+      - Learn says the default display name is the entity type and field name, for example AccountAccountName.
+      - Learn says the Default value is used when no value exists for the placeholder field.
+      - Learn gives the placeholder form {{ContactFirstName1}} in the example and {!User:First Name;} in the text; the two forms are not reconciled.
+
+  - id: OOB-SMS-OPENCONV-001
+    title: Open a text message conversation from the Activities grid
+    entity: activity
+    app: Sales Hub
+    preconditions:
+      - The user or the user's team is assigned the outbound phone number or record.
+    triggers:
+      - '(?i)^\s*(open|view) (a|the|my) text message conversations?\b'
+    required_fields: []
+    steps:
+      - action: Select Conversation and then My text messages from the view selector on the Activities grid.
+        expected: A list of conversations related to the user should be displayed.
+        fixed: true
+      - action: Double-click the conversation named in the story.
+        expected: The conversation pane should open on the right side of the page.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/manage-text-message-communications
+        title: Manage text message conversations
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also lists opening from a record by the message icon beside Business Phone or Mobile Phone, from the bell icon notification center, and from the sales accelerator.
+      - Learn requires the callback URL, in-app notifications and Salesperson privileges for incoming messages.
+      - Learn says an incoming message is routed to the record by a priority order and creates a new lead when the number is not in mobilephone, telephone1 or telephone2.
+
+  - id: OOB-SMS-MOVECONV-001
+    title: Move a text message conversation to a different record
+    entity: activity
+    app: Sales Hub
+    preconditions:
+      - The text message conversation pane is open.
+    triggers:
+      - '(?i)^\s*move (a|the) text message conversation\b'
+    required_fields: []
+    steps:
+      - action: Select the conversations in the conversation window.
+        expected: The conversation actions should be available.
+        fixed: true
+      - action: Select Change in the conversation pane.
+        expected: A lookup for the target record should be displayed.
+        fixed: true
+      - action: Select the target record in the lookup field.
+        expected: The conversation should move to the selected record.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/manage-text-message-communications
+        title: Manage text message conversations
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to verify the move by opening the conversation pane on the target record.
+      - Learn says a conversation can move from one record type to another, for example from an account to a contact.
+
+  - id: OOB-INSIGHT-DECLINE-001
+    title: Decline a seller insight
+    entity: view
+    app: Sales Hub
+    preconditions:
+      - The seller insights feature is enabled and the user's security role can act on insights.
+      - An insight is shown in the work list or the Up next widget.
+    triggers:
+      - '(?i)^\s*decline (a |the )?(seller )?insight\b'
+    required_fields: []
+    steps:
+      - action: Select Decline on the insight.
+        expected: A confirmation dialog box should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Submit in the confirmation dialog box.
+        expected: The insight should be removed from the record.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/view-understand-insights
+        title: View and work on seller insights
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to enter the reason for declining and does not name the field.
+      - Learn marks this topic as pre-release documentation subject to change.
+      - Learn shows an insight in the work list as a heading with a light bulb symbol, and a blue dot means it has not been viewed.
+
+  - id: OOB-INSIGHT-ASSIGN-001
+    title: Assign a seller insight to another seller or team
+    entity: view
+    app: Sales Hub
+    preconditions:
+      - The user owns the insight and it is shown in the work list or the Up next widget.
+    triggers:
+      - '(?i)^\s*assign (a |the )?(seller )?insight\b'
+    required_fields: []
+    steps:
+      - action: Select Assign to a seller on the insight.
+        expected: A lookup for a seller or team should be displayed.
+        fixed: true
+      - action: Select the seller or team named in the story.
+        expected: The insight should be assigned and removed from the user's list.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/view-understand-insights
+        title: View and work on seller insights
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says an owner can assign the insight back to themselves if the assignee does not accept it.
+      - Learn marks this topic as pre-release documentation subject to change.
+
+  - id: OOB-INSIGHT-ACTIVITY-001
+    title: Create an activity for a seller insight
+    entity: view
+    app: Sales Hub
+    preconditions:
+      - The seller insight has been accepted and is shown on the record.
+    triggers:
+      - '(?i)^\s*create (an )?activity for (a |the )?(seller )?insight\b'
+    required_fields: []
+    steps:
+      - action: Select Create activity on the insight.
+        expected: A list of activities should be displayed.
+        fixed: true
+      - action: Select the activity named in the story from the list.
+        expected: A form for that activity should be displayed.
+        fixed: false
+        fields_from: story
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Save the activity.
+        expected: The activity should be added to the record and shown on the timeline wall.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/view-understand-insights
+        title: View and work on seller insights
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says activities can be an appointment, email, phone call, or task and does not print the list label or the Save control label.
+      - Learn says Accept comes first and then offers Connect to a sequence, Create an activity, or Close the insight.
+      - Learn marks this topic as pre-release documentation subject to change.
+
+  - id: OOB-INSIGHT-CLOSE-001
+    title: Close a seller insight
+    entity: view
+    app: Sales Hub
+    preconditions:
+      - The seller insight has been accepted and its activities are complete.
+    triggers:
+      - '(?i)^\s*close (a |the )?(seller )?insight\b'
+    required_fields: []
+    steps:
+      - action: Select Close insight on the insight.
+        expected: A confirmation dialog box should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Submit in the confirmation dialog box.
+        expected: The insight should be marked completed and removed from the record.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/view-understand-insights
+        title: View and work on seller insights
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to enter the reason for closing and does not name the field.
+      - Learn says the timeline of the record updates after the insight is closed.
+      - Learn marks this topic as pre-release documentation subject to change.
+
+  - id: OOB-INSIGHT-FILTER-001
+    title: Filter the work list to show seller insights
+    entity: view
+    app: Sales Hub
+    preconditions:
+      - The work list page is open under My Work, Sales accelerator.
+      - The seller insights feature is enabled.
+    triggers:
+      - '(?i)^\s*filter the work list (to show|by) (seller )?insights\b'
+    required_fields: []
+    steps:
+      - action: Select the Filter button on the work list command bar.
+        expected: The default filters should be displayed.
+        fixed: true
+      - action: Select Insights as the Insights view type.
+        expected: The work list should show only work items that have insights.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/view-understand-insights
+        title: View and work on seller insights
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn lists the other insight filters Insights status, Insights with activities and Insights assigned to others; they are not written here.
+      - Learn marks this topic as pre-release documentation subject to change.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-accelerator-intro
+    reason: Overview of the sales accelerator with no click-by-click user sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/sales/sms-intro
+    reason: Overview of the text message feature, regions and permissions with no click-by-click user sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/sales/seller-insights-intro
+    reason: Overview of seller insights; the user actions are in the view and work on seller insights page.

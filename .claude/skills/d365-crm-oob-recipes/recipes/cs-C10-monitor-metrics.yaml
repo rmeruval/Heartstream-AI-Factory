@@ -1,0 +1,361 @@
+area: cs-monitor-metrics
+recipes:
+  - id: OOB-DASH-BOTDETAIL-001
+    title: Open the bot drill-down view for one AI agent
+    entity: dashboard
+    app: Copilot Service workspace
+    preconditions:
+      - The bot dashboard is open on Metrics by bot.
+    triggers:
+      - '(?i)^\s*open the (copilot )?(bot|ai agent) drill-down view\b'
+      - '(?i)^\s*view detailed view for (a |an |the )?(copilot |ai )?agent on the bot dashboard\b'
+    required_fields: []
+    steps:
+      - action: Select the AI agent on the bot dashboard.
+        expected: The AI agent should be selected.
+        fixed: true
+      - action: Select Detailed view.
+        expected: The key performance metrics and charts for that AI agent should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-bot-dashboard
+        title: Bot dashboard
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not name the app on these steps.
+      - This drill-down is on the Copilot Studio bot dashboard, which Learn shows when Add historical analytics for bots is enabled.
+      - Learn does not describe the screen after the AI agent is selected and before Detailed view.
+      - Learn says duration, channel, queue, and service representative can filter the report, and it prints no filter control.
+
+  - id: OOB-DASH-BOTHOURLY-001
+    title: Open hourly details for a bot metric
+    entity: dashboard
+    app: Copilot Service workspace
+    preconditions:
+      - The all-bots dashboard is open on the day-by-day bot metrics.
+    triggers:
+      - '(?i)^\s*view (the )?bot metrics by hour\b'
+      - '(?i)^\s*open hourly details for (a |the )?bot metric\b'
+    required_fields: []
+    steps:
+      - action: Select a single metric value on the desired day.
+        expected: That metric value should be selected.
+        fixed: true
+      - action: Select Hourly details.
+        expected: The bot metrics by hour drill-down view should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-bot-dashboard
+        title: Bot dashboard
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn shows this view only when Add historical analytics for bots is disabled.
+      - Learn does not describe the screen after the metric value is selected and before Hourly details.
+      - Learn says the hour-by-hour metrics are the same as the day-by-day metrics.
+
+  - id: OOB-DASH-BOTTOPIC-001
+    title: View topic-specific metrics on the bot drill-down page
+    entity: dashboard
+    app: Copilot Service workspace
+    preconditions:
+      - The bot drill-down page for an AI agent is open.
+    triggers:
+      - '(?i)^\s*view (the )?topic-specific (bot|ai agent) metrics\b'
+      - '(?i)^\s*drill down (into|on) (a |the )?bot topic\b'
+    required_fields: []
+    steps:
+      - action: On the bot drill-down page, select the topic.
+        expected: The topic-specific metrics should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-bot-dashboard
+        title: Bot dashboard
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also says you can view and download up to seven days of bot conversation transcript sessions from the past 30 days, and it prints no download control.
+
+  - id: OOB-DASH-LOWSENT-001
+    title: Open the active conversation from a low sentiment notification
+    entity: dashboard
+    app: Copilot Service workspace
+    preconditions:
+      - A low sentiment notification is displayed.
+    triggers:
+      - '(?i)^\s*monitor (a |the )?(active )?conversation from (a |the )?low sentiment notification\b'
+      - '(?i)^\s*open (the )?active conversation from (a |the )?sentiment (notification|alert)\b'
+    required_fields: []
+    steps:
+      - action: On the low sentiment notification, select the Monitor button.
+        expected: The Active Conversation and the communication panel should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/supervisor-sentiment-monitoring
+        title: Sentiment monitoring
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says supervisor and service representative sentiment notifications are not available in Unified Service Desk.
+      - Learn lists an Ignore button on the notification and does not say to select it.
+      - Learn says you can join the conversation if the service representative needs help, and it does not print a join control on this page.
+      - Learn does not name the app that shows the notification.
+
+  - id: OOB-DASH-OGCFILTER-001
+    title: Filter the Omnichannel Ongoing Conversations dashboard
+    entity: dashboard
+    app: Copilot Service workspace
+    preconditions:
+      - The Omnichannel Ongoing Conversations dashboard is open.
+    triggers:
+      - '(?i)^\s*filter (the )?omnichannel ongoing conversations dashboard by (queues|agents)\b'
+      - '(?i)^\s*save (the )?(default )?(queue|agent) filter on (the )?omnichannel ongoing conversations dashboard\b'
+    required_fields: []
+    steps:
+      - action: Select Filter by queues or Filter by agents.
+        expected: The queues or service representatives available for the filter should be displayed.
+        fixed: true
+      - action: Select the queues or service representatives using Test Data.
+        expected: The selected queues or service representatives should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Apply.
+        expected: The filter should be applied and conversations should be displayed based on the selection.
+        fixed: true
+      - action: Select Save to set this filter as the default.
+        expected: The filter should be saved as the default for the next sign-in.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/ongoing-conversations-dashboard
+        title: Ongoing Conversations dashboard for supervisor
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the label of the list that appears after Filter by queues or Filter by agents.
+      - Learn says Select Save sets the filter as the default seen at the next sign-in to Omnichannel for Customer Service.
+      - Learn says this dashboard is view only and that open, edit, and delete are not available on it.
+      - Learn names a Unified Service Desk path and a Copilot Service workspace path that open the dashboard, including sign-in and the Conversations tab, and those are not steps here.
+      - Learn recommends the Ongoing conversation report for assign, transfer, monitor, and force close, and this page does not print those commands.
+
+  - id: OOB-DASH-CSHIST-001
+    title: Switch the Customer Service historical analytics dashboard to Agent
+    entity: dashboard
+    app: Copilot Service workspace
+    preconditions:
+      - The Customer Service historical analytics page is open.
+    triggers:
+      - '(?i)^\s*switch (the )?customer service historical analytics dashboard to agent\b'
+      - '(?i)^\s*select agent from the customer service historical analytics dashboard filter\b'
+    required_fields: []
+    steps:
+      - action: On the Customer Service historical analytics page, select Agent from the dashboard filter.
+        expected: The Agent dashboard should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/info-analytics-reports
+        title: Customer Service dashboards
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also says to select the required dashboard from the dashboard filter, and Agent is the example it prints.
+      - Learn says to open the page from the site map by selecting Customer Service historical analytics in Service, and that sitemap step is not written here.
+      - Learn says the user cannot change the refresh schedule or start a refresh.
+      - Learn names Duration, Channel, Queue, Agent, and Time zone as filters and prints no control for setting them.
+
+  - id: OOB-DASH-ABOUTRPT-001
+    title: Open About this report on a Customer Service historical analytics report
+    entity: dashboard
+    app: Copilot Service workspace
+    preconditions:
+      - A Customer Service historical analytics report is open.
+    triggers:
+      - '(?i)^\s*(open|view) (the )?about this report link\b'
+      - '(?i)^\s*view the documentation for (a |the )?customer service historical analytics report\b'
+    required_fields: []
+    steps:
+      - action: Select the About this report link on the report.
+        expected: The documentation for the report should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/info-analytics-reports
+        title: Customer Service dashboards
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select the About this report link to view the documentation for a report, and it does not describe the documentation window.
+
+  - id: OOB-DASH-BMKNEW-001
+    title: Create a report bookmark
+    entity: dashboard
+    app: Copilot Service workspace
+    preconditions:
+      - A Customer Service historical analytics, Omnichannel historical analytics, Omnichannel real-time analytics, or Knowledge analytics report is open in Copilot Service workspace.
+    triggers:
+      - '(?i)^\s*create (a |an )?(new )?(report )?bookmark\b'
+      - '(?i)^\s*save (a |the )?report (filters|view) as (a )?bookmark\b'
+    required_fields: []
+    steps:
+      - action: Select a tab on the report page, such as Queue.
+        expected: The selected report tab should be displayed.
+        fixed: true
+      - action: Use the report filters to customize the data in the view.
+        expected: The report should show the customized view.
+        fixed: true
+      - action: Select Bookmarks.
+        expected: The Bookmarks menu should be displayed.
+        fixed: true
+      - action: Select Create new.
+        expected: A place to enter the bookmark name should be displayed.
+        fixed: true
+      - action: Enter a name for the bookmark using Test Data.
+        expected: The entered name should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Save the bookmark.
+        expected: The bookmark should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/manage-bookmarks
+        title: Manage bookmarks for reports
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to open the report in Copilot Service workspace first, and that open is the precondition here.
+      - Learn does not print the filter controls used to customize the view.
+      - Learn does not print the bookmark name field label.
+      - Learn says save it and does not print the save control label.
+      - Learn says a bookmark stores the report group's filters, not every tab.
+      - Learn says the Report Bookmark custom entity needs Create, Read, Write, and Delete privileges.
+
+  - id: OOB-DASH-BMKDEL-001
+    title: Delete a report bookmark
+    entity: dashboard
+    app: Copilot Service workspace
+    preconditions:
+      - A report that supports bookmarks is open in Copilot Service workspace.
+    triggers:
+      - '(?i)^\s*delete (a |the )?(report )?bookmark\b'
+    required_fields: []
+    steps:
+      - action: Select Bookmarks.
+        expected: The Bookmarks menu should be displayed.
+        fixed: true
+      - action: Select the delete icon.
+        expected: The bookmark should be deleted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/manage-bookmarks
+        title: Manage bookmarks for reports
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select the delete icon and does not print a text label for that icon.
+      - Learn does not describe what appears after the delete icon is selected.
+
+  - id: OOB-DASH-BMKPIN-001
+    title: Pin a report bookmark as the default view
+    entity: dashboard
+    app: Copilot Service workspace
+    preconditions:
+      - A report that supports bookmarks is open in Copilot Service workspace.
+    triggers:
+      - '(?i)^\s*(pin|set) (a |the )?(report )?bookmark as (the )?default( view)?\b'
+    required_fields: []
+    steps:
+      - action: Select Bookmarks.
+        expected: The Bookmarks menu should be displayed.
+        fixed: true
+      - action: Select the pin icon.
+        expected: The report should open to the pinned view the next time it opens.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/manage-bookmarks
+        title: Manage bookmarks for reports
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select the pin icon and does not print a text label for that icon.
+      - Learn says the report always opens to the pinned view.
+
+  - id: OOB-DASH-BMKRESET-001
+    title: Reset a bookmarked report view
+    entity: dashboard
+    app: Copilot Service workspace
+    preconditions:
+      - A report that supports bookmarks is open in Copilot Service workspace.
+    triggers:
+      - '(?i)^\s*reset (a |the )?(bookmarked view|report bookmark)\b'
+    required_fields: []
+    steps:
+      - action: Select Bookmarks.
+        expected: The Bookmarks menu should be displayed.
+        fixed: true
+      - action: Select Reset on the Bookmarks menu.
+        expected: The bookmarked view should be reset.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/manage-bookmarks
+        title: Manage bookmarks for reports
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says select Reset to reset the bookmarked view and does not describe the resulting screen.
+
+  - id: OOB-DASH-BMKUPD-001
+    title: Update a report bookmark
+    entity: dashboard
+    app: Copilot Service workspace
+    preconditions:
+      - A report that supports bookmarks is open in Copilot Service workspace.
+    triggers:
+      - '(?i)^\s*update (a |the )?(saved )?(report )?bookmark\b'
+    required_fields: []
+    steps:
+      - action: Adjust the report filters as needed.
+        expected: The report should show the adjusted filters.
+        fixed: true
+      - action: Select Bookmarks.
+        expected: The Bookmarks menu should be displayed.
+        fixed: true
+      - action: Select Update Bookmark.
+        expected: The saved view should be updated.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/manage-bookmarks
+        title: Manage bookmarks for reports
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints Bookmarks > Update Bookmark and does not describe the screen after Update Bookmark.
+      - Learn does not print the filter controls used to adjust the saved view.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-voicemail-dashboard
+    reason: The page defines voicemail KPIs and names duration, queue, service representative, and time zone as filters, and it prints no click sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/knowledge-search-analytics-cs
+    reason: The page defines article and search-term metrics, names a Timezone option, and points bookmarks to another page, and it prints no click sequence.
+  - url: https://learn.microsoft.com/dynamics365/contact-center/use/agent-insights
+    reason: The page defines Agent insights metrics and names filters, pivots, and unnamed report links, and it prints no click sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/monitor-conversations
+    reason: The page describes monitor, assign, transfer, and forcibly end behavior and names the admin settings Supervisor Monitor, Supervisor Assign, Supervisor Transfer, and Force Close, and it does not print those report commands.
+  - url: https://learn.microsoft.com/dynamics365/customer-service/develop/calculate-conversation-metrics
+    reason: The page defines conversation metric calculations and prints no UI control.
+  - url: https://learn.microsoft.com/dynamics365/customer-service/develop/calculate-session-metrics
+    reason: The page defines session metric calculations and prints no UI control.
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/service-rep-metrics
+    reason: The page defines service representative metric calculations and prints no UI control.
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/report-filters-groups
+    reason: The page explains that filters apply across a report group and prints no filter control or click sequence.

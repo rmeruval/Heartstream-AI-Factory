@@ -1,0 +1,765 @@
+area: sales-dashboards-accounts-contacts
+recipes:
+  - id: OOB-DASH-CREATE-001
+    title: Create a dashboard with charts
+    entity: dashboard
+    app: Sales Hub
+    preconditions:
+      - The Dashboards page is open.
+    triggers:
+      - '(?i)^\s*create (a|an) (new )?(personal )?dashboard\b'
+    required_fields: []
+    steps:
+      - action: Select New on the command bar and then select Dynamics 365 Dashboard.
+        expected: A dialog for choosing a dashboard layout should be displayed.
+        fixed: true
+      - action: Choose a layout and then select Create.
+        expected: The new dashboard should be displayed with empty areas for components.
+        fixed: true
+      - action: Enter the dashboard name using Test Data.
+        expected: The entered name should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the chart icon in an area of the dashboard to add a component.
+        expected: The Add Component dialog box should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Add in the Add Component dialog box.
+        expected: The chart should be added to the dashboard area.
+        fixed: true
+      - action: Select Save on the command bar.
+        expected: The dashboard should be saved and listed in the drop-down menu under My Dashboards.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/powerapps/user/track-your-progress-with-dashboard-and-charts
+        title: Track your progress with dashboards and charts in model-driven apps
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints the Add Component dialog box options as Row Type, View, and Chart, so the entry step for those fields uses fields_from story.
+      - Learn prints no label for the chart icon used to insert a chart; it says only "Add what you want to each area of your dashboard" with a chart example.
+      - Learn says a dashboard can hold up to six components.
+      - Learn says the dashboard appears under My Dashboards after saving.
+      - Learn prints the object as "row" and "Row Type" where other pages print "table".
+
+  - id: OOB-DASH-CHARTPROP-001
+    title: Edit the properties of a chart on a dashboard
+    entity: dashboard
+    app: Sales Hub
+    preconditions:
+      - The dashboard that contains the chart is open.
+    triggers:
+      - '(?i)^\s*(edit|change) the (chart )?properties of (a|the) chart\b'
+    required_fields: []
+    steps:
+      - action: Select Edit on the command bar.
+        expected: The dashboard should switch to edit mode.
+        fixed: true
+      - action: Double-select the chart that you want to edit.
+        expected: The Set Properties dialog box should be displayed.
+        fixed: true
+      - action: Choose Off, Show All Views, or Show Selected Views for the View Selector option using Test Data.
+        expected: The chosen view selector option should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Display Chart Selection check box to show the chart selector.
+        expected: The Display Chart Selection check box should be checked.
+        fixed: true
+      - action: Select OK in the Set Properties dialog box.
+        expected: The dialog box should close and the chart should reflect the chosen properties.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/powerapps/user/track-your-progress-with-dashboard-and-charts
+        title: Track your progress with dashboards and charts in model-driven apps
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to skip the Edit step when a new chart is being added, because the dashboard is already in edit mode.
+      - Learn states the Display Chart Selection step as optional behavior; whether to check it is the story's decision.
+      - Learn does not describe a save step after OK, so none is written.
+
+  - id: OOB-DASH-DRILL-001
+    title: Drill down in a dashboard chart
+    entity: dashboard
+    app: Sales Hub
+    preconditions:
+      - A dashboard that contains a chart is open in a browser.
+    triggers:
+      - '(?i)^\s*drill down (in|into|on) (a|the) (dashboard )?chart\b'
+    required_fields: []
+    steps:
+      - action: Select a data point on the chart.
+        expected: The Drill down by dialog box should be displayed.
+        fixed: true
+      - action: Choose how to group the data from the drop-down menu in the Drill down by dialog box using Test Data.
+        expected: The chosen grouping should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Choose the type of chart for the drill-down data using Test Data.
+        expected: The chart with the drilled-down data should be displayed with breadcrumbs at the top.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/powerapps/user/track-your-progress-with-dashboard-and-charts
+        title: Track your progress with dashboards and charts in model-driven apps
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn states drill-down is available only in the browser, not on the mobile app for phones or tablets.
+      - Learn states drill-down is not available on charts in a subgrid or an associated grid.
+      - Learn prints no label for the chart type control; it says "Select the type of chart".
+      - Learn says the breadcrumbs and the Home button return to earlier screens; that return is not a step here.
+
+  - id: OOB-DASH-TABLE-OPEN-001
+    title: Open the table-specific dashboard from a list
+    entity: dashboard
+    app: Sales Hub
+    preconditions:
+      - A list page for Account, Contact, Lead, Opportunity, Quote, or Invoice is open.
+    triggers:
+      - '(?i)^\s*open the (opportunity |account |contact |lead |quote |invoice )?(table-specific |entity )?dashboard (for|of) the (opportunities|accounts|contacts|leads|quotes|invoices)\b'
+    required_fields: []
+    steps:
+      - action: Select More commands on the command bar.
+        expected: A menu of further commands should be displayed.
+        fixed: true
+      - action: Select Open Dashboards from the menu.
+        expected: The dashboard for that table should be displayed.
+        fixed: true
+      - action: Select Show Visual Filter to see the charts.
+        expected: The visual filter charts should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/dashboards
+        title: Gain insights with dashboards
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn gives the example of selecting Opportunities on the sitemap and then More commands (three-dot menu) > Open Dashboards.
+      - Learn lists Account, Contact, Lead, Opportunity, Quote, and Invoice as the tables with table-specific dashboards.
+      - Learn does not describe what the dashboards show beyond the visual filter charts.
+
+  - id: OOB-DASH-VISUALIZE-001
+    title: Visualize a grid view with Power BI and save the report
+    entity: dashboard
+    app: Sales Hub
+    preconditions:
+      - A grid view is open in the model-driven app.
+    triggers:
+      - '(?i)^\s*visuali[sz]e (this|the|a) (grid )?view\b'
+    required_fields: []
+    steps:
+      - action: Select Visualize this view in the app bar of the grid view.
+        expected: A dialog with an automatically generated report should be displayed with the Your data pane on the right.
+        fixed: true
+      - action: Enter the fields to add or remove in the Your data pane using Test Data.
+        expected: The report should add or remove charts to show the new visuals.
+        fixed: false
+        fields_from: story
+      - action: Select Save in the app bar of the report.
+        expected: A dialog for naming the report and picking a workspace should be displayed.
+        fixed: true
+      - action: Enter the report name and workspace using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/power-bi/create-reports/dynamics-quick-create-report
+        title: Visualize your data quickly from Power Apps and Dynamics 365 apps
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints no label for the confirm control of the save dialog, so the recipe ends on entering the name and workspace.
+      - Learn says to give the report a name and pick a workspace, and to set a label if the organization enabled sensitivity labels.
+      - Learn says the report uses only the rows currently shown in the grid, and that an unsaved report times out after one hour.
+      - Learn says a free user can save to My Workspace and that saving needs a Contributor, Member, or Admin role on the workspace.
+      - After saving, Learn says a link to the Power BI service is given; its label is not printed.
+
+  - id: OOB-DASH-USAGE-OPEN-001
+    title: Open the sales usage reports
+    entity: dashboard
+    app: Sales Hub
+    preconditions:
+      - The sales app is open and signed in as a user with the Sales Manager role or a higher privilege.
+    triggers:
+      - '(?i)^\s*open the sales usage reports?\b'
+    required_fields: []
+    steps:
+      - action: Select Change area in the lower-left corner of the page.
+        expected: A list of areas should be displayed.
+        fixed: true
+      - action: Select Sales from the list of areas.
+        expected: The Sales area should be displayed.
+        fixed: true
+      - action: Select Sales analytics on the sitemap.
+        expected: The Sales analytics group should be expanded.
+        fixed: true
+      - action: Select Sales usage reports.
+        expected: The sales usage reports should be displayed with filters at the top of each report.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/view-understand-sales-usage-reports
+        title: View operational metrics and KPIs in Sales usage reports
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn states the path as Change area > Sales > Sales analytics > Sales usage reports.
+      - Learn says sales usage reports will be deprecated effective Dec 01, 2025.
+      - Learn says the Sales usage reports option is available only when the administrator enables it.
+      - Learn says the reports are not available in GCC tenants and can take up to three days to show data.
+      - crm-sitemap-map records the HeartStream Sales Hub area switcher with Sales, App Settings, Sales Insights settings, Personal settings, and Help and Support, and the Sales sitemap groups without Sales analytics, so this path is not observed in the tenant.
+      - Learn lists the Opportunity, Lead, Account, and Contact usage reports as tabs but gives no tab click sequence.
+
+  - id: OOB-ACCT-CREATE-001
+    title: Create an account
+    entity: account
+    app: Sales Hub
+    preconditions:
+      - The Accounts list is open.
+    triggers:
+      - '(?i)^\s*create (a|an) (new )?account\b'
+    required_fields: [Account Name]
+    steps:
+      - action: Select New on the command bar.
+        expected: A new account form should be displayed.
+        fixed: true
+      - action: Enter {fields} on the Summary tab using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: required_fields
+      - action: Select Save & Close.
+        expected: The form should close and the new account should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/accounts-contacts
+        title: Manage your accounts and contacts
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn states only the Account Name is required and all other details are optional.
+      - crm-sitemap-map records Company as a locked required field on the HeartStream account form, which differs from Learn; the story or clarification decides the extra fields.
+      - crm-sitemap-map records the HeartStream account form main tabs as Summary, Project Price Lists, Accounting, Details, and More Tabs.
+      - Learn prints the sitemap item as Accounts; step 1 of the case navigates there.
+
+  - id: OOB-CONT-CREATE-001
+    title: Create a contact
+    entity: contact
+    app: Sales Hub
+    preconditions:
+      - The Contacts list is open.
+    triggers:
+      - '(?i)^\s*create (a|an) (new )?contact\b'
+    required_fields: [First Name, Last Name]
+    steps:
+      - action: Select New on the command bar.
+        expected: A new contact form should be displayed.
+        fixed: true
+      - action: Enter {fields} on the Summary tab using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: required_fields
+      - action: Select Save & Close.
+        expected: The form should close and the new contact should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/accounts-contacts
+        title: Manage your accounts and contacts
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn states only First Name and Last Name are required.
+      - Learn says the contact can optionally be associated with one account by scrolling to Company and selecting an account; that is not a step here and comes from the story.
+      - Learn says a Duplicate Records detected dialog box can appear on save when duplicate detection rules find a match.
+      - The Learn sentence "enter the information you have about the company" appears in the contact procedure; it is taken as a typo for the contact.
+
+  - id: OOB-ACCT-ADDCONTACT-001
+    title: Add an existing contact to an account
+    entity: account
+    app: Sales Hub
+    preconditions:
+      - The account record is open on its Summary tab.
+    triggers:
+      - '(?i)^\s*(add|associate) (an )?(existing )?contacts? (to|with) (an|the) account\b'
+    required_fields: []
+    steps:
+      - action: Scroll down to the Contacts section on the Summary tab.
+        expected: The Contacts section should be displayed.
+        fixed: true
+      - action: Select More commands in the Contacts section and then select Add Existing Contact.
+        expected: A lookup for contacts should be displayed.
+        fixed: true
+      - action: Enter the contacts to find and pick using Test Data.
+        expected: The matching contacts should be listed and the chosen contacts should be marked.
+        fixed: false
+        fields_from: story
+      - action: Select Add in the lookup.
+        expected: The chosen contacts should be added to the Contacts section.
+        fixed: true
+      - action: Select Save & Close.
+        expected: The form should close and the account should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/accounts-contacts
+        title: Manage your accounts and contacts
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says a contact can be associated with only one account; selecting a contact already associated with a different account gives an error message, whose text Learn does not print.
+      - Learn offers New Contact in the same section to create a contact and associate it at the same time; that path is not covered here.
+      - crm-sitemap-map records Associated Contacts and Contacts under More Tabs on the HeartStream account form and no Contacts section is recorded on Summary, so the location differs from Learn.
+      - Learn prints More commands with the vertical ellipsis symbol; the label More commands is used.
+
+  - id: OOB-ACCT-DEACTIVATE-001
+    title: Deactivate an account
+    entity: account
+    app: Sales Hub
+    preconditions:
+      - The account record to deactivate is selected or open.
+    triggers:
+      - '(?i)^\s*deactivate (an|the) account\b'
+    required_fields: []
+    steps:
+      - action: Select Deactivate on the command bar.
+        expected: A confirmation dialog should be displayed.
+        fixed: true
+      - action: Confirm the deactivation in the dialog.
+        expected: The account should be deactivated and listed under the Inactive Accounts view.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/accounts-contacts
+        title: Manage your accounts and contacts
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says "select Deactivate and confirm the deactivation" but prints no label for the confirmation control.
+      - Learn says a deactivated account is read-only, is hidden from most views, and keeps its history; related contacts and opportunities remain active.
+      - Learn says new records cannot be created from existing ones, for example a quote from an active opportunity of a deactivated account.
+      - crm-sitemap-map records Inactive Accounts among the HeartStream view names.
+
+  - id: OOB-CONT-DEACTIVATE-001
+    title: Deactivate a contact
+    entity: contact
+    app: Sales Hub
+    preconditions:
+      - The contact record to deactivate is selected or open.
+    triggers:
+      - '(?i)^\s*deactivate (a|the) contact\b'
+    required_fields: []
+    steps:
+      - action: Select Deactivate on the command bar.
+        expected: A confirmation dialog should be displayed.
+        fixed: true
+      - action: Confirm the deactivation in the dialog.
+        expected: The contact should be deactivated and listed under the Inactive Contacts view.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/accounts-contacts
+        title: Manage your accounts and contacts
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says "select Deactivate and confirm the deactivation" but prints no label for the confirmation control.
+      - Learn says a deactivated contact is read-only, is hidden from most views, and keeps its history; related opportunities and activities remain active.
+      - crm-sitemap-map records the HeartStream Contacts view as My Active Contacts and lists no Inactive Contacts view.
+
+  - id: OOB-ACCT-CANVAS-EDIT-001
+    title: Edit account information on the account canvas
+    entity: account
+    app: Dynamics 365 Sales
+    preconditions:
+      - The account is open in the canvas experience.
+    triggers:
+      - '(?i)^\s*edit (the )?account information on the (account )?canvas\b'
+    required_fields: []
+    steps:
+      - action: Select Edit in the Account information section.
+        expected: The supported fields in the section should become editable.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save in the Account information section.
+        expected: The changed values should be shown in the section.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/canvas-designer/use-account-canvas
+        title: Use the canvas experience for accounts (preview)
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn marks the account canvas as a preview feature, enabled by the administrator, and not meant for production use.
+      - Learn says the permissions and the field type decide which fields can be changed.
+      - Learn places the Account information and Consent sections under Organizational context.
+      - Learn's page is under the Customer Service canvas designer; it says "In your app, go to Accounts" and names no Sales Hub label.
+      - Learn offers Open classic view for fields the canvas does not support.
+
+  - id: OOB-ACCT-CANVAS-LOGACT-001
+    title: Log an activity on the account canvas timeline
+    entity: account
+    app: Dynamics 365 Sales
+    preconditions:
+      - The account is open in the canvas experience.
+    triggers:
+      - '(?i)^\s*log (an )?activity on the (account )?canvas\b'
+    required_fields: []
+    steps:
+      - action: Select Log activity in the What's happened before section.
+        expected: A list of activity types should be displayed.
+        fixed: true
+      - action: Choose an activity type using Test Data.
+        expected: A form for the chosen activity type should be displayed.
+        fixed: false
+        fields_from: story
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/canvas-designer/use-account-canvas
+        title: Use the canvas experience for accounts (preview)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says "Select Log activity, choose an activity type, and enter the details to create a new activity" and prints no save control, so none is written.
+      - Learn prints no activity type names for this control; it prints Emails, Appointments, Notes, and Other only as filters.
+      - Learn says the available activity commands depend on the activity type, state, and permissions.
+      - Learn marks the account canvas as a preview feature enabled by the administrator.
+
+  - id: OOB-CONT-CANVAS-NOTE-001
+    title: Add a note on the contact canvas
+    entity: contact
+    app: Sales Hub
+    preconditions:
+      - The contact is open in the canvas experience.
+    triggers:
+      - '(?i)^\s*add (a )?note on the contact canvas\b'
+    required_fields: []
+    steps:
+      - action: Select Add note in the Notes area of the Personal context section.
+        expected: A note entry area should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/canvas-designer/use-contact-canvas
+        title: Use the canvas experience for contacts (preview)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says "Select Add note to record important context about the contact" and prints no note fields or save control, so no save step is written.
+      - Learn says permission to create notes is required and that adding a note does not send a message or complete a follow-up task.
+      - Learn marks the contact canvas as a preview feature enabled by the administrator, and names Copilot Service workspace or Sales Hub.
+      - Learn prints Notes under Personal context and no heading for the note entry area.
+
+  - id: OOB-CONT-CANVAS-ASSIGN-001
+    title: Assign a contact on the contact canvas
+    entity: contact
+    app: Sales Hub
+    preconditions:
+      - The contact is open in the canvas experience.
+    triggers:
+      - '(?i)^\s*assign (a|the) contact (record )?on the (contact )?canvas\b'
+    required_fields: []
+    steps:
+      - action: Select Assign on the command bar.
+        expected: A way to choose a new owner should be displayed.
+        fixed: true
+      - action: Enter the new owner using Test Data.
+        expected: The entered owner should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/canvas-designer/use-contact-canvas
+        title: Use the canvas experience for contacts (preview)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says only "Select Assign to change the contact record owner"; the dialog, its labels, and its confirm control are not printed.
+      - Learn marks the contact canvas as a preview feature enabled by the administrator.
+      - Learn lists the command bar as Assign, Deactivate, Open classic view, and Refresh.
+
+  - id: OOB-ACCT-ORGCHART-CREATE-001
+    title: Create an org chart for an account
+    entity: account
+    app: Sales Hub
+    preconditions:
+      - The account record is open and has no org chart yet.
+    triggers:
+      - '(?i)^\s*create (an )?org(anization)? chart\b'
+    required_fields: []
+    steps:
+      - action: Select Open org chart on the command bar.
+        expected: The org chart page should be displayed with the Contacts in the account list.
+        fixed: true
+      - action: Drag a contact from the Contacts in the account list to Add contact.
+        expected: The contact should appear as a card on the org chart.
+        fixed: true
+      - action: Select Save chart.
+        expected: The org chart should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/manage-org-charts
+        title: Manage org charts
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says an account can have only one org chart and that a chart holds up to 1,500 nodes at a single level and 10,000 in total.
+      - Learn says to select Refresh in the tool bar if a contact is missing from the Contacts in the account list.
+      - Learn says to select Edit chart to edit an existing org chart.
+      - Learn says the Submit feedback dialog appears on the first and later saves until feedback is submitted.
+      - Learn says the org chart roles Salesperson and Sales Manager can view charts by default; other roles need Create, Write, Read, and Delete on Microsoft Orgchart node entity.
+      - Learn says Open org chart is also on a contact record.
+      - Learn prints the path Customers > Accounts, which matches the Sales Hub sitemap in crm-sitemap-map.
+
+  - id: OOB-ACCT-ORGCHART-PRIMARY-001
+    title: Set a contact as primary on the org chart
+    entity: account
+    app: Sales Hub
+    preconditions:
+      - The org chart for the account is open with the contact on it.
+    triggers:
+      - '(?i)^\s*set (a|the) contact as (the )?primary (contact )?on the org(anization)? chart\b'
+    required_fields: []
+    steps:
+      - action: Hover over the contact card on the org chart.
+        expected: The More options control should be displayed on the card.
+        fixed: true
+      - action: Select More options on the contact card.
+        expected: A menu of options should be displayed.
+        fixed: true
+      - action: Select Set as primary contact.
+        expected: A label on the contact card should show the contact as the primary contact.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/manage-org-charts
+        title: Manage org charts
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says an account can have only one primary contact.
+      - Learn does not say whether Save chart is needed after this change; the step is not written.
+
+  - id: OOB-ACCT-ORGCHART-LABEL-001
+    title: Add a label to a contact on the org chart
+    entity: account
+    app: Sales Hub
+    preconditions:
+      - The org chart for the account is open with the contact on it.
+    triggers:
+      - '(?i)^\s*add (a )?label to (a|the) contact on the org(anization)? chart\b'
+    required_fields: []
+    steps:
+      - action: Select the label icon on the contact card.
+        expected: A list of labels should be displayed.
+        fixed: true
+      - action: Select a label from the list using Test Data.
+        expected: The label should be shown on the contact card.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/manage-org-charts
+        title: Manage org charts
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn lists the four default labels as Decision maker, Influencer, Blocker, and Unknown and says a contact can have only one label.
+      - Learn says labels are based on choices created in Power Apps by an administrator.
+      - Learn does not say whether Save chart is needed after this change.
+
+  - id: OOB-ACCT-ORGCHART-REMOVE-001
+    title: Remove a contact from the org chart
+    entity: account
+    app: Sales Hub
+    preconditions:
+      - The org chart for the account is open with the contact on it.
+    triggers:
+      - '(?i)^\s*remove (a|the) contact from the org(anization)? chart\b'
+    required_fields: []
+    steps:
+      - action: Hover over the contact card on the org chart.
+        expected: The More options control should be displayed on the card.
+        fixed: true
+      - action: Select More options on the contact card.
+        expected: A menu with Remove from chart and Remove from account should be displayed.
+        fixed: true
+      - action: Select Remove from chart.
+        expected: A confirmation prompt should be displayed.
+        fixed: true
+      - action: Confirm the removal when prompted.
+        expected: The contact should be removed from the chart and remain in the Contacts in the account list.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/manage-org-charts
+        title: Manage org charts
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints Remove from chart and Remove from account as the two options; this recipe covers only Remove from chart.
+      - Learn says Remove from account removes the contact from the org chart and disassociates it from the account.
+      - Learn says direct reports of a contact removed from the chart move to the level of the removed contact.
+      - Learn prints no label for the confirmation control.
+
+  - id: OOB-ACCT-ORGCHART-NOTE-001
+    title: Add a seller note to a contact on the org chart
+    entity: account
+    app: Sales Hub
+    preconditions:
+      - The org chart for the account is open with the contact on it.
+    triggers:
+      - '(?i)^\s*add (a )?seller note to (a|the) contact on the org(anization)? chart\b'
+    required_fields: []
+    steps:
+      - action: Double-click the contact card on the org chart.
+        expected: The Contact Details pane should be displayed.
+        fixed: true
+      - action: Select Create a note in the Seller notes section.
+        expected: A note editor should be displayed.
+        fixed: true
+      - action: Enter the note title and content using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save in the note editor.
+        expected: The note should be added to the contact with the author and the time it was created.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/view-understand-org-charts
+        title: View and understand the org charts
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the note can also be seen on the contact's timeline.
+      - Learn says the Contact Details pane shows email address, job title, manager, direct reports, and relationship health.
+      - Learn says relationship health shows only when the administrator turns on relationship analytics.
+
+  - id: OOB-EMAIL-INVALID-SEND-001
+    title: Send an email to an address marked as invalid
+    entity: email
+    app: Sales Hub
+    preconditions:
+      - A lead or contact with a primary email address marked invalid by a red envelope icon is open.
+      - Email validation is turned on by the administrator.
+    triggers:
+      - '(?i)^\s*send (an )?email to (an )?invalid email address\b'
+    required_fields: []
+    steps:
+      - action: Select the option to send email on the record.
+        expected: A notification should be displayed with the reason the address was marked invalid.
+        fixed: true
+      - action: Select Compose anyway in the notification.
+        expected: An email form should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/work-invalid-email-addresses
+        title: Work with invalid email addresses (preview)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints no label for the option that sends email; it says "When you select the option to send email".
+      - Learn offers Mark valid as an alternative when the address is known to be valid; that alternative marks the address valid and removes the alert, and is not covered here.
+      - Learn says to compose and send the email afterwards but prints no compose or send steps, so they are not written.
+      - Learn says an email can also be sent to an invalid address by creating a manual email activity in the timeline.
+      - Learn marks this feature as preview and the error messages are listed on the page; the text is not repeated here.
+
+  - id: OOB-ACCT-ZOOMINFO-VIEW-001
+    title: View ZoomInfo data on an account
+    entity: account
+    app: Sales Hub
+    preconditions:
+      - The ZoomInfo app is installed and licensed.
+      - An account record is open with its default form.
+    triggers:
+      - '(?i)^\s*view (the )?zoominfo data (on|for) (an|the) account\b'
+    required_fields: []
+    steps:
+      - action: Select the form selector drop-down on the account record.
+        expected: A list of forms should be displayed.
+        fixed: true
+      - action: Select ZoomInfo Account from the list of forms.
+        expected: The ZoomInfo Account form should be displayed with a ZoomInfo Overview on its Summary tab.
+        fixed: true
+      - action: Select the ZoomInfo tab.
+        expected: The account data available in the ZoomInfo app should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/use-zoominfo-app-data
+        title: Use ZoomInfo app data in Dynamics 365 Sales
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn requires the ZoomInfo app to be installed in the organization and a ZoomInfo license.
+      - Learn says the form selector is a dropdown and prints no name for it, so it is described by its role.
+      - Learn says the ZoomInfo Overview shows when the account was first and last updated with ZoomInfo data and its ZoomInfo ID.
+      - Learn describes the same steps for contacts and leads; this recipe covers accounts only.
+      - Learn also names a customized experience that the administrator sets up; its labels can differ.
+
+  - id: OOB-CONT-BIZCARD-001
+    title: Scan a business card to create a contact
+    entity: contact
+    app: Sales Hub
+    preconditions:
+      - The sales app is open.
+      - The security role has read permissions for the msdyn_AIModel and msdyn_AITemplate tables.
+    triggers:
+      - '(?i)^\s*scan (a )?business card\b'
+    required_fields: []
+    steps:
+      - action: Select the New button on the nav bar and then select Contact.
+        expected: The Contact Quick Create form should be displayed.
+        fixed: true
+      - action: Select Scan Business Card on the Quick Create form.
+        expected: A file browser should be displayed on a desktop.
+        fixed: true
+      - action: Browse to the folder that holds the business card picture and select the picture.
+        expected: The picture should be marked in the file browser.
+        fixed: true
+      - action: Select Insert.
+        expected: The first name, last name, job title, and email should be filled in from the business card.
+        fixed: true
+      - action: Select Save.
+        expected: The contact should be saved with the business card image stored on the record.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/scan-business-cards
+        title: Scan business cards in Dynamics 365 Sales
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn gives the same flow for Lead by selecting Lead instead of Contact.
+      - Learn says a phone uses the camera instead of a file browser, and that Account Name is not filled automatically because it is a lookup.
+      - Learn says a Duplicate Records detected dialog box is shown on save when duplicates are found, and the user chooses whether to create the duplicate.
+      - Learn says the business card image is not stored when the administrator set Always retain business card images after scanning to No.
+      - Learn names a Business card tab on the saved contact form.
+      - Learn names licensing, region availability, and scan limits as prerequisites.
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/sales/organization-charts
+    reason: The page is a concept overview of org charts, permissions, and a feedback dialog with no click-by-click user sequence.

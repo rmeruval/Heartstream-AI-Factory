@@ -1,0 +1,1004 @@
+area: sales-agents
+recipes:
+  - id: OOB-LEAD-AIHANDOFF-001
+    title: View leads handed over by the Sales Qualification Agent
+    entity: lead
+    app: Sales Hub
+    preconditions:
+      - The Leads page is open in Sales Hub.
+    triggers:
+      - '(?i)^\s*view leads handed over by (the )?(sales qualification|ai) agent\b'
+    required_fields: []
+    steps:
+      - action: From the views drop-down, select My leads from AI Agent.
+        expected: The view should list leads handed over by the Sales Qualification Agent.
+        fixed: true
+      - action: Select a lead.
+        expected: In the focused view the Lead research page should be displayed, and in the read-only grid the lead form should be displayed with the research summary at the top.
+        fixed: true
+      - action: Select See full research.
+        expected: The Lead research page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/use-sales-qualification-agent
+        title: Work on leads handed over by the Sales Qualification Agent
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the views appear only when an admin has added the agent-specific views.
+      - Leads remain in My leads from AI Agent after the seller qualifies or disqualifies them.
+      - The Suggested action call to action can be Draft email, Qualify, or Reassign, and Qualify on this page is the same collapsed action as OOB-LEAD-QUALIFY-001.
+      - Learn says to select the email icon to mark the address valid or invalid, or work or personal, and it does not print a text label for that icon.
+      - Research-only mode and Research and engage mode are admin settings, and they change which call to action is shown.
+
+  - id: OOB-LEAD-AIRESEARCH-001
+    title: Open full lead research from the summary banner
+    entity: lead
+    app: Sales Hub
+    preconditions:
+      - The lead record is open on its main form.
+    triggers:
+      - '(?i)^\s*see full research (on|for) (the )?lead\b'
+      - '(?i)^\s*open (the )?lead research page\b'
+    required_fields: []
+    steps:
+      - action: On the lead Summary banner, select See full research.
+        expected: The Lead research page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/use-sales-qualification-agent
+        title: Work on leads handed over by the Sales Qualification Agent
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also says a prioritized list is reached by selecting Read Only Grid on the Leads page and waiting for the Suggested actions carousel, and that interaction is covered from the recommended-actions page.
+
+  - id: OOB-LEAD-AIDISQ-001
+    title: View leads disqualified by the Sales Qualification Agent and reassign one
+    entity: lead
+    app: Sales Hub
+    preconditions:
+      - The Leads page is open in Sales Hub.
+    triggers:
+      - '(?i)^\s*view leads disqualified by (the )?ai agent\b'
+    required_fields: []
+    steps:
+      - action: From the views drop-down, select Leads disqualified by AI agent.
+        expected: The view should list leads disqualified by the agent.
+        fixed: true
+      - action: Open a lead.
+        expected: The disqualification reason should be displayed on the Lead research page under Suggested action.
+        fixed: true
+      - action: Select Reassign.
+        expected: Learn states the lead is handed over to a seller using the admin assignment rule, and it does not print a seller picker or a confirm button.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/use-sales-qualification-agent
+        title: Work on leads handed over by the Sales Qualification Agent
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says this view is meant for supervisors and is also available to sellers unless EnableRoleBasedSystemViews is true.
+      - The collapsed sentence Assign the lead is already OOB-REC-ASSIGN-001, which uses the command-bar Assign dialog rather than this Reassign control.
+      - Learn does not describe the screen that appears after Reassign.
+
+  - id: OOB-LEAD-AIDRAFT-001
+    title: Open the draft outreach email on the lead research page
+    entity: lead
+    app: Sales Hub
+    preconditions:
+      - The Lead research page is open.
+    triggers:
+      - '(?i)^\s*(review|open) (the )?draft outreach email (for|on) (the )?lead\b'
+    required_fields: []
+    steps:
+      - action: In the Suggested action section, select Draft email.
+        expected: The pre-generated outreach email should be displayed for review.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/use-sales-qualification-agent
+        title: Work on leads handed over by the Sales Qualification Agent
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Draft email displays the pre-generated outreach email in research-only mode, and the follow-up draft in research and engage mode.
+      - Learn does not print the label of the control that sends that draft.
+      - A collapsed sentence such as Draft an email is already OOB-TIMELINE-EMAIL-001 and is a different control.
+
+  - id: OOB-LEAD-AIDISCONNECT-001
+    title: Disconnect a connected account or contact from a lead
+    entity: lead
+    app: Sales Hub
+    preconditions:
+      - The Lead research page is open.
+    triggers:
+      - '(?i)^\s*disconnect (the |a )?(connected )?(account|contact) from (the )?lead\b'
+    required_fields: []
+    steps:
+      - action: Select the link icon next to the lead name.
+        expected: The accounts and contacts connected to the lead should be displayed.
+        fixed: true
+      - action: Select Disconnect.
+        expected: The connection should be removed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/use-sales-qualification-agent
+        title: Work on leads handed over by the Sales Qualification Agent
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints link icon and does not print a text label for it.
+      - Learn says to connect a different account or contact afterward and does not print that control's label.
+
+  - id: OOB-SQA-INSIGHTS-001
+    title: Open Sales Qualification Agent insights and a leads category
+    entity: lead
+    app: Sales Hub
+    preconditions:
+      - The Dynamics 365 AI hub page is open.
+    triggers:
+      - '(?i)^\s*(open|view) (the )?sales qualification agent insights\b'
+      - '(?i)^\s*monitor leads handled by (the )?sales qualification agent\b'
+    required_fields: []
+    steps:
+      - action: In the AI optimization hub card, select See insights.
+        expected: The Agent insights page should open.
+        fixed: true
+      - action: Select the Refresh icon.
+        expected: The dashboard data should refresh, and the Last refreshed date and time should update.
+        fixed: true
+      - action: Select Sales Qualification Agent from the list of agents.
+        expected: The Sales Qualification Agent insights should be displayed.
+        fixed: true
+      - action: Select the Time period.
+        expected: The time period choices should be displayed, and Learn states the dashboard shows the last 7 days until filters are applied.
+        fixed: true
+      - action: Select Apply filters.
+        expected: The insights should show the selected time period.
+        fixed: true
+      - action: Select a category from the View leads category drop-down.
+        expected: The chosen view should open, and Learn names Leads disqualified by AI agent, Leads being processed by AI agent, and Leads handed over by AI agent.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/monitor-leads-by-sales-qualification-agent
+        title: Monitor leads handled by the Sales Qualification Agent
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to open this page from Sales Hub, App settings, General settings, Dynamics 365 AI hub, which is not a recipe step because recipes start with the page open.
+      - Learn does not print the Time period option labels other than the default of the last 7 days.
+      - Refresh is described as optional when the data is already current.
+      - The metric charts on this page are reference content with no further click labels.
+      - Opening a lead and selecting Reassign from a supervisor view is the same Reassign control as OOB-LEAD-AIDISQ-001.
+
+  - id: OOB-OPP-AIRESEARCH-001
+    title: View opportunities researched by the Sales Opportunity Agent
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The Opportunities page is open in Sales Hub.
+    triggers:
+      - '(?i)^\s*(view|open) opportunities researched by (the )?(sales opportunity|ai) agent\b'
+    required_fields: []
+    steps:
+      - action: From the views drop-down, select My top opportunities from AI agent.
+        expected: The view should list researched opportunities and show importance and risk.
+        fixed: true
+      - action: Open an opportunity.
+        expected: A Summary section should appear at the top of the page after a few seconds.
+        fixed: true
+      - action: Select See full research.
+        expected: The Opportunity research page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/use-sales-opportunity-agent
+        title: Work on opportunities handled by the Sales Opportunity Agent
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the list includes only high and medium importance opportunities.
+      - If a consent banner for Microsoft 365 Services appears, Learn does not print the button label, and it says the consent cannot be revoked.
+      - Learn says the banner is absent when the admin uses server-side synchronization instead.
+      - Recommended actions on the opportunity record require the Recommended Actions Agent to be enabled, and this page does not print a separate click for that section.
+      - The research page sections after it opens are read-only insights with no further control labels.
+
+  - id: OOB-NBA-CAROUSEL-001
+    title: Open the suggested actions carousel
+    entity: record
+    app: Sales Hub
+    preconditions:
+      - The Contacts, Opportunities, Leads, or Accounts list page is open in the sales app.
+    triggers:
+      - '(?i)^\s*(view|open|show) (the )?suggested actions carousel\b'
+    required_fields: []
+    steps:
+      - action: Select Read Only Grid from the top of the list.
+        expected: The Suggested actions carousel should load at the top of the list.
+        fixed: true
+      - action: Select the carousel header when it is collapsed.
+        expected: The section should expand and show the action cards.
+        fixed: true
+      - action: Select Show all.
+        expected: All action cards for the selected record type should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/next-best-actions-to-manage-opportunities
+        title: Manage risks and prioritize actions based on AI recommendations
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the carousel is missing when the research agent for that entity is not configured.
+      - Learn says one card is shown per record until that item is addressed.
+
+  - id: OOB-NBA-CARD-001
+    title: Open research from a suggested action card
+    entity: record
+    app: Sales Hub
+    preconditions:
+      - The Suggested actions carousel is displayed.
+    triggers:
+      - '(?i)^\s*open (the )?(action card|suggested action) research\b'
+    required_fields: []
+    steps:
+      - action: Select an action card.
+        expected: The corresponding agent research insights page should open.
+        fixed: true
+      - action: Select the sparkle icon on the action card.
+        expected: The reason for the recommendation should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/next-best-actions-to-manage-opportunities
+        title: Manage risks and prioritize actions based on AI recommendations
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints sparkle icon and does not print a text label for it.
+      - Learn says hovering the priority reason shows Urgency, Impact, Confidence, and Effort, and it does not name an extra control for that hover.
+
+  - id: OOB-NBA-CARDMENU-001
+    title: Dismiss, complete, or open the record from an action card
+    entity: record
+    app: Sales Hub
+    preconditions:
+      - An action card is displayed in the Suggested actions carousel.
+    triggers:
+      - '(?i)^\s*(dismiss|complete) (the )?(suggested )?action card\b'
+    required_fields: []
+    steps:
+      - action: Select the more options icon on the action card.
+        expected: The menu should list Not relevant, Mark as done, and Go to record form.
+        fixed: true
+      - action: Select Not relevant, Mark as done, or Go to record form.
+        expected: Not relevant or Mark as done should remove the card, and Go to record form should open the record.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/next-best-actions-to-manage-opportunities
+        title: Manage risks and prioritize actions based on AI recommendations
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints the more options icon as a vertical ellipsis and does not print a text label for the icon itself.
+
+  - id: OOB-NBA-FEEDBACK-001
+    title: Give feedback on an action card
+    entity: record
+    app: Sales Hub
+    preconditions:
+      - An action card is displayed in the Suggested actions carousel.
+    triggers:
+      - '(?i)^\s*(give|provide) feedback on (the )?(suggested )?action card\b'
+    required_fields: []
+    steps:
+      - action: Hover over the action card and select the thumbs up icon or the thumbs down icon.
+        expected: Thumbs down should open a pop-up window for additional feedback.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/next-best-actions-to-manage-opportunities
+        title: Manage risks and prioritize actions based on AI recommendations
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print text labels for the thumb icons.
+      - Learn says additional feedback can be entered in the thumbs-down pop-up and does not name those fields.
+
+  - id: OOB-NBA-ENRICH-001
+    title: Update suggested fields from the data enrichment stacked card
+    entity: record
+    app: Sales Hub
+    preconditions:
+      - The Suggested actions carousel is displayed.
+    triggers:
+      - '(?i)^\s*update suggested fields from (the )?data enrichment pane\b'
+    required_fields: []
+    steps:
+      - action: Select the stacked card for data enrichment at the end of the carousel.
+        expected: The Data Enrichment pane should open.
+        fixed: true
+      - action: Select all.
+        expected: The suggested fields should be updated and the data enrichment card should be removed from the carousel.
+        fixed: true
+      - action: Select the History tab in the Data Enrichment pane.
+        expected: A log of data enrichment actions for the record should be displayed, including past updates and timestamps.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/next-best-actions-to-manage-opportunities
+        title: Manage risks and prioritize actions based on AI recommendations
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - This page says Select all to update the suggested fields.
+      - The data-enrichment article instead says Accept all and Reject all on the Suggestions tab, and Keep all and Undo all on the Updates tab.
+      - Learn says data enrichment cards are stacked at the end of the carousel and are not ranked.
+
+  - id: OOB-SCA-PROCESSED-001
+    title: View records processed by the Sales Close Agent
+    entity: contact
+    app: Sales Hub
+    preconditions:
+      - The Contacts list is open in Sales Hub.
+    triggers:
+      - '(?i)^\s*view records processed by (the )?sales close agent\b'
+    required_fields: []
+    steps:
+      - action: In the command bar, select Contacts from Sales Close Agent from the dropdown.
+        expected: The view should list records the agent has finished processing.
+        fixed: true
+      - action: Select a record.
+        expected: The record form should open with Key insights, Review escalated issue, and What has happened to this contact.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/view-sales-close-agent-engage-processed-records
+        title: View records processed by agent
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says this is a production-ready preview subject to supplemental terms.
+      - Learn says the view exists for Accounts, Contacts, Leads, and Opportunities, and it prints only the Contacts example label on this page.
+      - Records still being processed do not appear until processing is complete.
+      - The how-it-works page uses the same view-name pattern for records escalated for human intervention, so the two pages disagree on what the view contains.
+
+  - id: OOB-SCA-SENDEMAIL-001
+    title: Send email from a Sales Close Agent escalated issue
+    entity: contact
+    app: Sales Hub
+    preconditions:
+      - A record processed by the Sales Close Agent is open on its form.
+    triggers:
+      - '(?i)^\s*send email from (the )?review escalated issue section\b'
+    required_fields: []
+    steps:
+      - action: In the Review escalated issue section, select Send email.
+        expected: Learn states this engages further with the contact, and it does not describe the email form that opens.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/view-sales-close-agent-engage-processed-records
+        title: View records processed by agent
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Creating and sending an email from the timeline is OOB-TIMELINE-EMAIL-001 and is a different control.
+
+  - id: OOB-SCA-NOTRELEVANT-001
+    title: Mark a Sales Close Agent insight not relevant
+    entity: contact
+    app: Sales Hub
+    preconditions:
+      - A record processed by the Sales Close Agent is open on its form.
+    triggers:
+      - '(?i)^\s*mark (the )?sales close agent insight not relevant\b'
+    required_fields: []
+    steps:
+      - action: In the Review escalated issue section, select Action not relevant.
+        expected: Learn states this is used when the insight is not applicable, and it does not describe the next screen.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/view-sales-close-agent-engage-processed-records
+        title: View records processed by agent
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Not relevant on a suggested action card is OOB-NBA-CARDMENU-001 and is a different control.
+
+  - id: OOB-SCA-EMAILACT-001
+    title: Open the email activity on a Sales Close Agent record
+    entity: contact
+    app: Sales Hub
+    preconditions:
+      - A record processed by the Sales Close Agent is open on its form.
+    triggers:
+      - '(?i)^\s*open (the )?email activity from (the )?sales close agent record\b'
+    required_fields: []
+    steps:
+      - action: In the What has happened to this contact section, select the email.
+        expected: The email activity record should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/view-sales-close-agent-engage-processed-records
+        title: View records processed by agent
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the activity email is at the bottom of that section and does not print a separate button label.
+
+  - id: OOB-SCA-ESCALATED-001
+    title: View records escalated by the Sales Close Agent
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The Opportunities list is open in Sales Hub.
+    triggers:
+      - '(?i)^\s*view records escalated by (the )?sales close agent\b'
+    required_fields: []
+    steps:
+      - action: From the view selector, select Opportunities from Sales Close Agent.
+        expected: The view should list records escalated by the Sales Close Agent for human intervention.
+        fixed: true
+      - action: Open a record in that view.
+        expected: The record should open, and the Timeline should show interactions and actions taken by the agent.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/how-sales-close-agent-engage-mode-works
+        title: How the Sales Close Agent works
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says this is a production-ready preview subject to supplemental terms.
+      - Learn also names Accounts from Sales Close Agent, Contacts from Sales Close Agent, and Leads from Sales Close Agent.
+      - The rest of this page describes agent processing the user does not drive, including outreach, follow-up, and closing records.
+      - The processed-records page uses Contacts from Sales Close Agent as the example of records the agent has finished, which conflicts with this page's description of the same view-name pattern.
+
+  - id: OOB-ENRICH-TOGGLE-001
+    title: Turn the Data Enrichment agent on or off for yourself
+    entity: record
+    app: Sales Hub
+    preconditions:
+      - Sales Hub is open.
+    triggers:
+      - '(?i)^\s*(enable|disable) (the )?data enrichment agent\b'
+    required_fields: []
+    steps:
+      - action: From the lower-left corner of the Sales Hub app, select Change Area > Personal Settings.
+        expected: Personal Settings should open.
+        fixed: true
+      - action: Select Sales agents from the left navigation pane.
+        expected: The Sales agents settings should be displayed.
+        fixed: true
+      - action: Turn off the Data Enrichment agent option.
+        expected: The Data Enrichment agent option should show as off.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/use-data-enrichment-agent
+        title: Review and approve suggestions from Data Enrichment
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the same option can be turned back on later, and it does not describe a separate enable control.
+      - Learn says suggestions are enabled for eligible sellers by default.
+      - Learn does not describe the screen state after the option changes, so the expected off state is derived.
+
+  - id: OOB-ENRICH-OPEN-001
+    title: Open Data Enrichment suggestions on a record
+    entity: record
+    app: Sales Hub
+    preconditions:
+      - An eligible lead, opportunity, or contact record is open in Sales Hub.
+    triggers:
+      - '(?i)^\s*(open|view|review) data enrichment suggestions (for|on) (the |a |an )?(record|lead|opportunity|contact)\b'
+    required_fields: []
+    steps:
+      - action: Select the Data Enrichment suggestions button.
+        expected: The Data Enrichment pane should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/use-data-enrichment-agent
+        title: Review and approve suggestions from Data Enrichment
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - On opportunity and lead, Learn places the button in the Summary banner or the notification banner.
+      - On contact, Learn places the button only in the notification banner.
+      - On account, Learn says no fields are enriched and the user checks the Timeline for the agent icon instead of this button.
+      - Learn names contact fields Job title, Primary email, Mobile phone, Business phone, and Preferred contact method as the fields that can be enriched, not as fields the user types.
+      - Suggestions and logs are kept for 180 days.
+
+  - id: OOB-ENRICH-CAROUSEL-001
+    title: Open new enrichment suggestions from the carousel
+    entity: record
+    app: Sales Hub
+    preconditions:
+      - An entity list such as Opportunities is open in Sales Hub.
+    triggers:
+      - '(?i)^\s*(view|open) (the )?new enrichment suggestions\b'
+    required_fields: []
+    steps:
+      - action: Select Read Only Grid from the top of the list.
+        expected: The Suggested actions carousel should appear, with enrichment suggestions stacked at the end when several records have suggestions.
+        fixed: true
+      - action: Select the New enrichment suggestions stacked card.
+        expected: The Records with pending enrichment view should list the records, and the Data Enrichment pane for the first record should open on the right.
+        fixed: true
+      - action: Select a record from the list.
+        expected: The Summary component should load on the right pane.
+        fixed: true
+      - action: Select the Data Enrichment suggestions button.
+        expected: The Data Enrichment pane should open for that record.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/use-data-enrichment-agent
+        title: Review and approve suggestions from Data Enrichment
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says this carousel path is on by default and depends on the Recommended action skill.
+      - Learn also says the button may be in the notification banner.
+
+  - id: OOB-ENRICH-REVIEW-001
+    title: Accept or reject Data Enrichment suggestions
+    entity: record
+    app: Sales Hub
+    preconditions:
+      - The Data Enrichment pane is open on the Suggestions tab for manual updates.
+    triggers:
+      - '(?i)^\s*(accept|reject) (all )?(the )?data enrichment suggestions\b'
+    required_fields: []
+    steps:
+      - action: Hover over the information icon next to a suggestion.
+        expected: Source details for that suggestion should be displayed.
+        fixed: true
+      - action: Select Accept all or Reject all.
+        expected: Accepted suggestions should apply to the record, and a rejected suggestion should not appear again for that record.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/use-data-enrichment-agent
+        title: Review and approve suggestions from Data Enrichment
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also says to hover a suggestion and select the Accept icon, shown as a check mark, or the Reject icon, shown as a cross mark.
+      - Learn says there is no way to undo a rejected suggestion.
+      - The recommended-actions page calls the update control Select all, which conflicts with Accept all on this page.
+      - A Teams meeting source can include a calendar link that works only for people who were in the meeting.
+
+  - id: OOB-ENRICH-REVERT-001
+    title: Keep or undo automatic Data Enrichment updates
+    entity: record
+    app: Sales Hub
+    preconditions:
+      - The Data Enrichment pane is open on the Updates tab for automatic updates.
+    triggers:
+      - '(?i)^\s*(keep|undo|revert) (all )?(the )?data enrichment updates\b'
+    required_fields: []
+    steps:
+      - action: Hover over the information icon next to a suggestion.
+        expected: Source details for that update should be displayed.
+        fixed: true
+      - action: Select Keep all or Undo all.
+        expected: Keep all should leave the updates in place, and Undo all should revert the remaining updates.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/use-data-enrichment-agent
+        title: Review and approve suggestions from Data Enrichment
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also names a Keep icon and an Undo icon on each row, shown as a check mark and a cross mark.
+      - Learn says an undone update is tracked on the History tab with the name of the user who reverted it.
+      - Whether the pane shows Suggestions or Updates depends on the admin choice of manual or automatic updates, and Learn does not print how the user tells which mode is on.
+
+  - id: OOB-ENRICH-TRACK-001
+    title: Track or clear an email associated by Data Enrichment
+    entity: record
+    app: Sales Hub
+    preconditions:
+      - An eligible record is open in Sales Hub.
+    triggers:
+      - '(?i)^\s*track (an |the )?email associated by data enrichment\b'
+      - '(?i)^\s*mark (an |the )?data enrichment email not related\b'
+    required_fields: []
+    steps:
+      - action: In the Timeline section, select an email that shows the agent icon.
+        expected: The email actions should be displayed.
+        fixed: true
+      - action: Select Track or Not related on the email.
+        expected: Track should track the email on the record, and Not related should offer removal from this record or reassignment to another record.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/use-data-enrichment-agent
+        title: Review and approve suggestions from Data Enrichment
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints the label with a question mark as Not related, and the step omits that mark so the action stays one sentence.
+      - Learn says these emails are not tracked by default and are visible only on your timeline until Track is selected.
+      - Learn does not print the labels of the choices that follow Not related, beyond remove from the current record or reassign to another record.
+      - Learn prints agent icon and does not print a text label for it.
+
+  - id: OOB-ENRICH-STAKEHOLDER-001
+    title: Respond to a Data Enrichment stakeholder suggestion
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The Data Enrichment pane is open on the Related records tab of an opportunity or a lead.
+    triggers:
+      - '(?i)^\s*(accept|reject) (a |the )?stakeholder suggestion from data enrichment\b'
+    required_fields: []
+    steps:
+      - action: Hover over the stakeholder suggestion and select the Information icon.
+        expected: The source of the suggestion should be displayed.
+        fixed: true
+      - action: Select the Accept icon, the Reject icon, the Keep icon, or the Undo icon.
+        expected: Accept should add the stakeholder, Reject should dismiss the suggestion, Keep should retain an automatic stakeholder, and Undo should remove it.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/use-data-enrichment-agent
+        title: Review and approve suggestions from Data Enrichment
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says stakeholder suggestions are for opportunity and lead records only.
+      - Accept and Reject apply when updates are manual, and Keep and Undo apply when the stakeholder was added automatically.
+      - Changing the stakeholder role is the separate article already covered by OOB-OPP-STAKEHOLDER-ROLE-001.
+      - Adding a stakeholder from the form is OOB-OPP-STAKEHOLDER-ADD-001 or OOB-LEAD-STAKEHOLDER-001, not this pane.
+
+  - id: OOB-ENRICH-HISTORY-001
+    title: View Data Enrichment change history
+    entity: record
+    app: Sales Hub
+    preconditions:
+      - The Data Enrichment pane is open.
+    triggers:
+      - '(?i)^\s*view (the )?data enrichment (change )?history\b'
+    required_fields: []
+    steps:
+      - action: Select the History tab in the Data Enrichment pane.
+        expected: The list of Data Enrichment changes for the record should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/use-data-enrichment-agent
+        title: Review and approve suggestions from Data Enrichment
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says automatic mode shows agent updates and reversions, and manual mode shows suggestions the user accepted.
+      - Change history is kept for 180 days.
+
+  - id: OOB-SRA-TOPIC-001
+    title: Run a suggested research topic in Sales Research Agent
+    entity: copilot
+    app: Sales Hub
+    preconditions:
+      - The Sales Research Agent page is open.
+    triggers:
+      - '(?i)^\s*(run|select) (a |the )?suggested research topic\b'
+    required_fields: []
+    steps:
+      - action: Select a business function.
+        expected: The suggested research topics should match that function, and Learn states Pipeline Exploration is selected by default.
+        fixed: true
+      - action: Select a topic from the suggested research topics.
+        expected: The agent should generate a blueprint with research findings and visualizations.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/use-sales-research-agent
+        title: Analyze your sales performance using the Sales Research Agent
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open the page from the Sales Hub site map at My Work, then Sales Research Agent.
+      - Learn says generation depends on Copilot Studio capacity and that third-party cookies must be allowed for the page to load.
+      - A typed question uses Generate and is a different recipe.
+      - Learn says the pencil icon renames the workspace and the Hamburger icon switches workspaces or creates one, and it does not print the create-workspace command label.
+
+  - id: OOB-SRA-ASK-001
+    title: Ask Sales Research Agent a question
+    entity: copilot
+    app: Sales Hub
+    preconditions:
+      - The Sales Research Agent page is open.
+    triggers:
+      - '(?i)^\s*ask (the )?sales research agent (a |an )?(question|about)\b'
+    required_fields: []
+    steps:
+      - action: Select a business function.
+        expected: The agent should use that function as the context for the question.
+        fixed: true
+      - action: Enter {fields} in the Ask any business question prompt box using Test Data.
+        expected: The question should be accepted in the prompt box.
+        fixed: false
+        fields_from: story
+      - action: Select Generate.
+        expected: The agent should generate a blueprint, and Quick Insights should show high-level findings first when that preview is available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/use-sales-research-agent
+        title: Analyze your sales performance using the Sales Research Agent
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the agent is connected to Dynamics 365 Sales data by default.
+      - Add data before Generate is the separate Add data control.
+
+  - id: OOB-SRA-CURSOR-001
+    title: Ask a follow-up with the AI cursor
+    entity: copilot
+    app: Sales Hub
+    preconditions:
+      - A Sales Research Agent blueprint is displayed.
+    triggers:
+      - '(?i)^\s*(use|open) (the )?ai cursor\b'
+    required_fields: []
+    steps:
+      - action: Hover over the blueprint and select the AI cursor icon.
+        expected: A suggestions list for the selected area should be displayed.
+        fixed: true
+      - action: Select a question or statement from the suggestions list.
+        expected: The selected suggestion should be ready to generate.
+        fixed: true
+      - action: Select Generate.
+        expected: The choice of Update block or Generate new blueprint should be displayed.
+        fixed: true
+      - action: Select Update block or Generate new blueprint.
+        expected: Update block should update the existing block, and Generate new blueprint should create a new blueprint and add a journey line.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/use-sales-research-agent
+        title: Analyze your sales performance using the Sales Research Agent
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also allows the shortcut Alt+C for the AI cursor.
+      - Learn says pressing Enter on a typed follow-up generates a new blueprint instead of updating a block.
+      - Learn says the + icon on the blueprint adds CSV, PDF, or Excel files, which is a different control from Add data on the prompt box.
+      - Learn does not name the fields of a typed follow-up question.
+
+  - id: OOB-SRA-REFRESH-001
+    title: Refresh a Sales Research Agent blueprint
+    entity: copilot
+    app: Sales Hub
+    preconditions:
+      - A Sales Research Agent blueprint is displayed.
+    triggers:
+      - '(?i)^\s*refresh (the )?(research )?blueprint\b'
+    required_fields: []
+    steps:
+      - action: Select the Refresh icon at the top-right corner of the blueprint.
+        expected: The blueprint should refresh with the latest data or regenerate with new visualizations and insights.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/use-sales-research-agent
+        title: Analyze your sales performance using the Sales Research Agent
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not distinguish the screen for a data refresh from the screen for a regenerated blueprint.
+
+  - id: OOB-SRA-SHOWWORK-001
+    title: Show the work behind a Sales Research Agent blueprint
+    entity: copilot
+    app: Sales Hub
+    preconditions:
+      - A Sales Research Agent blueprint is displayed.
+    triggers:
+      - '(?i)^\s*show (the )?work behind (the )?blueprint\b'
+    required_fields: []
+    steps:
+      - action: Select the Show work icon.
+        expected: The research plan, data sources, data analysis, and visualizations used for the findings should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/use-sales-research-agent
+        title: Analyze your sales performance using the Sales Research Agent
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints Show work icon beside an empty image and does not print a text label beyond those words.
+
+  - id: OOB-SRA-STARTER-001
+    title: Run a starter prompt that uses a default blueprint
+    entity: copilot
+    app: Sales Hub
+    preconditions:
+      - Sales Research Agent is open.
+    triggers:
+      - '(?i)^\s*run (a |the )?starter prompt( with a default blueprint)?\b'
+    required_fields: []
+    steps:
+      - action: Under What would you like assistance with, select the business function.
+        expected: The starter prompts for that function should be displayed.
+        fixed: true
+      - action: Under Select a suggested topic below or ask any business question of your own, select a starter prompt labeled Uses custom blueprint.
+        expected: The starter prompt should fill the prompt box.
+        fixed: true
+      - action: Select Submit (the arrow).
+        expected: The answer should be returned in the authored layout, with headline metrics, summary, charts, any web research, and key takeaways.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-research-agent-default-blueprints-use
+        title: Run a starter prompt with a default blueprint (preview)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - This is a preview feature subject to supplemental terms.
+      - The heading What would you like assistance with is printed with a question mark, which is omitted in the step so the action stays one sentence.
+      - Learn also says the user can press Enter instead of Submit, and it gives Strategic Account Planning only as an example function.
+      - Creating a starter prompt is OOB-BIZFN-STARTER-001, and creating a default blueprint is OOB-BIZFN-BLUEPRINT-001.
+      - The analyze page uses Generate for a typed question, while this page uses Submit for a starter prompt.
+
+  - id: OOB-SRA-STOP-001
+    title: Stop a starter prompt that is still generating
+    entity: copilot
+    app: Sales Hub
+    preconditions:
+      - A starter prompt is generating in Sales Research Agent.
+    triggers:
+      - '(?i)^\s*stop generating (the )?(starter prompt|blueprint|research)\b'
+    required_fields: []
+    steps:
+      - action: Select Stop generating.
+        expected: Generation of the starter prompt answer should stop.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-research-agent-default-blueprints-use
+        title: Run a starter prompt with a default blueprint (preview)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select Stop generating to cancel while the run is in progress, and it does not describe the screen after the cancel.
+
+  - id: OOB-SRA-QUICK-001
+    title: Get quick insights in Sales Research Agent
+    entity: copilot
+    app: Sales Hub
+    preconditions:
+      - The Sales Research Agent page is open.
+    triggers:
+      - '(?i)^\s*(get|view) quick insights\b'
+    required_fields: []
+    steps:
+      - action: Start a new workspace or open an existing workspace.
+        expected: A workspace should be open so a question can be entered.
+        fixed: true
+      - action: Enter {fields} in the question box using Test Data.
+        expected: The question should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Generate.
+        expected: Quick Insights should display high-level findings while the detailed blueprint continues to generate.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-research-agent-quick-insights
+        title: Get quick insights in Sales Research Agent (preview)
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/use-sales-research-agent
+        title: Analyze your sales performance using the Sales Research Agent
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - This is a preview feature, and Learn says an admin must enable the SalesSpecificQnA model or quick insights are not shown.
+      - This page does not name the workspace control or the question box.
+      - The analyze page calls the workspace control the Hamburger icon at the top-left corner and calls the box the Ask any business question prompt box.
+      - Learn says the user does not choose a separate quick-insights mode.
+
+  - id: OOB-SRA-CONTEXT-001
+    title: Set general context for Sales Research Agent
+    entity: copilot
+    app: Sales Hub
+    preconditions:
+      - The Sales Research Agent page is open.
+    triggers:
+      - '(?i)^\s*(set|provide|add) (the )?general context (for|on) (the )?sales research agent\b'
+    required_fields: []
+    steps:
+      - action: Select the Manage your context icon at the top-right corner of the page.
+        expected: The context page should open.
+        fixed: true
+      - action: Select the Your general context tab.
+        expected: The general context and Acronyms and data dictionary sections should be displayed.
+        fixed: true
+      - action: Enter {fields} on the Your general context tab using Test Data.
+        expected: The context information and acronym definitions should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-research-agent-provide-context
+        title: Provide context to enhance the Sales Research Agent
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the context covers role, industry, fiscal year, and currency, and acronyms or column headings, and it does not print those as required field labels.
+      - Learn does not print a save button for general context.
+      - Creating a business function from this page is the builder flow already covered by OOB-BIZFN-CREATE-001.
+
+  - id: OOB-SRA-CONTEXTDEL-001
+    title: Delete general context for Sales Research Agent
+    entity: copilot
+    app: Sales Hub
+    preconditions:
+      - The Sales Research Agent page is open.
+    triggers:
+      - '(?i)^\s*delete (all )?(the )?general context\b'
+    required_fields: []
+    steps:
+      - action: Select the Manage your context icon at the top-right corner of the page.
+        expected: The context page should open.
+        fixed: true
+      - action: Select the Your general context tab.
+        expected: The general context section should be displayed.
+        fixed: true
+      - action: Select Delete all.
+        expected: The general context information should be permanently deleted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-research-agent-provide-context
+        title: Provide context to enhance the Sales Research Agent
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Delete all is at the bottom of the page and that the deletion is permanent.
+
+  - id: OOB-SRA-ADDDATA-001
+    title: Add data for Sales Research Agent
+    entity: copilot
+    app: Sales Hub
+    preconditions:
+      - The Sales Research Agent page is open with the Ask any business question prompt box displayed.
+    triggers:
+      - '(?i)^\s*(add|upload) data (to|for) (the )?sales research agent\b'
+      - '(?i)^\s*connect (the )?sales research agent to (a )?(different |another )?(data source|data)\b'
+    required_fields: []
+    steps:
+      - action: Select Add data in the Ask any business question prompt box.
+        expected: The page should offer another data source or a file upload.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-research-agent-connect-data
+        title: Connect the Sales Research Agent to a different data source or upload data
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the control labels that follow Add data.
+      - Learn says uploaded files are PDF, CSV, or Excel, up to 10 MB each, up to 5 files, and 30 MB combined.
+      - Learn says encrypted or password-protected files are not supported.
+      - Microsoft Fabric Lakehouse is described on a separate page that prints no click sequence.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-research-agent-lakehouse-integration
+    reason: Considerations and administrator permissions for Fabric Lakehouse, with no click-by-click user sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-research-agent-business-function-builder
+    reason: Conceptual overview whose numbered items describe the lifecycle and point at builder pages already covered by OOB-BIZFN-CREATE-001, OOB-BIZFN-EVALUATE-001, OOB-BIZFN-STARTER-001, and OOB-BIZFN-SHARE-001.

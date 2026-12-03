@@ -1,0 +1,606 @@
+area: quote-order-invoice
+recipes:
+  - id: OOB-ORDER-LOCKPRICE-001
+    title: Lock pricing on an order or invoice
+    entity: order
+    app: Sales Hub
+    preconditions:
+      - The order or invoice record is open.
+    triggers:
+      - '(?i)^\s*lock (the )?(pricing|prices)\b'
+    required_fields: []
+    steps:
+      - action: Select the More Commands icon on the command bar.
+        expected: A menu of commands should be displayed.
+        fixed: true
+      - action: Select Lock Pricing.
+        expected: The Prices Locked field should show Yes and the Price Per Unit field should be disabled for editing on the products.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/lock-unlock-price-order-invoice
+        title: Lock or unlock the price for an order or invoice
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn gives the same steps for an order and for an invoice; the Invoices sitemap item holds the invoice case.
+      - Learn says the administrator sets the default behavior for price locking in system settings.
+      - Learn says that with prices locked, write-in products cannot be added and the price list can change but product prices are not updated from it.
+
+  - id: OOB-ORDER-UNLOCKPRICE-001
+    title: Use current pricing on an order or invoice
+    entity: order
+    app: Sales Hub
+    preconditions:
+      - The order or invoice record is open.
+      - Pricing is locked on the record.
+    triggers:
+      - '(?i)^\s*unlock (the )?(pricing|prices)\b'
+      - '(?i)^\s*use current pricing\b'
+    required_fields: []
+    steps:
+      - action: Select the More Commands icon on the command bar.
+        expected: A menu of commands should be displayed.
+        fixed: true
+      - action: Select Use Current Pricing.
+        expected: The Prices Locked field should show No and the Price Per Unit field should be editable on the products.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/lock-unlock-price-order-invoice
+        title: Lock or unlock the price for an order or invoice
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - The story word is unlock; Learn names the command Use Current Pricing.
+      - Learn says an overridden line item price is unaffected by later price list changes.
+
+  - id: OOB-QUOTE-CREATEFROMOPP-001
+    title: Create a quote from an opportunity
+    entity: quote
+    app: Sales Hub
+    preconditions:
+      - The opportunity record is open.
+    triggers:
+      - '(?i)^\s*create (a |the |new )?quote (from|for) (the |an |a )?opportunity\b'
+    required_fields: []
+    steps:
+      - action: Select the Quotes tab on the opportunity.
+        expected: The quotes associated with the opportunity should be displayed.
+        fixed: true
+      - action: Select New Quote.
+        expected: The quote form should open prefilled with details from the opportunity, including its products.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save on the quote form.
+        expected: The quote should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/create-edit-quote-sales
+        title: Create or edit quotes in Dynamics 365 Sales
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to the Quotes tab and then select New Quote; the sitemap item Opportunities is covered by step 1 of the case.
+      - Learn names the Products, Shipping Information and Addresses areas of the Quote form but does not state field names inside them, so required_fields is empty.
+      - Learn prints "Save the changes" without a button label, so the Save step is derived.
+      - Learn says the quote must use the same currency as the opportunity.
+      - Activating the quote is a separate recipe.
+
+  - id: OOB-QUOTE-CREATE-001
+    title: Create a quote from the Quotes list
+    entity: quote
+    app: Sales Hub
+    preconditions:
+      - The Quotes list is open.
+    triggers:
+      - '(?i)^\s*create (a |the |new )?quote\b(?! (from|for) (the |an |a )?opportunity)'
+    required_fields: [Name, Price List, Currency]
+    steps:
+      - action: Select New on the command bar.
+        expected: The Quote form should open.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save on the Quote form.
+        expected: The quote should be saved so that products can be added.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/create-edit-quote-sales
+        title: Create or edit quotes in Dynamics 365 Sales
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn lists Name and Price List and Currency as the required fields and Potential Customer in the Sales Information section; the story names the values.
+      - Learn says the administrator can make the Price List field optional.
+      - Learn says to save the quote to proceed with adding products and prints Select Save as the later step.
+      - Learn describes Shipping Information and Addresses areas but names no fields inside them.
+      - HeartStream tenant on 2026-10-27 showed New on the Quotes list command bar, view My Project Service Quotes.
+
+  - id: OOB-QUOTE-ACTIVATE-001
+    title: Activate a quote
+    entity: quote
+    app: Sales Hub
+    preconditions:
+      - The quote record is open and saved.
+    triggers:
+      - '(?i)^\s*activate (the |a )?quote\b'
+    required_fields: []
+    steps:
+      - action: Select Activate Quote on the command bar.
+        expected: The quote should become active and ready to send to the customer.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/create-edit-quote-sales
+        title: Create or edit quotes in Dynamics 365 Sales
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/create-edit-order-sales
+        title: Create or edit sales orders
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Activate Quote is selected when the quote is ready to be sent to the customer.
+      - Learn does not describe a confirmation dialog for activation.
+      - Learn says an active quote has its overall amount locked.
+
+  - id: OOB-QUOTE-EXPORTPDF-001
+    title: Export a quote to PDF and email it
+    entity: quote
+    app: Sales Hub
+    preconditions:
+      - The quote record is open.
+    triggers:
+      - '(?i)^\s*(export|send) (the |a )?quote (to|as) (a )?pdf\b'
+      - '(?i)^\s*email (the |a )?quote (to|as)\b'
+    required_fields: []
+    steps:
+      - action: Select Export to PDF on the command bar.
+        expected: The Export to PDF dialog should be displayed.
+        fixed: true
+      - action: Select the Email option in the Export to PDF dialog.
+        expected: Fields for the recipient email address, subject and message body should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/create-edit-quote-sales
+        title: Create or edit quotes in Dynamics 365 Sales
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the quote PDF is automatically attached to the email.
+      - Learn does not print the label of the button that sends the email, so no send step is written.
+      - Learn links the PDF-only export to a separate article that was not part of this batch.
+
+  - id: OOB-QUOTE-CLOSE-001
+    title: Close an active quote as lost, canceled, or revised
+    entity: quote
+    app: Sales Hub
+    preconditions:
+      - The quote record is open and is in the Active state.
+    triggers:
+      - '(?i)^\s*close (the |an |a )?quote\b'
+    required_fields: [Status Reason, Close Date, Description, Create a revised quote]
+    steps:
+      - action: Select Close Quote on the command bar.
+        expected: The Close Quote dialog box should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: required_fields
+      - action: Select OK in the Close Quote dialog box.
+        expected: The dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/close-quote
+        title: Close a quote
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says a quote can be closed only in the Active state; a Draft quote is deleted or activated and then closed.
+      - Learn lists the Status Reason choices available by default as Lost, Canceled and Revised.
+      - Learn says the Close the associated opportunity field appears only when closing the last quote on an opportunity with Create a revised quote set to No, so it is not a fixed field.
+      - Learn does not state which of these dialog fields are mandatory, so they are listed as the dialog fields.
+      - Learn says an administrator can customize the quote closure experience.
+      - Learn says creating an order from a quote closes the quote as won automatically.
+
+  - id: OOB-ORDER-CREATEFROMQUOTE-001
+    title: Create an order from an active quote
+    entity: order
+    app: Sales Hub
+    preconditions:
+      - The quote record is open and has been activated.
+    triggers:
+      - '(?i)^\s*create (a |an |the |new )?order from (the |a |an )?quote\b'
+    required_fields: []
+    steps:
+      - action: Select Create Order on the command bar.
+        expected: The Create Order dialog box should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK in the Create Order dialog box.
+        expected: The order should be created with all products from the quote and the price list and currency copied from the quote.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/create-edit-order-sales
+        title: Create or edit sales orders
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn starts from an active quote and selects Activate Quote first; that step is the activate recipe.
+      - Learn names the Date Won field and a description in the dialog and says Date Won is set to the current date; it does not print a label for the description.
+      - Learn says that in the Sales Professional app Create Order appears only when the administrator enabled orders from quotes.
+      - Learn says the Prices Locked field depends on whether sales order processing integration is enabled.
+      - Learn says an accepted quote cannot be revised.
+
+  - id: OOB-ORDER-CREATE-001
+    title: Create an order from the Orders list
+    entity: order
+    app: Sales Hub
+    preconditions:
+      - The Orders list is open.
+    triggers:
+      - '(?i)^\s*create (a |an |the |new )?order\b(?! from (the |a |an )?quote)'
+    required_fields: [Name, Price List, Currency]
+    steps:
+      - action: Select New on the command bar.
+        expected: The Order form should open.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save on the command bar.
+        expected: The order record should be created.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/create-edit-order-sales
+        title: Create or edit sales orders
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn lists Name, and Price List and Currency, as required fields and Potential Customer in the Sales Information section.
+      - Learn says the Name must be 100 characters or fewer and the Prices Locked field is read-only until the order is saved.
+      - Learn says the administrator can make the Price List field optional and that all line items must use the record currency.
+      - Learn describes Shipping Information and Addresses areas and a final Save in the lower-right corner but names no fields inside them; products are added with the product recipes.
+      - HeartStream tenant on 2026-10-27 showed New on the Orders list, view My Orders.
+
+  - id: OOB-INVOICE-CREATEFROMORDER-001
+    title: Create an invoice from an order
+    entity: invoice
+    app: Sales Hub
+    preconditions:
+      - The order record is open.
+    triggers:
+      - '(?i)^\s*create (a |an |the |new )?invoice from (the |a |an )?order\b'
+    required_fields: []
+    steps:
+      - action: Select Create Invoice at the top of the screen.
+        expected: An invoice should be created from the order.
+        fixed: true
+      - action: Review the contents of the invoice.
+        expected: The invoice contents should be displayed for review.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/create-edit-invoice-sales
+        title: Create and manage invoices
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says that with an external order processing integration the command bar may show Submit Order instead of Create Invoice, and a submitted order is locked for editing.
+      - Learn says to review the invoice and make additions or corrections before sending; it prints no dialog after Create Invoice, so the expected text is derived.
+      - Learn says the invoice must use the same currency as the order.
+
+  - id: OOB-INVOICE-CREATE-001
+    title: Create an invoice from the Invoices list
+    entity: invoice
+    app: Sales Hub
+    preconditions:
+      - The Invoices list is open.
+    triggers:
+      - '(?i)^\s*create (a |an |the |new )?invoice\b(?! from (the |a |an )?order)'
+    required_fields: [Name, Price List, Currency]
+    steps:
+      - action: Select New on the command bar.
+        expected: The Invoice form should open.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save on the command bar.
+        expected: The invoice record should be created.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/create-edit-invoice-sales
+        title: Create and manage invoices
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn lists Name, and Price List and Currency, as required fields and Potential Customer in the Sales Information section.
+      - Learn says Prices Locked is read-only and is set with Lock Pricing on the command bar.
+      - Learn ends the procedure with Save and Close after products are added; products are added with the product recipes.
+      - Learn says the administrator can make the Price List field optional.
+      - The HeartStream tenant list on 2026-10-27 had no New command recorded on the Invoices view My Invoices.
+
+  - id: OOB-INVOICE-CANCEL-001
+    title: Cancel an invoice
+    entity: invoice
+    app: Sales Hub
+    preconditions:
+      - The invoice record is open.
+    triggers:
+      - '(?i)^\s*cancel (the |an |a )?invoice\b'
+    required_fields: []
+    steps:
+      - action: Select Cancel Invoice on the command bar.
+        expected: The invoice should be closed as canceled.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/create-edit-invoice-sales
+        title: Create and manage invoices
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says an invoice is closed by canceling it or setting it as paid and does not describe a dialog or the resulting status label.
+
+  - id: OOB-INVOICE-PAID-001
+    title: Set an invoice as paid
+    entity: invoice
+    app: Sales Hub
+    preconditions:
+      - The invoice record is open.
+    triggers:
+      - '(?i)^\s*(mark|set) (the |an |a )?invoice (as )?paid\b'
+    required_fields: []
+    steps:
+      - action: Select Invoice Paid on the command bar.
+        expected: The invoice should be closed as paid.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/create-edit-invoice-sales
+        title: Create and manage invoices
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says an invoice is closed by canceling it or setting it as paid and does not describe a dialog or the resulting status label.
+
+  - id: OOB-INVOICE-EMAIL-001
+    title: Email an invoice to the customer
+    entity: invoice
+    app: Sales Hub
+    preconditions:
+      - The invoice record is open.
+    triggers:
+      - '(?i)^\s*(email|send) (the |an |a )?invoice (to|by)\b'
+    required_fields: []
+    steps:
+      - action: Select the More commands icon on the command bar.
+        expected: A menu of commands should be displayed.
+        fixed: true
+      - action: Select Send by Email.
+        expected: An email should be ready to be sent with the invoice attached as a Word document.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/create-edit-invoice-sales
+        title: Create and manage invoices
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not print the label of the button that sends the prepared email, so no send step is written.
+
+  - id: OOB-QUOTE-PRODUCT-ADD-001
+    title: Add an existing product to a quote with the Quick Create form
+    entity: quote
+    app: Sales Hub
+    preconditions:
+      - The quote record is open on the Summary tab.
+      - The quote has a price list unless the administrator made it optional.
+      - The Products section shows Add product and not Add products.
+    triggers:
+      - '(?i)^\s*add (a |an |the )?(existing )?product to (the |a |an )?(quote|order|invoice)\b'
+    required_fields: []
+    steps:
+      - action: Select Add product in the Products section.
+        expected: The Quick Create Quote Product form should be displayed.
+        fixed: true
+      - action: Select Existing in the Select Product toggle.
+        expected: The Existing Product field should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save and Create New on the Quick Create form.
+        expected: The product should be added to the Products grid.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/add-product-quote-order-invoice
+        title: Add products to quotes, orders, or invoices
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says adding to an order or an invoice uses the same process and that the Add products button replaces Add product when the administrator enabled the enhanced experience.
+      - Learn names the Existing Product field, a unit of measurement with no printed label, and Pricing section fields Price Overridden, Price Per Unit, Quantity, Manual Discount and Tax.
+      - Learn does not print a plain Save label for this form, only Save and Create New; the save step is derived.
+      - Learn says the Existing Product list is filtered by the price list when one is selected and that selecting a product not on the price list gives an error.
+      - Learn says to enter the tax amount; Dynamics 365 Sales does not calculate tax per product.
+
+  - id: OOB-QUOTE-PRODUCT-WRITEIN-001
+    title: Add a write-in product to a quote
+    entity: quote
+    app: Sales Hub
+    preconditions:
+      - The quote record is open on the Summary tab.
+      - The Products section shows Add product and not Add products.
+    triggers:
+      - '(?i)^\s*add (a |an )?write-?in product\b'
+    required_fields: []
+    steps:
+      - action: Select Add product in the Products section.
+        expected: The Quick Create Quote Product form should be displayed.
+        fixed: true
+      - action: Select Write-In in the Select Product toggle.
+        expected: A field for the name of the product should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save and Create New on the Quick Create form.
+        expected: The write-in product should be added to the Products grid.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/add-product-quote-order-invoice
+        title: Add products to quotes, orders, or invoices
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to add a write-in product to an order or invoice the Prices Locked field must be No, because write-in prices are considered overridden.
+      - Learn says Price Overridden is set to Override Price for a write-in product and the price per unit is entered by the user.
+      - Learn does not print a label for the product name field or a plain Save label; the save step is derived.
+
+  - id: OOB-QUOTE-PRODUCT-GETPRODUCTS-001
+    title: Add products to a quote from an opportunity
+    entity: quote
+    app: Sales Hub
+    preconditions:
+      - The quote record is open.
+    triggers:
+      - '(?i)^\s*(get|copy|import) products from (the |an |a )?opportunity\b'
+    required_fields: []
+    steps:
+      - action: Select the More commands button in the Products section.
+        expected: A menu of commands should be displayed.
+        fixed: true
+      - action: Select Get products.
+        expected: A dialog for choosing an opportunity should be displayed.
+        fixed: true
+      - action: Select the opportunity to copy products from.
+        expected: The opportunity should be chosen.
+        fixed: true
+      - action: Select OK.
+        expected: The products from the selected opportunity should be added to the quote.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/add-product-quote-order-invoice
+        title: Add products to quotes, orders, or invoices
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/create-edit-quote-sales
+        title: Create or edit quotes in Dynamics 365 Sales
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints Get Products at the top of the Quote form in one article and under More commands in another; the More commands path is used here.
+      - On an order or invoice Learn prints the More options icon rather than More commands.
+      - Learn does not describe the dialog for choosing an opportunity; step 3 does not name a control, so the opportunity comes from the case.
+      - Learn does not state the label of the opportunity picker.
+
+  - id: OOB-QUOTE-PRODUCT-DELETE-001
+    title: Delete a product from a quote
+    entity: quote
+    app: Sales Hub
+    preconditions:
+      - The quote record is open.
+      - The Products grid lists at least one product.
+    triggers:
+      - '(?i)^\s*(delete|remove) (a |the )?product from (the |a |an )?(quote|order|invoice)\b'
+    required_fields: []
+    steps:
+      - action: Select the product in the Products grid.
+        expected: The product row should be selected.
+        fixed: true
+      - action: Select the More commands button on the command bar.
+        expected: A menu of commands should be displayed.
+        fixed: true
+      - action: Select Delete Quote Product.
+        expected: A confirmation of the deletion should be requested.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/add-product-quote-order-invoice
+        title: Add products to quotes, orders, or invoices
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/add-products-qoi-enhanced
+        title: Enhanced experience for Adding products to quotes, orders, or invoices
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the selected products are removed after the user confirms the deletion and does not print the confirmation label, so no confirm step is written.
+      - The command name Delete Quote Product is printed for a quote; Learn does not print the order or invoice command names.
+
+  - id: OOB-QUOTE-PRODUCT-ENHANCED-001
+    title: Add multiple products to a quote with the enhanced experience
+    entity: quote
+    app: Sales Hub
+    preconditions:
+      - The quote record is open on the Summary tab.
+      - The administrator enabled the enhanced experience for adding products.
+    triggers:
+      - '(?i)^\s*add multiple products to (the |a |an )?(quote|order|invoice)\b'
+    required_fields: [Price list]
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The price list should be accepted.
+        fixed: false
+        fields_from: required_fields
+      - action: Select Add products in the Products grid.
+        expected: The Add products dialog box should open.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: Matching products should be listed.
+        fixed: false
+        fields_from: story
+      - action: Select the matching product in the Add products dialog box.
+        expected: The product should be marked as selected.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Add in the Add products dialog box.
+        expected: The product should be added to the selection.
+        fixed: true
+      - action: Select Save to Quote in the Add products dialog box.
+        expected: The selected products should be saved to the quote.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/add-products-qoi-enhanced
+        title: Enhanced experience for Adding products to quotes, orders, or invoices
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select a Price list on the Summary tab; the administrator can make it optional in product catalog settings.
+      - Learn says to search for a product by name, filter by product family, or use the Recently used and write in tabs; the search entry and product selection steps are derived from "search for them and add".
+      - Learn says to enter the price in the Price per unit column when no price list applies and to enter the quantity, then select Add; repeat for each product.
+      - Learn says the Selected tab and its Remove button remove products from the dialog.
+      - Learn says this experience is not supported on mobile and the Quick Create form is shown instead when it is not enabled.
+      - The final button is Save to Quote on a quote; Learn does not print the order or invoice button label.
+      - Learn says the columns shown in the dialog are administrator-customizable.

@@ -1,0 +1,558 @@
+area: ai-agents
+recipes:
+  - id: OOB-BIZFN-CREATE-001
+    title: Create a business function in Business Function Builder
+    entity: business function
+    app: Sales Hub
+    preconditions:
+      - Sales Research Agent is enabled for the environment and the user has access to it and permission to manage business functions.
+      - Sales Research Agent is open in Sales Hub.
+    triggers:
+      - '(?i)^\s*(create|build) (a|an|the) business function\b'
+    required_fields: []
+    steps:
+      - action: Select Manage business functions.
+        expected: The Manage business functions pane should be displayed with the list of business functions and the compose box.
+        fixed: true
+      - action: Enter the business function description using Test Data.
+        expected: The description should be accepted in the compose box.
+        fixed: false
+        fields_from: story
+      - action: Submit the description in the compose box.
+        expected: The left pane should show progress while the builder scans the data, designs the business function, writes instructions, and generates evaluation test cases.
+        fixed: true
+      - action: Answer each clarification question by selecting an option, or select Other and describe it.
+        expected: The builder should continue after the clarification questions are answered.
+        fixed: true
+      - action: Review the proposed anchor tables on the Confirm tables to explore step.
+        expected: Each proposed table should show its schema name and a short reason why it was included.
+        fixed: true
+      - action: Confirm the list of tables.
+        expected: The builder should explore how the confirmed tables connect.
+        fixed: true
+      - action: Review the relationship map of the confirmed tables.
+        expected: The table relationships should be shown as a relationship map.
+        fixed: true
+      - action: Review the business function in the editor tabs Overview, Tables and columns, Evaluation, and Starter prompts.
+        expected: The business function should open in the editor with those four tabs.
+        fixed: true
+      - action: Select Save to keep the business function.
+        expected: The business function should be saved and become available in Sales Research Agent, subject to the environment and permissions.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-research-agent-business-function-builder-create
+        title: Create business functions with Business Function Builder (preview)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn marks this feature as preview and says it can change.
+      - Learn requires Sales Research Agent to be enabled, access granted by an admin in Sales Hub, and permission to manage business functions.
+      - Learn does not print a label for the control that submits the description or for confirming the tables, so those steps are derived.
+      - Learn says the user can instead select a suggested scenario such as Sales Pipeline, Account Management, or Territory Planning, and can add reference content; neither path is a step here.
+      - Learn says Skip all lets the builder decide the clarification questions; Add tables lets the user add tables; neither path is a step here.
+      - Learn says an empty prompt must not be submitted.
+      - Learn does not state required fields, so required_fields is empty.
+
+  - id: OOB-BIZFN-EVALUATE-001
+    title: Run an evaluation of a business function
+    entity: business function
+    app: Sales Hub
+    preconditions:
+      - A business function exists and the user has permission to edit it.
+      - The business function is open in the editor.
+    triggers:
+      - '(?i)^\s*(run|start) (an|the) evaluation (of|on) (a|the) business function\b'
+      - '(?i)^\s*evaluate (a|the) business function\b'
+    required_fields: []
+    steps:
+      - action: Select the Evaluation tab.
+        expected: The generated test questions should be displayed with the tables each uses and a Why this was suggested reason.
+        fixed: true
+      - action: Review the generated test questions.
+        expected: Each question should show the tables it uses and its expected output.
+        fixed: true
+      - action: Select Evaluate.
+        expected: A progress bar should show the stage and the estimated remaining time.
+        fixed: true
+      - action: Read the evaluation summary when the evaluation completes.
+        expected: The summary should show the overall score and the number of passed and failed checks.
+        fixed: true
+      - action: Expand a question in the results.
+        expected: The response overview and the Reasoning for each criterion should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-research-agent-business-function-builder-evaluate
+        title: Evaluate a business function (preview)
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn marks this feature as preview.
+      - Learn grades each response on SQL Relevance, Business Function Alignment, and Schema Contract Accuracy and offers the filters Fail any and Needs your input; these are not steps here.
+      - Learn says evaluation can take several minutes depending on the number of questions and the size of the data.
+      - Learn does not name the control used to expand a question, so that step is derived from the phrase "Expand a question".
+      - Learn also lists edit, delete, Add questions, and Regenerate questions actions on the Evaluation tab; they are not part of this recipe.
+
+  - id: OOB-BIZFN-FEEDBACK-001
+    title: Flag an evaluation response for improvement
+    entity: business function
+    app: Sales Hub
+    preconditions:
+      - An evaluation of the business function has completed.
+      - A response is expanded on the Evaluation tab.
+    triggers:
+      - '(?i)^\s*flag (an? )?(evaluation )?response for improvement\b'
+      - '(?i)^\s*give feedback on (an? )?(evaluation|business function) response\b'
+    required_fields: []
+    steps:
+      - action: Select the thumbs down icon next to Is this section as expected.
+        expected: A feedback box labeled How can this be improved should be displayed.
+        fixed: true
+      - action: Enter the improvement feedback using Test Data.
+        expected: The feedback should be accepted up to 500 characters.
+        fixed: false
+        fields_from: story
+      - action: Select Flag for improvement.
+        expected: The response should be flagged for improvement.
+        fixed: true
+      - action: Select Suggest updates.
+        expected: The builder should propose changes to the business function based on the feedback.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-research-agent-business-function-builder-evaluate
+        title: Evaluate a business function (preview)
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to use the thumbs up or thumbs down next to "Is this section as expected?" and to describe the problem in "How can this be improved?"; the feedback box label is taken from that text.
+      - Learn says feedback can be up to 500 characters.
+      - Learn says Suggest updates is selected after the responses of interest are reviewed, so it can follow several flags.
+      - Learn then says to review the proposed changes, save the business function, and run the evaluation again; those steps are not included.
+
+  - id: OOB-BIZFN-STARTER-001
+    title: Promote an evaluation test question to a starter prompt
+    entity: business function
+    app: Sales Hub
+    preconditions:
+      - A business function exists and the user has permission to edit it.
+      - The Evaluation tab of the business function is open.
+    triggers:
+      - '(?i)^\s*(promote|save|star) (an? |the )?(evaluation )?(test )?question (as|to) (an? )?starter prompt\b'
+    required_fields: []
+    steps:
+      - action: Select the star in the Actions column next to a test question.
+        expected: The star should fill in to show the question is now a starter prompt.
+        fixed: true
+      - action: Select the Starter prompts tab.
+        expected: The starter prompt should be listed among the starter prompts of the business function.
+        fixed: true
+      - action: Select Save to keep the changes to the business function.
+        expected: The changes should be saved to the business function.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-research-agent-starter-prompts
+        title: Create and manage starter prompts (preview)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints the star tooltip as Save as starter prompt and, once filled, Already a starter prompt, select to remove.
+      - Learn says the Starter prompts tab shows every starter prompt; that the promoted prompt appears there is derived.
+      - Learn says to select Save to save changes to the business function but does not say Save is required immediately after starring.
+      - Learn recommends evaluating the business function first.
+
+  - id: OOB-BIZFN-STARTERADD-001
+    title: Add a starter prompt to a business function
+    entity: business function
+    app: Sales Hub
+    preconditions:
+      - A business function exists and the user has permission to edit it.
+      - The Starter prompts tab of the business function is open.
+    triggers:
+      - '(?i)^\s*add (a|an) starter prompt\b'
+      - '(?i)^\s*create (a|an) starter prompt\b'
+    required_fields: [title, prompt text]
+    steps:
+      - action: Select Add starter prompt.
+        expected: Fields for a title and the prompt text should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: required_fields
+      - action: Select Save to keep the changes to the business function.
+        expected: The changes should be saved to the business function.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-research-agent-starter-prompts
+        title: Create and manage starter prompts (preview)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select Add starter prompt and enter a title and the prompt text; it does not print field labels, so title and prompt text are descriptive names.
+      - Learn does not say whether the form needs a separate confirm control before Save.
+      - Learn also lists edit, reorder with the up and down arrows, delete, and a link-sequentially option; they are not part of this recipe.
+
+  - id: OOB-BIZFN-BLUEPRINT-001
+    title: Create a default blueprint for a starter prompt
+    entity: starter prompt
+    app: Sales Hub
+    preconditions:
+      - The business function has at least one starter prompt and the user has permission to edit it.
+      - The Starter prompts tab of the business function is open.
+    triggers:
+      - '(?i)^\s*create (a|an|the) default blueprint\b'
+    required_fields: []
+    steps:
+      - action: Select Create default blueprint next to the starter prompt.
+        expected: The agent should run deep research on the question and draft a layout, which can take a few minutes.
+        fixed: true
+      - action: Select Show default blueprint to preview the draft below the starter prompt.
+        expected: The draft default blueprint should be previewed below the starter prompt.
+        fixed: true
+      - action: Select Edit blueprint to open the draft in the editor.
+        expected: The default blueprint editor should be displayed with Add block, Save blueprint, and Back to starter prompts.
+        fixed: true
+      - action: Select Save blueprint.
+        expected: The starter prompt should use this default blueprint for every user who runs it.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-research-agent-default-blueprints-author
+        title: Create a default blueprint for a starter prompt (preview)
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Show default blueprint and Edit blueprint are alternatives once the draft is ready; both are written as steps here, so a case may use one.
+      - Learn says Stop generating cancels the draft.
+      - Learn says saving stores the structure and block settings, not results.
+      - Learn marks this feature as preview.
+
+  - id: OOB-BIZFN-BLUEPRINTCHART-001
+    title: Add a chart block to a default blueprint
+    entity: starter prompt
+    app: Sales Hub
+    preconditions:
+      - The default blueprint editor is open for a starter prompt.
+    triggers:
+      - '(?i)^\s*add (a|an) chart block\b'
+    required_fields: []
+    steps:
+      - action: Select Add block.
+        expected: A menu with Chart block, Web research, and Summary options should be displayed.
+        fixed: true
+      - action: Select Chart block.
+        expected: The Build with AI pane should be ready for a chart description.
+        fixed: true
+      - action: Enter the chart description in the Build with AI pane using Test Data.
+        expected: The description should be accepted and a chip below the box should show the data source.
+        fixed: false
+        fields_from: story
+      - action: Submit the chart description.
+        expected: The agent should confirm what it did, for example the number of rows analyzed and the chart created.
+        fixed: true
+      - action: Select Save blueprint.
+        expected: The blueprint should be saved with the new chart block.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-research-agent-default-blueprints-author
+        title: Create a default blueprint for a starter prompt (preview)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to describe the chart in plain language and to "Submit" but prints no label for the submit control.
+      - Learn gives the example description "Show top 5 deals closing the next 6 months".
+      - Learn says a request in Build with AI rebuilds the whole blueprint unless a block is first opened with Edit block.
+      - Learn does not say Save blueprint is required immediately after adding the block; it is derived from the Save the default blueprint section.
+
+  - id: OOB-BIZFN-BLUEPRINTSUMMARY-001
+    title: Configure the summary block of a default blueprint
+    entity: starter prompt
+    app: Sales Hub
+    preconditions:
+      - The default blueprint editor is open for a starter prompt.
+    triggers:
+      - '(?i)^\s*configure (a|an|the) (default blueprint )?summary block\b'
+    required_fields: []
+    steps:
+      - action: Select Edit block on the summary block.
+        expected: The summary block should open on its own with the Build with AI and Configure tabs.
+        fixed: true
+      - action: Select the Configure tab.
+        expected: The settings Instructions, Tone / Style, Maximum Characters, Include recommendations and action items, and Blocks to Include in Summary should be displayed.
+        fixed: true
+      - action: Enter the summary settings using Test Data.
+        expected: The entered settings should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Apply.
+        expected: The summary should regenerate with the new settings.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-research-agent-default-blueprints-author
+        title: Create a default blueprint for a starter prompt (preview)
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn lists the Tone / Style values Executive Summary, Detailed Technical, Concise Bullets, Narrative Story, Data Focused, Formal Report, and Casual Friendly.
+      - Learn says to include new blocks in Blocks to Include in Summary so the summary reflects them.
+      - Learn does not say which settings are required.
+
+  - id: OOB-BIZFN-SHARE-001
+    title: Share a business function
+    entity: business function
+    app: Sales Hub
+    preconditions:
+      - A business function exists and has been created and evaluated.
+      - Sales Research Agent is open in Sales Hub.
+    triggers:
+      - '(?i)^\s*share (a|the) business function\b'
+    required_fields: [audience]
+    steps:
+      - action: Select Manage business functions.
+        expected: The Business functions page should list the business functions.
+        fixed: true
+      - action: Locate the business function to share in the list.
+        expected: The business function should be visible in the list.
+        fixed: true
+      - action: Select More commands on the business function.
+        expected: A menu that includes Share should be displayed.
+        fixed: true
+      - action: Select Share.
+        expected: A sharing dialog for choosing a team, a security role, or a business unit should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The chosen audience should be accepted.
+        fixed: false
+        fields_from: required_fields
+      - action: Confirm the sharing configuration.
+        expected: The sharing configuration should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-research-agent-business-function-builder-share
+        title: Share business functions (preview)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select More commands (shown as an ellipsis) on the business function and then Share.
+      - Learn says to choose a team, a security role, or a business unit but does not name the dialog controls, so the audience entry step is derived.
+      - Learn says only "Save the sharing configuration" and prints no button label, so the confirm step is derived.
+      - Learn marks this feature as preview.
+
+  - id: OOB-SELLERGUIDE-CALL-001
+    title: Start a recorded call so seller guidance cue cards appear
+    entity: contact
+    app: Sales Hub
+    preconditions:
+      - Seller guidance is configured and activated by the sales manager or administrator.
+      - The user has the salesperson, sales supervisor, or sales manager role.
+      - A contact record is open.
+    triggers:
+      - '(?i)^\s*(use|get|receive) seller guidance during (a )?call\b'
+    required_fields: []
+    steps:
+      - action: Call the contact from Sales Hub.
+        expected: The call experience should be displayed.
+        fixed: true
+      - action: Record the conversation when the call connects.
+        expected: The call should be recording.
+        fixed: true
+      - action: Continue the conversation.
+        expected: Cue cards should appear automatically in the seller guidance pane on the right side of the call experience.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/use-seller-guidance-agent
+        title: Use AI-powered seller guidance during calls (preview)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says only "In Sales Hub, call a contact"; the control used to place the call is not named.
+      - Learn does not name the control used to record the call.
+      - Learn says the call must be recorded for cue cards to appear.
+      - Learn says cue cards appear only when seller guidance detects a configured competitor name or a supported objection signal, so a card is not guaranteed by the steps.
+      - Learn marks this feature as production-ready preview.
+
+  - id: OOB-SELLERGUIDE-CARD-001
+    title: Respond to a seller guidance cue card
+    entity: cue card
+    app: Sales Hub
+    preconditions:
+      - A call is in progress and recorded.
+      - A Competitor Intelligence or Objection Handling cue card is shown in the seller guidance pane.
+    triggers:
+      - '(?i)^\s*respond to (a )?(competitor mention|objection|cue card)\b'
+    required_fields: []
+    steps:
+      - action: Review the suggested talk track on the cue card.
+        expected: The talk track should be readable on the card.
+        fixed: true
+      - action: Select Show more on the cue card.
+        expected: The supporting points should be displayed.
+        fixed: true
+      - action: Select Show less on the cue card.
+        expected: The card should collapse.
+        fixed: true
+      - action: Select Dismiss on the cue card.
+        expected: The card should be removed from the pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/use-seller-guidance-agent
+        title: Use AI-powered seller guidance during calls (preview)
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names the cards Competitor Intelligence for a competitor mention and Objection Handling for a supported objection.
+      - Learn says new cards appear above earlier cards and cards remain visible until dismissed.
+      - Learn does not say whether Show less is shown before or after Show more; the order is taken from the page.
+
+  - id: OOB-SELLERGUIDE-PIN-001
+    title: Pin and unpin a seller guidance cue card
+    entity: cue card
+    app: Sales Hub
+    preconditions:
+      - A call is in progress and recorded.
+      - A cue card is shown in the seller guidance pane.
+    triggers:
+      - '(?i)^\s*pin (a|the) (seller guidance )?cue card\b'
+    required_fields: []
+    steps:
+      - action: Select the Pin icon on the cue card.
+        expected: The card should stay at the top of the seller guidance pane as new cards appear.
+        fixed: true
+      - action: Select the Pin icon on the cue card again.
+        expected: The card should be unpinned.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/use-seller-guidance-agent
+        title: Use AI-powered seller guidance during calls (preview)
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select the Pin icon again to unpin the card.
+
+  - id: OOB-SELLERGUIDE-RATE-001
+    title: Rate a seller guidance cue card
+    entity: cue card
+    app: Sales Hub
+    preconditions:
+      - A call is in progress and recorded.
+      - A cue card is shown in the seller guidance pane.
+    triggers:
+      - '(?i)^\s*rate (a|the) (seller guidance )?cue card\b'
+    required_fields: []
+    steps:
+      - action: Select Thumbs up on the cue card when the guidance is useful.
+        expected: The rating should be recorded on the card.
+        fixed: true
+      - action: Select the same Thumbs up icon again.
+        expected: The rating should be removed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/use-seller-guidance-agent
+        title: Use AI-powered seller guidance during calls (preview)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select Thumbs up when guidance is useful or Thumbs down when it is not, and to select the same icon again to remove the rating; this recipe covers the Thumbs up path and a case may use Thumbs down instead.
+      - Learn does not describe what the card shows after a rating, so the expected results are derived from the statement that selecting the icon again removes the rating.
+
+  - id: OOB-SELLERGUIDE-INSIGHTS-001
+    title: Open cue card analytics in seller guidance settings
+    entity: cue card
+    app: Sales Hub
+    preconditions:
+      - Seller guidance settings are open.
+      - The user has permission to read seller guidance insights and cue cards.
+    triggers:
+      - '(?i)^\s*(open|view) (the )?cue card (analytics|insights)\b'
+    required_fields: []
+    steps:
+      - action: Select Insights next to Cue cards.
+        expected: The Seller Guidance Insights page should be displayed with the last 30 completed days compared with the preceding 30 days.
+        fixed: true
+      - action: Read the summary metrics for cards per guided call, Sellers who saw guidance, and Unique cards shown.
+        expected: The three summary metrics should be displayed with a comparison to the previous period.
+        fixed: true
+      - action: Select Quadrant at the top right of Card reach, change, and freshness.
+        expected: A chart of days since last update against presentations should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/seller-guidance-cue-card-analytics
+        title: View cue card analytics (preview)
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/configure-seller-guidance-agent
+        title: Set up and configure AI-powered seller guidance (linked from the page, not fetched)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn links to another article for opening seller guidance settings; that path was not fetched, so the precondition states the settings are already open.
+      - Learn says that if the Insights tab is unavailable, the administrator must grant editor access.
+      - Learn says the reporting period is set automatically and ends the day before the current UTC day.
+      - Learn also describes List view sort, group by, and filter, Review age options 30, 60, 90, and 180 days, and View chart data; these are not part of this recipe.
+      - The second source was not read; only the first source supports the steps.
+
+  - id: OOB-SALESDEV-INSTANCE-001
+    title: Create a Sales Development agent instance
+    entity: agent
+    app: Microsoft Teams or Microsoft 365 Copilot
+    preconditions:
+      - An administrator activated the Sales Development agent in the Microsoft 365 admin center.
+      - Microsoft Teams or Microsoft 365 Copilot is open.
+    triggers:
+      - '(?i)^\s*create (a|an|the) sales development agent (instance)?\b'
+    required_fields: [name, email alias]
+    steps:
+      - action: Open the Agent templates category in the Teams Store or in Microsoft 365 Copilot under Agents.
+        expected: The Agent templates should be displayed.
+        fixed: true
+      - action: Select the Sales Development (Frontier) agent.
+        expected: The agent details should be displayed with a Create instance button.
+        fixed: true
+      - action: Select Create instance.
+        expected: A form for the agent identity should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: required_fields
+      - action: Select Create.
+        expected: The agent should be created with its own identity and provisioned with a Teams account, an Exchange mailbox, OneDrive, and SharePoint.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-dev-agent/create-instance
+        title: Create a Sales Development agent instance (preview)
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says not to select Add in the Teams Store because it only installs the app and does not create an agent instance.
+      - Learn says to enter a unique name and an email alias; the field labels are not printed.
+      - Learn says provisioning typically takes about 5 minutes but can take longer.
+      - Learn says the user may be able to choose a different email domain during creation, and an IT admin can change the username, alias, and domain afterward.
+      - Learn requires administrator activation of the agent in the Microsoft 365 admin center before an instance can be created.
+      - This page describes Teams and Microsoft 365 Copilot, not Sales Hub.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-research-agent-default-blueprints
+    reason: Concept overview of default blueprints with no click-by-click sequence; the authoring steps are in the author page.
+  - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-dev-agent/onboard-agent
+    reason: Onboarding is a Teams chat conversation with the agent and Learn prints no controls to select.
+  - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-dev-agent/test-agent
+    reason: Testing is a Teams chat conversation with typed phrases and file uploads, with no UI control labels to click.
+  - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-dev-agent/integrate-with-dynamics
+    reason: Admin-only configuration in Microsoft 365 admin center, Power Platform admin center, VS Code, and a CLI tool.
+  - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-dev-agent/integrate-with-salesforce
+    reason: Admin configuration of a Salesforce connection through Teams chat and the Power Platform maker portal, not a Sales Hub user sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/sales/sales-dev-agent/launch-live
+    reason: Going live is typed chat phrases in Teams plus an admin mailbox unblock; no Sales Hub click sequence.

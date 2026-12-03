@@ -1,0 +1,1877 @@
+area: cs-case-grids-email
+recipes:
+  - id: OOB-CASEGRID-COPY-001
+    title: Copy the Enhanced Active Cases view and add a column
+    entity: case
+    app: Copilot Service workspace
+    preconditions:
+      - The Cases grid is open in Copilot Service workspace.
+    triggers:
+      - '(?i)^\s*copy\s+(?:the\s+)?enhanced active cases view\b'
+      - '(?i)^\s*add\s+(?:a\s+)?column to\s+(?:the\s+)?enhanced active cases view\b'
+    required_fields: []
+    steps:
+      - action: From the view dropdown, select Enhanced Active Cases.
+        expected: The Enhanced Active Cases view should be displayed.
+        fixed: true
+      - action: Select Switch to classic.
+        expected: The classic view designer should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The view should be saved as a copy of Enhanced Active Cases.
+        fixed: false
+        fields_from: story
+      - action: From the list of views available for Cases, select the new view.
+        expected: The new view should be displayed.
+        fixed: true
+      - action: Select Column Options.
+        expected: The Edit columns dialog should be displayed.
+        fixed: true
+      - action: In the Edit columns dialog, select Add columns.
+        expected: The Add columns dialog should be displayed.
+        fixed: true
+      - action: In the Add columns dialog, within Case, search for the column named in the story.
+        expected: Matching columns should be listed.
+        fixed: true
+      - action: Select the column.
+        expected: The column should be chosen.
+        fixed: true
+      - action: Select Close.
+        expected: The new column should appear in the Edit columns dialog.
+        fixed: true
+      - action: Select Apply.
+        expected: The column should be added to the view.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/case-grids
+        title: Manage cases with case grids
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says adding columns to Enhanced Active Cases directly is not supported, so the path is a copy.
+      - Learn says entering a new name saves the copy and does not print a separate save label or the name field caption.
+      - Learn says to select Move up and then Apply when the column order should change, and does not make that part of the required sequence.
+      - The existing-view procedure on the same page says Edit Columns instead of Column Options.
+      - Learn says enabling Enhanced Active Cases as the default view changes modifiedon and modifiedby on the case, and calculating Next SLA does the same.
+      - The page intro mentions quick actions and does not print that menu.
+      - Case sentiment is display-only when an administrator enabled it, and Learn lists when it is hidden.
+
+  - id: OOB-CASEGRID-EDITCOL-001
+    title: Add a column to an existing case grid view
+    entity: case
+    app: Copilot Service workspace
+    preconditions:
+      - The Cases grid is open in Copilot Service workspace.
+    triggers:
+      - '(?i)^\s*add\s+(?:a\s+)?column to\s+(?:an\s+|the\s+)?existing case (?:grid\s+)?view\b'
+    required_fields: []
+    steps:
+      - action: From the view dropdown, select the existing view.
+        expected: That case view should be displayed.
+        fixed: true
+      - action: Select Edit Columns.
+        expected: The Edit columns dialog for Cases should be displayed.
+        fixed: true
+      - action: In the Edit columns dialog, select Add columns.
+        expected: The Add columns dialog should be displayed.
+        fixed: true
+      - action: In the Add columns dialog, within Case, select Custom from the dropdown list.
+        expected: The custom columns should be listed.
+        fixed: true
+      - action: Select Last Interaction.
+        expected: Last Interaction should be chosen.
+        fixed: true
+      - action: Select Close.
+        expected: Last Interaction should appear in the Edit columns dialog.
+        fixed: true
+      - action: Select Apply.
+        expected: The column should be added to the view.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/case-grids
+        title: Manage cases with case grids
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn uses Last Interaction as the example column and says any of the other new key data columns can be added the same way.
+      - Learn says to select Move up and then Apply when the column order should change.
+      - The copy-view procedure on the same page says Column Options instead of Edit Columns.
+      - Learn says Last Interaction is read-only and cannot be sorted or filtered, and that showing it does not change modifiedon or modifiedby.
+
+  - id: OOB-CASEGRID-INLINE-001
+    title: Edit a case grid column inline
+    entity: case
+    app: Copilot Service workspace
+    preconditions:
+      - A case grid view is open.
+    triggers:
+      - '(?i)^\s*(?:inline\s+)?edit\s+(?:a\s+|the\s+)?case grid (?:column|cell)\b'
+      - '(?i)^\s*double-click\s+(?:a\s+|the\s+)?(?:origin|priority|owner|subject)\s+on\s+(?:a\s+|the\s+)?case\b'
+    required_fields: []
+    steps:
+      - action: Double-click the Origin, Priority, Owner, or Subject cell.
+        expected: The cell should become editable, and Subject should list its options.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/case-grids
+        title: Manage cases with case grids
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Origin, Priority, Owner, and Subject are editable on double-click, and Subject has no hierarchical view.
+      - Learn does not print how the inline edit is committed.
+      - Learn says Last Interaction, Next SLA, and Case Age are read-only.
+      - Learn says Is Escalated is a toggle and is a separate recipe.
+      - Learn says you can sort and filter Origin, Priority, Owner, Subject, and Is Escalated, sort but not filter Next SLA, and neither sort nor filter Last Interaction or Case Age.
+
+  - id: OOB-CASEGRID-ESCALATE-001
+    title: Toggle Is Escalated on the case grid
+    entity: case
+    app: Copilot Service workspace
+    preconditions:
+      - A case grid view is open.
+    triggers:
+      - '(?i)^\s*toggle\s+(?:the\s+)?is escalated(?:\s+column)?\s+on\s+(?:a\s+|the\s+)?case\b'
+    required_fields: []
+    steps:
+      - action: Select the Is Escalated toggle in the case grid.
+        expected: The escalation value on the row should change.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/case-grids
+        title: Manage cases with case grids
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the column shows a toggle and is editable, and does not say whether the change is saved immediately.
+      - On grids that are not the modernized case grid, Learn says escalation appears as Yes or No text.
+
+  - id: OOB-CASEGRID-LASTINT-001
+    title: Open the last interaction from the case grid
+    entity: case
+    app: Copilot Service workspace
+    preconditions:
+      - A case grid view that shows Last Interaction is open.
+    triggers:
+      - '(?i)^\s*open\s+(?:the\s+)?last interaction(?:\s+activity)?\s+from\s+(?:the\s+)?case grid\b'
+    required_fields: []
+    steps:
+      - action: Select the Last Interaction value in the case grid.
+        expected: The corresponding activity form should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/case-grids
+        title: Manage cases with case grids
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the cell shows the last activity and the action on it, for example Note Added, and that custom activities show only created or updated status.
+      - Learn says an attachment icon appears when the activity has an attachment, and does not print a separate command for it.
+      - The column is read-only.
+
+  - id: OOB-CASE-NEWCHILD-001
+    title: Add a new child case from Case Relationships
+    entity: case
+    app: Customer Service Hub
+    preconditions:
+      - The parent case is open on its form.
+    triggers:
+      - '(?i)^\s*add\s+(?:a\s+)?new child case\b'
+    required_fields: []
+    steps:
+      - action: On the Case Relationships tab, in the Child Case section, select Add New Case.
+        expected: A child case form should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The child case should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customer-service-hub-user-guide-create-and-manage-parent-and-child-cases
+        title: Manage parent and child cases
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The command-bar path Create Child Case is already OOB-CASE-CHILD-001.
+      - Learn does not name the child case fields.
+      - Learn says a child case cannot have a child case and a parent case cannot be a child of another case.
+      - Learn says child cases do not appear in the Regarding lookup of an activity unless the Case Lookup View filter is customized.
+
+  - id: OOB-CASE-EXISTCHILD-001
+    title: Add an existing case as a child case
+    entity: case
+    app: Customer Service Hub
+    preconditions:
+      - The parent case is open on its form.
+    triggers:
+      - '(?i)^\s*add\s+(?:an\s+)?existing case as\s+(?:a\s+)?child\b'
+    required_fields: []
+    steps:
+      - action: On the Case Relationships tab, in the Child Case section, select the More Commands icon.
+        expected: The More Commands menu should be displayed.
+        fixed: true
+      - action: Select Add Existing Case.
+        expected: The Lookup Records flyout should appear.
+        fixed: true
+      - action: In the Lookup Records flyout, search for the case.
+        expected: Matching cases should be listed.
+        fixed: true
+      - action: Select Add.
+        expected: The selected case should be added as a child case.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customer-service-hub-user-guide-create-and-manage-parent-and-child-cases
+        title: Manage parent and child cases
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the search box label in the Lookup Records flyout.
+      - Learn prints Fill in the case information and then Save after both the new-child and existing-child procedures. This recipe stops at Add because the existing case is selected rather than filled.
+      - The More Commands control is named in the text. The figure is not text.
+
+  - id: OOB-CASE-ASSOCIATE-001
+    title: Associate cases as parent and child
+    entity: case
+    app: Customer Service Hub
+    preconditions:
+      - The list of active cases is open.
+    triggers:
+      - '(?i)^\s*associate\s+(?:child\s+)?cases as parent and child\b'
+      - '(?i)^\s*set\s+(?:a\s+)?parent child relationship\b'
+    required_fields: []
+    steps:
+      - action: In the list of active cases, select two or more cases.
+        expected: The cases should be selected.
+        fixed: true
+      - action: On the command bar, select Associate Child Cases.
+        expected: The Set Parent Child Relationship dialog should appear.
+        fixed: true
+      - action: In the Set Parent Child Relationship dialog, select the case to set as parent.
+        expected: That case should be highlighted.
+        fixed: true
+      - action: Select Set.
+        expected: The selected case should be set as the parent.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customer-service-hub-user-guide-create-and-manage-parent-and-child-cases
+        title: Manage parent and child cases
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not describe the screen after Set.
+
+  - id: OOB-SOCIAL-OPEN-001
+    title: Open a social profile
+    entity: social profile
+    app: Copilot Service workspace
+    preconditions:
+      - The Social profiles list is open in Copilot Service workspace.
+    triggers:
+      - '(?i)^\s*(?:view|open)\s+(?:a\s+|the\s+)?social profile\b'
+    required_fields: []
+    steps:
+      - action: Double-click a social profile in the list.
+        expected: The form should show the name, the profile link, the associated cases, and the influencer score when the feed includes it.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/view-social-profile
+        title: View a social profile
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn starts from the site map command Social profiles. This recipe starts on that list.
+      - Learn says the social profile data is read-only and that a user can view it, define a workflow, or change the owner, and it prints no steps for the workflow or the owner change.
+      - Learn says a contact can have several social profiles and a social profile cannot have several contacts.
+
+  - id: OOB-KA-CONVERTCASE-001
+    title: Convert a case into a knowledge article
+    entity: knowledge article
+    app: Customer Service Hub
+    preconditions:
+      - The case to convert is open.
+      - The user has Create permission on the Knowledge Article entity.
+    triggers:
+      - '(?i)^\s*convert\s+(?:a\s+|the\s+)?case\s+(?:in)?to\s+(?:a\s+)?knowledge article\b'
+    required_fields: []
+    steps:
+      - action: On the command bar, select the vertical ellipsis.
+        expected: The command menu should be displayed.
+        fixed: true
+      - action: Select Convert To.
+        expected: The Convert To menu should be displayed.
+        fixed: true
+      - action: Select To Knowledge Article.
+        expected: The Convert to Knowledge Article dialog box should open with title, owner, and subject from the case.
+        fixed: true
+      - action: Set Open the new knowledge article to Yes or No.
+        expected: The field should show the chosen value.
+        fixed: true
+      - action: Select Convert.
+        expected: The knowledge article should be created, and a knowledge article form should open when the field is Yes.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Save button.
+        expected: The knowledge article form should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customer-service-hub-user-guide-convert-case-to-knowledge-article
+        title: Convert cases into knowledge articles
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - The enter and save steps apply only when Open the new knowledge article is Yes. Learn says the article is created for No as well.
+      - Learn does not name the knowledge article fields to fill.
+      - Learn says the content is the case description, and for a resolved case it also includes the case resolution and the case resolution description.
+      - Learn says one case can be converted into multiple knowledge articles by repeating the action.
+      - The steps do not name Customer Service Hub. The related link is the Customer Service Hub basics article.
+      - Learn says to open the case from the list of active cases before these commands.
+
+  - id: OOB-CSDASH-TILE-001
+    title: Switch the interactive dashboard to tile view
+    entity: dashboard
+    app: Customer Service Hub
+    preconditions:
+      - An interactive multi-stream dashboard is open in Customer Service Hub.
+    triggers:
+      - '(?i)^\s*switch\s+(?:the\s+)?interactive dashboard to tile view\b'
+    required_fields: []
+    steps:
+      - action: Select Switch to Tile view in the dashboard header.
+        expected: The streams should be replaced by tiles, with a count in the center of each tile.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customer-service-hub-user-guide-dashboard
+        title: Manage service cases using interactive dashboards
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The header list names Switch to Tile view. A later sentence says selecting the control given in the command bar and does not repeat the label.
+      - Learn says five streams become five tiles.
+      - Opening the Cases dashboard from the cases grid is already OOB-CASE-LISTVIEW-001. Opening a sales table dashboard is already OOB-DASH-TABLE-OPEN-001.
+      - The header also names Set as Default and Refresh All, and Learn does not describe what either command shows next, so those steps are not written.
+      - Learn says the Tier 1 multi-stream dashboard is the default after sign-in and that an administrator assigns permission to use interactive dashboards.
+
+  - id: OOB-CSDASH-SELECT-001
+    title: Change the interactive dashboard
+    entity: dashboard
+    app: Customer Service Hub
+    preconditions:
+      - An interactive dashboard is open in Customer Service Hub.
+    triggers:
+      - '(?i)^\s*(?:change|switch)\s+(?:the\s+)?interactive dashboard(?!\s+to tile view)\b'
+    required_fields: []
+    steps:
+      - action: Select the Dashboard selector in the dashboard header.
+        expected: The available dashboards should be listed.
+        fixed: true
+      - action: Select a dashboard from the list.
+        expected: The selected dashboard should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customer-service-hub-user-guide-dashboard
+        title: Manage service cases using interactive dashboards
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says you can make another selection from the available dashboards and shows the list in a figure, not in text.
+      - Learn describes multi-stream and single-stream dashboards. On a single-stream dashboard the visual filters stay visible.
+      - OOB-DASH-DRILL-001 describes a Drill down by dialog for a different chart click. This page says selecting a chart value filters the streams.
+
+  - id: OOB-CSDASH-VISUAL-001
+    title: Apply a visual filter on the interactive dashboard
+    entity: dashboard
+    app: Customer Service Hub
+    preconditions:
+      - An interactive dashboard is open in Customer Service Hub.
+    triggers:
+      - '(?i)^\s*apply\s+(?:a\s+|the\s+)?visual filter on\s+(?:the\s+)?interactive dashboard\b'
+    required_fields: []
+    steps:
+      - action: Select Show Visual Filter in the dashboard header.
+        expected: The visual filter charts should be displayed.
+        fixed: true
+      - action: Select a chart value, such as the High Priority circle on Cases by Priority.
+        expected: The dashboard should refresh to the matching records.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customer-service-hub-user-guide-dashboard
+        title: Manage service cases using interactive dashboards
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - The header list prints Show Visual filter. The procedure prints Show Visual Filter.
+      - Learn says the button toggles the charts, and that single-stream visual filters cannot be hidden.
+      - Learn says arrows move the charts left or right and does not print a label for the arrows, so that click is not a step.
+      - High Priority and Cases by Priority are the example Learn prints.
+
+  - id: OOB-CSDASH-VISUALHIDE-001
+    title: Hide the visual filter on the interactive dashboard
+    entity: dashboard
+    app: Customer Service Hub
+    preconditions:
+      - An interactive multi-stream dashboard is open with visual filters shown.
+    triggers:
+      - '(?i)^\s*(?:hide|clear)\s+(?:the\s+)?visual filter on\s+(?:the\s+)?interactive dashboard\b'
+    required_fields: []
+    steps:
+      - action: Select Hide Visual Filter.
+        expected: The visual filters on the records should be cleared.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customer-service-hub-user-guide-dashboard
+        title: Manage service cases using interactive dashboards
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also says selecting the specific filter button again clears that filter.
+
+  - id: OOB-CSDASH-GLOBAL-001
+    title: Apply a global filter on the interactive dashboard
+    entity: dashboard
+    app: Customer Service Hub
+    preconditions:
+      - An interactive dashboard is open in Customer Service Hub.
+    triggers:
+      - '(?i)^\s*apply\s+(?:a\s+|the\s+)?global filter on\s+(?:the\s+)?interactive dashboard\b'
+    required_fields: []
+    steps:
+      - action: Select Show Global Filter in the command bar.
+        expected: The filter flyout should open with the preconfigured fields in alphabetical order.
+        fixed: true
+      - action: Choose {fields} in the filter flyout using Test Data.
+        expected: The chosen values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Apply.
+        expected: The charts, streams, and tiles should refresh to the matching records.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customer-service-hub-user-guide-dashboard
+        title: Manage service cases using interactive dashboards
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The header list prints Show Global filter. The procedure prints Show Global Filter.
+      - Learn says an administrator preconfigures the fields and gives escalated cases and Request as examples. It does not print a fixed field list.
+      - Learn says several values and several fields can be selected.
+
+  - id: OOB-CSDASH-GLOBALCLR-001
+    title: Clear the global filter on the interactive dashboard
+    entity: dashboard
+    app: Customer Service Hub
+    preconditions:
+      - An interactive dashboard is open with a global filter applied.
+    triggers:
+      - '(?i)^\s*clear\s+(?:the\s+)?global filter on\s+(?:the\s+)?interactive dashboard\b'
+    required_fields: []
+    steps:
+      - action: Select Show Global Filter in the command bar.
+        expected: The filter flyout should open.
+        fixed: true
+      - action: Select Clear in the flyout.
+        expected: The global filter should be cleared.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customer-service-hub-user-guide-dashboard
+        title: Manage service cases using interactive dashboards
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Clear is in the flyout window.
+
+  - id: OOB-CSDASH-TIME-001
+    title: Apply a timeframe filter on the interactive dashboard
+    entity: dashboard
+    app: Customer Service Hub
+    preconditions:
+      - An interactive dashboard is open in Customer Service Hub.
+    triggers:
+      - '(?i)^\s*(?:apply|set)\s+(?:a\s+|the\s+)?timeframe filter on\s+(?:the\s+)?interactive dashboard\b'
+    required_fields: []
+    steps:
+      - action: Select the Timeframe filter in the dashboard header.
+        expected: The timeframe choices should be displayed.
+        fixed: true
+      - action: Select This Quarter, Last Quarter, or Custom Time Frame.
+        expected: The dashboard should show records for that timeframe.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customer-service-hub-user-guide-dashboard
+        title: Manage service cases using interactive dashboards
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn introduces a list of timeframe filters and the retrieved text names only This Quarter, Last Quarter, and Custom Time Frame.
+      - Learn says Custom Time Frame uses a start date and an end date and does not print those field labels, so they are not steps.
+
+  - id: OOB-CSDASH-TILEOPEN-001
+    title: Open a record from an interactive dashboard tile
+    entity: dashboard
+    app: Customer Service Hub
+    preconditions:
+      - An interactive dashboard is open in tile view.
+    triggers:
+      - '(?i)^\s*open\s+(?:a\s+|the\s+)?(?:case|record)\s+from\s+(?:an\s+|the\s+)?interactive (?:dashboard\s+)?tile\b'
+    required_fields: []
+    steps:
+      - action: Select the tile, select View, or select the ellipsis in the top right corner of the tile.
+        expected: A flyout of the underlying records should open.
+        fixed: true
+      - action: Select a record in the flyout.
+        expected: The record form should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customer-service-hub-user-guide-dashboard
+        title: Manage service cases using interactive dashboards
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints View as a label and shows the third control as an ellipsis with no text label.
+      - Learn uses a case as the example and says other streams can be other entities.
+      - Learn says the flyout has a scrollbar when there are too many records.
+
+  - id: OOB-CSDASH-EXPAND-001
+    title: Expand or collapse a dashboard work item description
+    entity: dashboard
+    app: Customer Service Hub
+    preconditions:
+      - An interactive dashboard stream is open.
+    triggers:
+      - '(?i)^\s*(?:expand|collapse)\s+(?:the\s+)?work item description\b'
+    required_fields: []
+    steps:
+      - action: Select the arrow in the bottom right corner of the work item.
+        expected: The work item description should expand or collapse.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customer-service-hub-user-guide-dashboard
+        title: Manage service cases using interactive dashboards
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn calls the control an arrow and does not print a text label.
+
+  - id: OOB-CSDASH-QUICK-001
+    title: Open quick actions on a dashboard work item
+    entity: dashboard
+    app: Customer Service Hub
+    preconditions:
+      - An interactive dashboard stream is open.
+    triggers:
+      - '(?i)^\s*open\s+(?:the\s+)?quick actions?\s+on\s+(?:a\s+|the\s+)?dashboard work item\b'
+    required_fields: []
+    steps:
+      - action: Select the quick action menu in the top right corner of the work item.
+        expected: The quick actions menu should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customer-service-hub-user-guide-dashboard
+        title: Manage service cases using interactive dashboards
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn shows the menu control as an ellipsis and does not print a text label.
+      - Learn says the menu can resolve, cancel, or assign the work item. Those actions are OOB-CASE-RESOLVE-001, OOB-CASE-CANCEL-001, and OOB-CASE-REASSIGN-001. This page does not print the menu item labels.
+      - Learn says the quick action commands are the grid commands, are configurable, and are shared with grids.
+
+  - id: OOB-CSDASH-BULK-001
+    title: Bulk select records on the interactive dashboard
+    entity: dashboard
+    app: Customer Service Hub
+    preconditions:
+      - An interactive dashboard stream is open.
+    triggers:
+      - '(?i)^\s*bulk select\s+(?:records|cases|work items)\s+on\s+(?:the\s+)?interactive dashboard\b'
+    required_fields: []
+    steps:
+      - action: Select the Bulk Select icon.
+        expected: Record check boxes should be displayed.
+        fixed: true
+      - action: Select the check box on each record.
+        expected: Those records should be selected.
+        fixed: true
+      - action: Select the more actions control for the selected records.
+        expected: The actions for the selected records should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customer-service-hub-user-guide-dashboard
+        title: Manage service cases using interactive dashboards
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn shows the more actions control as an ellipsis and does not print its text label or the action names.
+      - OOB-CASE-MERGEDASH-001 calls a similar selector the Bulk select button and a similar menu the More Actions button, then Merge Cases. This page does not use those labels.
+
+  - id: OOB-CSDASH-SORT-001
+    title: Sort an interactive dashboard stream
+    entity: dashboard
+    app: Customer Service Hub
+    preconditions:
+      - An interactive dashboard stream is open.
+    triggers:
+      - '(?i)^\s*sort\s+(?:the\s+)?interactive dashboard stream\b'
+    required_fields: []
+    steps:
+      - action: Select the field name in the data stream.
+        expected: The stream should sort by that field.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customer-service-hub-user-guide-dashboard
+        title: Manage service cases using interactive dashboards
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn also says the records can be sorted by oldest or newest and does not print those control labels.
+      - Sorting a grid page is already OOB-GRID-SORT-001. This recipe is the dashboard stream.
+
+  - id: OOB-EMAIL-COMPOSENAV-001
+    title: Compose an email from the navigation bar
+    entity: email
+    app: model-driven app
+    preconditions:
+      - A model-driven app is open.
+      - An administrator has enabled the email command.
+    triggers:
+      - '(?i)^\s*compose\s+(?:(?:an?|a new)\s+)?email from the navigation bar\b'
+    required_fields: []
+    steps:
+      - action: On the navigation bar, select the plus icon.
+        expected: A drop-down menu should be displayed.
+        fixed: true
+      - action: Select Email from the drop-down menu.
+        expected: An email form should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/view-compose-email
+        title: View, compose and respond to email
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print a text label for the plus icon.
+      - Learn says the Email command appears only when an administrator enables it.
+      - Creating an email from the timeline is already OOB-TIMELINE-EMAIL-001 and OOB-EMAIL-ENHANCED-001.
+
+  - id: OOB-EMAIL-COMPOSEACT-001
+    title: Compose an email from Activities
+    entity: email
+    app: model-driven app
+    preconditions:
+      - A model-driven app is open.
+      - An administrator has enabled the email command.
+    triggers:
+      - '(?i)^\s*compose\s+(?:(?:an?|a new)\s+)?email(?!\s+(?:using|with|in)\s+the enhanced)\b'
+    required_fields: []
+    steps:
+      - action: Select Activities.
+        expected: The activities area should be displayed.
+        fixed: true
+      - action: On the command bar, select Email.
+        expected: An email should open in a new window.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/view-compose-email
+        title: View, compose and respond to email
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says From is filled from the signed-in user, and From and To are filled from the user and the account and contact of the original record when the email is opened from a record.
+      - Insert Signature is named and Learn does not describe the next screen, so it is not a step. Creating a signature is a later article.
+      - Insert Template is already OOB-EMAIL-TEMPLATE-001. Learn says the To box must contain a recipient before a template can be selected.
+      - New Attachment and Attach File are the labels on this form. Attaching a file is already OOB-EMAIL-ATTACH-001, which uses plus in the Attachment section, and OOB-EMAILCANVAS-ATTACH-001, which uses Attach file on the email canvas.
+      - Learn says that after the email is saved, Attach file and New Attachments can be used interchangeably. The legend prints New Attachment.
+      - Learn says the best performance is when the HTML content is 1 MB or less.
+
+  - id: OOB-EMAIL-ACTLIST-001
+    title: View emails in Activities
+    entity: email
+    app: model-driven app
+    preconditions:
+      - A model-driven app is open.
+    triggers:
+      - '(?i)^\s*view\s+(?:the\s+)?emails?\s+in activities\b'
+    required_fields: []
+    steps:
+      - action: Select Activities.
+        expected: The activities area should be displayed.
+        fixed: true
+      - action: Select All Activities.
+        expected: The All Activities list should be displayed.
+        fixed: true
+      - action: Under Activity Type, choose Email.
+        expected: The email list should appear.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/view-compose-email
+        title: View, compose and respond to email
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn numbers these three selections as the way to access and view emails.
+
+  - id: OOB-EMAIL-EXPAND-001
+    title: Expand the email form
+    entity: email
+    app: model-driven app
+    preconditions:
+      - An email form is open.
+    triggers:
+      - '(?i)^\s*expand\s+(?:the\s+)?email (?:form|window)(?:\s+to full screen)?\b'
+    required_fields: []
+    steps:
+      - action: Select Expand on the email form.
+        expected: The email should open in a full-screen view.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/view-compose-email
+        title: View, compose and respond to email
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Expand also minimizes when done and does not print the minimize label.
+
+  - id: OOB-EMAIL-REPLYTL-001
+    title: Reply or forward an email in the timeline
+    entity: email
+    app: model-driven app
+    preconditions:
+      - An email is selected in the timeline.
+    triggers:
+      - '(?i)^\s*(?:reply(?:\s+all)?\s+to|reply to all on|forward)\s+(?:(?:an?|the)\s+)?email in (?:the\s+)?timeline\b'
+    required_fields: []
+    steps:
+      - action: In the timeline command bar, select Reply, Reply All, or Forward.
+        expected: The email should open ready for the message.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/view-compose-email
+        title: View, compose and respond to email
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Reply on the email canvas is already OOB-EMAILCANVAS-REPLY-001.
+      - Learn says Reply goes to the sender, Reply All goes to everyone on the email, and Forward sends it to someone else.
+
+  - id: OOB-EMAIL-DOWNLOAD-001
+    title: Download an email
+    entity: email
+    app: model-driven app
+    preconditions:
+      - An email with status Sent or Received is open.
+    triggers:
+      - '(?i)^\s*download\s+(?:(?:an?|the)\s+)?email(?!\s+attachment)\b'
+    required_fields: []
+    steps:
+      - action: Select Download.
+        expected: The email file should be downloaded.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/view-compose-email
+        title: View, compose and respond to email
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the file is an eml file. That extension is omitted from the action because a period would split the sentence.
+      - Learn says Download is available only when the status is Sent or Received.
+
+  - id: OOB-EMAIL-FONT-001
+    title: Set the default font and font size for email
+    entity: email
+    app: model-driven app
+    preconditions:
+      - An email editor is open.
+    triggers:
+      - '(?i)^\s*set\s+(?:the\s+)?default (?:font|font size) for\s+(?:(?:an?|the)\s+)?email\b'
+    required_fields: []
+    steps:
+      - action: On the rich text editor toolbar, select the user personalization icon.
+        expected: The User Personalization pane should be displayed.
+        fixed: true
+      - action: Enter {fields} in User Personalization using Test Data.
+        expected: The Font and Font Size values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Ok.
+        expected: The Font and Font Size fields on the toolbar should show the chosen values.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/view-compose-email
+        title: View, compose and respond to email
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/power-apps/user/email-rich-text-editor
+        title: Use the rich text editor toolbar in email
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the personalization icon label. The pane title is User Personalization.
+      - The compose steps name Font and Font Size. The toolbar table names the command User personalization and the fields Font Name and Font Size.
+      - Learn says an administrator default is shown in Font and Font Size when one is set.
+      - Learn prints the confirm control as Ok.
+
+  - id: OOB-EMAIL-SENTIMENT-001
+    title: View a historical email sentiment
+    entity: email
+    app: model-driven app
+    preconditions:
+      - An incoming customer email is open.
+      - An administrator has enabled email sentiment and the email form includes the Sentiment field.
+    triggers:
+      - '(?i)^\s*view\s+(?:(?:a|the)\s+)?historical email sentiment\b'
+      - '(?i)^\s*view\s+(?:the\s+)?email sentiment\b'
+    required_fields: []
+    steps:
+      - action: On the customer sentiment card, select a historical sentiment indicator.
+        expected: The View email command should be displayed.
+        fixed: true
+      - action: Select View email.
+        expected: The email for that period should open in a new tab.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/view-compose-email
+        title: View, compose and respond to email
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the card shows current sentiment, a sentiment intensity indicator, and a timeline of up to six customer emails.
+      - Learn says emails received before the feature was enabled do not show sentiment.
+      - Learn says the Inbox view also displays the sentiment indicator and does not print a separate click for it.
+
+  - id: OOB-EMAIL-FORMSEND-001
+    title: Send an email from the email form
+    entity: email
+    app: model-driven app
+    preconditions:
+      - An email form is open.
+    triggers:
+      - '(?i)^\s*send\s+(?:(?:the|an?)\s+)?email(?!\s+(?:from\s+(?:the\s+)?(?:email canvas|review escalated)|to\s+(?:(?:an?\s+)?invalid|multiple)|(?:using|with|in)\s+the enhanced))\b'
+    required_fields: []
+    steps:
+      - action: On the email form, select Send.
+        expected: The send command should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/view-compose-email
+        title: View, compose and respond to email
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select the Send icon and does not describe a confirmation screen.
+      - Sending from the email canvas is already OOB-EMAILCANVAS-SEND-001. Sending with the enhanced email pop-up is already OOB-EMAIL-ENHANCED-001.
+      - Learn says a warning can appear if the subject or body contains the word attach or attachments and no file is attached. Learn marks that warning as an early access feature.
+
+  - id: OOB-EMAIL-MOVEADDR-001
+    title: Move an email recipient across To, CC, and BCC
+    entity: email
+    app: model-driven app
+    preconditions:
+      - An email editor is open.
+      - An administrator has added the Email Recipient control to the email form.
+    triggers:
+      - '(?i)^\s*(?:drag|move)\s+(?:(?:an?|the)\s+)?email recipients?\s+(?:across|between)\s+(?:the\s+)?(?:to|cc|bcc)\b'
+    required_fields: []
+    steps:
+      - action: Drag the recipient name across the To, CC, or BCC field.
+        expected: The recipient should appear on the field it was dropped on.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/view-compose-email
+        title: View, compose and respond to email
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn also says the control can show the email address, presence, and out-of-office message, and it prints no separate click for those.
+      - Learn says an unresolved address shows a banner with Review. The resolve steps are OOB-EMAIL-RESOLVEEX-001 and OOB-EMAIL-RESOLVENEW-001. Learn says a read-only email cannot be resolved.
+
+  - id: OOB-EMAILATT-DRAG-001
+    title: Drag files onto an email
+    entity: email
+    app: Dynamics 365 Customer Service
+    preconditions:
+      - An email is open in compose.
+      - An administrator has enabled the enhanced attachment control.
+    triggers:
+      - '(?i)^\s*drag\s+(?:(?:a|an)\s+)?files?\s+(?:on)?to\s+(?:(?:an?|the)\s+)?email\b'
+    required_fields: []
+    steps:
+      - action: Drag the files to the attachment control, the email body, or the rich text editor.
+        expected: The files should be added as attachments, and image files dropped on the rich text editor should be added as inline images.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/enhanced-email-attachment-control
+        title: Use enhanced experience to attach files to emails
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/power-apps/user/attach-email
+        title: Attach a file to email in model-driven apps
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - The collapsed sentence attach a file to an email is already OOB-EMAIL-ATTACH-001.
+      - Learn also lists Add files and does not print that control label, so no separate button step is written.
+      - Learn names Select Flows and does not describe the next screen, so that step is not written.
+      - Learn says the uploaded attachment size is shown in the nearest unit and does not print a command for that.
+
+  - id: OOB-EMAILATT-PREVIOUS-001
+    title: Add an existing attachment from a previous email
+    entity: email
+    app: Dynamics 365 Customer Service
+    preconditions:
+      - An email is open in compose with the enhanced attachment control.
+    triggers:
+      - '(?i)^\s*add\s+(?:an?\s+)?existing attachments?\s+from\s+(?:a\s+)?previous emails?\b'
+    required_fields: []
+    steps:
+      - action: On the enhanced email attachment control, select the dropdown.
+        expected: The Select attachment window should open.
+        fixed: true
+      - action: In the Select attachment window, select the attachments.
+        expected: The selected attachments should be chosen.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/enhanced-email-attachment-control
+        title: Use enhanced experience to attach files to emails
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the dropdown label or a confirm button after the attachments are selected.
+      - Selecting the attachment link in that window opens the Attachment preview popup. Previewing from the control is OOB-EMAILATT-PREVIEW-001.
+
+  - id: OOB-EMAILATT-PREVIEW-001
+    title: Preview an attachment on the enhanced attachment control
+    entity: email
+    app: Dynamics 365 Customer Service
+    preconditions:
+      - An email is open with the enhanced attachment control.
+      - The attachment is an image or a pdf file.
+    triggers:
+      - '(?i)^\s*preview\s+(?:(?:an?|the)\s+)?attachment on\s+(?:the\s+)?enhanced email attachment control\b'
+    required_fields: []
+    steps:
+      - action: Select the file on the enhanced email attachment control.
+        expected: The attachment preview should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/enhanced-email-attachment-control
+        title: Use enhanced experience to attach files to emails
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says preview is available only for image and pdf attachments.
+      - The attach-a-file article instead uses More options and a preview option, and says PDF preview is not supported on IE.
+
+  - id: OOB-EMAILATT-EXPORT-001
+    title: Export uploaded email attachments
+    entity: email
+    app: Dynamics 365 Customer Service
+    preconditions:
+      - An email is open with uploaded attachments on the enhanced attachment control.
+    triggers:
+      - '(?i)^\s*export\s+(?:the\s+)?email attachments\b'
+    required_fields: []
+    steps:
+      - action: On the enhanced email attachment control, export the uploaded attachments.
+        expected: A file of attachment names and sizes should be produced.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/enhanced-email-attachment-control
+        title: Use enhanced experience to attach files to emails
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the export control label. It says the file is a csv file of names and sizes.
+
+  - id: OOB-EMAILATT-HOVER-001
+    title: Hover an attachment on the enhanced attachment control
+    entity: email
+    app: Dynamics 365 Customer Service
+    preconditions:
+      - An email is open with the enhanced attachment control.
+    triggers:
+      - '(?i)^\s*hover\s+(?:over\s+)?(?:(?:an?|the)\s+)?enhanced email attachment\b'
+    required_fields: []
+    steps:
+      - action: Hover over the attachment on the enhanced email attachment control.
+        expected: Download, delete, and select should become available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/enhanced-email-attachment-control
+        title: Use enhanced experience to attach files to emails
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the hover command labels.
+      - Learn says an administrator configuration can also allow delete on a sent email.
+      - The attach-a-file article prints Delete and Download on the attachment command bar instead of a hover.
+
+  - id: OOB-EMAILATT-LAYOUT-001
+    title: Switch the enhanced attachment control between grid and list
+    entity: email
+    app: Dynamics 365 Customer Service
+    preconditions:
+      - An email is open with the enhanced attachment control.
+    triggers:
+      - '(?i)^\s*switch\s+(?:between\s+)?(?:the\s+)?enhanced attachment\b'
+    required_fields: []
+    steps:
+      - action: On the enhanced email attachment control, switch between the grid and list views.
+        expected: The attachments should be shown in the other view.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/enhanced-email-attachment-control
+        title: Use enhanced experience to attach files to emails
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the view-switch control label.
+
+  - id: OOB-EMAILATT-COPY-001
+    title: Copy email attachments into one email
+    entity: email
+    app: Dynamics 365 Customer Service
+    preconditions:
+      - The enhanced attachment control is available on the emails.
+    triggers:
+      - '(?i)^\s*copy\s+(?:multiple\s+)?email attachments?\s+(?:in)?to\s+(?:(?:an?|the|a single)\s+)?email\b'
+    required_fields: []
+    steps:
+      - action: Copy the attachments from the source emails.
+        expected: The attachments should be copied.
+        fixed: true
+      - action: Paste the attachments into the target email.
+        expected: A notification should show how many attachments were copied, with Clear All and Undo.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/enhanced-email-attachment-control
+        title: Use enhanced experience to attach files to emails
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print Copy or Paste button labels.
+      - Clear All and Undo are separate recipes.
+
+  - id: OOB-EMAILATT-CLEAR-001
+    title: Clear all copied email attachments
+    entity: email
+    app: Dynamics 365 Customer Service
+    preconditions:
+      - The copy notification is displayed on the target email.
+    triggers:
+      - '(?i)^\s*clear all copied email attachments\b'
+    required_fields: []
+    steps:
+      - action: Select Clear All.
+        expected: All of the copied attachments should be removed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/enhanced-email-attachment-control
+        title: Use enhanced experience to attach files to emails
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Clear All removes all of the copied attachments.
+
+  - id: OOB-EMAILATT-UNDO-001
+    title: Undo the most recently copied email attachment
+    entity: email
+    app: Dynamics 365 Customer Service
+    preconditions:
+      - The copy notification is displayed on the target email.
+    triggers:
+      - '(?i)^\s*undo\s+(?:the\s+)?copied email attachment\b'
+    required_fields: []
+    steps:
+      - action: Select Undo.
+        expected: The most recently copied attachment should be removed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/enhanced-email-attachment-control
+        title: Use enhanced experience to attach files to emails
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Undo removes the most recently copied attachment.
+
+  - id: OOB-EMAIL-SWITCHFORM-001
+    title: Switch the email form
+    entity: email
+    app: model-driven app
+    preconditions:
+      - An email form is open.
+    triggers:
+      - '(?i)^\s*switch\s+(?:the\s+)?email form\b'
+    required_fields: []
+    steps:
+      - action: Under the email subject name, select the caret next to Email.
+        expected: A dropdown of email form options should appear.
+        fixed: true
+      - action: Select an email form from the dropdown.
+        expected: The chosen form should be displayed without losing the information already entered.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/attach-email
+        title: Attach a file to email in model-driven apps
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints the caret as v and does not give it another name.
+      - Learn says the standard form shows an Attachment section and the Enhanced Email form shows Attached files in a tile view.
+      - Learn says the default attachment size limit is 5 MB unless an administrator raises it, and that files cannot be attached to a sent message after server-side synchronization has attempted delivery.
+      - Attaching a file with Attach file or New Attachments is already covered by OOB-EMAIL-ATTACH-001 and OOB-EMAILCANVAS-ATTACH-001. This page prints those two labels and does not add a third attach sequence.
+
+  - id: OOB-EMAILATT-ALL-001
+    title: Select all visible email attachments
+    entity: email
+    app: model-driven app
+    preconditions:
+      - An email form is open with at least one attachment.
+    triggers:
+      - '(?i)^\s*select all\s+(?:visible\s+)?email attachments\b'
+    required_fields: []
+    steps:
+      - action: Above the attached files, select Select All.
+        expected: The visible attachments should be selected and their background should change to light grey.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/attach-email
+        title: Attach a file to email in model-driven apps
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/enhanced-email-attachment-control
+        title: Use enhanced experience to attach files to emails
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Select All selects only the visible files, and that other pages must be selected separately.
+      - Learn also shows a check box in the top-right corner of each file.
+      - The enhanced attachment page says Select all the attachments and does not print the Select All label.
+
+  - id: OOB-EMAILATT-DELETE-001
+    title: Delete selected email attachments
+    entity: email
+    app: model-driven app
+    preconditions:
+      - An email form is open with at least one attachment.
+    triggers:
+      - '(?i)^\s*delete\s+(?:(?:an?|the|selected)\s+)?email attachments?\b'
+    required_fields: []
+    steps:
+      - action: Select the check box on the attachment.
+        expected: The attachment should be selected.
+        fixed: true
+      - action: Select Delete.
+        expected: A confirmation request should appear.
+        fixed: true
+      - action: Confirm the deletion in the confirmation request.
+        expected: The selected attachment should be deleted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/attach-email
+        title: Attach a file to email in model-driven apps
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the confirmation button label.
+      - Learn says Delete works only after a file is selected.
+      - The enhanced attachment page says a sent-email delete depends on administrator configuration. This page does not say that.
+
+  - id: OOB-EMAILATT-GET-001
+    title: Download selected email attachments
+    entity: email
+    app: model-driven app
+    preconditions:
+      - An email form is open with at least one attachment.
+    triggers:
+      - '(?i)^\s*download\s+(?:(?:an?|the|selected)\s+)?email attachments?\b'
+    required_fields: []
+    steps:
+      - action: Select the check box on the attachment.
+        expected: The attachment should be selected.
+        fixed: true
+      - action: Select Download.
+        expected: The selected attachment should download.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/attach-email
+        title: Attach a file to email in model-driven apps
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Download uses the browser download settings and can download one file or several files.
+      - Downloading the email itself is OOB-EMAIL-DOWNLOAD-001.
+
+  - id: OOB-EMAILATT-IMGPREV-001
+    title: Preview an email image attachment
+    entity: email
+    app: model-driven app
+    preconditions:
+      - An email form is open with an image attachment that supports preview.
+    triggers:
+      - '(?i)^\s*preview\s+(?:(?:an?|the)\s+)?email image attachment\b'
+    required_fields: []
+    steps:
+      - action: Select More options on the file.
+        expected: A list of actions for that file type should be displayed.
+        fixed: true
+      - action: Select the preview option.
+        expected: A pop-up should display the image with the image name below it.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/attach-email
+        title: Attach a file to email in model-driven apps
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says non-preview types offer export, download, or delete, and preview types also offer preview.
+      - Learn says BMP, GIF, ICO, JPG, PNG, and SVG support preview and inline use, and PDF supports preview except on IE and does not support inline use.
+      - The rich text editor article instead lists PNG, JPG, and GIF for inline images.
+      - Learn prints preview option rather than a button whose only label is Preview.
+
+  - id: OOB-EMAIL-IMAGE-001
+    title: Insert an image in an email with Insert Image
+    entity: email
+    app: model-driven app
+    preconditions:
+      - An email editor is open.
+    triggers:
+      - '(?i)^\s*insert\s+(?:(?:an?|the)\s+)?image in\s+(?:(?:an?|the)\s+)?email\b'
+    required_fields: []
+    steps:
+      - action: On the rich text editor toolbar, select Insert Image.
+        expected: The Image property dialog should open.
+        fixed: true
+      - action: In the Image property dialog, select Browse.
+        expected: A choice of an image on the computer should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/email-rich-text-editor
+        title: Use the rich text editor toolbar in email
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/power-apps/user/attach-email
+        title: Attach a file to email in model-driven apps
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also says to specify the web address of the image and does not print that field label, so it is not a step.
+      - Learn says the supported inline formats on this page are PNG, JPG, and GIF.
+      - Dragging or pasting an image is OOB-EMAIL-PASTEIMG-001.
+
+  - id: OOB-EMAIL-PASTEIMG-001
+    title: Drag or paste an image into an email
+    entity: email
+    app: model-driven app
+    preconditions:
+      - An email editor is open.
+    triggers:
+      - '(?i)^\s*(?:drag|paste)\s+(?:(?:an?|the)\s+)?image into\s+(?:(?:an?|the)\s+)?email\b'
+    required_fields: []
+    steps:
+      - action: Drag the image into the editor or paste it into the editor.
+        expected: The image should appear in the editor.
+        fixed: true
+      - action: Drag a corner of the image to resize it.
+        expected: The image should change size.
+        fixed: true
+      - action: Select Save or Save and Close.
+        expected: The email edits should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/email-rich-text-editor
+        title: Use the rich text editor toolbar in email
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/power-apps/user/attach-email
+        title: Attach a file to email in model-driven apps
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The rich text page states the drag, paste, and resize gestures. The attach-a-file page states Save or Save and Close after image edits.
+      - Learn prints Save and Close with an ampersand. The action spells and so the sentence stays one sentence.
+      - Learn says an inline image in an email template has a 1 MB limit, and a new or replied email counts the image in the total email size.
+
+  - id: OOB-EMAIL-FORMAT-001
+    title: Apply rich text formatting in an email
+    entity: email
+    app: model-driven app
+    preconditions:
+      - An email editor is open.
+    triggers:
+      - '(?i)^\s*(?:apply|use)\s+(?:a\s+)?rich text (?:format|formatting)\s+(?:in|on)\s+(?:(?:an?|the)\s+)?email\b'
+      - '(?i)^\s*bold\s+(?:the\s+)?(?:email\s+)?text\b'
+      - '(?i)^\s*(?:italicize|underline)\s+(?:the\s+)?(?:email\s+)?text\b'
+    required_fields: []
+    steps:
+      - action: On the rich text editor toolbar, select Format Painter, Font, Font size, Bold, Italic, Underline, Text Highlight Color, Font Color, Bullets, Numbering, Decrease Indent, Increase Indent, Block Quote, Align Left, Align Center, Align Right, Superscript, Subscript, Strikethrough, Left to Right, Right to Left, Undo Typing, Redo Typing, or Clear All Formatting.
+        expected: The selected formatting should be applied to the selection.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/email-rich-text-editor
+        title: Use the rich text editor toolbar in email
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The page is a toolbar reference. Each name is one command, and Learn does not give a separate numbered procedure for these commands.
+      - Learn says the default font is Segoe UI and the default size is 9.
+      - The Align Right description on the page says to center the content, which conflicts with the command name.
+      - Learn says the browser context menu opens with Ctrl and right-click, and that right-click otherwise opens contextual formatting.
+      - Link, Unlink, Insert Image, Add a Table, and Expand Toolbar are separate recipes.
+
+  - id: OOB-EMAIL-LINK-001
+    title: Insert a link in an email
+    entity: email
+    app: model-driven app
+    preconditions:
+      - An email editor is open.
+    triggers:
+      - '(?i)^\s*(?:insert|create)\s+(?:(?:a|the)\s+)?link in\s+(?:(?:an?|the)\s+)?email\b'
+    required_fields: []
+    steps:
+      - action: On the rich text editor toolbar, select Link.
+        expected: The Link dialog box should open.
+        fixed: true
+      - action: In the Link dialog box, choose the link type.
+        expected: The Link Info choices should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/email-rich-text-editor
+        title: Use the rich text editor toolbar in email
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says pasted or typed URL text becomes a link.
+      - Learn says the Link Info tab sets the link type, protocol, and URL, and the Target tab appears only for the URL link type.
+      - Learn does not print the link type names in the retrieved text.
+
+  - id: OOB-EMAIL-UNLINK-001
+    title: Remove a link in an email
+    entity: email
+    app: model-driven app
+    preconditions:
+      - An email editor is open on a message that contains a link.
+    triggers:
+      - '(?i)^\s*(?:remove|unlink)\s+(?:(?:a|the)\s+)?link in\s+(?:(?:an?|the)\s+)?email\b'
+    required_fields: []
+    steps:
+      - action: Place the cursor on the link.
+        expected: The Unlink button on the toolbar should become active.
+        fixed: true
+      - action: Select Unlink.
+        expected: The link should become plain text.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/email-rich-text-editor
+        title: Use the rich text editor toolbar in email
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Unlink is active when the cursor is on a link.
+
+  - id: OOB-EMAIL-TABLE-001
+    title: Add a table to an email
+    entity: email
+    app: model-driven app
+    preconditions:
+      - An email editor is open.
+    triggers:
+      - '(?i)^\s*add\s+(?:(?:a|the)\s+)?table\s+(?:to|in)\s+(?:(?:an?|the)\s+)?email\b'
+    required_fields: []
+    steps:
+      - action: On the rich text editor toolbar, select Add a Table.
+        expected: A table should be added to the content.
+        fixed: true
+      - action: Right-click the table to open its properties.
+        expected: Table properties such as cell type, size, alignment, merge, and color should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/email-rich-text-editor
+        title: Use the rich text editor toolbar in email
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn also says columns can be resized by dragging and that cells can be formatted, linked, cut, copied, or pasted. It does not print separate command labels for those gestures.
+
+  - id: OOB-EMAIL-TOOLBAR-001
+    title: Expand the rich text editor toolbar
+    entity: email
+    app: model-driven app
+    preconditions:
+      - An email editor is open with the rich text toolbar collapsed.
+    triggers:
+      - '(?i)^\s*expand\s+(?:the\s+)?rich text editor toolbar\b'
+    required_fields: []
+    steps:
+      - action: On the rich text editor toolbar, select Expand Toolbar.
+        expected: The full list of editing features should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/email-rich-text-editor
+        title: Use the rich text editor toolbar in email
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Expand Toolbar is shown when the toolbar is collapsed.
+      - The email form Expand command, which opens the form full screen, is OOB-EMAIL-EXPAND-001.
+
+  - id: OOB-EMAIL-DIRECT-001
+    title: Send a direct email to multiple recipients
+    entity: email
+    app: model-driven app
+    preconditions:
+      - A table list, such as Contacts, is open.
+      - An administrator has set Enable Send Direct Email Action in Unified Interface to Yes for the table.
+    triggers:
+      - '(?i)^\s*send\s+(?:a\s+)?direct email\b'
+      - '(?i)^\s*send email to multiple recipients\b'
+    required_fields: []
+    steps:
+      - action: Select the rows to email.
+        expected: The rows should be selected.
+        fixed: true
+      - action: On the command bar, select Send Direct Email.
+        expected: The Send Email pane should open.
+        fixed: true
+      - action: In the Send Email pane, select a template from the Template list.
+        expected: The template should be selected.
+        fixed: true
+      - action: Select Send.
+        expected: The direct email should be submitted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/direct-email
+        title: Send email to multiple recipients
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says direct email is disabled until an administrator enables it. The site map step is not included because the list is already open.
+      - Learn says the To list can be All rows on current page or All rows on all pages when the selection spans pages.
+      - Learn says rows with no email address or an invalid email address are skipped.
+      - Sending a bulk email from the sales accelerator work list is already OOB-WORKLIST-BULKEMAIL-001. This page calls the command Send Direct Email.
+      - Learn does not describe a confirmation screen after Send. The job status steps are a separate recipe.
+
+  - id: OOB-EMAIL-JOBSTATUS-001
+    title: Check the bulk email job status
+    entity: email
+    app: model-driven app
+    preconditions:
+      - A direct email has been sent from the model-driven app.
+    triggers:
+      - '(?i)^\s*check\s+(?:the\s+)?bulk email (?:job\s+)?status\b'
+    required_fields: []
+    steps:
+      - action: Select the Settings icon.
+        expected: The settings menu should be displayed.
+        fixed: true
+      - action: Select Advanced Settings.
+        expected: The Business Management page should open in a new browser tab.
+        fixed: true
+      - action: On the navigation bar, select Settings.
+        expected: The Settings menu should be displayed.
+        fixed: true
+      - action: Under System, select System Jobs.
+        expected: A list of system jobs should be displayed.
+        fixed: true
+      - action: In the grid header, select Filter.
+        expected: The filter should be displayed.
+        fixed: true
+      - action: In the System Job Type column header, choose the down arrow.
+        expected: The job type choices should be displayed.
+        fixed: true
+      - action: Select Bulk Email.
+        expected: Bulk Email should be chosen.
+        fixed: true
+      - action: Select OK.
+        expected: The bulk email jobs should be displayed with their status.
+        fixed: true
+      - action: Double-click the failed job.
+        expected: The failed job details should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/direct-email
+        title: Send email to multiple recipients
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - The last step is only for a failed job. Learn says successful jobs show their status in the list.
+      - This path opens Advanced Settings. It is the numbered way Learn gives to see the bulk email job, not a configuration change.
+
+  - id: OOB-EMAIL-RESOLVEEX-001
+    title: Resolve an unresolved email recipient to an existing row
+    entity: email
+    app: model-driven app
+    preconditions:
+      - An email editor is open.
+      - An administrator has allowed messages with unresolved email recipients to be sent.
+      - An unresolved address is shown in red, and the Lookup Rows pane lists existing rows.
+    triggers:
+      - '(?i)^\s*resolve\s+(?:(?:an?|the)\s+)?unresolved email recipient to\s+(?:an?\s+)?existing (?:row|record)\b'
+    required_fields: []
+    steps:
+      - action: In the email editor, select the unresolved email recipient.
+        expected: The Lookup Rows pane should open.
+        fixed: true
+      - action: In the Lookup Rows pane, select an existing row.
+        expected: That row should be selected.
+        fixed: true
+      - action: Select Add.
+        expected: The recipient should be resolved and shown in the To column.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/unresolved-email-recipient
+        title: Resolve an unresolved email recipient
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/power-apps/user/view-compose-email
+        title: View, compose and respond to email
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says that until the feature is enabled, an unresolved address is deleted when focus leaves To, Cc, or Bcc.
+      - The compose article says to select Review on the banner. This article says to select the unresolved recipient.
+      - Learn says a read-only email cannot be resolved.
+      - The numbered path on this page creates a new row. The existing-row path is the note on that page.
+
+  - id: OOB-EMAIL-RESOLVENEW-001
+    title: Resolve an unresolved email recipient by creating a row
+    entity: email
+    app: model-driven app
+    preconditions:
+      - An email editor is open.
+      - An administrator has allowed messages with unresolved email recipients to be sent.
+      - An unresolved address is shown in red.
+    triggers:
+      - '(?i)^\s*resolve\s+(?:(?:an?|the)\s+)?unresolved email recipient\b'
+    required_fields: []
+    steps:
+      - action: In the email editor, select the unresolved email recipient.
+        expected: The Lookup Rows pane should open.
+        fixed: true
+      - action: In the Lookup Rows pane, select New Row.
+        expected: The row type choices should be displayed.
+        fixed: true
+      - action: Choose the row type to create.
+        expected: A Quick Create pane for that row type should open.
+        fixed: true
+      - action: Enter {fields} on the Quick Create form using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save and Close.
+        expected: The new row should be created and selected in the Lookup Rows pane.
+        fixed: true
+      - action: Select Add.
+        expected: The recipient should be resolved and shown in the To column.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/unresolved-email-recipient
+        title: Resolve an unresolved email recipient
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn uses Contacts and Quick Create Contact as the example and says to select the row type to create.
+      - Learn says to enter the required details and does not name them.
+      - Learn says the resolved address is shown in the To column even when it was selected from Cc or Bcc. The page does not say the address moves columns. It only names the To column in the result sentence.
+
+  - id: OOB-EMAIL-LABELIN-001
+    title: Apply a sensitivity label from the inbox
+    entity: email
+    app: Copilot Service workspace
+    preconditions:
+      - The Inbox is open in Copilot Service workspace.
+    triggers:
+      - '(?i)^\s*(?:apply|choose|change)\s+(?:(?:a|the)\s+)?sensitivity label from\s+(?:the\s+)?inbox\b'
+    required_fields: []
+    steps:
+      - action: In the Inbox, select an email.
+        expected: The email preview pane should be displayed.
+        fixed: true
+      - action: In the preview pane, select the Sensitivity label dropdown in the Command bar.
+        expected: The sensitivity labels should be listed.
+        fixed: true
+      - action: Choose the sensitivity label using Test Data.
+        expected: The chosen label should be shown.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-sensitivity-labels
+        title: Use sensitivity labels in emails
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the examples Do Not Forward, Do Not Reply, Confidential, and General, and says a less restrictive change is blocked on reply or forward.
+      - Learn says a sender label on an incoming email is shown in the email header.
+      - Learn says an encrypted message is visible on the timeline but its content is not shown, and viewing it redirects to Outlook on the web. Learn prints no control label for that redirect, so it is not a step.
+      - Learn also names Dynamics 365 Contact Center as an app where these labels apply.
+
+  - id: OOB-EMAIL-LABEL-001
+    title: Apply a sensitivity label on an email
+    entity: email
+    app: Dynamics 365 Customer Service
+    preconditions:
+      - An email editor is open while composing or replying.
+    triggers:
+      - '(?i)^\s*(?:apply|choose|change)\s+(?:(?:a|the)\s+)?sensitivity label on\s+(?:(?:an?|the)\s+)?email\b'
+    required_fields: []
+    steps:
+      - action: In the email editor command bar, select the Sensitivity label dropdown.
+        expected: The sensitivity labels should be listed.
+        fixed: true
+      - action: Choose the sensitivity label using Test Data.
+        expected: The chosen label should be shown.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-sensitivity-labels
+        title: Use sensitivity labels in emails
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says a default label can be applied when a new email starts, and that send or save can be blocked until a required label is applied.
+      - Learn says an attachment keeps its own label, and a conflict shows a message about which label takes precedence.
+      - Learn says reply and forward keep the original label and cannot change it to a less restrictive label.
+      - The inbox path is OOB-EMAIL-LABELIN-001.
+
+  - id: OOB-EMAILTMPL-FROM-001
+    title: Create an email template from an existing template
+    entity: email template
+    app: model-driven app
+    preconditions:
+      - The Email Templates list is open.
+    triggers:
+      - '(?i)^\s*create\s+(?:(?:an?|a new)\s+)?email template from\s+(?:an?\s+)?existing templates?\b'
+    required_fields: []
+    steps:
+      - action: On the Email Templates command bar, select New.
+        expected: The new-template choices should be displayed.
+        fixed: true
+      - action: Select Start with existing templates.
+        expected: The existing-template page should be displayed.
+        fixed: true
+      - action: In the Search box, search for the template name.
+        expected: Matching templates should be listed.
+        fixed: true
+      - action: Select the template.
+        expected: The template editor page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/email-template-create
+        title: How to create an email template in model-driven apps
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Search does not support regular expressions, and that global templates are shown as type User.
+      - Learn describes a Details preview and does not print a separate confirm button. The blank-template path uses Create. This path does not.
+      - Learn says that as of May 23, 2025 the enhanced email template editor, its drag and drop, and the legacy rich text editor are no longer available, and existing templates open in the modern rich text editor.
+      - The editor tabs are Designer, HTML, Template, and Attachments. Learn says Copilot prompts can be added and points to another article.
+
+  - id: OOB-EMAILTMPL-NEW-001
+    title: Create an email template
+    entity: email template
+    app: model-driven app
+    preconditions:
+      - The Email Templates list is open.
+    triggers:
+      - '(?i)^\s*create\s+(?:(?:an?|a new)\s+)?email template\b'
+    required_fields: []
+    steps:
+      - action: On the Email Templates command bar, select New.
+        expected: The new-template choices should be displayed.
+        fixed: true
+      - action: Select Start with a blank template.
+        expected: The blank-template details should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The template details should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Create.
+        expected: The template editor should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/email-template-create
+        title: How to create an email template in model-driven apps
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to enter Template name, Permission level, Category, and Language, and does not say which are required.
+      - Permission level is Organization or Individual. Category defaults to User. Language lists the installed language packs.
+      - Learn says Organization templates are available to the organization, and Individual templates appear only for the owner or people the owner shared them with.
+      - A table-based template needs permission on the related tables. Learn gives the Account table as the example for a case template.
+      - Learn says the editor supports up to 1048576 characters.
+
+  - id: OOB-EMAILTMPL-VIEW-001
+    title: Switch the email template view
+    entity: email template
+    app: model-driven app
+    preconditions:
+      - The enhanced email template selection window is open.
+      - An administrator has enabled the enhanced insert template dialog.
+    triggers:
+      - '(?i)^\s*switch\s+(?:the\s+)?email template view\b'
+    required_fields: []
+    steps:
+      - action: Select View to switch email template views.
+        expected: The email template views should be listed.
+        fixed: true
+      - action: Select the dropdown that switches among grid, tile, and list views.
+        expected: The templates should be shown in the chosen layout.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/insert-email-template
+        title: Insert email template while composing an email
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Inserting a template with Insert Template and Apply template is already OOB-EMAIL-TEMPLATE-001.
+      - Learn says the classic dialog uses Language, Search, and Apply template instead of this enhanced window.
+      - Learn says a Copilot recommended templates view can show five templates. That view name is printed here and the Copilot article is out of scope.
+      - Learn says Search on the enhanced window matches title, subject, description, or content, and does not support regular expressions.
+      - Learn says a smaller screen shows only search and select.
+
+  - id: OOB-EMAILTMPL-FILTER-001
+    title: Filter email templates in the template window
+    entity: email template
+    app: model-driven app
+    preconditions:
+      - The enhanced email template selection window is open.
+    triggers:
+      - '(?i)^\s*filter\s+(?:the\s+)?email templates\b'
+    required_fields: []
+    steps:
+      - action: Select Filter.
+        expected: The template filters should be displayed.
+        fixed: true
+      - action: Choose the template filter values using Test Data.
+        expected: The template list should show the matching templates.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/insert-email-template
+        title: Insert email template while composing an email
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says filters can use standard and custom attributes, and language when an administrator enabled Language on the Template Gallery Filter Form.
+      - Learn says view filters can be modified in the window and cannot be saved.
+      - Learn gives an example view named Agent email template view that shows templates with case in the title.
+
+  - id: OOB-EMAILTMPL-RECORD-001
+    title: Set the email template recipient or regarding record
+    entity: email template
+    app: model-driven app
+    preconditions:
+      - The enhanced email template selection window is open.
+      - An administrator has enabled email template views and Skip Select Record dialog.
+    triggers:
+      - '(?i)^\s*set\s+(?:the\s+)?email template (?:recipient|regarding|record)\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} on the Record tab using Test Data.
+        expected: The template types for the chosen Field Name and Record should be listed.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/insert-email-template
+        title: Insert email template while composing an email
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Field Name defaults to Regarding.
+      - Recipient shows user and contact templates. Regarding shows user templates and templates for the regarding entity.
+      - Learn says an intermediary window can appear when Recipient or Regarding is missing, or when both are present, unless Skip Select Record dialog is Yes.
+      - Learn says Bookable Resource Booking is not supported.
+      - The Record tab is visible only when email template views and Skip Select Record dialog are enabled.
+
+  - id: OOB-EMAILTMPL-ZOOM-001
+    title: Zoom an email template in the template window
+    entity: email template
+    app: model-driven app
+    preconditions:
+      - The enhanced email template selection window is open in tile view.
+    triggers:
+      - '(?i)^\s*zoom\s+(?:(?:an?|the)\s+)?email template\b'
+    required_fields: []
+    steps:
+      - action: Hover over the template tile.
+        expected: The zoom option should be displayed.
+        fixed: true
+      - action: Select the template tile.
+        expected: The template should open full screen.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/power-apps/user/insert-email-template
+        title: Insert email template while composing an email
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says hover shows the zoom option and selecting the tile opens the template full screen.
+      - Learn does not print a text label for the zoom option.
+      - Learn says selecting a template also shows a preview in the window.
+
+skipped:
+  - url: https://learn.microsoft.com/power-apps/user/view-create-email
+    reason: The only numbered sequence is Create a timeline record and then Email, already covered by OOB-TIMELINE-EMAIL-001 and OOB-EMAIL-ENHANCED-001, and the rest of the page only explains navigate-to versus contextual display.

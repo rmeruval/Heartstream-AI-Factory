@@ -1,0 +1,704 @@
+area: sales-S10-opportunity-management
+recipes:
+  - id: OOB-OPP-CREATE-001
+    title: Create an opportunity from scratch
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The Opportunities list is open in the Sales Hub.
+    triggers:
+      - '(?i)^\s*create (a|an|the) (new )?opportunity\b(?! from)'
+      - '(?i)^\s*(add|enter) (a|an) new opportunity\b'
+    required_fields: []
+    steps:
+      - action: On the command bar, select New.
+        expected: A new opportunity form should be displayed.
+        fixed: true
+      - action: Enter {fields} on the Summary tab using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The opportunity should be saved and remain open on the form.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/create-edit-opportunity-sales
+        title: Create or edit opportunities
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn step 1 is "In the Sales Hub site map, select Opportunities"; that navigation is the case's step 1, so the recipe starts after it.
+      - Learn names Topic and Currency as fields that need explanation and does not state which fields are required, so required_fields is empty.
+      - Learn does not print what the user sees after Select New or Select Save; the expected text is derived.
+      - Learn says the opportunity can also be created by converting a lead; that path is not covered here.
+      - Learn says Currency cannot be changed on the opportunity unless all associated line items are removed.
+
+  - id: OOB-OPP-ESTIMATE-001
+    title: Set the estimated revenue and estimated close date on the opportunity
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The opportunity record is open on its main form.
+    triggers:
+      - '(?i)^\s*(set|update|enter) (the )?estimated (revenue|close date)\b.*\bopportunity\b'
+    required_fields: []
+    steps:
+      - action: Select the pull-down menu after the Owner name at the top-right corner of the opportunity.
+        expected: A menu with the estimated revenue and estimated close date should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The opportunity should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/create-edit-opportunity-sales
+        title: Create or edit opportunities
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn describes this as the option when you are not yet ready to add products; it prints the pull-down location but not the field labels, which appear only in a screenshot.
+      - Learn does not print a control label for the pull-down; the step uses Learn's own wording.
+      - Learn says the revenue can instead be auto-calculated from the added products.
+
+  - id: OOB-OPP-COPY-001
+    title: Copy an opportunity
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - An opportunity is open, or a single opportunity is selected in the opportunity grid view.
+      - The user has Create permission on the Opportunity entity and the copy opportunity feature is not disabled.
+    triggers:
+      - '(?i)^\s*copy (the |an? )?(existing )?opportunity\b'
+      - '(?i)^\s*duplicate (the |an? )?(existing )?opportunity\b'
+    required_fields: []
+    steps:
+      - action: On the command bar, select Copy opportunity.
+        expected: A new opportunity should be displayed for review.
+        fixed: true
+      - action: Review the new opportunity.
+        expected: The fields that Learn lists as copied initially should be filled in on the new opportunity.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The new opportunity should be saved.
+        fixed: true
+      - action: Review the Timeline section on the new opportunity.
+        expected: The Timeline should show which fields were copied, which were reset, and which products were skipped.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/create-edit-opportunity-sales
+        title: Create or edit opportunities
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the Copy opportunity button appears only with Create permission on the Opportunity entity and when the administrator has not disabled the copy opportunity feature.
+      - Learn says line items, stakeholder connections, and custom fields are copied after save; activities, notes, quotes, orders, invoices and Timeline are not copied. The recipe does not assert these outcomes.
+      - Learn does not state that editing fields before saving is required; the Enter step applies only when the story names fields to change.
+      - The Timeline review step is derived from Learn's instruction to review the Timeline section.
+
+  - id: OOB-OPP-PRODUCT-ADD-001
+    title: Add a product to an opportunity using the Quick Create form
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The opportunity record is open on its main form.
+      - The enhanced Add products experience is not enabled, so the Quick Create form is used.
+    triggers:
+      - '(?i)^\s*add (a |the )?(existing |write-in )?products?\b.*\bopportunity\b.*\bquick create\b'
+      - '(?i)^\s*add (a |the )?(existing |write-in )?product line\b.*\bopportunity\b'
+    required_fields: []
+    steps:
+      - action: Select the Products tab on the opportunity.
+        expected: The Products tab should be displayed with the Price list and Revenue settings.
+        fixed: true
+      - action: Select the Price list on the Products tab using the Test Data price list.
+        expected: The price list should be shown on the opportunity.
+        fixed: false
+        fields_from: story
+      - action: Set Revenue to System Calculated or User Provided using Test Data.
+        expected: The chosen Revenue option should be shown.
+        fixed: false
+        fields_from: story
+      - action: Select Add product.
+        expected: The Quick Create Opportunity Product form should be displayed.
+        fixed: true
+      - action: Set the Select Product switch to Existing or Write-In using Test Data.
+        expected: The product field for the chosen option should be displayed.
+        fixed: false
+        fields_from: story
+      - action: Enter {fields} on the Quick Create form using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save and Close.
+        expected: The form should close and the product should appear in the Products grid.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/add-products-opportunity
+        title: Add products to an opportunity
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints the form title as "Quick Create: Opportunity Product" and the fields Select Product, Price Overridden, Quantity, Manual Discount Amount and Tax. It does not state which are required, so required_fields is empty.
+      - Learn says Save and Create New saves this product and keeps the form open to add more.
+      - Learn says a price list must be selected by default, but the administrator can make the Price list field optional.
+      - Learn says that when a price list is selected, choosing a product not on that price list shows an error.
+      - Learn says the Quick Create form is replaced by the Add products dialog when the administrator enables the enhanced experience; see OOB-OPP-PRODUCT-ADD-002.
+      - Learn does not print what the grid shows after Save and Close beyond saying the Products grid shows associated products.
+
+  - id: OOB-OPP-PRODUCT-ADD-002
+    title: Add products to an opportunity using the enhanced Add products dialog
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The opportunity record is open on its main form.
+      - The administrator has enabled the enhanced experience for adding products.
+    triggers:
+      - '(?i)^\s*add (multiple |several )?products\b.*\bopportunity\b.*\benhanced\b'
+      - '(?i)^\s*add (multiple|several) products\b.*\bopportunity\b'
+    required_fields: []
+    steps:
+      - action: Select the Products tab on the opportunity.
+        expected: The Products tab should be displayed with the Price list and Revenue settings.
+        fixed: true
+      - action: Select the Price list on the Products tab using the Test Data price list.
+        expected: The price list should be shown on the opportunity.
+        fixed: false
+        fields_from: story
+      - action: Under Revenue, choose System calculated or User provided using Test Data.
+        expected: The chosen Revenue option should be shown.
+        fixed: false
+        fields_from: story
+      - action: In the Products grid, select Add products.
+        expected: The Add products dialog should be displayed.
+        fixed: true
+      - action: Select the search box of the Add products dialog.
+        expected: The search box of the Add products dialog should be ready for input.
+        fixed: true
+      - action: Enter the product name from Test Data.
+        expected: Matching products should be listed.
+        fixed: false
+        fields_from: story
+      - action: In the Price per unit column, enter the price from Test Data when the product has no price list.
+        expected: The price should be accepted in the row.
+        fixed: false
+        fields_from: story
+      - action: Enter the quantity from Test Data.
+        expected: The quantity should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Add.
+        expected: The product should be added to the Selected tab.
+        fixed: true
+      - action: Select Save to opportunity.
+        expected: The dialog should close and the products should appear on the Products tab.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/add-products-enhanced-experience
+        title: Find and add multiple products to opportunity
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/add-products-search
+        title: How the search works on Add Products dialog
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints Add products, Price per unit, Selected, Recently used, Write in, Remove, and Save to opportunity. It does not print a label for the search box or for a "Remove" confirmation beyond saying the user confirms deletion.
+      - Learn says the dialog is available only if the administrator enabled it; otherwise the Quick Create form appears, see OOB-OPP-PRODUCT-ADD-001. It is not supported on mobile.
+      - Learn says the Price list field can be made optional by the administrator, and that products shown depend on the selected price list.
+      - Learn says a product can instead be chosen by product family (left pane or drop-down before the search box), from the Recently used tab, or created on the Write in tab; those variants are not separate steps here.
+      - Learn says the Price overridden column appears only if the administrator adds it.
+      - The Enter step with quantity and the Select Add click are written as one sentence by Learn ("Enter the quantity you want, and then select Add"); the Add click is therefore not a separate step here.
+      - Search ordering (whole phrase first, then any word, each alphabetical by Product Name) is from add-products-search; Learn gives no user steps beyond typing.
+
+  - id: OOB-OPP-PRODUCT-REMOVE-001
+    title: Remove a product from the opportunity Products tab
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The opportunity record is open on its main form.
+      - The opportunity already has at least one product on the Products tab.
+    triggers:
+      - '(?i)^\s*(remove|delete) (a |the )?products?\b.*\b(from )?(the |an? )?opportunity\b'
+    required_fields: []
+    steps:
+      - action: Select the Products tab on the opportunity.
+        expected: The Products tab should be displayed with the product grid.
+        fixed: true
+      - action: Select the product named in Test Data in the Products grid.
+        expected: The product row should be selected.
+        fixed: false
+        fields_from: story
+      - action: Select Delete opportunity Line.
+        expected: A confirmation of the deletion should be requested.
+        fixed: true
+      - action: Confirm the deletion.
+        expected: The product should no longer appear on the Products tab.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/add-products-enhanced-experience
+        title: Find and add multiple products to opportunity
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/add-products-opportunity
+        title: Add products to an opportunity
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints the command as "Delete opportunity Line" on one page and "Delete Opportunity Line" on the other.
+      - Learn says "The selected products will be removed from the opportunity after you confirm the deletion" but does not print the confirmation control label, so the confirm step names no button.
+      - Learn says removal inside the Add products dialog uses the Selected tab and the Remove button; that is not covered by this recipe.
+
+  - id: OOB-OPP-RECALCULATE-001
+    title: Recalculate an opportunity
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The opportunity record is open on its main form.
+      - The opportunity is not closed.
+    triggers:
+      - '(?i)^\s*recalculate (the |an? )?(open )?opportunity\b'
+    required_fields: []
+    steps:
+      - action: Select the Product line items tab on the opportunity.
+        expected: The Product line items tab should be displayed with the Revenue setting.
+        fixed: true
+      - action: Verify that Revenue is set to System Calculated.
+        expected: Revenue should show System Calculated.
+        fixed: true
+      - action: Enter {fields} for the products in the grid using Test Data.
+        expected: The changed product values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The opportunity should be saved.
+        fixed: true
+      - action: On the command bar, select Recalculate.
+        expected: The estimated revenue of the opportunity should be recalculated.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/recalculate-opportunity
+        title: Recalculate an opportunity
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names the tab "Product line items"; the add-products pages name it "Products". Use the label the tenant shows.
+      - Learn says prices are not recalculated when existing opportunity products on closed opportunities change.
+      - Learn does not state the exact value the estimated revenue should take; the recipe states no amount.
+
+  - id: OOB-OPP-SCORE-READ-001
+    title: Read the predictive score details on an opportunity
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The opportunity record is open on its main form.
+      - The administrator has enabled predictive opportunity scoring.
+    triggers:
+      - '(?i)^\s*(read|view|review|check) (the )?(predictive )?opportunity score\b'
+      - '(?i)^\s*(read|view|review) (the )?(top )?(positive and negative )?reasons\b.*\bopportunity score\b'
+    required_fields: []
+    steps:
+      - action: Locate the Opportunity score widget on the opportunity form.
+        expected: The widget should show the opportunity score, grade, trend, and top reasons.
+        fixed: true
+      - action: Select Details in the Opportunity score widget.
+        expected: The Opportunity score pane should open with the score improvers and harmers.
+        fixed: true
+      - action: Select the About tab in the Opportunity score pane.
+        expected: The About tab should show What does it mean and What impacts the score.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/work-predictive-opportunity-scoring
+        title: Prioritize opportunities through predictive scores
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says an administrator enables predictive opportunity scoring and that the model calculates scores every 24 hours, so a new opportunity can wait up to 24 hours for a score.
+      - Learn prints Details, the About tab, What does it mean, and What impacts the score; it prints no label for where the widget sits on the form, so the locate step is derived.
+      - Learn describes the My Open Opportunities Scored system view with Opportunity Score, Opportunity Score Trend, and Opportunity Grade columns; no click path is printed, so no view recipe is written.
+      - Learn states no score threshold or grade rule that a step may assert.
+
+  - id: OOB-OPP-CANVAS-OPEN-001
+    title: Open the opportunity in the canvas experience
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - An opportunity is open in the sales app.
+      - The administrator has enabled the Opportunity canvas and granted the user access.
+    triggers:
+      - '(?i)^\s*open (the )?opportunity in (the )?canvas\b'
+      - '(?i)^\s*(switch|change) (the )?opportunity to (the )?canvas (view|experience)\b'
+    required_fields: []
+    steps:
+      - action: On the command bar, select Open in canvas.
+        expected: The opportunity should be displayed in the canvas experience.
+        fixed: true
+      - action: Review the opportunity canvas page.
+        expected: The canvas should show the opportunity header and its sections.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/use-opportunity-canvas
+        title: Manage opportunities using the canvas experience (preview)
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn marks the canvas experience as a preview feature that is not meant for production use.
+      - Learn says Open in canvas may be missing unless the user is in the full screen or focused view; in the Pipeline view, select the Main form icon first.
+      - Learn says sections and cards appear only if the relevant data is available and the admin can customize the layout.
+      - Learn says the system remembers the user's preference for the opportunity.
+
+  - id: OOB-OPP-CANVAS-SWITCH-001
+    title: Switch between the canvas view and the classic view of an opportunity
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The opportunity is open in the canvas view or in the classic view.
+      - The administrator has enabled the Opportunity canvas and granted the user access.
+    triggers:
+      - '(?i)^\s*(switch|go) (back )?to (the )?classic (opportunity )?(view|form)\b'
+      - '(?i)^\s*open (the )?classic (opportunity )?view\b'
+    required_fields: []
+    steps:
+      - action: On the command bar of the canvas view, select Open classic view.
+        expected: The opportunity should be displayed in the classic view.
+        fixed: true
+      - action: On the command bar of the classic view, select Open canvas view.
+        expected: The opportunity should be displayed in the canvas view.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/use-opportunity-canvas
+        title: Manage opportunities using the canvas experience (preview)
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn marks the canvas experience as a preview feature.
+      - Learn prints the command labels Open classic view and Open canvas view; the first is on the canvas view and the second on the classic view.
+      - The Open in canvas label for the first entry is in OOB-OPP-CANVAS-OPEN-001.
+
+  - id: OOB-OPP-PIPELINE-OPEN-001
+    title: Open the opportunity pipeline view
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The Opportunities list is open in the Sales Hub.
+    triggers:
+      - '(?i)^\s*open (the )?opportunity pipeline view\b'
+      - '(?i)^\s*(show|switch) (the )?opportunities as (the )?pipeline view\b'
+    required_fields: []
+    steps:
+      - action: Select Show As on the Opportunities list.
+        expected: A menu of view types should be displayed.
+        fixed: true
+      - action: Select Pipeline view.
+        expected: The pipeline view should show metrics, charts, and an editable grid.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/use-opportunity-pipeline-view
+        title: Manage opportunities using pipeline view
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select Opportunities in the navigation panel and, if the pipeline view is not shown, select Show As then Pipeline view. The precondition covers the first part.
+      - Learn does not say where Show As sits in the Opportunities list; no location is written.
+      - Learn names the four components Metrics, Charts, Editable grid, and Side panel.
+      - Learn says the grouping and aggregation of columns requires the administrator to enable that feature; it is not covered here.
+
+  - id: OOB-OPP-PIPELINE-METRIC-001
+    title: Create a metric in the opportunity pipeline view
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The opportunity pipeline view is open.
+    triggers:
+      - '(?i)^\s*(create|add) (a |the )?(new )?metric\b.*\bpipeline view\b'
+    required_fields: []
+    steps:
+      - action: Select Combo and then select Edit Metrics.
+        expected: The Edit metrics side panel should open.
+        fixed: true
+      - action: In the Edit metrics side panel, select Create a Metric.
+        expected: The metric fields should be displayed.
+        fixed: true
+      - action: Enter {fields} for the metric using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/personalize-pipeline-view
+        title: Personalize the opportunity pipeline view
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says personalized metrics are available only until the user logs out and that the current release does not support saving metric changes.
+      - Learn prints Field, Aggregate function, and Filters as the metric inputs, with Est. Revenue, Sum, Created On, and Sales Stage only as an example; it does not print a Save control, so no save step is written.
+      - Learn lists only numerical fields of the opportunity entity in the Field list.
+
+  - id: OOB-OPP-PIPELINE-COLUMNS-001
+    title: Edit the columns of the opportunity pipeline view grid
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The opportunity pipeline view is open.
+    triggers:
+      - '(?i)^\s*(add|remove|hide|show|rearrange|edit) (a |the )?columns?\b.*\bpipeline view\b'
+    required_fields: []
+    steps:
+      - action: In the opportunity pipeline view, select Edit columns.
+        expected: The Edit columns Opportunities side panel should open.
+        fixed: true
+      - action: In the Edit columns Opportunities panel, select Add column.
+        expected: A list of columns to add should be displayed.
+        fixed: true
+      - action: Select the column named in Test Data.
+        expected: The column should be added to the grid.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/personalize-pipeline-view
+        title: Personalize the opportunity pipeline view
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints the panel title as "Edit columns: Opportunities"; the colon is omitted in these steps to keep each step one sentence.
+      - Learn says columns are shown or hidden by selecting or clearing checkboxes and rearranged by dragging; those variants are not separate steps here.
+      - Learn says default columns cannot be deleted but can be hidden.
+      - Learn does not print what appears after Add column or how a column is chosen from it, so the last two steps are derived.
+
+  - id: OOB-OPP-PIPELINE-FILTER-001
+    title: Apply a filter in the opportunity pipeline view
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The opportunity pipeline view is open.
+    triggers:
+      - '(?i)^\s*(apply|add|create) (a |the )?filters?\b.*\bpipeline view\b'
+    required_fields: []
+    steps:
+      - action: In the opportunity pipeline view, select Edit filters.
+        expected: The Edit filters Opportunities panel should open.
+        fixed: true
+      - action: In the Edit filters Opportunities panel, select Add and then select Add row.
+        expected: A condition row for a field in the opportunity table should be displayed.
+        fixed: true
+      - action: Enter {fields} for the condition using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/personalize-pipeline-view
+        title: Personalize the opportunity pipeline view
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints the panel title as "Edit filters: Opportunities"; the colon is omitted to keep each step one sentence.
+      - Learn says several rows are joined with AND and that Add group with the Or operator gives an OR condition; those variants are not separate steps here.
+      - Learn says the Add related entity option is not supported in this release.
+      - Learn does not print an Apply control, so no step for applying the filter is written.
+
+  - id: OOB-OPP-PIPELINE-VIEWSAVE-001
+    title: Save the pipeline view personalizations as a new view
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The opportunity pipeline view is open with unsaved personalizations, shown by an asterisk next to the view name.
+    triggers:
+      - '(?i)^\s*save (the )?(pipeline view )?(personalizations|changes) as (a |the )?new view\b'
+    required_fields: []
+    steps:
+      - action: Select the My Open Opportunities view list.
+        expected: A list of views should be displayed.
+        fixed: true
+      - action: Select Save as new view.
+        expected: The personalizations should be saved to a new view.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/personalize-pipeline-view
+        title: Personalize the opportunity pipeline view
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints the list name as "My Open Opportunities" because that is the default view; a different view name may be shown.
+      - Learn does not print a name prompt for the new view, so none is written.
+      - Learn says Set as default view makes the new view the user's default; it is not a step here.
+
+  - id: OOB-OPP-KANBAN-OPEN-001
+    title: Open the opportunity Kanban view
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The Opportunities list is open in the Sales Hub.
+      - The Kanban control has been added to the Opportunity entity.
+    triggers:
+      - '(?i)^\s*open (the )?opportunity kanban view\b'
+      - '(?i)^\s*(show|switch) (the )?opportunities as (a |the )?kanban\b'
+    required_fields: []
+    steps:
+      - action: On the command bar, select Show As and then select Kanban.
+        expected: The opportunities should be displayed as cards in lanes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/opportunity-kanban-view
+        title: Work with opportunities in the Kanban view
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Kanban view is available only when the Kanban control is added to the Opportunity entity; otherwise talk to the system customizer.
+      - Learn says the Kanban view is not supported in the mobile app.
+      - Learn says two Kanban types exist, business process flow stage based (default) and Opportunity status based, chosen from the Kanban type drop-down list; the drop-down label is not printed beyond that.
+      - Learn says the Kanban view is available only for the Sales Process business process flow.
+
+  - id: OOB-OPP-KANBAN-STATUS-001
+    title: Move an opportunity card to another lane in the status-based Kanban view
+    entity: opportunity
+    app: Sales Hub
+    preconditions:
+      - The opportunity Kanban view is open.
+      - The status-based Kanban type is selected from the Kanban type drop-down list.
+    triggers:
+      - '(?i)^\s*(drag|move) (an? |the )?(opportunity )?card\b.*\blane\b'
+    required_fields: []
+    steps:
+      - action: On the Kanban view, drag the opportunity card named in Test Data to another lane.
+        expected: The Opportunity status change dialog box should be displayed.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/opportunity-kanban-view
+        title: Work with opportunities in the Kanban view
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says moving a card in the status-based view opens the Opportunity status change dialog box even when a customized opportunity close form is configured, and that lanes where the card cannot be dropped appear dimmed.
+      - Learn says moving a card to the Won or Lost lanes closes the opportunity and shows a lock icon, and moving it from Won or Lost to Open reopens it. The recipe states no outcome beyond the dialog.
+      - Learn does not print the fields or buttons of the Opportunity status change dialog box, so no step beyond opening it is written; add the close or reopen details from OOB-OPP-CLOSE-WON-001, OOB-OPP-CLOSE-LOST-001, or OOB-OPP-REOPEN-001 only if the story names them.
+      - In the business process flow based view Learn says a drag opens the main Opportunity form with the business process flow pop-up window; no steps are printed.
+
+  - id: OOB-COMP-CREATE-001
+    title: Create a competitor
+    entity: competitor
+    app: Sales Hub
+    preconditions:
+      - The Competitors list is open in the Sales Hub.
+    triggers:
+      - '(?i)^\s*create (a|an|the) (new )?competitor\b'
+      - '(?i)^\s*add (a|an) new competitor\b'
+    required_fields: []
+    steps:
+      - action: On the command bar, select New.
+        expected: A new competitor form should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the command bar, select Save.
+        expected: The competitor should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/create-edit-competitor-record-sales
+        title: Create or edit competitor records
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn step 1 is "In the site map, under Sales, select Competitors"; that navigation is the case's step 1.
+      - Learn says only "Fill in your information. Use the handy tooltips as a guide." and names no fields or required fields, so required_fields is empty.
+      - Learn does not print what the user sees after New or Save; the expected text is derived.
+
+  - id: OOB-COMP-OPPORTUNITY-LINK-001
+    title: Associate a competitor with an opportunity
+    entity: competitor
+    app: Sales Hub
+    preconditions:
+      - The competitor record is open on its main form and has been saved.
+    triggers:
+      - '(?i)^\s*(associate|link|add) (a |the )?competitor\b.*\b(with|to) (an? |the )?opportunity\b'
+      - '(?i)^\s*add (an? |the )?existing opportunity\b.*\bcompetitor\b'
+    required_fields: []
+    steps:
+      - action: Select the Opportunities tab on the competitor.
+        expected: The Opportunities tab should be displayed.
+        fixed: true
+      - action: Select Add Existing Opportunity.
+        expected: A Search box with a Lookup icon should be displayed.
+        fixed: true
+      - action: In the Search box, select the Lookup icon.
+        expected: A list of opportunities should be displayed.
+        fixed: true
+      - action: Select the opportunity named in Test Data from the results.
+        expected: The opportunity should be added to the competitor.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/create-edit-competitor-record-sales
+        title: Create or edit competitor records
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints Opportunities, Add Existing Opportunity, Search, and the Lookup icon.
+      - Learn does not print what the user sees after each step; expected text is derived.
+      - Learn does not state a confirmation control after the opportunity is picked.
+
+  - id: OOB-COMP-PRODUCT-LINK-001
+    title: Associate a competitor with a product
+    entity: competitor
+    app: Sales Hub
+    preconditions:
+      - The competitor record is open on its main form and has been saved.
+    triggers:
+      - '(?i)^\s*(associate|link|add) (a |the )?competitor\b.*\b(with|to) (an? |the )?product\b'
+      - '(?i)^\s*add (an? |the )?existing product\b.*\bcompetitor\b'
+    required_fields: []
+    steps:
+      - action: Select the Related tab on the competitor.
+        expected: A list of related record types should be displayed.
+        fixed: true
+      - action: Select Products.
+        expected: The Products list for the competitor should be displayed.
+        fixed: true
+      - action: Select Add Existing Product.
+        expected: A Lookup icon for choosing a product should be displayed.
+        fixed: true
+      - action: Select the product named in Test Data using the Lookup icon.
+        expected: The product should be added to the competitor.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/sales/create-edit-competitor-record-sales
+        title: Create or edit competitor records
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints Related, Products, Add Existing Product, and the Lookup icon.
+      - Learn does not print what the user sees after each step; expected text is derived.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/sales/add-products-search
+    reason: The page describes only how search results are ordered and has no user click sequence; the search typing step is already in OOB-OPP-PRODUCT-ADD-002.
+  - url: https://learn.microsoft.com/en-us/dynamics365/sales/price-calculation-opportunity-quote-order-invoice-records
+    reason: The page explains how the system calculates prices and has no click-by-click user sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/sales/stakeholders-sales-team-members
+    reason: The page is conceptual and its stakeholder add and role change are already covered by OOB-OPP-STAKEHOLDER-ADD-001 and OOB-OPP-STAKEHOLDER-ROLE-001; it prints no sales team member step list.

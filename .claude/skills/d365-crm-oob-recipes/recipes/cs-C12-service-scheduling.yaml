@@ -1,0 +1,748 @@
+area: cs-service-scheduling
+recipes:
+  - id: OOB-SERVICE-CREATE-001
+    title: Create a service
+    entity: service
+    app: Customer Service Hub
+    preconditions:
+      - The Active Services view is open.
+    triggers:
+      - '(?i)^\s*(create|add) (a |an |the )?(new )?service(?!\s+\w)'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new service form should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Required Resources tab.
+        expected: The Required Resources tab should be displayed.
+        fixed: true
+      - action: Select Add a Selection Rule.
+        expected: The selection rule should be added on the Required Resources tab.
+        fixed: true
+      - action: Select Save.
+        expected: The service should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/uci-create-edit-service
+        title: Create or edit a service
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn also names Copilot Service admin center, which opens this view from Service Scheduling in Operations, then Manage in the Service section.
+      - Customer Service Hub opens it from Scheduling, then Services in Scheduling.
+      - Learn names the General boxes name, description, and initial status, and the values Requested and Tentative.
+      - Learn names the Scheduling boxes Default Duration, Start Activities Every, and Beginning At, and says those are selected, so the entry step does not repeat the word select.
+      - Learn says the maximum duration of an appointment or service activity is 10 days.
+      - The Required Resources options Learn prints are Add a Selection Rule, Add Resources, and Add Resource Groups, and it does not print the clicks after those options.
+      - Learn says you can save a service without a selection rule, and that the service then cannot be scheduled.
+      - Learn says a service needs at least one selection rule and one or more resources, resource groups, or teams before it can be scheduled.
+      - The Activate or deactivate a service heading has no click sequence.
+      - Learn names the roles Manager, Vice President, CEO-Business Manager, System Administrator, and System Customizer.
+      - Learn says the view drop-down can switch system views and does not name a view to select.
+
+  - id: OOB-SERVICE-EDIT-001
+    title: Edit a service
+    entity: service
+    app: Customer Service Hub
+    preconditions:
+      - The Active Services view is open.
+    triggers:
+      - '(?i)^\s*(edit|change) (a |an |the )?service(?!\s+\w)'
+    required_fields: []
+    steps:
+      - action: Open a service from the list.
+        expected: The service form should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Required Resources tab.
+        expected: The Required Resources tab should be displayed.
+        fixed: true
+      - action: Select Add a Selection Rule.
+        expected: The selection rule should be added on the Required Resources tab.
+        fixed: true
+      - action: Select Save.
+        expected: The service should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/uci-create-edit-service
+        title: Create or edit a service
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn uses the same form steps for create and edit, and it does not say what Add a Selection Rule does when a rule is already present.
+      - Learn does not print the screen that follows Add a Selection Rule, Add Resources, or Add Resource Groups.
+      - The same General and Scheduling boxes as create apply, and the entry step does not say select.
+      - The Activate or deactivate a service heading has no click sequence.
+
+  - id: OOB-FACILITY-CREATE-001
+    title: Add a facility or equipment
+    entity: facility
+    app: Customer Service Hub
+    preconditions:
+      - The Local Facilities/Equipment view is open.
+    triggers:
+      - '(?i)^\s*(add|create) (a |an |the )?(new )?(facility|facilities|equipment)\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new facility or equipment form should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save & Close.
+        expected: The form should close and the facility or equipment should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/uci-add-facilities-equipment
+        title: Add facilities and equipment resources
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Name, Business Unit, Site, Primary Email, Time Zone, and Description.
+      - Learn says Business Unit is filled in automatically, Site and Time Zone are selected, and Name, Primary Email, and Description are entered.
+      - The entry step does not say select.
+      - Learn also prints Save on the same form.
+      - Learn says the site and customer should be in the same location, and that resources for a service activity should be at the same site.
+      - Learn says Time Zone defaults from the General tab of Set Personal Options and prints no steps for that page.
+      - Set up the work hour calendar has no clicks on this page.
+      - Learn does not say which of the listed boxes are required.
+      - Copilot Service admin center opens this view from Service Scheduling in Operations, then Manage in Facilities & equipment.
+      - Customer Service Hub opens it from Scheduling, then Facilities/Equipment in Scheduling.
+      - Learn names the System Administrator role.
+
+  - id: OOB-FACILITY-UNIT-001
+    title: Choose a business unit for a facility or equipment
+    entity: facility
+    app: Customer Service Hub
+    preconditions:
+      - The facility or equipment form is open.
+    triggers:
+      - '(?i)^\s*(change|update) (a |the )?business unit (for|of|on) (a |an |the )?(facility|facilities|equipment)\b'
+    required_fields: []
+    steps:
+      - action: Select the Lookup button.
+        expected: The list of business units should be displayed.
+        fixed: true
+      - action: Select the business unit from the list.
+        expected: The selected business unit should appear on the form.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/uci-add-facilities-equipment
+        title: Add facilities and equipment resources
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints Lookup button and does not name the list or dialog that follows it.
+      - This path is only for a business unit other than the one Learn says is entered automatically.
+
+  - id: OOB-SVCACT-SCHEDULE-001
+    title: Schedule a service activity from the Schedule Service Activity form
+    entity: service activity
+    app: Customer Service Hub
+    preconditions:
+      - The Schedule Service Activity form is open in Customer Service Hub.
+    triggers:
+      - '(?i)^\s*schedule (a |the )?service activity(?!\s+\w)'
+      - '(?i)^\s*find available times for (a |the )?service activity\b'
+    required_fields: []
+    steps:
+      - action: On the Schedule Service Activity form, select Schedule.
+        expected: The Requested Time criteria should be displayed.
+        fixed: true
+      - action: In Start Date, select Specific Date.
+        expected: The specific date can be entered.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered date should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Find Available Times.
+        expected: The next available times should be shown.
+        fixed: true
+      - action: Under Available Times, select the time for which you want to schedule the service activity.
+        expected: That time should be selected.
+        fixed: true
+      - action: Select Schedule.
+        expected: The Schedule Service Activity form should close and the Service Activity form should show the information from the selected time.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The service activity should appear as a color block on the Service calendar.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/uci-schedule-service-activity
+        title: Use the Service Schedule Activity form to schedule a service activity
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The first entry step is the specific date, and the second is the other text boxes, which Learn does not name.
+      - Learn also prints Range of Dates, On or After, On or Before, Today, Tomorrow, This Week, Next Week, Next Month, Start Time, Specific Time, Range of Times, Morning, Evening, and Afternoon.
+      - Learn says not to clear the Use Default Duration check box unless a longer duration is wanted, and that the maximum duration is 10 days.
+      - Learn says the criteria include selecting a service and does not name that control in the numbered steps.
+      - Learn says a service activity can be created without a conflict check and prints no steps for that path.
+      - Learn says a recurring service activity cannot be created.
+      - Two controls are labeled Schedule, one on the Schedule Service Activity form and one after the available time is selected.
+      - Learn names the Scheduler role.
+      - Customer Service Hub Scheduling and Service Activities are the page's opening path and are not steps in this recipe.
+      - The Customer Service app page with the same title has no click sequence and is skipped in this file.
+
+  - id: OOB-RESGROUP-CREATE-001
+    title: Create a resource group
+    entity: resource group
+    app: Customer Service Hub
+    preconditions:
+      - The Local Resource Groups view is open.
+    triggers:
+      - '(?i)^\s*(create|add) (a |an |the )?(new )?resource group\b'
+    required_fields: [Name]
+    steps:
+      - action: Select New.
+        expected: The Resource Groups form should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: required_fields
+      - action: Select the Lookup button.
+        expected: A way to locate a business unit should be displayed.
+        fixed: true
+      - action: Select Save.
+        expected: The resource group should be saved and Resources should appear under Common.
+        fixed: true
+      - action: Select Resources.
+        expected: Resources under Common should be displayed.
+        fixed: true
+      - action: On the Actions toolbar, select Add Resources.
+        expected: The Look Up dialog box should be displayed.
+        fixed: true
+      - action: In the Look Up dialog box, select the users, facilities/equipment, teams, or other resource groups to add.
+        expected: The chosen records should be selected.
+        fixed: true
+      - action: Select OK.
+        expected: The selected resources should be added to the resource group.
+        fixed: true
+      - action: Select Save and Close.
+        expected: The Resource Groups form should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/uci-create-resource-groups
+        title: Create resource groups
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says you must enter a name, and that the name is not checked for uniqueness.
+      - Description is the other text field Learn names, and it is not marked required.
+      - Business Unit Id is set with the Lookup button, and Learn does not print the selection after that button.
+      - Learn also prints Save at the end, beside Save and Close.
+      - Learn says other resource groups can be added, and the examples senior technicians, junior technicians, and technicians are illustrations, not labels to select.
+      - Copilot Service admin center opens this view from Service Scheduling in Operations, then Manage in the Resource Group section.
+      - Customer Service Hub opens it from Scheduling, then Resource Groups in Scheduling.
+      - Learn names the Scheduler Manager role.
+
+  - id: OOB-RESGROUP-ADD-001
+    title: Add resources to a resource group
+    entity: resource group
+    app: Customer Service Hub
+    preconditions:
+      - The resource group record is open and Resources appears under Common.
+    triggers:
+      - '(?i)^\s*add resources to (a |the )?resource group\b'
+    required_fields: []
+    steps:
+      - action: Select Resources.
+        expected: Resources under Common should be displayed.
+        fixed: true
+      - action: On the Actions toolbar, select Add Resources.
+        expected: The Look Up dialog box should be displayed.
+        fixed: true
+      - action: In the Look Up dialog box, select the users, facilities/equipment, teams, or other resource groups to add.
+        expected: The chosen records should be selected.
+        fixed: true
+      - action: Select OK.
+        expected: The selected resources should be added to the resource group.
+        fixed: true
+      - action: Select Save and Close.
+        expected: The Resource Groups form should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/uci-create-resource-groups
+        title: Create resource groups
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn also prints Save beside Save and Close.
+      - Learn does not name the rows inside the Look Up dialog box.
+
+  - id: OOB-RESGROUP-EDIT-001
+    title: Edit a resource group
+    entity: resource group
+    app: Customer Service Hub
+    preconditions:
+      - The Local Resource Groups view is open.
+    triggers:
+      - '(?i)^\s*edit (a |an |the )?resource group\b'
+    required_fields: []
+    steps:
+      - action: Open the resource group you want to change.
+        expected: The Resource Groups form should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save and Close.
+        expected: The Resource Groups form should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/uci-create-resource-groups
+        title: Create resource groups
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to change the information on the Resource Groups form and does not list the edit boxes separately from Name, Business Unit Id, and Description.
+      - Learn also prints Save beside Save and Close.
+      - The edit navigation Learn prints is the same Scheduling or Service scheduling path as create, and it is not a step here.
+
+  - id: OOB-SITE-CREATE-001
+    title: Create a site
+    entity: site
+    app: Customer Service Hub
+    preconditions:
+      - The All Sites view is open.
+    triggers:
+      - '(?i)^\s*(create|add) (a |an |the )?(new )?site\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new site form should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The site should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/uci-create-sites
+        title: Use sites to manage your service locations
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says enter the details and select Save in one sentence, and it names no site fields.
+      - The entry step is separate so it does not contain save.
+      - Copilot Service admin center opens All Sites from Service Scheduling in Operations, then Manage in the Sites section.
+      - Customer Service Hub opens All Sites from Scheduling, then Sites in Settings.
+      - Learn says a site can also be created in Dynamics 365 Customer Engagement on-premises 9.1 and prints no steps for that.
+      - Learn names the System Administrator and System Customizer roles.
+
+  - id: OOB-CALENDAR-VIEW-001
+    title: View resources on the service calendar
+    entity: activity
+    app: Customer Service Hub
+    preconditions:
+      - The Scheduling page is open in Customer Service Hub.
+    triggers:
+      - '(?i)^\s*(view|open|navigate) (the )?service calendar\b'
+      - '(?i)^\s*view resources (in|on) (the )?service calendar\b'
+    required_fields: []
+    steps:
+      - action: Under the Tools section, select the service calendar.
+        expected: A list of resources should open in alphabetical order on the left side of the calendar.
+        fixed: true
+      - action: Select Resource.
+        expected: Resource should be selected for the calendar.
+        fixed: true
+      - action: In the View list, select the resource view.
+        expected: The resources, appointments, and service activities should be displayed.
+        fixed: true
+      - action: Enter {fields} on the service calendar using Test Data.
+        expected: The resource whose name begins with the entered letters should be shown.
+        fixed: false
+        fields_from: story
+      - action: Use the Zoom scale.
+        expected: The visible range of the calendar should change.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/uci-navigate-service-calendar
+        title: Navigate the service calendar
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says in the Type list, select Resource. The action omits Type because that word cannot sit beside select.
+      - Learn calls the name control the Search field, and the entry step omits that word.
+      - Learn says to enter the first few letters of a name and does not name a field other than Search field.
+      - Learn does not name which resource view to select.
+      - Learn does not print a zoom in or zoom out label for the Zoom scale.
+      - The heading Calendar legend of colors and statuses has no procedure and no control labels.
+      - Learn lists create appointments, schedule service activities, change status, and search for conflicts, and it prints no clicks for those tasks.
+      - Learn says the calendar colors and the default view are changed by a system administrator, and it prints no clicks for that.
+      - Customer Service Hub and the Scheduling tab are the opening path and are not steps in this recipe.
+
+  - id: OOB-CALENDAR-LIST-001
+    title: Show the service calendar in list view
+    entity: activity
+    app: Customer Service Hub
+    preconditions:
+      - The service calendar is open in Customer Service Hub.
+    triggers:
+      - '(?i)^\s*(show|switch to) (the )?list view (of|on|for) (the )?service calendar\b'
+    required_fields: []
+    steps:
+      - action: Select List view.
+        expected: The resources and bookings should be displayed in a list.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/uci-navigate-service-calendar
+        title: Navigate the service calendar
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says keyboard and screen reader users can read the service calendar in List view.
+
+  - id: OOB-CALENDAR-PAGESIZE-001
+    title: Set how many service calendar records are listed
+    entity: activity
+    app: Dynamics 365 Customer Service
+    preconditions:
+      - A Dynamics 365 Customer Service page is open.
+    triggers:
+      - '(?i)^\s*set records per page (for|on) (the )?service calendar\b'
+    required_fields: []
+    steps:
+      - action: Select the Settings icon in the upper-right corner of the page.
+        expected: Options should be displayed.
+        fixed: true
+      - action: Select Options.
+        expected: The General tab should be displayed.
+        fixed: true
+      - action: On the General tab, enter {fields} using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The selected number of records should be listed for the user.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/uci-navigate-service-calendar
+        title: Navigate the service calendar
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says administrators configure this, and the field it names is Records per page.
+      - Learn says the value can be from 50 to 250 records.
+      - Learn does not describe the menu that the Settings icon opens.
+      - The entry step does not say select.
+
+  - id: OOB-CLOSURE-CREATE-001
+    title: Create a business closure
+    entity: business closure
+    app: Customer Service app
+    preconditions:
+      - The Business Closure list is open in the Customer Service app.
+    triggers:
+      - '(?i)^\s*(add|set) (a |an |the )?(new )?business closure\b'
+      - '(?i)^\s*set when (your |the )?business is closed\b'
+    required_fields: []
+    steps:
+      - action: On the command bar, select New.
+        expected: The Schedule a Business Closure dialog box should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The business closure should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/set-when-business-closed-cs-app
+        title: Set when your business is closed (Customer Service app)
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names the Name, Start Time, End Time, and Duration boxes, and the All Day Event check box.
+      - This recipe enters the text boxes and does not select Duration or All Day Event.
+      - Learn says selecting All Day Event enters a duration of 1 day, and clearing it allows the closed hours to be specified.
+      - Learn says the first 12 characters of the name appear on each day of the closure on the resource Work Hours calendar.
+      - Learn names the Schedule Manager Security role.
+      - Learn asks whether you have the correct permissions and says to contact the system administrator, and that question is not a step.
+      - Learn recommends the newer business-closure experience and this recipe follows the steps on this page.
+      - Settings and Service Management are the opening path and are not steps in this recipe.
+
+  - id: OOB-CLOSURE-EDIT-001
+    title: Edit a business closure
+    entity: business closure
+    app: Customer Service app
+    preconditions:
+      - The Business Closure list is open in the Customer Service app.
+    triggers:
+      - '(?i)^\s*edit (a |an |the )?business closure\b'
+    required_fields: []
+    steps:
+      - action: Open the business closure record from the list.
+        expected: The Schedule a Business Closure dialog box should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The business closure should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/set-when-business-closed-cs-app
+        title: Set when your business is closed (Customer Service app)
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to modify the same text boxes used to create the closure.
+      - Duration and All Day Event stay on the dialog and are not selected in this recipe.
+      - The permissions question is not a step.
+
+  - id: OOB-WORKHOURS-SET-001
+    title: Set work hours for a facility or equipment
+    entity: resource
+    app: Customer Service app
+    preconditions:
+      - The facility or equipment record is open in the Customer Service app.
+    triggers:
+      - '(?i)^\s*set work hours\b'
+      - '(?i)^\s*define (the )?(work )?hours (for|of) (a |an |the )?resource\b'
+    required_fields: []
+    steps:
+      - action: Select Work Hours.
+        expected: The Monthly View tab should be displayed.
+        fixed: true
+      - action: On the Monthly View tab, double-click a date on the calendar that is the first day you want the new schedule to start, or any date that's affected by the new schedule.
+        expected: The Edit Schedule dialog box should be displayed.
+        fixed: true
+      - action: "In the Edit Schedule dialog box, select From <this date> onward."
+        expected: From this date onward should be selected.
+        fixed: true
+      - action: Select OK.
+        expected: The Weekly Schedule dialog box should be displayed.
+        fixed: true
+      - action: In the Set the recurring weekly schedule section, select Are the same each day.
+        expected: Are the same each day should be selected.
+        fixed: true
+      - action: Select the days of the week that the resource is available.
+        expected: The selected days should be marked.
+        fixed: true
+      - action: Select the Set Work Hours link.
+        expected: The Set Work Hours and Service Restrictions dialog box should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Set Work Hours and Service Restrictions dialog box should close.
+        fixed: true
+      - action: Select Save and Close.
+        expected: The Weekly Schedule dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/set-work-hours-resource
+        title: Set work hours to define availability (Customer Service app)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints the Edit Schedule options This date only, From <this date> onward, and Entire recurring weekly schedule from start to end.
+      - This date only is the single-day path, and Learn says to skip to Save and Close after OK.
+      - Learn prints Are the same each day, Vary by day, and None. Resource is not working, and that last label contains a period so it is not used as an action.
+      - Learn does not print the names of the days.
+      - When work hours already exist, Learn says the link reads as the work hours link rather than Set Work Hours.
+      - The dialog fields Learn names are Date, Start, and End, and it says to select them, so the entry step does not say select.
+      - Learn also prints Observe, Date Range, and Starting on, and says the schedule end date cannot be changed.
+      - Learn says resources default to a 7-day, 24-hour schedule, and that some edit options appear only when a schedule already exists.
+      - Learn says the required security role is explained on another page and does not name it here.
+      - Learn points to the newer Resources work-hours experience, and this recipe follows the steps on this page.
+      - Settings, Business Management, and Facilities/Equipment are the opening path and are not steps in this recipe.
+
+  - id: OOB-WORKHOURS-BREAK-001
+    title: Add a break to work hours
+    entity: resource
+    app: Customer Service app
+    preconditions:
+      - The Set Work Hours and Service Restrictions dialog box is open.
+    triggers:
+      - '(?i)^\s*add (a |an )?break (to|in) (the )?work hours\b'
+    required_fields: []
+    steps:
+      - action: Select Add Break.
+        expected: The break start and end times should be available.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered break times should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/set-work-hours-resource
+        title: Set work hours to define availability (Customer Service app)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select the start and end times for the break and does not print separate labels for them.
+      - The entry step does not say select.
+      - OK on this dialog is the work-hours OK, not a separate break button.
+
+  - id: OOB-WORKHOURS-RESTRICT-001
+    title: Add a service restriction for a resource
+    entity: resource
+    app: Customer Service app
+    preconditions:
+      - The Set Work Hours and Service Restrictions dialog box is open.
+    triggers:
+      - '(?i)^\s*(add|define) (a |an |the )?service restriction (for|on) (a |an |the )?resource\b'
+    required_fields: []
+    steps:
+      - action: On the Service Restrictions tab, select New.
+        expected: The Edit a Service Restriction dialog box should be displayed.
+        fixed: true
+      - action: In the Edit a Service Restriction dialog box, select the service.
+        expected: The service should be selected.
+        fixed: true
+      - action: In the Edit a Service Restriction dialog box, select the start time.
+        expected: The start time should be selected.
+        fixed: true
+      - action: In the Edit a Service Restriction dialog box, select the end time.
+        expected: The end time should be selected.
+        fixed: true
+      - action: Select OK.
+        expected: The Edit a Service Restriction dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/set-work-hours-resource
+        title: Set work hours to define availability (Customer Service app)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select the service and the start and end times during which the service is unavailable, and it does not print those control labels.
+      - Learn states the start and end times in one sentence, and they are separate steps here.
+
+  - id: OOB-LOCATION-CREATE-001
+    title: Create a service location and add its resources
+    entity: site
+    app: Customer Service app
+    preconditions:
+      - The Sites list is open in the Customer Service app.
+    triggers:
+      - '(?i)^\s*(create|add) (a |an |the )?(new )?service location\b'
+      - '(?i)^\s*manage (a |the )?sites?\b'
+      - '(?i)^\s*manage (the )?service locations\b'
+    required_fields: []
+    steps:
+      - action: On the Actions toolbar, select New.
+        expected: A new site form should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The site should be saved.
+        fixed: true
+      - action: Under Common, select Resources.
+        expected: The Resources area should be displayed.
+        fixed: true
+      - action: Select Add Resources.
+        expected: The Look Up Records dialog box should be displayed.
+        fixed: true
+      - action: In the Look For drop-down list, select facilities/equipment or users.
+        expected: The matching records should be listed.
+        fixed: true
+      - action: From the list of records, double-click a resource.
+        expected: The resource should be selected in the list.
+        fixed: true
+      - action: Select Add.
+        expected: The selected resource should be added.
+        fixed: true
+      - action: Select Save and Close.
+        expected: The site form should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-sites-manage-service-locations
+        title: Use sites to manage your service locations (Customer Service app)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to fill in your information and use the tooltips, and it names no site fields.
+      - Learn says you can add facilities/equipment or users from the Look For drop-down list.
+      - Learn does not describe the screen after Add.
+      - Learn recommends the newer organizational-unit experience, and this recipe follows the steps on this page.
+      - Learn names the System Administrator and System Customizer roles.
+      - Settings and Business Management are the opening path and are not steps in this recipe.
+      - Creating a site in Customer Service Hub is a different page and a different recipe.
+
+  - id: OOB-LOCATION-RESOURCE-001
+    title: Add resources to a service location
+    entity: site
+    app: Customer Service app
+    preconditions:
+      - The site record is open in the Customer Service app.
+    triggers:
+      - '(?i)^\s*add resources to (a |the )?(service )?(site|location)\b'
+    required_fields: []
+    steps:
+      - action: Under Common, select Resources.
+        expected: The Resources area should be displayed.
+        fixed: true
+      - action: Select Add Resources.
+        expected: The Look Up Records dialog box should be displayed.
+        fixed: true
+      - action: In the Look For drop-down list, select facilities/equipment or users.
+        expected: The matching records should be listed.
+        fixed: true
+      - action: From the list of records, double-click a resource.
+        expected: The resource should be selected in the list.
+        fixed: true
+      - action: Select Add.
+        expected: The selected resource should be added.
+        fixed: true
+      - action: Select Save and Close.
+        expected: The site form should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-sites-manage-service-locations
+        title: Use sites to manage your service locations (Customer Service app)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not name the resource rows in the Look Up Records dialog box.
+      - This recipe starts from an open site so it does not create another site.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/schedule-service-activity-cs-app
+    reason: The page describes the service activity form, a selection-rule error, and links to other articles, and it prints no click-by-click sequence.

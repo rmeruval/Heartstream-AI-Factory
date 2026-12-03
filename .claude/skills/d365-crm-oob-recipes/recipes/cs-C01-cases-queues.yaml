@@ -1,0 +1,1096 @@
+area: cs-cases-queues
+recipes:
+  - id: OOB-DIAG-CASE-001
+    title: Open routing diagnostics for a case
+    entity: case
+    app: Copilot Service workspace
+    preconditions:
+      - The case details page is open in Copilot Service workspace.
+    triggers:
+      - '(?i)^\s*view routing diagnostics for (a |the )?case\b'
+    required_fields: []
+    steps:
+      - action: Select Related.
+        expected: The related menu should be displayed.
+        fixed: true
+      - action: Select Routing diagnostics.
+        expected: The diagnostics information should be displayed on the Routing diagnostics tab.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/supervisor-access-diagnostics
+        title: Access diagnostics for unified routing
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the diagnostics feature is deprecated.
+      - Learn says the CSR Manager role is required for record diagnostics.
+
+  - id: OOB-DIAG-CONV-001
+    title: Open routing diagnostics for a conversation
+    entity: record
+    app: Omnichannel for Customer Service
+    preconditions:
+      - The Omnichannel for Customer Service app is open.
+    triggers:
+      - '(?i)^\s*view routing diagnostics for (a |the )?conversation\b'
+    required_fields: []
+    steps:
+      - action: Select the plus icon.
+        expected: The list of pages to open should be displayed.
+        fixed: true
+      - action: Select Routing diagnostics.
+        expected: The Routing diagnostics page should be displayed.
+        fixed: true
+      - action: Select the item whose report you want.
+        expected: The diagnostics report for that item should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/supervisor-access-diagnostics
+        title: Access diagnostics for unified routing
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the diagnostics feature is deprecated.
+      - Learn says the Omnichannel supervisor role is required for conversation diagnostics.
+      - Learn prints plus icon and does not print a text label for it.
+      - This app is Omnichannel for Customer Service, not Customer Service Hub.
+
+  - id: OOB-CASE-APPLYROUTE-001
+    title: Apply a routing rule from the case grid
+    entity: case
+    app: Customer Service Hub
+    preconditions:
+      - The case grid is open.
+    triggers:
+      - '(?i)^\s*apply (a |the )?routing rule( to (a |the )?case)?\b'
+    required_fields: []
+    steps:
+      - action: Select the record you want to route.
+        expected: The record should be selected on the grid.
+        fixed: true
+      - action: On the toolbar, select Apply Routing Rule.
+        expected: The Route Case dialog box should appear.
+        fixed: true
+      - action: In the Route Case dialog, select Route.
+        expected: The record should be routed using the record routing configuration.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/routing-trigger
+        title: Route records manually using unified routing
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customer-service-hub-user-guide-case-queues-and-routing
+        title: Manage case queues and route cases
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Apply Routing Rule does not display on the Activities home page grid.
+      - The case list page also names Apply Routing Rule on the command bar for a selected case.
+
+  - id: OOB-CASE-SAVEROUTE-001
+    title: Save and route a case from the form
+    entity: case
+    app: Customer Service Hub
+    preconditions:
+      - An active case is open on its form.
+    triggers:
+      - '(?i)^\s*save (and|&) route (a |the )?case\b'
+    required_fields: []
+    steps:
+      - action: On the form command bar, select Save & Route.
+        expected: The Route Case dialog should appear.
+        fixed: true
+      - action: In the Route Case dialog, select Route.
+        expected: The case should be routed using the active routing rule set.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/routing-trigger
+        title: Route records manually using unified routing
+        retrieved: 2026-12-03
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customer-service-hub-user-guide-case-queues-and-routing
+        title: Manage case queues and route cases
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Save & Route is available for active cases only.
+      - When unified routing is enabled and Consume capacity on supervisor case assignment is disabled, Learn says to use Save & Route rather than Assign.
+
+  - id: OOB-CASE-AVAILABLE-001
+    title: Open the Cases Available to Work On view
+    entity: case
+    app: Customer Service Hub
+    preconditions:
+      - The Customer Service Representative Dashboard page is open.
+    triggers:
+      - '(?i)^\s*open cases available to work on\b'
+    required_fields: []
+    steps:
+      - action: Select the Cases Available to Work On view.
+        expected: The system view of cases available to work on should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/routing-trigger
+        title: Route records manually using unified routing
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says this view is required to pick cases when unified routing is enabled.
+
+  - id: OOB-QUEUE-PICK-001
+    title: Pick a queue item
+    entity: queue
+    app: Customer Service Hub
+    preconditions:
+      - The Queues page is open in Copilot Service workspace or Customer Service Hub.
+    triggers:
+      - '(?i)^\s*pick (a |an |the )?(queue )?(item|case)\b'
+    required_fields: []
+    steps:
+      - action: Select a view in the view list.
+        expected: The items for that view should be displayed.
+        fixed: true
+      - action: In the queue list, select All Queues, All Public Queues, or Queues I'm a member of.
+        expected: The list should filter to the chosen queues.
+        fixed: true
+      - action: Select the checkbox next to the item.
+        expected: The item should be selected.
+        fixed: true
+      - action: Select Pick from the command menu.
+        expected: The Pick dialog should appear.
+        fixed: true
+      - action: Select a value in the Also remove the items from the Queue dropdown.
+        expected: The dropdown value should be accepted.
+        fixed: true
+      - action: In the Pick dialog, select Pick.
+        expected: The item should be assigned to you.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/work-with-queues
+        title: Use queues to organize, prioritize, and monitor work
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the views All Items in Selected Queues, Cases Available to Work On, Cases I'm Working On, Items available to work on, and Items I am working on.
+      - Learn says choosing Yes in Also remove the item(s) from the Queue removes the item from the queue. The step omits the parentheses in item(s).
+      - Learn says that dropdown cannot be set for an advanced queue.
+      - Learn says a manual pick does not evaluate schedule, assignment rules, skills, presence, or capacity.
+      - To set another user, Learn says to select the lookup for the Worked By field on Queue Item details.
+
+  - id: OOB-QUEUE-RELEASE-001
+    title: Release a queue item
+    entity: queue
+    app: Customer Service Hub
+    preconditions:
+      - A queue view of items you are working on is open.
+    triggers:
+      - '(?i)^\s*release (a |an |the )?(queue )?(item|case)\b'
+    required_fields: []
+    steps:
+      - action: Select the case or item to release.
+        expected: The item should be selected.
+        fixed: true
+      - action: On the command bar, select Release.
+        expected: Your name should be removed from Worked By and the item should be assigned to the queue owner.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/work-with-queues
+        title: Use queues to organize, prioritize, and monitor work
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to start from a view that shows the items or cases you are working on.
+
+  - id: OOB-QUEUE-ROUTE-001
+    title: Route a queue item to a queue, user, or team
+    entity: queue
+    app: Customer Service Hub
+    preconditions:
+      - A queue list is open.
+    triggers:
+      - '(?i)^\s*route (a |an |the )?(queue )?(item|case) to (a |an |the )?(other )?queue\b'
+      - '(?i)^\s*route (a |an |the )?queue item to (a |an )?(user|team)\b'
+    required_fields: []
+    steps:
+      - action: Select the case to move.
+        expected: The case should be selected.
+        fixed: true
+      - action: On the command bar, select Route.
+        expected: The route choices should be displayed.
+        fixed: true
+      - action: Select Route or User/Team.
+        expected: Route should offer a queue, and User/Team should offer a user or team.
+        fixed: true
+      - action: Select the queue, user, or team.
+        expected: The chosen destination should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/work-with-queues
+        title: Use queues to organize, prioritize, and monitor work
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn also offers removing the item from the queue and does not print that control's label in this section.
+      - Learn says Worked By is set to the user or team you assign.
+
+  - id: OOB-QUEUE-REMOVE-001
+    title: Remove a record from a queue
+    entity: queue
+    app: Customer Service Hub
+    preconditions:
+      - A queue view is open.
+    triggers:
+      - '(?i)^\s*remove (a |an |the )?(item|case|activity|record) from (a |the )?queue\b'
+    required_fields: []
+    steps:
+      - action: Select the activity or case.
+        expected: The record should be selected.
+        fixed: true
+      - action: On the command bar, select Remove.
+        expected: The record should be removed from the queue.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/work-with-queues
+        title: Use queues to organize, prioritize, and monitor work
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to start from a view that shows the items you want to remove.
+
+  - id: OOB-ACT-ASSIGN-001
+    title: Assign an activity to a user or team
+    entity: activity
+    app: Customer Service Hub
+    preconditions:
+      - The Activities list is open.
+    triggers:
+      - '(?i)^\s*assign (a |an |the )?activity to (a |an )?(user|team)\b'
+    required_fields: []
+    steps:
+      - action: Select the activity.
+        expected: The activity should be selected.
+        fixed: true
+      - action: On the command bar, select Assign.
+        expected: The assign dialog should be displayed.
+        fixed: true
+      - action: In the Assign To field, select User or team.
+        expected: The user or team choice should be accepted.
+        fixed: true
+      - action: Select the user or team.
+        expected: The selected user or team should be shown.
+        fixed: true
+      - action: Select Assign.
+        expected: The activity should be assigned to that user or team.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/work-with-queues
+        title: Use queues to organize, prioritize, and monitor work
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - If the user or team is not listed, Learn says to select Lookup, then Look Up More Records, then Look for, and to type in the Search box.
+      - Assigning a lead, opportunity, account, or contact is OOB-REC-ASSIGN-001 and is a different record type.
+
+  - id: OOB-ACT-ADDQUEUE-001
+    title: Add an activity to a queue
+    entity: activity
+    app: Customer Service Hub
+    preconditions:
+      - The Activities list is open.
+    triggers:
+      - '(?i)^\s*add (a |an |the )?activity to (a |the )?queue\b'
+    required_fields: []
+    steps:
+      - action: Select the activity.
+        expected: The activity should be selected.
+        fixed: true
+      - action: Select Add to Queue.
+        expected: The Queue field should display the queues the activity can be added to.
+        fixed: true
+      - action: Select the queue.
+        expected: The queue should be selected.
+        fixed: true
+      - action: Select Add.
+        expected: The activity should be added to that queue.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/work-with-queues
+        title: Use queues to organize, prioritize, and monitor work
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also says to select Search, then Advanced lookup, then the Business Queues dropdown to change the queue view.
+      - Learn names views such as Business Queues, All Queues, Private Queues Lookup View, Entity Queues, My Active Queues, and Omnichannel queues.
+
+  - id: OOB-CASE-ADDQUEUE-001
+    title: Add a case to a queue
+    entity: case
+    app: Customer Service Hub
+    preconditions:
+      - The Cases list is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?case to (a |the )?queue\b'
+    required_fields: []
+    steps:
+      - action: Select the case to add to a queue.
+        expected: The case should be selected.
+        fixed: true
+      - action: On the command bar, select Add to Queue.
+        expected: The Queue field should be displayed.
+        fixed: true
+      - action: In the Queue field, select the queue.
+        expected: The queue lookup should show only queues configured for the case entity.
+        fixed: true
+      - action: Select Add.
+        expected: The case should be added to that queue.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customer-service-hub-user-guide-case-queues-and-routing
+        title: Manage case queues and route cases
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says voice and messaging queues are not shown because a case cannot be added to them.
+      - If the case is already in a queue, Learn says the Queue field shows that queue by default.
+      - The page repeats the queue selection and Add. This recipe uses that pair once.
+
+  - id: OOB-SKILL-ADD-001
+    title: Add a skill on a case or conversation
+    entity: case
+    app: Customer Service Hub
+    preconditions:
+      - A case or conversation record is open and the skill control is on the form.
+    triggers:
+      - '(?i)^\s*add (a |an )?skill to (a |the )?(case|conversation)\b'
+    required_fields: []
+    steps:
+      - action: Select the Add skill field.
+        expected: The skill suggestion list should be ready.
+        fixed: true
+      - action: Enter {fields} in the Add skill field using Test Data.
+        expected: A dropdown of matching skill names should be displayed.
+        fixed: false
+        fields_from: story
+      - action: Select the skill from the suggestion list.
+        expected: The skill should be added to the work item.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/manage-skills
+        title: Manage skills
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says an administrator must add the skill control to the form and enable it.
+      - Learn says skills may come from manual classification rules or from a machine-learning model that shows a percentage.
+      - This applies to Dynamics 365 Customer Service and to Dynamics 365 Contact Center standalone.
+
+  - id: OOB-SKILL-REMOVE-001
+    title: Remove a skill from a case or conversation
+    entity: case
+    app: Customer Service Hub
+    preconditions:
+      - A case or conversation record is open and a skill is shown on the skill control.
+    triggers:
+      - '(?i)^\s*remove (a |an )?skill from (a |the )?(case|conversation)\b'
+    required_fields: []
+    steps:
+      - action: Select X next to the skill.
+        expected: The skill should be removed from the work item.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/manage-skills
+        title: Manage skills
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints X and does not print a text label such as Remove.
+
+  - id: OOB-CASE-CLASSIC-001
+    title: Open the classic case view from the case canvas
+    entity: case
+    app: Copilot Service workspace
+    preconditions:
+      - A case is open on the case canvas.
+    triggers:
+      - '(?i)^\s*open (the )?classic case view\b'
+    required_fields: []
+    steps:
+      - action: On the command bar, select Open classic view.
+        expected: The classic case form should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-case-canvas
+        title: Use the canvas experience for cases (preview)
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - This is a preview feature.
+      - An administrator must enable the case canvas in Copilot Service admin center.
+      - Assign on the canvas command bar is the reassign path in OOB-CASE-REASSIGN-001.
+      - Resolve case on the canvas command bar is OOB-CASE-RESOLVE-001.
+
+  - id: OOB-CASE-CANVASVIEW-001
+    title: Open the case canvas from the classic form
+    entity: case
+    app: Copilot Service workspace
+    preconditions:
+      - A case is open on the classic case form.
+    triggers:
+      - '(?i)^\s*open (the )?case canvas view\b'
+    required_fields: []
+    steps:
+      - action: On the classic form, select Open canvas view.
+        expected: The case canvas should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-case-canvas
+        title: Use the canvas experience for cases (preview)
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the two experiences do not necessarily expose the same actions.
+
+  - id: OOB-CASE-DRAFTMAIL-001
+    title: Draft an email from the case canvas
+    entity: case
+    app: Copilot Service workspace
+    preconditions:
+      - A case is open on the case canvas.
+    triggers:
+      - '(?i)^\s*draft (an |the )?email from (the )?case canvas\b'
+    required_fields: []
+    steps:
+      - action: On the response card, select Draft email.
+        expected: An email response should start.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-case-canvas
+        title: Use the canvas experience for cases (preview)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn points the rest of the email path to the compose article and does not print the next control on this page.
+      - Drafting from the email canvas is OOB-EMAILCANVAS-COPILOT-001.
+
+  - id: OOB-CASE-TIMELINEFILT-001
+    title: Filter the case canvas timeline
+    entity: case
+    app: Copilot Service workspace
+    preconditions:
+      - A case is open on the case canvas.
+    triggers:
+      - '(?i)^\s*filter (the )?case canvas timeline\b'
+    required_fields: []
+    steps:
+      - action: Select All, Emails, Appointments, Notes, or Other.
+        expected: The timeline should show only the chosen category.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-case-canvas
+        title: Use the canvas experience for cases (preview)
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn places these filters in What's happened before, with Log activity.
+      - Copy, refresh, and thumbs controls on the summary card are described on the Copilot case summary page, which is not this page.
+
+  - id: OOB-EMAILCANVAS-CLASSIC-001
+    title: Switch between the email canvas and the classic email form
+    entity: email
+    app: Copilot Service workspace
+    preconditions:
+      - An email is open in Copilot Service workspace.
+    triggers:
+      - '(?i)^\s*open (the )?classic email view\b'
+      - '(?i)^\s*open (the )?email canvas view\b'
+    required_fields: []
+    steps:
+      - action: On the command bar, select Open classic view or Open canvas view.
+        expected: Open classic view should show the classic email form, and Open canvas view should show the email canvas.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-modern-email
+        title: Use the canvas experience in email (preview)
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - This is a preview feature.
+      - Learn says the canvas opens when an administrator has enabled it.
+      - Insert template, Insert signature, Sensitivity, and More email actions are named on this page and their fuller steps are on later articles.
+
+  - id: OOB-EMAILCANVAS-REPLY-001
+    title: Reply from the email canvas
+    entity: email
+    app: Copilot Service workspace
+    preconditions:
+      - An email is open on the email canvas.
+    triggers:
+      - '(?i)^\s*reply to (the )?email on (the )?email canvas\b'
+    required_fields: []
+    steps:
+      - action: On the current message, select Reply or More response options.
+        expected: The reply, reply-all, or forward choice should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-modern-email
+        title: Use the canvas experience in email (preview)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says More response options is where reply to all and forward are found, and it points the rest of the steps to another article.
+
+  - id: OOB-EMAILCANVAS-SEND-001
+    title: Send from the email canvas
+    entity: email
+    app: Copilot Service workspace
+    preconditions:
+      - A response is open in the email canvas compose area.
+    triggers:
+      - '(?i)^\s*send (the )?email from (the )?email canvas\b'
+    required_fields: []
+    steps:
+      - action: In the compose command bar, select Send.
+        expected: Pending Send should confirm submission.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-modern-email
+        title: Use the canvas experience in email (preview)
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Pending Send confirms submission, not delivery.
+
+  - id: OOB-EMAILCANVAS-DISCARD-001
+    title: Discard an email canvas draft
+    entity: email
+    app: Copilot Service workspace
+    preconditions:
+      - A draft response is open on the email canvas.
+    triggers:
+      - '(?i)^\s*discard (the )?email draft\b'
+    required_fields: []
+    steps:
+      - action: In the compose command bar, select Discard draft.
+        expected: The response should be discarded and the parent email should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-modern-email
+        title: Use the canvas experience in email (preview)
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says discarding a response returns you to its parent email.
+
+  - id: OOB-EMAILCANVAS-COPILOT-001
+    title: Draft an email with Copilot on the email canvas
+    entity: email
+    app: Copilot Service workspace
+    preconditions:
+      - The message body is open on the email canvas.
+    triggers:
+      - '(?i)^\s*draft (an |the )?email with copilot\b'
+    required_fields: []
+    steps:
+      - action: In the message body, select Draft with Copilot.
+        expected: A recommended draft should be displayed as a preview.
+        fixed: true
+      - action: Select Keep it.
+        expected: The recommended draft should be kept in the message body.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-modern-email
+        title: Use the canvas experience in email (preview)
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says a recommended template stays a preview until Keep it is selected.
+      - An administrator must enable email drafting to use Copilot.
+
+  - id: OOB-EMAILCANVAS-ATTACH-001
+    title: Attach a file on the email canvas
+    entity: email
+    app: Copilot Service workspace
+    preconditions:
+      - The compose area is open on the email canvas.
+    triggers:
+      - '(?i)^\s*attach (a |the )?file on (the )?email canvas\b'
+    required_fields: []
+    steps:
+      - action: Select Attach file.
+        expected: The file choice should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-modern-email
+        title: Use the canvas experience in email (preview)
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn also says files can be dragged into the compose area.
+      - Learn says images and PDFs on the current email can be previewed, and files on earlier messages are downloaded.
+      - The fuller attach steps are on the attach-a-file article.
+
+  - id: OOB-CASE-CREATE-001
+    title: Create a case
+    entity: case
+    app: Copilot Service workspace
+    preconditions:
+      - The Customer Service Representative Dashboard or the Cases list is open.
+    triggers:
+      - '(?i)^\s*create (a |an |the )?(new )?case\b'
+    required_fields: []
+    steps:
+      - action: On the command bar, select New Case.
+        expected: A case form should open in a vertical flyout.
+        fixed: true
+      - action: Enter {fields} in the Case Title field using Test Data.
+        expected: The title should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Subject field, select a subject.
+        expected: The subject should be accepted.
+        fixed: true
+      - action: Select the Customer lookup button.
+        expected: Customer records, accounts, and contacts should be listed.
+        fixed: true
+      - action: Select an existing customer.
+        expected: The contact card and recent cases should be displayed.
+        fixed: true
+      - action: In the Origin field, select the channel.
+        expected: The origin should be accepted.
+        fixed: true
+      - action: In the Product field, select the product.
+        expected: The product should be accepted.
+        fixed: true
+      - action: Select the Entitlements lookup button.
+        expected: The active entitlements for the customer should be listed.
+        fixed: true
+      - action: Select an active entitlement.
+        expected: The entitlement should be applied to the case.
+        fixed: true
+      - action: Enter {fields} in the Description field using Test Data.
+        expected: The description should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Timeline and the Business Process flow bar should appear.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customer-service-hub-user-guide-create-a-case
+        title: Create a case in Customer Service
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also allows a quick create from an unlabeled control in the nav bar, then Case. That control's label is not printed.
+      - Learn says Customer Service Manager or Customer Service Representative role, or equivalent, is required.
+      - Learn says a product family, a draft product, or a draft product bundle cannot be selected.
+      - Changing Customer clears Entitlements.
+      - Learn names the Details, Case Relationships, SLA, and Related tabs and does not print a single control that opens all of them.
+      - After save, Learn also names Save and Route and Create Child Case, which are separate recipes.
+      - In Customer Service Hub the path is Service, then Cases, instead of the representative dashboard.
+
+  - id: OOB-CASE-LISTVIEW-001
+    title: Switch the cases list among chart, dashboard, and views
+    entity: case
+    app: Copilot Service workspace
+    preconditions:
+      - The Cases list is open.
+    triggers:
+      - '(?i)^\s*(show|open) (the )?case (chart|dashboard|views)\b'
+    required_fields: []
+    steps:
+      - action: On the command bar, select Show Chart, Open Dashboards, or Open Views.
+        expected: Show Chart should show the chart, Open Dashboards should open the entity dashboard, and Open Views should return to the views.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customer-service-hub-user-guide-create-a-case
+        title: Create a case in Customer Service
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the current view control switches among case views. It does not print the view names here.
+
+  - id: OOB-CASE-NODECREMENT-001
+    title: Do not decrement entitlement terms on a case
+    entity: case
+    app: Copilot Service workspace
+    preconditions:
+      - A case is open on its form.
+    triggers:
+      - '(?i)^\s*do not decrement entitlement terms\b'
+    required_fields: []
+    steps:
+      - action: On the command bar, select Do not decrement entitlement terms.
+        expected: The entitlement terms should not be decremented for this case.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customer-service-hub-user-guide-create-a-case
+        title: Create a case in Customer Service
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says entitlement terms are otherwise decremented when a case is created with an entitlement or when the case is resolved.
+      - Learn does not describe a second screen after this command.
+
+  - id: OOB-CASE-CHILD-001
+    title: Create a child case
+    entity: case
+    app: Copilot Service workspace
+    preconditions:
+      - A case is open on its form.
+    triggers:
+      - '(?i)^\s*create (a |the )?child case\b'
+    required_fields: []
+    steps:
+      - action: On the command bar, select Create Child Case.
+        expected: A child case form should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customer-service-hub-user-guide-create-a-case
+        title: Create a case in Customer Service
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn also says an existing child case can be added from the Child Cases list on the Case Relationships tab, and it does not print that command's label.
+      - Learn does not print the fields on the child case form. They follow the create-case form.
+
+  - id: OOB-CASE-ADDATTACH-001
+    title: Add an attachment on the enhanced case form
+    entity: case
+    app: Copilot Service workspace
+    preconditions:
+      - The enhanced quick case form or the enhanced full case form is open.
+    triggers:
+      - '(?i)^\s*add (an |the )?attachment to (a |the )?case\b'
+    required_fields: []
+    steps:
+      - action: Select Add Attachment.
+        expected: The upload should allow multiple attachments at once.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/enh-casemgmt-csw
+        title: Enhanced case management in multisession apps
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the enhanced form is used only when an administrator enables it. Otherwise the default Quick Create Case form or the Case for Multisession experience form opens.
+      - On a saved enhanced case, Learn also names a grid and tile dropdown, search, sort, filter, preview for PDF and image files, and download or delete. It does not print those command labels except by naming the actions.
+      - Learn says only attachments whose Source is Direct Upload can be deleted.
+
+  - id: OOB-CASE-SAVERESOLVE-001
+    title: Save and resolve a case from the enhanced full case form
+    entity: case
+    app: Copilot Service workspace
+    preconditions:
+      - The enhanced full case form is open.
+    triggers:
+      - '(?i)^\s*save and resolve (a |the )?case\b'
+    required_fields: []
+    steps:
+      - action: At the top of the form, select Save and Resolve.
+        expected: The case resolution process should start.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/enh-casemgmt-csw
+        title: Enhanced case management in multisession apps
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the resolution dialog on this page. The dialog labels are on the resolve-case page.
+      - Resolving from the command with Resolve case is OOB-CASE-RESOLVE-001.
+
+  - id: OOB-CASE-TIME-001
+    title: Show only your time on a case
+    entity: case
+    app: Copilot Service workspace
+    preconditions:
+      - A case is open and the case handling time widget is displayed.
+    triggers:
+      - '(?i)^\s*show my time on (a |the )?case\b'
+    required_fields: []
+    steps:
+      - action: Turn on the My time toggle.
+        expected: The timer should show your active time.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/case-handling-time
+        title: Track your time on cases
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the My time toggle appears only when an administrator enables it in Power Apps.
+      - Learn says automatic tracking runs while the case is in focus and stops in the situations listed on the page, including a locked screen and a switch to another case.
+      - The default refresh interval Learn states is 10 minutes.
+
+  - id: OOB-CASE-TIMEREFRESH-001
+    title: Refresh the case handling time
+    entity: case
+    app: Copilot Service workspace
+    preconditions:
+      - A case is open and the case handling time widget is displayed.
+    triggers:
+      - '(?i)^\s*refresh (the )?case handling time\b'
+    required_fields: []
+    steps:
+      - action: On the case handling time widget, select Refresh.
+        expected: Total Time, Automatic Time, and Manual Time should update.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/case-handling-time
+        title: Track your time on cases
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - In Copilot Service workspace, Learn says History records are not updated by this Refresh.
+      - In Customer Service Hub, Learn says this Refresh also updates History.
+
+  - id: OOB-CASE-TIMELOG-001
+    title: Log time manually on a case
+    entity: case
+    app: Copilot Service workspace
+    preconditions:
+      - A case is open and the case handling time widget is displayed.
+    triggers:
+      - '(?i)^\s*log time on (a |the )?case\b'
+    required_fields: []
+    steps:
+      - action: Select the Add icon on the time logs.
+        expected: The manual time entry should be displayed.
+        fixed: true
+      - action: Enter {fields} for the time log using Test Data.
+        expected: The manual time should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/case-handling-time
+        title: Track your time on cases
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints Add icon and does not print a text label or the time-entry fields.
+      - Learn says this control appears only when the administrator's configuration allows manual time on the case.
+
+  - id: OOB-CASE-RESOLVE-001
+    title: Resolve a case
+    entity: case
+    app: Customer Service Hub
+    preconditions:
+      - An active case is open.
+    triggers:
+      - '(?i)^\s*resolve (a |the )?case\b'
+    required_fields: []
+    steps:
+      - action: On the command bar, select Resolve case.
+        expected: The Resolve Case dialog should be displayed.
+        fixed: true
+      - action: Enter {fields} for Resolution Type and Resolution using Test Data.
+        expected: The resolution values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Resolve.
+        expected: The case status should become Resolved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customer-service-hub-user-guide-resolve-cancel-reassign-a-case
+        title: Resolve, Cancel, and Reassign Cases in Customer Service Hub
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Case Status field cannot be set to Resolved directly.
+      - The default dialog shows Resolution Type and Resolution. The legacy dialog also shows Duration, Billable Time, and Total Time.
+      - If case handling time is enabled, Learn says Total Time comes from the time tracker rather than the incident resolution table.
+      - Open activities show a count link and Confirm. Confirm is OOB-CASE-RESOLVECONFIRM-001.
+      - Learn says a parent and child case close independently by default, and an administrator can change that.
+      - Learn says resolve is not available in the business process flow unless that flow is customized.
+
+  - id: OOB-CASE-RESOLVECONFIRM-001
+    title: Confirm cancellation of open activities while resolving a case
+    entity: case
+    app: Customer Service Hub
+    preconditions:
+      - The open-activities warning is displayed while resolving a case.
+    triggers:
+      - '(?i)^\s*confirm cancellation of open activities on (a |the )?case\b'
+    required_fields: []
+    steps:
+      - action: On the open-activities warning, select Confirm.
+        expected: The open activities should be canceled as the case is resolved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customer-service-hub-user-guide-resolve-cancel-reassign-a-case
+        title: Resolve, Cancel, and Reassign Cases in Customer Service Hub
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also shows a link with the number of open activities and does not print that link's label beyond the number.
+
+  - id: OOB-CASE-CANCEL-001
+    title: Cancel a case
+    entity: case
+    app: Customer Service Hub
+    preconditions:
+      - An active case is open and its activities are closed.
+    triggers:
+      - '(?i)^\s*cancel (a |the )?case\b'
+    required_fields: []
+    steps:
+      - action: On the command bar, select Cancel Case.
+        expected: The Confirm Cancellation dialog box should be displayed.
+        fixed: true
+      - action: Select Canceled or Merged.
+        expected: The chosen case status should be shown.
+        fixed: true
+      - action: Select Confirm.
+        expected: The case should be canceled with the status you selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customer-service-hub-user-guide-resolve-cancel-reassign-a-case
+        title: Resolve, Cancel, and Reassign Cases in Customer Service Hub
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says all case activities must be closed before a case can be canceled.
+      - Learn says Canceled means the case is no longer assigned to you, and Merged means activities move to the case it was merged with.
+      - Merging from the case list is OOB-CASE-MERGE-001.
+
+  - id: OOB-CASE-REASSIGN-001
+    title: Reassign a case to a user or team
+    entity: case
+    app: Customer Service Hub
+    preconditions:
+      - The Cases list is open.
+    triggers:
+      - '(?i)^\s*(re)?assign (a |the )?case( to (a |an )?(user|team))?\b'
+    required_fields: []
+    steps:
+      - action: Select the case to reassign.
+        expected: The case should be selected.
+        fixed: true
+      - action: On the command bar, select Assign.
+        expected: The Assign to Team or User dialog box should be displayed.
+        fixed: true
+      - action: In the Assign To field, select User or Team.
+        expected: The User or team field should be ready.
+        fixed: true
+      - action: In the User or team field, select the user or team.
+        expected: The selected user or team should be shown.
+        fixed: true
+      - action: Select Assign.
+        expected: The case should be assigned to that user or team.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customer-service-hub-user-guide-resolve-cancel-reassign-a-case
+        title: Resolve, Cancel, and Reassign Cases in Customer Service Hub
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - When unified routing and Consume capacity on supervisor case assignment are enabled, Learn says Assign updates the owner, WorkedBy, capacity, and presence.
+      - When that capacity setting is disabled, Learn says to use Save & Route instead of Assign. That path is OOB-CASE-SAVEROUTE-001.
+      - Assigning a record other than a case is OOB-REC-ASSIGN-001.
+
+  - id: OOB-CASE-MERGE-001
+    title: Merge cases from the case list
+    entity: case
+    app: Customer Service Hub
+    preconditions:
+      - The Cases list or the My Active Cases view is open.
+    triggers:
+      - '(?i)^\s*merge (the )?cases\b'
+    required_fields: []
+    steps:
+      - action: Select at least two active cases.
+        expected: The cases should be selected.
+        fixed: true
+      - action: On the command bar, select Merge Cases.
+        expected: The Merge Cases dialog should be displayed.
+        fixed: true
+      - action: Select the case the other cases will be merged into.
+        expected: That case should be selected as the merge target.
+        fixed: true
+      - action: Select Merge.
+        expected: The other cases should be merged into the selected case.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customer-service-hub-user-guide-merge-cases
+        title: Merge cases
+        retrieved: 2026-12-03
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says a merged case is canceled with status merged, and its activities, emails, and attachments move to the target case.
+      - Learn says the default limit is 10 cases at a time.
+      - Child cases of a merged case become children of the target. Two child cases can be merged only when they share a parent.
+      - The merged case is listed in Merged Cases on the Case Relationships tab.
+      - Learn says the Merge Cases dialog uses the Merge Incident view of Advanced Find, which cannot be customized.
+
+  - id: OOB-CASE-MERGEDASH-001
+    title: Merge cases from a dashboard stream
+    entity: case
+    app: Customer Service Hub
+    preconditions:
+      - A Customer Service Hub dashboard is open.
+    triggers:
+      - '(?i)^\s*merge cases from (a |the )?dashboard\b'
+    required_fields: []
+    steps:
+      - action: Select at least two active cases with the Bulk select button.
+        expected: The cases should be selected.
+        fixed: true
+      - action: Select the More Actions button.
+        expected: The more actions menu should be displayed.
+        fixed: true
+      - action: Select Merge Cases.
+        expected: The Merge Cases dialog should be displayed.
+        fixed: true
+      - action: Select the case the other cases will be merged into.
+        expected: That case should be selected as the merge target.
+        fixed: true
+      - action: Select Merge.
+        expected: The other cases should be merged into the selected case.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/customer-service-hub-user-guide-merge-cases
+        title: Merge cases
+        retrieved: 2026-12-03
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints Bulk select button and More Actions button beside images and does not print another text label for those images.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-service/administer/overview-cases
+    reason: The page compares classic case forms with the case canvas and names capabilities, and it prints no click sequence.
