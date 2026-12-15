@@ -14,7 +14,7 @@ function ensure(p) {
   if (!fs.existsSync(gk)) fs.writeFileSync(gk, "");
 }
 
-if (/\/(generate-user-stories-from-transcript|generate-test-cases-from-user-stories|evaluate-user-stories|execute-test-steps-playwright)/.test(prompt)) {
+if (/\/(generate-user-stories-from-transcript|generate-test-cases-from-user-stories|evaluate-user-stories|execute-test-steps-playwright|create-test-data)/.test(prompt)) {
   for (const d of ["artifacts/audit", "artifacts/intake", "docs/intake", "docs/harness"]) {
     ensure(path.join(root, d));
   }
@@ -28,6 +28,9 @@ if (/\/generate-test-cases-from-user-stories/.test(prompt)) {
 }
 if (/\/execute-test-steps-playwright/.test(prompt)) {
   ensure(path.join(root, "artifacts/intake/execution_results"));
+}
+if (/\/create-test-data/.test(prompt)) {
+  ensure(path.join(root, "artifacts/intake/test_data"));
 }
 process.exit(0);
 

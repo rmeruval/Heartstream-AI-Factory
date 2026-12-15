@@ -778,17 +778,53 @@ def pretest_headings(rulebook: dict[str, Any]) -> list[str]:
     return [str(item) for item in raw if str(item).strip()]
 
 
+_TESTER_DATA_LINE = re.compile(
+    r"(?i)^(.+?)\s*=\s*.+?\(tester data, not a story fact\)\s*$"
+)
+
+
+def as_test_data_approach(section: str) -> str:
+    """List a field the tester must supply. Keep a stated value, a synthetic record, and a confirmed length."""
+    kept: list[str] = []
+    fields: list[str] = []
+    for raw in (section or "").splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        match = _TESTER_DATA_LINE.match(line)
+        if match:
+            label = match.group(1).strip()
+            if label and label not in fields:
+                fields.append(label)
+            continue
+        kept.append(line)
+    if fields:
+        kept.append("Unique " + "; ".join(fields) + ".")
+    return "\n".join(kept).strip()
+
+
+def _approach_in_pretest(text: str) -> str:
+    match = re.search(
+        r"(?is)((?:2\)\s*)?test data:\s*)(.*?)(?=\n\s*(?:3\)\s*)?security roles?:|$)",
+        text,
+    )
+    if not match:
+        return text
+    body = as_test_data_approach(match.group(2).strip()) or "Not stated in the source."
+    return text[: match.start(2)] + body + text[match.end(2) :]
+
+
 def ensure_pretest_headings(case: dict[str, Any], rulebook: dict[str, Any]) -> str:
-    """Three numbered parts. Feature enablement the story cites stays in part 1."""
+    """Three numbered parts. Part 2 is the test-data approach, not a dummy value."""
     headings = pretest_headings(rulebook)
     raw = cell_str(case.get("pretest_setup") or case.get("preconditions"))
     if headings and all(heading.lower() in raw.lower() for heading in headings):
-        return raw
+        return _approach_in_pretest(raw)
     absent = cell_str(
         ((rulebook.get("generation") or {}).get("precondition_step_coherence") or {}).get("absent_sentence")
     ) or "Not stated in the source."
     setup = raw
-    test_data = cell_str(case.get("test_data"))
+    test_data = as_test_data_approach(cell_str(case.get("test_data")))
     roles = cell_str(case.get("security_roles"))
     feature = cell_str(case.get("feature_enablement"))
     environment = re.search(r"(?is)environment:\s*(.*?)(?:\n\s*feature enablement|\n\s*test data:|$)", raw)
@@ -796,13 +832,13 @@ def ensure_pretest_headings(case: dict[str, Any], rulebook: dict[str, Any]) -> s
         setup = environment.group(1).strip()
     data_match = re.search(r"(?is)test data:\s*(.*?)(?:\n\s*security roles?:|$)", raw)
     if data_match and not test_data:
-        test_data = data_match.group(1).strip()
+        test_data = as_test_data_approach(data_match.group(1).strip())
     role_match = re.search(r"(?is)security roles?:\s*(.*)$", raw)
     if role_match and not roles:
         roles = role_match.group(1).strip()
     if feature:
         setup = f"{setup} {feature}".strip()
-    return (
+    return _approach_in_pretest(
         f"1) Pretest Setup: {setup or absent}\n"
         f"2) Test Data: {test_data or absent}\n"
         f"3) Security Role: {roles or absent}"

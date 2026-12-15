@@ -19,8 +19,8 @@ test-agent (mode `execute-playwright-steps`)
 
 - Must: read `msd_e2e_excel` only after intake-safety exit 0.
 - Must: use the `ado_import` columns in `docs/intake/msd-test-case-rulebook.yaml` when the sheet has `Work Item Type`, `Title`, and `Step Action`. A case header has `Work Item Type` = `Test Case` and a `Title`, and a blank `Test Step`. `Test Case ID` comes from `Test Case ID:` in `Description`.
-- Must: return Test Case ID, Test Case Title, Business Process, Preconditions, Application from `Application:` in `PreTest Setup / Test Data / Security Role`, and each step's `Test Step`, `Step Action`, and `Step Expected`.
-- Must: the execution handoff contains only integer `Test Step` rows, in `1`, `2`, `3` order, for cases whose `Application:` matches the resolved registry tokens. `Sales` matches `--CRM`. `Finance and Operations` matches `--FNO`.
+- Must: return Test Case ID, Test Case Title, Business Process, Preconditions, Application from `Application:` in `PreTest Setup / Test Data / Security Role`, and each step's `Test Step`, `Step Action`, and `Step Expected`. When that cell has no `Application:` label, `signed in to Sales` is Sales and `signed in to Finance and Operations` is Finance and Operations.
+- Must: the execution handoff contains only integer `Test Step` rows, in `1`, `2`, `3` order, for cases whose application matches the resolved registry tokens. `Sales` matches `--CRM`. `Finance and Operations` matches `--FNO`.
 - Must: leave out a case whose `Description` contains `Execution Status: Blocked - Pending Clarification` and return it as Open DQ.
 - Must NOT: search this sheet for a `TS`, `BS`, or `PS` label. Must NOT: rewrite the source workbook. Must NOT: invent a record, button, view, or expected result. Must NOT: drop an executable Test Case ID. Must NOT: author steps. Must NOT: write `artifacts/intake/execution_results/<date>-playwright-execution-steps.md`.
 
@@ -45,7 +45,7 @@ Case count equals the distinct executable Test Case IDs on the sheet for the sel
 
 ## Ask-backs
 
-Register Open DQ for the parent when a required column is empty on every row, and when a case has no `Application:` value. Do not invent the value.
+Register Open DQ for the parent when a required column is empty on every row, and when a case has no `Application:` value and no signed-in application sentence. Do not invent the value.
 
 ## Loop
 

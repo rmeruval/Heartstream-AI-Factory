@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from msd_test_case_xlsx_layout import (  # noqa: E402
     check_authoring_contract,
+    ensure_pretest_headings,
     format_ac_title,
     join_business_sentences,
     load_rulebook,
@@ -579,7 +580,7 @@ def test_category_label_and_multi_sentence_fail() -> None:
     labeled = (
         "Environment:\nSigned in.\n\n"
         "Feature enablement and dependencies:\nNot stated in the source.\n\n"
-        "Test Data:\nTopic = Workshop opportunity topic (tester data, not a story fact)\n\n"
+        "Test Data:\nTopic = Workshop opportunity topic\n\n"
         "Security Roles:\nNot stated in the source."
     )
     blocked = _cases(rulebook)
@@ -603,7 +604,7 @@ def test_category_label_and_multi_sentence_fail() -> None:
     packed = _cases(rulebook)
     packed[0]["ac_text"] = ["The record is saved."]
     packed[0]["pretest_setup"] = labeled.replace(
-        "Topic = Workshop opportunity topic (tester data, not a story fact)",
+        "Topic = Workshop opportunity topic",
         "Topic = AED Expansion (tester data, not a story fact)",
     )
     packed[0]["steps"] = [
@@ -686,6 +687,52 @@ def test_category_label_and_multi_sentence_fail() -> None:
     mixed_findings, mixed_critical = check_authoring_contract(mixed, rulebook, meta)
     assert mixed_critical > 0
     assert any("mixes navigation with entry" in finding for finding in mixed_findings)
+
+
+def test_pretest_approach_lists_fields_and_keeps_stated_records() -> None:
+    rulebook = load_rulebook(RB_PATH)
+    listed = ensure_pretest_headings(
+        {
+            "pretest_setup": "Sales test user account is available and can sign in to Dynamics 365 Sales.",
+            "test_data": "Topic = HS-TC-1204-OPEN (tester data, not a story fact)",
+            "security_roles": "Sales (exact Dynamics 365 security role name Not Confirmed — see Query Log Q-83027-01).",
+        },
+        rulebook,
+    )
+    assert listed.startswith("1) Pretest Setup:")
+    assert "2) Test Data: Unique Topic." in listed
+    assert "3) Security Role:" in listed
+    assert "tester data, not a story fact" not in listed
+    assert "HS-TC-1204-OPEN" not in listed
+
+    synthetic = ensure_pretest_headings(
+        {
+            "pretest_setup": (
+                "1) Pretest Setup: Sales test user account is available and can sign in.\n"
+                '2) Test Data: Test Account: "QA Test Account – Active" (synthetic, Status = Active).\n'
+                "First Name = QA (tester data, not a story fact)\n"
+                "3) Security Role: Sales (Not Confirmed — Q-83027-01)."
+            )
+        },
+        rulebook,
+    )
+    assert "QA Test Account" in synthetic
+    assert "Unique First Name." in synthetic
+    assert "tester data, not a story fact" not in synthetic
+
+    sized = ensure_pretest_headings(
+        {
+            "pretest_setup": (
+                "1) Pretest Setup: Standard access to the Contact form is available; no additional configuration required.\n"
+                "2) Test Data: First Name / Last Name: 50-character values (confirmed max length). "
+                "Email: valid-format value at 100 characters (confirmed max length).\n"
+                "3) Security Role: Sales (Not Confirmed — Q-83027-01)."
+            )
+        },
+        rulebook,
+    )
+    assert "50-character values (confirmed max length)" in sized
+    assert "100 characters (confirmed max length)" in sized
 
 
 def test_public_workbook_is_only_the_test_cases_sheet() -> None:
@@ -774,6 +821,7 @@ def main() -> int:
         test_title_rejects_story_id_and_template_phrase,
         test_tester_value_in_step_fails,
         test_category_label_and_multi_sentence_fail,
+        test_pretest_approach_lists_fields_and_keeps_stated_records,
         test_public_workbook_is_only_the_test_cases_sheet,
         test_positive_save_without_reopen_fails,
         test_story_83027_branch_plan,

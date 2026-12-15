@@ -24,20 +24,20 @@ Compare a **manual** user-story CSV with an **AI-generated** user-story CSV. The
 This command does not rewrite either CSV and does not author new user stories.
 
 ## Orchestration
-| Phase | Role | Agent / Subagent |
-|-------|------|------------------|
+| Phase | Role | Agent |
+|-------|------|------|
 | 0 Safety | Gate | intake-safety on the transcript and both CSVs |
 | 1 Prepare | Script | `scripts/evaluate_user_stories.py prepare` (packet only; no scores) |
-| 2 Match | Subagent | story-matching-evaluator |
-| 3 Hallucination | Subagent | hallucination-detection-evaluator |
-| 4 Coverage | Subagent | coverage-analysis-evaluator (after match + hallucination) |
-| 5 Correctness | Subagent | business-correctness-evaluator |
-| 6 Acceptance criteria | Subagent | acceptance-criteria-evaluator |
-| 7 Epic / Feature | Subagent | epic-feature-mapping-evaluator |
-| 8 Aggregate | Subagent | kpi-aggregation-evaluator → evaluation JSON |
+| 2 Match | Primary | user-story-evaluation-agent dispatches the specialist on `.claude/agents/user-story-evaluation-agent.md`. |
+| 3 Hallucination | Primary | user-story-evaluation-agent dispatches the next specialist on its agent spec. |
+| 4 Coverage | Primary | user-story-evaluation-agent dispatches the specialist on its agent spec after match and hallucination. |
+| 5 Correctness | Primary | user-story-evaluation-agent dispatches the specialist on its agent spec. |
+| 6 Acceptance criteria | Primary | user-story-evaluation-agent dispatches the specialist on its agent spec. |
+| 7 Epic / Feature | Primary | user-story-evaluation-agent dispatches the specialist on its agent spec. |
+| 8 Aggregate | Primary | user-story-evaluation-agent dispatches the specialist on its agent spec, then writes the evaluation JSON. |
 | 9 Render | Script | `scripts/evaluate_user_stories.py render` → HTML |
 
-Phases 5–7 may run in parallel after Phase 2. Phase 4 waits for Phase 3. Phase 8 waits for 4–7.
+Phases 5–7 may run in parallel after Phase 2. Phase 4 waits for Phase 3. Phase 8 waits for 4–7. The specialist order is on the evaluation agent spec.
 
 ## Use Agents
 | Order | Agent | Spec | When |
@@ -45,7 +45,7 @@ Phases 5–7 may run in parallel after Phase 2. Phase 4 waits for Phase 3. Phase
 | Route | orchestrator-agent | `.claude/agents/orchestrator-agent.md` | Always |
 | 1 | **user-story-evaluation-agent** | `.claude/agents/user-story-evaluation-agent.md` | After intake-safety exit 0 |
 
-Spawn the primary by explicit name. The primary spawns the subagents above. It does not score a metric that belongs to another subagent.
+Spawn the primary by explicit name. The primary dispatches the specialists on its spec. It does not score a metric that belongs to another specialist.
 
 ## Runtime Inputs
 

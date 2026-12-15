@@ -303,6 +303,42 @@ def _consultant_supplements(path: Path) -> list[dict[str, Any]]:
     return supplements
 
 
+def _scoped_design_supplements(
+    design_index: dict[str, Any],
+    *,
+    skip_sdd: bool,
+    skip_fdd: bool,
+) -> tuple[list[dict[str, Any]], list[Path]]:
+    """One supplement per file, limited to the story locators the resolver named."""
+    grouped: dict[tuple[str, str], list[str]] = {}
+    for row in design_index.get("stories") or []:
+        if not isinstance(row, dict):
+            continue
+        locator = str(row.get("source_locator") or "")
+        if not locator:
+            continue
+        pairs = []
+        if not skip_sdd:
+            pairs.append(("SDD", row.get("sdd")))
+        if not skip_fdd:
+            pairs.append(("FDD", row.get("fdd")))
+        for role, raw_path in pairs:
+            if not raw_path:
+                continue
+            grouped.setdefault((role, str(raw_path)), []).append(locator)
+    supplements: list[dict[str, Any]] = []
+    paths: list[Path] = []
+    counters = {"SDD": 0, "FDD": 0}
+    for (role, raw_path), locators in grouped.items():
+        counters[role] += 1
+        path = Path(raw_path)
+        supplement = _supplement_from_text(role, _pad(role, counters[role]), path, _read_text(path))
+        supplement["applies_to_locators"] = locators
+        supplements.append(supplement)
+        paths.append(path)
+    return supplements, paths
+
+
 def build_corpus(
     stories_payload: dict[str, Any],
     *,
@@ -313,6 +349,7 @@ def build_corpus(
     ado_path: Path | None = None,
     attachment_paths: list[Path] | None = None,
     consultant_excel: Path | None = None,
+    design_index: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Copy story fields by value. The returned corpus is not written back to the source."""
     stories: list[dict[str, Any]] = []
@@ -345,6 +382,14 @@ def build_corpus(
         supplements.append(_supplement_from_text("ATT", _pad("ATT", index), path, _read_text(path)))
     if consultant_excel is not None:
         supplements.extend(_consultant_supplements(consultant_excel))
+    design_paths: list[Path] = []
+    if design_index:
+        scoped, design_paths = _scoped_design_supplements(
+            design_index,
+            skip_sdd=sdd_path is not None,
+            skip_fdd=fdd_path is not None,
+        )
+        supplements.extend(scoped)
 
     hashed = [stories_path]
     for candidate in (
@@ -354,6 +399,7 @@ def build_corpus(
         ado_path,
         consultant_excel,
         *(attachment_paths or []),
+        *design_paths,
     ):
         if candidate is not None:
             hashed.append(candidate)
@@ -363,17 +409,22 @@ def build_corpus(
         "stories_path": str(stories_path),
         "stories": stories,
         "supplements": supplements,
+        "design_resolution": design_index or {"stories": [], "findings": []},
         "input_hashes": file_hash_manifest(hashed),
     }
 
 
 def _related_supplements(story: dict[str, Any], supplements: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    locator = str(story.get("source_locator") or "")
     title_tokens = _tokens(str(story.get("title") or "")) | _tokens(str(story.get("description") or ""))
-    if not title_tokens:
-        return []
     related = []
     for supplement in supplements:
-        if title_tokens & _tokens(str(supplement.get("text") or "")):
+        scope = supplement.get("applies_to_locators")
+        if isinstance(scope, list):
+            if locator in scope:
+                related.append(supplement)
+            continue
+        if title_tokens and title_tokens & _tokens(str(supplement.get("text") or "")):
             related.append(supplement)
     return related
 
@@ -904,6 +955,7 @@ def analyze_corpus(corpus: dict[str, Any], prior_gaps: list[dict[str, Any]] | No
                     story_locator=locator,
                 )
             )
+    gaps.extend(_design_document_gaps(corpus))
     for index, item in enumerate(cited, start=1):
         item["id"] = f"US-{_safe_id(str(item.get('source_reference') or 'ITEM'))}-R{index:02d}"
     return {
@@ -912,6 +964,30 @@ def analyze_corpus(corpus: dict[str, Any], prior_gaps: list[dict[str, Any]] | No
         "cited_requirements": cited,
         "analysis_rules": analysis_rules,
     }
+
+
+def _design_document_gaps(corpus: dict[str, Any]) -> list[dict[str, Any]]:
+    resolution = corpus.get("design_resolution") or {}
+    findings = resolution.get("findings") or []
+    gaps: list[dict[str, Any]] = []
+    for finding in findings:
+        if not isinstance(finding, dict):
+            continue
+        blocking = finding.get("blocking") is True
+        gap = _gap(
+            kind=str(finding.get("kind") or "design_document_unmatched"),
+            description=str(finding.get("description") or ""),
+            source="Design document",
+            source_path=str(finding.get("source_path") or ""),
+            source_locator=str(finding.get("story_locator") or ""),
+            evidence_quote=str(finding.get("evidence_quote") or ""),
+            question=str(finding.get("question") or ""),
+            story_locator=str(finding.get("story_locator") or ""),
+        )
+        gap["blocking"] = blocking
+        gap["withholds_workbook"] = blocking
+        gaps.append(gap)
+    return gaps
 
 
 def _assign_gap_ids(gaps: list[dict[str, Any]], prior: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -1196,6 +1272,7 @@ def assert_quotes(corpus: dict[str, Any], gaps: list[dict[str, Any]]) -> list[st
     for story in corpus.get("stories") or []:
         if isinstance(story, dict):
             blobs.extend(str(story.get(field) or "") for field in IMMUTABLE_FIELDS)
+            blobs.append(str(story.get("nearest_feature_title") or ""))
     for supplement in corpus.get("supplements") or []:
         blobs.append(str(supplement.get("text") or ""))
     haystack = "\n".join(blobs)
@@ -1313,6 +1390,7 @@ def prepare(args: argparse.Namespace) -> int:
         ado_path=Path(args.ado) if args.ado else None,
         attachment_paths=[Path(path) for path in args.attachment],
         consultant_excel=Path(args.consultant_excel) if args.consultant_excel else None,
+        design_index=_load_json(Path(args.design_index)) if args.design_index else None,
     )
     after = json.dumps(_stories_of(_load_json(stories_path)), sort_keys=True)
     if before != after:
@@ -1365,6 +1443,7 @@ def main(argv: list[str] | None = None) -> int:
     prep.add_argument("--ado")
     prep.add_argument("--attachment", action="append", default=[])
     prep.add_argument("--consultant-excel")
+    prep.add_argument("--design-index")
     prep.add_argument("--corpus", required=True)
     prep.add_argument("--gaps", required=True)
     prep.add_argument("--clarifications", required=True)

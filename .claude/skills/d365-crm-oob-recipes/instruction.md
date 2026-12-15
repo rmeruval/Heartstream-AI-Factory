@@ -41,11 +41,15 @@ Recipes are **Learn-only**. They are not tenant-verified. A later browser captur
 
 ## 2. Scope
 
-- Apps: **Dynamics 365 Sales** (Sales Hub) and **Dynamics 365 Customer Service**
-  (Customer Service Hub and Copilot Service workspace). Customer Insights is deferred.
+- Apps: **Dynamics 365 Sales** (Sales Hub), **Dynamics 365 Customer Service**
+  (Customer Service Hub and Copilot Service workspace), and **Dynamics 365 Customer Insights - Journeys**.
+  Journeys includes only the Use real-time journeys modules taught by the business-user learning
+  path and the lead-generation module: emails, forms, consent, segments, triggers, journeys,
+  events, lead qualification, personalization, assets, and analytics. Install, set up, administer,
+  develop, and Copilot sections stay out.
 - Pages: only the user-facing pages listed in
-  `<tool>/skills/d365-crm-oob-recipes/manifest.yaml`. It has 500 rows built from Learn's
-  table of contents. Only rows with `include: true` (259) are in scope. The others carry a
+  `<tool>/skills/d365-crm-oob-recipes/manifest.yaml`. It has 644 rows built from Learn's
+  table of contents. Only rows with `include: true` (399) are in scope. The others carry a
   `skip_reason`: FAQ or overview pages, or **out of scope because the entity is not used by
   the workshop's CRM area paths** (`sources/workbooks/Area Paths.xlsx`: Sales and Customer
   Service processes Lead to Opportunity, Opportunity to Order, Quote to Cash, Order to Cash,

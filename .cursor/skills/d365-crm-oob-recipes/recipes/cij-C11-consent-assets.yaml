@@ -1,0 +1,962 @@
+area: cij-consent-assets
+recipes:
+  - id: OOB-CONSENT-UNSUB-001
+    title: Turn on one-click unsubscribe
+    entity: consent
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Feature switches page is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*enable one-click unsubscribe\b'
+      - '(?i)^\s*turn on one-click unsubscribe\b'
+    required_fields: []
+    steps:
+      - action: Set the One-click unsubscribe toggle to On.
+        expected: The One-click unsubscribe toggle should show On.
+        fixed: true
+      - action: Select Save in the upper right of the page.
+        expected: The feature switches page should show the saved setting.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/one-click-unsubscribe
+        title: One-click unsubscribe support for emails
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Settings, Other settings, Feature switches. That path is navigation and is not a step here.
+      - Learn says to upgrade to the December 2023 release or a later version, and that the switch can take up to 30 minutes to take effect.
+
+  - id: OOB-CONSENT-DOISWITCH-001
+    title: Turn on the double opt-in feature switch
+    entity: consent
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Feature switches page is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*enable (the )?double opt-in feature switch\b'
+      - '(?i)^\s*turn on (the )?double opt-in feature switch\b'
+    required_fields: []
+    steps:
+      - action: Set the Double Opt-In toggle to On.
+        expected: The Double Opt-In toggle should show On.
+        fixed: true
+      - action: Select Save in the upper right corner of the page.
+        expected: The feature switches page should show the saved setting.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-double-opt-in
+        title: Double opt-in in real-time journeys
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Settings, Other settings, Feature switches. That path is navigation and is not a step here.
+      - Learn says turning on the feature switch does not turn on double opt-in for every form submission.
+
+  - id: OOB-CONSENT-DOISETUP-001
+    title: Set up double opt-in on a compliance profile
+    entity: consent
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Double Opt-In tab of a compliance profile is open.
+    triggers:
+      - '(?i)^\s*set up double opt-in for (a |the )?compliance profile\b'
+      - '(?i)^\s*enable double opt-in for (a |the )?compliance profile\b'
+    required_fields: []
+    steps:
+      - action: Select the Setup button.
+        expected: The double opt-in setup progress should be displayed.
+        fixed: true
+      - action: Enable the toggle in the General section of the Double Opt-In tab.
+        expected: The toggle should show as turned on.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-double-opt-in
+        title: Double opt-in in real-time journeys
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the text label of the toggle in the General section.
+      - Learn does not name the control that chooses every form submission versus new customers, or the confirmation-page message controls.
+      - Learn says a default brand profile must exist or the confirmation email is not created.
+      - Learn says to review the confirmation email before turning the toggle on. Those edits are the consent-list recipes.
+
+  - id: OOB-CONSENT-DOILIST-001
+    title: Customize the consent list on a double opt-in email
+    entity: consent
+    app: Customer Insights - Journeys
+    preconditions:
+      - The double opt-in confirmation email is open in the email designer.
+    triggers:
+      - '(?i)^\s*customize (the )?consent list on (a |the )?double opt-in email\b'
+      - '(?i)^\s*show (the )?consent list on (a |the )?double opt-in confirmation email\b'
+    required_fields: []
+    steps:
+      - action: Select Personalize.
+        expected: The personalize menu should be displayed.
+        fixed: true
+      - action: Select Lists.
+        expected: The list choices should be displayed.
+        fixed: true
+      - action: Select the existing list.
+        expected: The list settings should be displayed.
+        fixed: true
+      - action: Set Columns to Label.
+        expected: Columns should show Label.
+        fixed: true
+      - action: Set the filter to Status equals Opted In.
+        expected: The filter should show Status equals Opted In.
+        fixed: true
+      - action: Set Order by to Position, Ascending.
+        expected: Order by should show Position, Ascending.
+        fixed: true
+      - action: "Select Save & copy."
+        expected: The list code should be copied.
+        fixed: true
+      - action: Replace the legacy opted-in purpose token in the text element with the list code.
+        expected: The text element should show the list code.
+        fixed: true
+      - action: Save your changes.
+        expected: The confirmation email should show the saved changes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-double-opt-in
+        title: Double opt-in in real-time journeys
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn writes Personalize and Lists as one path. They are two clicks here.
+      - Learn does not print the name of the existing list.
+      - Learn names the legacy token OptedInPurposeTopic inside double braces. The step does not print those braces.
+      - Learn says to select Finish editing only when the email is used in a live journey. That click is a separate recipe.
+      - The marketing email personalization recipe uses the Personalization button, which is a different control.
+
+  - id: OOB-CONSENT-DOIADD-001
+    title: Add a consent submission list to a double opt-in email
+    entity: consent
+    app: Customer Insights - Journeys
+    preconditions:
+      - The double opt-in confirmation email is open in the email designer.
+    triggers:
+      - '(?i)^\s*add (a )?consent list to (a |the )?double opt-in email\b'
+      - '(?i)^\s*insert (a )?consent submission list in (a |the )?double opt-in email\b'
+    required_fields: []
+    steps:
+      - action: Select Personalize.
+        expected: The personalize menu should be displayed.
+        fixed: true
+      - action: Select Lists.
+        expected: The list choices should be displayed.
+        fixed: true
+      - action: Select Add list.
+        expected: The list type choices should be displayed.
+        fixed: true
+      - action: Select Consent.
+        expected: The Consent choices should be displayed.
+        fixed: true
+      - action: Select Consent submission details.
+        expected: The list settings should be displayed.
+        fixed: true
+      - action: Set Columns to Label.
+        expected: Columns should show Label.
+        fixed: true
+      - action: Set the filter to Status equals Opted In.
+        expected: The filter should show Status equals Opted In.
+        fixed: true
+      - action: Set Order by to Position, Ascending.
+        expected: Order by should show Position, Ascending.
+        fixed: true
+      - action: Select Copy code.
+        expected: The list code should be copied.
+        fixed: true
+      - action: Insert the list code into a text element.
+        expected: The text element should show the list code.
+        fixed: true
+      - action: Save your changes.
+        expected: The confirmation email should show the saved changes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-double-opt-in
+        title: Double opt-in in real-time journeys
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn writes Consent and Consent submission details as one path. They are two clicks here.
+      - Learn does not print the control label for inserting the code into a text element.
+      - Learn says to keep the filter at Status equals Opted In when the email says you have subscribed.
+
+  - id: OOB-CONSENT-DOIFINISH-001
+    title: Finish editing a live double opt-in confirmation email
+    entity: consent
+    app: Customer Insights - Journeys
+    preconditions:
+      - A double opt-in confirmation email used in a live journey is open with changes to apply.
+    triggers:
+      - '(?i)^\s*finish editing (a |the )?double opt-in confirmation email\b'
+    required_fields: []
+    steps:
+      - action: Select Finish editing.
+        expected: The email update should be applied.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-double-opt-in
+        title: Double opt-in in real-time journeys
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn shows Finish editing only when the email is used in a live journey.
+
+  - id: OOB-CONSENT-DOIOFF-001
+    title: Disable double opt-in on a form
+    entity: consent
+    app: Customer Insights - Journeys
+    preconditions:
+      - The form settings are open.
+    triggers:
+      - '(?i)^\s*disable double opt-in on (a |the )?form\b'
+      - '(?i)^\s*turn off double opt-in for (a |the )?form\b'
+    required_fields: []
+    steps:
+      - action: Disable double opt-in in the form settings.
+        expected: Double opt-in should show as disabled for the form.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-double-opt-in
+        title: Double opt-in in real-time journeys
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the control label for disabling double opt-in on a form.
+
+  - id: OOB-CONSENT-DOION-001
+    title: Enable double opt-in on an existing form
+    entity: consent
+    app: Customer Insights - Journeys
+    preconditions:
+      - The form settings are open.
+    triggers:
+      - '(?i)^\s*enable double opt-in on (an |the )?existing form\b'
+      - '(?i)^\s*turn on double opt-in for (an |the )?existing form\b'
+    required_fields: []
+    steps:
+      - action: Enable double opt-in in the form settings.
+        expected: Double opt-in should show as enabled for the form.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-double-opt-in
+        title: Double opt-in in real-time journeys
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the control label for enabling double opt-in on an existing form.
+      - Learn says a form that uses purposes and topics from more than one compliance profile cannot enable double opt-in.
+
+  - id: OOB-CONSENT-LOAD-001
+    title: Load consent from contacts or leads
+    entity: consent
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Consent center is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*load consent from contacts or leads\b'
+      - '(?i)^\s*migrate consent records from contacts\b'
+    required_fields: []
+    steps:
+      - action: Select Load consent.
+        expected: The load consent message should be displayed.
+        fixed: true
+      - action: Choose whether you are loading consent from contacts or leads.
+        expected: The contact or lead choice should be selected.
+        fixed: true
+      - action: Choose the compliance profile.
+        expected: The compliance profile should be selected.
+        fixed: true
+      - action: Choose the purpose that should reflect the Bulk email field.
+        expected: The purpose for the Bulk email field should be selected.
+        fixed: true
+      - action: Choose the purpose that should reflect the Email field.
+        expected: The purpose for the Email field should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-migrate-consent
+        title: Migrate consent records to Customer Insights - Journeys
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn's path Customer Insights - Journeys, Audience, Consent center is navigation and is not a step here.
+      - Learn does not print the control labels for the contact or lead choice, the compliance profile, or the two purposes.
+      - Learn does not name the control that confirms the load after those choices.
+      - Learn shows a message when Load consent is selected. That message is an image, so its text is not copied here.
+      - Learn says a subscription list is loaded into a topic, and a do-not-contact list is loaded as Opted out. It does not name those choice controls.
+      - Learn says Import from Excel is a different command and may sit behind the three dots on the right side of the ribbon.
+
+  - id: OOB-CONSENT-IMPORT-001
+    title: Import consent settings from Excel
+    entity: consent
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Consent center is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*import consent from excel\b'
+      - '(?i)^\s*import consent settings from (an )?excel file\b'
+    required_fields: []
+    steps:
+      - action: Select Import from Excel.
+        expected: The Excel import should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-migrate-consent
+        title: Migrate consent records to Customer Insights - Journeys
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Import from Excel may sit behind the three dots on the right side of the ribbon. It does not make that click part of the main sequence.
+      - Learn does not describe the screens after Import from Excel.
+
+  - id: OOB-CONSENT-RIBBON-001
+    title: Add an email or text consent record from the ribbon
+    entity: consent
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Consent center is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*add (a |an )?consent record from the ribbon\b'
+      - '(?i)^\s*create (a |an )?consent record for email or text\b'
+    required_fields: []
+    steps:
+      - action: Select the ribbon option that adds an email or text consent record.
+        expected: The new consent record should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-migrate-consent
+        title: Migrate consent records to Customer Insights - Journeys
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select the corresponding option from the top ribbon and does not print that option's label.
+      - Learn does not describe the fields on the new consent record.
+
+  - id: OOB-CONSENT-PURPOSE-001
+    title: Read a purpose GUID from the Consent Purposes tab
+    entity: consent
+    app: Customer Insights - Journeys
+    preconditions:
+      - A compliance profile is open.
+    triggers:
+      - '(?i)^\s*copy (the )?purpose guid for (a )?consent record\b'
+      - '(?i)^\s*open (the )?purpose from (the )?consent purposes tab\b'
+    required_fields: []
+    steps:
+      - action: Select the Consent Purposes tab.
+        expected: The purposes on the compliance profile should be displayed.
+        fixed: true
+      - action: Select the Purpose.
+        expected: The purpose record should open.
+        fixed: true
+      - action: Read the purpose GUID at the end of the page URL.
+        expected: The purpose GUID should be visible at the end of the URL.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/consent-record-creation
+        title: Create a consent record using a cloud flow
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to the compliance profile first. That path is navigation and is not a step here.
+      - The rest of the page is a Power Automate cloud flow. Those actions are not Customer Insights clicks and are not steps here.
+      - Learn says four tables can share the name Contact Point Consent and to use msdynmkt_contactpointconsent4s.
+
+  - id: OOB-CONSENT-EMAILHDR-001
+    title: Set the email consent profile and purpose
+    entity: consent
+    app: Customer Insights - Journeys
+    preconditions:
+      - A marketing email is open in the email designer.
+    triggers:
+      - '(?i)^\s*set (the )?email consent profile and purpose\b'
+      - '(?i)^\s*choose (a )?compliance profile for email consent\b'
+    required_fields: []
+    steps:
+      - action: Select the gear icon in the email header.
+        expected: The Email header settings pane should open.
+        fixed: true
+      - action: Go to the Email settings section.
+        expected: The Email settings section should be displayed.
+        fixed: true
+      - action: Select a Compliance Profile.
+        expected: The compliance profile should be selected.
+        fixed: true
+      - action: Select a Purpose.
+        expected: The purpose should be selected.
+        fixed: true
+      - action: Select a Topic.
+        expected: The topic should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-email-text-consent
+        title: Manage consent for email, SMS (text), and custom channel messages
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print a text label for the gear icon.
+      - Learn also calls this area the Compliance section of the Email header settings and does not print a separate control for that name.
+      - Learn says the Topic is optional.
+
+  - id: OOB-CONSENT-RECORD-001
+    title: Open a consent record from the consent center
+    entity: consent
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Consent center list is open.
+    triggers:
+      - '(?i)^\s*open (a )?consent record from the consent center\b'
+      - '(?i)^\s*edit (a )?contact point consent record\b'
+    required_fields: []
+    steps:
+      - action: Select the contact point name.
+        expected: The compact consent record should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-email-text-consent
+        title: Manage consent for email, SMS (text), and custom channel messages
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select the contact point name from the list. That name is the row value, not a fixed button label.
+
+  - id: OOB-CONSENT-COMM-001
+    title: Review consent on the Communication tab
+    entity: consent
+    app: Customer Insights - Journeys
+    preconditions:
+      - A contact or lead form is open.
+    triggers:
+      - '(?i)^\s*manage consent on the communication tab\b'
+      - '(?i)^\s*review contact consent on the communication tab\b'
+    required_fields: []
+    steps:
+      - action: Select the Communication tab.
+        expected: The consent summary should be displayed.
+        fixed: true
+      - action: Select a contact point from the drop-down.
+        expected: That contact point's consent should be displayed.
+        fixed: true
+      - action: Select the compliance profile.
+        expected: The consent records for that profile should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-email-text-consent
+        title: Manage consent for email, SMS (text), and custom channel messages
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print a label for the contact-point drop-down.
+      - Learn says consent can be updated directly on this tab and does not print the status control label.
+
+  - id: OOB-CONSENT-AUDIT-001
+    title: Open consent audit history
+    entity: consent
+    app: Customer Insights - Journeys
+    preconditions:
+      - A consent record is open.
+    triggers:
+      - '(?i)^\s*view consent audit history\b'
+      - '(?i)^\s*open (the )?consent record audit history\b'
+    required_fields: []
+    steps:
+      - action: Select the Related tab.
+        expected: Audit history should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-email-text-consent
+        title: Manage consent for email, SMS (text), and custom channel messages
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Audit history is available under the Related tab and does not print a separate Audit history command.
+
+  - id: OOB-CONSENT-TRACK-001
+    title: Set tracking consent to restrictive
+    entity: consent
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Tracking purpose record is open.
+    triggers:
+      - '(?i)^\s*set tracking consent to restrictive\b'
+      - '(?i)^\s*configure tracking consent requirements\b'
+    required_fields: []
+    steps:
+      - action: Set the Tracking purpose to the Restrictive enforcement model.
+        expected: The Tracking purpose should show the Restrictive enforcement model.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-tracking-consent
+        title: Configure Tracking Consent in Customer Insights - Journeys
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the enforcement-model control label on this page.
+      - The email and text consent page calls the same setting the Enforcement model setting.
+      - Learn names the option Use previously captured consent for a new compliance profile and does not list the clicks that create that profile.
+      - Learn says to review records in the Consent center or on the Communication tab. Those clicks are OOB-CONSENT-RECORD-001 and OOB-CONSENT-COMM-001.
+
+  - id: OOB-CONSENT-GRID-001
+    title: Add a contactability grid to a custom form
+    entity: consent
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Contact or Lead form is open in the maker portal form designer.
+    triggers:
+      - '(?i)^\s*add (a |the )?contactability grid control to (a )?custom form\b'
+      - '(?i)^\s*add (a |the )?contactability grid to (a |the )?(contact|lead) form\b'
+    required_fields: []
+    steps:
+      - action: Add a 1-column tab from the list of components.
+        expected: The new tab should appear on the form layout.
+        fixed: true
+      - action: Select Expand this tab by default.
+        expected: Expand this tab by default should be selected.
+        fixed: true
+      - action: Select Expand first component to full tab.
+        expected: Expand first component to full tab should be selected.
+        fixed: true
+      - action: Name the tab Communication.
+        expected: The tab name should show Communication.
+        fixed: true
+      - action: Add a 1-column section on this tab.
+        expected: The section should appear on the tab.
+        fixed: true
+      - action: Expand the More Components section.
+        expected: The More Components list should be displayed.
+        fixed: true
+      - action: Add the ContactabilityGrid control onto the new section.
+        expected: The contactability consent control should appear on the section.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/contactability-control-custom-forms
+        title: Add a contactability grid control to custom forms
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn starts at the maker portal Tables menu, or the Solutions menu when the form is in a solution. Those paths are navigation and are not steps here.
+      - Learn does not print the label of the box used to name the tab. It says to name the tab Communication.
+      - Learn prints the control name as ContactabilityGrid.
+
+  - id: OOB-ASSET-NEW-001
+    title: Upload a new digital asset to the library
+    entity: asset
+    app: Customer Insights - Journeys
+    preconditions:
+      - The asset Library is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*upload (a |an )?new digital asset\b'
+      - '(?i)^\s*add (a |an )?digital asset to the library\b'
+    required_fields: []
+    steps:
+      - action: Select New in the asset Library.
+        expected: The new file upload should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/upload-images-files
+        title: Upload, manage, and use images, files, and videos in online content
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn's path Customer Insights - Journeys, Assets, Library is navigation and is not a step here.
+      - Learn does not name the file-picker control or the tag control. It says tags can be added during upload and that AI tagging can add more tags.
+      - Learn lists supported file types and size limits of 5 MB for images, 32 MB for documents, and 128 MB for videos.
+      - Link to, File download, Choose a file, and Browse library are OOB-MKEMAIL-FILELINK-001. Upload to library is OOB-MKEMAIL-UPLOAD-001.
+
+  - id: OOB-ASSET-EDIT-001
+    title: Edit digital asset details in the side pane
+    entity: asset
+    app: Customer Insights - Journeys
+    preconditions:
+      - The asset Library is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*edit (a |the )?digital asset details\b'
+      - '(?i)^\s*rename (a |the )?digital asset\b'
+    required_fields: []
+    steps:
+      - action: Select the asset in the library.
+        expected: The side pane should show the asset details.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Copy the asset URL.
+        expected: The asset URL should be copied.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/upload-images-files
+        title: Upload, manage, and use images, files, and videos in online content
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the side pane is used to rename the asset, add tags, and add alt text. It does not print those field labels.
+      - Learn does not print the control label for copying the asset URL.
+
+  - id: OOB-ASSET-REPLACE-001
+    title: Replace a digital asset file
+    entity: asset
+    app: Customer Insights - Journeys
+    preconditions:
+      - The asset Library is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*replace (a |the )?digital asset file\b'
+      - '(?i)^\s*upload (a )?new version of (a |the )?digital asset\b'
+    required_fields: []
+    steps:
+      - action: Select the image in the asset library.
+        expected: The image should be selected.
+        fixed: true
+      - action: Select Upload file in the command bar.
+        expected: The file choices should be displayed.
+        fixed: true
+      - action: Select a new image.
+        expected: A new version of the asset should appear in the asset library.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/upload-images-files
+        title: Upload, manage, and use images, files, and videos in online content
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not name the control used to select the new image.
+      - Learn says previous versions cannot be viewed, and that a CDN can keep the previous file for up to 30 days.
+      - Upload file is not Upload to library. That command is OOB-MKEMAIL-UPLOAD-001.
+
+  - id: OOB-ASSET-FIND-001
+    title: Find a digital asset in the library
+    entity: asset
+    app: Customer Insights - Journeys
+    preconditions:
+      - The asset Library is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*find (a |the )?digital asset in the library\b'
+      - '(?i)^\s*search for (a |the )?digital asset by name or tag\b'
+    required_fields: []
+    steps:
+      - action: Select a file-category tab.
+        expected: That category of assets should be displayed.
+        fixed: true
+      - action: Search assets by name in the search bar.
+        expected: Assets that match the name should be displayed.
+        fixed: true
+      - action: Use the filter to find assets by tag.
+        expected: Assets with the chosen tag should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/upload-images-files
+        title: Upload, manage, and use images, files, and videos in online content
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn gives images, videos, and documents as examples of the category tabs and does not print the full tab list.
+      - Learn does not print a text label for the search bar or the filter.
+
+  - id: OOB-ASSET-IMAGE-001
+    title: Place a digital asset image on a design
+    entity: asset
+    app: Customer Insights - Journeys
+    preconditions:
+      - A content design is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*place (a |an )?digital asset image in content\b'
+      - '(?i)^\s*add (a |an )?digital asset image to (the )?design\b'
+    required_fields: []
+    steps:
+      - action: Drag an image element onto the design.
+        expected: A placeholder image should be positioned.
+        fixed: true
+      - action: Select the placeholder image.
+        expected: The Edit image tab should open.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Choose an image.
+        expected: The image source choices should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/upload-images-files
+        title: Upload, manage, and use images, files, and videos in online content
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the Edit image tab is where you define the source, alt text, and link. It does not print field labels beyond alt text and link. Source is Choose an image.
+      - Learn's next click after Choose an image is Browse library, which is OOB-MKEMAIL-FILELINK-001, so it is not repeated here.
+      - Link to, File download, and Choose a file are the same recipe. Upload to library is OOB-MKEMAIL-UPLOAD-001.
+      - The Filter search bar and +Upload are the picker recipe.
+      - Learn's Copilot image suggestion is out of scope. The Power Platform admin-center steps for the unmanaged-customizations error are admin and are not steps here.
+
+  - id: OOB-ASSET-PICKER-001
+    title: Upload a digital asset from the image picker
+    entity: asset
+    app: Customer Insights - Journeys
+    preconditions:
+      - The library browser opened from Choose an image is on screen.
+    triggers:
+      - '(?i)^\s*upload (a |an )?digital asset from the image picker\b'
+      - '(?i)^\s*filter digital asset images in the library browser\b'
+    required_fields: []
+    steps:
+      - action: Select the Filter search bar.
+        expected: The Filter search bar should be selected.
+        fixed: true
+      - action: Select +Upload.
+        expected: The file upload should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/upload-images-files
+        title: Upload, manage, and use images, files, and videos in online content
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Browse library, which opens this browser, is OOB-MKEMAIL-FILELINK-001 and is not repeated here.
+      - Learn does not name a keyword field on the Filter search bar, so that entry is not a step.
+      - +Upload is not Upload to library. That command is OOB-MKEMAIL-UPLOAD-001.
+
+  - id: OOB-ASSET-SOLUTION-001
+    title: Create a solution for digital assets
+    entity: asset
+    app: Customer Insights - Journeys
+    preconditions:
+      - The source Customer Insights application is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?solution for digital assets\b'
+      - '(?i)^\s*make (a |the )?digital asset solution\b'
+    required_fields: []
+    steps:
+      - action: Select the Settings gear in the top right corner.
+        expected: The settings menu should be displayed.
+        fixed: true
+      - action: Select Advanced settings.
+        expected: A Power App page should open.
+        fixed: true
+      - action: Select Solutions.
+        expected: The solutions list should be displayed.
+        fixed: true
+      - action: Select New solution.
+        expected: The new solution form should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select a Publisher.
+        expected: The Publisher should be selected.
+        fixed: true
+      - action: Select Create.
+        expected: The new solution should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/alm-assets-cjo
+        title: Application lifecycle management for digital assets
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to choose a Name and select a Publisher. It does not say the Name field is required, and it does not print a label beyond Name.
+
+  - id: OOB-ASSET-ADDFILE-001
+    title: Add digital asset files to a solution
+    entity: asset
+    app: Customer Insights - Journeys
+    preconditions:
+      - The new solution is open in Advanced settings.
+    triggers:
+      - '(?i)^\s*add digital asset files to (a |the )?solution\b'
+      - '(?i)^\s*include digital asset files in (a |the )?solution\b'
+    required_fields: []
+    steps:
+      - action: Select Add existing.
+        expected: The Add existing menu should be displayed.
+        fixed: true
+      - action: Select More.
+        expected: More choices should be displayed.
+        fixed: true
+      - action: Select Other.
+        expected: Other choices should be displayed.
+        fixed: true
+      - action: Select File.
+        expected: The digital asset files should be displayed.
+        fixed: true
+      - action: Select the files to export.
+        expected: The files should be selected.
+        fixed: true
+      - action: Select Add.
+        expected: The selected files should be added to the solution.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/alm-assets-cjo
+        title: Application lifecycle management for digital assets
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn writes Add existing, More, Other, and File as one path. They are separate clicks here.
+      - Learn does not print a label for the file-selection control beyond selecting the files.
+
+  - id: OOB-ASSET-EXPORT-001
+    title: Export a digital asset solution
+    entity: asset
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Solutions list is open in Advanced settings and includes the solution with the digital asset files.
+    triggers:
+      - '(?i)^\s*export (a |the )?digital asset solution\b'
+      - '(?i)^\s*export digital asset files\b'
+    required_fields: []
+    steps:
+      - action: Select the solution that contains the digital asset files.
+        expected: The solution should be selected.
+        fixed: true
+      - action: Select Export solution.
+        expected: The export steps should be displayed.
+        fixed: true
+      - action: Select Publish.
+        expected: The solution publish should run.
+        fixed: true
+      - action: Select Next.
+        expected: The export options should be displayed.
+        fixed: true
+      - action: Select Managed solution.
+        expected: Managed solution should be selected.
+        fixed: true
+      - action: Select Export.
+        expected: A pop-up should be displayed.
+        fixed: true
+      - action: Select Download.
+        expected: The solution file should download.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/alm-assets-cjo
+        title: Application lifecycle management for digital assets
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go back to Solutions before selecting the solution. This recipe starts on that list.
+      - Learn says a managed solution is the export to use.
+
+  - id: OOB-ASSET-IMPORT-001
+    title: Import digital asset files
+    entity: asset
+    app: Customer Insights - Journeys
+    preconditions:
+      - The target Customer Insights environment is open and the solution zip is downloaded.
+    triggers:
+      - '(?i)^\s*import digital asset files\b'
+      - '(?i)^\s*import (a |the )?digital asset solution\b'
+    required_fields: []
+    steps:
+      - action: Select the Settings gear in the top right corner.
+        expected: The settings menu should be displayed.
+        fixed: true
+      - action: Select Advanced settings.
+        expected: A Power App page should open.
+        fixed: true
+      - action: Select Solutions.
+        expected: The solutions list should be displayed.
+        fixed: true
+      - action: Select Import solution.
+        expected: The import dialog should be displayed.
+        fixed: true
+      - action: Select Browse.
+        expected: The file picker should be displayed.
+        fixed: true
+      - action: Select the downloaded zip file.
+        expected: The zip file should be selected.
+        fixed: true
+      - action: Select Next.
+        expected: The next import step should be displayed.
+        fixed: true
+      - action: Select Import.
+        expected: The selected digital assets should be listed with target-environment URLs.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/alm-assets-cjo
+        title: Application lifecycle management for digital assets
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to the target environment first. That path is navigation and is not a step here.
+      - Learn does not name the file-picker control beyond Browse and the downloaded zip file.
+
+  - id: OOB-ASSET-EMAILFIX-001
+    title: Reimport an email solution for digital asset links
+    entity: asset
+    app: Customer Insights - Journeys
+    preconditions:
+      - Advanced settings is open in the target Customer Insights environment and the email solution zip is downloaded.
+    triggers:
+      - '(?i)^\s*fix digital asset links in (an )?email solution\b'
+      - '(?i)^\s*reimport (an )?email solution for digital assets\b'
+    required_fields: []
+    steps:
+      - action: Select Solutions.
+        expected: The solutions list should be displayed.
+        fixed: true
+      - action: Update the version of the solution for emails.
+        expected: The solution version should show the updated value.
+        fixed: true
+      - action: Select Import solution.
+        expected: The import dialog should be displayed.
+        fixed: true
+      - action: Select Browse.
+        expected: The file picker should be displayed.
+        fixed: true
+      - action: Select the downloaded zip file.
+        expected: The zip file should be selected.
+        fixed: true
+      - action: Select Next.
+        expected: The next import step should be displayed.
+        fixed: true
+      - action: Select Import.
+        expected: The email solution import should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/alm-assets-cjo
+        title: Application lifecycle management for digital assets
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the version control label.
+      - Learn says to import the email solution again after the version update. The zip in this recipe is that email solution.
+      - Learn says email links keep pointing at the source environment until the digital asset files are imported first.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-consent-business-units
+    reason: The page explains how consent behaves across business units and does not give a click-by-click user sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/consent-contact-point-normalization
+    reason: The page explains contact point consent normalization and its fix steps name no Customer Insights control to click.
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/cdn-disabling
+    reason: The page only describes the effect of disabling Azure CDN and does not give a click-by-click sequence.

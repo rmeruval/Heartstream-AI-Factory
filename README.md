@@ -106,10 +106,10 @@ Subagents do one bounded step (extract, write, validate, score) and return to th
 
 | File | From |
 |------|------|
-| `artifacts/intake/user_stories/<date>-user-stories-from-transcript.xlsx` | `/generate-user-stories-from-transcript` |
+| `Sprints/Sprint_1/<feature>/<date>_UserStory_<FeatureName>.xlsx` | `/generate-user-stories-from-transcript` |
 | `artifacts/intake/user_stories/<date>-invest-scorecard.csv` | same command (separate from the Excel) |
-| `artifacts/intake/test_cases/<date>-msd-user-story-test-cases.xlsx` | `/generate-test-cases-from-user-stories` |
-| `artifacts/intake/execution_results/<date>-playwright-execution-results.xlsx` | `/execute-test-steps-playwright` |
+| `Sprints/Sprint_1/<feature>/<date>_TestCases_<FeatureName>.xlsx` | `/generate-test-cases-from-user-stories` |
+| `Sprints/Sprint_1/<feature>/<date>-playwright-execution-results.xlsx` | `/execute-test-steps-playwright` |
 | `artifacts/audit/<date>-<command>-<task>.md` | every command |
 
-Setup: copy `.cursor/` + `.cursorrules`. Fill `.cursor/config.yaml` before generating product code. Python deps: `scripts/requirements-intake.txt` (PyYAML, openpyxl).
+Setup: copy `.cursor/` + `.cursorrules`. Fill `.cursor/config.yaml` before generating product code. Python deps: `scripts/requirements-intake.txt` (PyYAML, openpyxl, python-docx).

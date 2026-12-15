@@ -12,6 +12,8 @@ Contracts for the public commands. Use these files — do not invent a parallel 
 | `msd-test-case-rulebook-template.yaml` | `/generate-test-cases-from-user-stories` one-time MSD rulebook bootstrap |
 | `msd-test-case-extraction-template.md` | `/generate-test-cases-from-user-stories` extraction notes |
 | `msd-test-case-rows-json-template.md` | case JSON before `msd_test_case_xlsx.py write` |
+| `prerequisite-test-data-template.md` | `/create-test-data` feature file |
+| `test-data-md-template.md` | `/create-test-data` case file |
 | `gherkin-story-template.md` | `gherkin-acceptance-criteria-writer` |
 | `work-items-output.schema.json` | not used by the four public commands |
 | `work-items-summary-template.md` | not used by the four public commands |

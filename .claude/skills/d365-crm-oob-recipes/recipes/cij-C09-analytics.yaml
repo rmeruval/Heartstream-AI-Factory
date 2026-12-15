@@ -1,0 +1,1002 @@
+area: cij-analytics
+recipes:
+  - id: OOB-FORMCFG-EDIT-001
+    title: Edit a default form configuration
+    entity: form
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Form Settings page is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*edit (the |a )?default form configuration\b'
+      - '(?i)^\s*set (the )?default configuration for (marketing |event registration )?forms\b'
+    required_fields: []
+    steps:
+      - action: On the Form Settings page, select a configuration.
+        expected: The form configuration should open so its default values can be edited.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-form-global-settings
+        title: Set the default configuration for forms
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Event registration form defaults and Marketing form defaults and says not to delete those out-of-the-box configurations.
+      - Learn names the tabs General, Audience, Lead-Contact Mapping, and reCAPTCHA, and does not print a click for opening each tab.
+      - Learn describes name, form type, default label, prefill, Thank you notification, and Error notification, and does not print those control labels.
+
+  - id: OOB-FORMCFG-AUDIENCE-001
+    title: Choose how a form handles duplicate contacts
+    entity: form
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Audience section of a form configuration is open.
+    triggers:
+      - '(?i)^\s*choose how (a |the )?form handles duplicate contacts\b'
+      - '(?i)^\s*set (the )?form audience matching choice\b'
+    required_fields: []
+    steps:
+      - action: Select Always create a new contact or Use a rule to match existing record using Test Data.
+        expected: The selected duplicate-contact choice should be shown.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-form-global-settings
+        title: Set the default configuration for forms
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Use a rule to match existing record unlocks Select contact matching rule, Update matched contact with submitted data, and a create-if-no-match choice.
+      - The create-if-no-match label on the page includes a question mark, so that label is not copied into a step.
+      - Learn says the example is a Contact audience and that a Lead audience shows the same details.
+
+  - id: OOB-FORMCFG-MAPGEN-001
+    title: Generate lead and contact mappings
+    entity: form
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Lead-Contact Mapping section of a marketing form configuration is open.
+    triggers:
+      - '(?i)^\s*generate (the )?lead[- ]contact mappings\b'
+      - '(?i)^\s*generate mappings on (a |the )?marketing form configuration\b'
+    required_fields: []
+    steps:
+      - action: On the Lead-Contact Mapping section, select Generate mappings.
+        expected: Lead attributes should be linked to contact attributes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-form-global-settings
+        title: Set the default configuration for forms
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to use Generate mappings when solutions are not the ALM mechanism, and that the mapping uses the Parent contact relationship.
+      - This section is only for the marketing form type.
+
+  - id: OOB-FORMCFG-POWERAPPS-001
+    title: Edit marketing form mappings in Power Apps
+    entity: form
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Lead-Contact Mapping section of a marketing form configuration is open.
+    triggers:
+      - '(?i)^\s*edit (the )?marketing form mappings in power apps\b'
+    required_fields: []
+    steps:
+      - action: On the Lead-Contact Mapping section, select Edit in Power Apps.
+        expected: Power Apps should open so the mappings can be defined manually.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-form-global-settings
+        title: Set the default configuration for forms
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to define the mappings as a solution in Power Apps when solutions are the ALM mechanism.
+
+  - id: OOB-FORMCFG-RECAPTCHA-001
+    title: Enter form reCAPTCHA keys
+    entity: form
+    app: Customer Insights - Journeys
+    preconditions:
+      - The reCAPTCHA section of a default form configuration is open.
+    triggers:
+      - '(?i)^\s*enter (the )?recaptcha keys on (a |the )?form configuration\b'
+      - '(?i)^\s*set recaptcha on (a |the )?default form configuration\b'
+    required_fields:
+      - Site key
+      - Secret key
+    steps:
+      - action: Enter {fields} in the reCAPTCHA section using Test Data.
+        expected: The Site key and Secret key should show the entered values.
+        fixed: false
+        fields_from: required_fields
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-form-global-settings
+        title: Set the default configuration for forms
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the default configuration supports reCAPTCHA v2 only.
+      - Learn says the keys must be set on both Marketing Forms defaults and Event Registration defaults, and that a configuration which is not the default is ignored.
+      - Learn does not print a save control in this section.
+
+  - id: OOB-LEADSCORE-NEW-001
+    title: Create a lead scoring model
+    entity: lead
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Scoring models list is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*create (a |an )?(new )?lead scoring model\b'
+      - '(?i)^\s*create (a |an )?(new )?scoring model for leads\b'
+    required_fields: []
+    steps:
+      - action: On the Scoring models list, select the New button.
+        expected: A page to name the lead scoring model should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The model name should show the entered value.
+        fixed: false
+        fields_from: story
+      - action: On the lead scoring model, select Create.
+        expected: The model builder should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-create-lead-scoring-model
+        title: Create lead scoring models for Customer Insights - Journeys
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the label of the name field.
+      - After the name, Learn says audience conditions can be specified and does not print those control labels, so they are not a step.
+      - Learn says an administrator enables the Lead Management feature switch under Settings, Overview, Feature switches, and selects Save before Scoring models appears. That path is not a step.
+      - This builder is Customer Insights - Journeys lead scoring, not the Sales predictive lead score widget.
+      - Learn says fields with field-level security cannot be used in conditions.
+
+  - id: OOB-LEADSCORE-CONDITION-001
+    title: Add an emails-opened condition to a lead scoring model
+    entity: lead
+    app: Customer Insights - Journeys
+    preconditions:
+      - A lead scoring model is open in the model builder.
+    triggers:
+      - '(?i)^\s*add (an |a )?emails opened condition to (a |the )?lead scoring model\b'
+      - '(?i)^\s*add (an |a )?interaction condition to (a |the )?lead scoring model\b'
+    required_fields: []
+    steps:
+      - action: On the right side of the lead scoring model builder, select Interactions.
+        expected: Interaction choices should be displayed.
+        fixed: true
+      - action: Select Emails opened.
+        expected: The condition should be added to the center of the screen.
+        fixed: true
+      - action: In the condition, select Edit.
+        expected: The volume and timeframe choices should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-create-lead-scoring-model
+        title: Create lead scoring models for Customer Insights - Journeys
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Emails opened is the condition Learn uses as the example. Other attributes and interactions are not given as a click sequence.
+      - Learn says points, volume, timeframe, and interaction metadata can be set after Edit, and does not print those control labels.
+      - Learn says only Dynamics 365 standard interactions can be used, a model can have up to 40 groups, and scoring models refresh every two hours.
+
+  - id: OOB-LEADSCORE-GROUP-001
+    title: Add a group to a lead scoring model
+    entity: lead
+    app: Customer Insights - Journeys
+    preconditions:
+      - A lead scoring model is open in the model builder.
+    triggers:
+      - '(?i)^\s*add (a |another )?condition group to (a |the )?lead scoring model\b'
+      - '(?i)^\s*create (a )?new group on (a |the )?lead scoring model\b'
+    required_fields: []
+    steps:
+      - action: In the lead scoring model, select Create new group.
+        expected: A new group should be available for conditions.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-create-lead-scoring-model
+        title: Create lead scoring models for Customer Insights - Journeys
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn calls this control Create new group.
+
+  - id: OOB-LEADSCORE-GRADE-001
+    title: Add a grade to a lead scoring model
+    entity: lead
+    app: Customer Insights - Journeys
+    preconditions:
+      - A lead scoring model is open in the model builder.
+    triggers:
+      - '(?i)^\s*add (a |the )?grade to (a |the )?lead scoring model\b'
+      - '(?i)^\s*assign (a |the )?grade on (a |the )?lead scoring model\b'
+    required_fields: []
+    steps:
+      - action: On the vertical bar on the right of the window, select the second option.
+        expected: The grade area should be displayed.
+        fixed: true
+      - action: Add a new grade.
+        expected: A grade should be available to name.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-create-lead-scoring-model
+        title: Create lead scoring models for Customer Insights - Journeys
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the label of the second option on the vertical bar, or the controls for the grade name, operator, or score range.
+      - Learn says grades are not mandatory.
+      - Hot, Cold, less than, more than, between, and a point range are examples on the page, not values to enter.
+
+  - id: OOB-LEADSCORE-PARENT-001
+    title: Count parent contact interactions on a lead scoring model
+    entity: lead
+    app: Customer Insights - Journeys
+    preconditions:
+      - A lead scoring model is open in the model builder.
+    triggers:
+      - '(?i)^\s*count parent contact interactions on (a |the )?lead scoring model\b'
+      - '(?i)^\s*include parent contact interactions in (a |the )?lead scoring model\b'
+    required_fields: []
+    steps:
+      - action: On the right bar of the lead scoring model, select Settings.
+        expected: The model settings should be displayed.
+        fixed: true
+      - action: Select Count parent contact interactions.
+        expected: The model should be set to count interactions for the lead and its parent contact.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-create-lead-scoring-model
+        title: Create lead scoring models for Customer Insights - Journeys
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also calls Settings the third option on the vertical bar and does not print a separate label for that option.
+      - Learn says that when the option is not selected, the model considers only the lead.
+      - Learn says a model in a business unit scores only leads from that business unit, and does not print that control label.
+
+  - id: OOB-LEADSCORE-PUBLISH-001
+    title: Publish a lead scoring model
+    entity: lead
+    app: Customer Insights - Journeys
+    preconditions:
+      - A lead scoring model is open in the model builder.
+    triggers:
+      - '(?i)^\s*publish (a |the )?lead scoring model\b'
+      - '(?i)^\s*republish (a |the )?lead scoring model\b'
+    required_fields: []
+    steps:
+      - action: On the lead scoring model, select Publish.
+        expected: Score calculation should start, and the conditions should remain visible but not editable.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-create-lead-scoring-model
+        title: Create lead scoring models for Customer Insights - Journeys
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says calculation time depends on the volume of leads and the complexity of the model.
+      - Learn says that after a merge the primary record is not scored unless the score of the merged non-primary leads is deleted or the model is republished, and it does not print the delete control.
+
+  - id: OOB-LEADQUAL-CRITERIA-001
+    title: Publish lead qualification criteria
+    entity: lead
+    app: Customer Insights - Journeys
+    preconditions:
+      - Qualification criteria is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*publish (the )?lead qualification criteria\b'
+      - '(?i)^\s*define (the )?lead qualification criteria\b'
+      - '(?i)^\s*add (a |the )?scoring model to (the )?lead qualification criteria\b'
+    required_fields: []
+    steps:
+      - action: Add a live scoring model to the lead qualification criteria.
+        expected: The scoring model should be included in the qualification criteria.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The qualifying score should show the entered value.
+        fixed: false
+        fields_from: story
+      - action: On the lead qualification criteria, select Publish.
+        expected: The qualification should show as live.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-qualify-leads
+        title: Qualify the best leads
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the control for adding a scoring model or the label of the score field.
+      - Learn says actions update Status Reason to Marketing Qualified or Sales-Ready to Yes, and does not print those controls, so they are not steps.
+      - This is lead qualification criteria in Customer Insights - Journeys, not the Sales Qualify command on the lead form.
+      - Learn says only live scoring models can be used, and that an administrator must enable the Lead Management feature switch before Qualification appears.
+
+  - id: OOB-LEADQUAL-STOP-001
+    title: Stop the lead qualification model
+    entity: lead
+    app: Customer Insights - Journeys
+    preconditions:
+      - A live lead qualification model is open.
+    triggers:
+      - '(?i)^\s*stop (the )?lead qualification model\b'
+      - '(?i)^\s*change (the )?lead qualification criteria\b'
+    required_fields: []
+    steps:
+      - action: On the live lead qualification model, stop the current qualification model.
+        expected: The lead qualification criteria should be available to change.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-qualify-leads
+        title: Qualify the best leads
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to stop the current qualification model before adding, changing, or deleting criteria, and does not print the stop control label.
+      - Learn says the model can be published again after the change. That publish step is OOB-LEADQUAL-CRITERIA-001.
+
+  - id: OOB-MATCHRULE-NEW-001
+    title: Create a custom matching rule
+    entity: lead
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Matching rules list is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*create (a |an )?(custom |new )?matching rule\b'
+      - '(?i)^\s*create custom matching rules\b'
+    required_fields: []
+    steps:
+      - action: On the Matching rules list, select New in the top ribbon.
+        expected: A form for the new matching rule should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The rule name should show the entered value.
+        fixed: false
+        fields_from: story
+      - action: On the new matching rule, select the target entity using Test Data.
+        expected: Lead or contact should be available as the target entity.
+        fixed: false
+        fields_from: story
+      - action: On the matching rule, select Save.
+        expected: The matching rule should be created and the Conditions tab should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-matching-rules
+        title: Matching rules for Customer Insights - Journeys
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the label of the name field.
+      - Learn says the target entity can be a lead or a contact.
+      - Learn says the Match inactive records toggle is recommended Off, and does not make changing it part of the numbered create sequence.
+      - The path Settings then Matching rules is navigation and is not a step.
+
+  - id: OOB-MATCHRULE-DEGREE-001
+    title: Set the degree of match on a matching rule
+    entity: lead
+    app: Customer Insights - Journeys
+    preconditions:
+      - A matching rule is open on the Conditions tab.
+    triggers:
+      - '(?i)^\s*set (the )?degree of match on (a |the )?matching rule\b'
+    required_fields: []
+    steps:
+      - action: On the matching rule Conditions tab, select a Degree of match using Test Data.
+        expected: The selected degree should be Exact, High, Medium, or Low.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-matching-rules
+        title: Matching rules for Customer Insights - Journeys
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the main condition is always Exact and cannot be fuzzy.
+      - Learn says Exact means all characters, High almost all, Medium at least half, and Low at least a quarter.
+      - Learn describes main and additional conditions and does not print the control for adding an attribute, so that click is not a step.
+
+  - id: OOB-LEADSCORE-INSIGHTS-001
+    title: Open insights on a lead scoring model
+    entity: lead
+    app: Customer Insights - Journeys
+    preconditions:
+      - A published lead scoring model is open.
+    triggers:
+      - '(?i)^\s*visuali[sz]e (the )?results from (a |the |your )?(lead )?scoring model\b'
+      - '(?i)^\s*open (the )?insights on (a |the )?lead scoring model\b'
+    required_fields: []
+    steps:
+      - action: On the lead scoring model, select the Insights tab.
+        expected: The Insights tab should show how many leads were scored, the score for the top 10 percent of leads, the score distribution, and the number of leads per grade when grades are configured.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-visualize-scoring-model
+        title: Visualize results from your scoring model
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - This page uses the Insights tab on a lead scoring model. It does not use Visualize this view or the grid command Visualize.
+      - Learn says the reader needs the Lead Score Viewer or Lead Score Modeler security role, and that Scoring models appears only when the Lead Management feature switch is enabled.
+      - Learn says grades are optional and that scoring models refresh every two hours.
+
+  - id: OOB-LEADSCORE-SCORES-001
+    title: Review scores on a lead scoring model
+    entity: lead
+    app: Customer Insights - Journeys
+    preconditions:
+      - A published lead scoring model is open.
+    triggers:
+      - '(?i)^\s*review (the )?lead scores on (a |the )?lead scoring model\b'
+      - '(?i)^\s*open (a |the )?scored lead from (a |the )?lead scoring model\b'
+    required_fields: []
+    steps:
+      - action: On the lead scoring model, select the Scores tab.
+        expected: The leads scored by the model should be listed with their scores and any configured grades.
+        fixed: true
+      - action: On the Scores tab, open a lead record.
+        expected: The lead record should show its calculated scores.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-visualize-scoring-model
+        title: Visualize results from your scoring model
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to compare the lead scores with the model criteria and does not print a separate compare control.
+
+  - id: OOB-JANALYTICS-CONTACT-001
+    title: Open contact insights
+    entity: dashboard
+    app: Customer Insights - Journeys
+    preconditions:
+      - A contact record is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*open contact insights\b'
+      - '(?i)^\s*view contact insights for (a |the )?contact\b'
+    required_fields: []
+    steps:
+      - action: On the contact record, select the Insights tab.
+        expected: Contact insights should show Overview, Email insights, Push notification insights, Text message insights, Custom channels insights, and Website and form insights.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-analytics
+        title: Access and Interpret Journey Analytics
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - The path Real-time journeys, Audience, Contacts is navigation and is not a step.
+      - Learn says contact insights, lead insights, journey analytics, and channel analytics on this page show the last 12 months of interaction data.
+
+  - id: OOB-JANALYTICS-LEAD-001
+    title: Open lead insights
+    entity: dashboard
+    app: Customer Insights - Journeys
+    preconditions:
+      - A lead record is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*open lead insights\b'
+      - '(?i)^\s*view lead insights for (a |the )?lead\b'
+    required_fields: []
+    steps:
+      - action: On the lead record, select the Insights tab.
+        expected: Lead insights should show the same categories as contact insights.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-analytics
+        title: Access and Interpret Journey Analytics
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - The path Real-time journeys, Audience, Leads is navigation and is not a step.
+      - Learn says the lead insight categories are the same as the contact insight categories.
+
+  - id: OOB-JANALYTICS-STEP-001
+    title: View journey step analytics
+    entity: dashboard
+    app: Customer Insights - Journeys
+    preconditions:
+      - A journey is open in journey operational analytics.
+    triggers:
+      - '(?i)^\s*view journey step analytics\b'
+      - '(?i)^\s*review analytics for (a |the )?journey step\b'
+    required_fields: []
+    steps:
+      - action: In journey operational analytics, select a step in the journey.
+        expected: The right pane should show inflow and outflow, flow details, and goal analytics.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-analytics
+        title: Access and Interpret Journey Analytics
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn describes the Sankey view as numbers and line widths on the journey, and does not print a separate control to open that view.
+      - Learn describes conversational voice insights and AI optimization and does not print a click sequence for either.
+
+  - id: OOB-JANALYTICS-EXPORT-001
+    title: Export journey step individuals
+    entity: dashboard
+    app: Customer Insights - Journeys
+    preconditions:
+      - A journey step is selected in journey operational analytics.
+    triggers:
+      - '(?i)^\s*export journey step individuals\b'
+      - '(?i)^\s*export (the )?journey operational analytics list\b'
+    required_fields: []
+    steps:
+      - action: In the flow details section, select the list icon.
+        expected: The individuals in the step and their reason codes should be displayed.
+        fixed: true
+      - action: Select the export button.
+        expected: The step data should be exported to Excel.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-analytics
+        title: Access and Interpret Journey Analytics
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says list icon and export button, and does not print another label for either control.
+      - Learn says the step export limit is 50,000 records.
+      - Learn says a branch-distribution export can combine repeat entries, and does not print a separate control for that export.
+
+  - id: OOB-JANALYTICS-DETAILS-001
+    title: Open channel analytics details in a journey
+    entity: dashboard
+    app: Customer Insights - Journeys
+    preconditions:
+      - Channel analytics for a journey message is open.
+    triggers:
+      - '(?i)^\s*view delivery details on (a |the )?journey channel analytics\b'
+      - '(?i)^\s*open channel analytics details in (a |the )?journey\b'
+    required_fields: []
+    steps:
+      - action: In the Delivery funnel or Delivery issues section, select View details.
+        expected: Delivery and interaction statistics should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-analytics
+        title: Access and Interpret Journey Analytics
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also says to select the message tile or open the message details page, and does not print a further label for the tile.
+      - Learn says interaction export is limited to 10,000 records and conditional content variations to 100, and does not print the search control for a profile email address.
+
+  - id: OOB-XJOURNEY-FILTER-001
+    title: Filter aggregate cross-journey analytics
+    entity: dashboard
+    app: Customer Insights - Journeys
+    preconditions:
+      - The aggregate cross-journey analytics dashboard is open.
+    triggers:
+      - '(?i)^\s*filter (the )?aggregate cross-journey analytics\b'
+      - '(?i)^\s*filter (the )?cross-journey analytics dashboard\b'
+    required_fields: []
+    steps:
+      - action: On aggregate cross-journey analytics, select a date, journey, journey status, or journey goal filter using Test Data.
+        expected: The dashboard should show journeys created in the selected date period.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-cross-journey-analytics
+        title: How to use aggregate cross-journey analytics
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names the filters date, journey, journey status, and journey goal, and does not print separate control labels.
+      - KPI summary charts, the participation tree map, the exit pie chart, channel engagement tiles, channel performance, and experimentation are described as widgets and have no further click.
+
+  - id: OOB-XJOURNEY-DRILL-001
+    title: Drill into a journey on aggregate cross-journey analytics
+    entity: dashboard
+    app: Customer Insights - Journeys
+    preconditions:
+      - The aggregate cross-journey analytics dashboard is open.
+    triggers:
+      - '(?i)^\s*drill into (a |the )?journey on aggregate cross-journey analytics\b'
+      - '(?i)^\s*open (the )?single journey view in aggregate cross-journey analytics\b'
+    required_fields: []
+    steps:
+      - action: In the aggregate cross-journey analytics journey list, select a journey.
+        expected: A single journey analytical view should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-cross-journey-analytics
+        title: How to use aggregate cross-journey analytics
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the journey list can be used to drill into one journey.
+
+  - id: OOB-XJOURNEY-CANVAS-001
+    title: Open the journey canvas from aggregate cross-journey analytics
+    entity: dashboard
+    app: Customer Insights - Journeys
+    preconditions:
+      - The aggregate cross-journey analytics dashboard is open.
+    triggers:
+      - '(?i)^\s*open (the )?journey canvas from aggregate cross-journey analytics\b'
+    required_fields: []
+    steps:
+      - action: In the aggregate cross-journey analytics journey list, select the journey name.
+        expected: The journey canvas should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-cross-journey-analytics
+        title: How to use aggregate cross-journey analytics
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says selecting the journey name opens the journey canvas.
+
+  - id: OOB-CHANALYTICS-FILTER-001
+    title: Filter aggregate channel analytics
+    entity: dashboard
+    app: Customer Insights - Journeys
+    preconditions:
+      - The aggregate channel analytics dashboard is open.
+    triggers:
+      - '(?i)^\s*filter (the )?aggregate channel analytics\b'
+      - '(?i)^\s*filter (the )?channel analytics dashboard\b'
+    required_fields: []
+    steps:
+      - action: On aggregate channel analytics, select a date, channel, journey, or name filter using Test Data.
+        expected: The dashboard should show delivery and engagement metrics for the selected communications.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-channel-analytics
+        title: How to use aggregate channel analytics
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names the filters date, channel, journey, and name, and does not print separate control labels.
+      - The KPI names on this page are metric definitions, not click controls.
+      - Learn says some metrics show N/A when they do not apply to the selected channel.
+
+  - id: OOB-WEBTRACK-COPY-001
+    title: Copy the web tracking script
+    entity: dashboard
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Web Tracking page is open under Customer Engagement in Settings.
+    triggers:
+      - '(?i)^\s*copy (the )?(customer insights )?web tracking script\b'
+      - '(?i)^\s*set up web tracking for (a |the )?customer insights website\b'
+    required_fields: []
+    steps:
+      - action: Select all of the JavaScript code.
+        expected: The web tracking script should be selected.
+        fixed: true
+      - action: Copy the JavaScript code.
+        expected: The web tracking script should be on the clipboard.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/interaction-journey-decision
+        title: Personalize messages with web interaction data
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - The path Settings then Web Tracking is navigation and is not a step. Learn says the script is read-only.
+      - Placing the script in Power Pages, Google Tag Manager, or another site is outside Customer Insights - Journeys and is not a step.
+      - Learn names journey triggers and if-then branches as uses of web interactions and does not print those designer controls.
+      - Learn says cookie consent is the organization responsibility and that the page is not legal advice.
+
+  - id: OOB-WEBTRACK-FORM-001
+    title: Turn on web tracking for a form
+    entity: dashboard
+    app: Customer Insights - Journeys
+    preconditions:
+      - Form settings is open on the General section.
+    triggers:
+      - '(?i)^\s*turn on web tracking for (a |the )?form\b'
+      - '(?i)^\s*enable form web tracking in form settings\b'
+    required_fields: []
+    steps:
+      - action: Turn on the Web Tracking setting.
+        expected: Web tracking should be enabled for the form.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/interaction-journey-decision
+        title: Personalize messages with web interaction data
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Web Tracking setting is under Forms, Form settings, General, and that the form toggle is disabled by default.
+      - Learn does not print a separate toggle label, so this recipe uses Web Tracking.
+      - Learn says the website script is still required for form web tracking.
+
+  - id: OOB-EMAILINSIGHT-LINK-001
+    title: Select a link on the email insights click map
+    entity: dashboard
+    app: Customer Insights - Journeys
+    preconditions:
+      - The email insights click map is open.
+    triggers:
+      - '(?i)^\s*select (a |the )?link on (the )?email insights click map\b'
+      - '(?i)^\s*find (a |the )?link on (the )?email insights click map\b'
+    required_fields: []
+    steps:
+      - action: On the email insights click map, select a link in the list.
+        expected: The link location should be shown on the email design.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/email-insights
+        title: Email insights
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - The path Real-time journeys, Email, Insights is navigation and is not a step.
+      - Learn says links with zero interactions are not in the list, and does not print the control for grouping links by URL or link alias.
+      - Learn says email insights show the last 12 months of interaction data.
+
+  - id: OOB-EMAILINSIGHT-DEVICE-001
+    title: Switch the email insights click map device
+    entity: dashboard
+    app: Customer Insights - Journeys
+    preconditions:
+      - The email insights click map is open.
+    triggers:
+      - '(?i)^\s*switch (the )?email insights click map to (all devices|desktop|mobile)\b'
+      - '(?i)^\s*view (the )?email insights click map for (all devices|desktop|mobile)\b'
+    required_fields: []
+    steps:
+      - action: On the email insights click map, select all devices, desktop, or mobile.
+        expected: Interaction insights for that device type should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/email-insights
+        title: Email insights
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the all devices view is unavailable when email sections differ across devices, and that mobile includes other device types.
+
+  - id: OOB-EMAILINSIGHT-VARIATION-001
+    title: Select an email variation on the click map
+    entity: dashboard
+    app: Customer Insights - Journeys
+    preconditions:
+      - The email insights click map is open.
+    triggers:
+      - '(?i)^\s*select (an |a )?email variation on (the )?email insights click map\b'
+      - '(?i)^\s*compare email variations on (the )?email insights click map\b'
+    required_fields: []
+    steps:
+      - action: On the email insights click map, select a variation from the dropdown using Test Data.
+        expected: The click map should show that email variation.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/email-insights
+        title: Email insights
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select and search for a variation using the dropdown, and does not print the dropdown label.
+      - Learn says the click map shows only the latest email version.
+      - Learn says link insights need journeys and emails created after September 2024, and the click map needs a journey created after the October 2024 release.
+
+  - id: OOB-EMAILINSIGHT-HEATMAP-001
+    title: Show or hide the email insights heatmap
+    entity: dashboard
+    app: Customer Insights - Journeys
+    preconditions:
+      - The email insights click map is open.
+    triggers:
+      - '(?i)^\s*show (the )?heatmap on (the )?email insights click map\b'
+      - '(?i)^\s*hide (the )?heatmap on (the )?email insights click map\b'
+    required_fields: []
+    steps:
+      - action: On the email insights click map, show or hide the heatmap.
+        expected: The heatmap colors should be shown or hidden on the email design.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/email-insights
+        title: Email insights
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the heatmap control label.
+      - Learn does not print the zoom or Excel download control labels, so those are not steps.
+
+  - id: OOB-MKTTIMELINE-CONNECTOR-001
+    title: Add the marketing interactions connector to a timeline
+    entity: dashboard
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Power Apps maker experience is open.
+    triggers:
+      - '(?i)^\s*add (the )?marketing interactions connector to (a |the )?timeline\b'
+      - '(?i)^\s*add (a |the )?custom connector to (the )?customer interactions timeline\b'
+    required_fields:
+      - Constructor
+      - Resource path
+    steps:
+      - action: In the Power Apps maker experience, select Tables.
+        expected: The list of tables should be displayed.
+        fixed: true
+      - action: Open the Contact or Lead table.
+        expected: The table should open.
+        fixed: true
+      - action: Select the Forms area.
+        expected: The forms for that table should be displayed.
+        fixed: true
+      - action: Open the custom contact or lead form.
+        expected: The form editor should open.
+        fixed: true
+      - action: Select the timeline component in the form.
+        expected: The timeline component properties should be displayed.
+        fixed: true
+      - action: In the Properties pane, under Custom connectors, select Add connector.
+        expected: The New custom connector pane should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The Constructor and Resource path should show the entered values.
+        fixed: false
+        fields_from: required_fields
+      - action: In the New custom connector pane, select Save.
+        expected: The custom connector should be added to the timeline component.
+        fixed: true
+      - action: On the custom form, select Save.
+        expected: The form should be saved.
+        fixed: true
+      - action: On the custom form, select Publish.
+        expected: The custom form should be published.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/timeline
+        title: Customer interactions timeline
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints the Constructor value msdynmkt_DynamicsMktTimelineInteractionAnalytics.TimelineInteractionAnalyticsResource and the Resource path value msdynmkt_DynamicsMktTimelineInteractionAnalytics.
+      - Out-of-the-box contact and lead forms already show marketing interactions, so this sequence is for a custom form.
+      - Learn names filtering and preview and does not print those control labels.
+      - Learn says the timeline shows real-time marketing activities from the past year.
+
+  - id: OOB-FABRIC-SHORTCUT-001
+    title: Create a Fabric shortcut for Customer Insights - Journeys
+    entity: dashboard
+    app: Customer Insights - Journeys
+    preconditions:
+      - A Lakehouse is open in Microsoft Fabric.
+    triggers:
+      - '(?i)^\s*create (a |the )?fabric shortcut for customer insights journeys\b'
+      - '(?i)^\s*create (a )?dataverse shortcut to (the )?customer insights journeys data\b'
+    required_fields:
+      - Dataverse environment URL
+      - Credentials
+    steps:
+      - action: From the Lakehouse, select Get data.
+        expected: The get data choices should be displayed.
+        fixed: true
+      - action: Select New shortcut.
+        expected: The shortcut source types should be displayed.
+        fixed: true
+      - action: Select Dataverse.
+        expected: A prompt for the Dataverse environment URL and credentials should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The environment URL and credentials should be accepted.
+        fixed: false
+        fields_from: required_fields
+      - action: Select the tables to shortcut using Test Data.
+        expected: Each selected table should appear as its own shortcut.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/fabric-integration
+        title: Customer Insights - Journeys integration with Microsoft Fabric overview
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the credential must have System Administration permission and that the workspace should be secured before it is shared.
+      - Learn says Customer Insights - Journeys interaction tables appear under the Customer Insights Journeys folder only for interaction types that already have data.
+      - Learn says missing Dataverse tables are updated with Link to Fabric, and does not print that click sequence on this page.
+      - The example environment URL on the page is an illustration and is not a step value.
+
+  - id: OOB-FABRIC-LICENSE-001
+    title: Check the Fabric workspace license
+    entity: dashboard
+    app: Customer Insights - Journeys
+    preconditions:
+      - A Power BI workspace is open.
+    triggers:
+      - '(?i)^\s*check (the )?fabric workspace license info\b'
+      - '(?i)^\s*confirm premium capacity for (the )?customer insights fabric workspace\b'
+    required_fields: []
+    steps:
+      - action: Select Workspace settings.
+        expected: The workspace settings should be displayed.
+        fixed: true
+      - action: Select License info.
+        expected: The license info should show whether Trial, Fabric, or Premium capacity is selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/fabric-integration
+        title: Customer Insights - Journeys integration with Microsoft Fabric overview
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Fabric integration is available only in a premium workspace.
+      - Learn says a free Fabric trial can be used when capacity is missing, and does not print that sign-up sequence.
+
+  - id: OOB-FABRIC-GA-001
+    title: Update the semantic model for the Fabric integration
+    entity: dashboard
+    app: Customer Insights - Journeys
+    preconditions:
+      - The SQL analytics endpoint view is open.
+    triggers:
+      - '(?i)^\s*update (the )?semantic model for (the )?customer insights fabric integration\b'
+      - '(?i)^\s*refresh power bi reports for (the )?customer insights fabric integration\b'
+    required_fields: []
+    steps:
+      - action: Remove any shortcuts that point to the preview analytics folder.
+        expected: The preview shortcuts should be removed.
+        fixed: true
+      - action: Select the Reporting tab.
+        expected: The Reporting tab should be displayed.
+        fixed: true
+      - action: Update the semantic model.
+        expected: The semantic model should be updated.
+        fixed: true
+      - action: Refresh the Power BI reports.
+        expected: Data from the general availability folder should be visible.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/fabric-integration
+        title: Customer Insights - Journeys integration with Microsoft Fabric overview
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print button labels for removing shortcuts, updating the semantic model, or refreshing reports.
+      - Learn says to create new shortcuts in the Customer Insights - Journeys folder before updating the semantic model. Those clicks are OOB-FABRIC-SHORTCUT-001.
+      - Learn says access to the preview folder will be removed on December 7, and states general availability as of July 31, 2024.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/bot-protection
+    reason: The page explains how bot protection classifies clicks and answers questions, and it has no click-by-click user sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/map-guids
+    reason: The page is a reference table that maps GUIDs to email clients, browsers, operating systems, and device types, and it has no click.

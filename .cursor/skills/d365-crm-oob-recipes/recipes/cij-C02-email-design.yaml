@@ -1,0 +1,1037 @@
+area: cij-email-design
+recipes:
+  - id: OOB-MKEMAIL-BRAND-001
+    title: Apply a brand profile to a marketing email
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A marketing email is open in the email designer.
+    triggers:
+      - '(?i)^\s*apply (a |the )?brand profile to (a |the )?marketing email\b'
+      - '(?i)^\s*use (a |the )?brand profile in (a |the )?marketing email\b'
+    required_fields: []
+    steps:
+      - action: In the upper-right corner, select a profile from the Brand profile dropdown.
+        expected: The default sender for that profile should be populated in the email sending settings.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/brand-profiles-email
+        title: Use brand profiles in emails
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says a one-time sender is entered by leaving the sender field empty and inserting custom sender settings, and it does not name those controls.
+      - Creating a brand profile is a different article and is not a step here.
+
+  - id: OOB-MKEMAIL-BRANDSEND-001
+    title: Choose another brand profile sender
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A brand profile with more than one sender is applied to the open marketing email.
+    triggers:
+      - '(?i)^\s*choose another brand profile sender\b'
+      - '(?i)^\s*change (the )?brand profile sender on (a |the )?marketing email\b'
+    required_fields: []
+    steps:
+      - action: Select the lookup icon in the Sender box under Send settings.
+        expected: The other senders in the brand profile should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/brand-profiles-email
+        title: Use brand profiles in emails
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to remove the default sender before choosing another, and it does not name that remove control.
+      - The lookup icon has no text label.
+
+  - id: OOB-MKEMAIL-BRANDDYN-001
+    title: Use brand profile dynamic values in a marketing email
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - The personalization window is open in the marketing email designer.
+    triggers:
+      - '(?i)^\s*use brand profile dynamic values in (a |the )?marketing email\b'
+      - '(?i)^\s*personalize (a |the )?marketing email with brand profile values\b'
+    required_fields: []
+    steps:
+      - action: In the personalization window, open the brand profile category.
+        expected: The brand profile dynamic values should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/brand-profiles-email
+        title: Use brand profiles in emails
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Opening the personalization window is OOB-MKEMAIL-PERSONALIZE-001 and is not repeated.
+      - Learn says these values set social links on social media images and does not name that image control.
+      - Learn does not print the category label beyond brand profile category.
+
+  - id: OOB-MKEMAIL-BRANDSWAP-001
+    title: Refresh a published marketing email brand profile
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A published marketing email is open in the email designer.
+    triggers:
+      - '(?i)^\s*refresh (a |the )?published marketing email brand profile\b'
+      - '(?i)^\s*switch (a |the )?marketing email brand profile and switch back\b'
+    required_fields: []
+    steps:
+      - action: Select another brand profile from the Brand profile dropdown.
+        expected: The other brand profile should be selected.
+        fixed: true
+      - action: Select the original brand profile from the Brand profile dropdown.
+        expected: The original brand profile should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/brand-profiles-email
+        title: Use brand profiles in emails
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to open the email first. That open is omitted because the email is already open.
+      - Learn says to republish afterward and does not name that command, so it is not written as Ready to send.
+
+  - id: OOB-MKEMAIL-QRADD-001
+    title: Add a QR code to a marketing email
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A marketing email is open in the email designer.
+    triggers:
+      - '(?i)^\s*add (a |an )?qr code to (a |the )?marketing email\b'
+      - '(?i)^\s*insert (a |an )?qr code in (a |the )?marketing email\b'
+    required_fields: []
+    steps:
+      - action: Open the Elements pane.
+        expected: The Elements pane should be displayed.
+        fixed: true
+      - action: Drag a QR code element into the email.
+        expected: The QR code element should be placed in the email.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/email-qr-code
+        title: Use QR codes for event registration, links to content, or URLs
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Creating the email is OOB-MKEMAIL-NEW-001 and is not repeated.
+      - Learn names size, alignment, border spacing, and recipient tracking in the Edit QR code pane and does not name those controls.
+      - Learn says a file or video link uploads a new file or uses the asset library and does not name those controls.
+
+  - id: OOB-MKEMAIL-QREVENT-001
+    title: Link a marketing email QR code to a specific event
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A QR code element is in the open marketing email.
+    triggers:
+      - '(?i)^\s*link (a |the )?marketing email qr code to (a )?specific event\b'
+      - '(?i)^\s*add (an |a )?event registration qr code to (a |the )?marketing email\b'
+    required_fields: []
+    steps:
+      - action: Select the QR code.
+        expected: The QR code should be selected.
+        fixed: true
+      - action: Open the Edit QR code pane.
+        expected: The Edit QR code pane should be displayed.
+        fixed: true
+      - action: Select the Link to dropdown.
+        expected: The link targets should be displayed.
+        fixed: true
+      - action: Select Event registration code.
+        expected: Event registration code should be selected.
+        fixed: true
+      - action: Select the Select Event/Event registration dropdown.
+        expected: The dropdown choices should be displayed.
+        fixed: true
+      - action: Select A specific event.
+        expected: A specific event should be selected.
+        fixed: true
+      - action: In the lookup field below the dropdown, select the event.
+        expected: The event should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/email-qr-code
+        title: Use QR codes for event registration, links to content, or URLs
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn combines selecting the QR code and opening the Edit QR code pane in one numbered item.
+      - The lookup field has no text label. Learn says find the event.
+      - Learn says this QR code only provides a registration ID and that verification needs custom development.
+      - Learn says to test by sending a preview and does not name that command.
+
+  - id: OOB-MKEMAIL-QRATTR-001
+    title: Link a marketing email QR code to a trigger attribute
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A QR code element is in the open marketing email.
+    triggers:
+      - '(?i)^\s*link (a |the )?marketing email qr code to (a )?trigger attribute\b'
+      - '(?i)^\s*use (a )?trigger attribute on (a |the )?marketing email qr code\b'
+    required_fields: []
+    steps:
+      - action: Select the QR code.
+        expected: The QR code should be selected.
+        fixed: true
+      - action: Open the Edit QR code pane.
+        expected: The Edit QR code pane should be displayed.
+        fixed: true
+      - action: Select the Link to dropdown.
+        expected: The link targets should be displayed.
+        fixed: true
+      - action: Select Event registration code.
+        expected: Event registration code should be selected.
+        fixed: true
+      - action: Select the Select Event/Event registration dropdown.
+        expected: The dropdown choices should be displayed.
+        fixed: true
+      - action: Select From other source.
+        expected: From other source should be selected.
+        fixed: true
+      - action: Select the Choose an attribute dropdown.
+        expected: The data sources should be displayed.
+        fixed: true
+      - action: Select the data source to link to.
+        expected: The data source should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/email-qr-code
+        title: Use QR codes for event registration, links to content, or URLs
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not name the data sources in the Choose an attribute dropdown.
+      - The missing-registration and active-layer troubleshooting items are not designer clicks.
+
+  - id: OOB-MKEMAIL-HTMLON-001
+    title: Turn enhanced HTML controls on or off
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - Feature switches is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*enable enhanced html controls for marketing email\b'
+      - '(?i)^\s*disable enhanced html controls for marketing email\b'
+    required_fields: []
+    steps:
+      - action: Enable or disable the enhanced HTML controls toggle inside the Email editor section.
+        expected: The enhanced HTML controls toggle should show the chosen state.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/email-creation-with-html-edits
+        title: Use enhanced HTML controls and import HTML snippets
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Settings, Overview, Feature switches. That navigation is omitted.
+      - Learn says a custom section loses rendering support.
+
+  - id: OOB-MKEMAIL-HTMLMARK-001
+    title: Mark a marketing email section as custom
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - The HTML editor window is open for a marketing email.
+    triggers:
+      - '(?i)^\s*mark (a |the )?marketing email section as custom\b'
+      - '(?i)^\s*protect (a |the )?marketing email html from post-processing\b'
+    required_fields: []
+    steps:
+      - action: Select the section of the email to mark as custom.
+        expected: The section should be selected in the HTML editor.
+        fixed: true
+      - action: Select the Mark section as custom button on the top left corner of the HTML editor window.
+        expected: The selected code should be wrapped with the custom code tags and highlighted with a green border.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/email-creation-with-html-edits
+        title: Use enhanced HTML controls and import HTML snippets
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not name the control that opens the HTML editor.
+      - Learn says to move the dock to the bottom of the page and does not name that control.
+      - Learn says to edit HTML directly in the code editor and does not name a field.
+
+  - id: OOB-MKEMAIL-HTMLSNIP-001
+    title: Import an HTML snippet into a marketing email
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - The HTML editor window is open for a marketing email.
+    triggers:
+      - '(?i)^\s*import (an |a )?html snippet into (a |the )?marketing email\b'
+      - '(?i)^\s*import (an |a )?html code snippet into (a |the )?marketing email\b'
+    required_fields: []
+    steps:
+      - action: Select the section where the code snippet should be imported.
+        expected: The section should be selected in the HTML editor.
+        fixed: true
+      - action: Select the Import code snippet button on the HTML editor window.
+        expected: The code snippet should be added to the HTML editor and highlighted with a green border.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/email-creation-with-html-edits
+        title: Use enhanced HTML controls and import HTML snippets
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the button opens a window and does not name the control inside that window.
+
+  - id: OOB-MKEMAIL-FONTBROWSE-001
+    title: Add a marketing email custom font from the library
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A marketing email is open in the email designer.
+    triggers:
+      - '(?i)^\s*add (a )?custom font from the library to (a |the )?marketing email\b'
+      - '(?i)^\s*browse (the )?library for (a )?marketing email custom font\b'
+    required_fields: []
+    steps:
+      - action: Select the Theme tab.
+        expected: The Theme tab should be displayed.
+        fixed: true
+      - action: Select Browse library.
+        expected: A list of custom fonts should be displayed.
+        fixed: true
+      - action: Select a font from the list.
+        expected: The font should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/use-custom-fonts
+        title: Use custom fonts in emails
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The sentence that introduces Browse library is corrupted on the page, so the scroll target is not copied.
+      - Learn also says to upload a new font from that list and does not name that control.
+      - Learn also names the Theme tab in form designers and in a brand profile.
+      - The design page calls the theme control the theme brush icon, which is OOB-MKEMAIL-THEME-001. This page says Theme tab.
+
+  - id: OOB-MKEMAIL-FONTFILE-001
+    title: Upload a custom font file for a marketing email
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A marketing email is open in the email designer.
+    triggers:
+      - '(?i)^\s*upload (a )?custom font file for (a |the )?marketing email\b'
+      - '(?i)^\s*add (a )?custom font file to (a |the )?marketing email\b'
+    required_fields: []
+    steps:
+      - action: Select the Theme tab.
+        expected: The Theme tab should be displayed.
+        fixed: true
+      - action: Select Upload font files from the Add custom font dropdown.
+        expected: The font file choice from the system should be displayed.
+        fixed: true
+      - action: Select the font file from the system.
+        expected: The font file should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/use-custom-fonts
+        title: Use custom fonts in emails
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn lowercases upload font files in the step sentence and bolds Upload font files as the method name.
+      - Learn does not name the file picker.
+      - A later sentence on the page is corrupted and repeats the word dropdown after the file step.
+
+  - id: OOB-MKEMAIL-FONTURL-001
+    title: Add a marketing email custom font from a URL
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Add font using URL dialog box is open.
+    triggers:
+      - '(?i)^\s*add (a )?custom font by url to (a |the )?marketing email\b'
+      - '(?i)^\s*add (a )?marketing email custom font from (a )?url\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} in the Add font using URL dialog box using Test Data.
+        expected: The dialog should show the entered font URL.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/use-custom-fonts
+        title: Use custom fonts in emails
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not name the control that opens the Add font using URL dialog box, or the field inside it.
+      - The Google Fonts browser steps are outside Customer Insights - Journeys and are not steps.
+      - Learn says woff and woff2 are the most compatible email formats.
+
+  - id: OOB-MKEMAIL-BROWSERON-001
+    title: Enable view in browser for marketing email
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - Feature switches is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*enable view in browser for (a |the )?marketing email\b'
+    required_fields: []
+    steps:
+      - action: Enable the View in browser feature toggle in the Email editor section.
+        expected: The View in browser toggle should be enabled.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/view-email-in-browser
+        title: Enhance email engagement by allowing browser viewing
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Settings and select Feature switches. That navigation is omitted.
+      - Learn says the link works for contacts, leads, or Customer Insights - Data profiles sent through journeys, and not for previously sent emails.
+      - View in browser is disabled by default.
+
+  - id: OOB-MKEMAIL-BROWSER-001
+    title: Add a view in browser link to a marketing email
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A marketing email is open in the email editor.
+    triggers:
+      - '(?i)^\s*add (a |the )?view in browser link to (a |the )?marketing email\b'
+      - '(?i)^\s*let (a )?customer view (a |the )?marketing email in (a |the )?browser\b'
+    required_fields: []
+    steps:
+      - action: Highlight the text that should view the email in a browser.
+        expected: The text should be highlighted.
+        fixed: true
+      - action: Select the Link icon.
+        expected: The Insert link pop-up should be displayed.
+        fixed: true
+      - action: In the Insert link pop-up, expand the Link to dropdown.
+        expected: The link targets should be displayed.
+        fixed: true
+      - action: Select View in browser.
+        expected: View in browser should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/view-email-in-browser
+        title: Enhance email engagement by allowing browser viewing
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the link text can be named freely and does not name that text field.
+      - Learn calls the control the Link icon and does not show a separate text label.
+      - Learn does not name a confirm control on the Insert link pop-up.
+
+  - id: OOB-MKEMAIL-CALENDAR-001
+    title: Add an Add to Calendar button to a marketing email
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A marketing email is open in the email designer.
+    triggers:
+      - '(?i)^\s*add (an |a )?icalendar button to (a |the )?marketing email\b'
+      - '(?i)^\s*generate (an |a )?icalendar file from (a |the )?marketing email\b'
+    required_fields: []
+    steps:
+      - action: Add a button in the email designer.
+        expected: The button should be added.
+        fixed: true
+      - action: Select the Properties tab.
+        expected: The Properties tab should be displayed.
+        fixed: true
+      - action: Select the Link to dropdown.
+        expected: The link targets should be displayed.
+        fixed: true
+      - action: Select Add to Calendar.
+        expected: The What should be added to calendar dropdown should be displayed.
+        fixed: true
+      - action: Select the What should be added to calendar dropdown.
+        expected: The calendar content choices should be displayed.
+        fixed: true
+      - action: Select Only the event, Only the sessions, or Both event and associated sessions.
+        expected: The chosen calendar content should be selected.
+        fixed: true
+      - action: Select the event to link to.
+        expected: The event should be selected.
+        fixed: true
+      - action: Enter {fields} in the Button text field using Test Data.
+        expected: The button should show the entered text.
+        fixed: false
+        fields_from:
+          - Button text
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/add-to-calendar
+        title: Generate iCalendar files for events and sessions
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not name the control that adds the button, or the control that selects the event.
+      - Learn says button style can be changed in the Style section and does not name those controls.
+      - Learn says a contact who did not register for the selected event or session will not see the button.
+
+  - id: OOB-EVENT-ICALDESC-001
+    title: Edit iCalendar descriptions on an event
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The event record is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*edit (the )?icalendar description on (an |a |the )?event\b'
+      - '(?i)^\s*set (the )?event calendar content for (an |a |the )?icalendar file\b'
+    required_fields: []
+    steps:
+      - action: Select the Additional information tab.
+        expected: The Calendar content section should be displayed.
+        fixed: true
+      - action: Enter {fields} in the Calendar content section using Test Data.
+        expected: The calendar description should show the entered value.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/add-to-calendar
+        title: Generate iCalendar files for events and sessions
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to the Event planning work area and choose the event. That navigation is omitted.
+      - Learn describes a left section for HTML calendars such as Outlook and a right section for text-only calendars such as Gmail and Apple Calendar, and it does not name those fields.
+      - For streamed events, Learn says a check-in button is added when calendar content is empty, and that a new button can use the wildcard msevtmgt_checkin_url. It does not name the remove control.
+
+  - id: OOB-MKEMAIL-LANGUAGE-001
+    title: Set the marketing email language
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A marketing email is open.
+    triggers:
+      - '(?i)^\s*set (the )?marketing email language\b'
+      - '(?i)^\s*choose (the )?language for (a |the )?marketing email\b'
+    required_fields: []
+    steps:
+      - action: Select the Summary tab.
+        expected: The Summary tab should be displayed.
+        fixed: true
+      - action: Select the language in the Language field.
+        expected: The language should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/email-properties
+        title: Set the sender, receiver, language and legal designation for a message
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not say whether the Language field is a dropdown, a lookup, or text.
+      - Learn lists legal designation in the introduction and does not name a field or control for it.
+      - The page title on Learn omits the comma before and that the manifest page name includes.
+
+  - id: OOB-MKEMAIL-SENDER-001
+    title: Set the marketing email sender and receiver
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A marketing email is open.
+    triggers:
+      - '(?i)^\s*set (the )?marketing email sender and receiver\b'
+      - '(?i)^\s*set (the )?from address on (a |the )?marketing email\b'
+    required_fields: []
+    steps:
+      - action: Select the Summary tab.
+        expected: The Summary tab should be displayed.
+        fixed: true
+      - action: Enter {fields} in the From name, From address, To address, and Reply-to address fields using Test Data.
+        expected: The sender and receiver fields should show the entered values.
+        fixed: false
+        fields_from:
+          - From name
+          - From address
+          - To address
+          - Reply-to address
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/email-properties
+        title: Set the sender, receiver, language and legal designation for a message
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Dynamic From name uses the Personalization button, which is OOB-MKEMAIL-PERSONALIZE-001 and is not repeated.
+      - Learn says the To address should usually be the contact email token and should not be a static address.
+      - Learn says a new message may change the From address to a DKIM-authenticated domain.
+
+  - id: OOB-MKEMAIL-ASSIST-001
+    title: Define a dynamic From address or Reply-to address
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - The marketing email Summary tab is open.
+    triggers:
+      - '(?i)^\s*define (a )?dynamic from address on (a |the )?marketing email\b'
+      - '(?i)^\s*define (a )?dynamic reply-to address on (a |the )?marketing email\b'
+    required_fields: []
+    steps:
+      - action: Select the Assist edit button for the From address or the Reply-to address.
+        expected: The control for an alternative dynamic value should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/email-properties
+        title: Set the sender, receiver, language and legal designation for a message
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints Assist edit button button once. The label used here is Assist edit.
+      - Learn does not describe the screen that Assist edit opens.
+      - The custom-attributes page uses the same Assist edit button on the text-formatting toolbar for dynamic content.
+
+  - id: OOB-MKEMAIL-PLAINTEXT-001
+    title: Edit the plain text version of a marketing email
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A marketing email is open.
+    triggers:
+      - '(?i)^\s*edit (the )?plain text version of (a |the )?marketing email\b'
+    required_fields: []
+    steps:
+      - action: Select the Summary tab.
+        expected: The Summary tab should be displayed.
+        fixed: true
+      - action: Scroll to the Plain Text section.
+        expected: The Plain Text section should be displayed.
+        fixed: true
+      - action: Clear the Automatically generate check box.
+        expected: The text field should be unlocked.
+        fixed: true
+      - action: Enter {fields} in the text field in the Plain Text section using Test Data.
+        expected: The plain text should show the entered value.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/email-properties
+        title: Set the sender, receiver, language and legal designation for a message
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn calls the unlocked control the text field and does not print a separate field label.
+      - Learn says clearing Automatically generate stops the plain text from tracking later HTML edits.
+
+  - id: OOB-MKEMAIL-PLAINAUTO-001
+    title: Restore automatic plain text on a marketing email
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Plain Text section is visible and Automatically generate is cleared.
+    triggers:
+      - '(?i)^\s*restore automatic plain text on (a |the )?marketing email\b'
+      - '(?i)^\s*turn on automatic plain text for (a |the )?marketing email\b'
+    required_fields: []
+    steps:
+      - action: Select the Automatically generate check box.
+        expected: The plain text should update to match the HTML design.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/email-properties
+        title: Set the sender, receiver, language and legal designation for a message
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says reselecting Automatically generate removes plain-text customizations.
+
+  - id: OOB-MKEMAIL-FORMFACTOR-001
+    title: Preview a marketing email on a form factor
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Preview and test tab is open for a marketing email.
+    triggers:
+      - '(?i)^\s*preview (a |the )?marketing email on (a |another )?(form factor|device)\b'
+    required_fields: []
+    steps:
+      - action: Select a form factor icon in the right pane.
+        expected: The preview should show that form factor.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/email-preview
+        title: Check your work using previews and test sends
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Opening the Preview and test tab and choosing sample data is OOB-MKEMAIL-PREVIEW-001 and is not repeated.
+      - Learn names desktop, tablet, and phone, and portrait and landscape, and does not print the icon labels.
+
+  - id: OOB-MKEMAIL-INBOX-001
+    title: Preview a marketing email in an email client
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Preview and test tab is open for a marketing email.
+    triggers:
+      - '(?i)^\s*preview (a |the )?marketing email in (an |a )?email client\b'
+      - '(?i)^\s*open (the )?marketing email inbox preview\b'
+    required_fields: []
+    steps:
+      - action: Select the Email clients tab.
+        expected: A grid of email client icons should be displayed.
+        fixed: true
+      - action: Select a dimmed email client icon.
+        expected: That inbox preview should be generated and the icon should unlock.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/email-preview
+        title: Check your work using previews and test sends
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn calls the tab both Email clients and Inbox Preview. The procedure name Email clients is used here.
+      - Each icon is labeled with a platform or client name and starts dimmed with a key icon. No single label is printed.
+      - Litmus provides the previews. The license includes 100 inbox previews per month for the organization.
+      - Learn says to enable Litmus under Feature switches, Email editor, Litmus integration. That navigation is omitted.
+      - After the free previews are used, Learn says an option to sign in to Litmus appears and does not print that control's label.
+
+  - id: OOB-MKEMAIL-TESTSEND-001
+    title: Test send a marketing email
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A marketing email is open and Test Send is on the command bar.
+    triggers:
+      - '(?i)^\s*test send (a |the )?marketing email\b'
+      - '(?i)^\s*send (a )?test marketing email\b'
+    required_fields: []
+    steps:
+      - action: Select Test Send on the command bar.
+        expected: The error check should run and the flyout should open when the check passes.
+        fixed: true
+      - action: Enter {fields} in the Email address field using Test Data.
+        expected: The Email address field should show the entered value.
+        fixed: false
+        fields_from:
+          - Email address
+      - action: Select a contact record for Test contact.
+        expected: The contact record should be selected.
+        fixed: true
+      - action: Select a content-settings record for Test content settings.
+        expected: The content-settings record should be selected.
+        fixed: true
+      - action: Select the Save button at the bottom of the flyout panel.
+        expected: The test message should be sent to the specified email addresses.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/email-preview
+        title: Check your work using previews and test sends
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn capitalizes the command bar label as Test Send and the live-message label as Test send.
+      - The error check is started by Test Send. Check content is OOB-MKEMAIL-CHECK-001 and is not this command.
+      - Learn says Email address accepts one or more addresses, separated by commas.
+      - Learn says email analytics are not affected by a test send.
+      - Learn says preference center links, double opt-in logic, and the view in browser link are not fully supported in a test send.
+
+  - id: OOB-MKEMAIL-TESTLIVE-001
+    title: Test send a live marketing email
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A live marketing email is open.
+    triggers:
+      - '(?i)^\s*test send (a |the )?live marketing email\b'
+    required_fields: []
+    steps:
+      - action: Select the three dots on the right of the command bar.
+        expected: The Test send button should be displayed.
+        fixed: true
+      - action: Select Test send.
+        expected: The error check should run and the flyout should open when the check passes.
+        fixed: true
+      - action: Enter {fields} in the Email address field using Test Data.
+        expected: The Email address field should show the entered value.
+        fixed: false
+        fields_from:
+          - Email address
+      - action: Select a contact record for Test contact.
+        expected: The contact record should be selected.
+        fixed: true
+      - action: Select a content-settings record for Test content settings.
+        expected: The content-settings record should be selected.
+        fixed: true
+      - action: Select the Save button at the bottom of the flyout panel.
+        expected: The test message should be sent to the specified email addresses.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/email-preview
+        title: Check your work using previews and test sends
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The three dots have no text label.
+      - Learn says a live message hides Test send until the three dots are selected.
+
+  - id: OOB-MKEMAIL-DEDUP-001
+    title: Enable marketing email deduplication
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - Feature switches is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*enable marketing email deduplication\b'
+      - '(?i)^\s*prevent duplicate marketing emails to (a )?shared address\b'
+    required_fields: []
+    steps:
+      - action: Enable the Email deduplication feature toggle in the Email sending section.
+        expected: The Email deduplication toggle should be enabled.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/email-deduplication
+        title: Prevent duplicate emails to shared email addresses
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Settings and select Feature switches. That navigation is omitted.
+      - Learn says deduplication is disabled by default and applies per email within one journey.
+      - Learn describes an exit on the Email blocked trigger and points that procedure to another page.
+
+  - id: OOB-MKEMAIL-DUPADDR-001
+    title: View duplicate marketing email addresses
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - Delivery and interaction details for the journey or email are open.
+    triggers:
+      - '(?i)^\s*view duplicate marketing email addresses\b'
+      - '(?i)^\s*view (the )?duplicate recipient address category\b'
+    required_fields: []
+    steps:
+      - action: Read the Duplicate recipient address category in the blocked section.
+        expected: The duplicated email addresses should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/email-deduplication
+        title: Prevent duplicate emails to shared email addresses
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to the journey or email Delivery and interaction details and does not name those clicks.
+
+  - id: OOB-MKEMAIL-A11Y-001
+    title: Run the marketing email accessibility checker
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A marketing email is open.
+    triggers:
+      - '(?i)^\s*run (the )?marketing email accessibility checker\b'
+      - '(?i)^\s*check (the )?marketing email accessibility\b'
+    required_fields: []
+    steps:
+      - action: Select the Designer tab.
+        expected: Email checker should be displayed.
+        fixed: true
+      - action: Select the Accessibility checker under Email checker.
+        expected: The accessibility issues should be listed.
+        fixed: true
+      - action: Select an accessibility issue.
+        expected: Help for that issue should be displayed.
+        fixed: true
+      - action: Select Check it again.
+        expected: The accessibility checker should run again.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/email-accessibility
+        title: Email accessibility checker
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to drill down into an issue and does not name that control.
+      - Check content is OOB-MKEMAIL-CHECK-001 and is not this checker.
+
+  - id: OOB-MKEMAIL-SENTON-001
+    title: Enable exact copies of sent marketing emails
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - Feature switches is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*enable exact copies of sent marketing emails\b'
+      - '(?i)^\s*show sent marketing emails on (the )?interaction timeline\b'
+    required_fields: []
+    steps:
+      - action: Enable the Show exact copy of sent emails feature toggle in the Contact timeline section.
+        expected: The Show exact copy of sent emails toggle should be enabled.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/view-previously-sent-emails
+        title: Reference copies of sent emails in the interaction timeline
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Settings and select Feature switches. That navigation is omitted.
+      - Learn says copies apply only to emails sent after the feature is enabled, and that copies stay for one year.
+
+  - id: OOB-MKEMAIL-SENTCOPY-001
+    title: View a sent marketing email on the timeline
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - The contact or lead is open on the Summary tab.
+    triggers:
+      - '(?i)^\s*view (a |the )?sent marketing email on (the )?(contact|lead) timeline\b'
+      - '(?i)^\s*view (an |the )?exact copy of (a |the )?sent marketing email\b'
+    required_fields: []
+    steps:
+      - action: On the Timeline, read the exact copy of the sent email.
+        expected: The exact copy of the sent email should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/view-previously-sent-emails
+        title: Reference copies of sent emails in the interaction timeline
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select Contacts or Leads from the left navigation and then choose the record. That navigation is omitted.
+      - Learn calls the Timeline the center tile on the Summary tab and does not name a control that opens one copy.
+
+  - id: OOB-MKEMAIL-HTMLPASTE-001
+    title: Import external HTML into the designer
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A marketing email, page, or form is open in the designer.
+    triggers:
+      - '(?i)^\s*import external html into (a |the )?(marketing email|page|form) designer\b'
+      - '(?i)^\s*paste external html into (a |the )?marketing email\b'
+    required_fields: []
+    steps:
+      - action: Select the HTML tab under Design.
+        expected: The HTML tab should be displayed.
+        fixed: true
+      - action: Clear all content from the HTML tab.
+        expected: The HTML tab should be empty.
+        fixed: true
+      - action: Paste the external HTML into the HTML tab.
+        expected: The pasted HTML should appear in the HTML tab.
+        fixed: true
+      - action: Select the Designer tab under Design.
+        expected: The Designer tab should show the full-page editor when the drag-and-drop meta tag is absent.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/custom-template-attributes
+        title: Use custom attributes to enable designer features in emails, pages, and forms
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Creating a marketing email is OOB-MKEMAIL-NEW-001 and is not repeated. Learn also says to create a page or form and does not name those commands.
+      - Learn says to clear the HTML tab and does not name a clear control.
+      - The meta tags, data-container, data-locked, data-protected, and data-editorblocktype values are HTML references and are not clicks.
+
+  - id: OOB-MKEMAIL-FULLPAGE-001
+    title: Set element properties in the full-page editor
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - The full-page editor is open on the Designer tab.
+    triggers:
+      - '(?i)^\s*set (a |the )?full-page editor element properties\b'
+      - '(?i)^\s*edit (an |a )?element in (the )?marketing email full-page editor\b'
+    required_fields: []
+    steps:
+      - action: Double-click an image, link, or other element.
+        expected: A pop-up dialog for that element's properties should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/custom-template-attributes
+        title: Use custom attributes to enable designer features in emails, pages, and forms
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn also names the text-formatting toolbar and does not list its buttons except Assist edit.
+
+  - id: OOB-MKEMAIL-ASSISTBAR-001
+    title: Add dynamic content with Assist edit
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - The full-page editor is open on the Designer tab.
+    triggers:
+      - '(?i)^\s*add dynamic content with assist edit in (a |the )?marketing email\b'
+      - '(?i)^\s*use assist edit for dynamic content in (a |the )?marketing email\b'
+    required_fields: []
+    steps:
+      - action: On the text-formatting toolbar, select the Assist edit button.
+        expected: The dynamic content choices should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/custom-template-attributes
+        title: Use custom attributes to enable designer features in emails, pages, and forms
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Assist edit adds dynamic content such as field values from the recipient contact record, and it does not name those fields.
+      - The email-properties page uses Assist edit on From address and Reply-to address. That path is OOB-MKEMAIL-ASSIST-001.
+
+  - id: OOB-MKEMAIL-DRAGEL-001
+    title: Drag a design element into a marketing email
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Designer tab is open and drag-and-drop editing is enabled.
+    triggers:
+      - '(?i)^\s*drag (a |an )?design element into (a |the )?marketing email\b'
+      - '(?i)^\s*add (a |an )?design element to (a |the )?marketing email container\b'
+    required_fields: []
+    steps:
+      - action: Drag a design element into a container.
+        expected: The design element should appear in the container.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/custom-template-attributes
+        title: Use custom attributes to enable designer features in emails, pages, and forms
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says drag-and-drop is enabled by a meta tag in the HTML tab. That tag is code, not a labeled control.
+      - Learn says to configure the element in the Properties panel and does not list those fields.
+      - Learn tells the user to drag into a data-container region and does not print a separate container button label.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/email-theme
+    reason: The only clicks are the theme brush icon and then input fields, buttons, text, labels, or error messages, already covered by OOB-MKEMAIL-THEME-001, and font, color, size, border, and background have no control labels.
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/email-dark-mode
+    reason: The page is design guidance for light and dark modes and names preview, Litmus, heatmap analytics, and live editing without a control label or numbered click sequence.

@@ -5,8 +5,8 @@ Case objects and requirement gaps → the ADO import workbook via the canonical 
 test-agent (mode `from-user-story-excel`)
 
 ## Must / Must NOT
-- Must: persist `artifacts/intake/test_cases/<date>-msd-test-case-rows.json` using the shape in `msd-test-case-rows-json-template.md`, then run
-  `python scripts/msd_test_case_xlsx.py write --json <rows.json> --out artifacts/intake/test_cases/<date>_TestCases_<FeatureName>.xlsx --working-csv artifacts/intake/test_cases/<date>-msd-test-cases-working.csv`. Pass `test_case_title`, `description`, `pretest_setup`, `area_path`, `ac_ids`, `path_type`, `story_class`, and the functional steps through. Pass `gaps` on the same JSON. Do not compose step text. Then run `scripts/msd_clarification_report.py` for the clarification log. The log includes requirement gaps and scope questions.
+- Must: persist `artifacts/intake/test_cases/<input-stem>/<date>-msd-test-case-rows.json` using the shape in `msd-test-case-rows-json-template.md`, then run
+  `python scripts/msd_test_case_xlsx.py write --json <rows.json> --out Sprints/Sprint_1/<feature>/<date>_TestCases_<FeatureName>.xlsx --working-csv artifacts/intake/test_cases/<input-stem>/<date>-msd-test-cases-working.csv`. Pass `test_case_title`, `description`, `pretest_setup`, `area_path`, `ac_ids`, `path_type`, `story_class`, and the functional steps through. Pass `gaps` on the same JSON. Do not compose step text. Then run `scripts/msd_clarification_report.py` for the clarification log. The log includes requirement gaps and scope questions.
 - Must: pass `project_label` from `.cursor/config.yaml` `project.name` when it is not a placeholder; otherwise omit and let the rulebook fallback apply.
 - Must NOT: hand-build xlsx/csv text; add sheets or columns the rulebook does not name; copy bootstrap workbook values; fill Actual Result, Defect ID, or non-default Status; push a gap row as a Test Case.
 

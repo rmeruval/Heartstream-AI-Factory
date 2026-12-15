@@ -1,0 +1,317 @@
+area: cij-marketing-email
+recipes:
+  - id: OOB-MKEMAIL-NEW-001
+    title: Create a marketing email
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Emails list is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*create (a |an )?(new )?marketing email\b'
+    required_fields:
+      - Email name
+      - Subject
+    steps:
+      - action: Select New on the command bar.
+        expected: The template choices should be displayed.
+        fixed: true
+      - action: Select a template, or select Skip.
+        expected: The email designer should open.
+        fixed: true
+      - action: Enter {fields} in the Email name field using Test Data.
+        expected: The email name should show the entered value.
+        fixed: false
+        fields_from:
+          - Email name
+      - action: Select Add a subject.
+        expected: The Email header pane should show the Subject field.
+        fixed: true
+      - action: Enter {fields} in the Subject field using Test Data.
+        expected: The subject should show the entered value.
+        fixed: false
+        fields_from:
+          - Subject
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/email-design
+        title: Create a new email and design its content
+        retrieved: "2026-12-07"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also calls the command + New on the send-now page.
+      - From Name, From Address, Subject, and Pre-header moved from the right pane to the canvas in April 2023.
+      - Copilot draft and rewrite stay on the Copilot pages, which are outside this scope.
+
+  - id: OOB-MKEMAIL-TEMPLATE-001
+    title: Save a marketing email as a template
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A marketing email is open in the email designer.
+    triggers:
+      - '(?i)^\s*save (a |the )?marketing email as (a )?template\b'
+    required_fields: []
+    steps:
+      - action: Select Save as template on the command bar.
+        expected: The email should be saved as a template.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/email-design
+        title: Create a new email and design its content
+        retrieved: "2026-12-07"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also describes working in Customer Insights - Journeys, Assets, Templates. That path is navigation and is not a step here.
+
+  - id: OOB-MKEMAIL-THEME-001
+    title: Style a marketing email with the theme brush
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A marketing email is open in the email designer.
+    triggers:
+      - '(?i)^\s*style (a |the )?marketing email with (a |the )?theme\b'
+    required_fields: []
+    steps:
+      - action: Select the theme brush icon in the right pane.
+        expected: The theme section should be displayed.
+        fixed: true
+      - action: Select input fields, buttons, text, labels, or error messages.
+        expected: The properties for that element type should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/email-design
+        title: Create a new email and design its content
+        retrieved: "2026-12-07"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn calls the control both the brush icon and the theme brush icon. It has no text label.
+
+  - id: OOB-MKEMAIL-PERSONALIZE-001
+    title: Personalize a marketing email
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A marketing email is open in the email designer.
+    triggers:
+      - '(?i)^\s*personalize (a |the )?marketing email\b'
+    required_fields:
+      - Label
+    steps:
+      - action: Select the Personalization button in the toolbar.
+        expected: The personalization choices should be displayed.
+        fixed: true
+      - action: Select Select a data field.
+        expected: The data source choices should be displayed.
+        fixed: true
+      - action: Select Audience, Trigger, or Compliance.
+        expected: The attributes for that data source should be displayed.
+        fixed: true
+      - action: Enter {fields} in the Label field using Test Data.
+        expected: The label should show the entered value.
+        fixed: false
+        fields_from:
+          - Label
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-email
+        title: Email overview
+        retrieved: "2026-12-07"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the attribute list can be searched. The search control is not named, so that step is omitted.
+      - The page title on Learn is Create Customer Insights - Journeys emails. The table of contents calls it Email overview.
+
+  - id: OOB-MKEMAIL-FILELINK-001
+    title: Link a marketing email to a library file
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A text, button, or image element is selected in the marketing email designer.
+    triggers:
+      - '(?i)^\s*link (a |the )?marketing email to (a )?(library |asset )?file\b'
+    required_fields: []
+    steps:
+      - action: Select the Link to dropdown.
+        expected: The link targets should be displayed.
+        fixed: true
+      - action: Select File download.
+        expected: The file choices should be displayed.
+        fixed: true
+      - action: Select Choose a file.
+        expected: The library choices should be displayed.
+        fixed: true
+      - action: Select Browse library.
+        expected: The asset library should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-email
+        title: Email overview
+        retrieved: "2026-12-07"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Upload to library is a separate recipe. Learn does not name the control that confirms the chosen file.
+
+  - id: OOB-MKEMAIL-UPLOAD-001
+    title: Upload a file while linking a marketing email
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - File download is selected in the Link to dropdown of a marketing email.
+    triggers:
+      - '(?i)^\s*upload (a |the )?file while linking (a |the )?marketing email\b'
+    required_fields: []
+    steps:
+      - action: Select Upload to library.
+        expected: The file upload should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-email
+        title: Email overview
+        retrieved: "2026-12-07"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not name the control that picks the file from the computer.
+
+  - id: OOB-MKEMAIL-PREVIEW-001
+    title: Preview a marketing email with sample data
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A marketing email is open in the email designer.
+    triggers:
+      - '(?i)^\s*preview (a |the )?marketing email with sample data\b'
+    required_fields: []
+    steps:
+      - action: Select the Preview and test tab.
+        expected: The preview should be displayed.
+        fixed: true
+      - action: Select Edit sample data.
+        expected: The Audience data pane should be displayed.
+        fixed: true
+      - action: Select a sample audience member.
+        expected: The preview should show that audience member's content.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-email
+        title: Email overview
+        retrieved: "2026-12-07"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says a test send adds [Test] to the subject. The send control on this tab is not named.
+
+  - id: OOB-MKEMAIL-CHECK-001
+    title: Check marketing email content
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A marketing email is open.
+    triggers:
+      - '(?i)^\s*check (the )?marketing email content\b'
+    required_fields: []
+    steps:
+      - action: Select Check content on the command bar.
+        expected: The validation result should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/email-check-golive
+        title: Check for errors, go live, and deliver
+        retrieved: "2026-12-07"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also runs this check when Ready to send or Test send is selected.
+
+  - id: OOB-MKEMAIL-READY-001
+    title: Make a marketing email ready to send
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A marketing email is open.
+    triggers:
+      - '(?i)^\s*make (a |the )?marketing email ready to send\b'
+    required_fields: []
+    steps:
+      - action: Select Ready to send on the command bar.
+        expected: The message should be published when the validation check passes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/email-check-golive
+        title: Check for errors, go live, and deliver
+        retrieved: "2026-12-07"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - The send-now page capitalizes the same command as Ready to Send.
+
+  - id: OOB-MKEMAIL-SENDNOW-001
+    title: Send a marketing email now
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A marketing email is open in the email editor and the Send now feature switch is on.
+    triggers:
+      - '(?i)^\s*send (a |the )?marketing email now\b'
+    required_fields: []
+    steps:
+      - action: Select Ready to Send.
+        expected: The button should change to Send now or Schedule for later.
+        fixed: true
+      - action: Select Send now.
+        expected: The published segment choices should be displayed.
+        fixed: true
+      - action: Select a published segment.
+        expected: The segment should be selected.
+        fixed: true
+      - action: Select Preview.
+        expected: The segment preview should be displayed.
+        fixed: true
+      - action: Select Send.
+        expected: The email should be queued.
+        fixed: true
+      - action: Select View Customer Journey.
+        expected: The journey created for the email should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/email-without-journey
+        title: Use Send now to send emails instantly
+        retrieved: "2026-12-07"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the feature is hidden until an admin turns on Settings, Overview, Feature switches, Email editor, Send now.
+      - View Segment is the other confirmation control and is not this recipe.
+      - Send now only supports published contact or lead segments.
+
+  - id: OOB-MKEMAIL-SCHEDULE-001
+    title: Schedule a marketing email for later
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A marketing email is open and Ready to Send has changed the command to Schedule for later.
+    triggers:
+      - '(?i)^\s*schedule (a |the )?marketing email for later\b'
+    required_fields:
+      - Send date
+    steps:
+      - action: Select Schedule for later.
+        expected: The date prompt should be displayed.
+        fixed: true
+      - action: Enter {fields} for the send date using Test Data.
+        expected: The send date should show the entered value.
+        fixed: false
+        fields_from:
+          - Send date
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/email-without-journey
+        title: Use Send now to send emails instantly
+        retrieved: "2026-12-07"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to choose a date. It does not name the date control.

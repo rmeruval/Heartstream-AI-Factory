@@ -1,0 +1,441 @@
+area: cij-journey-events
+recipes:
+  - id: OOB-JOURNEY-CC-001
+    title: Add email CC recipients on a journey
+    entity: journey
+    app: Customer Insights - Journeys
+    preconditions:
+      - A journey is open in the journey designer.
+    triggers:
+      - '(?i)^\s*add (email )?cc recipients to (a |the )?journey\b'
+      - '(?i)^\s*add carbon copy recipients to (a |the )?journey\b'
+    required_fields: []
+    steps:
+      - action: Select the Send an email action.
+        expected: The email action settings should be displayed.
+        fixed: true
+      - action: Select Select a recipient.
+        expected: The relation to the target audience should be available.
+        fixed: true
+      - action: Select the relation to the target audience.
+        expected: The recipient choices should be displayed.
+        fixed: true
+      - action: Select up to five recipients.
+        expected: The chosen recipients should show on the email action.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-add-cc-recipients
+        title: Add email carbon copy recipients to journeys
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the CC feature is disabled by default and is enabled under Settings, Feature Switches, in the Customer Journey section. That settings path is not a step here, and Learn does not name the switch.
+      - Learn does not name the relation picker or the recipient list. It says the relation is to the target audience, contact or lead, and that the entities should contain email addresses.
+
+  - id: OOB-JOURNEY-TRIGGERCOND-001
+    title: Personalize a journey trigger using conditions
+    entity: journey
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Choose a trigger dialogue is open.
+    triggers:
+      - '(?i)^\s*personalize (a |the )?journey trigger using conditions\b'
+      - '(?i)^\s*add a condition to (a |the )?journey trigger\b'
+    required_fields: []
+    steps:
+      - action: In the Choose a trigger dialogue, select the Opportunity created trigger.
+        expected: The Opportunity created trigger should be selected.
+        fixed: true
+      - action: Select +Add condition.
+        expected: The attribute choices should be displayed.
+        fixed: true
+      - action: Search for the budget attribute from the Opportunity table.
+        expected: The budget attribute should be shown for the condition.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-personalize-triggers
+        title: Personalize triggers using conditions
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Opportunity created and budget are the example on this page. Learn does not name the search box.
+      - Learn also says trigger attributes can be used for entry and exit criteria, branches, and wait for branches, and it does not give those click sequences.
+
+  - id: OOB-JOURNEY-RATELIMIT-001
+    title: Set a journey rate limit
+    entity: journey
+    app: Customer Insights - Journeys
+    preconditions:
+      - A journey is open in the journey designer.
+    triggers:
+      - '(?i)^\s*set (a |the )?journey rate limit\b'
+      - '(?i)^\s*control how fast customers enter (a |the )?journey\b'
+    required_fields: []
+    steps:
+      - action: Select the entry tile.
+        expected: The entry tile should be selected.
+        fixed: true
+      - action: Select the Settings tab from the toolbar.
+        expected: The Settings tab should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/control-how-fast-enter-journey
+        title: Control how fast customers enter a journey
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to specify how many audience members enter per hour or per day and which days of the week. It does not name those fields.
+      - Opening the journey is not a step. Quiet-time bursts on this page are not a quiet-time setup sequence.
+
+  - id: OOB-JOURNEY-ATTRBRANCH-001
+    title: Add an attribute journey branch
+    entity: journey
+    app: Customer Insights - Journeys
+    preconditions:
+      - A journey is open and a trigger has been selected to start it.
+    triggers:
+      - '(?i)^\s*create a journey branch from an attribute value\b'
+      - '(?i)^\s*add an attribute journey branch\b'
+    required_fields: []
+    steps:
+      - action: Select the + button on the canvas.
+        expected: The action choices should be displayed.
+        fixed: true
+      - action: Select Branch based on a specific value.
+        expected: The attribute branch should be added.
+        fixed: true
+      - action: Select the attribute in the right pane.
+        expected: The attribute should be selected.
+        fixed: true
+      - action: Toggle condition types to define attributes in segments and audience.
+        expected: The condition type should change.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-multiple-branches
+        title: Personalize journey variations using multiple journey branches
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to define the conditions in the right pane and does not name the condition fields.
+      - Learn calls this the Attribute Branch action. Mixing branching types is described and is not a separate control.
+
+  - id: OOB-JOURNEY-LINKBRANCH-001
+    title: Create a journey branch from email link clicks
+    entity: journey
+    app: Customer Insights - Journeys
+    preconditions:
+      - A journey email has multiple links and the journey has prompted for interaction branches.
+    triggers:
+      - '(?i)^\s*create a journey branch from email link clicks\b'
+      - '(?i)^\s*reorder a journey branch on the side panel\b'
+    required_fields: []
+    steps:
+      - action: Select the different links defined in the email as branching options.
+        expected: The selected links should show as branching options.
+        fixed: true
+      - action: Drag and drop the branches on the side panel.
+        expected: The branch order on the side panel should change.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-multiple-branches
+        title: Personalize journey variations using multiple journey branches
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the journey prompts for these branches when an email has multiple links. That prompt is not a user step.
+      - Learn does not name a priority control other than dragging branches on the side panel.
+
+  - id: OOB-JOURNEY-QUIETTIME-001
+    title: Override quiet times on a journey message
+    entity: journey
+    app: Customer Insights - Journeys
+    preconditions:
+      - A message is selected in an open journey.
+    triggers:
+      - '(?i)^\s*use quiet times in (a |the |your )?journey\b'
+      - '(?i)^\s*override quiet times on (a |the )?journey message\b'
+    required_fields: []
+    steps:
+      - action: Select the Property tab.
+        expected: The quiet time setting for the message should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/journey-quiet-times
+        title: Use quiet times in your journey to prevent messages from being sent during unwanted hours
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says you can specify the journey time zone or the audience time zone, and general or advanced parameters, and that you can change or disable quiet times. It does not name those controls.
+
+  - id: OOB-JOURNEY-FREQCAP-001
+    title: Bypass the frequency cap for a journey
+    entity: journey
+    app: Customer Insights - Journeys
+    preconditions:
+      - A draft journey is open.
+    triggers:
+      - '(?i)^\s*bypass (the )?frequency cap for (a |the )?journey\b'
+      - '(?i)^\s*exclude (a |the )?journey from frequency capping\b'
+    required_fields: []
+    steps:
+      - action: Select Frequency cap under Other settings.
+        expected: The frequency cap setting should be displayed.
+        fixed: true
+      - action: Exclude the journey from the frequency cap.
+        expected: The journey should show as excluded from the frequency cap.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/journey-frequency-cap
+        title: Use frequency capping in your journey to limit the number of messages sent
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Journeys and select a draft journey. That navigation is not a step here.
+      - Learn says find Frequency cap under Other settings and exclude the journey there. It does not name the exclude control.
+      - Learn says a live journey is bypassed by republishing, and it does not name the republish control. The cap limits themselves are global settings and are not on this page.
+
+  - id: OOB-JOURNEY-MSGEXPIRE-001
+    title: Set message expiration on a journey message
+    entity: journey
+    app: Customer Insights - Journeys
+    preconditions:
+      - A real-time journey is open.
+    triggers:
+      - '(?i)^\s*set (a |the )?message expiration\b'
+      - '(?i)^\s*expire (a |the )?journey message at a set time\b'
+    required_fields: []
+    steps:
+      - action: Select a message tile such as email, SMS, push, or custom.
+        expected: The message properties pane should be displayed.
+        fixed: true
+      - action: In the message properties pane, go to the Message expiry section.
+        expected: The expiration choices should be displayed.
+        fixed: true
+      - action: Choose Expire on a specific data and time or Expire at a time specified by a trigger.
+        expected: The chosen expiration option should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/message-expiration
+        title: Set message expiration in real-time journeys
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - The procedure prints Expire on a specific data and time. The heading prints Expire at a selected date and time.
+      - For Expire at a time specified by a trigger, Learn says to select Before the specified time, At the specified time, or After the specified time. It does not name the offset control, so that choice is not a step on every expiration.
+      - Opening the journey is not a step.
+
+  - id: OOB-JOURNEY-DESIGNER-001
+    title: Customize the journey designer form
+    entity: journey
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Journey table Main form is open in the Power Apps form designer.
+    triggers:
+      - '(?i)^\s*customize (the )?journey designer\b'
+      - '(?i)^\s*add a custom field on (the )?journey designer\b'
+    required_fields: []
+    steps:
+      - action: Enable the Show hidden switch at the bottom of the form designer.
+        expected: Hidden elements should be displayed.
+        fixed: true
+      - action: Select the Settings tab.
+        expected: The Settings tab of the journey form should be displayed.
+        fixed: true
+      - action: On the Settings tab, add the fields.
+        expected: The added fields should show on the Settings tab.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-journey-designer
+        title: Customize the journey designer in Customer Insights - Journeys
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn's path to this form is Power Apps, the Journey table under Dataverse, Tables, Data experiences, Forms, and Main under Form type. That path is not a step here.
+      - Learn does not name the control that adds a field or section. The example section is labeled Campaign with a custom Campaign field.
+      - Learn says only sections and fields under Settings show in the Other Settings side pane.
+
+  - id: OOB-EVENT-NEW-001
+    title: Create a marketing event
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The events work area is open.
+    triggers:
+      - '(?i)^\s*create (a |an )?(new )?marketing event\b'
+      - '(?i)^\s*add (a |an )?(new )?real-time marketing event\b'
+    required_fields: []
+    steps:
+      - action: Select + New Real-time event in the top navigation ribbon.
+        expected: A new event record should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/open-events
+        title: Open the event management work area
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn's earlier steps are sign-in, the app selector, and Event planning on the work area menu. Those are sitemap navigation and are not steps here.
+      - The ribbon label is + New Real-time event. A story may say marketing event.
+      - Learn says the user needs event management privileges.
+
+  - id: OOB-EVENT-GENERAL-001
+    title: Enter marketing event details on the General tab
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - A marketing event record is open.
+    triggers:
+      - '(?i)^\s*enter (the )?marketing event details\b'
+      - '(?i)^\s*set (the )?marketing event name\b'
+    required_fields: []
+    steps:
+      - action: Select the General tab.
+        expected: The key information for the marketing event should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The Event name should show the entered value.
+        fixed: false
+        fields_from:
+          - Event name
+      - action: Choose the Event type.
+        expected: The event type choices should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/set-up-event
+        title: Set up an event
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the tabs are links near the top of the page body.
+      - Learn says required fields are marked with a red asterisk and does not name them. Event type is for information only.
+      - Learn does not name the fields for time zone, start, end dates, capacity, location, or the Event image picker.
+      - Events, Event, Events is sitemap navigation and is not a step here.
+
+  - id: OOB-EVENT-STREAM-001
+    title: Stream a marketing event online
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - A marketing event record is open.
+    triggers:
+      - '(?i)^\s*stream (a |the )?marketing event online\b'
+    required_fields: []
+    steps:
+      - action: Select the General tab.
+        expected: The General tab should be displayed.
+        fixed: true
+      - action: Select a Microsoft Teams webinar, a Teams Live Event, a Teams Meeting, or on-site only.
+        expected: The choice should show under Stream this event online.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/set-up-event
+        title: Set up an event
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn places these choices under Stream this event online and does not name a separate dropdown label.
+
+  - id: OOB-EVENT-CUSTOMURL-001
+    title: Set a custom marketing event URL
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - A marketing event record is open and the event website is hosted at a custom location.
+    triggers:
+      - '(?i)^\s*set (a |the )?custom marketing event url\b'
+      - '(?i)^\s*edit (the )?custom marketing event url\b'
+    required_fields: []
+    steps:
+      - action: Select the General tab.
+        expected: The General tab should be displayed.
+        fixed: true
+      - action: Select the Custom event URL check box.
+        expected: The Event URL value should become editable.
+        fixed: true
+      - action: Enter {fields} in the Event URL field using Test Data.
+        expected: The Event URL should show the entered value.
+        fixed: false
+        fields_from:
+          - Event URL
+      - action: Select the globe button next to the event URL field.
+        expected: The event site should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/set-up-event
+        title: Set up an event
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Event URL is read-only at the default Power Apps portals location until the Custom event URL check box is selected.
+      - Learn does not name the globe button beyond globe button.
+
+  - id: OOB-EVENT-WORKFLOW-001
+    title: Select a marketing event business workflow item
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - A marketing event record is open.
+    triggers:
+      - '(?i)^\s*complete (the )?marketing event business workflow\b'
+      - '(?i)^\s*fill (the )?marketing event business workflow\b'
+    required_fields: []
+    steps:
+      - action: Select a business workflow item.
+        expected: The business workflow item should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/set-up-event
+        title: Set up an event
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to fill items marked with a red asterisk or a blue plus sign and does not name those fields. Save is not a step here.
+      - Agenda, Form, Registration and attendance, Room reservations, and Pending registrations are described without a named create command. Room reservations is read-only. Recovery items is for system administrators.
+      - Event passes on this page are Settings, Feature switches, and Enable payments in Real-time Journeys, which is settings configuration and is not a step.
+      - Event team, sessions, speakers, and venue use Events area paths. Those paths are sitemap navigation and are not steps here. Learn does not name the command that creates a team member, session, or speaker engagement.
+
+  - id: OOB-EVENT-RELATED-001
+    title: Open a related marketing event topic
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - A marketing event record is open.
+    triggers:
+      - '(?i)^\s*view (a |the )?related marketing event topic\b'
+    required_fields: []
+    steps:
+      - action: Select a topic in the Related menu.
+        expected: A temporary tab for that topic should appear to the left of the Related menu.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/set-up-event
+        title: Set up an event
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not name the topics in the Related menu. The temporary tab does not remain after the event is saved and closed.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-branches
+    reason: The page explains when to use attribute versus if/then branches and prints no click sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-split-audience
+    reason: The page explains the split tile, split by percentage, and split by number, and prints no click sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/approval-workflows
+    reason: The page states real-time journeys have no built-in approval workflow and only links to another article, so it prints no click sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/event-management
+    reason: The page is an overview of event management and its only paths are the Events work area and an admin security-role list, so it prints no user click sequence.

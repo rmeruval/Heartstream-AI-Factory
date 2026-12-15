@@ -1,0 +1,1279 @@
+area: cij-events-forms
+recipes:
+  - id: OOB-EVENT-SESSIONREG-001
+    title: Enable session-level registration
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The event record is open.
+    triggers:
+      - '(?i)^\s*(enable|set up) session-level registration\b'
+      - '(?i)^\s*allow attendees to register for sessions\b'
+    required_fields: []
+    steps:
+      - action: Select the Website and Form tab.
+        expected: The registration settings should be displayed.
+        fixed: true
+      - action: Enable Allow attendees to register for sessions.
+        expected: The Allow attendees to register for sessions setting should be on.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-journeys-event-session
+        title: Set up session-level registration
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also names Allow single session registration only and Make the session registration required, and it does not print their control types.
+      - The same setting used to be on the Agenda tab and was called Allow registrants to create their own agenda.
+      - In December 2024, event capacity and session capacity can both be used, and event capacity must be equal to or higher than session capacity.
+      - Capacity troubleshooting says to clear the event capacity field and save, and Learn does not name a clear control.
+      - Session maximum capacity is described as Session, then Capacity, then Session maximum capacity, without button labels.
+
+  - id: OOB-EVENT-SESSIONFORM-001
+    title: Open the event registration form
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The event record is open.
+    triggers:
+      - '(?i)^\s*open (the )?event registration form\b'
+      - '(?i)^\s*edit (the )?event registration form sessions\b'
+    required_fields: []
+    steps:
+      - action: Select the Website and form tab.
+        expected: The Registration form command should be displayed.
+        fixed: true
+      - action: Select the Registration form.
+        expected: The form editor should open with the About, Sessions, and Speakers elements.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-journeys-event-session
+        title: Set up session-level registration
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn spells the tab Website and Form and also Website and form.
+      - The Sessions element shows the session list, and Learn does not print the control that removes or adds that element back.
+      - Learn says the session date and time format, order, and extra attributes cannot be changed.
+
+  - id: OOB-EVENT-SESSIONTHEME-001
+    title: Style an event registration form with Theme
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The event registration form is open in the form editor.
+    triggers:
+      - '(?i)^\s*style (the |an )?event registration form with (a |the )?theme\b'
+      - '(?i)^\s*apply (a |the )?theme to (the |an )?event registration form\b'
+    required_fields: []
+    steps:
+      - action: Select the brush icon in the right pane.
+        expected: The Theme section should be displayed.
+        fixed: true
+      - action: Select the Enable button in the Theme section.
+        expected: The form styles should update to the latest version compatible with Theme.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-journeys-event-session
+        title: Set up session-level registration
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Enable is for forms created in an older real-time journeys form editor, and it does not say Enable appears on every form.
+
+  - id: OOB-EVENT-SESSIONVIEW-001
+    title: View event registrations for sessions
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The event record is open.
+    triggers:
+      - '(?i)^\s*view (all )?event registrations for sessions\b'
+      - '(?i)^\s*view session-level event registrations\b'
+    required_fields: []
+    steps:
+      - action: Select the Registration and attendance tab.
+        expected: The Registration and attendance tab should be displayed.
+        fixed: true
+      - action: Scroll to the Event registration section.
+        expected: The Event registration section should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-journeys-event-session
+        title: Set up session-level registration
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says registrations can be added or removed from this section and does not print those command labels.
+
+  - id: OOB-EVENT-SESSIONSPEC-001
+    title: View registrations for one session
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The event record is open.
+    triggers:
+      - '(?i)^\s*view registrations for one session\b'
+      - '(?i)^\s*open session registrations from the agenda\b'
+    required_fields: []
+    steps:
+      - action: Select the Agenda tab.
+        expected: The Sessions list should be displayed.
+        fixed: true
+      - action: Select a session in the Sessions list.
+        expected: The session record should open.
+        fixed: true
+      - action: Select the Registration and attendance tab on the session.
+        expected: The session Registration and attendance tab should be displayed.
+        fixed: true
+      - action: Scroll to the Sessions registrations list.
+        expected: The Sessions registrations list should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-journeys-event-session
+        title: Set up session-level registration
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says registrations can be added or removed from the Sessions registrations list and does not print those command labels.
+
+  - id: OOB-EVENT-WAITLIST-001
+    title: Enable an event waitlist
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The event record is open.
+    triggers:
+      - '(?i)^\s*(enable|set up) (an |the )?event waitlist\b'
+      - '(?i)^\s*waitlist this event\b'
+    required_fields: []
+    steps:
+      - action: Select the General tab.
+        expected: The Capacity area should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered capacity and waitlist settings should be accepted.
+        fixed: false
+        fields_from:
+          - Maximum event capacity
+          - Waitlist this event
+          - Auto-register waitlisted contacts
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/set-up-and-manage-waitlist
+        title: Set up and manage an event waitlist
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says set Waitlist this event to Yes to enable the waitlist.
+      - Learn says set Auto-register waitlisted contacts to Yes to register the next contact automatically, or to No to invite them manually.
+      - Learn does not print a save button on this procedure.
+      - The manual-invite flag on the event registration page has no printed label.
+
+  - id: OOB-EVENT-SESSWAIT-001
+    title: Enable a session waitlist
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The session record is open.
+    triggers:
+      - '(?i)^\s*(enable|set up) (a |the )?session waitlist\b'
+      - '(?i)^\s*waitlist this session\b'
+    required_fields: []
+    steps:
+      - action: Select the Summary tab.
+        expected: The Capacity area should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered session capacity and waitlist settings should be accepted.
+        fixed: false
+        fields_from:
+          - Maximum session capacity
+          - Waitlist this session
+          - Auto-register waitlisted contacts
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/set-up-and-manage-waitlist
+        title: Set up and manage an event waitlist
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to create the session under the Agenda tab before these settings, and it does not print that create command.
+      - Learn says set Waitlist this session to Yes to enable the session waitlist.
+      - Learn says Auto-register waitlisted contacts is Yes or No, with the same meaning as on the event.
+
+  - id: OOB-EVENT-WAITVIEW-001
+    title: View the event waitlist
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The event record is open.
+    triggers:
+      - '(?i)^\s*view (the )?event waitlist\b'
+    required_fields: []
+    steps:
+      - action: Select the Registration and attendance tab.
+        expected: The Registration and attendance tab should be displayed.
+        fixed: true
+      - action: Read the Status reason column for the event.
+        expected: The view Registration and attendance of real-time events should show the Status reason column.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/set-up-and-manage-waitlist
+        title: Set up and manage an event waitlist
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Status reason column shows whether the attendee is registered, waitlisted, or the registration was canceled.
+
+  - id: OOB-EVENT-SESSWAITVIEW-001
+    title: View the session waitlist
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The session record is open.
+    triggers:
+      - '(?i)^\s*view (the )?session waitlist\b'
+    required_fields: []
+    steps:
+      - action: Select the Registration and attendance tab on the session.
+        expected: The session Registration and attendance tab should be displayed.
+        fixed: true
+      - action: Read the Status reason column for the session.
+        expected: The Status reason column should show registered, waitlisted, or canceled.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/set-up-and-manage-waitlist
+        title: Set up and manage an event waitlist
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open the session from the Agenda tab before this tab, which is a separate recipe.
+
+  - id: OOB-EVENT-PASSNEW-001
+    title: Create an event pass
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The event record is open.
+    triggers:
+      - '(?i)^\s*create (a |an )?(new )?event pass\b'
+      - '(?i)^\s*set up (an |the )?event pass\b'
+    required_fields: []
+    steps:
+      - action: Select the Passes tab.
+        expected: The Passes tab should be displayed.
+        fixed: true
+      - action: Select +New Pass.
+        expected: The quick create form should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered pass values should be accepted.
+        fixed: false
+        fields_from:
+          - Name
+          - Number of passes allocated
+          - Pass price
+          - Description
+          - Eligible sessions
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-journeys-event-passes
+        title: Set up event passes
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Description and Eligible sessions are optional.
+      - Learn says a positive Number of passes allocated shows the pass on the event website, and zero keeps it hidden.
+      - Learn does not print the quick-create save command.
+
+  - id: OOB-EVENT-PASSFORM-001
+    title: Add passes to the event registration form
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The event record is open.
+    triggers:
+      - '(?i)^\s*add (the |a )?passes element to (the |an )?registration form\b'
+      - '(?i)^\s*add passes to (the |an )?event registration form\b'
+    required_fields: []
+    steps:
+      - action: Select the Form tab.
+        expected: The Form tab should be displayed.
+        fixed: true
+      - action: Select Edit.
+        expected: The form editor should open.
+        fixed: true
+      - action: Drag the Passes tile from the Events section onto the form.
+        expected: The Passes element should appear on the form.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-journeys-event-passes
+        title: Set up event passes
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the right-hand panel can change pass order, shown attributes, and display style of dropdown or card, and it does not print those control labels.
+      - Learn says the pass element should be placed above the sessions element when the form uses session registration.
+
+  - id: OOB-EVENT-PASSPAY-001
+    title: Enable payment for event passes
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The event record is open on the Passes tab.
+    triggers:
+      - '(?i)^\s*enable (the )?payment provider for event passes\b'
+      - '(?i)^\s*turn on payment for event passes\b'
+    required_fields: []
+    steps:
+      - action: Set the toggle to Yes.
+        expected: The payment provider choice should be displayed.
+        fixed: true
+      - action: Select the payment provider.
+        expected: The chosen payment provider should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-journeys-event-passes
+        title: Set up event passes
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the toggle label.
+      - Learn says an admin sets up the provider under Settings, Event management, Payment providers, and that setup is not a step on the event.
+
+  - id: OOB-EVENT-PASSSOLD-001
+    title: View sold event passes
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The event record is open.
+    triggers:
+      - '(?i)^\s*view sold event passes\b'
+    required_fields: []
+    steps:
+      - action: Select the Passes tab.
+        expected: The Passes tab should be displayed.
+        fixed: true
+      - action: Read the column No of passes sold.
+        expected: The number of sold passes should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-journeys-event-passes
+        title: Set up event passes
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints the column label with a period inside No of passes sold, which this action omits.
+      - The Registration and Attendance tab has a Pass column for the name and price, which is not a separate procedure.
+
+  - id: OOB-EVENT-PASSATT-001
+    title: View an attendee pass
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The event record is open.
+    triggers:
+      - '(?i)^\s*view (the |an )?attendee pass\b'
+    required_fields: []
+    steps:
+      - action: Select the Registration and Attendance tab.
+        expected: The Registration and Attendance tab should be displayed.
+        fixed: true
+      - action: Select the event registration.
+        expected: The event registration should open.
+        fixed: true
+      - action: Select the General tab on the registration.
+        expected: The General tab should be displayed.
+        fixed: true
+      - action: Read the Attendee passes section.
+        expected: The Attendee passes section should show the unique ID for the attendee pass.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-journeys-event-passes
+        title: Set up event passes
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not print a command that opens the unique ID or the QR code from this section.
+
+  - id: OOB-EVENT-COPY-001
+    title: Create an event from another event
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - An existing event record is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?event from another event\b'
+      - '(?i)^\s*copy (an |the )?existing event\b'
+    required_fields: []
+    steps:
+      - action: Select Save as on the toolbar.
+        expected: The new event copied from the open event should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/event-from-event
+        title: Create an event from another event
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not describe the screen or fields that follow Save as.
+      - Learn says the copy includes Pass, Session, Session Track, Speaker Engagement, Sponsorship, Event Custom Registration Field, Business Process Flow, and Team Members.
+      - Learn says the copy does not include registrations or child events of a recurrent event.
+
+  - id: OOB-EVENT-REGTAB-001
+    title: View confirmed event registrations
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The event record is open.
+    triggers:
+      - '(?i)^\s*view confirmed event registrations\b'
+      - '(?i)^\s*check (the )?event registration count\b'
+    required_fields: []
+    steps:
+      - action: Select the Registration and attendance tab.
+        expected: The Registration and attendance tab should be displayed.
+        fixed: true
+      - action: Read the Registration count field.
+        expected: The count of successfully created registrations should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/event-registration-count-pending-registrations
+        title: Manage your event registrations
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says this tab lists successfully registered attendees and excludes in-progress, failed, or incomplete ticket submissions.
+      - Status descriptions on the tab are Registered, Waitlisted, Cancelled, and Checked-in.
+
+  - id: OOB-EVENT-PENDREG-001
+    title: Open pending event registrations
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The event record is open.
+    triggers:
+      - '(?i)^\s*open pending event registrations\b'
+      - '(?i)^\s*refresh (the )?pending registration tickets\b'
+    required_fields: []
+    steps:
+      - action: Select Related.
+        expected: The related menu should be displayed.
+        fixed: true
+      - action: Select pending registration.
+        expected: The pending registration list should be displayed.
+        fixed: true
+      - action: Select Refresh on the pending registration grid.
+        expected: The grid should show the latest ticket states.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/event-registration-count-pending-registrations
+        title: Manage your event registrations
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints the path as Related, then pending registration.
+      - The grid columns are Created On, Event Registration, Full Name, Email, Counts as pending, Processing Status, Failure Description, and Registration Data.
+
+  - id: OOB-EVENT-PENDEDIT-001
+    title: Edit a pending registration ticket
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The pending registration list is open.
+    triggers:
+      - '(?i)^\s*edit (a |the )?pending registration ticket\b'
+    required_fields: []
+    steps:
+      - action: Select one or more pending registration tickets.
+        expected: The ticket actions should be available.
+        fixed: true
+      - action: Select Edit for the pending registration ticket.
+        expected: The ticket should open so its submitted values can be reviewed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/event-registration-count-pending-registrations
+        title: Manage your event registrations
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Edit opens the ticket so submitted values can be adjusted before a retry, and it does not print the fields on that ticket.
+
+  - id: OOB-EVENT-PENDRETRY-001
+    title: Retry a pending registration ticket
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The pending registration list is open.
+    triggers:
+      - '(?i)^\s*retry (a |the )?pending registration ticket\b'
+    required_fields: []
+    steps:
+      - action: Select one or more pending registration tickets to retry.
+        expected: The ticket actions should be available.
+        fixed: true
+      - action: Select Retry for the pending registration ticket.
+        expected: Registration processing should be re-triggered for the ticket.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/event-registration-count-pending-registrations
+        title: Manage your event registrations
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says a paid event retries successfully only when the event purchase record has Processed set to false and Paid set to true.
+
+  - id: OOB-EVENT-PENDDEL-001
+    title: Delete a pending registration ticket
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The pending registration list is open.
+    triggers:
+      - '(?i)^\s*delete (a |the )?pending registration ticket\b'
+    required_fields: []
+    steps:
+      - action: Select one or more pending registration tickets to delete.
+        expected: The ticket actions should be available.
+        fixed: true
+      - action: Select Delete Ticket.
+        expected: The ticket should be removed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/event-registration-count-pending-registrations
+        title: Manage your event registrations
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says deleting a ticket releases any capacity reservation associated with it.
+
+  - id: OOB-EVENT-LEGWEB-001
+    title: Set up a legacy Teams webinar
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Events list is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*(create|set up) (a |an )?legacy teams webinar\b'
+      - '(?i)^\s*host (a |an )?legacy teams webinar\b'
+    required_fields: []
+    steps:
+      - action: Select +New in the top ribbon.
+        expected: A new event form should open.
+        fixed: true
+      - action: Set Do you want to stream this event to Yes.
+        expected: The streaming options should be displayed.
+        fixed: true
+      - action: Select Teams webinar.
+        expected: Teams webinar should be selected as the streaming provider.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/teams-webinar
+        title: Set up a legacy Teams webinar, meeting, or live event
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - The page calls this legacy Teams functionality, and the streaming option label is Teams webinar, not a label that includes the word legacy.
+      - Learn says set the Change meeting options switch to Yes to show webinar settings, and that switch is not required to select the provider.
+      - A Microsoft 365 license that includes Teams is required or the streaming options are hidden.
+      - The event area switcher and the Events left navigation are site map steps and are not included.
+      - Learn says the Assign button on the event ribbon sets the event owner, and changing that owner does not change the Teams meeting owner.
+
+  - id: OOB-EVENT-LEGMEET-001
+    title: Set up a legacy Teams meeting
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - A new event form is open and Do you want to stream this event is set to Yes.
+    triggers:
+      - '(?i)^\s*(create|set up) (a |an )?legacy teams meeting\b'
+      - '(?i)^\s*host (a |an )?legacy teams meeting\b'
+    required_fields: []
+    steps:
+      - action: Select Teams meeting.
+        expected: Teams meeting should be selected as the streaming provider.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/teams-webinar
+        title: Set up a legacy Teams webinar, meeting, or live event
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - This is the legacy streaming option labeled Teams meeting.
+      - Learn says meeting options can be viewed and edited in Customer Insights - Journeys as with a webinar, and this section does not repeat the Change meeting options label.
+      - Teams meeting v2 is a different provider on another page.
+
+  - id: OOB-EVENT-LEGLIVE-001
+    title: Set up a legacy Teams live event
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - A new event form is open and Do you want to stream this event is set to Yes.
+    triggers:
+      - '(?i)^\s*(create|set up) (a |an )?legacy teams live event\b'
+      - '(?i)^\s*host (a |an )?legacy teams live event\b'
+    required_fields: []
+    steps:
+      - action: Select Teams live event.
+        expected: Teams live event should be selected as the streaming provider.
+        fixed: true
+      - action: Select the Additional information tab.
+        expected: The Additional information tab should be displayed.
+        fixed: true
+      - action: On the Additional information tab, add the team members.
+        expected: The team members should be listed on the event.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/teams-webinar
+        title: Set up a legacy Teams webinar, meeting, or live event
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the command that adds team members.
+      - Learn says team members become producers in the Teams live event.
+      - Learn says a speaker engagement at event or session level adds a presenter, and it does not print that create command.
+      - Microsoft is retiring Teams live events on June 30, 2026, and already scheduled live events are honored through February 28, 2027.
+      - Join in Teams buttons in the email editor are for attendees, and presenters or producers use the calendar link or Events, then Streaming URL.
+
+  - id: OOB-EVENT-LEGSYNC-001
+    title: Sync a legacy Teams event
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The legacy Teams event record is open and the signed-in user is the Teams meeting owner.
+    triggers:
+      - '(?i)^\s*sync (a |the )?legacy teams event with teams\b'
+    required_fields: []
+    steps:
+      - action: Select Sync with Teams.
+        expected: The event changes should sync to Teams.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/teams-webinar
+        title: Set up a legacy Teams webinar, meeting, or live event
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Sync with Teams button is in the ribbon for the Teams meeting owner, and other users see a warning instead.
+      - The roles table also says Sync to Teams.
+      - Learn says the Teams meeting owner cannot be changed after the event is created.
+
+  - id: OOB-EVENT-JOINTEAMS-001
+    title: Add a Join in Teams button to an email
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - A marketing email is open in the email designer and a button element is selected.
+    triggers:
+      - '(?i)^\s*(add|insert) (a )?join in teams (button|link|option)\b'
+    required_fields: []
+    steps:
+      - action: Select the Link to menu.
+        expected: The Join in Teams option should be displayed.
+        fixed: true
+      - action: Select Join in Teams.
+        expected: Join in Teams should be selected for the button.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/teams-webinar
+        title: Set up a legacy Teams webinar, meeting, or live event
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the button generates a unique attendee URL for each registrant and that selecting it creates a check-in record.
+      - Learn says a click more than 120 minutes before the event starts does not create a check-in, and a forwarded email keeps the original recipient URL.
+      - Learn says the setting Select event/event registration can be changed from Event to Other source, and it does not print the attribute list.
+      - The Teams meeting v2, Teams webinar v2, and Teams town hall pages name this same Link to option.
+
+  - id: OOB-EVENT-MEETV2-001
+    title: Set up a Teams meeting v2
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The event record is open.
+    triggers:
+      - '(?i)^\s*(create|set up) (a |an )?teams meeting v2\b'
+      - '(?i)^\s*host (a |an )?teams meeting v2\b'
+    required_fields: []
+    steps:
+      - action: Select Teams meeting v2 as the streaming provider.
+        expected: The Open settings option should be displayed.
+        fixed: true
+      - action: Select Open settings for the Teams meeting v2.
+        expected: A Teams meeting options pop-up should open in a separate window.
+        fixed: true
+      - action: Select Save on the Teams meeting v2 event.
+        expected: The Teams attendee URL should be created.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/teams-meeting-version-2
+        title: Use Microsoft Teams meetings v2 for Customer Insights - Journeys online events
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - This page starts after Teams meeting v2 is the streaming provider and does not repeat the stream toggle.
+      - Learn says the Teams meeting owner is the user who creates the meeting and cannot be changed later.
+      - The Join in Teams email control is OOB-EVENT-JOINTEAMS-001.
+
+  - id: OOB-EVENT-WEBV2-001
+    title: Set up a Teams webinar v2
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - A new event form is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*(create|set up) (a |an )?teams webinar v2\b'
+      - '(?i)^\s*host (a |an )?teams webinar v2\b'
+    required_fields: []
+    steps:
+      - action: Set Do you want to stream this event to Yes.
+        expected: The streaming provider dropdown should be displayed.
+        fixed: true
+      - action: Select Teams webinar v2.
+        expected: Teams webinar v2 should be selected as the streaming provider.
+        fixed: true
+      - action: Select Open settings for the Teams webinar v2.
+        expected: The webinar settings should open in the Teams meeting options interface.
+        fixed: true
+      - action: Select Save on the Teams webinar v2 event.
+        expected: The Teams meeting should be created.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/teams-web-version-2
+        title: Use Microsoft Teams webinars v2 to host online events in Customer Insights - Journeys
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says changing the meeting type and saving again cancels the original meeting and generates a new URL.
+      - Learn says a tenant administrator must complete Teams authentication before registrations can be created, and it does not print those admin screens.
+      - A Microsoft 365 license that includes Teams is required or the streaming options are hidden.
+      - The Join in Teams email control is OOB-EVENT-JOINTEAMS-001.
+
+  - id: OOB-EVENT-WEBV2CO-001
+    title: Add a co-organizer to a Teams webinar v2
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Teams webinar v2 event record is open.
+    triggers:
+      - '(?i)^\s*add (a |an )?co-organizer to (a |the )?teams webinar v2\b'
+    required_fields: []
+    steps:
+      - action: Select the Additional information tab on the Teams webinar v2 event.
+        expected: The Team Members table should be displayed.
+        fixed: true
+      - action: On the Team Members table, add the team member for the Teams webinar v2.
+        expected: The team member should be listed.
+        fixed: true
+      - action: Select the General tab on the Teams webinar v2 event.
+        expected: The General tab should be displayed.
+        fixed: true
+      - action: On the General tab, add a co-organizer through the lookup.
+        expected: The co-organizer lookup should accept the team member.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/teams-web-version-2
+        title: Use Microsoft Teams webinars v2 to host online events in Customer Insights - Journeys
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the add command on the Team Members table or the co-organizer lookup label.
+      - Learn says the person must be in the organization and have access to Customer Insights - Journeys and Teams.
+      - Learn says the Assign button sets the event owner and does not change the Teams webinar owner.
+
+  - id: OOB-EVENT-TOWNHALL-001
+    title: Set up a Teams town hall
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Events list is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*(create|set up) (a |an )?teams town hall\b'
+      - '(?i)^\s*host (a |an )?teams town hall\b'
+    required_fields: []
+    steps:
+      - action: Select +New in the top ribbon for a Teams town hall.
+        expected: A new event form should open.
+        fixed: true
+      - action: Select the General tab.
+        expected: The Stream this event online section should be displayed.
+        fixed: true
+      - action: In the Stream this event online section, set Do you want to stream this event to Yes.
+        expected: The streaming options should include Teams town hall.
+        fixed: true
+      - action: Select Teams town hall.
+        expected: Teams town hall should be selected as the streaming provider.
+        fixed: true
+      - action: Select Save on the Teams town hall event.
+        expected: The meeting URL for Teams town hall should be generated.
+        fixed: true
+      - action: Select Open settings for the Teams town hall.
+        expected: A Teams town hall meeting options pop-up should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/teams-town-hall
+        title: Set up large-scale events with Teams town halls
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also says to select Event planning in the app area switcher and Events in the left pane, which is site map navigation and is not a step.
+      - Learn says the event can be published after setup and does not print the publish command label.
+      - A Microsoft 365 license that grants Teams access is required or Teams town hall is hidden.
+      - The Join in Teams email control is OOB-EVENT-JOINTEAMS-001.
+
+  - id: OOB-EVENT-TOWNSYNC-001
+    title: Sync a Teams town hall
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Teams town hall event record is open and the signed-in user is the Teams meeting owner.
+    triggers:
+      - '(?i)^\s*sync (a |the )?teams town hall with teams\b'
+    required_fields: []
+    steps:
+      - action: Select Sync with Teams on the Teams town hall.
+        expected: The event changes should sync to Teams.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/teams-town-hall
+        title: Set up large-scale events with Teams town halls
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Sync with Teams button is in the ribbon for the Teams meeting owner, and other users see a warning instead.
+
+  - id: OOB-EVENT-TOWNCO-001
+    title: Add a coorganizer to a Teams town hall
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Teams town hall event record is open.
+    triggers:
+      - '(?i)^\s*add (a |an )?co-?organizer to (a |the )?teams town hall\b'
+    required_fields: []
+    steps:
+      - action: Select the Additional information tab on the Teams town hall event.
+        expected: The Team Members table should be displayed.
+        fixed: true
+      - action: On the Team Members table, add the team member for the Teams town hall.
+        expected: The team member should be listed.
+        fixed: true
+      - action: Select the General tab on the Teams town hall event.
+        expected: The General tab should be displayed.
+        fixed: true
+      - action: On the General tab, add a coorganizer through the lookup.
+        expected: The coorganizer lookup should accept the team member.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/teams-town-hall
+        title: Set up large-scale events with Teams town halls
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn spells the role coorganizer on this page and does not print the Team Members add command or the lookup label.
+      - Learn says only organizers can publish or cancel the town hall through Customer Insights - Journeys, and it does not print those command labels.
+      - Learn says an assigned coorganizer can edit meeting options and start the town hall.
+
+  - id: OOB-EVENT-CHECKIN-001
+    title: View event check-ins
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The event record is open.
+    triggers:
+      - '(?i)^\s*view (the )?event check-ins\b'
+      - '(?i)^\s*open (the )?event check-ins\b'
+    required_fields: []
+    steps:
+      - action: Select Registration and Attendance.
+        expected: The Registration and Attendance area should be displayed.
+        fixed: true
+      - action: Select Event Check-ins.
+        expected: The Event Check-ins list should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/optimize-check-in
+        title: Make the most of your event check-in flow
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says check-ins are created only by the Join in Teams button or the Add to Calendar Join button.
+      - Learn says a Join in Teams click more than 120 minutes before the start does not create a check-in, and check-ins can take up to four hours after the event ends to appear.
+      - Learn says check-out times are generated automatically only for Teams webinars.
+      - The Event planning area navigation is site map navigation and is not a step.
+
+  - id: OOB-EVENT-REGVIEW-001
+    title: View registrations on an event
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The event record is open.
+    triggers:
+      - '(?i)^\s*view registrations on (an |the )?event\b'
+      - '(?i)^\s*view (the )?event registration list\b'
+    required_fields: []
+    steps:
+      - action: Select the Registration & Attendance tab.
+        expected: Registrations for the selected event should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/invite-register-house-event-attendees
+        title: Event invitations, registrations, and hotel bookings
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says event and session registrations can be created manually here and does not print the create command.
+      - Events, then Event, then Event Registrations is site map navigation for the all-events list and is not a step.
+      - The marketing email event element, redirect URL, segment sync, and Hotel Room Reservations path are named without a click sequence on this page.
+      - Learn says each registration record shows a QR code and does not print a scan control.
+
+  - id: OOB-EVENT-SESSOPEN-001
+    title: Open a session from the event agenda
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The event record is open.
+    triggers:
+      - '(?i)^\s*open (a |the )?session from (the )?event agenda\b'
+    required_fields: []
+    steps:
+      - action: Select the Agenda tab.
+        expected: The session list should be displayed.
+        fixed: true
+      - action: In the Agenda list, open the session record.
+        expected: The session record should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/invite-register-house-event-attendees
+        title: Event invitations, registrations, and hotel bookings
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says session registrations are viewed or created from the open session and does not print those commands.
+
+  - id: OOB-EVENT-FORMEDIT-001
+    title: Edit the event registration form
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The event Form page is open.
+    triggers:
+      - '(?i)^\s*edit (the |an )?event registration form\b'
+    required_fields: []
+    steps:
+      - action: Select Edit on the event Form page.
+        expected: The form editor should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/create-unmapped-fields-registration-forms
+        title: Create unmapped fields for registration forms
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Event planning, then Form, before Edit, and that area path is site map navigation.
+      - Learn says select Edit to preview and select Edit again to edit.
+      - If the form is used by multiple events, a dialog offers an unlabeled link for every event and Create a copy for this event only.
+
+  - id: OOB-EVENT-FORMCOPY-001
+    title: Copy an event registration form for one event
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The dialog for a registration form used by multiple events is open.
+    triggers:
+      - '(?i)^\s*copy (an |the )?event registration form for (this |one )?event\b'
+      - '(?i)^\s*create (a |an )?copy of (the |an )?event registration form\b'
+    required_fields: []
+    steps:
+      - action: Select Create a copy.
+        expected: The form editor should open a copy for this event.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/create-unmapped-fields-registration-forms
+        title: Create unmapped fields for registration forms
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not print the label of the link that opens the reusable form for all events.
+
+  - id: OOB-EVENT-UNMAPNEW-001
+    title: Create an unmapped registration field
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The event registration form editor is open.
+    triggers:
+      - '(?i)^\s*create (an |a )?unmapped (registration )?field\b'
+      - '(?i)^\s*add (an |a )?unmapped field to (an |the )?registration form\b'
+    required_fields: []
+    steps:
+      - action: Drag a field type from the Elements panel onto the form.
+        expected: The unmapped field should appear on the form.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered field values should be accepted.
+        fixed: false
+        fields_from:
+          - Field label
+          - Placeholder text
+          - Default value
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/create-unmapped-fields-registration-forms
+        title: Create unmapped fields for registration forms
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also says to select + New in the Unmapped section to create a new field.
+      - Field types are Short text, Long text, Option set, Multi-select, Radio button, Number, Checkbox, and Date & time.
+      - Learn says you can set whether the field is required, hide it, and set custom validation, and it does not print those control labels.
+      - This page is for event registration forms, not marketing-form unmapped fields.
+
+  - id: OOB-EVENT-UNMAPUPD-001
+    title: Update a saved unmapped field
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - A saved unmapped field on the form canvas has been modified.
+    triggers:
+      - '(?i)^\s*update (a |the )?saved unmapped field\b'
+    required_fields: []
+    steps:
+      - action: Select Update field.
+        expected: The changes should be saved to the original saved field.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/create-unmapped-fields-registration-forms
+        title: Create unmapped fields for registration forms
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the saved field display name must be unique, and a duplicate asks whether to overwrite without printing the confirm label.
+
+  - id: OOB-EVENT-UNMAPVIEW-001
+    title: View unmapped registration responses
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The event record is open.
+    triggers:
+      - '(?i)^\s*view unmapped registration responses\b'
+    required_fields: []
+    steps:
+      - action: Select Registration and attendance for unmapped responses.
+        expected: The registration responses and event registration information should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/create-unmapped-fields-registration-forms
+        title: Create unmapped fields for registration forms
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the new system view can take up to two minutes after the first submission.
+      - Learn says registrations with unmapped fields can be added through a quick create form on the registration grid and does not print that command.
+
+  - id: OOB-EVENT-PPWEB-001
+    title: Create a Power Pages event registration site
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - Power Pages Get started is open in the browser.
+    triggers:
+      - '(?i)^\s*create (a |an )?power pages event (registration )?(site|website|portal)\b'
+    required_fields: []
+    steps:
+      - action: Select the environment in the top right corner.
+        expected: The chosen environment should be selected.
+        fixed: true
+      - action: Select Start with a template.
+        expected: The template choices should be displayed.
+        fixed: true
+      - action: Select Choose this template for the Event Portal template.
+        expected: The site name and language prompts should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered site name and language should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Done.
+        expected: The new site should appear in the Active sites list when it is ready.
+        fixed: true
+      - action: Select Edit for the new Power Pages site.
+        expected: The website editor should open.
+        fixed: true
+      - action: Select Preview.
+        expected: The website preview should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/event-portal-template
+        title: Build an event registration portal with Power Pages
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the environment name or the site name and language field labels.
+      - Learn says the new website is Private and not accessible to an external audience.
+      - Publishing follows the Go-live checklist, and this page does not print that checklist's control labels.
+      - Pop-up windows may be required for Preview.
+      - Power Pages requires an extra license.
+
+  - id: OOB-EVENT-PPCONF-001
+    title: Configure a Power Pages website for events
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Power Pages Websites section of Event Management in Settings is open.
+    triggers:
+      - '(?i)^\s*configure (a |the )?power pages website for events\b'
+      - '(?i)^\s*create (a |an )?power pages website configuration\b'
+    required_fields: []
+    steps:
+      - action: Select + New.
+        expected: A new Power Pages website configuration form should open.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered configuration values should be accepted.
+        fixed: false
+        fields_from:
+          - Name
+          - Homepage URL
+      - action: Select Save & Close.
+        expected: The Power Pages website configuration should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/event-portal-template
+        title: Build an event registration portal with Power Pages
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Homepage URL is taken from Power Pages studio under Set up, then Site details, and it does not print a copy control.
+      - External form hosting and Prefill are enabled in Settings, then Domains, which is admin configuration and is not a step here.
+      - Registration page URL and Default website are further parameters on the same form.
+
+  - id: OOB-EVENT-PPPUB-001
+    title: Publish an event to a Power Pages portal
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The event record is open.
+    triggers:
+      - '(?i)^\s*publish (an |the )?event to (a |the )?power pages (portal|website)\b'
+    required_fields: []
+    steps:
+      - action: Select the General tab on the event.
+        expected: The General tab should be displayed.
+        fixed: true
+      - action: Select Power Pages Website as the destination of Where do you want attendees to register for this event.
+        expected: The registration website choice should be displayed.
+        fixed: true
+      - action: Select Save on the event before Go Live.
+        expected: The event should keep the Power Pages website destination.
+        fixed: true
+      - action: Select Go Live.
+        expected: The event should be published to the Power Pages website.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/event-portal-template
+        title: Build an event registration portal with Power Pages
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints a question mark at the end of the destination label, which this action omits.
+      - Learn says the default Registration website is set automatically and that the form can be changed, and it does not print that form control.
+      - Learn says the event can take several minutes to appear and that the browser cache may need to be cleared.
+
+  - id: OOB-EVENT-PPCARD-001
+    title: Set the event card gallery call to action
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The card gallery control is selected on the Home page in Power Pages studio.
+    triggers:
+      - '(?i)^\s*set (the )?event card gallery (button|call to action)\b'
+    required_fields: []
+    steps:
+      - action: Select Event as the Data source.
+        expected: Event records should be available for the card gallery.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered button settings should be accepted.
+        fixed: false
+        fields_from:
+          - Label Type
+          - Label
+          - Link Type
+          - Data Column
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/event-portal-template
+        title: Build an event registration portal with Power Pages
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to set Label Type to Content Snippet, Label to Register to Event, Link Type to Data Column, and Data Column to Event URL.
+      - Learn says the call-to-action copy is changed under Power Pages Management, Content Snippets, by searching for the Register snippet, and it does not print the search control.
+
+  - id: OOB-EVENT-PPCOMP-001
+    title: Add a Power Pages event custom component
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - A page is open in Power Pages studio.
+    triggers:
+      - '(?i)^\s*add (a |an )?power pages event custom component\b'
+    required_fields: []
+    steps:
+      - action: Select the plus icon on the canvas.
+        expected: The list of custom components should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/event-portal-template
+        title: Build an event registration portal with Power Pages
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names the Event Registration form, Event Speaker section, and Event Session section as custom components.
+      - Learn says Edit custom component, then Open Power Pages Management, opens the component source, which is not a business-user step.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/event-registration-experience
+    reason: The page explains single-page and portal registration options and names two default forms, and it prints no click sequence or control to select.

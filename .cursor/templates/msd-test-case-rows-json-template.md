@@ -4,15 +4,15 @@
 
 ## Path
 
-`artifacts/intake/test_cases/<YYYY-MM-DD>-msd-test-case-rows.json`
+`artifacts/intake/test_cases/<input-stem>/<YYYY-MM-DD>-msd-test-case-rows.json`
 
 ## Write command
 
 ```bash
 python scripts/msd_test_case_xlsx.py write \
-  --json artifacts/intake/test_cases/<YYYY-MM-DD>-msd-test-case-rows.json \
-  --out artifacts/intake/test_cases/<YYYY-MM-DD>_TestCases_<FeatureName>.xlsx
-python scripts/validate-msd-test-case-xlsx.py --xlsx artifacts/intake/test_cases/<YYYY-MM-DD>_TestCases_<FeatureName>.xlsx --cases-json artifacts/intake/test_cases/<YYYY-MM-DD>-msd-test-case-rows.json
+  --json artifacts/intake/test_cases/<input-stem>/<YYYY-MM-DD>-msd-test-case-rows.json \
+  --out Sprints/Sprint_1/<feature>/<YYYY-MM-DD>_TestCases_<FeatureName>.xlsx
+python scripts/validate-msd-test-case-xlsx.py --xlsx Sprints/Sprint_1/<feature>/<YYYY-MM-DD>_TestCases_<FeatureName>.xlsx --cases-json artifacts/intake/test_cases/<input-stem>/<YYYY-MM-DD>-msd-test-case-rows.json
 ```
 
 ## Shape

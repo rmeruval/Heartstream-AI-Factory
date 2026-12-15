@@ -42,3 +42,11 @@ Parent: `test-agent` mode `execute-playwright-steps`. One flag in `playwright_ex
 - `playwright-step-validator` — reject a `BS` label, a missing `PS` row, or a control named by neither the workbook nor the selected sitemap
 
 `playwright-step-expander` belongs to `/generate-test-cases-from-user-stories`. It matches `Application / ISV` to the same registry and appends `PS` rows there. It must not be spawned by this command.
+
+## Test data for an MSD workbook (`/create-test-data`)
+
+Parent: `test-agent` mode `create-test-data`. Shared records that must already exist are written once in the feature folder. Each case folder holds only the values that case uses during execution.
+
+- `test-data-case-reader` — public Test Cases sheet into one case per Test Case ID. Does not classify or write markdown.
+- `test-data-classifier` — prerequisite rows versus execution values. Shares one row when one record can serve the cases. Does not write markdown.
+- `test-data-md-writer` — `scripts/write_test_data_md.py`, then `scripts/validate_test_data_md.py`. Does not open the browser.

@@ -1,0 +1,1078 @@
+area: cij-personalize-consent
+recipes:
+  - id: OOB-UTM-NEW-001
+    title: Create a UTM tracking record
+    entity: dashboard
+    app: Customer Insights - Journeys
+    preconditions:
+      - The UTM tracking page is open.
+    triggers:
+      - '(?i)^\s*create (a |an )?utm (tracking )?(record|link)\b'
+      - '(?i)^\s*customize (a |an )?utm (tracking )?(link|record)\b'
+      - '(?i)^\s*add (a |an )?utm (tracking )?(record|link)\b'
+    required_fields: []
+    steps:
+      - action: Select the + New button.
+        expected: A new UTM record form should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Save button.
+        expected: The UTM record should be kept.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-utm
+        title: Measure marketing effectiveness using UTM codes
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The table of contents title is Track campaigns with UTM codes.
+      - Learn says to set Name, Business unit if enabled, UTM source, UTM campaign, UTM medium, and UTM content, and does not say which of those are required.
+      - Learn says an administrator enables the UTM tracking feature switch under Settings, then selects Save. That administrator path is not a step.
+      - Learn names the Add a link window and does not name the control that opens it.
+      - Learn says only one UTM record can be created per business unit.
+
+  - id: OOB-DYNTEXT-DEFAULT-001
+    title: Set a default value for dynamic text
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A personalized element is in the message.
+    triggers:
+      - '(?i)^\s*set (a |the )?default value for dynamic text\b'
+      - '(?i)^\s*add (a |the )?default value to dynamic text\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The default value should show the entered content.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-personalization
+        title: Personalize content
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Default value field.
+      - Learn says to add a personalized element first and does not print that control. The Personalization button path is OOB-MKEMAIL-PERSONALIZE-001.
+      - Learn says text messages and push notifications are personalized by selecting an icon, and it does not print that icon's label.
+
+  - id: OOB-DYNTEXT-RELATED-001
+    title: Open a related table for dynamic text
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - The data source selection screen is open.
+    triggers:
+      - '(?i)^\s*open (a |the )?related table for dynamic text\b'
+      - '(?i)^\s*browse related tables for dynamic text\b'
+    required_fields: []
+    steps:
+      - action: Select the related table item in the data source selection screen.
+        expected: The related table should be displayed.
+        fixed: true
+      - action: Select the breadcrumbs.
+        expected: The selected level should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-personalization
+        title: Personalize content
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn signifies a related table with an icon and does not print the icon label.
+      - Learn says the related table can be searched and does not name the search control, so that step is omitted.
+      - Choosing the data source is OOB-MKEMAIL-PERSONALIZE-001.
+
+  - id: OOB-DYNTEXT-INSERT-001
+    title: Insert predefined dynamic text
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - The predefined dynamic text list is open in the email or text message editor.
+    triggers:
+      - '(?i)^\s*insert predefined dynamic text\b'
+      - '(?i)^\s*add predefined dynamic text to (a |the )?(message|email)\b'
+    required_fields: []
+    steps:
+      - action: Select predefined dynamic text from the list.
+        expected: The predefined dynamic text should be inserted in the message.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-predefined-dynamic-text
+        title: Personalize content using predefined dynamic text
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The table of contents says pre-defined. The page title says predefined.
+      - Learn says to select Personalize to open the list. That control is OOB-MKEMAIL-PERSONALIZE-001 and is not repeated.
+      - Learn also calls the control the Personalization menu.
+      - Learn says the list can be hovered for details. The click path is More info.
+
+  - id: OOB-DYNTEXT-INFO-001
+    title: Show more info for predefined dynamic text
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - The predefined dynamic text list is open.
+    triggers:
+      - '(?i)^\s*show more info for predefined dynamic text\b'
+      - '(?i)^\s*view details for predefined dynamic text\b'
+    required_fields: []
+    steps:
+      - action: Select the vertical ellipses next to the dynamic text name.
+        expected: The menu for that dynamic text should be displayed.
+        fixed: true
+      - action: Select More info.
+        expected: The details for that dynamic text should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-predefined-dynamic-text
+        title: Personalize content using predefined dynamic text
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Opening the list with Personalize is OOB-MKEMAIL-PERSONALIZE-001.
+
+  - id: OOB-DYNTEXT-CURRENT-001
+    title: Change the default value of predefined dynamic text for the current message
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - Predefined dynamic text is in the editor canvas.
+    triggers:
+      - '(?i)^\s*change (the )?default value of predefined dynamic text\b'
+      - '(?i)^\s*set (the )?default value of predefined dynamic text for (the )?current message\b'
+    required_fields: []
+    steps:
+      - action: Select the predefined dynamic text in the editor canvas.
+        expected: The predefined dynamic text should be selected.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The default value should show the entered content.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-predefined-dynamic-text
+        title: Personalize content using predefined dynamic text
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select the Personalization menu after selecting the token. That control is OOB-MKEMAIL-PERSONALIZE-001 and is not repeated.
+      - Learn says to save the change for the current message and does not print that save control.
+      - The field is the default value. A global change is OOB-DYNTEXT-UPDATE-001.
+
+  - id: OOB-DYNTEXT-UPDATE-001
+    title: Update predefined dynamic text
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - The predefined dynamic text list is open and the default value has been changed.
+    triggers:
+      - '(?i)^\s*update predefined dynamic text\b'
+      - '(?i)^\s*change (the )?global default (value )?of predefined dynamic text\b'
+    required_fields: []
+    steps:
+      - action: Select the vertical ellipses next to the predefined dynamic text name.
+        expected: The menu for that dynamic text should be displayed.
+        fixed: true
+      - action: Select Update predefined dynamic text.
+        expected: The updated predefined dynamic text should be kept.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-predefined-dynamic-text
+        title: Personalize content using predefined dynamic text
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Update is shown only when the default value is changed, and that only the default value can be changed.
+      - Learn says the command applies to the current message and to future messages, not to earlier messages.
+      - Opening the list with Personalize is OOB-MKEMAIL-PERSONALIZE-001.
+
+  - id: OOB-DYNTEXT-CREATE-001
+    title: Create predefined dynamic text and add it to the list
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - The email or text message editor is open.
+    triggers:
+      - '(?i)^\s*create predefined dynamic text\b'
+      - '(?i)^\s*add dynamic text to the predefined list\b'
+      - '(?i)^\s*share predefined dynamic text\b'
+    required_fields: []
+    steps:
+      - action: Place the cursor in an empty space in the text box.
+        expected: The cursor should be in the text box.
+        fixed: true
+      - action: Select New dynamic text.
+        expected: The definition for new dynamic text should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the down-facing carat next to the Save button.
+        expected: The save options should be displayed.
+        fixed: true
+      - action: Select Save & add to predefined list.
+        expected: The new dynamic text should be added to the predefined list.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-predefined-dynamic-text
+        title: Personalize content using predefined dynamic text
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select Personalization from the menu bar that pops up after the cursor is placed. That control is OOB-MKEMAIL-PERSONALIZE-001 and is not repeated. New dynamic text is at the bottom of that menu.
+      - Learn says the definition is data binding, label, and default value, and does not mark those required on this numbered list.
+      - Learn spells the control down-facing carat.
+
+  - id: OOB-DYNTEXT-REMOVE-001
+    title: Remove predefined dynamic text
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - The predefined dynamic text list is open.
+    triggers:
+      - '(?i)^\s*remove predefined dynamic text\b'
+      - '(?i)^\s*delete predefined dynamic text\b'
+    required_fields: []
+    steps:
+      - action: Select the vertical ellipses next to the dynamic text name.
+        expected: The menu for that dynamic text should be displayed.
+        fixed: true
+      - action: Select Remove predefined dynamic text.
+        expected: The predefined dynamic text should be removed from the list.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-predefined-dynamic-text
+        title: Personalize content using predefined dynamic text
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn's numbered steps also select Personalization before the ellipses. That control is OOB-MKEMAIL-PERSONALIZE-001 and is not repeated.
+      - Learn does not print a confirm button for this command.
+
+  - id: OOB-DYNTEXT-FORMAT-001
+    title: Edit the date and time format of dynamic text
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - Dynamic text that uses a datetime attribute is open with its format options displayed.
+    triggers:
+      - '(?i)^\s*change (the )?(date|time) format of dynamic text\b'
+      - '(?i)^\s*edit (the )?locale for dynamic text\b'
+    required_fields: []
+    steps:
+      - action: Select the Edit option.
+        expected: The language, region, and time zone choices should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-predefined-dynamic-text
+        title: Personalize content using predefined dynamic text
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the display groups are date and time, date only, and time only, and does not print each option as a separate control label.
+      - Learn says a Date only attribute does not show the date-and-time options.
+      - Learn says Power Fx formulas do not change this Display options setting.
+
+  - id: OOB-DYNTEXT-HTML-001
+    title: Allow HTML in dynamic text source content
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - Dynamic text definition is open.
+    triggers:
+      - '(?i)^\s*allow html in dynamic text\b'
+      - '(?i)^\s*prevent html encoding for dynamic text\b'
+    required_fields: []
+    steps:
+      - action: Select the Advanced toggle.
+        expected: The advanced options should be displayed.
+        fixed: true
+      - action: Select the Prevent HTML encoding option.
+        expected: The Prevent HTML encoding option should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-predefined-dynamic-text
+        title: Personalize content using predefined dynamic text
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to leave this option unchecked unless the data source is trusted.
+      - The list path for the same option is OOB-DYNTEXT-HTMLLIST-001.
+
+  - id: OOB-DYNTEXT-HTMLLIST-001
+    title: Open advanced HTML options for a list column
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - The list definition interface is open.
+    triggers:
+      - '(?i)^\s*open advanced html options for list dynamic text\b'
+      - '(?i)^\s*show (the )?prevent html encoding option for list dynamic text\b'
+    required_fields: []
+    steps:
+      - action: Select Advanced options under Columns.
+        expected: Each column should be shown as a card.
+        fixed: true
+      - action: Select the dynamic text card.
+        expected: The data source definition for that card should be displayed.
+        fixed: true
+      - action: Expand the Advanced dropdown in the data source definition dialog.
+        expected: The advanced options should be displayed.
+        fixed: true
+      - action: Select the Prevent HTML encoding option.
+        expected: The Prevent HTML encoding option should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-predefined-dynamic-text
+        title: Personalize content using predefined dynamic text
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn's example card name is not a fixed label, so the step says dynamic text card.
+
+  - id: OOB-DYNTEXT-TABLES-001
+    title: Manage additional tables for dynamic text
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A message that contains dynamic text is open.
+    triggers:
+      - '(?i)^\s*manage (the )?additional tables for dynamic text\b'
+      - '(?i)^\s*change (the )?other tables list for dynamic text\b'
+    required_fields: []
+    steps:
+      - action: Select a piece of dynamic text.
+        expected: The dynamic text should be selected.
+        fixed: true
+      - action: Expand the Other tables (Needs record selection) category.
+        expected: The manage control should be displayed.
+        fixed: true
+      - action: Select Manage list.
+        expected: The Manage list window should be displayed.
+        fixed: true
+      - action: Select the tables to add or remove.
+        expected: The selected tables should be marked.
+        fixed: true
+      - action: Select Save.
+        expected: The table list should be kept.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-predefined-dynamic-text
+        title: Personalize content using predefined dynamic text
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says predefined filters sit next to a search bar and does not name a separate search button, so that step is omitted.
+      - Learn says the pick list holds up to 50 tables.
+      - Learn says removing dynamic text from the predefined list does not remove it from messages that already use it.
+
+  - id: OOB-DYNTEXT-OTHER-001
+    title: Start dynamic text from other tables
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Create dynamic text menu is open.
+    triggers:
+      - '(?i)^\s*start dynamic text from other tables\b'
+      - '(?i)^\s*choose other tables for dynamic text\b'
+    required_fields: []
+    steps:
+      - action: Select the Other tables dropdown.
+        expected: The other tables should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-predefined-dynamic-text
+        title: Personalize content using predefined dynamic text
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says a specific record must be selected before the message can be made ready to send, and it does not print that picker label.
+      - Learn says validation gives an error when the record is missing and does not print the error text.
+      - Learn says to go to Customer Profile for measures and does not print that control label.
+
+  - id: OOB-POWERFX-APPLY-001
+    title: Apply a Power Fx formula to dynamic text
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - The email editor is open.
+    triggers:
+      - '(?i)^\s*apply (a )?power fx formula to dynamic text\b'
+      - '(?i)^\s*transform dynamic text with (a )?power fx formula\b'
+      - '(?i)^\s*enable (a )?power fx formula on dynamic text\b'
+    required_fields: []
+    steps:
+      - action: Select the dynamic text to transform.
+        expected: The dynamic text should be selected.
+        fixed: true
+      - action: Expand the Advanced section.
+        expected: The advanced options should be displayed.
+        fixed: true
+      - action: Select the Power Fx formula checkbox.
+        expected: The formula box should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The formula box should show the entered formula.
+        fixed: false
+        fields_from: story
+      - action: Read the Output field.
+        expected: The Output field should show a result for the default value.
+        fixed: true
+      - action: Select Save.
+        expected: The formula should be kept on the dynamic text.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/power-fx-dynamic-text
+        title: Transform dynamic text with Power Fx formulas
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select Personalization after the dynamic text. That control is OOB-MKEMAIL-PERSONALIZE-001 and is not repeated. The Advanced section follows that menu.
+      - Learn calls the entry control the formula box and the result the Output field.
+      - Learn says formula mode is off by default and that a formula uses one piece of dynamic text.
+      - The formula box accepts up to 500 characters and five levels of nesting.
+      - Copying an example is OOB-POWERFX-EXAMPLE-001.
+
+  - id: OOB-POWERFX-EXAMPLE-001
+    title: Copy a Power Fx formula example
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Power Fx formula section is open for a piece of dynamic text.
+    triggers:
+      - '(?i)^\s*copy (a |an )?power fx formula example\b'
+      - '(?i)^\s*insert (a |an )?power fx example into dynamic text\b'
+    required_fields: []
+    steps:
+      - action: Select Supported functions.
+        expected: A reference pane should be displayed.
+        fixed: true
+      - action: Select the copy icon.
+        expected: The example formula should be inserted into the formula box.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/power-fx-dynamic-text
+        title: Transform dynamic text with Power Fx formulas
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the copy icon has no text label beyond copy icon.
+      - Learn says the pane lists functions for the dynamic text data type.
+
+  - id: OOB-CONDCONTENT-CREATE-001
+    title: Create conditional content with dynamic text
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - The email designer is open.
+    triggers:
+      - '(?i)^\s*create conditional content with dynamic text\b'
+      - '(?i)^\s*add conditional content with dynamic text\b'
+    required_fields: []
+    steps:
+      - action: Select a section or an image.
+        expected: The section or image should be selected.
+        fixed: true
+      - action: Select the conditional content button.
+        expected: The Variation sub-tab should be displayed.
+        fixed: true
+      - action: Select the Variation sub-tab.
+        expected: The variation controls should be displayed.
+        fixed: true
+      - action: Select + New Condition.
+        expected: A new condition should be displayed.
+        fixed: true
+      - action: Select Default on a condition.
+        expected: That condition should be selected in the designer.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/conditional-content
+        title: How to use conditional content
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to define the condition and does not name the condition fields.
+      - Learn says to update the section or image in the designer and does not name a separate update control.
+      - Learn says a conditional image must have default content, and a conditional section cannot include a conditional image.
+      - Saving the section as a content block is described here without those clicks. The save clicks are OOB-CONTENTBLOCK-SAVE-001.
+
+  - id: OOB-CONDCONTENT-DELETE-001
+    title: Remove conditional content with dynamic text
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - The email designer is open.
+    triggers:
+      - '(?i)^\s*delete conditional content with dynamic text\b'
+      - '(?i)^\s*remove conditional content with dynamic text\b'
+    required_fields: []
+    steps:
+      - action: Select a conditional section or a conditional image.
+        expected: The conditional section or image should be selected.
+        fixed: true
+      - action: Select the conditional content button.
+        expected: The section or image should become a normal section or image.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/conditional-content
+        title: How to use conditional content
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the default content, or the first condition content when there is no default, stays in the designer.
+
+  - id: OOB-CONDCONTENT-PREVIEW-001
+    title: Preview a conditional content variation
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - Edit sample data is open on the Preview and test tab.
+    triggers:
+      - '(?i)^\s*preview (a )?conditional content variation with dynamic text\b'
+      - '(?i)^\s*check (a )?conditional content variation with dynamic text\b'
+    required_fields: []
+    steps:
+      - action: Expand the Conditional content section.
+        expected: The email variations should be displayed.
+        fixed: true
+      - action: Select the variation to check.
+        expected: The main designer area should show that variation.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/conditional-content
+        title: How to use conditional content
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The Preview and test tab and Edit sample data are OOB-MKEMAIL-PREVIEW-001 and are not repeated.
+      - Renaming the variation is OOB-CONDCONTENT-RENAME-001.
+
+  - id: OOB-CONDCONTENT-RENAME-001
+    title: Rename a conditional content variation
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A variation is selected in the Conditional content section.
+    triggers:
+      - '(?i)^\s*rename (a |the )?conditional content variation with dynamic text\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The variation name should show the entered value.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/conditional-content
+        title: How to use conditional content
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Variation name edit box.
+      - Opening the variation list is OOB-CONDCONTENT-PREVIEW-001.
+
+  - id: OOB-CONTENTBLOCK-ELEMENT-001
+    title: Create an element content block
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Content blocks list is open.
+    triggers:
+      - '(?i)^\s*create (an? |a )?(new )?(element )?content block\b'
+    required_fields: []
+    steps:
+      - action: Select +New.
+        expected: The content block canvas should be displayed.
+        fixed: true
+      - action: Drag an element onto the canvas.
+        expected: The element should appear on the canvas.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered content should appear on the canvas.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/content-blocks
+        title: Create content blocks that you can reuse in multiple designs
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The table of contents title is Create reusable content blocks.
+      - Learn's left-navigation path to Content blocks is not a step.
+      - Learn says to set Title, Type, Tags, Ready to send, and Protected, and does not print those controls as separate clicks. Type is Static or Dynamic, Ready to send is On or Off, and Protected is Yes or No.
+      - A section content block is OOB-CONTENTBLOCK-SECTION-001.
+
+  - id: OOB-CONTENTBLOCK-SECTION-001
+    title: Create a section content block
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - The content block canvas is open.
+    triggers:
+      - '(?i)^\s*create (a |an )?(new )?section content block\b'
+    required_fields: []
+    steps:
+      - action: Drag a layout onto the canvas.
+        expected: The layout should appear on the canvas.
+        fixed: true
+      - action: Drag an element onto the layout.
+        expected: The element should appear in the layout.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered content should appear in the layout.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/content-blocks
+        title: Create content blocks that you can reuse in multiple designs
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select +New before dragging a layout. That click is OOB-CONTENTBLOCK-ELEMENT-001.
+      - Learn does not print a separate label for the layout tool.
+
+  - id: OOB-CONTENTBLOCK-SAVE-001
+    title: Save email content as a content block
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - An email is open in the email designer.
+    triggers:
+      - '(?i)^\s*save (email )?content as (a )?content block\b'
+    required_fields: []
+    steps:
+      - action: Select an element or a section.
+        expected: The element or section should be selected.
+        fixed: true
+      - action: Select Content block.
+        expected: The Save as content block dialog should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/content-blocks
+        title: Create content blocks that you can reuse in multiple designs
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the dialog can replace an existing content block or create a new one, and it does not print those button labels.
+
+  - id: OOB-CONTENTBLOCK-INSERT-001
+    title: Insert a content block
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - An email is open in the email designer.
+    triggers:
+      - '(?i)^\s*insert (a |the )?content block\b'
+      - '(?i)^\s*add (a |the )?content block to (an? |the )?email\b'
+    required_fields: []
+    steps:
+      - action: Select the content block tab in the canvas toolbar.
+        expected: The list of content blocks should be displayed.
+        fixed: true
+      - action: Select a content block from the list.
+        expected: The content block should appear in the email.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/content-blocks
+        title: Create content blocks that you can reuse in multiple designs
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not name a separate insert button after the list.
+      - Learn shows finding blocks by name or tag and does not print a separate search button, so that step is omitted.
+      - Learn says dynamic content blocks do not appear in Preview & Test and are not rendered in Test send.
+
+  - id: OOB-CONTENTBLOCK-EDIT-001
+    title: Edit a content block
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A content block is open in the Ready to send state.
+    triggers:
+      - '(?i)^\s*edit (a |the )?content block\b'
+      - '(?i)^\s*update (a |the )?content block\b'
+      - '(?i)^\s*switch (a |the )?content block to draft\b'
+    required_fields: []
+    steps:
+      - action: Select Edit.
+        expected: The content block should change to Draft.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/content-blocks
+        title: Create content blocks that you can reuse in multiple designs
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open the content block from Assets > Content blocks. That navigation is not a step.
+      - Learn says a finished edit can update the existing content block or save a new one, and it does not print those button labels.
+      - Learn says deletion is done from Assets > Content blocks and does not print a Delete label.
+
+  - id: OOB-INLINECOND-CONFIG-001
+    title: Configure an inline condition for dynamic text
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - The email is open in the email designer.
+    triggers:
+      - '(?i)^\s*add (an )?inline condition (to|for|using) dynamic text\b'
+      - '(?i)^\s*configure (an )?inline condition (on|for) dynamic text\b'
+    required_fields: []
+    steps:
+      - action: Select the Personalize tab.
+        expected: The placeholders should be displayed.
+        fixed: true
+      - action: Select the placeholder name.
+        expected: The field and condition choices should be displayed.
+        fixed: true
+      - action: Select a field.
+        expected: The field should be selected.
+        fixed: true
+      - action: Select the condition to compare.
+        expected: The condition should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-personalize-inline-conditions
+        title: How to use inline conditions
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names a Personalize tab. OOB-MKEMAIL-PERSONALIZE-001 names a Personalization button, so this step keeps the tab label from this page.
+      - Learn does not print the field list or the comparison control labels.
+      - Learn describes partial and relative date options and does not print them as a separate click path.
+      - Setting True or False in preview is OOB-DYNTEXT-CONDTRUE-001.
+
+  - id: OOB-MKLIST-SETUP-001
+    title: Set up a list with dynamic text
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - The email designer is open.
+    triggers:
+      - '(?i)^\s*create (a )?list placeholder with dynamic text\b'
+      - '(?i)^\s*set up (a |the )?list with dynamic text\b'
+    required_fields: []
+    steps:
+      - action: Create a list placeholder.
+        expected: The list setup should be displayed.
+        fixed: true
+      - action: Select the table for the list.
+        expected: The attributes for that table should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save & copy.
+        expected: The code generator should be displayed.
+        fixed: true
+      - action: Select Copy code.
+        expected: The list code should be copied.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-personalize-lists
+        title: Personalize lists of content in emails
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The table of contents title is Personalize lists.
+      - Learn does not print labels for the list placeholder, the table picker, the columns, the item count, or the order attribute.
+      - Learn says the list is limited to a maximum of 100 items.
+      - Learn says to insert the copied code into the email designer and does not print that insert control.
+
+  - id: OOB-MKLIST-FILTER-001
+    title: Add a list filter for dynamic text
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - An email that contains a list is open.
+    triggers:
+      - '(?i)^\s*add (a )?list filter (to|for) dynamic text\b'
+      - '(?i)^\s*filter (a )?list of dynamic text\b'
+    required_fields: []
+    steps:
+      - action: Select a list in the email.
+        expected: The list should be selected.
+        fixed: true
+      - action: Select +Add list filter.
+        expected: The list filter should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-personalize-lists
+        title: Personalize lists of content in emails
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not name the filter condition fields.
+      - Learn says the generated list code does not change when a filter is added.
+
+  - id: OOB-MKLIST-COLUMN-001
+    title: Add a column to a list of dynamic text
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A list definition is open.
+    triggers:
+      - '(?i)^\s*add (a )?column to (a )?list of dynamic text\b'
+      - '(?i)^\s*open advanced options for (a )?list of dynamic text\b'
+    required_fields: []
+    steps:
+      - action: Select the Advanced option link.
+        expected: The advanced list interface should be displayed.
+        fixed: true
+      - action: Select Add column.
+        expected: The data source choices for the column should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-personalize-lists
+        title: Personalize lists of content in emails
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says advanced columns are dynamic text and can include a default value and a date or time format.
+      - Learn says a list column can use a related table only through a one-to-one or many-to-one relation.
+      - Learn describes item-level conditions and does not print a separate condition button.
+
+  - id: OOB-DYNTEXT-SAMPLE-001
+    title: Enter sample data for dynamic text
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - Edit sample data is open on the Preview and test tab.
+    triggers:
+      - '(?i)^\s*enter sample data for dynamic text\b'
+      - '(?i)^\s*preview dynamic text with sample data values\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The preview should show the entered sample values.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-preview-personalized-content
+        title: Preview personalized content
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The Preview and test tab and Edit sample data are OOB-MKEMAIL-PREVIEW-001 and are not repeated.
+      - Selecting a sample audience member is OOB-MKEMAIL-PREVIEW-001.
+      - Learn says to enter sample data values on the right pane and does not name those fields.
+      - Learn says a test send uses the condition outcomes selected during test send, not audience data for conditions.
+      - A conditional content variation is OOB-CONDCONTENT-PREVIEW-001.
+
+  - id: OOB-DYNTEXT-RECORD-001
+    title: Preview dynamic text from an existing record
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - Edit sample data is open on the Preview and test tab.
+    triggers:
+      - '(?i)^\s*preview dynamic text from (an? |the )?existing record\b'
+      - '(?i)^\s*use (a |an )?dataverse record for dynamic text preview\b'
+    required_fields: []
+    steps:
+      - action: Select an existing record.
+        expected: The preview should use data from that record.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-preview-personalized-content
+        title: Preview personalized content
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the record picker label.
+      - Learn says that when a specific record is not selected, preview uses default values.
+      - Learn says custom triggers are not supported for this preview.
+      - The Preview and test tab and Edit sample data are OOB-MKEMAIL-PREVIEW-001.
+
+  - id: OOB-DYNTEXT-BRAND-001
+    title: Preview dynamic text with a brand profile
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - Edit sample data is open on the Preview and test tab.
+    triggers:
+      - '(?i)^\s*preview dynamic text with (a )?brand profile\b'
+    required_fields: []
+    steps:
+      - action: Select a brand profile.
+        expected: The brand profile should be selected for the preview.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-preview-personalized-content
+        title: Preview personalized content
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn's preview table says to select a brand profile and does not print a separate picker label.
+      - The Preview and test tab and Edit sample data are OOB-MKEMAIL-PREVIEW-001.
+
+  - id: OOB-DYNTEXT-CONDTRUE-001
+    title: Set an inline condition to true or false for dynamic text
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - Edit sample data is open on the Preview and test tab.
+    triggers:
+      - '(?i)^\s*set (an )?inline condition (to )?true or false for dynamic text\b'
+      - '(?i)^\s*preview (an )?inline condition for dynamic text\b'
+    required_fields: []
+    steps:
+      - action: Select True or False.
+        expected: The inline condition should show the selected value.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-preview-personalized-content
+        title: Preview personalized content
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says inline conditions are not evaluated from the audience record or from trigger sample data.
+      - The Preview and test tab and Edit sample data are OOB-MKEMAIL-PREVIEW-001.
+      - Configuring the condition is OOB-INLINECOND-CONFIG-001.
+
+  - id: OOB-CONSENT-CHECK-001
+    title: Enable contact consent checks for a preference center
+    entity: consent
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Feature switches page is open.
+    triggers:
+      - '(?i)^\s*enable contact consent checks for (a |the )?preference center\b'
+      - '(?i)^\s*turn on contact consent checks for (a |the )?preference center\b'
+    required_fields: []
+    steps:
+      - action: Select the Check contact consent in real-time journeys toggle.
+        expected: The Check contact consent in real-time journeys toggle should be on.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-compliance-settings
+        title: Consent management overview
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn's path is Settings > Overview > Feature switches, and that navigation is not a step.
+      - Learn does not say to select Save after this toggle.
+      - Learn says the preference center does not update DoNotEmail, DoNotBulkEmail, or DoNotTrack.
+
+  - id: OOB-CONSENT-REUSE-001
+    title: Reuse previously captured consent for a preference center
+    entity: consent
+    app: Customer Insights - Journeys
+    preconditions:
+      - A new compliance profile is open.
+    triggers:
+      - '(?i)^\s*reuse previously captured consent for (a |the )?preference center\b'
+      - '(?i)^\s*enable previously captured consent for (a |the )?preference center\b'
+    required_fields: []
+    steps:
+      - action: Select the Use Previously Captured Consent toggle.
+        expected: The Use Previously Captured Consent toggle should be on.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-compliance-settings
+        title: Consent management overview
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also writes the option as Use previously captured consent.
+      - Learn says this toggle is how a tracking purpose is shared, and that it is chosen when the profile is created.
+      - Learn does not print a New button for the compliance profile on this page.
+
+  - id: OOB-CONSENT-EXTLINK-001
+    title: Enter an external unsubscribe URL for a preference center
+    entity: consent
+    app: Customer Insights - Journeys
+    preconditions:
+      - A compliance profile with an external link is open.
+    triggers:
+      - '(?i)^\s*set (an )?external unsubscribe url for (a |the )?preference center\b'
+      - '(?i)^\s*enter (an )?external unsubscribe url for (a |the )?preference center\b'
+    required_fields:
+      - Unsubscribe URL for contacts
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: required_fields
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-compliance-settings
+        title: Consent management overview
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Unsubscribe URL for contacts is required.
+      - Learn also names Unsubscribe URL for leads and Unsubscribe URL for customer profile, and says journeys use the contacts URL.
+      - Learn does not print a save button on this section.
+
+  - id: OOB-PREFCENTER-OPEN-001
+    title: Open a preference center from a compliance profile
+    entity: consent
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Compliance profiles list is open.
+    triggers:
+      - '(?i)^\s*open (a |the )?preference center\b'
+      - '(?i)^\s*customize (a |the )?preference center\b'
+      - '(?i)^\s*update (a |the )?preference center\b'
+    required_fields: []
+    steps:
+      - action: Select the compliance profile with the preference center.
+        expected: The compliance profile should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-preference-centers
+        title: Create branded, customized preference centers to manage customer consent
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The table of contents title is Customize your preference centers.
+      - Learn's path is Settings > Customer engagement > Compliance profiles, and that navigation is not a step.
+      - Learn says to follow the link to the preference center and does not print the link label.
+      - Learn describes contact points, purpose text, the opt-in checkbox, purposes, topics, and the Tracking purpose, and does not print those control labels.
+      - The Use previously captured consent toggle is OOB-CONSENT-REUSE-001.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/personalization-ownership-business-units
+    reason: The page explains how ownership and business unit scoping filter personalization and prints no control for a person to select.

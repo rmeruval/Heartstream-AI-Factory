@@ -11,7 +11,7 @@ Primaries are read by the main session as procedure for a slash command. They ar
 | orchestrator-agent | Routes every slash command. Does not write stories. |
 | business-analyst-agent | `/generate-user-stories-from-transcript` Phases 0–4 |
 | work-item-mapping-agent | Phase 5 of that command, after CSV PASS. Not its own public command. |
-| test-agent | `/generate-test-cases-from-user-stories` (`from-user-story-excel`); `/execute-test-steps-playwright` (`execute-playwright-steps`) |
+| test-agent | `/generate-test-cases-from-user-stories` (`from-user-story-excel`); `/execute-test-steps-playwright` (`execute-playwright-steps`); `/create-test-data` (`create-test-data`) |
 | user-story-evaluation-agent | `/evaluate-user-stories` (`compare-csv`) |
 
 `msd-test-case-user-story-author` plans one scenario per user story. `msd-test-case-business-process-author` is retired and must not be spawned.
@@ -60,3 +60,11 @@ Parent: `test-agent` mode `execute-playwright-steps`. One flag in `playwright_ex
 - `playwright-step-validator` — reject a `BS` label, a missing `PS` row, or a control named by neither the workbook nor the selected sitemap
 
 `playwright-step-expander` belongs to `/generate-test-cases-from-user-stories`. It matches `Application / ISV` to the same registry and appends `PS` rows there. It must not be spawned by this command.
+
+## Test data for an MSD workbook (`/create-test-data`)
+
+Parent: `test-agent` mode `create-test-data`. Shared records that must already exist are written once in the feature folder. Each case folder holds only the values that case uses during execution.
+
+- `test-data-case-reader` — public Test Cases sheet into one case per Test Case ID. Does not classify or write markdown.
+- `test-data-classifier` — prerequisite rows versus execution values. Shares one row when one record can serve the cases. Does not write markdown.
+- `test-data-md-writer` — `scripts/write_test_data_md.py`, then `scripts/validate_test_data_md.py`. Does not open the browser.

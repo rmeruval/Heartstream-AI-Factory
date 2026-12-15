@@ -1,0 +1,1498 @@
+area: cij-messages-segments
+recipes:
+  - id: OOB-TEXTMSG-CREATE-001
+    title: Create a text message
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Text messages list is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*create (a |an )?(new )?text message\b(?! template)'
+      - '(?i)^\s*author (a |an )?(new )?text message\b'
+    required_fields: []
+    steps:
+      - action: Select +New text message.
+        expected: The text message editor should be displayed.
+        fixed: true
+      - action: Select the Text message sender dropdown.
+        expected: The sender phone numbers should be displayed.
+        fixed: true
+      - action: Enter {fields} in the Message, Compliance Profile, Purpose, and Topic fields using Test Data.
+        expected: The entered values should show on the text message.
+        fixed: false
+        fields_from:
+          - Message
+          - Compliance Profile
+          - Purpose
+          - Topic
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-text-messaging
+        title: Create outbound text messages
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Channels, Text messages is navigation and is not a step.
+      - Learn says to choose Compliance Profile, Purpose, and Topic and does not name the control type.
+      - Phone numbers and messaging services need a separate provider subscription. Learn names Azure Communication Services, Infobip, LINK Mobility, Telesign, Twilio, and Vibes.
+      - Links in SMS are shortened. Starting October 10, 2024, those URLs expire six months after the message is sent.
+      - Learn says a message over 160 characters may be split by the SMS protocol.
+
+  - id: OOB-TEXTMSG-CHECK-001
+    title: Check text message content
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A text message is open in the text message editor.
+    triggers:
+      - '(?i)^\s*check (the )?text message content\b'
+    required_fields: []
+    steps:
+      - action: Select the Check content button.
+        expected: The error check should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-text-messaging
+        title: Create outbound text messages
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn places the Check content button in the upper right.
+
+  - id: OOB-TEXTMSG-TESTSEND-001
+    title: Test send a text message
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A text message is open in the text message editor.
+    triggers:
+      - '(?i)^\s*test send (a |the )?text message\b'
+    required_fields: []
+    steps:
+      - action: Select the Test send button.
+        expected: The test send should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-text-messaging
+        title: Create outbound text messages
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn places the Test send button in the upper right and does not name the mobile-number field.
+      - An Azure Communication Services preview toll-free number can test send to a United States mobile number. Twilio or TeleSign can test send to a supported country or region.
+
+  - id: OOB-TEXTMSG-PERSONALIZE-001
+    title: Personalize a text message
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A text message is open in the text message editor.
+    triggers:
+      - '(?i)^\s*personalize (a |the )?text message\b'
+    required_fields: []
+    steps:
+      - action: Select the Personalization button in the Message field.
+        expected: The personalization choices should be displayed.
+        fixed: true
+      - action: Select Select a data field.
+        expected: The data source choices should be displayed.
+        fixed: true
+      - action: Select Audience, Trigger, or Compliance.
+        expected: The attributes for that data source should be displayed.
+        fixed: true
+      - action: Enter {fields} in the Label field using Test Data.
+        expected: The label should show the entered value.
+        fixed: false
+        fields_from:
+          - Label
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-text-messaging
+        title: Create outbound text messages
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the attribute list can be searched. The search control is not named, so that step is omitted.
+
+  - id: OOB-TEXTMSG-CONDITION-001
+    title: Add conditional content to a text message
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A text message is open in the text message editor.
+    triggers:
+      - '(?i)^\s*add conditional content to (a |the )?text message\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} in the text message editor using Test Data.
+        expected: The conditional statement should show in the editor.
+        fixed: false
+        fields_from: story
+      - action: Select the placeholder name.
+        expected: The placeholder should be selected.
+        fixed: true
+      - action: Select the personalization icon.
+        expected: The condition choices should be displayed.
+        fixed: true
+      - action: Select the condition you want.
+        expected: The selected condition should show on the placeholder.
+        fixed: true
+      - action: Select Save.
+        expected: The condition should be kept on the text message.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-text-messaging
+        title: Create outbound text messages
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn shows an if-then-else placeholder pattern and does not name a field for it.
+      - The personalization icon has no text label. placeholderName and a Spain address are examples.
+      - Learn says to repeat the condition steps for each condition. That repeat is not a separate control.
+
+  - id: OOB-TEXTMSG-SURVEY-001
+    title: Add a Customer Voice survey to a text message
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A text message is open in the text message editor.
+    triggers:
+      - '(?i)^\s*add (a |the )?customer voice survey to (a |the )?text message\b'
+    required_fields: []
+    steps:
+      - action: Select the Customer Voice survey button in the Message field.
+        expected: The survey lookup should be displayed.
+        fixed: true
+      - action: Select a Customer Voice survey in the lookup field.
+        expected: The survey options should be displayed.
+        fixed: true
+      - action: Select the Survey is anonymous option.
+        expected: The anonymous option should be selected.
+        fixed: true
+      - action: Select Save.
+        expected: The survey token should show on the text message.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-text-messaging
+        title: Create outbound text messages
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not name the lookup field or the option that tracks the survey link.
+
+  - id: OOB-TEXTMSG-KEYWORD-001
+    title: Add an SMS keyword to a text message
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A text message is open in the text message editor.
+    triggers:
+      - '(?i)^\s*add (an |a )?sms keyword to (a |the )?text message\b'
+      - '(?i)^\s*add (a |the )?keyword to (a |the )?text message\b'
+    required_fields: []
+    steps:
+      - action: Select the keyword icon.
+        expected: The keyword entry should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The keyword text should show the entered value.
+        fixed: false
+        fields_from: story
+      - action: Select the keyword from the list or select the New keyword button.
+        expected: The keyword should be added to the text message.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-text-messaging
+        title: Create outbound text messages
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The keyword icon has no text label. Learn says to type the keyword and does not name that field.
+      - The same three steps are repeated on the keyword-flow page. This recipe covers that repeat.
+      - Learn says keywords created in the SMS editor are also added to the SMS keywords page.
+
+  - id: OOB-TEXTMSG-KEYFLOW-001
+    title: Set up a text message keyword flow
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A journey canvas is open.
+    triggers:
+      - '(?i)^\s*(set up|create) (a |an |the )?text message keyword flow\b'
+    required_fields: []
+    steps:
+      - action: Select the Send a text message tile.
+        expected: The text message tile should be selected.
+        fixed: true
+      - action: Select a text message template that includes keywords.
+        expected: The template should be selected on the tile.
+        fixed: true
+      - action: Select create branches.
+        expected: The keyword branches should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/set-up-automated-sms-keyword-flow
+        title: Set up an automated text message keyword flow
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints the branch command as create branches.
+      - Learn does not name the controls for the next action on each branch or for how strict keyword identification is.
+      - Adding the keyword itself is OOB-TEXTMSG-KEYWORD-001.
+
+  - id: OOB-PUSH-CREATE-001
+    title: Create a push notification
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Push notifications list is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*create (a |an )?(new )?push notification\b'
+    required_fields: []
+    steps:
+      - action: Select +New push notification.
+        expected: The push notification message editor should be displayed.
+        fixed: true
+      - action: Enter {fields} in the title, subtitle, and message fields using Test Data.
+        expected: The entered values should show on the push notification.
+        fixed: false
+        fields_from:
+          - title
+          - subtitle
+          - message
+      - action: Select the On-click behavior field.
+        expected: Open the app and Open the browser should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/push-messages
+        title: Create push notifications
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Channels, Push notifications is navigation and is not a step.
+      - Learn uses title, subtitle, and message in prose and does not show their label capitalization.
+      - Open the app and Open the browser are the On-click behavior options. Learn does not name a URL field for Open the browser.
+      - Setup needs administrator privileges and a mobile app configuration. That setup is not this recipe.
+      - Learn says push notifications do not perform consent checks and that the compliance profile enforces quiet times. It does not name those fields.
+
+  - id: OOB-PUSH-IMAGE-001
+    title: Add an image to a push notification
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A push notification is open in the push notification message editor.
+    triggers:
+      - '(?i)^\s*add (an |a )?image to (a |the )?push notification\b'
+    required_fields: []
+    steps:
+      - action: Select the Choose an image field.
+        expected: The image library should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/push-messages
+        title: Create push notifications
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select a library image or upload a new one from Choose an image. It does not name a separate upload control.
+      - Learn says images can be limited by iOS and Android and that the ratio should be 2 to 1. Copilot image suggestions are not a named control on this page.
+
+  - id: OOB-PUSH-PERSONALIZE-001
+    title: Personalize a push notification
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A push notification is open in the push notification message editor.
+    triggers:
+      - '(?i)^\s*personalize (a |the )?push notification\b'
+    required_fields: []
+    steps:
+      - action: Select the Personalization button in the Message field.
+        expected: The personalization choices should be displayed.
+        fixed: true
+      - action: Select Select a data field.
+        expected: The data source choices should be displayed.
+        fixed: true
+      - action: Select Audience, Trigger, or Compliance.
+        expected: The attributes for that data source should be displayed.
+        fixed: true
+      - action: Enter {fields} in the Label field using Test Data.
+        expected: The label should show the entered value.
+        fixed: false
+        fields_from:
+          - Label
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/push-messages
+        title: Create push notifications
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to search for the attribute. The search control is not named, so that step is omitted.
+
+  - id: OOB-PUSH-CONDITION-001
+    title: Add conditional content to a push notification
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A push notification is open in the push notification message editor.
+    triggers:
+      - '(?i)^\s*add conditional content to (a |the )?push notification\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} in the push notification message editor using Test Data.
+        expected: The conditional statement should show in the editor.
+        fixed: false
+        fields_from: story
+      - action: Select the placeholder name.
+        expected: The placeholder should be selected.
+        fixed: true
+      - action: Select the personalization icon.
+        expected: The condition choices should be displayed.
+        fixed: true
+      - action: Select the condition you want.
+        expected: The selected condition should show on the placeholder.
+        fixed: true
+      - action: Select Save.
+        expected: The condition should be kept on the push notification.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/push-messages
+        title: Create push notifications
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn shows an if-then-else placeholder pattern and does not name a field for it.
+      - The personalization icon has no text label. The Spain address is an example.
+
+  - id: OOB-PUSH-SURVEY-001
+    title: Add a Customer Voice survey to a push notification
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A push notification is open in the push notification message editor.
+    triggers:
+      - '(?i)^\s*add (a |the )?customer voice survey to (a |the )?push notification\b'
+    required_fields: []
+    steps:
+      - action: Select the Customer Voice survey button in the Message field.
+        expected: The survey lookup should be displayed.
+        fixed: true
+      - action: Select a Customer Voice survey in the lookup field.
+        expected: The survey options should be displayed.
+        fixed: true
+      - action: Select the Survey is anonymous option.
+        expected: The anonymous option should be selected.
+        fixed: true
+      - action: Select Save.
+        expected: The survey token should show on the push notification.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/push-messages
+        title: Create push notifications
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not name the lookup field or the option that tracks the survey link.
+
+  - id: OOB-CUSTCH-CREATE-001
+    title: Create a custom channel
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Custom channels page is open.
+    triggers:
+      - '(?i)^\s*create (a |an )?(new )?custom channel\b(?! message)'
+    required_fields: []
+    steps:
+      - action: Select +New channel or Add a channel.
+        expected: The custom channel app choices should be displayed.
+        fixed: true
+      - action: Select the custom channel app.
+        expected: The connection details should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The connection details should show the entered values.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-create-custom-channels
+        title: Create custom channels in Customer Insights - Journeys
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Settings, Custom channels is navigation and is not a step. Add a channel is the label when no custom channel exists yet.
+      - Learn says to review and finish setup and does not name that control or the connection fields.
+      - Installing a custom channel app is admin setup and is not a step. Links in custom channel messages expire six months after send, starting October 10, 2024.
+
+  - id: OOB-CUSTCH-MESSAGE-001
+    title: Create a custom channel message
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - The More channels list is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*create (a |an )?(new )?custom channel message\b'
+      - '(?i)^\s*mark (a |the )?custom channel message ready to send\b'
+    required_fields: []
+    steps:
+      - action: Select +New message.
+        expected: The custom channel choices should be displayed.
+        fixed: true
+      - action: Select the custom channel.
+        expected: The message editor should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The message content should show the entered value.
+        fixed: false
+        fields_from: story
+      - action: Select Save or Ready to Send.
+        expected: The draft or ready command should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-create-custom-channels
+        title: Create custom channels in Customer Insights - Journeys
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Channels, More channels is navigation and is not a step.
+      - Learn says to use the editor for message content and does not name that field.
+      - Save keeps a draft. Ready to Send is the label Learn prints when the message is ready.
+
+  - id: OOB-CUSTCH-JOURNEY-001
+    title: Add a custom channel message to a journey
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A journey canvas is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?custom channel message to (a |the )?journey\b'
+      - '(?i)^\s*send (a |the )?custom channel message from (a |the )?journey\b'
+    required_fields: []
+    steps:
+      - action: Select the + button on the canvas.
+        expected: The action choices should be displayed.
+        fixed: true
+      - action: Select Send other types of messages.
+        expected: The right pane should be displayed.
+        fixed: true
+      - action: Select the custom channel in the right pane.
+        expected: The message choices for that channel should be displayed.
+        fixed: true
+      - action: Select the message in the right pane.
+        expected: The message should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-create-custom-channels
+        title: Create custom channels in Customer Insights - Journeys
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The + button has no text label. Learn does not print a label for the message picker beyond the relevant message.
+
+  - id: OOB-CHANOPT-ADD-001
+    title: Add channel optimization to a journey
+    entity: email
+    app: Customer Insights - Journeys
+    preconditions:
+      - A journey is open.
+    triggers:
+      - '(?i)^\s*use ai-driven run-time channel optimization\b'
+      - '(?i)^\s*add (a |the )?send messages through the right channel tile\b'
+    required_fields: []
+    steps:
+      - action: Select the plus sign in the journey canvas.
+        expected: The journey element choices should be displayed.
+        fixed: true
+      - action: Select Send messages through the right channel.
+        expected: The channel optimization tile should be added.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-channel-optimization
+        title: Use AI-driven run-time channel optimization
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The plus sign has no text label. This page names no prompt to type.
+      - Learn does not name the controls for choosing channels, the default channel, the journey goal, or the channel content.
+      - Learn says a journey goal is required, at least two channels are chosen, and about 10 percent of the audience uses the default channel. Consent blocks a channel. The multi-brand consent and customizable preference centers preview switch stops channel optimization.
+      - Optimization effectiveness, Channel engagement, Audience distribution, and the No message sent screen are readouts, not a click sequence.
+
+  - id: OOB-TRIGJNY-START-001
+    title: Choose the trigger that starts a trigger-based journey
+    entity: trigger
+    app: Customer Insights - Journeys
+    preconditions:
+      - A trigger-based journey is open on its start settings.
+    triggers:
+      - '(?i)^\s*choose the trigger that starts (a |the )?trigger-based journey\b'
+    required_fields: []
+    steps:
+      - action: Select the trigger that starts the journey.
+        expected: The trigger choices should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-trigger-based-journey
+        title: Create a trigger-based journey
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn describes a trigger-based or segment-based choice and does not print that control's label.
+      - Abandoned cart is the example trigger on this page, not a fixed command.
+      - Learn does not name a Publish button. It says related email, text, and push content must be Ready to send before the journey goes live.
+
+  - id: OOB-TRIGJNY-CONDITION-001
+    title: Add a condition to a trigger on a trigger-based journey
+    entity: trigger
+    app: Customer Insights - Journeys
+    preconditions:
+      - A trigger is selected on a trigger-based journey.
+    triggers:
+      - '(?i)^\s*add (a |an )?condition to (a |the )?trigger on (a |the )?trigger-based journey\b'
+    required_fields: []
+    steps:
+      - action: Select the +Add condition button.
+        expected: The attribute choices should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-trigger-based-journey
+        title: Create a trigger-based journey
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says up to 29 attributes can be added.
+      - Cart Total, the greater-than operator, and 50 are the abandoned-cart example. Learn does not name the operator or value controls.
+
+  - id: OOB-TRIGJNY-GOAL-001
+    title: Set the goal amount on a trigger-based journey
+    entity: trigger
+    app: Customer Insights - Journeys
+    preconditions:
+      - The journey goal is open on a trigger-based journey.
+    triggers:
+      - '(?i)^\s*set the amount of people needed for (a |the )?trigger-based journey goal\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} in the Amount of people needed for this goal field using Test Data.
+        expected: The goal amount should show the entered value.
+        fixed: false
+        fields_from:
+          - Amount of people needed for this goal
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-trigger-based-journey
+        title: Create a trigger-based journey
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn's example uses the Purchase completed trigger and 50 percent. Those are example values, not control labels.
+
+  - id: OOB-TRIGJNY-SENDTO-001
+    title: Choose the send-to attribute on a trigger-based journey
+    entity: trigger
+    app: Customer Insights - Journeys
+    preconditions:
+      - A send tile is selected on a trigger-based journey.
+    triggers:
+      - '(?i)^\s*choose the send to attribute on (a |the )?trigger-based journey\b'
+    required_fields: []
+    steps:
+      - action: Select the Send to field.
+        expected: The attribute choices should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-trigger-based-journey
+        title: Create a trigger-based journey
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Initial email reminder, Second text reminder, and Final push notification are example message names.
+      - Learn does not name the attribute that holds the email address or phone number.
+
+  - id: OOB-TRIGJNY-BRANCH-001
+    title: Branch a trigger-based journey off a previous message
+    entity: trigger
+    app: Customer Insights - Journeys
+    preconditions:
+      - An if/then branch is selected on a trigger-based journey.
+    triggers:
+      - '(?i)^\s*branch (a |the )?trigger-based journey off (a |the )?previous message\b'
+    required_fields: []
+    steps:
+      - action: Select the Branch off this field.
+        expected: The previous message choices should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-trigger-based-journey
+        title: Create a trigger-based journey
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn's example waits for the Email opened trigger with a time limit of 1 day. The time-limit control is not named.
+
+  - id: OOB-TRIGJNY-WAIT-001
+    title: Add a wait for a set amount of time on a trigger-based journey
+    entity: trigger
+    app: Customer Insights - Journeys
+    preconditions:
+      - A wait tile is selected on a trigger-based journey.
+    triggers:
+      - '(?i)^\s*add a wait for a set amount of time on (a |the )?trigger-based journey\b'
+    required_fields: []
+    steps:
+      - action: Select A set amount of time.
+        expected: The wait duration should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-trigger-based-journey
+        title: Create a trigger-based journey
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn's example sets the duration to 1 day and does not name the duration control.
+      - The canvas plus sign has no text label and is not a step here.
+
+  - id: OOB-NLJNY-INPUT-001
+    title: Use natural language on a journey attribute
+    entity: trigger
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Attribute side pane is open on a journey.
+    triggers:
+      - '(?i)^\s*use natural language in (a |the )?journey\b'
+      - '(?i)^\s*add (a |an )?natural language condition to (a |the )?journey\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} in the Display name field using Test Data.
+        expected: The display name should show the entered value.
+        fixed: false
+        fields_from:
+          - Display name
+      - action: Select the lightbulb icon.
+        expected: The natural language text box should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-natural-language
+        title: Use natural language in journeys
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The plus sign and the attribute branch command have no text labels. Opening the journey is navigation and is not a step.
+      - The lightbulb icon has no text label. Learn's sample phrases are examples, not controls, so they are not steps.
+      - Learn says to type clauses in the text box and does not name that box beyond the text box.
+
+  - id: OOB-NLJNY-FEEDBACK-001
+    title: Send feedback on a natural language condition
+    entity: trigger
+    app: Customer Insights - Journeys
+    preconditions:
+      - A natural language clause is entered in the Attribute side pane.
+    triggers:
+      - '(?i)^\s*send feedback on (a |the )?natural language condition\b'
+    required_fields: []
+    steps:
+      - action: Select the thumbs down icon.
+        expected: The feedback action should be displayed.
+        fixed: true
+      - action: Select Send feedback.
+        expected: The explanation field should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The explanation should show the entered value.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-natural-language
+        title: Use natural language in journeys
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The thumbs up and thumbs down icons have no text labels.
+      - Learn asks for a short explanation and does not name that field.
+
+  - id: OOB-CSTRIG-CREATE-001
+    title: Create a custom trigger
+    entity: trigger
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Triggers page is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*create (a |an )?(new )?custom trigger\b'
+    required_fields: []
+    steps:
+      - action: Select +New trigger.
+        expected: The new trigger screen should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The trigger name should show the entered value.
+        fixed: false
+        fields_from: story
+      - action: Select When a customer interacts with a website/app.
+        expected: The trigger definition screen should be displayed.
+        fixed: true
+      - action: Enter {fields} in the Title, Description, and Name fields using Test Data.
+        expected: The title, description, and attribute name should show the entered values.
+        fixed: false
+        fields_from:
+          - Title
+          - Description
+          - Name
+      - action: Select the Data type dropdown.
+        expected: The data type options should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-custom-triggers
+        title: Create custom triggers in Customer Insights - Journeys
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the label of the trigger name field on the first screen.
+      - Data type options Learn lists are text, number, true or false, date/time, and entity reference.
+      - Customer data, contactpoint_email, and contactpoint_phone are described as present by default, not as clicks.
+      - Learn says a code snippet can be downloaded and does not name that control. The trigger is marked Ready to use after integration. This page does not say to select a Ready to use button.
+      - Learn says the snippet contains an ingestion key that should be protected.
+      - A plain lightning bolt marks a custom trigger. A lightning bolt with a suitcase marks an out-of-the-box trigger. Those icons are not clicks.
+
+  - id: OOB-DVTRIG-CREATE-001
+    title: Create a Dataverse trigger
+    entity: trigger
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Triggers page is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*create (a |an )?(new )?dataverse trigger\b'
+      - '(?i)^\s*trigger (a |the )?journey from (a |the )?dataverse record change\b'
+    required_fields: []
+    steps:
+      - action: Select the New trigger button.
+        expected: The Create a new trigger screen should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The trigger name should show the entered value.
+        fixed: false
+        fields_from: story
+      - action: Select When a record related to a customer is created or updated.
+        expected: The record option should be selected.
+        fixed: true
+      - action: Select the Create button.
+        expected: The table choices should be displayed.
+        fixed: true
+      - action: Select the table from Dataverse.
+        expected: The audience attribute step should be displayed.
+        fixed: true
+      - action: Select the attribute that contains the audience.
+        expected: The activation step should be displayed.
+        fixed: true
+      - action: Select the Ready to use button.
+        expected: The trigger should be marked ready to use.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-dataverse-trigger
+        title: Trigger a journey based on a Dataverse record change
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Going to the Triggers page is navigation and is not a step. Learn does not print the trigger name label. Support case status updated is an example name.
+      - Learn's example selects the Case table. The audience prompt is Which attribute contains the audience, and that question mark is not a button label.
+      - Learn says to select the action and columns that activate the trigger and does not name those controls.
+      - Testing from Resolve Case, Power Apps, or the Dataverse SDK is outside this app and is not a step.
+
+  - id: OOB-DVTRIG-JOURNEY-001
+    title: Use a Dataverse trigger to create a journey
+    entity: trigger
+    app: Customer Insights - Journeys
+    preconditions:
+      - A Dataverse trigger description screen is open.
+    triggers:
+      - '(?i)^\s*use (a |the )?dataverse trigger to create a journey\b'
+    required_fields: []
+    steps:
+      - action: Select the Use this to create a journey button.
+        expected: The journey created from the trigger should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-dataverse-trigger
+        title: Trigger a journey based on a Dataverse record change
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn's example filters Status to Resolved. It does not name the filter control.
+
+  - id: OOB-TRIGACT-TILE-001
+    title: Activate a custom trigger from a journey
+    entity: trigger
+    app: Customer Insights - Journeys
+    preconditions:
+      - A journey canvas is open.
+    triggers:
+      - '(?i)^\s*activate (a |the )?custom trigger from (a |the )?journey\b'
+      - '(?i)^\s*place (a |the )?custom trigger tile on (a |the )?journey\b'
+    required_fields: []
+    steps:
+      - action: Select the Custom trigger tile.
+        expected: The custom trigger choices should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-custom-actions
+        title: Raise triggers from a journey to run another journey or Power Automate flow
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says this follows placing the tile and does not name the control that places it or the list that picks the trigger.
+      - Add to Nurture Journey and Send to Sales agent are example trigger names.
+
+  - id: OOB-TRIGACT-USEDIN-001
+    title: View where a custom trigger is used
+    entity: trigger
+    app: Customer Insights - Journeys
+    preconditions:
+      - A custom trigger is selected on a Custom trigger tile.
+    triggers:
+      - '(?i)^\s*view where (a |the )?custom trigger is used\b'
+    required_fields: []
+    steps:
+      - action: "Select the Used in: link."
+        expected: The journeys that use the custom trigger should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-custom-actions
+        title: Raise triggers from a journey to run another journey or Power Automate flow
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Power Automate flows that reference the custom event are not shown in Used in.
+
+  - id: OOB-TRIGACT-MAP-001
+    title: Map custom trigger attributes
+    entity: trigger
+    app: Customer Insights - Journeys
+    preconditions:
+      - A custom trigger is selected on a Custom trigger tile.
+    triggers:
+      - '(?i)^\s*map (the )?custom trigger attributes\b'
+    required_fields: []
+    steps:
+      - action: Select the Attribute mapping option.
+        expected: The attribute choices should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-custom-actions
+        title: Raise triggers from a journey to run another journey or Power Automate flow
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also describes specifying a fixed value and does not print that control's label.
+      - Learn says the flyout can be searched. The search control is not named, so that step is omitted.
+      - Learn says attributes can be mapped only to the same data type.
+
+  - id: OOB-TRIGACT-SNIPPET-001
+    title: Open a custom trigger code snippet
+    entity: trigger
+    app: Customer Insights - Journeys
+    preconditions:
+      - A custom trigger is open on the Triggers page.
+    triggers:
+      - '(?i)^\s*open the code snippet for (a |the )?custom trigger\b'
+    required_fields: []
+    steps:
+      - action: Select Go to code snippet.
+        expected: The code snippet should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-custom-actions
+        title: Raise triggers from a journey to run another journey or Power Automate flow
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the trigger name in the first line of the snippet begins with msdynmkt. That line is not a step.
+
+  - id: OOB-TRIGACT-FLOW-001
+    title: Start a Power Automate flow from a custom trigger
+    entity: trigger
+    app: Power Automate
+    preconditions:
+      - The Flows page is open in the same Power Automate environment as Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*start (a |the )?power automate flow from (a |the )?custom trigger\b'
+    required_fields:
+      - Catalog
+      - Category
+      - Table name
+      - Action name
+    steps:
+      - action: Select +New flow.
+        expected: The flow type choices should be displayed.
+        fixed: true
+      - action: Select Automated cloud flow.
+        expected: The flow trigger choices should be displayed.
+        fixed: true
+      - action: Select When an action is performed (Microsoft Dataverse).
+        expected: The required fields should be displayed.
+        fixed: true
+      - action: Enter {fields} in the Catalog, Category, Table name, and Action name fields using Test Data.
+        expected: The required fields should show the entered values.
+        fixed: false
+        fields_from:
+          - Catalog
+          - Category
+          - Table name
+          - Action name
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-custom-actions
+        title: Raise triggers from a journey to run another journey or Power Automate flow
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Flows in the left navigation is sitemap navigation and is not a step.
+      - Learn's example sets Catalog to Cxp, Category to Custom, Table name to none, and Action name to the custom trigger name.
+      - Learn does not name a control for passing the contact id. Later flow steps are not named.
+
+  - id: OOB-TRIGTEST-SEND-001
+    title: Test send a custom trigger
+    entity: trigger
+    app: Customer Insights - Journeys
+    preconditions:
+      - A custom trigger details page is open.
+    triggers:
+      - '(?i)^\s*test send (a |the )?custom trigger\b'
+      - '(?i)^\s*test (a |the )?custom trigger before using it\b'
+    required_fields: []
+    steps:
+      - action: Select a Contact in the Test send feature.
+        expected: The contact should be selected.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The attribute values should show the entered values.
+        fixed: false
+        fields_from: story
+      - action: Select the Test send button.
+        expected: The confirmation message should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-test-triggers
+        title: Test custom triggers before using them
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Opening Triggers and the trigger record is navigation and is not a step.
+      - Learn says Test send works only for a custom trigger bound to a Contact or Lead. It does not name the attribute fields.
+      - A test send affects every journey that listens to that trigger.
+      - A plain lightning bolt marks a custom trigger. A lightning bolt with a suitcase marks an out-of-the-box trigger.
+
+  - id: OOB-TRIGTEST-INFLOW-001
+    title: Check total inflow after a custom trigger test
+    entity: trigger
+    app: Customer Insights - Journeys
+    preconditions:
+      - The journey that uses the custom trigger is open.
+    triggers:
+      - '(?i)^\s*check (the )?total inflow after (a |the )?custom trigger test\b'
+    required_fields: []
+    steps:
+      - action: Select the Total inflow link.
+        expected: The inflow should show the contact used in the test send.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-test-triggers
+        title: Test custom triggers before using them
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to the journey and does not name that navigation control.
+
+  - id: OOB-SEGMENT-FROMJOURNEY-001
+    title: Create a segment from a journey attribute
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - A journey is open.
+    triggers:
+      - '(?i)^\s*create (a |an )?(new )?segment from (a |the )?journey attribute\b'
+    required_fields: []
+    steps:
+      - action: Select an Attribute tile.
+        expected: The right-side pane should be displayed.
+        fixed: true
+      - action: Select Segment.
+        expected: The segment choices should be displayed.
+        fixed: true
+      - action: Select Look for segment.
+        expected: The segment lookup should be displayed.
+        fixed: true
+      - action: Select +New segment.
+        expected: The segment builder should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-segments
+        title: Segmentation overview
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also says to add a condition from an Attribute tile and does not name that condition control.
+      - Query Assist is described on another page and has no control on this page.
+
+  - id: OOB-SEGMENT-EDIT-001
+    title: Edit a segment in the segment builder
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Segments list is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*edit (a |the )?segment in the segment builder\b'
+    required_fields: []
+    steps:
+      - action: Select a segment name.
+        expected: The details view should be displayed.
+        fixed: true
+      - action: Select Open Segment.
+        expected: The segment should open in its source builder.
+        fixed: true
+      - action: Select Edit.
+        expected: The segment should become editable.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-segments
+        title: Segmentation overview
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Audience, Segments is navigation and is not a step.
+      - Learn says the Source column shows where the segment was created. It does not name a filter for that column.
+
+  - id: OOB-SEGMENT-EXCLUDE-001
+    title: Exclude a segment from journey entry
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - A journey editor is open.
+    triggers:
+      - '(?i)^\s*exclude (a |the )?segment from (a |the )?journey entry\b'
+    required_fields: []
+    steps:
+      - action: Select Entry criteria.
+        expected: The entry criteria should be displayed.
+        fixed: true
+      - action: Select Exclude this segment.
+        expected: The segment choices should be displayed.
+        fixed: true
+      - action: Select a segment.
+        expected: The segment should be selected for exclusion.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-segments
+        title: Segmentation overview
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says exclusion segments follow the entry audience entity type. It does not name the segment picker.
+
+  - id: OOB-SEGMENT-EXIT-001
+    title: Exit a journey by segment
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - A journey editor is open.
+    triggers:
+      - '(?i)^\s*exit (a |the )?journey by segment\b'
+    required_fields: []
+    steps:
+      - action: Select Exit criteria.
+        expected: The exit criteria should be displayed.
+        fixed: true
+      - action: Select Exit by segment.
+        expected: The segment choices should be displayed.
+        fixed: true
+      - action: Select a segment.
+        expected: The segment should be selected as the exit.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-segments
+        title: Segmentation overview
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not name the segment picker under Exit by segment.
+
+  - id: OOB-SEGMENT-CREATE-001
+    title: Create a lead segment in the segment builder
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Segments list is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*create (a |the )?lead segment in the segment builder\b'
+      - '(?i)^\s*build (a |the )?lead segment in the segment builder\b'
+    required_fields: []
+    steps:
+      - action: Select + New Segment.
+        expected: The new segment screen should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The segment name should show the entered value.
+        fixed: false
+        fields_from: story
+      - action: Select the Select a target audience dropdown.
+        expected: The audience choices should be displayed.
+        fixed: true
+      - action: Select Lead.
+        expected: Lead should be selected as the target audience.
+        fixed: true
+      - action: Select the Create button.
+        expected: The segment builder should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-build-segments
+        title: Build segments in Customer Insights - Journeys
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Audience, Segments is navigation and is not a step. Learn does not print the segment name label.
+      - Learn's procedure selects Lead. It also says segments can target contacts, leads, or unified profiles and does not print the contact or unified profile option labels.
+      - Unified profiles need Customer Insights - Journeys and Customer Insights - Data on the same environment.
+
+  - id: OOB-SEGMENT-RELATED-001
+    title: Add a related table attribute in the segment builder
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - The segment builder is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?related table attribute in the segment builder\b'
+    required_fields: []
+    steps:
+      - action: Select the + button next to the attribute.
+        expected: The relationship path choices should be displayed.
+        fixed: true
+      - action: Select Next.
+        expected: The path settings should be displayed.
+        fixed: true
+      - action: Select Set Path.
+        expected: The path should be set on the segment.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-build-segments
+        title: Build segments in Customer Insights - Journeys
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The + button has no text label. Learn says the attribute can be searched and does not name the search control.
+      - Industry, Account, Lead, and Parent Account are the example path, not fixed labels.
+      - Learn says Track changes must be on for the related table. Virtual tables are not shown in the Add tables dialog. Suggested paths stop at five hops.
+
+  - id: OOB-SEGMENT-CUSTOMPATH-001
+    title: Build a custom path in the segment builder
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - A relationship path list is open in the segment builder.
+    triggers:
+      - '(?i)^\s*build (a |the )?custom path in the segment builder\b'
+    required_fields: []
+    steps:
+      - action: Select Custom path.
+        expected: The custom path builder should be displayed.
+        fixed: true
+      - action: Select Continue path.
+        expected: Another path leg should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-build-segments
+        title: Build segments in Customer Insights - Journeys
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says a custom path must end on the target table. Continue path is available after it does.
+
+  - id: OOB-SEGMENT-PREVIEW-001
+    title: Preview segment members in the segment builder
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - The segment builder is open.
+    triggers:
+      - '(?i)^\s*preview (the )?segment members in the segment builder\b'
+      - '(?i)^\s*refresh (the )?segment size in the segment builder\b'
+    required_fields: []
+    steps:
+      - action: Select Refresh.
+        expected: The estimated segment size should be displayed.
+        fixed: true
+      - action: Select View sample of included members.
+        expected: A sample of segment members should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-build-segments
+        title: Build segments in Customer Insights - Journeys
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn places both commands on the bottom toolbar.
+      - Learn says the estimate is a preview and that Ready to use shows the full member list. It does not name a Ready to use button on this page.
+
+  - id: OOB-SEGMENT-SUBGROUP-001
+    title: Add a subgroup in the segment builder
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - The segment builder is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?subgroup in the segment builder\b'
+    required_fields: []
+    steps:
+      - action: Select the attribute name in the results.
+        expected: The contextual menu should be displayed.
+        fixed: true
+      - action: Select the or subgroup operator.
+        expected: The subgroups should combine with or.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-build-segments
+        title: Build segments in Customer Insights - Journeys
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to search for the attribute and does not name the search control.
+      - Learn does not print the contextual menu labels for a new or existing subgroup. The company-size and industry example is not a control label.
+
+  - id: OOB-SEGMENT-GROUP-001
+    title: Add a group in the segment builder
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - The segment builder is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?group in the segment builder\b'
+    required_fields: []
+    steps:
+      - action: Select the top icon on the right-side menu.
+        expected: The Elements pane should be displayed.
+        fixed: true
+      - action: Select the Attributes tab.
+        expected: The attribute list should be displayed.
+        fixed: true
+      - action: Select the icon to the left of the attribute name.
+        expected: The contextual menu should be displayed.
+        fixed: true
+      - action: Select the operator button between the groups.
+        expected: The group operator should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-build-segments
+        title: Build segments in Customer Insights - Journeys
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The top icon and the icon to the left of the attribute have no text labels.
+      - Learn does not print the operator button label. Budget Amount is the example attribute.
+      - Calculated and formula fields are shown disabled. Learn says conditions on the same related table in one group must match one related record.
+
+  - id: OOB-SEGMENT-GROUPINFO-001
+    title: Name a segment group in the segment builder
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - A top-level group is visible in the segment builder.
+    triggers:
+      - '(?i)^\s*name (a |the )?segment group in the segment builder\b'
+    required_fields: []
+    steps:
+      - action: Select Edit group info.
+        expected: The Edit group information dialog should be displayed.
+        fixed: true
+      - action: Enter {fields} in the Name and Color fields using Test Data.
+        expected: The name and color should show the entered values.
+        fixed: false
+        fields_from:
+          - Name
+          - Color
+      - action: In the Edit group information dialog, select Save.
+        expected: The dialog should close.
+        fixed: true
+      - action: On the segment command bar, select Save.
+        expected: The group name and color should be saved with the segment.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-build-segments
+        title: Build segments in Customer Insights - Journeys
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also calls the control the pencil icon. Seattle customers and Teal are examples, not values to enter.
+
+  - id: OOB-SEGMENT-MANUAL-001
+    title: Include or exclude a segment member in the segment builder
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - The segment builder is open.
+    triggers:
+      - '(?i)^\s*(include|exclude) (a |the )?segment member in the segment builder\b'
+    required_fields: []
+    steps:
+      - action: Select the Contacts tab.
+        expected: The Contacts tab should be displayed.
+        fixed: true
+      - action: Select +Inclusion group or +Exclusion group.
+        expected: The member list should be displayed.
+        fixed: true
+      - action: Select the plus button next to the member name.
+        expected: The member should be added to the group.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-build-segments
+        title: Build segments in Customer Insights - Journeys
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The plus button next to the name has no text label.
+      - Learn says the search-by-name list is limited to 100 members. The search control is not named, so that step is omitted.
+
+  - id: OOB-SEGMENT-CSV-001
+    title: Upload a CSV to the segment builder
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - A saved segment is open in the segment builder.
+    triggers:
+      - '(?i)^\s*upload (a |the )?csv (file )?to the segment builder\b'
+    required_fields: []
+    steps:
+      - action: Select the + Add a new group dropdown.
+        expected: The group choices should be displayed.
+        fixed: true
+      - action: Select an inclusion or exclusion group.
+        expected: The group should be added.
+        fixed: true
+      - action: Select Upload CSV.
+        expected: The CSV upload should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-build-segments
+        title: Build segments in Customer Insights - Journeys
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the segment must be saved before static members can be added.
+      - The CSV needs a column header emailaddress1. Learn also allows dragging a CSV onto the segment builder and does not name a drop control.
+      - Each static group can hold 200000 members, with up to 10 groups. Exclusion takes precedence over inclusion.
+
+  - id: OOB-SEGMENT-GRID-001
+    title: Add static members from the Dataverse grid in the segment builder
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - A saved segment is open in the segment builder.
+    triggers:
+      - '(?i)^\s*add static members from the dataverse grid in the segment builder\b'
+    required_fields: []
+    steps:
+      - action: Select Manual select.
+        expected: The manual select choices should be displayed.
+        fixed: true
+      - action: Select Select members.
+        expected: The member command should be displayed.
+        fixed: true
+      - action: Select Add members.
+        expected: The contact or lead grid should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-build-segments
+        title: Build segments in Customer Insights - Journeys
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the grid shows only as many rows as the browser cache displays.
+
+  - id: OOB-SEGMENT-QUERY-001
+    title: Open the query view in the segment builder
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - The segment builder is open and the Query edit feature switch is on.
+    triggers:
+      - '(?i)^\s*open the query view in the segment builder\b'
+    required_fields: []
+    steps:
+      - action: "Select the </> Query toggle."
+        expected: The MQL query pane should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-build-segments
+        title: Build segments in Customer Insights - Journeys
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to turn on Query edit under Settings, Overview, Feature switches, Segmentation. That path is admin navigation and is not a step.
+      - Learn says the MQL query can be edited or copied and does not name the edit control.
+
+  - id: OOB-SEGMENT-VIEWNEST-001
+    title: View a nested segment in the segment builder
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - A nested segment is on the segment definition.
+    triggers:
+      - '(?i)^\s*view (a |the )?nested segment in the segment builder\b'
+    required_fields: []
+    steps:
+      - action: Select the View segment hyperlink.
+        expected: A dialog with the segment details should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-build-segments
+        title: Build segments in Customer Insights - Journeys
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also says to press K while focus is on the segment. That keyboard path is the same dialog.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-triggers
+    reason: The page defines custom, interaction, and business trigger types and lists trigger names, and it has no click-by-click user sequence.

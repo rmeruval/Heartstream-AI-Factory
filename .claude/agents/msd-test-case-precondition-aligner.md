@@ -22,7 +22,7 @@ test-agent (mode `from-user-story-excel`)
 
 ## Inputs
 - Draft case JSON (role keys)
-- `artifacts/intake/test_cases/<date>-msd-source-stories.json` (including `clarifications`, `workshop_prerequisite_kb` when present)
+- `artifacts/intake/test_cases/<input-stem>/<date>-msd-source-stories.json` (including `clarifications`, `workshop_prerequisite_kb` when present)
 - MSD rulebook
 
 ## Outputs

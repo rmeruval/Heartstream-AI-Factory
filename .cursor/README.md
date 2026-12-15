@@ -5,7 +5,7 @@ Governance: root [`.cursorrules`](../.cursorrules). Cursor also loads [`rules/cu
 | Path | Role |
 |------|------|
 | `../.cursorrules` | Always-on factory governance |
-| PIPELINE.md | The four public commands |
+| PIPELINE.md | The five public commands |
 | AGENTS.md | Catalog pointer |
 | EXECUTION-OPTIONS.md | When to run each command |
 | config.yaml | Paths, thresholds, and script names for those commands |

@@ -29,7 +29,7 @@ todos:
   - id: skills-commands
     content: Add generation phase 4c. Strip step creation from the execute command, skill, and rule 07 so the browser runs PS rows only.
     status: pending
-isProject: false
+isProject: true
 ---
 
 # Stories, business steps, and Playwright steps

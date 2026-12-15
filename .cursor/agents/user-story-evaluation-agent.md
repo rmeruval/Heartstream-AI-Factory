@@ -57,7 +57,12 @@ Write `artifacts/audit/<YYYY-MM-DD>-user-story-evaluation-agent-<task>.md`. This
 Intake-safety exit 1 or 2. Method acceptance of `ASSUMPTION-USEVAL-001` is outside this command.
 
 ## Delegates
-story-matching-evaluator, hallucination-detection-evaluator, coverage-analysis-evaluator, business-correctness-evaluator, acceptance-criteria-evaluator, epic-feature-mapping-evaluator, kpi-aggregation-evaluator.
+
+<!-- cursor-only -->
+On every Task spawn, the caller loads only `.cursor/subagents/<name>.md` and sets `model` from `.cursor/model-routing.yaml` when `enabled: true`, in this order: `overrides.subagents`, else `overrides.agents`, else `tier_by_command` for the active command, else `tier_by_agent`, else inherit the picker.
+<!-- /cursor-only -->
+
+Dispatch in this order: `story-matching-evaluator`, then `hallucination-detection-evaluator`, then `coverage-analysis-evaluator` after both of those, then `business-correctness-evaluator`, `acceptance-criteria-evaluator`, and `epic-feature-mapping-evaluator` (those three may run in parallel), then `kpi-aggregation-evaluator`.
 
 ## Modes
 - `compare-csv` — `/evaluate-user-stories` default.

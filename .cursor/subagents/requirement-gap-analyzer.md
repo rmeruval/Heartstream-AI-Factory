@@ -19,9 +19,9 @@ test-agent (mode `from-user-story-excel`). Runs after prepare and before msd-tes
 - Must NOT: author test cases. Must NOT: answer or waive a blocking row.
 
 ## Inputs
-- `artifacts/intake/test_cases/<date>-cursor-requirement-corpus.json`
-- `artifacts/intake/test_cases/<date>-cursor-gap-register.json`
-- `artifacts/intake/test_cases/<date>-msd-source-stories.json`
+- `artifacts/intake/test_cases/<input-stem>/<date>-cursor-requirement-corpus.json`
+- `artifacts/intake/test_cases/<input-stem>/<date>-cursor-gap-register.json`
+- `artifacts/intake/test_cases/<input-stem>/<date>-msd-source-stories.json`
 
 ## Outputs
 - Confirmed gap register, or a list of quotes that are not verbatim.

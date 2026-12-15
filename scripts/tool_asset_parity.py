@@ -13,7 +13,8 @@ Everything else must match. A model's performance may differ between tools. The 
 
 Usage:
     python scripts/tool_asset_parity.py check [--explain]   # exit 1 on any drift
-    python scripts/tool_asset_parity.py sync-oob            # copy the OOB skill folder, newest file wins
+    python scripts/tool_asset_parity.py sync-oob            # copy the CRM OOB skill folder, newest file wins
+    python scripts/tool_asset_parity.py sync-fno-oob        # copy the F&O OOB skill folder, newest file wins
 """
 from __future__ import annotations
 
@@ -28,6 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CLAUDE, CURSOR = ROOT / ".claude", ROOT / ".cursor"
 OOB_SKILL = "skills/d365-crm-oob-recipes"
+FNO_OOB_SKILL = "skills/d365-fno-oob-recipes"
 # `README.md` is each tree's own index of its own layout, so it is not compared.
 TOP_LEVEL = ("AGENTS.md", "EXECUTION-OPTIONS.md", "PIPELINE.md", "config.yaml", "scope.yaml", "mcp.json.example")
 SKIP_NAMES = {".gitkeep"}
@@ -160,12 +162,14 @@ def check(explain: bool) -> int:
     return 1 if problems else 0
 
 
-def sync_oob() -> int:
-    """Copy the OOB skill folder between trees. For each file, the newer copy wins. SKILL.md is skipped."""
+def sync_skill(relative: str) -> int:
+    """Copy one skill folder between trees. For each file, the newer copy wins. SKILL.md is skipped."""
     copied = 0
     files: dict[str, list[Path]] = {}
     for base in (CLAUDE, CURSOR):
-        folder = base / OOB_SKILL
+        folder = base / relative
+        if not folder.is_dir():
+            continue
         for f in folder.rglob("*"):
             if f.is_file() and f.name not in ("SKILL.md", *SKIP_NAMES):
                 files.setdefault(str(f.relative_to(base)), []).append(f)
@@ -181,16 +185,26 @@ def sync_oob() -> int:
     return 0
 
 
+def sync_oob() -> int:
+    """Copy the CRM OOB skill folder between trees."""
+    return sync_skill(OOB_SKILL)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Claude and Cursor asset parity.")
     sub = parser.add_subparsers(dest="command", required=True)
     chk = sub.add_parser("check")
     chk.add_argument("--explain", action="store_true", help="Print the differing lines.")
     sub.add_parser("sync-oob")
+    sub.add_parser("sync-fno-oob")
     args = parser.parse_args(argv)
     if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
         sys.stdout.reconfigure(encoding="utf-8")  # type: ignore[attr-defined]
-    return check(args.explain) if args.command == "check" else sync_oob()
+    if args.command == "check":
+        return check(args.explain)
+    if args.command == "sync-fno-oob":
+        return sync_skill(FNO_OOB_SKILL)
+    return sync_oob()
 
 
 if __name__ == "__main__":

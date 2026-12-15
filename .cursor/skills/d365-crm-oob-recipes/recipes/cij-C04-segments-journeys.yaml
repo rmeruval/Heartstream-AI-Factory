@@ -1,0 +1,842 @@
+area: cij-segments-journeys
+recipes:
+  - id: OOB-SEGMENT-TMPLSWITCH-001
+    title: Turn on segment templates
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - Feature switches is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*turn on segment templates\b'
+      - '(?i)^\s*enable segment templates\b'
+    required_fields: []
+    steps:
+      - action: Under Segmentation, set Segment templates to On.
+        expected: Segment templates should show On.
+        fixed: true
+      - action: Select Save in the upper-right corner.
+        expected: The feature switch should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-segment-templates
+        title: Create and use segment templates
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says an administrator does this when Segment templates is Off. Settings, Overview, Feature switches is how Learn reaches the page and is not a step.
+      - Learn does not describe the screen after Save.
+
+  - id: OOB-SEGMENT-FROMTPL-001
+    title: Create a segment from a segment template
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Segments list is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*create (a |an )?segment from (a |the )?segment template\b'
+      - '(?i)^\s*use (a |the )?segment template\b'
+    required_fields: []
+    steps:
+      - action: Select New Segment.
+        expected: Create new segment should be displayed.
+        fixed: true
+      - action: Select Gallery, or select Custom templates.
+        expected: The templates for that choice should be displayed.
+        fixed: true
+      - action: Select a template.
+        expected: The template details should be displayed.
+        fixed: true
+      - action: Read the template details, including Audience.
+        expected: The template details should show the Audience.
+        fixed: true
+      - action: Select Select.
+        expected: A new unsaved Draft segment should open.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The saved segment should remain a draft.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-segment-templates
+        title: Create and use segment templates
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Audience, Segments is navigation and is not a step. Learn says choose Gallery or Custom templates.
+      - The button label is Select. Learn does not print the template names as commands. Gallery names on this page are Accounts to primary contacts, Attended a session, Attended an event, Birthday within the next 5 days, Clicked an email, Hold a pass for event, and Opened a form but did not submit.
+      - Name and any blank condition values are the same form. Learn does not name the condition fields. The custom-template path uses the Custom templates tab, Select, the Name, and the blank hint field.
+      - This page says New Segment. The interaction-data page says + New Segment.
+
+  - id: OOB-SEGMENT-SAVETPL-001
+    title: Save a segment as a segment template
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - A query-based segment is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*save (a |the )?segment as (a )?segment template\b'
+      - '(?i)^\s*create (a |an )?custom segment template\b'
+    required_fields:
+      - Owner
+    steps:
+      - action: Select the arrow next to Save.
+        expected: The menu should include Save as template.
+        fixed: true
+      - action: Select Save as template.
+        expected: "Quick Create: Segment Definition Template should open."
+        fixed: true
+      - action: Enter {fields} on the Quick Create form using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save and Close.
+        expected: The custom template should be saved and the original segment should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-segment-templates
+        title: Create and use segment templates
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Static member lists are not supported in segment templates.
+      - Owner is required and filled in by default. Learn says to enter Name and Description, and Label is optional. Regional audience and Active contacts in a city are examples, not fixed values.
+      - Learn does not print a separate control that reviews Owner.
+
+  - id: OOB-SEGMENT-HINT-001
+    title: Add hint text to a segment template
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Templates page is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*add hint text to (a |the )?segment template\b'
+      - '(?i)^\s*change hint text on (a |the )?segment template\b'
+    required_fields: []
+    steps:
+      - action: Select the Segment tile.
+        expected: The segment templates should be displayed.
+        fixed: true
+      - action: Select the Custom templates tab.
+        expected: The custom templates should be displayed.
+        fixed: true
+      - action: Open the template.
+        expected: The template should open.
+        fixed: true
+      - action: "In the Address 1: City condition, select the ellipsis (Show options)."
+        expected: The menu should include Change hint text.
+        fixed: true
+      - action: Select Change hint text.
+        expected: The Hint text dialog should open.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The hint text should show the entered value.
+        fixed: false
+        fields_from: story
+      - action: Select Save in the dialog.
+        expected: The Hint text dialog should close.
+        fixed: true
+      - action: "Clear the Address 1: City value."
+        expected: "The Address 1: City field should be blank."
+        fixed: true
+      - action: Select Save on the template command bar.
+        expected: The template should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-segment-templates
+        title: Create and use segment templates
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Assets, Templates is navigation and is not a step. Regional audience is the example template name.
+      - Address 1: City is Learn's example condition. The example hint is Enter the city to target, for example Seattle, and must not be copied as the tester value.
+      - Learn says adding hint text does not clear an existing value. The ellipsis label is Show options. Learn does not print a general condition label beyond this example.
+
+  - id: OOB-SEGMENT-INTERACT-001
+    title: Create a segment using interaction data
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Segments list is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*create (a |an )?segment using interaction data\b'
+      - '(?i)^\s*add (an )?email opened interaction to (a |the )?segment\b'
+    required_fields: []
+    steps:
+      - action: Select + New Segment.
+        expected: The new segment should open for a segment name and a target audience.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The segment name should show the entered value.
+        fixed: false
+        fields_from: story
+      - action: Select your target audience.
+        expected: The target audience should be selected.
+        fixed: true
+      - action: In the Elements section in the right pane, select the Behavioral tab.
+        expected: The Behavioral choices should be displayed.
+        fixed: true
+      - action: "Select Email > Opened."
+        expected: The interaction should appear on the canvas with a time window and a frequency count.
+        fixed: true
+      - action: Select the Edit interaction button.
+        expected: The time window and frequency count should be available to change.
+        fixed: true
+      - action: Select Done.
+        expected: The interaction should remain on the canvas.
+        fixed: true
+      - action: Select the email that you want to see whether the customers opened in the previous seven days.
+        expected: The email should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-redesigned-segment-builder
+        title: Improve targeting using interaction data in segments
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Customer Insights - Journeys, Audience, Segments is navigation and is not a step.
+      - Learn's example segment name is All contacts who opened an email at least once in the past week. This page does not print the target-audience option labels or the email picker label.
+      - Learn prints the path as Email > Opened and does not say whether Email is its own click. It does not name the time-window or frequency-count controls between Edit interaction and Done.
+      - Learn says the members preview is not available with behavioral segments.
+      - The segment template page says New Segment. This page says + New Segment.
+
+  - id: OOB-SEGMENT-CONSENT-001
+    title: Create a consent-based segment
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - A segment is open in the segment builder.
+    triggers:
+      - '(?i)^\s*create (a |an )?(new )?consent-based segment\b'
+      - '(?i)^\s*add (a )?consent group to (a |the )?segment\b'
+    required_fields: []
+    steps:
+      - action: Select Compliance profile in the right-side menu.
+        expected: A new segment group should be created.
+        fixed: true
+      - action: Select Compliance profile in the newly created group.
+        expected: The compliance profile for the group should be shown.
+        fixed: true
+      - action: Select a purpose.
+        expected: The purpose should be selected.
+        fixed: true
+      - action: Select Email, Text message, Custom channel, or Voice channel.
+        expected: The channel should be selected.
+        fixed: true
+      - action: Select an option in the Will send dropdown.
+        expected: The Will send dropdown should show the selected option.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-consent-segments
+        title: Build segments using consent-based criteria
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print compliance profile names. The default profile is preselected when it is the only one. One custom profile besides the default is preselected. Several profiles leave none preselected.
+      - The first purpose of type Commercial is preselected. Only active purposes and topics are shown. Email is selected by default.
+      - Will send labels depend on the enforcement model. Restrictive labels are Will send (those who opted in), Will not send (those who opted out or have not set), and Those who have opted out. Non-restrictive labels are Will send (those who opted in or have not set), Will not send (those who opted out), and Those who have opted in. Disabled labels are Will send and Will not send.
+      - Learn says segments created with the previous consent logic keep the old user interface. Adding a topic and the Recipient dropdown are separate recipes.
+
+  - id: OOB-SEGMENT-CONSENTTOPIC-001
+    title: Add a topic to a consent-based segment
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - A consent group is open on the segment.
+    triggers:
+      - '(?i)^\s*add (a )?topic to (a |the )?consent-based segment\b'
+    required_fields: []
+    steps:
+      - action: Select the + Topic button.
+        expected: A topic choice should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-consent-segments
+        title: Build segments using consent-based criteria
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says adding a topic is optional and does not print the topic option labels. Only active topics are shown.
+
+  - id: OOB-SEGMENT-CONSENTRCPT-001
+    title: Select a recipient on a consent-based segment
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Recipient dropdown is displayed on a consent group.
+    triggers:
+      - '(?i)^\s*select (a |the )?recipient field on (a |the )?consent-based segment\b'
+    required_fields: []
+    steps:
+      - action: Select an attribute in the Recipient dropdown.
+        expected: The recipient attribute should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-consent-segments
+        title: Build segments using consent-based criteria
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn shows the Recipient dropdown only when multiple recipient attributes are configured for the audience and channel. It does not name those attributes.
+
+  - id: OOB-SEGMENT-TAB-001
+    title: Open a segment tab
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - A segment record is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*open (the )?(definition|members|general|insights) tab on (a |the )?segment\b'
+      - '(?i)^\s*open (a |the )?segment (definition|members|general|insights) tab\b'
+    required_fields: []
+    steps:
+      - action: Select the Definition, Members, General, or Insights heading.
+        expected: The selected tab should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/segment-tabs-settings
+        title: Tabs and settings for segments
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn calls the tabs headings. Definition holds the query builder for a dynamic segment, and for a static segment Learn says to select contacts one at a time without naming that control.
+      - General lists Name, Created on, Segment Type, External source, External segment URL, Time Zone, Activation status, Owner, Scope, Description, and Members. Learn does not give an edit sequence, and all fields are read-only when the segment is live.
+      - This page names a Members tab and an Insights tab. The export page names a Members and Insights tab. Learn does not say they are the same control.
+
+  - id: OOB-SEGMENT-RELTAB-001
+    title: Open related records for a segment
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - A segment record is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*open related records for (a |the )?segment\b'
+      - '(?i)^\s*view related records for (a |the )?segment\b'
+    required_fields: []
+    steps:
+      - action: Select the Related heading.
+        expected: A drop-down list of related record types should be displayed.
+        fixed: true
+      - action: Select a related record type.
+        expected: A new tab named for that entity should be added.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/segment-tabs-settings
+        title: Tabs and settings for segments
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn calls Related a drop-down list and does not name the record types. Selecting a new type replaces the related tab currently shown.
+      - Learn says Customer journeys on Related finds only journeys where this segment is a suppression segment.
+
+  - id: OOB-SEGMENT-ADDTABLE-001
+    title: Sync a data table into the segment builder
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - A segment is open in the segment builder.
+    triggers:
+      - '(?i)^\s*sync (a |the )?data table into (the )?segment builder\b'
+      - '(?i)^\s*add (a |the )?data table to (the )?segment builder\b'
+    required_fields: []
+    steps:
+      - action: In the Elements side pane, select +Add table next to Related tables.
+        expected: The table list should be displayed.
+        fixed: true
+      - action: Search for the table.
+        expected: The matching table should be displayed.
+        fixed: true
+      - action: Select the check box next to the table.
+        expected: The table should be marked.
+        fixed: true
+      - action: Select Next.
+        expected: The table should be added to the segment builder.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-sync-data-tables
+        title: Sync data tables into the segment builder
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn's example table is Fax. The same clicks add another table. Learn does not print the search box label.
+      - Virtual tables are not listed by +Add table. Learn says a table can take up to 24 hours to synchronize, and the member size estimate and preview are not available until then.
+
+  - id: OOB-SEGMENT-SNAPSHOT-001
+    title: Create a static snapshot of a segment
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - A segment is open in the segment builder.
+    triggers:
+      - '(?i)^\s*create (a |the )?segment snapshot\b'
+      - '(?i)^\s*create (a )?static snapshot of (a |the )?segment\b'
+    required_fields: []
+    steps:
+      - action: Select Settings.
+        expected: The segment refresh rate should be displayed.
+        fixed: true
+      - action: Set the segment refresh rate to Static snapshot.
+        expected: The segment refresh rate should show Static snapshot.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-static-snapshot
+        title: Create a static snapshot of a segment
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Settings and set the segment refresh rate to Static snapshot. It does not print whether Settings is a tab or a command, and it does not print any other refresh-rate value.
+
+  - id: OOB-SEGMENT-EXPORT-001
+    title: Export segment membership
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - A segment in Ready to use or Live with warnings status is open.
+    triggers:
+      - '(?i)^\s*export segment membership\b'
+      - '(?i)^\s*export (the )?members of (a |the )?segment\b'
+    required_fields: []
+    steps:
+      - action: Select the Members and Insights tab.
+        expected: The member list should be displayed.
+        fixed: true
+      - action: In Column set from above the member list, select the view to export.
+        expected: The member list should show the columns from that view.
+        fixed: true
+      - action: On the command bar, select Export members.
+        expected: The csv file should download.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/export-segment-membership
+        title: Export segment membership for offline analysis
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Segments in the left navigation is navigation and is not a step. Learn does not name the views. Each option shows the view name followed by its columns, and the view is not saved on the segment.
+      - Export from the Design tab returns only ID, first name, last name, email, and phone number. Export up to 750,000 members from a contact or lead segment.
+      - Learn requires the Export Segment Members privilege and read and write access. It lists Marketing Manager (BU level) - Business, Marketing Professional (BU level) - Business, Marketing Manager - Business, Marketing Professional - Business, and System Administrator.
+
+  - id: OOB-SEGMENT-SHOWID-001
+    title: Include a contact or lead ID in a segment export
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - A segment in Ready to use or Live with warnings status is open.
+    triggers:
+      - '(?i)^\s*include (the )?(contact|lead) id in (a |the )?segment export\b'
+      - '(?i)^\s*show (the )?(contact|lead) id on (a |the )?segment\b'
+    required_fields: []
+    steps:
+      - action: Select the Members and Insights tab.
+        expected: The member list should be displayed.
+        fixed: true
+      - action: Above the member list, select More options.
+        expected: The menu should include Show Contact ID or Show Lead ID.
+        fixed: true
+      - action: Select Show Contact ID, or select Show Lead ID.
+        expected: A column with each member ID should appear in the member list.
+        fixed: true
+      - action: On the command bar, select Export members.
+        expected: The csv file should include the ID column.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/export-segment-membership
+        title: Export segment membership for offline analysis
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Show Contact ID for a contact segment and Show Lead ID for a lead segment. The menu is marked with a vertical ellipsis. The ID is the contact or lead GUID.
+      - The column stays visible until Hide Contact ID or Hide Lead ID. That hide path is a separate recipe.
+
+  - id: OOB-SEGMENT-HIDEID-001
+    title: Hide a contact or lead ID on a segment
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - A segment member list is open with the ID column shown.
+    triggers:
+      - '(?i)^\s*hide (the )?(contact|lead) id on (a |the )?segment\b'
+    required_fields: []
+    steps:
+      - action: Above the member list, select More options.
+        expected: The menu should include Hide Contact ID or Hide Lead ID.
+        fixed: true
+      - action: Select Hide Contact ID, or select Hide Lead ID.
+        expected: The ID column should be removed from the member list.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/export-segment-membership
+        title: Export segment membership for offline analysis
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn writes this as More options, then Hide Contact ID or Hide Lead ID.
+
+  - id: OOB-SEGMENT-LIVESWITCH-001
+    title: Turn on editing of live segments used in live journeys
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - Feature switches is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*turn on live segment editing\b'
+      - '(?i)^\s*turn on edit live segments used in live journeys\b'
+    required_fields: []
+    steps:
+      - action: Under Segmentation, set Edit live segments used in live journeys to On.
+        expected: Edit live segments used in live journeys should show On.
+        fixed: true
+      - action: Select Save in the upper-right corner.
+        expected: The feature switch should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/edit-live-segments
+        title: Edit live segments used in live journeys (preview)
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - This is a preview feature and is off by default. Learn says an administrator turns it on. Settings, Overview, Feature switches is navigation and is not a step.
+      - While the switch is off, Learn says segments that journeys or other segments depend on cannot be edited.
+
+  - id: OOB-SEGMENT-EDITUNUSED-001
+    title: Edit a segment that is not used in a journey
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - A segment that no journey or segment depends on is open.
+    triggers:
+      - '(?i)^\s*edit (a |the )?segment that is not used in (a |the )?journey\b'
+      - '(?i)^\s*edit (an |the )?unused segment\b'
+    required_fields: []
+    steps:
+      - action: Select Edit.
+        expected: The segment should open for editing.
+        fixed: true
+      - action: Change the query.
+        expected: The query should show the change.
+        fixed: true
+      - action: Save and publish the segment.
+        expected: The segment should be saved and published.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/edit-live-segments
+        title: Edit live segments used in live journeys (preview)
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Audience, Segments is navigation and is not a step. Learn does not name the query controls.
+      - Learn says Save and publish the segment and does not print a separate Publish label. A segment used by a live journey uses the More commands ellipsis instead of this Edit path.
+
+  - id: OOB-SEGMENT-LIVESAVE-001
+    title: Edit a segment used in a live journey and save
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - A segment used by a live journey is open.
+    triggers:
+      - '(?i)^\s*edit (a |the )?live segment used in (a |the )?live journey and save\b'
+      - '(?i)^\s*edit (a |the )?live segment and save\b'
+      - '(?i)^\s*edit (a |the )?live segment used in (a |the )?live journey\b'
+    required_fields: []
+    steps:
+      - action: Select the More commands ellipsis.
+        expected: The menu should include Edit.
+        fixed: true
+      - action: Select Edit.
+        expected: The Edit in-used segment dialog should list the journeys and segments that depend on this segment.
+        fixed: true
+      - action: Select Continue.
+        expected: The segment should open for editing.
+        fixed: true
+      - action: Change the query.
+        expected: The query should show the change in this browser session.
+        fixed: true
+      - action: Select Finish editing.
+        expected: The Preview member changes and save dialog should show Original members, New members, Journeys with changes, Journeys without changes, and Compound segments.
+        fixed: true
+      - action: Select Save.
+        expected: The changes should be applied to the live segment.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/edit-live-segments
+        title: Edit live segments used in live journeys (preview)
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Preview feature. An administrator turns it on with the live segment editing switch. Audience, Segments is navigation and is not a step.
+      - Learn does not name the query controls. Selecting a journey or segment in the Edit in-used segment dialog opens it in a new tab.
+      - The dialog also offers Create a copy and Cancel. Cancel closes the dialog and returns to editing. Discard changes on the command bar abandons the changes. Changes stay in the browser until Save or Create a copy.
+      - This Save is the dialog Save.
+
+  - id: OOB-SEGMENT-LIVECOPY-001
+    title: Edit a segment used in a live journey and create a copy
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - A segment used by a live journey is open.
+    triggers:
+      - '(?i)^\s*edit (a |the )?live segment used in (a |the )?live journey and create a copy\b'
+      - '(?i)^\s*edit (a |the )?live segment and create a copy\b'
+    required_fields: []
+    steps:
+      - action: Select the More commands ellipsis.
+        expected: The menu should include Edit.
+        fixed: true
+      - action: Select Edit.
+        expected: The Edit in-used segment dialog should list the journeys and segments that depend on this segment.
+        fixed: true
+      - action: Select Continue.
+        expected: The segment should open for editing.
+        fixed: true
+      - action: Change the query.
+        expected: The query should show the change in this browser session.
+        fixed: true
+      - action: Select Finish editing.
+        expected: The Preview member changes and save dialog should be displayed.
+        fixed: true
+      - action: Select Create a copy.
+        expected: The changes should be saved as a new segment and the original segment should stay unchanged.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/edit-live-segments
+        title: Edit live segments used in live journeys (preview)
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Preview feature. Learn does not name the query controls. The same dialog also offers Save and Cancel.
+      - Learn says a static group is read-only during this edit. Upload a CSV file, create a manual static list, add or remove members, and delete a static group are not available. Create a copy is the path Learn gives for changing that list.
+
+  - id: OOB-SEGMENT-LASTEDIT-001
+    title: Confirm when a segment was last changed
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - A segment is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*confirm when (a |the )?segment was last changed\b'
+      - '(?i)^\s*check (the )?last query change on (a |the )?segment\b'
+    required_fields: []
+    steps:
+      - action: Select the Members and Insights tab.
+        expected: The Segment size chart should be displayed.
+        fixed: true
+      - action: Set Chart date range to a period that includes the edit.
+        expected: The chart should show the Current edit line for that period.
+        fixed: true
+      - action: Read Last query change in the Segment details pane.
+        expected: The pane should show the date, time, and user of the most recent edit.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/edit-live-segments
+        title: Edit live segments used in live journeys (preview)
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Current edit and Previous edit are chart lines. The only Chart date range value Learn names is Last 7 days. It does not print the other option labels.
+      - Previous edit does not name its author. The chart and the pane do not show what changed in the definition.
+
+  - id: OOB-SEGMENT-PROTECTED-001
+    title: Enable protected fields in segment criteria
+    entity: segment
+    app: Customer Insights - Journeys
+    preconditions:
+      - Feature switches is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*add protected fields in segment criteria\b'
+      - '(?i)^\s*enable (the )?use protected fields in segments\b'
+    required_fields: []
+    steps:
+      - action: Under the Segmentation section, enable the Use protected fields in segments feature switch.
+        expected: Use protected fields in segments should show as enabled.
+        fixed: true
+      - action: Select Save in the upper right corner.
+        expected: The feature switch should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/protected-fields
+        title: Add protected fields in segment criteria
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn gives only this administrator switch. Settings, Overview, Feature switches is navigation and is not a step.
+      - Learn does not print On or Off, and it does not describe a marketer click that places a protected field on the segment canvas.
+      - Learn warns that marketing contributors can infer protected values after the switch is enabled.
+
+  - id: OOB-JOURNEY-TPLNEW-001
+    title: Create a journey template from the template library
+    entity: journey
+    app: Customer Insights - Journeys
+    preconditions:
+      - The template library is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*create (a |an )?(new )?journey template from (the )?template library\b'
+      - '(?i)^\s*create (a |an )?(new )?journey template\b'
+    required_fields: []
+    steps:
+      - action: Select New journey template.
+        expected: The journey editor should open.
+        fixed: true
+      - action: Select Save.
+        expected: The journey should be saved.
+        fixed: true
+      - action: Select Save as template.
+        expected: The journey should be saved as a template.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-journey-templates
+        title: Real-time marketing journey templates
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says journey templates are not available until mid-March 2025.
+      - Learn says to author the journey in the editor and does not name the canvas controls. Placeholder content or tiles with no content can be saved.
+      - The journeys overview says to populate a template name and description after Save as template. This page does not print those create-path field labels.
+
+  - id: OOB-JOURNEY-TPLSAVE-001
+    title: Save an existing journey as a journey template
+    entity: journey
+    app: Customer Insights - Journeys
+    preconditions:
+      - An existing journey is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*save (an |a |the )?existing journey as (a )?journey template\b'
+      - '(?i)^\s*save (a |the )?journey as (a )?journey template\b'
+    required_fields: []
+    steps:
+      - action: Select Save as template.
+        expected: The journey should be saved as a template.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-journey-templates
+        title: Real-time marketing journey templates
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says this works for a journey in any state, including a completed journey. Journey templates are not available until mid-March 2025.
+      - Learn does not print the template name or description fields on this path.
+
+  - id: OOB-JOURNEY-TPLEDITOR-001
+    title: Create a journey template from the journey editor
+    entity: journey
+    app: Customer Insights - Journeys
+    preconditions:
+      - A journey is open in the journey editor.
+    triggers:
+      - '(?i)^\s*create (a |an )?journey template from (the )?journey editor\b'
+    required_fields: []
+    steps:
+      - action: Select Save.
+        expected: Save as template should become available.
+        fixed: true
+      - action: Select Save as template.
+        expected: The journey should be saved as a template.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-journey-templates
+        title: Real-time marketing journey templates
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to author the journey before Save and does not name the canvas controls. Select Save to enable Save as template.
+      - Learn says journey templates are not available until mid-March 2025.
+
+  - id: OOB-JOURNEY-TPLEDIT-001
+    title: Edit a journey template by saving a new template
+    entity: journey
+    app: Customer Insights - Journeys
+    preconditions:
+      - The journey editor is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*edit (a |the )?journey template\b'
+      - '(?i)^\s*save (a |the )?journey template as (a )?new journey template\b'
+    required_fields: []
+    steps:
+      - action: Select New journey.
+        expected: The list of templates should be displayed.
+        fixed: true
+      - action: Select the template to edit.
+        expected: The template should open for changes.
+        fixed: true
+      - action: Change the template content.
+        expected: The template content should show the change.
+        fixed: true
+      - action: Select Save.
+        expected: Save as template should become available.
+        fixed: true
+      - action: Select Save as template.
+        expected: The template name should be ready to enter.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The template name should show the entered value.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-journey-templates
+        title: Real-time marketing journey templates
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says an existing template cannot be edited in place. Save it as a new template whose name does not conflict.
+      - Learn does not name the page that shows New journey, the template list, the canvas controls, or the name field beyond Name your template.
+      - Learn says journey templates are not available until mid-March 2025.
+
+  - id: OOB-JOURNEY-TPLSTART-001
+    title: Start a journey from a journey template
+    entity: journey
+    app: Customer Insights - Journeys
+    preconditions:
+      - A new journey is being created in the journey editor.
+    triggers:
+      - '(?i)^\s*start (a |the )?journey from (a |the )?journey template\b'
+      - '(?i)^\s*create (a |an )?journey from (a |the )?journey template\b'
+    required_fields: []
+    steps:
+      - action: Select the template from the list of available templates.
+        expected: The journey should open from that template.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-journey-templates
+        title: Real-time marketing journey templates
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print a separate command for this list. It says anyone creating a journey can select the template while creating a journey from scratch in the journey editor.
+      - Learn says journey templates are not available until mid-March 2025.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/unified-profile-segment-creation
+    reason: The page explains that unified profiles and customer measures appear on a contact segment after CustomerId backstamping, and it prints no segment-builder control.
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/bring-your-own-azure-data-lake
+    reason: The page is Azure portal, PowerShell, and storage role assignment for an administrator, and it prints no marketer click in Customer Insights - Journeys.
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/journeys-overview
+    reason: The page overviews journey types and states without a click path, and its Save as template sentence is covered by OOB-JOURNEY-TPLEDITOR-001.
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/journey-flow-tile-ref
+    reason: The page describes journey start and journey end, links to other pages, and prints no control.

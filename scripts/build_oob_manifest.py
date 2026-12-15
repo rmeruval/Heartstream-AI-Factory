@@ -49,7 +49,49 @@ SOURCES = [
         "toc": BASE + "customer-service/use/toc.json",
         "sections": ["Use Dynamics 365 Customer Service"],
     },
+    {
+        # Area Paths.xlsx gives Customer Insights only Lead to Opportunity, Service to
+        # Resolution, and Record to Report. The business-user modules on Microsoft Learn
+        # that teach those processes are the real-time path (emails, forms, consent,
+        # journeys) and the lead-generation module (segments, email, forms, journeys,
+        # events, lead qualification). Analytics is the Use-guide branch for Record to
+        # Report. Install, set up, administer, develop, and Copilot sections stay out.
+        "app": "Dynamics 365 Customer Insights - Journeys",
+        "prefix": "CIJ",
+        "toc": BASE + "customer-insights/journeys/toc.json",
+        "sections": ["Use real-time journeys"],
+        "modules": [
+            "Marketing channels",
+            "Triggers",
+            "Segments",
+            "Create real-time journeys",
+            "Forms",
+            "Lead generation and management",
+            "Analytics",
+            "Personalization",
+            "Privacy and compliance",
+            "Image, file, and video assets",
+            "Event planning and management",
+        ],
+    },
 ]
+
+# Module title to entity for Customer Insights - Journeys. The Learn module is the
+# scope key; the page title is only a fallback so an email page inside Analytics stays
+# an analytics page.
+CIJ_MODULE_ENTITY = {
+    "Lead generation and management": "Lead",
+    "Marketing channels": "Email",
+    "Personalization": "Email",
+    "Image, file, and video assets": "Asset",
+    "Forms": "Form",
+    "Privacy and compliance": "Consent",
+    "Triggers": "Trigger",
+    "Segments": "Segment",
+    "Create real-time journeys": "Journey",
+    "Event planning and management": "Event",
+    "Analytics": "Dashboard",
+}
 
 # Ordered. First match wins. (entity, regex over page title and module)
 ENTITY_RULES: list[tuple[str, str]] = [
@@ -136,6 +178,13 @@ def _walk(items: list[dict[str, Any]], trail: list[str], out: list[tuple[list[st
         _walk(children, trail + ([title] if title else []), out, base)
 
 
+def _cij_entity(title: str, module: str) -> str:
+    for part in module.split(" > "):
+        if part in CIJ_MODULE_ENTITY:
+            return CIJ_MODULE_ENTITY[part]
+    return _entity(title, module)
+
+
 def _entity(title: str, module: str) -> str:
     # The page title names the entity. The module is only a fallback, because a module such as
     # "Quote, order, and invoice management" would otherwise tag every page as Quote.
@@ -171,14 +220,21 @@ def build() -> dict[str, Any]:
             ]
             for root in roots:
                 _walk(root.get("children") or [], [str(root.get("toc_title") or "")], pages, base)
+            modules = set(source.get("modules") or [])
             for trail, title, url in pages:
+                if modules and not any(part in modules for part in trail):
+                    continue
                 if url in seen or "learn.microsoft.com" not in url:
                     continue
                 seen.add(url)
                 counter += 1
                 module = " > ".join(trail[1:]) if len(trail) > 1 else trail[0]
-                entity = _entity(title, module)
-                reason = _skip(title) or ("" if entity in IN_SCOPE_ENTITIES else OUT_OF_SCOPE_REASON)
+                entity = _cij_entity(title, module) if modules else _entity(title, module)
+                reason = _skip(title)
+                if not reason and modules and re.search(r"security roles|administrator settings|permissions", title, flags=re.IGNORECASE):
+                    reason = "Administrator page, not a user action sequence"
+                if not reason and not modules and entity not in IN_SCOPE_ENTITIES:
+                    reason = OUT_OF_SCOPE_REASON
                 rows.append(
                     {
                         "id": f"{source['prefix']}-{counter:04d}",
@@ -199,7 +255,9 @@ def build() -> dict[str, Any]:
         "scope_note": (
             "Sales: Get started and Seller guide. Customer Service: Use. Administer, Implement, "
             "Develop and Admin guide pages are excluded because they configure the app and are not "
-            "user navigation. Customer Insights is deferred. Set include: false to drop a row."
+            "user navigation. Customer Insights - Journeys includes only the Use real-time "
+            "journeys modules that the business-user learning path and the lead-generation "
+            "module teach for the Area Paths processes. Set include: false to drop a row."
         ),
         "rows": rows,
     }
@@ -252,7 +310,18 @@ def main() -> int:
     args = parser.parse_args()
     if args.report:
         return report(yaml.safe_load(MANIFEST.read_text(encoding="utf-8")), args.list_open)
-    manifest = build()
+    fresh = build()
+    # A live Learn TOC renumbers rows. Keep apps already in the manifest and append an app
+    # that is not there yet, so Sales and Customer Service ids stay put.
+    if MANIFEST.exists():
+        current = yaml.safe_load(MANIFEST.read_text(encoding="utf-8"))
+        have = {row["app"] for row in current["rows"]}
+        current["rows"].extend(row for row in fresh["rows"] if row["app"] not in have)
+        current["scope_note"] = fresh["scope_note"]
+        current["generated"] = fresh["generated"]
+        manifest = current
+    else:
+        manifest = fresh
     text = yaml.safe_dump(manifest, sort_keys=False, allow_unicode=True, width=200)
     for target in MANIFESTS:  # identical copy in every tool tree
         target.write_text(text, encoding="utf-8", newline="")

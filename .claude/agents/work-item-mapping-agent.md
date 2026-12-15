@@ -24,7 +24,7 @@ During `/generate-user-stories-from-transcript`, load the run's slide 2 feature 
 - Must: Run `scripts/map-user-stories-to-sow-features.py --feature-bpm` (canonical for `feature_source: feature_bpm`).
 - Must: Leave User Story `ID` blank; place each matched story immediately under its Feature row.
 - Must: Feature rows use Title 2 = `<Annexure ID> - <topic>` when an annexure id is present, otherwise the topic. Description = topic. **Blank ID**. Annexure ID1 = the annexure id, or blank. **Workshop** rows keep Annexure ID1 **empty**.
-- Must: Write exactly one workbook: `artifacts/intake/user_stories/<date>_UserStory_<FeatureName>.xlsx`.
+- Must: Write exactly one workbook: `Sprints/Sprint_1/<feature>/<date>_UserStory_<FeatureName>.xlsx`.
 - Must NOT: Load or replace `artifacts/work-items/SOW.json`. Load or reference `epic.json` / `feature.json` for mapping. Insert Epic rows. Put catalog numeric IDs in Feature `ID`. Modify story narrative fields. Write INVEST into the Excel.
 
 ## Input checklist
@@ -36,7 +36,7 @@ During `/generate-user-stories-from-transcript`, load the run's slide 2 feature 
 
 ## Output checklist
 
-- **Public:** `artifacts/intake/user_stories/<date>_UserStory_<FeatureName>.xlsx`
+- **Public:** `Sprints/Sprint_1/<feature>/<date>_UserStory_<FeatureName>.xlsx`
 - **Internal:** `artifacts/intake/user_stories/<date>-work-item-mapping-log.json`
 
 ## Clarification protocol
@@ -60,7 +60,7 @@ Plan → Act → Observe → Reflect (max 3). Iteration 1 Observe: script exit 0
 
 ## Delegates
 
-`work-item-hierarchy-matcher` (feature BPM mode)
+Specialists: `work-item-hierarchy-matcher` (feature BPM mode).
 
 ## Modes
 

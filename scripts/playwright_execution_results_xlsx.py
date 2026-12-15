@@ -84,6 +84,16 @@ _STEP_KEYS = ("step_number", "Step #")
 _DETAIL_KEYS = ("detailed_test_step", "Detailed Test Step", "step_action", "Step Action")
 _EXPECTED_KEYS = ("expected_result", "Expected Result", "step_expected", "Step Expected")
 _APP_RE = re.compile(r"Application:\s*([^.\n|]+)")
+_SIGNED_IN_RE = re.compile(r"signed in to\s+([^.]+)", re.IGNORECASE)
+# Longer names first so "Sales Hub" is not read as "Sales".
+_SIGNED_IN_APPLICATIONS = (
+    "Finance and Operations",
+    "Customer Service Hub",
+    "Sales Hub",
+    "Dynamics 365",
+    "Sales",
+    "CRM",
+)
 _INTEGER_STEP = re.compile(r"^[1-9]\d*$")
 BLOCKED_MARKER = f"Execution Status: {BLOCKED_EXECUTION_STATUS}"
 
@@ -136,9 +146,22 @@ def _as_case(obj: dict[str, Any]) -> dict[str, Any]:
 
 
 def application_from_pretest(text: str) -> str:
-    """The Application: value in a PreTest Setup cell, without the trailing period."""
+    """The application named in a PreTest Setup cell.
+
+    `Application:` wins. When that label is absent, `signed in to Sales` is Sales
+    and `signed in to Finance and Operations` is Finance and Operations.
+    """
     match = _APP_RE.search(text or "")
-    return match.group(1).strip() if match else ""
+    if match:
+        return match.group(1).strip()
+    signed = _SIGNED_IN_RE.search(text or "")
+    if not signed:
+        return ""
+    clause = signed.group(1).strip()
+    for name in _SIGNED_IN_APPLICATIONS:
+        if clause == name or clause.startswith(name + " "):
+            return name
+    return clause
 
 
 def is_blocked_description(text: str) -> bool:
@@ -360,6 +383,25 @@ def _executable_steps(case: dict[str, Any]) -> list[dict[str, str]]:
     if numbered:
         return numbered
     return _ts_steps(case)
+
+
+def executed_steps(
+    cases: list[dict[str, Any]], observations: list[dict[str, str]]
+) -> dict[str, list[dict[str, str]]]:
+    """Integer steps, in sheet order, for each case that was run."""
+    by_id: dict[str, list[dict[str, str]]] = {}
+    for case in cases:
+        cid = cell_str(case.get("test_case_id"))
+        steps = _executable_steps(case)
+        if cid and steps:
+            by_id[cid] = steps
+    selected: dict[str, list[dict[str, str]]] = {}
+    for obs in observations:
+        cid = obs["test_case_id"]
+        if cid not in by_id:
+            raise ResultsError(f"observation {cid} is not in the TS set")
+        selected[cid] = by_id[cid]
+    return selected
 
 
 def _prefixed(step: dict[str, str], field: str) -> str:

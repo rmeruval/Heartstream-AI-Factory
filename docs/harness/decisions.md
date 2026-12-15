@@ -2,7 +2,7 @@
 
 | Field | Value |
 |-------|-------|
-| **Updated** | 2026-12-02 |
+| **Updated** | 2026-12-10 |
 | **Legend** | **User** = user-locked · **Agent** = agent recommendation accepted |
 
 ## Decisions
@@ -56,5 +56,8 @@
 | 2026-11-19 | `DQ-TC-APPROVAL-001` waived for the Opportunity-to-Close `/generate-test-cases-from-user-stories` package. The waiver allows the Azure DevOps test-case push. Workbook `artifacts/intake/test_cases/2026-11-19-OPP2CLOSE-test-cases.xlsx`. ADO Test Cases 2525–2543. Operator message: "Waive". | User | chat: Waive |
 | 2026-11-25 | `DQ-TC-APPROVAL-001` waived for the AP Setup and Mgt `/generate-test-cases-from-user-stories` package. The waiver allows the Azure DevOps test-case create. Workbook `artifacts/intake/test_cases/2026-11-25-msd-user-story-test-cases.xlsx`. ADO Test Cases 2599–2678 in Heartstream_agile. User Story relations did not attach. Operator message: "waive". | User | chat: waive |
 | 2026-12-02 | `DQ-TC-EXEC-APPROVAL-001` waived for `/execute-test-steps-playwright` case `TC-116937-003`. The waiver allows the Fail tag and discussion comment on Azure DevOps work item 2704. Operator message: "Waive". | User | chat: Waive |
+| 2026-12-04 | `DQ-TC-APP-001` waived for the 2026-12-04 `/generate-test-cases-from-user-stories` run on `data (19).csv`. Application / ISV stays blank. No application token is confirmed. Operator message: "waive". | User | chat: waive |
+| 2026-12-04 | `DQ-TC-DATA-001` answered Approve for the 2026-12-04 `/generate-test-cases-from-user-stories` run on `data (19).csv`. Each case keeps its own pretest block. This answer does not approve the Azure DevOps push. Operator message: "Approve". | User | chat: Approve |
+| 2026-12-10 | `DQ-TD-APP-001` answered Sales for `/create-test-data` on `US_83027_Test_Cases_ADO_Step_Format_Revised_v2_2.xlsx`. The 22 cases use Application Sales. Operator message: "Application is Sales". | User | chat: Application is Sales |
 
 Only `harness-updater` appends rows. No secrets or PHI. Never overwrite a prior decision row.

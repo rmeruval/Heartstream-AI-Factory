@@ -1,0 +1,679 @@
+area: cij-journey-design
+recipes:
+  - id: OOB-JOURNEY-ADDACTION-001
+    title: Add an action in a real-time journey
+    entity: journey
+    app: Customer Insights - Journeys
+    preconditions:
+      - A journey is open on the journey canvas in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*add an action in (a |the )?real-time journey\b'
+    required_fields: []
+    steps:
+      - action: Select +Add an action under the Journey start node.
+        expected: The Add an action dashboard should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/add-action
+        title: Add an action in a journey
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also says to open Journeys and select +New journey. That path is navigation and is not a step.
+      - The page lists messaging, conversation, condition, and connector tiles and points each one to another article. Those clicks are not on this page.
+      - Learn says a wait tile can wait at most 90 days or 12 weeks.
+
+  - id: OOB-JOURNEY-STOP-001
+    title: Stop a real-time journey
+    entity: journey
+    app: Customer Insights - Journeys
+    preconditions:
+      - A journey is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*stop (a |the )?real-time journey\b'
+      - '(?i)^\s*end (a |the )?real-time journey\b'
+    required_fields: []
+    steps:
+      - action: Select the Stop button.
+        expected: The journey should be stopped.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/journey-end
+        title: End a journey
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not print a confirmation dialog after Stop.
+      - Learn says a stopped journey cannot be restarted, and each version must be stopped on its own.
+      - Exit when an event occurs, Exit by segment, and End on a date are described as properties and have no click sequence on this page.
+
+  - id: OOB-JOURNEY-SEGMENTNEW-001
+    title: Create a segment-based real-time journey
+    entity: journey
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Journeys area is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*create (a |an |the )?(new )?segment-based real-time journey\b'
+    required_fields: []
+    steps:
+      - action: Select +New journey in the top toolbar.
+        expected: The Create a new journey screen should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Segment-based for the journey type.
+        expected: Segment-based should be selected as the journey type.
+        fixed: true
+      - action: Select one or more segments.
+        expected: The selected segments should be shown.
+        fixed: true
+      - action: Select a one-time journey with a static audience, a one-time journey where newly added members can start at any time, or a repeating journey.
+        expected: The chosen frequency should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-segment-based-journey
+        title: Create a segment-based journey
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to enter a name and set the start date, time, and time zone, and it does not print those field labels.
+      - Learn does not print a short label for the three frequencies or for the segment picker.
+      - Learn says you can select at most 25 segments, mixed audience types cannot be selected, and an environment that uses its own Azure Data Lake storage account is not supported.
+      - The option Allow audience members who re-join the segment to re-enter the journey is only described for the dynamic one-time frequency, so it is not a step on every create.
+      - Engagement, Journeys is the sitemap path and is not a step. Learn says content must be Ready to send before publish and does not print the publish control on this page.
+
+  - id: OOB-JOURNEY-SENDEMAIL-001
+    title: Send the announcement email in a segment-based real-time journey
+    entity: journey
+    app: Customer Insights - Journeys
+    preconditions:
+      - A segment-based journey is open on the journey canvas.
+    triggers:
+      - '(?i)^\s*send (an |the )?email in (a |the )?segment-based real-time journey\b'
+    required_fields: []
+    steps:
+      - action: Select the plus sign (+) on the journey canvas.
+        expected: The action choices should be displayed.
+        fixed: true
+      - action: Select the Product announcement email.
+        expected: The email step should be added to the canvas.
+        fixed: true
+      - action: In the Send to field, select the attribute that contains the email address.
+        expected: The Send to field should show the selected attribute.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-segment-based-journey
+        title: Create a segment-based journey
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Product announcement email is the content name in Learn's announcement example.
+
+  - id: OOB-JOURNEY-IFTHEN-001
+    title: Add an if/then branch in a segment-based real-time journey
+    entity: journey
+    app: Customer Insights - Journeys
+    preconditions:
+      - A segment-based journey is open on the journey canvas and the Product announcement email step is present.
+    triggers:
+      - '(?i)^\s*add (an |the )?if/then branch in (a |the )?segment-based real-time journey\b'
+    required_fields: []
+    steps:
+      - action: Select the plus sign (+) on the journey canvas.
+        expected: The action choices should be displayed.
+        fixed: true
+      - action: Select the previous Product announcement email in Branch off this property.
+        expected: Branch off this property should show that email.
+        fixed: true
+      - action: Select the Email link clicked event under Wait for.
+        expected: Wait for should show the Email link clicked event.
+        fixed: true
+      - action: In Which link, select the link to view the product details.
+        expected: Which link should show that link.
+        fixed: true
+      - action: Enter {fields} for the time limit using Test Data.
+        expected: The time limit should show the entered value.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-segment-based-journey
+        title: Create a segment-based journey
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to add an if/then branch and does not print the tile gallery label before Branch off this property.
+      - Learn's example sets the time limit to 1 day and does not print the time-limit field label.
+      - Email link clicked and the link to view the product details are the announcement example.
+
+  - id: OOB-JOURNEY-WAITDATE-001
+    title: Wait until a specific date and time in a segment-based real-time journey
+    entity: journey
+    app: Customer Insights - Journeys
+    preconditions:
+      - The yes branch of the if/then branch is on the journey canvas.
+    triggers:
+      - '(?i)^\s*wait until (a |the )?specific date and time in (a |the )?segment-based real-time journey\b'
+    required_fields: []
+    steps:
+      - action: Under the yes branch, select the plus sign (+).
+        expected: The action choices should be displayed.
+        fixed: true
+      - action: Select Wait.
+        expected: The wait choices should be displayed.
+        fixed: true
+      - action: Select Until a specific date and time.
+        expected: The date and time entry should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered date and time should be shown.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-segment-based-journey
+        title: Create a segment-based journey
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to add a Wait under the yes branch and to specify the exact date and time. It does not print the date or time field labels.
+      - Learn says the plus sign on the canvas is how steps are added.
+
+  - id: OOB-JOURNEY-SENDTEXT-001
+    title: Send the product launched text message in a segment-based real-time journey
+    entity: journey
+    app: Customer Insights - Journeys
+    preconditions:
+      - The wait step is on the yes branch of the journey canvas.
+    triggers:
+      - '(?i)^\s*send (a |the )?text message in (a |the )?segment-based real-time journey\b'
+    required_fields: []
+    steps:
+      - action: Select the plus sign (+) on the journey canvas.
+        expected: The action choices should be displayed.
+        fixed: true
+      - action: Select the Product launched text message.
+        expected: The text message step should be added to the canvas.
+        fixed: true
+      - action: In the Send to field, select the attribute that contains the phone number.
+        expected: The Send to field should show the selected attribute.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-segment-based-journey
+        title: Create a segment-based journey
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Product launched text message is the content name in Learn's announcement example.
+
+  - id: OOB-JOURNEY-GOALNOTIFY-001
+    title: Set a general notification business goal on a real-time journey
+    entity: journey
+    app: Customer Insights - Journeys
+    preconditions:
+      - A journey is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*set (a |the )?general notification business goal in (a |the )?real-time journey\b'
+    required_fields: []
+    steps:
+      - action: Select Goal on the right-side pane.
+        expected: The goal settings should be displayed.
+        fixed: true
+      - action: Under The goal of this journey is, select Send a general notification.
+        expected: Send a general notification should be selected.
+        fixed: true
+      - action: Under This goal is met when, select A person opened at least one message.
+        expected: That trigger should be selected as the goal.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-business-goals
+        title: Set a business goal and measure progress through a journey
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says you can select only one goal per journey, and you cannot specify which message is opened.
+      - The example leaves The amount of people needed for this goal is blank. Learn does not print that input's field chrome.
+      - The other purpose labels on the page are Drive a purchase, Engage customers, Increase loyalty, Onboard new people, and Custom goal. The purchase example uses a custom trigger the author already created.
+      - Customer Insights - Journeys, Engagement, Journeys is the sitemap path and is not a step.
+
+  - id: OOB-JOURNEY-GOALVIEW-001
+    title: View business goal progress on a real-time journey
+    entity: journey
+    app: Customer Insights - Journeys
+    preconditions:
+      - A published journey is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*view (the )?business goal progress in (a |the )?real-time journey\b'
+      - '(?i)^\s*measure (the )?goal progress in (a |the )?real-time journey\b'
+    required_fields: []
+    steps:
+      - action: Select the first tile of the journey.
+        expected: The right-side pane should show how many people met the goal since the journey was published.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-business-goals
+        title: Set a business goal and measure progress through a journey
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the goal counts only while the person is in the journey, plus a default listening time of three days after the journey is completed.
+      - Learn says the journey cannot use a Dataverse trigger as a goal.
+
+  - id: OOB-JOURNEY-ABTEST-001
+    title: Create an A/B test in a real-time journey
+    entity: journey
+    app: Customer Insights - Journeys
+    preconditions:
+      - A real-time journey is open on the journey canvas in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*create (an |a )?a/b test in (a |the )?real-time journey\b'
+      - '(?i)^\s*add (an |a )?a/b test in (a |the )?real-time journey\b'
+    required_fields: []
+    steps:
+      - action: Select the plus sign (+) to add an element.
+        expected: The element choices should be displayed.
+        fixed: true
+      - action: Select Test which variation performs better.
+        expected: The channel choices should be displayed.
+        fixed: true
+      - action: Select the channels you want to test.
+        expected: The version choices should be displayed.
+        fixed: true
+      - action: Select one email for version A.
+        expected: Version A should show the selected email.
+        fixed: true
+      - action: Select one email for version B.
+        expected: Version B should show the selected email.
+        fixed: true
+      - action: Select Create test.
+        expected: The A/B test side pane should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-ab-tests-in-marketing-journeys
+        title: A/B tests in Customer Insights - Journeys
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn's example channel is email. Preparing that content in the email editor is not a step on this page.
+      - Customer Insights - Journeys, Engagement, Journeys is the sitemap path and is not a step.
+      - Learn says a test with fewer than 1,000 people can produce uneven groups.
+
+  - id: OOB-JOURNEY-ABDETAILS-001
+    title: Set A/B test details in a real-time journey
+    entity: journey
+    app: Customer Insights - Journeys
+    preconditions:
+      - An A/B test tile is on the journey canvas.
+    triggers:
+      - '(?i)^\s*set (the )?a/b test details in (a |the )?real-time journey\b'
+    required_fields: []
+    steps:
+      - action: Select the A/B test tile.
+        expected: The side pane should open.
+        fixed: true
+      - action: Enter {fields} in the Display name field using Test Data.
+        expected: The Display name should show the entered value.
+        fixed: false
+        fields_from:
+          - Display name
+      - action: Select the content for each version in the side pane or on the child tiles.
+        expected: Versions should show the selected content.
+        fixed: true
+      - action: Select the experiment distribution on the slider.
+        expected: The slider should show the chosen distribution.
+        fixed: true
+      - action: Select the version with the most journey goal events hit, the most clicks, or the most opens.
+        expected: The winning metric should show the chosen option.
+        fixed: true
+      - action: Under This test ends, select statistical significance or a specific date and time.
+        expected: The chosen end option should be selected.
+        fixed: true
+      - action: Select a default version.
+        expected: The default version should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-ab-tests-in-marketing-journeys
+        title: A/B tests in Customer Insights - Journeys
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the slider starts at 50-50 and a version can receive from 10 percent to 90 percent.
+      - Learn also calls the opens choice the open rate option.
+      - Learn says a specific end date and time can be chosen and does not print that date field label. Display name is the named text field on this pane.
+      - Initial Audience is only for segment-based journeys, so it is not a step in this recipe.
+
+  - id: OOB-JOURNEY-ABHOLD-001
+    title: Hold back an initial audience on a segment-based real-time journey A/B test
+    entity: journey
+    app: Customer Insights - Journeys
+    preconditions:
+      - The A/B test side pane is open on a segment-based journey.
+    triggers:
+      - '(?i)^\s*hold back (an |the )?initial audience in (a |the )?segment-based real-time journey a/b test\b'
+    required_fields: []
+    steps:
+      - action: Select A/B test with a control group.
+        expected: The initial audience choice should be displayed.
+        fixed: true
+      - action: Select the initial audience to hold back from the test.
+        expected: The held-back audience should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-ab-tests-in-marketing-journeys
+        title: A/B tests in Customer Insights - Journeys
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints A/B test with a control group and A/B test with no control group as the two segment-based types. It does not print a further click sequence for the no-control type.
+      - Learn's example holds back 20 percent of a 100-person segment. That number is the example, not a fixed value.
+      - Trigger-based journeys do not have the initial audience option.
+
+  - id: OOB-JOURNEY-LIVEEDIT-001
+    title: Edit a live real-time journey
+    entity: journey
+    app: Customer Insights - Journeys
+    preconditions:
+      - A live trigger-based, long-running, or future one-time journey is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*edit (a |the )?live journey in (a |the )?real-time journey\b'
+      - '(?i)^\s*publish edits to (a |the )?live journey in (a |the )?real-time journey\b'
+    required_fields: []
+    steps:
+      - action: Select the Edit button in the top right of the screen.
+        expected: The journey should open for editing.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Publish button in the upper right.
+        expected: A confirmation that the changes published successfully should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-edit-journey
+        title: Edit a live journey in Customer Insights - Journeys
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn's lightweight examples are renaming the journey and changing the goal percentage. It does not print those field labels.
+      - Learn says switching an email, adding or deleting a channel, or adding or updating branch conditions creates a new version.
+      - Learn says the Edit button is not shown for a one-time journey that is already running or is scheduled to start very soon.
+      - Live segment editing must be turned on by an administrator. The segment-query clicks are on another page.
+
+  - id: OOB-JOURNEY-EDITEMAIL-001
+    title: Edit email components in a live real-time journey
+    entity: journey
+    app: Customer Insights - Journeys
+    preconditions:
+      - A live journey is open and an email tile is on the canvas.
+    triggers:
+      - '(?i)^\s*edit email components in (a |the )?live journey in (a |the )?real-time journey\b'
+    required_fields: []
+    steps:
+      - action: Select the email tile.
+        expected: The email tile should be selected.
+        fixed: true
+      - action: Select Properties.
+        expected: The email properties should be displayed.
+        fixed: true
+      - action: Select the email title.
+        expected: The email should open in the email editor.
+        fixed: true
+      - action: Select the edit button in the email editor.
+        expected: Continue should be displayed.
+        fixed: true
+      - action: Select continue.
+        expected: The email should be open for editing.
+        fixed: true
+      - action: Select finish editing.
+        expected: Editing should finish.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/edit-email-in-live-journey
+        title: Edit email components in a live journey
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints continue and finish editing in lowercase.
+      - Learn says to change the editable components between continue and finish editing, and it does not print one control per component.
+      - The table marks text layout, image, content blocks without links or personalization, compliance profile and consent settings, subject and preheader, QR code, personalization, and existing conditional content as editable.
+      - The table marks Survey links as not editable, and the note under the table says you can add or edit survey links without personalization.
+
+  - id: OOB-JOURNEY-CREATEREC-001
+    title: Add a Create a record tile in a real-time journey
+    entity: journey
+    app: Customer Insights - Journeys
+    preconditions:
+      - A journey that targets contacts or leads is open on the journey canvas in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*create (a |the )?record from (a |the )?real-time journey\b'
+      - '(?i)^\s*add (a |the )?create a record tile in (a |the )?real-time journey\b'
+    required_fields: []
+    steps:
+      - action: Select the plus sign (+) on the journey canvas.
+        expected: The tile gallery should be displayed.
+        fixed: true
+      - action: In the tile gallery, select Create a record.
+        expected: The entity list should be displayed.
+        fixed: true
+      - action: Select the record type from the entity list.
+        expected: The Create a record pane should show the required fields for that record type.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/create-records-activities
+        title: Create records and activities from journeys
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn marks this as preview documentation. It works for contacts and leads, not Customer Insights - Data profiles.
+      - Learn says an admin enables the Record creation toggle under Settings, Overview, Feature switches, Journey section. That setup is not a step.
+      - Learn says the journey publisher and the Create Record Role Extensible role both need permission, and event-planning tables plus tables with the msdyncrm_ prefix are not supported.
+      - For an entity that supports ownership, Learn lists Contact/Lead owner, Parent account owner, Specific user, and Dynamic value, and it does not give those options a separate numbered click path.
+      - Engagement, Journeys and + New Journey are the navigation into the canvas and are not steps.
+
+  - id: OOB-JOURNEY-RECSTATIC-001
+    title: Set a static value on a Create a record tile in a real-time journey
+    entity: journey
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Create a record pane is open on a required field.
+    triggers:
+      - '(?i)^\s*set (a |the )?static value on (a |the )?create a record tile in (a |the )?real-time journey\b'
+    required_fields: []
+    steps:
+      - action: Select Static value.
+        expected: The fixed-value entry should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered value should be shown.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/create-records-activities
+        title: Create records and activities from journeys
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says a static value is the same for every record the tile creates, and it does not name that input.
+      - Learn says every required field shown on the pane must be filled before save and publish, and it does not name those fields.
+
+  - id: OOB-JOURNEY-RECDYN-001
+    title: Set dynamic content on a Create a record tile in a real-time journey
+    entity: journey
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Create a record pane is open on a required field.
+    triggers:
+      - '(?i)^\s*set dynamic content on (a |the )?create a record tile in (a |the )?real-time journey\b'
+    required_fields: []
+    steps:
+      - action: Select Dynamic content.
+        expected: The Dataverse data choices should be displayed.
+        fixed: true
+      - action: Select data from Dataverse for the field.
+        expected: The field should show the selected Dataverse data.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/create-records-activities
+        title: Create records and activities from journeys
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says dynamic content can come from the contact, lead, trigger, or related data, and it does not print those picker labels.
+
+  - id: OOB-JOURNEY-RECOPT-001
+    title: Add optional fields on a Create a record tile in a real-time journey
+    entity: journey
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Create a record pane is open.
+    triggers:
+      - '(?i)^\s*add optional fields on (a |the )?create a record tile in (a |the )?real-time journey\b'
+    required_fields: []
+    steps:
+      - action: Select + Add optional fields.
+        expected: The field list should be displayed.
+        fixed: true
+      - action: Select the field to add.
+        expected: The field should be added to the configuration.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/create-records-activities
+        title: Create records and activities from journeys
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the field list is searchable and that optional fields are saved per user, per session, not for every user.
+      - After the field is added, Learn says to set static content or dynamic content. Those choices are separate recipes.
+
+  - id: OOB-JOURNEY-RECDEFAULT-001
+    title: Create a default record creation setting for a real-time journey
+    entity: journey
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Create record settings page is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*create (a |the )?default record creation setting for (a |the )?real-time journey\b'
+    required_fields: []
+    steps:
+      - action: Select + New setting.
+        expected: The new setting form should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered name should be shown.
+        fixed: false
+        fields_from: story
+      - action: Select the target Table.
+        expected: The target table should be selected.
+        fixed: true
+      - action: Select Contact or Lead as the Target audience.
+        expected: The target audience should be selected.
+        fixed: true
+      - action: Select Save & Close.
+        expected: The setting should close after it is saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/create-records-activities
+        title: Create records and activities from journeys
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn's path is Settings, Customer engagement, Create record settings. That path is not a step.
+      - Learn says to enter a name and does not print the name field label.
+      - Learn says to configure field mappings before save and does not print those controls.
+      - If business units are enabled, Learn says to select a Business unit. That control is not always present, so it is not a step.
+      - Learn says each business unit can have only one enabled default setting for a table and target audience pair. Lead has two out-of-box settings, one for Contact and one for Lead.
+
+  - id: OOB-JOURNEY-SERIES-001
+    title: Add a reminder series in a real-time journey
+    entity: journey
+    app: Customer Insights - Journeys
+    preconditions:
+      - An email tile is on the journey canvas in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*add (a |the )?reminder series in (a |the )?real-time journey\b'
+      - '(?i)^\s*send (a |the )?series of reminders in (a |the )?real-time journey\b'
+    required_fields: []
+    steps:
+      - action: Select the plus (+) symbol below the email tile.
+        expected: The tile choices should be displayed.
+        fixed: true
+      - action: Select the Series tile.
+        expected: The Series tile should show two exit branches.
+        fixed: true
+      - action: Enter {fields} for the Time limit using Test Data.
+        expected: The Time limit should show the entered value.
+        fixed: false
+        fields_from:
+          - Time limit
+      - action: Select the plus (+) button inside the Series tile.
+        expected: The choices inside the series should be displayed.
+        fixed: true
+      - action: Add a wait tile between the messages.
+        expected: The wait tile should be placed between the messages.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-enhanced-journey-reminders
+        title: Enhanced journey reminders
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the series must contain at least one Wait tile, or the series exits immediately.
+      - Learn says a Time limit adds a third exit branch. The left branch is the exit condition and the right branch is completing every step.
+      - The example exit condition is a custom trigger named Loan application submitted, or an interaction with a previous message. Learn does not print that picker label.
+      - Learn says to add messages from different channels and does not print those channel labels.
+
+  - id: OOB-JOURNEY-SERIESVIEW-001
+    title: View series reminder analytics in a real-time journey
+    entity: journey
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Series tile properties are open.
+    triggers:
+      - '(?i)^\s*view (the )?series reminder analytics in (a |the )?real-time journey\b'
+    required_fields: []
+    steps:
+      - action: Select the Analytics tab in the Series tile properties.
+        expected: The exit-branch counts and message delivery details should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-enhanced-journey-reminders
+        title: Enhanced journey reminders
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open Analytics after the journey has been live for a while.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/journey-start
+    reason: The page is a reference of journey start properties, and the only selection sits in the sitemap path to Create a journey.
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/pause-resume-journey
+    reason: The page explains pause and resume behavior and prints no Pause, Resume, or schedule control.
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/multi-interaction-branching
+    reason: The page explains multi-interaction branching with examples and prints no control or click sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-ci-profile
+    reason: The page is Customer Insights - Data setup and connector discovery, and it prints no journey-canvas click sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/coordinate-ci-data-refresh-with-quiet-times
+    reason: The page explains refresh timing and points quiet-time clicks to another article, so this page has no control sequence.

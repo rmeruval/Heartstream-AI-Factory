@@ -83,12 +83,15 @@ without that row.
 
 ## Scope
 
-The library covers the user-facing pages of Dynamics 365 Sales and Customer Service on Microsoft
-Learn that the workshop's CRM area paths need (`sources/workbooks/Area Paths.xlsx`: Lead to
-Opportunity, Opportunity to Order, Quote to Cash, Order to Cash, Service to Resolution, Record to
-Report). `manifest.yaml` lists every Learn page with `include: true|false`, the entity, and a
-`skip_reason` for pages left out. Customer Insights is deferred. Admin, implement, and developer
-pages are out of scope. To change the scope, edit `IN_SCOPE_ENTITIES` in
+The library covers the user-facing pages of Dynamics 365 Sales, Customer Service, and Customer
+Insights - Journeys on Microsoft Learn that the workshop's CRM area paths need
+(`sources/workbooks/Area Paths.xlsx`). Sales and Customer Service use Lead to Opportunity,
+Opportunity to Order, Quote to Cash, Order to Cash, Service to Resolution, and Record to Report.
+Customer Insights uses Lead to Opportunity, Service to Resolution, and Record to Report, and only
+the Use real-time journeys modules the business-user learning path and the lead-generation module
+teach. `manifest.yaml` lists every Learn page with `include: true|false`, the entity, and a
+`skip_reason` for pages left out. Admin, implement, developer, and Copilot pages are out of scope.
+To change the scope, edit `IN_SCOPE_ENTITIES` or the Journeys `modules` list in
 `scripts/build_oob_manifest.py` and rerun it.
 
 Coverage is counted by Learn URL: a manifest row is covered when a recipe cites its page, or a

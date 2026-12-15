@@ -14,7 +14,7 @@ test-agent (mode `from-user-story-excel`)
 - Optional report path
 
 ## Outputs
-- `artifacts/intake/test_cases/<date>-msd-test-case-validation.json`
+- `artifacts/intake/test_cases/<input-stem>/<date>-msd-test-case-validation.json`
 - pass | fail in subagent IO
 - Confidence: high when script exit 0
 

@@ -12,6 +12,7 @@ Register path: `artifacts/intake/user_stories/<YYYY-MM-DD>-open-dq.json`. Schema
 | `/generate-test-cases-from-user-stories` | `user_story_excel` |
 | `/evaluate-user-stories` | `manual_csv`, `generated_csv`, `transcript_path` |
 | `/execute-test-steps-playwright` | `msd_e2e_excel` and one application flag from `playwright_execution.applications` |
+| `/create-test-data` | `msd_e2e_excel` |
 
 ## Blocking DQ
 
@@ -27,7 +28,9 @@ Condition ids: `missing_required_input`, `header_bind_mismatch`, `ambiguous_pare
 
 A non-blocking DQ is a recorded absence. The sources are silent, an optional input was not supplied, or a side step failed after a valid public artifact exists. The row has `blocking: false`. The run states the gap and does not invent the missing fact.
 
-Condition ids: `missing_optional_input`, `mom_silent`, `missing_exception_evidence`, `e2e_depth_thin`, `ac_uncovered`, `ado_push_failed`, `test_data_silent`, `step_owner_silent`, `method_assumption`, `fit_gap_clarification`.
+Condition ids: `missing_optional_input`, `mom_silent`, `missing_exception_evidence`, `e2e_depth_thin`, `ac_uncovered`, `ado_push_failed`, `test_data_silent`, `step_owner_silent`, `method_assumption`, `fit_gap_clarification`, `required_field_uncited`.
+
+`required_field_uncited` is written on `/create-test-data` when the sitemap marks no required field for an entity. That record is omitted. Other records are still written. The row does not stop the feature file.
 
 `ac_uncovered` is a story with no acceptance criteria on `/generate-test-cases-from-user-stories`. Do not invent criteria. `e2e_depth_thin` stays in the enum for older registers. This command does not raise it.
 

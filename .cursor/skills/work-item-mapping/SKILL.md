@@ -45,7 +45,7 @@ description: >-
      --ledger artifacts/intake/user_stories/<date>-sow-coverage-ledger.json \
      --csv artifacts/intake/user_stories/<date>-user-stories-working.csv \
      --rows-json artifacts/intake/user_stories/<date>-user-story-rows.json \
-     --out-xlsx artifacts/intake/user_stories/<date>_UserStory_<FeatureName>.xlsx \
+     --out-xlsx Sprints/Sprint_1/<feature>/<date>_UserStory_<FeatureName>.xlsx \
      --log-json artifacts/intake/user_stories/<date>-work-item-mapping-log.json
    ```
 5. Do **not** write mapped CSV or a second workbook.

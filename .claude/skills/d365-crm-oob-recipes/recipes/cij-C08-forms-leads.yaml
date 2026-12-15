@@ -1,0 +1,1374 @@
+area: cij-forms-leads
+recipes:
+  - id: OOB-EVENT-CANCELBTN-001
+    title: Add a cancel event registration button to an event email
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - An event registration confirmation email is open in the email designer.
+    triggers:
+      - '(?i)^\s*add (a )?cancel event registration button to (an |the )?event email\b'
+      - '(?i)^\s*link (an |the )?event registration email to cancel event registration\b'
+    required_fields: []
+    steps:
+      - action: Add a Button element to the email.
+        expected: The button should appear on the email.
+        fixed: true
+      - action: Select Edit link.
+        expected: The link choices should be displayed.
+        fixed: true
+      - action: Select Cancel event registration.
+        expected: Cancel event registration should be selected as the link.
+        fixed: true
+      - action: Choose a specific event or another source for the canceled registration.
+        expected: The chosen event or source should be selected for the link.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The link alias should show the entered value.
+        fixed: false
+        fields_from:
+          - Link alias
+      - action: Select Insert.
+        expected: The link should be inserted on the button.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/cancel-registration
+        title: Cancel event registration
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print where the Button element is chosen from.
+      - Learn does not print the control for a specific event or another source.
+      - Learn does not describe the screen after Insert.
+      - When the registration is linked to sessions, Learn says the standalone page lists those sessions. It does not print the session controls.
+
+  - id: OOB-EVENT-CANCELMAN-001
+    title: Cancel an event registration from the event
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The event record is open.
+    triggers:
+      - '(?i)^\s*manually cancel (an |the )?event registration\b'
+      - '(?i)^\s*cancel (an |the )?event registration from (the )?event\b'
+    required_fields: []
+    steps:
+      - action: Select the Registration and attendance tab.
+        expected: The registrations grid should be displayed.
+        fixed: true
+      - action: Select the relevant registrations.
+        expected: The chosen registrations should be selected.
+        fixed: true
+      - action: Select Cancel registrations on top of the grid.
+        expected: The selected registrations should be canceled.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/cancel-registration
+        title: Cancel event registration
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print a row checkbox label or a confirmation button.
+
+  - id: OOB-EVENT-SPEAKERFEE-001
+    title: Record a speaker standard cost
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Speakers list is open.
+    triggers:
+      - '(?i)^\s*record (a |the )?speaker standard (fee|cost)\b'
+    required_fields: []
+    steps:
+      - action: Open or create a speaker record.
+        expected: The speaker record should open.
+        fixed: true
+      - action: Select the General tab.
+        expected: The General tab of the speaker record should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The Speaker cost should show the entered value.
+        fixed: false
+        fields_from:
+          - Speaker cost
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/event-financials
+        title: View and record financial information for events
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to open the Events work area and go to Events, Participants, Speakers. The recipe starts on the Speakers list.
+      - Learn does not print the command that creates a speaker or a save control.
+
+  - id: OOB-EVENT-ENGAGEFEE-001
+    title: Record a speaker engagement cost
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The event record is open.
+    triggers:
+      - '(?i)^\s*record (a |the )?speaker engagement (fee|cost)\b'
+      - '(?i)^\s*record (a |the )?speaker (fee|cost) for (an |the )?event engagement\b'
+    required_fields: []
+    steps:
+      - action: Select the Agenda tab.
+        expected: The Agenda tab should be displayed.
+        fixed: true
+      - action: Open or create a speaker engagement in the Speaker engagement section.
+        expected: The speaker-engagement record should open.
+        fixed: true
+      - action: Select the General tab.
+        expected: The General tab of the speaker-engagement record should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The Speaker cost should show the entered value.
+        fixed: false
+        fields_from:
+          - Speaker cost
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/event-financials
+        title: View and record financial information for events
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the command that opens or creates a speaker engagement.
+      - Learn does not print a save control.
+
+  - id: OOB-EVENT-VENUEFEE-001
+    title: Record a venue standard cost
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Buildings list is open.
+    triggers:
+      - '(?i)^\s*record (a |the )?venue standard cost\b'
+      - '(?i)^\s*record (a |the )?building cost for (an |the )?event venue\b'
+    required_fields: []
+    steps:
+      - action: Open or create a building record.
+        expected: The building record should open.
+        fixed: true
+      - action: Select the General tab.
+        expected: The General tab of the building record should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The Cost should show the entered value.
+        fixed: false
+        fields_from:
+          - Cost
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/event-financials
+        title: View and record financial information for events
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says you can't specify prices for individual rooms.
+      - Learn does not print the command that creates a building or a save control.
+      - The sitemap path Events, Venue management, Buildings is not a step. The recipe starts on the Buildings list.
+
+  - id: OOB-EVENT-EVENTVENUE-001
+    title: Record the event venue cost
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The event record is open.
+    triggers:
+      - '(?i)^\s*(record|edit) (the )?event venue cost\b'
+    required_fields: []
+    steps:
+      - action: Select the Financials tab.
+        expected: The Financials tab should be displayed, including Event venue cost.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The Event venue cost should show the entered value.
+        fixed: false
+        fields_from:
+          - Event venue cost
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/event-financials
+        title: View and record financial information for events
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says this value does not roll up sub-venue costs.
+      - Learn says that after you edit the value it stops tracking the venue cost, and that you delete the value to reset. It does not print a delete control.
+
+  - id: OOB-EVENT-SPONSORAMT-001
+    title: Record a monetary event sponsorship amount
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Sponsorships list is open.
+    triggers:
+      - '(?i)^\s*record (a |the )?monetary event sponsorship amount\b'
+      - '(?i)^\s*set (the )?event sponsorship amount\b'
+    required_fields: []
+    steps:
+      - action: Open or create a sponsorship record.
+        expected: The sponsorship record should open.
+        fixed: true
+      - action: Set Sponsorship type to Monetary.
+        expected: Sponsorship type should show Monetary.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The Sponsorship amount should show the entered value.
+        fixed: false
+        fields_from:
+          - Sponsorship amount
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/event-financials
+        title: View and record financial information for events
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says revenue can be recorded only when Sponsorship type is Monetary.
+      - Learn does not print the choice control or a save control.
+      - The sitemap path Events, Sponsorship management, Sponsorships is not a step.
+
+  - id: OOB-EVENT-SPONSORREV-001
+    title: Edit event revenue from sponsorship
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The event record is open.
+    triggers:
+      - '(?i)^\s*(record|edit) (the )?event revenue from sponsorship\b'
+    required_fields: []
+    steps:
+      - action: Select the Additional information tab.
+        expected: The Financials section should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The Revenue from sponsorship should show the entered value.
+        fixed: false
+        fields_from:
+          - Revenue from sponsorship
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/event-financials
+        title: View and record financial information for events
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the field starts as the sum of sponsorship revenue, and that editing it stops that tracking.
+      - Learn says to delete the value to reset and does not print a delete control.
+
+  - id: OOB-EVENT-ARTICLECOST-001
+    title: Record a sponsorable article cost
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Sponsorable articles list is open.
+      - A parent Event sponsorship record is identified on the sponsorable article.
+    triggers:
+      - '(?i)^\s*record (the )?cost of (a |the )?sponsored article\b'
+      - '(?i)^\s*record (a |the )?sponsorable article cost\b'
+    required_fields: []
+    steps:
+      - action: Open or create a sponsorable articles record.
+        expected: The sponsorable article record should open.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The Number of units and Cost per unit should show the entered values.
+        fixed: false
+        fields_from:
+          - Number of units
+          - Cost per unit
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/event-financials
+        title: View and record financial information for events
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Total cost is computed and displayed. It is not an entered field.
+      - Learn does not print the command that creates the record or a save control.
+
+  - id: OOB-EVENT-PASSPRICE-001
+    title: Set an event pass price
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The event record is open.
+    triggers:
+      - '(?i)^\s*(set|record) (a |the )?event pass price\b'
+      - '(?i)^\s*(set|assign) (a )?price (to|of|on) (an |the )?event pass\b'
+    required_fields: []
+    steps:
+      - action: Select the Registration and attendance tab.
+        expected: The Passes section should be displayed.
+        fixed: true
+      - action: Open or create a pass in the Pass section.
+        expected: The pass record should open.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The Pass price should show the entered value.
+        fixed: false
+        fields_from:
+          - Pass price
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/event-financials
+        title: View and record financial information for events
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn calls the area both the Passes section and the Pass section.
+      - Learn does not print the command that creates a pass or a save control.
+
+  - id: OOB-EVENT-FINANCIALS-001
+    title: Enter overall event financial details
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The event record is open.
+    triggers:
+      - '(?i)^\s*record (the )?overall (event )?financial (data|details|information)\b'
+      - '(?i)^\s*enter (the )?overall event financial details\b'
+    required_fields: []
+    steps:
+      - action: Select the Additional information tab.
+        expected: The Financials section should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered financial values should be accepted.
+        fixed: false
+        fields_from:
+          - Target revenue
+          - Total registration fee
+          - Miscellaneous costs
+          - Total revenue from the event
+          - Currency
+          - Budget allocated
+          - Total cost of external members
+          - Total cost of event activities
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/event-financials
+        title: View and record financial information for events
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn also calls Total registration fee the package cost.
+      - Event venue cost and Revenue from sponsorship are on this section and are separate recipes because editing them stops automatic tracking.
+      - Learn does not print a save control.
+
+  - id: OOB-EVENT-ATTENDED-001
+    title: Review events attended by a contact
+    entity: event
+    app: Customer Insights - Journeys
+    preconditions:
+      - The contact record is open.
+    triggers:
+      - '(?i)^\s*review events and sessions attended by (a |the )?contact\b'
+      - '(?i)^\s*view events attended by (a |the )?contact\b'
+    required_fields: []
+    steps:
+      - action: Select the Events Attended tab.
+        expected: Event and session attendance records for the contact should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/followup-after-event
+        title: Follow up after the event
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn describes a follow-up survey, a marketing email, and a customer journey without a click sequence.
+      - Learn says event analytics start from the Events work area sitemap. That path is not a step.
+      - Learn says Teams webinar check-out times and attendance reports are unavailable in Customer Insights - Journeys starting August 1, 2024.
+
+  - id: OOB-MKFORM-TEMPLATE-001
+    title: Create a custom marketing form template
+    entity: form
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Templates page is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*create (a |an )?(new )?custom marketing form template\b'
+      - '(?i)^\s*create (a |an )?(new )?marketing form template\b'
+    required_fields: []
+    steps:
+      - action: Select the New template button in the top ribbon.
+        expected: The template type choices should be displayed.
+        fixed: true
+      - action: Select Form.
+        expected: Form should be selected as the template type.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-form-overview
+        title: Forms overview
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn's first instruction is the Templates section in the left site navigation. The recipe starts on the Templates page.
+      - Learn says to copy an out-of-the-box template with Save as, and does not print those clicks.
+      - Form types, service-protection limits, and the bulk-edit warning on this page have no click sequence.
+
+  - id: OOB-MKFORM-TEMPLATES-001
+    title: Open the marketing form template list
+    entity: form
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Templates page is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*open (the )?marketing form template list\b'
+    required_fields: []
+    steps:
+      - action: Select the Form tile.
+        expected: The list of form templates should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-form-overview
+        title: Forms overview
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Form tile is on the Templates page.
+
+  - id: OOB-MKFORM-NEW-001
+    title: Create a marketing form
+    entity: form
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Forms list is open in Customer Insights - Journeys.
+    triggers:
+      - '(?i)^\s*create (a |an )?(new )?marketing form\b(?!\s+template)'
+      - '(?i)^\s*create (a |an )?marketing form from (a )?template\b'
+    required_fields:
+      - Email
+    steps:
+      - action: Select New on the command bar.
+        expected: The template choices should be displayed.
+        fixed: true
+      - action: Select a template, or skip the template selection.
+        expected: The form editor should open.
+        fixed: true
+      - action: "Select Contact, Lead, or Lead & Contact in the Audience picker in the top right corner."
+        expected: The target audience should show the selected value.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The form name should show the entered value.
+        fixed: false
+        fields_from:
+          - Name
+      - action: Drag a field from the list and drop it on the form canvas.
+        expected: The field properties should be displayed in the right pane.
+        fixed: true
+      - action: Select the field label on the canvas.
+        expected: The rich text editor should be available for that label.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The placeholder text and default value should show the entered values.
+        fixed: false
+        fields_from:
+          - Placeholder text
+          - Default value
+      - action: Select the Elements section in the right pane.
+        expected: The element choices should be displayed.
+        fixed: true
+      - action: Drag a Submit button onto the form canvas.
+        expected: The Submit button should appear on the form.
+        fixed: true
+      - action: Select the Preview and test tab.
+        expected: The form preview should be displayed.
+        fixed: true
+      - action: Select the Publish button in the top right corner.
+        expected: The form should be saved and validation should start.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-form-create
+        title: Create forms
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Customer Insights - Journeys, Channels, Forms. The recipe starts on the Forms list.
+      - Learn says you can skip template selection and does not print a Skip label.
+      - Learn says the Email field is required by default to match an existing contact.
+      - Learn says a form cannot be published without a Submit button.
+      - Learn's field-list example types name to find Last Name. That search is not a step.
+      - Learn names the trash icon and the Hide field toggle as optional field actions. They are not in this path.
+      - Learn says the domain must be allowed for external form hosting and does not print that control here.
+      - Learn names Embed to an external page using JavaScript and Create a standalone page, and does not print the control that chooses each one.
+
+  - id: OOB-MKFORM-EVENTNEW-001
+    title: Create an event registration form
+    entity: form
+    app: Customer Insights - Journeys
+    preconditions:
+      - The event record is open.
+    triggers:
+      - '(?i)^\s*create (a |an )?(new )?event registration form\b'
+    required_fields:
+      - Email
+    steps:
+      - action: Select the Form tab.
+        expected: The Form tab should be displayed.
+        fixed: true
+      - action: Select a template, or skip the template selection.
+        expected: The form editor should open.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The form name should show the entered value.
+        fixed: false
+        fields_from:
+          - Name
+      - action: Drag a field from the list and drop it on the form canvas.
+        expected: The field properties should be displayed in the right pane.
+        fixed: true
+      - action: Select the Elements section in the right pane.
+        expected: The element choices should be displayed.
+        fixed: true
+      - action: Drag a Submit button onto the form canvas.
+        expected: The Submit button should appear on the form.
+        fixed: true
+      - action: Select the Publish button in the top right corner.
+        expected: The form should be saved and validation should start.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-form-create
+        title: Create forms
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print a New command on the event Form tab. The next stated step is the template choice.
+      - Learn says an event registration form can only update the Contact audience.
+      - Learn says the Email field is required by default and a Submit button is required to publish.
+
+  - id: OOB-MKFORM-CONSENT-001
+    title: Add a consent control to a marketing form
+    entity: form
+    app: Customer Insights - Journeys
+    preconditions:
+      - The marketing form is open in the form editor.
+    triggers:
+      - '(?i)^\s*add (a )?consent control to (a |the )?marketing form\b'
+      - '(?i)^\s*add (a )?consent control to (an |the )?event registration form\b'
+    required_fields: []
+    steps:
+      - action: Select the Elements section in the right pane.
+        expected: The element choices should be displayed.
+        fixed: true
+      - action: Drag a consent control from the Elements section onto the form canvas.
+        expected: The consent control should appear on the form.
+        fixed: true
+      - action: Select the consent purpose in the properties.
+        expected: The chosen purpose should be selected.
+        fixed: true
+      - action: Select the consent checkbox caption.
+        expected: The caption should be ready to change.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-form-create
+        title: Create forms
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the purpose picker label or the caption editor fields.
+      - Learn says forms created before August 2023 may need the consent element removed and added again.
+
+  - id: OOB-MKFORM-THEME-001
+    title: Style a marketing form with the theme
+    entity: form
+    app: Customer Insights - Journeys
+    preconditions:
+      - The marketing form is open in the form editor.
+    triggers:
+      - '(?i)^\s*style (a |the )?marketing form with (a |the )?theme\b'
+      - '(?i)^\s*apply (a |the )?theme to (a |the )?marketing form\b'
+    required_fields: []
+    steps:
+      - action: Select the brush icon on the right pane.
+        expected: The Theme section should open.
+        fixed: true
+      - action: Select the Enable button in the theme section.
+        expected: The form styles should update to the version compatible with the theme feature.
+        fixed: true
+      - action: Upload a custom font in the custom fonts section.
+        expected: The uploaded font should be available for text styles.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-form-create
+        title: Create forms
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the Enable button is for forms created in an older editor.
+      - Learn says the font can be set to inherit and does not print that control.
+      - Learn does not print the upload control label.
+      - Learn lists Background, text styles, input fields, radio button, checkbox, and buttons as theme groups and does not print a save control.
+
+  - id: OOB-MKFORM-LAYOUT-001
+    title: Add a column layout to a marketing form
+    entity: form
+    app: Customer Insights - Journeys
+    preconditions:
+      - The marketing form is open in the form editor.
+    triggers:
+      - '(?i)^\s*add (a )?column layout to (a |the )?marketing form\b'
+    required_fields: []
+    steps:
+      - action: Select the Elements section on the right pane.
+        expected: The element choices should be displayed.
+        fixed: true
+      - action: Drag a column layout onto the form canvas.
+        expected: A new section should appear on the form.
+        fixed: true
+      - action: Select the top left corner of the element.
+        expected: The section choice should be displayed.
+        fixed: true
+      - action: Select Section.
+        expected: That section's properties should appear in the right pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-form-create
+        title: Create forms
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says this layout is for a multicolumn form.
+
+  - id: OOB-MKFORM-PREVIEW-001
+    title: Preview a marketing form
+    entity: form
+    app: Customer Insights - Journeys
+    preconditions:
+      - The marketing form is open in the form editor.
+    triggers:
+      - '(?i)^\s*preview (a |the )?marketing form\b'
+      - '(?i)^\s*preview (an |the )?event registration form\b'
+    required_fields: []
+    steps:
+      - action: Select the Preview and test tab.
+        expected: The form preview should be displayed.
+        fixed: true
+      - action: Select a platform to check a mobile device or a tablet.
+        expected: The preview should show the form for that platform.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-form-create
+        title: Create forms
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the platform control labels.
+
+  - id: OOB-MKFORM-PUBLISH-001
+    title: Publish a marketing form
+    entity: form
+    app: Customer Insights - Journeys
+    preconditions:
+      - The marketing form is open in the form editor.
+    triggers:
+      - '(?i)^\s*publish (a |the )?marketing form\b(?!\s+as\b)'
+      - '(?i)^\s*publish (an |the )?event registration form\b'
+    required_fields: []
+    steps:
+      - action: Select the Publish button in the top right corner.
+        expected: The form should be saved and validation should start.
+        fixed: true
+      - action: Select the Publishing options button in the top right corner.
+        expected: The publishing options should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-form-create
+        title: Create forms
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Embed to an external page using JavaScript and Create a standalone page, and does not print the control that chooses each one.
+      - Learn says the Email field is required by default and the hosting domain must be allowed.
+      - The Publishing options button is how Learn says you return to those options after publish.
+
+  - id: OOB-MKFORM-EDIT-001
+    title: Edit a live marketing form
+    entity: form
+    app: Customer Insights - Journeys
+    preconditions:
+      - A published marketing form is open.
+    triggers:
+      - '(?i)^\s*edit (a |the )?(live )?marketing form\b'
+      - '(?i)^\s*save changes to (a |the )?live marketing form\b'
+    required_fields: []
+    steps:
+      - action: Select the Edit button on the top ribbon.
+        expected: The live marketing form should be editable.
+        fixed: true
+      - action: Select the Save button.
+        expected: The changes should be published.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-manage-forms
+        title: Manage forms
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn says the page cache can take up to 10 minutes to refresh, and that adding #d365mkt-nocache to the page URL shows the change immediately."
+      - Learn says a copy of the form must be published separately. It does not print the copy control.
+
+  - id: OOB-MKFORM-STOP-001
+    title: Unpublish a marketing form
+    entity: form
+    app: Customer Insights - Journeys
+    preconditions:
+      - A live marketing form is open.
+    triggers:
+      - '(?i)^\s*unpublish (a |the )?(live )?marketing form\b'
+      - '(?i)^\s*stop (a |the )?live marketing form\b'
+    required_fields: []
+    steps:
+      - action: Select the Stop button.
+        expected: The form status should change to Draft.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-manage-forms
+        title: Manage forms
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the form is removed from the CDN and can no longer be submitted, and that the browser cache may still show it.
+
+  - id: OOB-MKFORM-VALIDRULE-001
+    title: Add custom validation to a marketing form field
+    entity: form
+    app: Customer Insights - Journeys
+    preconditions:
+      - A field is selected on the marketing form canvas.
+    triggers:
+      - '(?i)^\s*add custom validation to (a |the )?marketing form field\b'
+    required_fields: []
+    steps:
+      - action: Turn on the Validation option.
+        expected: The validation choices should be displayed.
+        fixed: true
+      - action: Select Custom.
+        expected: A pop-up dialog should appear.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The regular expression should be accepted.
+        fixed: false
+        fields_from:
+          - Regular expression
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-manage-forms
+        title: Manage forms
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn calls the entered value a regular expression and does not print the dialog field label.
+      - Learn does not print a confirm button on the dialog.
+
+  - id: OOB-MKFORM-CHECK-001
+    title: Check marketing form content
+    entity: form
+    app: Customer Insights - Journeys
+    preconditions:
+      - The marketing form is open in the form editor.
+    triggers:
+      - '(?i)^\s*check (the )?marketing form content\b'
+    required_fields: []
+    steps:
+      - action: Select Check content.
+        expected: Validation should check the form and show errors or warnings.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-manage-forms
+        title: Manage forms
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says validation also starts when you publish a draft or save a live form.
+
+  - id: OOB-MKFORM-HTML-001
+    title: Open the HTML editor for a marketing form
+    entity: form
+    app: Customer Insights - Journeys
+    preconditions:
+      - The marketing form is open in the form editor.
+    triggers:
+      - '(?i)^\s*open (the )?html editor (for|on) (a |the )?marketing form\b'
+    required_fields: []
+    steps:
+      - action: Select the HTML button in the top right corner.
+        expected: The HTML editor should show the form source.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-manage-forms
+        title: Manage forms
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn's JavaScript samples are developer customization and are not steps.
+      - Learn says JavaScript is kept only in the head section and that onEvent attributes are removed. It does not print those editor controls.
+
+  - id: OOB-MKFORM-FILTERVAL-001
+    title: Open lookup filtering on a marketing form
+    entity: form
+    app: Customer Insights - Journeys
+    preconditions:
+      - The marketing form is open and includes two lookup fields.
+    triggers:
+      - '(?i)^\s*filter lookup values on (a |the )?marketing form\b'
+    required_fields: []
+    steps:
+      - action: Select the Filter values button.
+        expected: A pop-up window should open to configure filtering.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-manage-forms
+        title: Manage forms
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the button appears when the form has two lookup fields.
+      - Learn says the filtered field highlight changes from blue to purple and does not print the pop-up field labels on this page.
+      - Learn says form settings, duplicate matching, and consent toggles exist, and it does not print the control that opens form settings.
+
+  - id: OOB-MKFORM-AUDIENCE-001
+    title: Set a marketing form audience to lead and contact
+    entity: form
+    app: Customer Insights - Journeys
+    preconditions:
+      - The marketing form is open in the form editor.
+    triggers:
+      - '(?i)^\s*change (the )?marketing form audience to lead and contact\b'
+      - '(?i)^\s*set (the )?marketing form audience to lead and contact\b'
+    required_fields: []
+    steps:
+      - action: "Select Lead & Contact in the audience picker in the top right corner."
+        expected: The Contact, Lead, and Lead & Contact sections should be displayed in the right pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-manage-forms
+        title: Manage forms
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn says an empty Lead & Contact section means attribute mapping is not defined, and it does not print the mapping control."
+
+  - id: OOB-MKFORM-STANDALONE-001
+    title: Create a standalone page for a marketing form
+    entity: form
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Create new standalone page dialog is open for the marketing form.
+    triggers:
+      - '(?i)^\s*create (a |an )?(new )?standalone page for (a |the )?marketing form\b'
+      - '(?i)^\s*publish (a |the )?marketing form as (a )?standalone page\b'
+    required_fields: []
+    steps:
+      - action: Select the Create button on the Create new standalone page dialog.
+        expected: A standalone page should be created and the form should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-deploy-pages
+        title: Deploy pages that contain forms
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not print the control that opens the Create new standalone page dialog.
+      - Learn says the same hosting options apply to event registration forms.
+      - "Learn says a changed form can take up to 10 minutes to show, and that #d365mkt-nocache on the URL bypasses the cache."
+      - The Power Pages Studio procedure on this page has no Customer Insights click and is not a recipe.
+      - Single-page application hosting and form capture are developer procedures and are not steps.
+
+  - id: OOB-MKFORM-PREFILLDOM-001
+    title: Enable a domain for marketing form prefill
+    entity: form
+    app: Customer Insights - Journeys
+    preconditions:
+      - The Domains page is open in Settings.
+    triggers:
+      - '(?i)^\s*enable (a )?domain for marketing form prefill\b'
+      - '(?i)^\s*enable form prefill for (a |the )?marketing form domain\b'
+    required_fields: []
+    steps:
+      - action: Enable form prefill for the domain.
+        expected: The domain should be enabled for form prefill.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-form-prefill
+        title: Prefill values for forms and event registration
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the path is Settings, Domains, and does not print the control label. The recipe starts on the Domains page.
+      - Learn says the default standalone-page domain is enabled for form hosting, and that support must disable prefill for it.
+
+  - id: OOB-MKFORM-PREFILL-001
+    title: Enable prefill on a marketing form
+    entity: form
+    app: Customer Insights - Journeys
+    preconditions:
+      - The marketing form is open in the form editor.
+    triggers:
+      - '(?i)^\s*enable prefill on (a |the )?marketing form\b'
+      - '(?i)^\s*prefill values on (a |the )?(marketing form|event registration form)\b'
+    required_fields: []
+    steps:
+      - action: Enable form prefill in the form settings.
+        expected: The editor should show which fields are prefilled and the count of prefilled fields.
+        fixed: true
+      - action: Enable or disable prefill for a field in the field properties.
+        expected: That field's prefill setting should change.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-form-prefill
+        title: Prefill values for forms and event registration
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the form-level or field-level prefill control labels.
+      - Learn says prefill also applies to event registration forms. Preference center forms use a different method, which this page does not click through.
+      - Consent-model tables on this page describe behavior and have no click sequence.
+
+  - id: OOB-MKFORM-UNMAPPED-001
+    title: Create an unmapped field on a marketing form
+    entity: form
+    app: Customer Insights - Journeys
+    preconditions:
+      - The marketing form is open in the form editor.
+    triggers:
+      - '(?i)^\s*create (an |a )?unmapped field for (a |the )?marketing form\b'
+      - '(?i)^\s*add (an |a )?unmapped field to (a |the )?marketing form\b'
+    required_fields: []
+    steps:
+      - action: Drag a field type from the Elements panel onto the form canvas.
+        expected: The unmapped field should appear on the canvas.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered label, placeholder, and default value should be accepted.
+        fixed: false
+        fields_from:
+          - Field label
+          - Placeholder text
+          - Default value
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-forms-custom-fields
+        title: Create unmapped fields for marketing forms
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn lists Short text, Long text, Option set, Multi-select, Radio button, Number, Checkbox, and Date and time. It does not say to pick one by a further click.
+      - Learn says the field can be required or hidden and can use custom validation, and it does not print those control labels on this page.
+      - Learn says only one field of a given logical name can be placed on a form.
+      - The manage forms page says custom unmapped fields are on the roadmap. This page prints the editor steps. The difference is not resolved here.
+
+  - id: OOB-MKFORM-UPDATEFLD-001
+    title: Update a saved marketing form field
+    entity: form
+    app: Customer Insights - Journeys
+    preconditions:
+      - A saved field on the marketing form canvas has been modified.
+    triggers:
+      - '(?i)^\s*update (a |the )?saved marketing form field\b'
+    required_fields: []
+    steps:
+      - action: Select the Update field button.
+        expected: The changes should be saved to the original saved field.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-forms-custom-fields
+        title: Create unmapped fields for marketing forms
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says saved unmapped fields are in the Unmapped section of the Fields pane, and saved mapped fields are in the Contact, Lead, or Lead and Contact sections.
+      - Learn says a duplicate display name prompts whether to overwrite, and it does not print that prompt's buttons.
+      - Learn does not print the control that saves a field the first time.
+
+  - id: OOB-MKFORM-UNMAPBR-001
+    title: Branch a journey on an unmapped marketing form field
+    entity: form
+    app: Customer Insights - Journeys
+    preconditions:
+      - A journey that uses the Marketing form submitted trigger is open.
+    triggers:
+      - '(?i)^\s*branch (a |the )?journey on (an |the )?unmapped marketing form field\b'
+    required_fields: []
+    steps:
+      - action: Insert an Attribute branch tile on the journey canvas.
+        expected: The branch tile should appear on the canvas.
+        fixed: true
+      - action: Select the Add conditions link.
+        expected: The condition editor should open.
+        fixed: true
+      - action: Select make condition on an attribute.
+        expected: The attribute choices should be displayed.
+        fixed: true
+      - action: Select Trigger.
+        expected: The Marketing Form Submitted choice should be displayed.
+        fixed: true
+      - action: Select Marketing Form Submitted.
+        expected: The Form Submission Field Snapshot choice should be displayed.
+        fixed: true
+      - action: Select Form Submission Field Snapshot.
+        expected: The operator and value for that attribute should be displayed.
+        fixed: true
+      - action: Change the operator from Equals to Contains.
+        expected: The operator should show Contains.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The condition should show the entered value.
+        fixed: false
+        fields_from:
+          - Condition
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-forms-custom-fields
+        title: Create unmapped fields for marketing forms
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn's condition format is the field's localized name, a colon, and the value. The recipe does not enter an example.
+      - Learn's sample branch name is not a control label.
+
+  - id: OOB-MKFORM-RECAPTCHA-001
+    title: Add reCAPTCHA to a marketing form
+    entity: form
+    app: Customer Insights - Journeys
+    preconditions:
+      - The marketing form is open in the form editor.
+    triggers:
+      - '(?i)^\s*add recaptcha to (a |the )?marketing form\b'
+      - '(?i)^\s*add recaptcha to (an |the )?event registration form\b'
+    required_fields: []
+    steps:
+      - action: Select the Elements section in the right pane.
+        expected: The element tiles should be displayed.
+        fixed: true
+      - action: Drag the reCAPTCHA tile onto the canvas.
+        expected: The reCAPTCHA element should appear on the form.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-form-security-privacy
+        title: "Security & privacy"
+        retrieved: "2026-12-09"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to enter the Site key and Secret key in the default form configuration, and it does not print those fields on this page.
+      - Learn says the HIP captcha was removed in June 2026 and that older forms have no bot protection until reCAPTCHA is added and the form is republished.
+      - Learn describes domain checks and the Web tracking setting without a click sequence.
+
+  - id: OOB-MKFORM-CITYFILTER-001
+    title: Filter cities by country or region on a marketing form
+    entity: form
+    app: Customer Insights - Journeys
+    preconditions:
+      - A marketing form is open in the form editor.
+      - The Country/region and City lookup fields are in the field list.
+    triggers:
+      - '(?i)^\s*filter cities by country or region on (a |the )?marketing form\b'
+      - '(?i)^\s*filter (the )?city lookup on (a |the )?marketing form\b'
+    required_fields: []
+    steps:
+      - action: Add the Country/region lookup field to the form.
+        expected: The Country/region field should appear on the form.
+        fixed: true
+      - action: Add the City lookup field to the form.
+        expected: The City field should appear on the form.
+        fixed: true
+      - action: Select the City field.
+        expected: The City field properties should be displayed.
+        fixed: true
+      - action: Select the Filter values button.
+        expected: The filtering configuration window should open.
+        fixed: true
+      - action: Select Country/region as the field for Based on answer to.
+        expected: Country/region should be selected as the filter input.
+        fixed: true
+      - action: Select Country/region under Show values for.
+        expected: The Country/region relationship should be selected.
+        fixed: true
+      - action: Publish the form.
+        expected: The form should be published.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-filter-cities-by-country-region
+        title: Filter cities by country/region in forms
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn also says this filtering is available on an event registration form.
+      - Power Apps solution, table, relationship, data, and contact or lead column steps, plus the Marketing Services User Extensible Role in the Power Platform admin center, are administrator configuration and are not Customer Insights clicks.
+      - Learn does not print how Add places the lookup on the canvas, or the publish control, on this page.
+
+  - id: OOB-MKFORM-JOURNEY-001
+    title: Create a journey from a marketing form submission
+    entity: form
+    app: Customer Insights - Journeys
+    preconditions:
+      - The new trigger-based journey setup is open.
+    triggers:
+      - '(?i)^\s*create (a |an )?journey from (a |the )?marketing form submission\b'
+      - '(?i)^\s*create (a |an )?journey when (a |the )?marketing form is submitted\b'
+    required_fields: []
+    steps:
+      - action: Choose the marketing form for the Marketing Form Submitted trigger.
+        expected: The chosen marketing form should be selected.
+        fixed: true
+      - action: Select the Create button.
+        expected: The journey canvas should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-form-submitted-values
+        title: Use submitted values
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the Marketing Form Submitted trigger also works for an event registration form.
+      - Learn does not print the form picker label.
+      - Learn says that if no form is selected, any form submission starts the journey.
+
+  - id: OOB-MKFORM-BRANCH-001
+    title: Branch a journey on a marketing form submitted value
+    entity: form
+    app: Customer Insights - Journeys
+    preconditions:
+      - A journey started by the Marketing Form Submitted trigger is open on the canvas.
+    triggers:
+      - '(?i)^\s*branch (a |the )?journey on (a |the )?marketing form submitted value\b'
+    required_fields: []
+    steps:
+      - action: Add an action tile on the journey canvas.
+        expected: The action choices should be displayed.
+        fixed: true
+      - action: Select Attribute branch.
+        expected: The attribute branch should appear on the canvas.
+        fixed: true
+      - action: Select Trigger.
+        expected: The Marketing Form Submitted choice should be displayed.
+        fixed: true
+      - action: Select Marketing Form Submitted.
+        expected: The Form Submission Entity Reference choice should be displayed.
+        fixed: true
+      - action: Select Form Submission Entity Reference.
+        expected: The Field Submissions choice should be displayed.
+        fixed: true
+      - action: Select Field Submissions.
+        expected: The Field Value choice should be displayed.
+        fixed: true
+      - action: Select Field Value.
+        expected: The value entry for that field should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The branch value should show the entered value.
+        fixed: false
+        fields_from:
+          - Field value
+      - action: "Select Field Submission Sort by Created On: Descending."
+        expected: The sort should show Created On descending.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-form-submitted-values
+        title: Use submitted values
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The logical-name filter and Done are the next recipe, because this path is longer than 12 clicks.
+      - Learn's Favorite color, Blue, and Red values are an example. They are not entered here.
+      - Learn says to add another branch the same way for the remaining options.
+
+  - id: OOB-MKFORM-BRANCHFLT-001
+    title: Filter a marketing form branch by logical name
+    entity: form
+    app: Customer Insights - Journeys
+    preconditions:
+      - The marketing form attribute branch condition is open on Field Value.
+    triggers:
+      - '(?i)^\s*filter (a |the )?marketing form branch by logical name\b'
+    required_fields: []
+    steps:
+      - action: Select Choose an attribute.
+        expected: The attribute choices should be displayed.
+        fixed: true
+      - action: Select Field Submission.
+        expected: The Logical name choice should be displayed.
+        fixed: true
+      - action: Select Logical name.
+        expected: The logical name entry should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The logical name should show the entered value.
+        fixed: false
+        fields_from:
+          - Logical name
+      - action: Select the Done button.
+        expected: The branch condition should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-form-submitted-values
+        title: Use submitted values
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn's example logical name is favoritecolor. The recipe does not enter that example.
+
+  - id: OOB-MKFORM-DYNTEXT-001
+    title: Insert dynamic text from a marketing form submission
+    entity: form
+    app: Customer Insights - Journeys
+    preconditions:
+      - A marketing email is open in the email designer.
+    triggers:
+      - '(?i)^\s*insert dynamic text from (a |the )?marketing form submission\b'
+      - '(?i)^\s*personalize (a |the )?marketing email from (a |the )?marketing form submission\b'
+    required_fields: []
+    steps:
+      - action: Add a Text element.
+        expected: The text element should appear on the email.
+        fixed: true
+      - action: Select the Personalization icon.
+        expected: The personalization choices should be displayed.
+        fixed: true
+      - action: Select + New dynamic text.
+        expected: The dynamic text setup should open.
+        fixed: true
+      - action: Select Choose and attribute.
+        expected: The attribute choices should be displayed.
+        fixed: true
+      - action: Select Trigger.
+        expected: The Marketing Form Submitted choice should be displayed.
+        fixed: true
+      - action: Select Marketing Form Submitted.
+        expected: The Form Submission Entity Reference choice should be displayed.
+        fixed: true
+      - action: Select Form Submission Entity Reference.
+        expected: The Field Submissions choice should be displayed.
+        fixed: true
+      - action: Select Field Submissions.
+        expected: The Field Localized Value choice should be displayed.
+        fixed: true
+      - action: Select Field Localized Value.
+        expected: The field value choice should be displayed.
+        fixed: true
+      - action: "Select Field Submission Sort by Created On: Descending."
+        expected: The sort should show Created On descending.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-form-submitted-values
+        title: Use submitted values
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The logical-name filter, Done, and Save are the next recipe, because this path is longer than 12 clicks.
+      - This page prints Choose and attribute. The branch section of the same page prints Choose an attribute.
+      - The marketing email overview calls the control the Personalization button. This page says Personalization icon.
+
+  - id: OOB-MKFORM-DYNFINISH-001
+    title: Finish dynamic text from a marketing form field
+    entity: form
+    app: Customer Insights - Journeys
+    preconditions:
+      - Dynamic text from a marketing form submission is open on Field Localized Value.
+    triggers:
+      - '(?i)^\s*finish dynamic text from (a |the )?marketing form field\b'
+    required_fields: []
+    steps:
+      - action: Select Choose and attribute.
+        expected: The attribute choices should be displayed.
+        fixed: true
+      - action: Select Field Submission.
+        expected: The Logical name choice should be displayed.
+        fixed: true
+      - action: Select Logical name.
+        expected: The logical name entry should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The logical name should show the entered value.
+        fixed: false
+        fields_from:
+          - Logical name
+      - action: Select Done.
+        expected: The dynamic text setup should close.
+        fixed: true
+      - action: Select Save.
+        expected: The dynamic text should be saved on the email.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-form-submitted-values
+        title: Use submitted values
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn's example logical name is firstname. The recipe does not enter that example.
+      - Learn says Select Done, then Save.
+
+  - id: OOB-MKFORM-DYNLIST-001
+    title: Show a personalized list of marketing form submitted values
+    entity: form
+    app: Customer Insights - Journeys
+    preconditions:
+      - Personalization is open on a marketing email.
+    triggers:
+      - '(?i)^\s*show (a )?personalized list of marketing form submitted values\b'
+    required_fields: []
+    steps:
+      - action: Select Trigger.
+        expected: The Marketing Form Submitted choice should be displayed.
+        fixed: true
+      - action: Select Marketing Form Submitted.
+        expected: The Form Submission Entity Reference choice should be displayed.
+        fixed: true
+      - action: Select Form Submission Entity Reference.
+        expected: The Field Submissions choice should be displayed.
+        fixed: true
+      - action: Select Field Submissions.
+        expected: The column choices should be displayed.
+        fixed: true
+      - action: Choose Field localized Name as a column.
+        expected: Field localized Name should be selected as a column.
+        fixed: true
+      - action: Choose Field Localized Value as a column.
+        expected: Field Localized Value should be selected as a column.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-form-submitted-values
+        title: Use submitted values
+        retrieved: "2026-12-09"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the control that adds a column or the conditions that exclude fields.
+      - Learn says the tokens can be placed in an HTML table and does not print those editor controls.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/manage-event-sponsorships
+    reason: The page names Events Sponsorship Management paths to view, edit, and create records and does not give a click-by-click sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/manage-event-logistic
+    reason: The page names Logistics entities and sitemap paths and does not give a click-by-click sequence.
