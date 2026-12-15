@@ -6,7 +6,7 @@
 
 ## Objective
 
-Write `Sprints/Sprint_1/<feature>/prerequisite-test-data.md` and `Sprints/Sprint_1/<feature>/<user-story-id>/<Test Case ID>/test-data.md`.
+Write `<feature_dir>/prerequisite-test-data.md` and `<feature_dir>/<user-story-id>/<Test Case ID>/test-data.md`.
 
 The feature file is the only place a record that must already exist is described. One record is written once when that one record is enough for every case that opens it. At execution, search for the key, use the record when it is found, and otherwise create it once from that file.
 
@@ -45,26 +45,27 @@ The sitemap skill for the case application. `Sales` loads `crm-sitemap-map`. `Fi
 
 ### Resolved, not typed
 
-- `<feature>` from `python scripts/sprint_output.py resolve --workbook <msd_e2e_excel> --json`.
+- `<feature_dir>` is `feature_dir` from `python scripts/sprint_output.py resolve --workbook <msd_e2e_excel> --json`. It is a folder in the test-suite clone, not in the factory.
 - Application from `Application:` in `PreTest Setup / Test Data / Security Role`. `Sales` matches the CRM sitemap. `Finance and Operations` matches the F&O sitemap.
 
 ## Procedure
 
 1. Intake safety: convert the workbook to CSV under `artifacts/intake/.pipeline/`, then `python scripts/intake-safety-scan.py` on that CSV. Exit 2 stops. Exit 1 stops until redaction or a dated waiver.
-2. Resolve the feature folder. Exit 2 is blocking `missing_required_input`. Stop and ask **What is the Feature ID?** Do not invent a feature name.
-3. Output-path gate before any write:
-   `python scripts/output-path-gate.py --check Sprints/Sprint_1/<feature>/prerequisite-test-data.md --json`
-   and the same check for each existing `Sprints/Sprint_1/<feature>/<user-story-id>/<Test Case ID>/test-data.md`.
+2. `python scripts/publish_sprint_content.py pull`. Exit 2 stops the command before any test-data file is written. Do not discard uncommitted files in the clone.
+3. Resolve the feature folder. Exit 2 is blocking `missing_required_input`. Stop and ask **What is the Feature ID?** Do not invent a feature name.
+4. Output-path gate before any write:
+   `python scripts/output-path-gate.py --check <feature_dir>/prerequisite-test-data.md --json`
+   and the same check for each existing `<feature_dir>/<user-story-id>/<Test Case ID>/test-data.md`.
    Exit 2 (CONFLICT) → stop and ask **new** vs **overwrite** once for that feature. Do not choose.
-4. test-data-case-reader loads the `Test Cases` sheet. Return Test Case ID, title, application, pretest, and integer `Test Step` rows. A case with no `Application:` is non-blocking and is skipped. A blocked shell is kept so its case file can record the blocked status. Do not author steps. Do not search the sheet for a `TS`, `BS`, or `PS` label.
-5. test-data-classifier splits each runnable case.
+5. test-data-case-reader loads the `Test Cases` sheet. Return Test Case ID, title, application, pretest, and integer `Test Step` rows. A case with no `Application:` is non-blocking and is skipped. A blocked shell is kept so its case file can record the blocked status. Do not author steps. Do not search the sheet for a `TS`, `BS`, or `PS` label.
+6. test-data-classifier splits each runnable case.
    - A record the steps open, update, verify, or delete, or that Pretest Setup says already exists, is a prerequisite. List only fields the sitemap marks required, plus conditions the case states. Share one feature-file row when the cases need the same entity in the same prior state and no case in that set closes, deactivates, or deletes it. A conflicting condition, or a case that closes, deactivates, or deletes the record, gets its own row in the same feature file. Do not copy that row into the case folder.
    - Values the steps type, select, or save stay in the case file. A case that creates the entity stores the required fields plus the fields the case asks for. Those values stay in the case file.
    - Keep a value already in `2) Test Data`, including `(tester data, not a story fact)`. A required field with no value gets one concrete tester value with that same label. A shared record reuses that value. Omit a field the sitemap does not mark required and the case does not name. When the sitemap marks no required field for that entity, record non-blocking `required_field_uncited` and do not invent the set. Other records are still written.
-6. test-data-md-writer runs `python scripts/write_test_data_md.py --json artifacts/intake/test_data/<input-stem>/<date>-test-data.json --feature-dir Sprints/Sprint_1/<feature>`. The script writes the feature file and each case file from that JSON. Do not hand-author the markdown.
-7. `python scripts/validate_test_data_md.py --json artifacts/intake/test_data/<input-stem>/<date>-test-data.json --feature-dir Sprints/Sprint_1/<feature>`. Exit 2 fails the run. A case file that repeats a prerequisite create field fails. Two feature rows with the same share key fail. A modification value in the feature file fails. An optional field fails.
-8. `python scripts/publish_sprint_content.py --command create-test-data`. This copies `Sprints` and `Business_Sub_Process` to the content repo and pushes branch `main`. A non-zero exit is non-blocking. Keep the markdown. Record `content_repo_push_failed` with `blocking: false`.
-9. Audit `artifacts/audit/<YYYY-MM-DD>-orchestrator-agent-create-test-data.md`. harness-updater updates the harness when the gate exits 0. Orchestrator does not write `docs/harness/**`.
+7. test-data-md-writer runs `python scripts/write_test_data_md.py --json artifacts/intake/test_data/<input-stem>/<date>-test-data.json --feature-dir <feature_dir>`. The script writes the feature file and each case file from that JSON. Do not hand-author the markdown.
+8. `python scripts/validate_test_data_md.py --json artifacts/intake/test_data/<input-stem>/<date>-test-data.json --feature-dir <feature_dir>`. Exit 2 fails the run. A case file that repeats a prerequisite create field fails. Two feature rows with the same share key fail. A modification value in the feature file fails. An optional field fails.
+9. Ask **Should I push Sprints and Business_Sub_Process to the test-suite repo?** Only **Yes** runs `python scripts/publish_sprint_content.py push --command create-test-data`. Silence is not yes. **No** leaves the new files unpushed in the clone. A failed push is non-blocking. Keep the markdown. Record `content_repo_push_failed` with `blocking: false`.
+10. Audit `artifacts/audit/<YYYY-MM-DD>-orchestrator-agent-create-test-data.md`. harness-updater updates the harness when the gate exits 0. Orchestrator does not write `docs/harness/**`.
 
 ## Definition of Done
 

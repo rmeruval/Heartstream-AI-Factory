@@ -1,0 +1,1421 @@
+area: general-ledger-settlements-legal-entity
+recipes:
+  - id: OOB-GL-SETTLE-801
+    title: Settle ledger transactions
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Ledger settlement page is open.
+    triggers:
+      - '(?i)^\s*settle (the |a )?ledger transactions\b'
+      - '(?i)^\s*settle (the |a )?ledger for (a |the )?main account\b'
+    required_fields:
+      - Main account
+    steps:
+      - action: Select a date range or a date interval code.
+        expected: The date range at the top of the page should be set.
+        fixed: true
+      - action: Select the main account.
+        expected: The main account should be selected.
+        fixed: true
+      - action: Select the posting layer.
+        expected: The posting layer should be selected.
+        fixed: true
+      - action: Select Display transactions.
+        expected: The transactions that match the filters should be shown.
+        fixed: true
+      - action: Select lines for settlement.
+        expected: The Selected amount field should change to reflect the total on the selected lines.
+        fixed: true
+      - action: Select Mark selected.
+        expected: A check mark should appear in the Marked column and the Marked amount field should change.
+        fixed: true
+      - action: Select Settle marked transactions.
+        expected: The settlement date should be ready to enter.
+        fixed: true
+      - action: Enter Settlement date using Test Data.
+        expected: The status of the marked transactions should be updated to Settled.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/awareness-between-ledger-settlement-year-end-close
+        title: Awareness between ledger settlement and year-end close
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says the main account field is required. The lookup shows only the main accounts selected for the company's chart of accounts."
+      - "Learn says the date range cannot cross fiscal years. If it does, no transactions appear when you select Display transactions."
+      - "Learn says you cannot settle transactions that are in different posting layers."
+      - "To show the main account and dimensions in separate columns, select a financial dimension set. If you change a filter or the dimension set, select Display transactions again."
+      - "Learn says to select Settle marked transactions when the Marked amount is 0. Partial settlement is not permitted."
+      - "Learn says the settlement date must be on or after the latest date of the marked transactions. It does not say whether that date is a dialog."
+      - "Learn says all transactions marked for the active legal entity and the selected main account are settled, even when a filter hides them."
+      - "If the date range is in a closed fiscal year, Mark selected, Settle marked transactions, and Reverse marked transactions are unavailable."
+      - "Learn says the Ledger settlement page can be exported to Excel and does not print the export control."
+
+  - id: OOB-GL-SETTLE-REVERSE-802
+    title: Reverse a ledger settlement
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Ledger settlement page is open and Display transactions has been selected.
+    triggers:
+      - '(?i)^\s*reverse (a |the )?ledger settlement\b'
+      - '(?i)^\s*unsettle (the |a )?settled ledger transactions\b'
+    required_fields: []
+    steps:
+      - action: In the Status filter, select Settled.
+        expected: Settled transactions should be shown.
+        fixed: true
+      - action: Select lines for reversal.
+        expected: The lines for reversal should be selected.
+        fixed: true
+      - action: Select Reverse marked transactions.
+        expected: The status of all transactions that have the same settlement ID should be updated to Not settled.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/awareness-between-ledger-settlement-year-end-close
+        title: Awareness between ledger settlement and year-end close
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says all transactions that have the same settlement ID are reversed, even if they are not marked."
+      - "Learn says that in a closed fiscal year the Reverse marked transactions button is unavailable, and you can unmark transactions only."
+      - "Learn names the Marked filter and does not give a separate click sequence for it."
+
+  - id: OOB-GL-KEEP-DETAIL-803
+    title: Set keep detail during year-end close
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Ledger settlements page is open.
+    triggers:
+      - '(?i)^\s*keep (the )?ledger settlement detail during year-end close\b'
+      - '(?i)^\s*enable keep detail during year-end close\b'
+    required_fields: []
+    steps:
+      - action: Select Ledger settlement accounts.
+        expected: The Main account type and Keep detail during year-end close columns should be shown.
+        fixed: true
+      - action: Set Keep detail during year-end close to Yes.
+        expected: Keep detail during year-end close should be set for the selected main account.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/awareness-between-ledger-settlement-year-end-close
+        title: Awareness between ledger settlement and year-end close
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says the default is No. You can set the option to Yes only when Main account type is Balance sheet, Asset, or Liability."
+      - "Learn does not print whether the option is a checkbox or a list."
+      - "Learn also opens these columns from General ledger parameters, on the Ledger settlements tab, by selecting Ledger settlement accounts."
+      - "When the option is No, opening balances are posted in summary. When it is Yes, opening balances are created in detail for each unsettled ledger transaction."
+
+  - id: OOB-GL-SETTLE-SORT-804
+    title: Sort ledger settlement amounts by absolute amount
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Ledger settlement page is open.
+    triggers:
+      - '(?i)^\s*sort ledger settlement amounts by absolute amount\b'
+      - '(?i)^\s*sort (the |a )?ledger settlements by absolute amount\b'
+    required_fields: []
+    steps:
+      - action: Select Sort by absolute amount.
+        expected: The amounts should be sorted by absolute value.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/awareness-between-ledger-settlement-year-end-close
+        title: Awareness between ledger settlement and year-end close
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says this sorting groups debits and credits that have the same amount."
+
+  - id: OOB-GL-CROSS-YEAR-IDENTIFY-805
+    title: Identify cross-year ledger settlements before year-end close
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Ledger settlement page is open.
+    triggers:
+      - '(?i)^\s*identify (the |a )?cross-year ledger settlements before year-end close\b'
+      - '(?i)^\s*find ledger transactions settled across fiscal years before year-end close\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The fiscal year date range should be set.
+        fixed: false
+        fields_from: story
+      - action: In the Status field, select Settled.
+        expected: Settled transactions should be shown.
+        fixed: true
+      - action: Filter on one ledger account at a time.
+        expected: That ledger account should be shown.
+        fixed: true
+      - action: Select and hold (or right-click) in the Status column.
+        expected: A column menu should be shown.
+        fixed: true
+      - action: Select to group by this column.
+        expected: The Status column should be grouped.
+        fixed: true
+      - action: Select and hold (or right-click) in the Amount in transaction currency column.
+        expected: A column menu should be shown.
+        fixed: true
+      - action: Select to total this column.
+        expected: A total should be shown for the column.
+        fixed: true
+      - action: Filter on the Settlement date value.
+        expected: The Settlement date filter should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/ledger-settle-yec
+        title: Awareness between ledger settlement parameter before the year-end close
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to specify a date range for the fiscal year. Its example enters a calendar-year from date and through date. Learn does not print the date field labels."
+      - "Learn does not print the menu label. It says select to group by this column, and select to total this column."
+      - "A later step on this page says Amount in the transaction currency."
+      - "Learn says to repeat the filters for each ledger account. Accounts no longer set up for ledger settlement might have to be added back for this check."
+      - "If Enable advanced awareness options is enabled, Learn says you receive a warning that transactions cannot be settled or unsettled for a closed fiscal year. Learn says that warning is not relevant because this step does not settle or unsettle."
+      - "Learn says the total is 0 when transactions were settled only in that fiscal year, and is not 0 when they were settled across fiscal years."
+      - "Learn says to enable or disable Enable advanced awareness options on General ledger parameters and does not print that control on this page."
+
+  - id: OOB-GL-CROSS-YEAR-UNSETTLE-806
+    title: Unsettle cross-year ledger transactions before year-end close
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Ledger settlement page is open.
+      - Enable advanced awareness options is disabled.
+    triggers:
+      - '(?i)^\s*unsettle (the |a )?cross-year ledger transactions before year-end close\b'
+      - '(?i)^\s*reverse (the |a )?cross-year ledger settlement before year-end close\b'
+    required_fields: []
+    steps:
+      - action: Filter on the transaction dates.
+        expected: The transaction date filter should be shown.
+        fixed: true
+      - action: Filter on the Settlement date value.
+        expected: The Settlement date filter should be shown.
+        fixed: true
+      - action: Select the ledger transactions.
+        expected: The ledger transactions should be selected.
+        fixed: true
+      - action: Select Mark selected.
+        expected: The selected ledger transactions should be marked.
+        fixed: true
+      - action: Select Reverse marked transactions.
+        expected: The marked transactions should be unsettled.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/ledger-settle-yec
+        title: Awareness between ledger settlement parameter before the year-end close
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to filter on the transaction dates and add a Settlement date filter before reversing. It does not print those date field labels."
+      - "Learn says marking either the debit or the credit reverses everything with the same Settlement ID, even if the Marked amount is not 0."
+      - "Learn says filtering to the detailed transactions might require sending the data to Microsoft Excel."
+      - "Learn says to go to the general journal and post an adjusting entry, and does not print that journal's controls on this page."
+      - "Learn says you might have to temporarily turn off the Do not allow manual entry parameter on the Main account page."
+      - "Learn says to return to the Ledger settlement page and limit the date range to resettle, and does not repeat the settle controls on this page."
+
+  - id: OOB-GL-CROSS-YEAR-IDENTIFY-807
+    title: Identify cross-year ledger settlements after year-end close
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Ledger settlement page is open.
+    triggers:
+      - '(?i)^\s*identify cross-year ledger settlements after year-end close\b'
+      - '(?i)^\s*find ledger settlements that cross a closed fiscal year\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The fiscal year date range should be set.
+        fixed: false
+        fields_from: story
+      - action: In the Status field, select Settled.
+        expected: Settled transactions should be shown.
+        fixed: true
+      - action: Filter on one ledger account at a time.
+        expected: That ledger account should be shown.
+        fixed: true
+      - action: Select and hold (or right-click) in the Status column.
+        expected: A column menu should be shown.
+        fixed: true
+      - action: Select to group by this column.
+        expected: The Status column should be grouped.
+        fixed: true
+      - action: Select and hold (or right-click) in the Amount in transaction currency column.
+        expected: A column menu should be shown.
+        fixed: true
+      - action: Select to total this column.
+        expected: A total should be shown for the column.
+        fixed: true
+      - action: Filter on the Settlement date value.
+        expected: The Settlement date filter should be applied.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/ledger-settle-yec-after
+        title: Enable advanced awareness options parameter after year-end close
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to specify a date range for the fiscal year and does not print the date field labels."
+      - "Learn does not print the menu label. It says select to group by this column, and select to total this column."
+      - "Learn says the total is 0 when transactions were settled only in that fiscal year, and is not 0 when they were settled across fiscal years."
+      - "Learn says transactions settled against an already closed fiscal year can remain settled."
+      - "Learn says to enable or disable Enable advanced awareness options and does not print that control on this page. It says not to enable the parameter if the year-end close for that year will be run again."
+
+  - id: OOB-GL-CROSS-YEAR-UNSETTLE-808
+    title: Unsettle cross-year ledger transactions after year-end close
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Ledger settlement page is open.
+      - Enable advanced awareness options is disabled.
+    triggers:
+      - '(?i)^\s*unsettle cross-year ledger transactions after year-end close\b'
+      - '(?i)^\s*reverse (the |a )?ledger settlement after year-end close\b'
+    required_fields: []
+    steps:
+      - action: Filter on the transaction dates.
+        expected: The transaction date filter should be applied.
+        fixed: true
+      - action: Select the ledger transactions.
+        expected: The ledger transactions should be selected.
+        fixed: true
+      - action: Select Mark selected.
+        expected: The selected ledger transactions should be marked.
+        fixed: true
+      - action: Select Reverse marked transactions.
+        expected: The marked transactions should be unsettled.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/ledger-settle-yec-after
+        title: Enable advanced awareness options parameter after year-end close
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to filter on the transaction dates for the open fiscal year and does not print the date field label."
+      - "Learn says marking either the debit or the credit reverses everything with the same Settlement ID, even if the Marked amount is not 0."
+      - "Learn says you might have to send the data to Microsoft Excel to find the detailed transactions."
+      - "Learn says to go to the general journal and post an adjusting entry, and does not print that journal's controls on this page."
+      - "Learn says you might have to temporarily turn off the Do not allow manual entry parameter on the Main account page."
+      - "Learn says to return to the Ledger settlement page, limit the date range, and settle the unsettled transactions. It does not repeat the settle controls on this page."
+
+  - id: OOB-GL-REPORTING-COLUMN-809
+    title: Show the amount in reporting currency column
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Ledger settlements page is open.
+    triggers:
+      - '(?i)^\s*show (the )?amount in reporting currency column\b'
+      - '(?i)^\s*insert (the |a )?reporting currency column\b'
+    required_fields: []
+    steps:
+      - action: Select and hold (or right-click) in the grid.
+        expected: A grid menu should be shown.
+        fixed: true
+      - action: Select Insert columns.
+        expected: The insert columns choices should be shown.
+        fixed: true
+      - action: Add the Amount in reporting currency column.
+        expected: The Amount in reporting currency column should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/reporting-currency-yec
+        title: Reporting currency out of balance when the year-end close is run
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to add the Amount in reporting currency column so the transaction currency, accounting currency, and reporting currency amounts are shown. It does not print the add control label."
+
+  - id: OOB-GL-REPORTING-TOTAL-810
+    title: Total the amount in reporting currency
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Ledger settlements page is open.
+    triggers:
+      - '(?i)^\s*total (the )?amount in reporting currency\b'
+      - '(?i)^\s*total (the |a )?reporting currency settlement amount\b'
+    required_fields: []
+    steps:
+      - action: Filter to the date range.
+        expected: The date range filter should be applied.
+        fixed: true
+      - action: Filter on the main account.
+        expected: The main account filter should be applied.
+        fixed: true
+      - action: Filter on the status so that only Settled transactions are shown.
+        expected: Only Settled transactions should be shown.
+        fixed: true
+      - action: Add a total on the Amount in reporting currency column.
+        expected: The total for Amount in reporting currency should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/reporting-currency-yec
+        title: Reporting currency out of balance when the year-end close is run
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says this total is the amount the gain or loss will be posted for. It does not print the total control in this step."
+      - "Elsewhere on the page Learn says to select and hold or right-click in the Amount column, and then select Total this column."
+      - "Learn says you can do additional filtering on the settlement ID, financial dimensions, and so on."
+      - "Learn says ledger settlement validates the accounting currency only, and does not automatically post a reporting currency gain or loss."
+
+  - id: OOB-GL-REPORTING-ADJUST-811
+    title: Enter a reporting currency adjustment
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Reporting currency adjustment journal is open.
+    triggers:
+      - '(?i)^\s*enter (a |the )?reporting currency adjustment\b'
+      - '(?i)^\s*post (a |the )?reporting currency gain or loss\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/reporting-currency-yec
+        title: Reporting currency out of balance when the year-end close is run
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to go to General ledger > Journal entries > Reporting currency adjustment journals, then enter the transaction for the gain or loss. It does not name the fields."
+      - "Learn says this journal posts an adjustment only in the reporting currency. The transaction currency and accounting currency amounts that are posted are always 0."
+      - "Learn says if this journal is not used before, you might have to create a journal name with a journal type of Reporting currency adjustment at General ledger > Journal setup > Journal names."
+      - "Learn says if the main account does not allow manual entry, you might have to temporarily turn off the Do not allow manual entry parameter on the Main account page."
+      - "Learn says to return to the Ledger settlements page and include the gain or loss in a ledger settlement. It does not print the unsettle or settle controls for that return."
+
+  - id: OOB-GL-CROSS-YEAR-REVIEW-812
+    title: Review cross-year settlement before year-end close
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Ledger settlements page is open.
+    triggers:
+      - '(?i)^\s*review (the |a )?cross-year settlement before year-end close\b'
+      - '(?i)^\s*export (the |a )?cross-year settlement inquiry\b'
+    required_fields: []
+    steps:
+      - action: Select Review cross-year settlement.
+        expected: The inquiry page should open.
+        fixed: true
+      - action: Select the fiscal year.
+        expected: The fiscal year should be selected.
+        fixed: true
+      - action: Select a value in the Financial dimension set field.
+        expected: The Financial dimension set value should be selected.
+        fixed: true
+      - action: Select Show transactions.
+        expected: Transactions from other fiscal years that are settled against the selected fiscal year should be shown.
+        fixed: true
+      - action: Select and hold (or right-click) in the grid.
+        expected: A grid menu should be shown.
+        fixed: true
+      - action: Select Export all rows.
+        expected: The rows should be exported.
+        fixed: true
+      - action: Change the fiscal year.
+        expected: The inquiry should use the other fiscal year.
+        fixed: true
+      - action: Filter on the Transaction date column.
+        expected: The Transaction date filter should be applied.
+        fixed: true
+      - action: Select and hold (or right-click) in the grid.
+        expected: A grid menu should be shown.
+        fixed: true
+      - action: Select Export all rows.
+        expected: The filtered rows should be exported.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/ledger-settlement-yec-inquiry-before
+        title: Enable advanced awareness options parameter before year-end close using the inquiry page
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says this inquiry is available as of Microsoft Dynamics 365 Finance release 10.0.29. It says not to enable Enable advanced awareness options before these steps."
+      - "Learn says the main account is always shown, even if the selected dimension set does not contain a main account."
+      - "Learn says to repeat the fiscal year change, the Transaction date filter, and Export all rows for each other fiscal year, and to keep the Excel detail."
+      - "Learn says there is no way to reverse the unsettlement if you unsettle before the details are exported."
+
+  - id: OOB-GL-INQUIRY-UNSETTLE-813
+    title: Unsettle marked records before year-end close
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The cross-year settlement inquiry page is open.
+      - The transaction rows have been exported.
+    triggers:
+      - '(?i)^\s*unsettle marked records before year-end close\b'
+      - '(?i)^\s*unsettle (the |a )?cross-year inquiry transactions\b'
+    required_fields: []
+    steps:
+      - action: Change the fiscal year to the year being closed.
+        expected: The inquiry should show the fiscal year being closed.
+        fixed: true
+      - action: Select all the records in the grid.
+        expected: All records in the grid should be selected.
+        fixed: true
+      - action: Select Unsettle marked records.
+        expected: Two warning messages should be shown and the selected transactions should be unsettled.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/ledger-settlement-yec-inquiry-before
+        title: Enable advanced awareness options parameter before year-end close using the inquiry page
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says the two warning messages are shown so the transaction details are exported to Excel before the transactions are unsettled."
+      - "Learn says to go to the general journal and post an adjusting entry, and does not print that journal's controls on this page."
+      - "Learn says you might have to temporarily turn off the Do not allow manual entry parameter on the Main account page."
+      - "Learn says to return to the Ledger settlements page, specify a date range, filter on the main account, and resettle from the Excel detail. It does not repeat the settle controls."
+
+  - id: OOB-GL-CROSS-YEAR-REVIEW-814
+    title: Review cross-year settlement after year-end close
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Ledger settlements page is open.
+    triggers:
+      - '(?i)^\s*review (the |a )?cross-year settlement after year-end close\b'
+      - '(?i)^\s*export cross-year settlements after year-end close\b'
+    required_fields: []
+    steps:
+      - action: Select Review cross-year settlement.
+        expected: The inquiry page should open.
+        fixed: true
+      - action: Select the fiscal year.
+        expected: The fiscal year should be selected.
+        fixed: true
+      - action: Select a value in the Financial dimension set field.
+        expected: The Financial dimension set value should be selected.
+        fixed: true
+      - action: Select Show transactions.
+        expected: Transactions from other fiscal years that are settled against the selected fiscal year should be shown.
+        fixed: true
+      - action: Select and hold (or right-click) in the grid.
+        expected: A grid menu should be shown.
+        fixed: true
+      - action: Select Export all rows.
+        expected: The rows should be exported.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/ledger-settlement-yec-inquiry-after
+        title: Enable advanced awareness options parameter after year-end close using the inquiry page
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says this inquiry is available as of Microsoft Dynamics 365 Finance release 10.0.29."
+      - "Learn says the main account is always shown, even if the selected dimension set does not contain a main account."
+      - "Learn says transactions settled only against an already closed fiscal year can remain settled."
+      - "Learn says to keep the exported rows because there is no way to reverse the unsettlement if you unsettle first."
+
+  - id: OOB-GL-INQUIRY-UNSETTLE-815
+    title: Unsettle marked records after year-end close
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The cross-year settlement inquiry page is open.
+      - The transaction rows have been exported.
+    triggers:
+      - '(?i)^\s*unsettle marked records after year-end close\b'
+      - '(?i)^\s*unsettle inquiry transactions after year-end close\b'
+    required_fields: []
+    steps:
+      - action: Select all the records in the grid.
+        expected: All records in the grid should be selected.
+        fixed: true
+      - action: Select Unsettle marked records.
+        expected: Two warning messages should be shown and the selected transactions should be unsettled.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/ledger-settlement-yec-inquiry-after
+        title: Enable advanced awareness options parameter after year-end close using the inquiry page
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says the two warning messages are shown so the transaction details are exported to Excel before the transactions are unsettled."
+      - "Learn says to go to the general journal and post an adjusting entry, and does not print that journal's controls on this page."
+      - "Learn says you might have to temporarily turn off the Do not allow manual entry parameter on the Main account page."
+      - "Learn says to return to the Ledger settlements page, limit the date range, and resettle from the Excel detail. It does not repeat the settle controls."
+
+  - id: OOB-GL-AUTO-SETTLE-816
+    title: Automate ledger settlements
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Process automations page is open.
+    triggers:
+      - '(?i)^\s*automate (the |a )?ledger settlements\b'
+      - '(?i)^\s*create (a |the )?ledger settlement process automation\b'
+    required_fields: []
+    steps:
+      - action: Select the Create new process automation option.
+        expected: The process automation choices should be shown.
+        fixed: true
+      - action: Select Ledger settlements.
+        expected: The ledger settlement automation wizard should open.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted on the General page.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/auto-settle
+        title: Automate ledger settlements
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to open System administration > Setup > Process automations or General ledger > Ledger setup > Process automations. This recipe starts on that page."
+      - "Learn says to enter the name of the ledger settlement occurrence. The name is shown in the Automation rule column on the Ledger settlements page. The remaining General page settings are generic, and Learn does not list those field labels."
+      - "Learn does not print the control that opens the Ledger settlements match criteria page."
+      - "On that page Learn names Date, Allowed date difference, Posting type, Financial dimensions, Available financial dimensions, Financial tags, and Available financial tags. Allowed date difference is available when Date is selected."
+      - "Learn says Main account and Posting layer are required match criteria. It says Financial tags can be selected when the Financial tags feature has been enabled in the Feature management workspace."
+      - "Learn says you can enable Enable process automation for ledger settlement only if Enable advanced awareness options has been enabled."
+      - "As of Finance version 10.0.40, enabling Enable post currency realized gains/losses for ledger settlements allows recognition of realized gains and realized losses in the reporting currency during automatic settlement."
+      - "Learn adds the Maintain ledger settlements automation series settings duty to the Accounting manager and Accounting supervisor roles, and the View ledger settlements automation series settings duty to the Accountant, Accounting manager, and Accounting supervisor roles."
+
+  - id: OOB-GL-AUTO-SETTLE-EDIT-817
+    title: Edit a ledger settlement automation series
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The process automation weekly view is open.
+    triggers:
+      - '(?i)^\s*edit (a |the )?ledger settlement automation series\b'
+      - '(?i)^\s*change (the |a )?ledger settlement automation series\b'
+    required_fields: []
+    steps:
+      - action: Select View/Edit – Series.
+        expected: A prompt should ask whether the change applies to all existing occurrences or only to new occurrences.
+        fixed: true
+      - action: Select whether the change applies to all existing occurrences or only to new occurrences.
+        expected: The series should be open for the selected occurrences.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/auto-settle
+        title: Automate ledger settlements
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn prints View/Edit – Series and does not print the prompt button labels."
+      - "Learn says historical occurrences that already have a status of Completed, or that ended in an Error status, will not be changed."
+      - "Learn says you can change a single occurrence from the Process automation page or the weekly view, and does not print that control label. The page that opens shows the schedule details and match criteria."
+
+  - id: OOB-GL-AUTO-SETTLE-DISABLE-818
+    title: Disable a ledger settlement automation
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The process automation weekly view is open.
+    triggers:
+      - '(?i)^\s*disable (a |the )?ledger settlement automation\b'
+      - '(?i)^\s*suspend (a |the )?ledger settlement automation occurrence\b'
+    required_fields: []
+    steps:
+      - action: Select the occurrence in the process automation weekly view.
+        expected: The occurrence should be selected.
+        fixed: true
+      - action: Select Disable.
+        expected: Processing for that occurrence should be suspended.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/auto-settle
+        title: Automate ledger settlements
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says you can disable a series on the Process automation page and does not print a separate series button label."
+
+  - id: OOB-GL-SETTLEMENT-BALANCE-819
+    title: Set the settlement typical balance
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The General ledger parameters page is open on the Ledger settlements tab.
+    triggers:
+      - '(?i)^\s*set (the |a )?settlement typical balance\b'
+      - '(?i)^\s*choose (the |a )?settlement typical balance\b'
+    required_fields: []
+    steps:
+      - action: Select Debit or Credit in the Settlement typical balance field.
+        expected: The Settlement typical balance value should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/auto-settle
+        title: Automate ledger settlements
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to go to General ledger > Setup > General ledger parameters and select the Ledger settlements tab."
+      - "Learn says if Debit is selected, the automated ledger settlement process starts on the debit side and searches for corresponding credits. If Credit is selected, it starts on the credit side and searches for the corresponding debits. This option should reflect the main account's typical balance."
+
+  - id: OOB-GL-AUTO-SETTLE-RESULTS-820
+    title: View ledger settlement automation results
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The process automation weekly view is open on an occurrence whose status is Error.
+    triggers:
+      - '(?i)^\s*view (the |a )?ledger settlement automation results\b'
+      - '(?i)^\s*view (the |a )?ledger settlement automation errors\b'
+    required_fields: []
+    steps:
+      - action: Select View results.
+        expected: The errors for that occurrence should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/auto-settle
+        title: Automate ledger settlements
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says the View results button is for an occurrence whose status is Error."
+      - "Learn lists the statuses Scheduled, Executing, Error, and Completed. Completed results are viewed on the Ledger settlements page. Learn does not print those clicks."
+      - "The Automation rule field shows the name of the automated task that settled the transaction. Unsuccessful attempts do not update Automation rule. The Date settled field shows the date the automation ran."
+      - "Learn says that while a main account is being processed you cannot display it on the Ledger settlements page."
+      - "Learn says you can reverse a settlement made by the automation, and that the Automation rule value is then removed. It does not print the reverse clicks on this page."
+
+  - id: OOB-GL-REVALUE-ACCOUNT-821
+    title: Mark a main account for foreign currency revaluation
+    entity: currency
+    app: Finance and Operations
+    preconditions:
+      - The Main account page is open.
+    triggers:
+      - '(?i)^\s*mark (a |the )?main account for foreign currency revaluation\b'
+      - '(?i)^\s*enable foreign currency revaluation on (a |the )?main account\b'
+    required_fields: []
+    steps:
+      - action: Select Foreign currency revaluation.
+        expected: Foreign currency revaluation should be selected for the main account.
+        fixed: true
+      - action: Enter Exchange rate type using Test Data.
+        expected: The Exchange rate type value should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/foreign-currency-revaluation-general-ledger
+        title: Foreign currency revaluation for General ledger
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says if you do not want to revalue the main account, clear Foreign currency revaluation."
+      - "Learn says Financial reporting exchange rate type is a separate field and the two fields are not kept in sync."
+
+  - id: OOB-GL-REVALUE-LEDGER-822
+    title: Set ledger currency revaluation accounts
+    entity: currency
+    app: Finance and Operations
+    preconditions:
+      - The Ledger page is open.
+    triggers:
+      - '(?i)^\s*set (the |a )?ledger currency revaluation accounts\b'
+      - '(?i)^\s*set unrealized gain and loss accounts for foreign currency revaluation\b'
+    required_fields: []
+    steps:
+      - action: Enter Exchange rate type, realized gain, realized loss, unrealized gain, and unrealized loss accounts using Test Data.
+        expected: The entered values should be accepted on the Ledger page.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/foreign-currency-revaluation-general-ledger
+        title: Foreign currency revaluation for General ledger
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to specify these accounts and does not print the field captions or the FastTab."
+      - "Learn says to use the Ledger exchange rate type when the main account does not define one."
+      - "Learn says to use realized gain and realized loss accounts when settling Accounts receivable and Accounts payable transactions, and unrealized gain and unrealized loss accounts for open transactions and general ledger main accounts."
+
+  - id: OOB-GL-REVALUE-ACCOUNTS-823
+    title: Select currency revaluation accounts
+    entity: currency
+    app: Finance and Operations
+    preconditions:
+      - The Currency revaluation accounts page is open.
+    triggers:
+      - '(?i)^\s*choose currency revaluation accounts for (a |the )?currency\b'
+      - '(?i)^\s*set currency revaluation accounts by company\b'
+    required_fields: []
+    steps:
+      - action: Select different currency revaluation accounts for each currency and company.
+        expected: The currency revaluation accounts should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/foreign-currency-revaluation-general-ledger
+        title: Foreign currency revaluation for General ledger
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says if you do not define accounts, the system uses the accounts from the Ledger page."
+
+  - id: OOB-GL-REVALUE-RUN-824
+    title: Run foreign currency revaluation
+    entity: currency
+    app: Finance and Operations
+    preconditions:
+      - The Foreign currency revaluation page is open.
+    triggers:
+      - '(?i)^\s*run (a |the )?foreign currency revaluation\b'
+      - '(?i)^\s*revalue (the )?general ledger\b'
+      - '(?i)^\s*foreign currency revaluation for general ledger\b'
+    required_fields: []
+    steps:
+      - action: Select Foreign currency revaluation.
+        expected: The foreign currency revaluation criteria should be displayed.
+        fixed: true
+      - action: Enter From date, To date, and Date of rate using Test Data.
+        expected: The From date, To date, and Date of rate values should be accepted.
+        fixed: true
+      - action: Select All, Balance sheet, or Profit and loss.
+        expected: The selected main account option should be shown.
+        fixed: true
+      - action: Select the legal entities.
+        expected: The selected legal entities should be shown.
+        fixed: true
+      - action: Select the foreign currencies.
+        expected: The selected foreign currencies should be shown.
+        fixed: true
+      - action: Set Preview before posting to Yes.
+        expected: Preview before posting should be set to Yes.
+        fixed: true
+      - action: Click Post.
+        expected: A history record of the revaluation should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/foreign-currency-revaluation-general-ledger
+        title: Foreign currency revaluation for General ledger
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn does not name a dialog after you select Foreign currency revaluation, and does not print a control to run the revaluation when Preview before posting is not Yes."
+      - "Set Preview before posting to Yes to review the result of the General ledger revaluation. The preview in General ledger is different from the simulation in the AR and AP foreign currency revaluation. The simulation in AR and AP is a report, but general ledger has a preview that can be posted, without having to run the revaluation process again."
+      - "You can't use batch processing if you want to preview the results of the revaluation. The results of the preview can be exported to Microsoft Excel to retain the history of how the amounts were calculated."
+      - "From the preview, the user has the option to post the results of all legal entities by clicking Post. If there's an issue with the results for a legal entity, the user has the option to post a subset of the legal entities using Select legal entities to post."
+      - "Learn prints the main account choices All, Balance sheet, and Profit and loss, and does not print that field label. Only main accounts marked for revaluation are revalued."
+      - "If you want to further restrict the range of main accounts, use the Records to include tab to define a range of main accounts, or individual main accounts."
+      - "When you revalue balance sheet accounts, the From date is ignored. The lookup displays the legal entities to which you have access. The accounting currency is included in the list, but nothing is revalued if the accounting currency is selected."
+      - "If you would like to exclude adjustments that were posted using the Reporting currency adjustments journal from the revaluation process, set Exclude reporting currency adjustments to Yes. By default, reporting currency adjustments are included in the revaluation."
+
+  - id: OOB-GL-REVALUE-REVERSE-825
+    title: Reverse a foreign currency revaluation
+    entity: currency
+    app: Finance and Operations
+    preconditions:
+      - The Foreign currency revaluation page is open.
+    triggers:
+      - '(?i)^\s*reverse (a |the )?foreign currency revaluation\b'
+      - '(?i)^\s*reverse (the |a )?general ledger revaluation\b'
+    required_fields: []
+    steps:
+      - action: Select Reverse transaction.
+        expected: A new foreign currency revaluation historical record should be created.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/foreign-currency-revaluation-general-ledger
+        title: Foreign currency revaluation for General ledger
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says you can reverse the results of the revaluation out of date order, but you might need to also reverse a more current revaluation to ensure the correct balances for each revalued main account."
+
+  - id: OOB-GL-SNAPSHOT-ADD-826
+    title: Add a trial balance snapshot
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The Trial balance list page is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?trial balance snapshot\b'
+      - '(?i)^\s*create (a |the )?trial balance snapshot\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Trial balance snapshots.
+        expected: The Trial balance snapshots page should open.
+        fixed: true
+      - action: On the Action Pane, select Add trial balance snapshot.
+        expected: The Add trial balance snapshot dialog box should open.
+        fixed: true
+      - action: In the Ledger field, select the ledger.
+        expected: The Ledger field should show the selected ledger.
+        fixed: true
+      - action: In the Financial dimension set field, select the financial dimension set.
+        expected: The Financial dimension set field should show the selected value.
+        fixed: true
+      - action: In the Posting layer field, select the posting layer.
+        expected: The Posting layer field should show the selected posting layer.
+        fixed: true
+      - action: In the Fiscal years to process field, select a value.
+        expected: The Fiscal years to process field should show the selected value.
+        fixed: true
+      - action: Select OK.
+        expected: The snapshot entry should be created.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/general-ledger-account-balances
+        title: General ledger account balances
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says the Ledger field is the ledger, or legal entity, for the snapshot."
+      - "Learn prints these Fiscal years to process values: Selected fiscal year, Current fiscal year, Current and previous fiscal year, and Current and two previous fiscal years. If you select Selected fiscal year, the fiscal year is available for selection."
+      - "Learn does not say these fields are required."
+
+  - id: OOB-GL-SNAPSHOT-RUN-827
+    title: Run a trial balance snapshot once
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The Trial balance snapshots page is open.
+    triggers:
+      - '(?i)^\s*run (a |the )?trial balance snapshot once\b'
+      - '(?i)^\s*process (a |the )?trial balance snapshot once\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Run snapshot once.
+        expected: A Process trial balance data for a given fiscal year by period batch job should be created in the batch queue.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/general-ledger-account-balances
+        title: General ledger account balances
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn names the batch job Process trial balance data for a given fiscal year by period and does not print a dialog."
+
+  - id: OOB-GL-SNAPSHOT-EXCEL-828
+    title: Open a trial balance snapshot in Excel
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The Trial balance snapshots page is open.
+    triggers:
+      - '(?i)^\s*open (a |the )?trial balance snapshot in excel\b'
+      - '(?i)^\s*download (a |the )?trial balance snapshot\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Open in Excel.
+        expected: The snapshot contents should open in Excel.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/general-ledger-account-balances
+        title: General ledger account balances
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says the LedgerTrialBalanceFiscalYearSnapshotDataEntity OData entity is used."
+      - "Learn says to select Show external tracking ID to show the external tracking ID. That ID stays the same every time it is generated."
+      - "Snapshots that process automation created have a check mark in the Process automation column."
+
+  - id: OOB-GL-SNAPSHOT-SCHEDULE-829
+    title: Schedule a trial balance snapshot
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The Process automations page is open.
+    triggers:
+      - '(?i)^\s*schedule (a |the )?trial balance snapshot\b'
+      - '(?i)^\s*automate (the |a )?trial balance snapshot update\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Create new process automation.
+        expected: The process automation choices should be shown.
+        fixed: true
+      - action: In the Schedule type field, select Trial balance snapshots update.
+        expected: Trial balance snapshots update should be selected.
+        fixed: true
+      - action: Select the company.
+        expected: The company should be selected.
+        fixed: true
+      - action: Select Create series.
+        expected: The series page should open.
+        fixed: true
+      - action: Enter Name and Schedule time using Test Data.
+        expected: The Name and Schedule time values should be accepted.
+        fixed: true
+      - action: Select Next.
+        expected: The snapshot criteria should be shown.
+        fixed: true
+      - action: In the Financial dimension set field, select the financial dimension set.
+        expected: The Financial dimension set field should show the selected value.
+        fixed: true
+      - action: In the Posting layer field, select the posting layer.
+        expected: The Posting layer field should show the selected posting layer.
+        fixed: true
+      - action: In the Fiscal years to process field, select a value.
+        expected: The Fiscal years to process field should show the selected value.
+        fixed: true
+      - action: Select Finish.
+        expected: The scheduled process automation should be created.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/general-ledger-account-balances
+        title: General ledger account balances
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to go to System administration > Setup > Process automations. It says to select the company, or ledger, and then select Create series."
+      - "Learn says to enter a name and a schedule time, then update any other process automation settings. It does not print those other field labels."
+      - "Learn says the Financial dimension set, Posting layer, and Fiscal years to process fields are the same as on the Trial balance snapshot page."
+      - "Learn says this procedure creates a scheduled process automation that runs daily, weekly, or monthly."
+      - "After the process is completed, the View results button does not show the results of the trial balance snapshot. Learn says to view the results by selecting Open in Excel."
+
+  - id: OOB-GL-BALANCE-UPDATE-830
+    title: Update dimension set balances
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The Trial balance page is open.
+    triggers:
+      - '(?i)^\s*update (the |a )?dimension set balances\b'
+      - '(?i)^\s*update (the |a )?trial balance dimension set balances\b'
+    required_fields: []
+    steps:
+      - action: On the Trial balance page, select Update balances.
+        expected: A new batch task should be created to update the dimension set balances.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/general-ledger-account-balances
+        title: General ledger account balances
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Starting in Dynamics 365 Finance version 10.0.47, the Update balances action was added to the Trial balance page. This button is only visible if the Performance enhancement for general ledger dimension set balance calculation feature is enabled in Feature management, and when the balance initialization is fully completed after the feature is enabled."
+      - "Learn says if a batch job is already in progress the Update button is not available and displays a message: A balance update batch is currently running. Please wait for it to complete. The start date and time of the batch is also displayed."
+
+  - id: OOB-GL-JOURNALIZE-PARAM-831
+    title: Set the extended ledger journal
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The General ledger parameters page is open.
+    triggers:
+      - '(?i)^\s*set (the |a )?extended ledger journal\b'
+      - '(?i)^\s*configure (the |a )?journalizing parameters\b'
+    required_fields: []
+    steps:
+      - action: In the Extended ledger journal field, select a value.
+        expected: The Extended ledger journal field should show the selected value.
+        fixed: true
+      - action: Select whether the period can be closed if the journalizing process hasn't been run.
+        expected: The selected period-close choice should be shown.
+        fixed: true
+      - action: Close the page.
+        expected: The General ledger parameters page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/journalize-posted-journal-entries
+        title: Journalize posted journal entries
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says if you select Yes, the report output is different. It does not print the other Extended ledger journal values."
+      - "Learn does not print the field label for the second selection. It says if you select Yes, the period cannot be closed until the journalizing process has been completed for that period."
+      - "Learn says to close the page and does not print the close control."
+      - "This procedure uses the USMF demo data company."
+
+  - id: OOB-GL-JOURNALIZE-832
+    title: Journalize posted journal entries
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The Journalizing page is open.
+    triggers:
+      - '(?i)^\s*journalize (the |a )?posted journal entries\b'
+      - '(?i)^\s*run (the |a )?journalizing process\b'
+    required_fields: []
+    steps:
+      - action: Select Filter.
+        expected: The filter page should open.
+        fixed: true
+      - action: Select the row for the filter criteria.
+        expected: The filter criteria row should be selected.
+        fixed: true
+      - action: Enter Criteria using Test Data.
+        expected: The Criteria field should show the entered value.
+        fixed: true
+      - action: Select OK.
+        expected: The filter page should close.
+        fixed: true
+      - action: Select OK.
+        expected: The journalizing process should start.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/journalize-posted-journal-entries
+        title: Journalize posted journal entries
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to enter or select the filter criteria in the Criteria field."
+      - "Learn uses OK twice, first to close the filter page and then to start the journalizing process. It does not print a different label for the second OK."
+      - "Learn says a report will be generated after the process is completed."
+
+  - id: OOB-GL-RECONCILE-ACCEPT-833
+    title: Accept an account reconciliation exception without change
+    entity: bank reconciliation
+    app: Finance and Operations
+    preconditions:
+      - The Open exceptions page is open for an account reconciliation exception.
+    triggers:
+      - '(?i)^\s*accept (an |a |the )?account reconciliation exception without change\b'
+      - '(?i)^\s*clear (an |a |the )?account reconciliation exception without change\b'
+    required_fields: []
+    steps:
+      - action: Select Accept without change.
+        expected: The exception should be accepted and cleared.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/account-reconciliation
+        title: Account reconciliation
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to use Accept without change when the difference is a small amount or a rounding difference."
+      - "Learn lists this action for In Subledger not in ledger, In Ledger not in subledger, and Amount mismatch."
+      - "To open this page, select Mitigate exceptions on the Open exceptions tile, or select the number of exceptions in red for a specific module and legal entity. Learn does not print a label on that number."
+      - "Learn also names Create journal entry, Match exceptions, View exception history, Reverse general ledger voucher, and Create adjusting journal entry. The available actions vary depending on the exception."
+      - "With the release of Dynamics 365 Finance version 10.0.46, when you select Create journal entry, a slider page appears. In that version you can reverse transactions directly from the workspace. Learn says a new parameter on General ledger parameters specifies a journal name as a default."
+      - "If the Microsoft Copilot-powered agent is enabled, it suggests the most likely action to take."
+
+  - id: OOB-GL-RECONCILE-MATCH-834
+    title: Match account reconciliation exceptions
+    entity: bank reconciliation
+    app: Finance and Operations
+    preconditions:
+      - The Open exceptions page is open.
+    triggers:
+      - '(?i)^\s*match (the |a )?account reconciliation exceptions\b'
+      - '(?i)^\s*match (an |a |the )?account reconciliation exception\b'
+    required_fields: []
+    steps:
+      - action: Select Match exceptions.
+        expected: The Match exceptions page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/account-reconciliation
+        title: Account reconciliation
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "In Dynamics 365 Finance version 10.0.46, an improved matching experience is available. The Comment field is automatically populated with a short AI-generated justification for the match recommendation. This comment is also used as the Reason comment when a journal entry is created from the exception."
+      - "Learn does not print the control that confirms the match."
+
+  - id: OOB-GL-RECONCILE-UNDO-835
+    title: Undo an account reconciliation exception
+    entity: bank reconciliation
+    app: Finance and Operations
+    preconditions:
+      - An addressed account reconciliation exception is open.
+    triggers:
+      - '(?i)^\s*undo (an |a |the )?account reconciliation exception\b'
+      - '(?i)^\s*undo (the |a )?last account reconciliation action\b'
+    required_fields: []
+    steps:
+      - action: Select Undo.
+        expected: A prompt for a reason should be shown.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered reason should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The exception should move back to the list of open exceptions.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/account-reconciliation
+        title: Account reconciliation
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says you are prompted for a reason. It does not print the reason field label."
+
+  - id: OOB-GL-RECONCILE-BULK-836
+    title: Mitigate account reconciliation exceptions in bulk
+    entity: bank reconciliation
+    app: Finance and Operations
+    preconditions:
+      - The Mitigate exceptions page is open.
+    triggers:
+      - '(?i)^\s*mitigate account reconciliation exceptions in bulk\b'
+      - '(?i)^\s*submit (a |the )?bulk account reconciliation action\b'
+    required_fields: []
+    steps:
+      - action: Select the Group exceptions checkbox.
+        expected: The list should change to grouped exceptions.
+        fixed: true
+      - action: Select a group.
+        expected: An action card should appear for that group.
+        fixed: true
+      - action: Select Submit.
+        expected: The Confirm submission dialog box should open.
+        fixed: true
+      - action: Select Confirm.
+        expected: A notification should confirm that the exceptions were mitigated.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/account-reconciliation
+        title: Account reconciliation
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "The grouped view uses the suggested actions from the Account Reconciliation Agent, so groups appear only when the agent is enabled and has processed exceptions."
+      - "Learn says the Confirm submission dialog box shows a message that resembles You are about to submit actions to mitigate 40 exceptions. This action can be undone. Select Cancel to go back."
+      - "When a group's action is Create journal entry, the adjusting journals are created and posted as part of the submission. Rows whose action is Match exceptions are not supported in bulk submission."
+      - "Learn names Reset default, Filter on field, and Reset to AI suggestions. A banner indicates that Agent summary is unavailable with custom grouping."
+      - "If one or more rows cannot be processed, a message bar appears. Select Message details to view the specific reason, and select Hide details to collapse the list."
+
+  - id: OOB-GL-RECONCILE-CONFIG-837
+    title: Configure account reconciliation
+    entity: bank reconciliation
+    app: Finance and Operations
+    preconditions:
+      - The Account reconciliation workspace is open.
+    triggers:
+      - '(?i)^\s*configure account reconciliation\b'
+      - '(?i)^\s*set (the |a )?account reconciliation start date\b'
+      - '(?i)^\s*configure (the )?account reconciliation workspace\b'
+    required_fields: []
+    steps:
+      - action: Select the Settings button.
+        expected: The Account reconciliation configuration page should open.
+        fixed: true
+      - action: Set the Reconciliation option for each module.
+        expected: The Reconciliation option should show the selected value for each module.
+        fixed: true
+      - action: Enter Start date using Test Data.
+        expected: The Start date value should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/account-reconciliation
+        title: Account reconciliation
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn calls this the Settings button, gear symbol, in the upper right of the workspace."
+      - "Learn says you can enable or disable the reconciliation processing for each module. It does not print whether Reconciliation is a checkbox or a list. The FAQ says to confirm the Reconciliation option is set to Yes for the modules to include."
+      - "Learn says to use the Start date to set the date for transactions to be evaluated by the process automation."
+      - "Learn says the list of accounts is taken from the existing posting profile setup and the bank and tax account setup, and that you can add and remove accounts. It does not print the add and remove control labels."
+      - "In the background processes for process automations, the Automatic account reconciliation process frequency is every six hours by default. Select Edit and adjust the Execution details. Select View most recent results to review execution times. To force a run, select Edit and adjust the Next execution date to yesterday's date."
+      - "On the Batch jobs page, Learn says the Process automation polling system batch job status should be Waiting, not Withhold."
+
+  - id: OOB-GL-LEGAL-ENTITY-NEW-838
+    title: Create a legal entity
+    entity: legal entity
+    app: Finance and Operations
+    preconditions:
+      - The Legal entities page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?legal entity\b'
+      - '(?i)^\s*create (a |the )?new legal entity\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The new legal entity fields should be shown.
+        fixed: true
+      - action: Enter Name, Company, and Country/region using Test Data.
+        expected: The Name, Company, and Country/region values should be accepted.
+        fixed: true
+      - action: Select OK.
+        expected: The legal entity should open on the General section.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted in the General section.
+        fixed: false
+        fields_from: story
+      - action: Select whether this legal entity is a consolidation company or an elimination company.
+        expected: The consolidation or elimination choice should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/tasks/create-legal-entity
+        title: Create a legal entity
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn starts at Organization administration > Organizations > Legal entities. This recipe starts with the Legal entities page already open."
+      - "Learn says to enter or select a value in the Country/region field."
+      - "In the General section, Learn says to enter a search name if a search name is required. A search name is an alternate name that you can use to search for this legal entity. Learn does not print that field caption as a required field."
+      - "Learn does not print the field label for the consolidation company or elimination company choice."
+      - "Learn continues with Addresses, Contact information, Statutory reporting, Registration numbers, Bank account information, Foreign trade and logistics, Number sequences, Images, Tax registration, and Tax 1099, and then selects Save. Those sections are separate recipes because the procedure is longer than 12 steps."
+      - "The demo data company used to create this procedure is USMF."
+
+  - id: OOB-GL-LEGAL-ENTITY-ADDRESS-839
+    title: Enter legal entity address and registration information
+    entity: legal entity
+    app: Finance and Operations
+    preconditions:
+      - The Legal entities page is open on the legal entity.
+    triggers:
+      - '(?i)^\s*enter (the |a )?legal entity address\b'
+      - '(?i)^\s*enter (the |a )?legal entity registration numbers\b'
+    required_fields: []
+    steps:
+      - action: Expand the Addresses section.
+        expected: The Addresses section should be expanded.
+        fixed: true
+      - action: Select Edit.
+        expected: The address fields should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered address values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Contact information section.
+        expected: The Contact information section should be expanded.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered contact values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Statutory reporting section.
+        expected: The Statutory reporting section should be expanded.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered statutory reporting values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Registration numbers section.
+        expected: The Registration numbers section should be expanded.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered registration values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Bank account information section.
+        expected: The Bank account information section should be expanded.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered bank account values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/tasks/create-legal-entity
+        title: Create a legal entity
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to enter address information, such as the street name and number, postal code, and city. It does not list the address field captions."
+      - "Learn says to enter methods of communication, such as email addresses, URLs, and telephone numbers."
+      - "Learn says to enter the registration numbers that are used for statutory reporting, any information required by the legal entity, and bank accounts and routing numbers. It does not list those field captions."
+
+  - id: OOB-GL-LEGAL-ENTITY-SAVE-840
+    title: Enter legal entity trade and tax information
+    entity: legal entity
+    app: Finance and Operations
+    preconditions:
+      - The Legal entities page is open on the legal entity.
+    triggers:
+      - '(?i)^\s*enter (the |a )?legal entity tax registration\b'
+      - '(?i)^\s*save (a |the )?legal entity\b'
+    required_fields: []
+    steps:
+      - action: Expand the Foreign trade and logistics section.
+        expected: The Foreign trade and logistics section should be expanded.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered shipping values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Number sequences section.
+        expected: The number sequences associated with the legal entity should be shown.
+        fixed: true
+      - action: Expand the Images section.
+        expected: The logo and dashboard image should be shown.
+        fixed: true
+      - action: Expand the Tax registration section.
+        expected: The Tax registration section should be expanded.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered tax registration values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Tax 1099 section.
+        expected: The Tax 1099 section should be expanded.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered 1099 values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The legal entity should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/tasks/create-legal-entity
+        title: Create a legal entity
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to enter shipping information for the legal entity, the registration numbers used to report to tax authorities, and 1099 information. It does not list those field captions."
+      - "Learn says to view the number sequences, and to view or change the logo and dashboard image. It does not print the control for changing the image."
+      - "Learn selects Save after these sections and does not describe a confirmation message."
+
+  - id: OOB-GL-VOUCHER-VIEW-841
+    title: View the original voucher on ledger settlement
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Ledger settlement page is open on a detailed opening balance transaction.
+    triggers:
+      - '(?i)^\s*view (the )?original voucher\b'
+      - '(?i)^\s*drill back to (the )?original voucher\b'
+    required_fields: []
+    steps:
+      - action: Select View original voucher.
+        expected: The full original voucher should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/awareness-between-ledger-settlement-year-end-close
+        title: Awareness between ledger settlement and year-end close
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn names the Original transaction date column, and in Finance version 10.0.33 the Original document and Original document date columns."

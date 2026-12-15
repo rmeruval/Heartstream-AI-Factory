@@ -10,6 +10,7 @@ import tempfile
 import unittest
 import zlib
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -136,30 +137,42 @@ class SprintOutputTests(unittest.TestCase):
         self.assertTrue(result["ok"])
         self.assertTrue(result["feature_dir"].replace("\\", "/").endswith("Sprint_1/116917"))
 
-    def test_resolve_workbook_reuses_sprint_feature_folder(self) -> None:
-        workbook = (
-            ROOT
-            / "Sprints"
-            / "Sprint_1"
-            / "data (19)"
-            / "2026-12-07_TestCases_data (19).xlsx"
+    def test_resolve_feature_dir_is_outside_the_factory(self) -> None:
+        result = resolve_feature(feature_id="116917")
+        feature = Path(result["feature_dir"]).resolve()
+        factory = ROOT.resolve()
+        self.assertTrue(result["ok"])
+        self.assertNotEqual(feature, factory)
+        self.assertNotIn(factory, feature.parents)
+        self.assertTrue(str(feature).replace("\\", "/").endswith("Sprint_1/116917"))
+        self.assertTrue(
+            result["process_feature_dir"].replace("\\", "/").endswith("Business_Sub_Process/116917")
         )
-        result = resolve_feature(workbook=workbook)
+        self.assertNotIn(factory, Path(result["process_feature_dir"]).resolve().parents)
+
+    def test_resolve_workbook_reuses_sprint_feature_folder(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            clone = Path(tmp) / "suite"
+            workbook = clone / "Sprints" / "Sprint_1" / "data (19)" / "case.xlsx"
+            workbook.parent.mkdir(parents=True)
+            workbook.write_bytes(b"")
+            with patch("sprint_output.content_clone", return_value=clone.resolve()):
+                result = resolve_feature(workbook=workbook)
         self.assertTrue(result["ok"])
         self.assertEqual(result["feature"], "data (19)")
-        self.assertTrue(
-            result["feature_dir"].replace("\\", "/").endswith("Sprint_1/data (19)")
-        )
+        self.assertTrue(result["feature_dir"].replace("\\", "/").endswith("Sprint_1/data (19)"))
 
     def test_resolve_workbook_in_sprint_root_uses_stem(self) -> None:
-        workbook = ROOT / "Sprints" / "Sprint_1" / "loose-case.xlsx"
-        result = resolve_feature(workbook=workbook)
-        self.assertTrue(result["ok"])
-        self.assertEqual(result["feature"], "loose-case")
-        self.assertTrue(
-            result["feature_dir"].replace("\\", "/").endswith("Sprint_1/loose-case")
-        )
-        self.assertFalse((ROOT / "Sprints" / "Sprint_1" / "loose-case").exists())
+        with tempfile.TemporaryDirectory() as tmp:
+            clone = Path(tmp) / "suite"
+            workbook = clone / "Sprints" / "Sprint_1" / "loose-case.xlsx"
+            workbook.parent.mkdir(parents=True)
+            with patch("sprint_output.content_clone", return_value=clone.resolve()):
+                result = resolve_feature(workbook=workbook)
+            self.assertTrue(result["ok"])
+            self.assertEqual(result["feature"], "loose-case")
+            self.assertTrue(result["feature_dir"].replace("\\", "/").endswith("Sprint_1/loose-case"))
+            self.assertFalse((clone / "Sprints" / "Sprint_1" / "loose-case").exists())
 
     def test_pack_writes_data_and_checks(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

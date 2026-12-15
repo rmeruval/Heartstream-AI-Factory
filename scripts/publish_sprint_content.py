@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Publish Sprints and Business_Sub_Process to the content git repo.
+"""Pull and push the test-suite clone.
 
-The factory keeps writing those folders in place. This script copies them into
-the content clone, commits when the bytes changed, and pushes that branch.
-It does not read ADO_Token and it does not change the factory git config.
+Sprints and Business_Sub_Process are written in the local clone, not in the
+factory. pull fast-forwards that clone. push commits those folders and pushes
+main. The command asks the operator before it runs push. This script does not
+read ADO_Token and it does not change the factory git config.
 
-  python scripts/publish_sprint_content.py --command generate-test-cases-from-user-stories
+  python scripts/publish_sprint_content.py pull
+  python scripts/publish_sprint_content.py push --command generate-test-cases-from-user-stories
 """
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
 import shutil
@@ -26,7 +27,6 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from tool_paths import asset  # noqa: E402
 
 GIT = ["git", "-c", "core.autocrlf=false", "-c", "core.safecrlf=false"]
-SKIP_DIRS = {"__pycache__", ".git"}
 ATTRIBUTES = "* -text\n*.png binary\n*.xlsx binary\n*.xlsm binary\n*.docx binary\n"
 
 
@@ -79,8 +79,6 @@ def load_settings(factory: Path, config_path: Path | None) -> dict:
     factory_resolved = factory.resolve()
     if clone == factory_resolved or factory_resolved in clone.parents:
         raise PublishError("content_repo.local_clone must sit outside the factory")
-    if not any((factory_resolved / name).is_dir() for name in roots):
-        raise PublishError("none of the content folders exist in the factory")
     return {
         "remote": remote,
         "branch": branch,
@@ -114,45 +112,14 @@ def git(cwd: Path, *args: str, env: dict[str, str] | None = None, check: bool = 
     return proc
 
 
-def skipped(relative: Path) -> bool:
-    if any(part in SKIP_DIRS for part in relative.parts):
-        return True
-    name = relative.name
-    return name.startswith("~$") or name.endswith(".pyc")
+CLONE_IGNORE = "~$*\n__pycache__/\n*.pyc\n"
 
 
-def digest(path: Path) -> str:
-    hasher = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            hasher.update(chunk)
-    return hasher.hexdigest()
-
-
-def mirror_tree(source: Path, dest: Path) -> None:
-    """Copy source into dest and remove dest files the source no longer has."""
-    keep: set[Path] = set()
-    if source.is_dir():
-        for path in source.rglob("*"):
-            if not path.is_file():
-                continue
-            relative = path.relative_to(source)
-            if skipped(relative):
-                continue
-            keep.add(relative)
-            target = dest / relative
-            if target.is_file() and digest(target) == digest(path):
-                continue
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(path, target)
-    if not dest.is_dir():
+def write_clone_ignore(clone: Path) -> None:
+    path = clone / ".gitignore"
+    if path.is_file() and path.read_text(encoding="utf-8") == CLONE_IGNORE:
         return
-    for path in sorted(dest.rglob("*"), reverse=True):
-        relative = path.relative_to(dest)
-        if path.is_file() and relative not in keep:
-            path.unlink()
-        elif path.is_dir() and not any(path.iterdir()):
-            path.rmdir()
+    path.write_text(CLONE_IGNORE, encoding="utf-8", newline="\n")
 
 
 def write_attributes(clone: Path) -> None:
@@ -235,7 +202,10 @@ def ensure_clone(clone: Path, remote: str, branch: str) -> None:
 
 
 def commit_changes(clone: Path, roots: list[str], message: str, env: dict[str, str]) -> str | None:
-    git(clone, "add", "-A", "--", *roots, ".gitattributes")
+    for name in [*roots, ".gitattributes", ".gitignore"]:
+        tracked = git(clone, "ls-files", "--", name, check=False)
+        if (clone / name).exists() or tracked.stdout.strip():
+            git(clone, "add", "-A", "--", name)
     staged = git(clone, "diff", "--cached", "--quiet", check=False)
     if staged.returncode == 0:
         return None
@@ -257,34 +227,80 @@ def write_result(path: Path | None, payload: dict) -> None:
     path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
 
-def publish(factory: Path, command: str, config_path: Path | None, skip_push: bool, out: Path | None) -> int:
-    settings = load_settings(factory, config_path)
-    clone: Path = settings["clone"]
-    branch = settings["branch"]
-    lock_path = clone.parent / f".{clone.name}.publish.lock"
-    payload = {
+def is_dirty(clone: Path) -> bool:
+    if not (clone / ".git").is_dir():
+        return False
+    proc = git(clone, "status", "--porcelain", check=False)
+    if proc.returncode != 0:
+        raise PublishError(redact(proc.stderr or proc.stdout or "git status failed"))
+    return bool(proc.stdout.strip())
+
+
+def _payload(settings: dict, command: str) -> dict:
+    return {
         "status": "failed",
         "remote": settings["remote"],
-        "branch": branch,
+        "branch": settings["branch"],
         "commit": None,
         "command": command,
         "error": "",
     }
+
+
+def pull(factory: Path, config_path: Path | None, out: Path | None) -> int:
+    """Fast-forward the test-suite clone. Do not commit and do not push."""
+    settings = load_settings(factory, config_path)
+    clone: Path = settings["clone"]
+    branch = settings["branch"]
+    payload = _payload(settings, "pull")
     try:
-        with PublishLock(lock_path):
+        if is_dirty(clone):
+            raise PublishError("the test-suite clone has uncommitted changes")
+        with PublishLock(clone.parent / f".{clone.name}.publish.lock"):
             ensure_clone(clone, settings["remote"], branch)
-            for name in settings["roots"]:
-                mirror_tree(factory.resolve() / name, clone / name)
+            if is_dirty(clone):
+                raise PublishError("the test-suite clone has uncommitted changes")
+            head = git(clone, "rev-parse", "HEAD", check=False)
+            payload["commit"] = head.stdout.strip() if head.returncode == 0 else None
+            payload["status"] = "pulled"
+    except PublishError as exc:
+        payload["error"] = str(exc)
+        write_result(out, payload)
+        print(f"content repo failed - {branch}: {exc}", file=sys.stderr)
+        return 2
+    write_result(out, payload)
+    shown = payload["commit"] or "-"
+    print(f"content repo pulled {shown} {branch}")
+    return 0
+
+
+def push(factory: Path, command: str, config_path: Path | None, out: Path | None) -> int:
+    """Commit the clone's sprint and process folders, then push. Do not pull."""
+    settings = load_settings(factory, config_path)
+    clone: Path = settings["clone"]
+    branch = settings["branch"]
+    payload = _payload(settings, command)
+    try:
+        if not (clone / ".git").is_dir():
+            raise PublishError("the test-suite clone is missing; run pull first")
+        with PublishLock(clone.parent / f".{clone.name}.publish.lock"):
+            git(clone, "remote", "set-url", "origin", settings["remote"])
+            local_ref = git(clone, "rev-parse", "--verify", f"refs/heads/{branch}", check=False)
+            if local_ref.returncode == 0:
+                git(clone, "checkout", branch)
+            else:
+                current = git(clone, "symbolic-ref", "--short", "HEAD", check=False)
+                if current.returncode != 0 or current.stdout.strip() != branch:
+                    raise PublishError(f"the test-suite clone has no {branch} branch; run pull first")
             write_attributes(clone)
+            write_clone_ignore(clone)
             env = author_env(settings["author_name"], settings["author_email"])
             message = f"Publish Sprints and Business_Sub_Process after {command}."
             sha = commit_changes(clone, settings["roots"], message, env)
             head = git(clone, "rev-parse", "HEAD", check=False)
             head_sha = head.stdout.strip() if head.returncode == 0 else None
             payload["commit"] = sha or head_sha
-            if skip_push:
-                payload["status"] = "committed" if sha else "unchanged"
-            elif head_sha and head_sha != remote_sha(clone, branch):
+            if head_sha and head_sha != remote_sha(clone, branch):
                 git(clone, "push", "-u", "origin", f"HEAD:{branch}", env=env)
                 payload["status"] = "pushed"
                 payload["commit"] = head_sha
@@ -301,20 +317,30 @@ def publish(factory: Path, command: str, config_path: Path | None, skip_push: bo
     return 0
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Publish Sprints and Business_Sub_Process to the content repo.")
-    parser.add_argument("--command", required=True, help="Factory command that wrote the folders.")
+def _add_common(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--factory-root", type=Path, default=ROOT)
     parser.add_argument("--config", type=Path)
-    parser.add_argument("--skip-push", action="store_true")
     parser.add_argument("--out", type=Path)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Pull or push the test-suite clone.")
+    sub = parser.add_subparsers(dest="action", required=True)
+    pull_parser = sub.add_parser("pull")
+    _add_common(pull_parser)
+    push_parser = sub.add_parser("push")
+    push_parser.add_argument("--command", required=True)
+    _add_common(push_parser)
     args = parser.parse_args(argv)
-    command = " ".join(args.command.split())
-    if not command or "\n" in args.command:
-        print("content repo failed: command name is empty", file=sys.stderr)
-        return 2
+    factory = args.factory_root.resolve()
     try:
-        return publish(args.factory_root.resolve(), command, args.config, args.skip_push, args.out)
+        if args.action == "pull":
+            return pull(factory, args.config, args.out)
+        command = " ".join(args.command.split())
+        if not command:
+            print("content repo failed: command name is empty", file=sys.stderr)
+            return 2
+        return push(factory, command, args.config, args.out)
     except PublishError as exc:
         print(f"content repo failed: {exc}", file=sys.stderr)
         return 2

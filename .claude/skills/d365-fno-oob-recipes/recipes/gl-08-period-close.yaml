@@ -1,0 +1,1050 @@
+area: general-ledger-period-close
+recipes:
+  - id: OOB-GL-SETTLEMENT-INQUIRY-701
+    title: View ledger settlement transactions
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Ledger settlement inquiry page is open.
+    triggers:
+      - '(?i)^\s*view\s+(?:the\s+)?ledger settlement inquiry\b'
+      - '(?i)^\s*run\s+(?:the\s+)?ledger settlement inquiry\b'
+      - '(?i)^\s*inquire\s+(?:on\s+)?(?:the\s+)?ledger settlement\b'
+    required_fields:
+      - Main accounts
+    steps:
+      - action: Enter From date and To date using Test Data.
+        expected: The From date and To date fields should show the entered values.
+        fixed: true
+      - action: In the Main accounts field, select one or more main accounts.
+        expected: The Main accounts field should show the selected main accounts.
+        fixed: true
+      - action: In the Financial dimension set field, select the financial dimension set.
+        expected: The Financial dimension set field should show the selected set.
+        fixed: true
+      - action: In the Status field, select All, Not settled, or Settled.
+        expected: The Status field should show the selected status.
+        fixed: true
+      - action: Select Show transactions.
+        expected: Ledger transactions that match the filters should appear in the grid.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/ledger-settlement-inquiry
+        title: Ledger settlement inquiry
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to use From date and To date, or the Date interval field. This recipe enters From date and To date."
+      - "Learn says to select one or more main accounts, use the Financial dimension set field, and select All, Not settled, or Settled in Status."
+      - "Learn says the main account is required. It also says to export the grid to Excel by selecting and holding or right-clicking, and it does not name that menu item."
+
+  - id: OOB-GL-SETTLEMENT-FOOTER-702
+    title: Show ledger settlement inquiry totals
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - Ledger transactions are displayed on the Ledger settlement inquiry page.
+    triggers:
+      - '(?i)^\s*show\s+(?:the\s+)?ledger settlement inquiry totals\b'
+      - '(?i)^\s*show\s+(?:the\s+)?ledger settlement inquiry footer\b'
+    required_fields: []
+    steps:
+      - action: Select the ellipsis on the right of the grid.
+        expected: Show footer should be available.
+        fixed: true
+      - action: Select Show footer.
+        expected: The footer should be shown under the grid.
+        fixed: true
+      - action: Select and hold in an amount column.
+        expected: Group by this column should be available.
+        fixed: true
+      - action: Select Group by this column.
+        expected: The totals should be shown in the footer.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/ledger-settlement-inquiry
+        title: Ledger settlement inquiry
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to select the ellipsis and does not print a word label for that control."
+      - "Learn says to select and hold or right-click an amount column, then select Group by this column. The recipe uses select and hold."
+
+  - id: OOB-GL-CLOSE-SCHEDULE-VIEW-703
+    title: View a financial period closing schedule
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The Financial period close workspace is open.
+    triggers:
+      - '(?i)^\s*view\s+(?:a\s+|the\s+)?financial period close schedule\b'
+      - '(?i)^\s*view\s+(?:a\s+|the\s+)?closing schedule\b'
+    required_fields: []
+    steps:
+      - action: At the top of the workspace, select a closing schedule.
+        expected: The workspace should filter all data by the selected closing schedule.
+        fixed: true
+      - action: Select the card or View details.
+        expected: The detailed task list should be filtered by the selected card.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-period-close-workspace
+        title: Financial period close workspace
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to select a closing schedule at the top of the workspace and does not print that control's label."
+      - "Learn says to select the card or the View details action. It also names a company filter and a filter for completed tasks, and it does not print those labels."
+
+  - id: OOB-GL-CLOSE-TASK-COMPLETE-704
+    title: Complete a financial period close task
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - A task is shown in the Financial period close workspace.
+    triggers:
+      - '(?i)^\s*complete\s+(?:a\s+|the\s+)?financial period close task\b'
+      - '(?i)^\s*mark\s+(?:a\s+|the\s+)?financial period close task complete\b'
+    required_fields: []
+    steps:
+      - action: Select the Task complete option.
+        expected: The Completed date field should show the current date and time.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-period-close-workspace
+        title: Financial period close workspace
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn says to select the Task complete option, and that the Completed date field updates to the current date and time."
+      - "Learn says a task blocked by dependencies cannot be marked completed. It does not print a message label for that block."
+
+  - id: OOB-GL-CLOSE-TASK-ATTACH-705
+    title: Attach a file to a financial period close task
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - A task is shown in the Financial period close workspace.
+    triggers:
+      - '(?i)^\s*attach\s+(?:a\s+)?file to\s+(?:a\s+|the\s+)?financial period close task\b'
+      - '(?i)^\s*add\s+(?:an\s+)?attachment to\s+(?:a\s+|the\s+)?financial period close task\b'
+    required_fields: []
+    steps:
+      - action: Select Attachments.
+        expected: The attachments for the task should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-period-close-workspace
+        title: Financial period close workspace
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to use the Attachments action for files, notes, images, and URLs."
+      - "Learn does not print the labels inside the attachments action."
+
+  - id: OOB-GL-CLOSE-TASK-DEPENDENCY-706
+    title: Set a financial period close task dependency
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - A task is shown in the Financial period close workspace.
+    triggers:
+      - '(?i)^\s*set\s+(?:a\s+)?dependency on\s+(?:a\s+|the\s+)?financial period close task\b'
+      - '(?i)^\s*set\s+(?:a\s+|the\s+)?financial period close task dependency\b'
+    required_fields: []
+    steps:
+      - action: Select Set dependency.
+        expected: The Set dependency action should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-period-close-workspace
+        title: Financial period close workspace
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn names the Set dependency action and does not print the labels on the form that follows."
+
+  - id: OOB-GL-CLOSE-SCHEDULE-CLOSE-707
+    title: Close a financial period closing schedule
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The closing schedule is open on the Financial period close configuration page.
+    triggers:
+      - '(?i)^\s*close\s+(?:a\s+|the\s+)?financial period closing schedule\b'
+      - '(?i)^\s*close\s+(?:a\s+|the\s+)?closing schedule\b'
+    required_fields: []
+    steps:
+      - action: Select the Closed option.
+        expected: The closing schedule should be removed from the Financial period close workspace.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-period-close-workspace
+        title: Financial period close workspace
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn says to select the Closed option after the closing schedule is complete, and that task history remains on the All financial period close tasks list page."
+      - "Learn says a closed schedule cannot have tasks added, edited, or removed. It does not print a confirm label."
+
+  - id: OOB-GL-YEAREND-OPTIMIZE-732
+    title: Enable the Optimize year-end close feature
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - Feature management is open.
+    triggers:
+      - '(?i)^\s*enable\s+(?:the\s+)?optimize year-end close feature\b'
+      - '(?i)^\s*turn on\s+(?:the\s+)?optimize year-end close\b'
+    required_fields: []
+    steps:
+      - action: In Feature management, enable the Optimize year-end close feature.
+        expected: The Optimize year-end close feature should show as enabled.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/optimize-year-end-close
+        title: Optimize year-end close
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to enable the Optimize year-end close feature in Feature management and does not print that control label."
+      - "Learn also says to install the Optimize year-end close service add-in from Lifecycle Services and does not give those clicks."
+
+  - id: OOB-GL-YEAREND-RESULTS-708
+    title: View year-end close results
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The Year-end close page is open and the Results column is shown.
+    triggers:
+      - '(?i)^\s*view\s+(?:the\s+)?year-end close results\b'
+      - '(?i)^\s*view\s+(?:the\s+)?year end close results\b'
+    required_fields: []
+    steps:
+      - action: In the Results column, select View results.
+        expected: The results of the year-end close should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/optimize-year-end-close
+        title: Optimize year-end close
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn says the Results and Status columns appear when Optimize year-end close is enabled, and that View results opens the year-end close results."
+      - "Learn does not describe the controls on the results page."
+      - "Learn says to install the Optimize year-end close service add-in from Lifecycle Services and does not give those clicks."
+
+  - id: OOB-GL-YEAREND-TEMPLATE-709
+    title: Define a year-end close template
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The Year-end close template setup page is open.
+    triggers:
+      - '(?i)^\s*define\s+(?:a\s+|the\s+)?year-end close template\b'
+      - '(?i)^\s*set up\s+(?:a\s+|the\s+)?year-end close template\b'
+    required_fields: []
+    steps:
+      - action: Enter Group name using Test Data.
+        expected: The Group name field should show the entered value.
+        fixed: true
+      - action: Select the fiscal calendar.
+        expected: The fiscal calendar for the template should be shown.
+        fixed: true
+      - action: Select an organizational hierarchy or the legal entities.
+        expected: Legal entities that use the selected fiscal calendar should be added to the template.
+        fixed: true
+      - action: Select the Financial dimension tab.
+        expected: The financial dimension setup for the selected legal entity should be displayed.
+        fixed: true
+      - action: Select the Transfer balance sheet dimensions option.
+        expected: The Transfer balance sheet dimensions option should show the selected setting.
+        fixed: true
+      - action: Select Close single or Close all for each profit and loss financial dimension.
+        expected: Each profit and loss financial dimension should show Close single or Close all.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/year-end-close
+        title: Year-end close
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn names Group name, the fiscal calendar, organizational hierarchy, legal entities, the Financial dimension tab, Transfer balance sheet dimensions, Close single, and Close all."
+      - "Learn says to define the retained earnings main accounts for each legal entity and does not print that field label."
+      - "Learn does not print New, Add, Save, or OK on this page. The Close the fiscal year task guide prints those labels for a template on the Year end close page."
+      - "Learn says a field appears after Close single for a dimension value, and that a blank value is allowed. That field is not a step on every template."
+
+  - id: OOB-GL-YEAREND-RUN-710
+    title: Run the year-end close
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The Year-end close page is open.
+    triggers:
+      - '(?i)^\s*run\s+(?:the\s+|a\s+)?year-end close\b'
+      - '(?i)^\s*run\s+(?:the\s+|a\s+)?year end close\b'
+    required_fields:
+      - voucher number
+    steps:
+      - action: Select the year-end close template.
+        expected: The selected year-end close template should be shown.
+        fixed: true
+      - action: On the Action Pane, select Run year-end close.
+        expected: The legal entities from the template should be available.
+        fixed: true
+      - action: Select all legal entities or a subset of legal entities.
+        expected: The selected legal entities should be included in the year-end close.
+        fixed: true
+      - action: Select the fiscal year.
+        expected: The fiscal year for the year-end close should be shown.
+        fixed: true
+      - action: Enter voucher number using Test Data.
+        expected: The voucher number should show the entered value.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/year-end-close
+        title: Year-end close
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says a voucher is now required when the year-end close runs. It does not name a confirm control after the voucher number, and it says the process runs in batch after you initiate it."
+      - "Learn says the Period name field becomes available only when more than one closing period exists, so that field is not a step on every run."
+      - "Learn says you can select Year-end close template setup before the run. The Close the fiscal year task guide names the run action Run fiscal close."
+
+  - id: OOB-GL-YEAREND-REVERSE-711
+    title: Reverse the year-end close
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The Year-end close page is open.
+    triggers:
+      - '(?i)^\s*reverse\s+(?:the\s+|a\s+)?year-end close\b'
+      - '(?i)^\s*reverse\s+(?:the\s+|a\s+)?year end close\b'
+    required_fields: []
+    steps:
+      - action: Select the year-end close record for the legal entity and fiscal year.
+        expected: The selected legal entity and fiscal year record should be shown.
+        fixed: true
+      - action: Select Reverse year-end close.
+        expected: The reversal should run in batch mode.
+        fixed: true
+      - action: Select the Show reversed checkbox.
+        expected: Reversed year-end close records should be shown in the grid.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/year-end-close
+        title: Year-end close
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn names Reverse year-end close and the Show reversed checkbox above the grid."
+      - "Learn says the reversal runs in batch mode and does not print a confirm label."
+
+  - id: OOB-GL-OPENING-ACCOUNT-733
+    title: Set the opening account for year-end close
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The main account is open.
+    triggers:
+      - '(?i)^\s*set\s+(?:the\s+)?opening account\b'
+      - '(?i)^\s*enter\s+(?:an\s+|the\s+)?opening account for year-end close\b'
+    required_fields: []
+    steps:
+      - action: Enter Opening account using Test Data.
+        expected: The Opening account field should show the entered value.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/year-end-close
+        title: Year-end close
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn says to enter the new main account in the Opening account field when the balance transfers to a new main account. It does not say the field is required."
+
+  - id: OOB-GL-YEAREND-VALIDATE-712
+    title: Validate the year-end close
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The Year end close page is open.
+    triggers:
+      - '(?i)^\s*validate\s+(?:the\s+|a\s+)?year-end close\b(?!\s+parameters)'
+      - '(?i)^\s*validate\s+(?:the\s+|a\s+)?year end close\b(?!\s+parameters)'
+    required_fields: []
+    steps:
+      - action: Select Validate year-end close.
+        expected: A year-end close validation message should be shown when the validation detects an issue.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/yec-valid
+        title: Year-end close validation
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn says to select Validate year-end close on Year end close."
+      - "Learn prints messages for highly variable dimensions, out-of-balance vouchers, and overflow amounts. It does not name the form that shows those messages, and it does not describe the screen when no issue is detected."
+
+  - id: OOB-GL-FISCAL-PARAMETERS-713
+    title: Set fiscal year close parameters
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The General ledger parameters page is open.
+    triggers:
+      - '(?i)^\s*set\s+fiscal year close parameters\b'
+      - '(?i)^\s*validate\s+year-end close parameters\b'
+      - '(?i)^\s*validate\s+year end close parameters\b'
+    required_fields: []
+    steps:
+      - action: Expand the Fiscal year close section.
+        expected: The Fiscal year close options should be displayed.
+        fixed: true
+      - action: Select Yes or No for the Delete close-of-year transactions during transfer option.
+        expected: The Delete close-of-year transactions during transfer option should show Yes or No.
+        fixed: true
+      - action: Select Yes or No for the Create closing transactions during transfer option.
+        expected: The Create closing transactions during transfer option should show Yes or No.
+        fixed: true
+      - action: Select Yes or No for the Set fiscal year status to permanently closed option.
+        expected: The Set fiscal year status to permanently closed option should show Yes or No.
+        fixed: true
+      - action: Select Yes or No for the Voucher number must be filled in during the year end close option.
+        expected: The Voucher number must be filled in during the year end close option should show Yes or No.
+        fixed: true
+      - action: Close the page.
+        expected: The General ledger parameters page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/close-fiscal-year
+        title: Close the fiscal year
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn does not print a label for Close the page."
+      - "The Year-end close article names Delete existing year-end entries when re-closing the year, and it says the Voucher number must be filled in option has been removed. This task guide still prints Delete close-of-year transactions during transfer and Voucher number must be filled in during the year end close."
+
+  - id: OOB-GL-FISCAL-TEMPLATE-714
+    title: Create a year-end close template
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The Year end close page is open.
+    triggers:
+      - '(?i)^\s*create\s+(?:a\s+|the\s+)?year-end close template\b'
+      - '(?i)^\s*create\s+(?:a\s+|the\s+)?year end close template\b'
+    required_fields: []
+    steps:
+      - action: Click New.
+        expected: A new year-end close template should be ready for entry.
+        fixed: true
+      - action: Enter Group name using Test Data.
+        expected: The Group name field should show the entered value.
+        fixed: true
+      - action: In the Fiscal calendar field, select the fiscal year.
+        expected: The Fiscal calendar field should show the selected fiscal year.
+        fixed: true
+      - action: On the Action pane, click Save.
+        expected: The year-end close template should be saved.
+        fixed: true
+      - action: In the Legal entities section, click Add.
+        expected: The legal entity selection should be displayed.
+        fixed: true
+      - action: Select the legal entities or the organizational hierarchy.
+        expected: The selected legal entities or organizational hierarchy should be shown.
+        fixed: true
+      - action: Click OK.
+        expected: The legal entities should appear in the Legal entities section.
+        fixed: true
+      - action: Select Yes or No in the Transfer balance sheet dimension.
+        expected: The Transfer balance sheet dimension option should show Yes or No.
+        fixed: true
+      - action: Click Save.
+        expected: The year-end close template should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/close-fiscal-year
+        title: Close the fiscal year
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn states New, Group name, Fiscal calendar, Save, Add, OK, and Transfer balance sheet dimension."
+      - "The Year-end close article describes the same template on Year-end close template setup and does not print New, Add, Save, or OK. It names Transfer balance sheet dimensions."
+
+  - id: OOB-GL-FISCAL-CLOSE-715
+    title: Run the fiscal close
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The Year end close page is open and a year-end close template is selected.
+    triggers:
+      - '(?i)^\s*close\s+(?:the\s+|a\s+)?fiscal year\b'
+      - '(?i)^\s*run\s+(?:the\s+|a\s+)?fiscal close\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Run fiscal close.
+        expected: The legal entities from the selected template should be available.
+        fixed: true
+      - action: Select all or a subset of legal entities from the template.
+        expected: The selected legal entities should be included.
+        fixed: true
+      - action: Click OK.
+        expected: The fiscal year for the year-end close should be available.
+        fixed: true
+      - action: Select the fiscal year.
+        expected: The fiscal year should be shown.
+        fixed: true
+      - action: Enter Voucher using Test Data.
+        expected: The Voucher field should show the entered value.
+        fixed: true
+      - action: Click OK.
+        expected: The year-end close should start in batch mode.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/close-fiscal-year
+        title: Close the fiscal year
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn names Run fiscal close, OK, the fiscal year, and the Voucher field. It says the year-end close defaults to batch and does not name a batch control."
+      - "The Year-end close article names the run action Run year-end close and says a voucher is now required."
+
+  - id: OOB-GL-PERIOD-MODULE-716
+    title: Update ledger calendar module access
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The Ledger calendars page is open.
+    triggers:
+      - '(?i)^\s*update\s+(?:the\s+)?ledger calendar module access\b'
+      - '(?i)^\s*update module access on\s+(?:a\s+|the\s+)?ledger calendar\b'
+    required_fields: []
+    steps:
+      - action: Select Edit.
+        expected: The ledger calendar should be available to edit.
+        fixed: true
+      - action: Select the period to update.
+        expected: The period should be selected.
+        fixed: true
+      - action: Select the legal entities to update.
+        expected: The legal entities should be selected.
+        fixed: true
+      - action: Select Update module access.
+        expected: The Application module and Access level fields should be displayed.
+        fixed: true
+      - action: In the Application module field, select the module.
+        expected: The Application module field should show the selected module.
+        fixed: true
+      - action: Select Select.
+        expected: The Application module selection should be accepted.
+        fixed: true
+      - action: In the Access level field, select All, None, or a user group.
+        expected: The Access level field should show the selected access.
+        fixed: true
+      - action: Select Select.
+        expected: The Access level selection should be accepted.
+        fixed: true
+      - action: Select Update.
+        expected: The module access for the selected legal entities should be updated.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/mass-financial-period-close
+        title: Mass financial period close
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn names Edit, Update module access, Application module, Access level, Select, and Update. Access level values Learn names are All, None, and a user group."
+      - "Learn says to select the check mark on the upper left of the grid to select all legal entities. It does not print a title for the module access form."
+
+  - id: OOB-GL-PERIOD-STATUS-717
+    title: Update a ledger calendar period status
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The Ledger calendars page is open.
+    triggers:
+      - '(?i)^\s*mass financial period close\b'
+      - '(?i)^\s*update\s+(?:a\s+|the\s+)?ledger calendar period status\b'
+      - '(?i)^\s*(?:place\s+(?:a\s+|the\s+)?fiscal period on hold|permanently close\s+(?:a\s+|the\s+)?fiscal period)\b'
+    required_fields: []
+    steps:
+      - action: Select Edit.
+        expected: The ledger calendar should be available to edit.
+        fixed: true
+      - action: Select the period to update.
+        expected: The period should be selected.
+        fixed: true
+      - action: Select the legal entities to update.
+        expected: The legal entities should be selected.
+        fixed: true
+      - action: Select Update period status.
+        expected: The period status choices should be displayed.
+        fixed: true
+      - action: Select On hold, Open, or Permanently closed.
+        expected: The period status should show the selected value.
+        fixed: true
+      - action: Select Update.
+        expected: The period status for the selected legal entities should be updated.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/mass-financial-period-close
+        title: Mass financial period close
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn names Update period status and the status values On hold, Open, and Permanently closed."
+      - "Learn says not to set a period to Permanently closed until adjustments and audits are complete. It does not print a confirm label on Update."
+
+  - id: OOB-GL-LEDGER-SETTLE-718
+    title: Settle ledger transactions
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Ledger settlements page is open.
+    triggers:
+      - '(?i)^\s*settle\s+(?:the\s+)?ledger transactions\b'
+      - '(?i)^\s*settle\s+(?:a\s+|the\s+)?ledger settlement\b'
+    required_fields: []
+    steps:
+      - action: Select a date range.
+        expected: The date range should be shown.
+        fixed: true
+      - action: Change the posting layer.
+        expected: The posting layer should show the changed value.
+        fixed: true
+      - action: Select a financial dimension set.
+        expected: The financial dimension set should be selected.
+        fixed: true
+      - action: Select Display transactions.
+        expected: Ledger transactions that match the filters should be displayed.
+        fixed: true
+      - action: Use the filter on the Ledger account field.
+        expected: The grid should show transactions for that Ledger account.
+        fixed: true
+      - action: Select lines for settlement.
+        expected: The Selected amount should reflect the selected lines.
+        fixed: true
+      - action: Select Mark selected.
+        expected: A check mark should appear in the Marked column, and the Marked amount should change.
+        fixed: true
+      - action: Select Settle marked transactions.
+        expected: The status of the marked transactions should show Settled.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/ledger-settlements
+        title: Ledger settlements
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to select a date range or a date interval code, change the posting layer, and select a financial dimension set. It does not print captions for the date range or the posting layer."
+      - "Learn names the Ledger account field, Display transactions, Mark selected, and Settle marked transactions. It says to settle when the Marked amount is 0."
+      - "Learn says every marked transaction for the legal entity is settled, even when a filter hides it."
+      - "Learn also names Unmark for selected users, Unmark all transactions, the Marked filter, the Status filter, and Sort by absolute amount."
+      - "Learn says a later marking path marks the voucher in the grid without Mark selected. This recipe follows the numbered settle procedure, which still prints Mark selected."
+      - "When awareness between ledger settlement and year-end close is enabled, Learn says the main account is a required filter and settlement must stay in one fiscal year."
+
+  - id: OOB-GL-LEDGER-REVERSE-719
+    title: Reverse a ledger settlement
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Ledger settlements page is open.
+    triggers:
+      - '(?i)^\s*reverse\s+(?:a\s+|the\s+)?ledger settlement\b'
+      - '(?i)^\s*reverse\s+ledger transactions\b'
+    required_fields: []
+    steps:
+      - action: Select a date range.
+        expected: The date range should be shown.
+        fixed: true
+      - action: Change the posting layer.
+        expected: The posting layer should show the changed value.
+        fixed: true
+      - action: Select a financial dimension set.
+        expected: The financial dimension set should be selected.
+        fixed: true
+      - action: Select Display transactions.
+        expected: Ledger transactions that match the filters should be displayed.
+        fixed: true
+      - action: In the Status filter, select Settled.
+        expected: The grid should show settled transactions.
+        fixed: true
+      - action: Highlight one line.
+        expected: One settled line should be highlighted.
+        fixed: true
+      - action: Select View settlements.
+        expected: The Ledger settlements history page should open.
+        fixed: true
+      - action: Select the lines for reversal.
+        expected: The lines for reversal should be selected.
+        fixed: true
+      - action: Select Reverse marked transactions.
+        expected: The status of transactions with the same settlement ID should show Not settled.
+        fixed: true
+      - action: Select the back arrow.
+        expected: The Ledger settlements page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/ledger-settlements
+        title: Ledger settlements
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says that in version 10.0.42 Reverse marked transactions is on the Ledger settlements history page. The earlier procedure on this page is to filter Status to Settled, select lines, and select Reverse marked transactions there."
+      - "Learn says every transaction with the same settlement ID is reversed, even when it is not marked."
+      - "Learn says Not settled transactions that were reversed show a checkbox in the History column. It does not print a word label for the back arrow."
+
+  - id: OOB-GL-CROSSYEAR-REVIEW-720
+    title: Review cross-year ledger settlements
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Ledger settlements page is open.
+    triggers:
+      - '(?i)^\s*review\s+cross-year ledger settlements\b'
+      - '(?i)^\s*review\s+cross-year settlements\b'
+    required_fields: []
+    steps:
+      - action: Select Review cross-year settlements.
+        expected: The cross-year settlements inquiry should open.
+        fixed: true
+      - action: Enter Fiscal year using Test Data.
+        expected: The inquiry should show transactions from other fiscal years settled against that fiscal year.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/ledger-settlements
+        title: Ledger settlements
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn names Review cross-year settlements and the Fiscal year field."
+      - "Learn says to export the inquiry to Excel before unsettlement. It does not print an export button label on this page."
+      - "Learn names Unsettle marked records and says two warning messages are shown. It does not print how to mark the records, the warning text, or a confirm label."
+
+  - id: OOB-GL-SETTLE-ACCOUNTS-721
+    title: Set up ledger settlement accounts
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Ledger settlements page is open.
+    triggers:
+      - '(?i)^\s*set up ledger settlement accounts\b'
+      - '(?i)^\s*choose main accounts for ledger settlement\b'
+    required_fields: []
+    steps:
+      - action: Select Ledger settlement accounts.
+        expected: A dialog box should be displayed.
+        fixed: true
+      - action: In the dialog box, select the charts of accounts and main accounts.
+        expected: The selected charts of accounts and main accounts should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/ledger-settlements
+        title: Ledger settlements
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn also says to select charts of accounts and main accounts on the Ledger settlements tab of General ledger parameters. It does not print a confirm label on the dialog."
+      - "Learn says accounts added in the dialog also appear on General ledger parameters, and that removing an account does not change previous settlements."
+      - "Learn names Calculate realized gains and losses on these accounts and does not give a separate click sequence for that option."
+
+  - id: OOB-GL-SETTLEMENT-MISSING-722
+    title: Review missing ledger settlement accounts
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Ledger settlements page is open.
+    triggers:
+      - '(?i)^\s*review missing ledger settlement accounts\b'
+      - '(?i)^\s*add missing ledger settlement accounts\b'
+    required_fields: []
+    steps:
+      - action: Select Review missing settlement accounts.
+        expected: The Review missing settlement accounts page should open.
+        fixed: true
+      - action: Select the fiscal year.
+        expected: Ledger accounts that have settlements and are missing from Ledger settlement accounts should be displayed.
+        fixed: true
+      - action: Select Add to Ledger settlement accounts.
+        expected: The missing accounts should be added to Ledger settlement accounts.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/ledger-settlements
+        title: Ledger settlements
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn names Review missing settlement accounts, the fiscal year, and Add to Ledger settlement accounts."
+      - "Learn says the message No missing ledger settlement accounts found is displayed when no accounts are missing."
+
+  - id: OOB-GL-PARTIAL-HISTORY-723
+    title: View partial ledger settlement history
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Ledger settlements page is open and transactions are displayed.
+    triggers:
+      - '(?i)^\s*view\s+partial ledger settlement history\b'
+      - '(?i)^\s*view\s+ledger settlements history\b'
+    required_fields: []
+    steps:
+      - action: Select a transaction that has a Settlement ID.
+        expected: The transaction should be selected.
+        fixed: true
+      - action: On the Action Pane, select View settlements.
+        expected: The Ledger settlements history page should show each debit and credit pair for that settlement ID.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/ledger-settlements-partial
+        title: Partial ledger settlements
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn names View settlements on the Action Pane and the Ledger settlements history page."
+      - "Marking and settling on the Ledger settlements page is the settle ledger transactions action. This page does not print a different settle button."
+      - "Learn says debits and credits do not have to be equal for a partial settlement, and it names the status Partially settled."
+
+  - id: OOB-GL-PARTIAL-REVERSE-724
+    title: Reverse a partial ledger settlement
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Ledger settlements history page is open.
+    triggers:
+      - '(?i)^\s*reverse\s+(?:a\s+|the\s+)?partial ledger settlement\b'
+      - '(?i)^\s*reverse\s+partial ledger transactions\b'
+    required_fields: []
+    steps:
+      - action: Select a transaction.
+        expected: The transaction with the same settlement ID should be selected with it.
+        fixed: true
+      - action: Select Reverse marked transactions.
+        expected: The reversal date options should be displayed.
+        fixed: true
+      - action: Select the reversal date options.
+        expected: The reversal date options should show the selected choice.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered comment should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Reverse.
+        expected: The marked settlement reversal should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/ledger-settlements-partial
+        title: Partial ledger settlements
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to select Reverse marked transactions, select the reversal date options, enter a comment as required, and then select Reverse."
+      - "Learn does not print the reversal date option labels, and it does not say the comment is mandatory."
+      - "Learn says the History column shows a check mark after a settled transaction is reversed."
+
+  - id: OOB-GL-PARTIAL-REVERSALS-725
+    title: Show reversed partial ledger settlements
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Ledger settlements history page is open.
+    triggers:
+      - '(?i)^\s*show reversed partial ledger settlements\b'
+      - '(?i)^\s*show reversals for partial ledger settlements\b'
+    required_fields: []
+    steps:
+      - action: Select the Show reversals checkbox.
+        expected: Reversed settlements should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/ledger-settlements-partial
+        title: Partial ledger settlements
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn names the Show reversals checkbox on the Ledger settlements history page."
+
+  - id: OOB-GL-PARTIAL-INQUIRY-726
+    title: View settlement history from the ledger settlements inquiry
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Ledger settlements inquiry page is open and a row shows Settlement ID Multiple.
+    triggers:
+      - '(?i)^\s*view settlement history from\s+(?:the\s+)?ledger settlements inquiry\b'
+      - '(?i)^\s*view multiple settlement history\b'
+    required_fields: []
+    steps:
+      - action: Select View settlements.
+        expected: The Ledger settlement history page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/ledger-settlements-partial
+        title: Partial ledger settlements
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn says to select View settlements when the Settlement ID column is Multiple. It calls the page the Ledger settlement history page in this section."
+
+  - id: OOB-GL-SUBLEDGER-SETTLE-727
+    title: Set subledger to ledger auto settlement
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Ledger settlements tab of the General ledger parameters page is open.
+    triggers:
+      - '(?i)^\s*set subledger to ledger auto settlement\b'
+      - '(?i)^\s*enable subledger to ledger auto settlement\b'
+    required_fields: []
+    steps:
+      - action: Select Yes or No for the Subledger to ledger auto settlement option.
+        expected: The Subledger to ledger auto settlement option should show Yes or No.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/ledger-settlements-partial
+        title: Partial ledger settlements
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn names the Subledger to ledger auto settlement option and says to set it to Yes or No."
+      - "Learn says Enable advanced awareness options, Enable post currency realized gains/losses for ledger settlements, and Partial ledger settlements must be Yes before this option is set to Yes."
+
+  - id: OOB-GL-PARTIAL-ENABLE-728
+    title: Enable partial ledger settlements
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Enable partial ledger settlements dialog is open.
+    triggers:
+      - '(?i)^\s*enable partial ledger settlements\b'
+      - '(?i)^\s*turn on partial ledger settlements\b'
+    required_fields: []
+    steps:
+      - action: Set all three acknowledgments to Yes.
+        expected: The three acknowledgments should be set to Yes.
+        fixed: true
+      - action: Enter Confirmation using Test Data.
+        expected: The Confirmation field should show the entered value.
+        fixed: true
+      - action: Select OK.
+        expected: The Enable partial ledger settlements dialog should accept the confirmation.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/ledger-settlement-parameters
+        title: Ledger settlement parameters
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to set three required acknowledgments to Yes and to enter ENABLE in the Confirmation field. It does not print the acknowledgment labels."
+      - "Learn does not name the control that opens the Enable partial ledger settlements dialog."
+      - "Learn says this change is permanent and also leaves Enable advanced awareness options and Enable post currency realized gains/losses for ledger settlements enabled."
+
+  - id: OOB-GL-OUTBALANCE-SHOW-729
+    title: Show out of balance ledger settlements
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Out of balance ledger settlements page is open.
+    triggers:
+      - '(?i)^\s*show out of balance ledger settlements\b'
+      - '(?i)^\s*find out of balance ledger settlements\b'
+    required_fields: []
+    steps:
+      - action: Select the fiscal year.
+        expected: The Fiscal year field should show the selected open fiscal year.
+        fixed: true
+      - action: Select Show ledger settlements.
+        expected: Out of balance ledger settlements for that fiscal year should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/ledger-settlement-out-balance
+        title: Out of balance ledger settlements
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn names the fiscal year and Show ledger settlements. It says only open fiscal years can be selected."
+
+  - id: OOB-GL-OUTBALANCE-DETAIL-730
+    title: View an out of balance ledger settlement
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - Out of balance ledger settlements are displayed.
+    triggers:
+      - '(?i)^\s*view\s+(?:an\s+|the\s+)?out of balance ledger settlement\b'
+      - '(?i)^\s*view\s+(?:an\s+|the\s+)?out of balance settlement id\b'
+    required_fields: []
+    steps:
+      - action: Select Settlement ID.
+        expected: The settled transactions for that settlement ID should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/ledger-settlement-out-balance
+        title: Out of balance ledger settlements
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn says selecting Settlement ID shows Settlement ID, Date settled, Automation rule, Total balance in accounting currency, and Total balance in reporting currency."
+      - "Learn says the Reversal blocked column is marked when the settlement cannot be reversed from this page."
+
+  - id: OOB-GL-OUTBALANCE-UNSETTLE-731
+    title: Unsettle out of balance ledger settlements
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - Out of balance ledger settlements are displayed.
+    triggers:
+      - '(?i)^\s*unsettle out of balance ledger settlements\b'
+      - '(?i)^\s*reverse out of balance ledger settlements\b'
+    required_fields: []
+    steps:
+      - action: Mark the settlement lines.
+        expected: The settlement lines should be marked.
+        fixed: true
+      - action: Select Unsettle marked records.
+        expected: The marked out of balance ledger settlements should be unsettled.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/ledger-settlement-out-balance
+        title: Out of balance ledger settlements
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to mark the settlement lines and then select Unsettle marked records. It does not print a separate mark button label."
+      - "Learn says settlements in a closed fiscal year, and settlements with realized gain or loss adjustments, cannot be reversed from this page. The Ledger settlements page can be used when a realized gain or loss blocks reversal here."
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/close-general-ledger-at-period-end
+    reason: This page lists period-end tasks and links to other articles without a click-by-click sequence.

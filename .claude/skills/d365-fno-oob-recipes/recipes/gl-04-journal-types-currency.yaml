@@ -1,0 +1,916 @@
+area: general-ledger-journal-types-currency
+recipes:
+  - id: OOB-GL-JOURNAL-CONTROL-ACCOUNT-301
+    title: Add account types that can be posted on journal control
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The Journal names page is open.
+    triggers:
+      - '(?i)^\s*set up journal control for (a |the )?journal name\b'
+      - '(?i)^\s*restrict account types on (a |the )?journal name\b'
+      - '(?i)^\s*add (an |a )?account type that can be posted on (a |the )?journal\b'
+    required_fields: []
+    steps:
+      - action: In the list, find and select the desired record.
+        expected: The desired record should be selected.
+        fixed: true
+      - action: On the Action pane, click Journal control.
+        expected: The journal control page should be displayed.
+        fixed: true
+      - action: On the Which account types can be posted FastTab, click Add.
+        expected: A new row should be available on the Which account types can be posted FastTab.
+        fixed: true
+      - action: In the Company accounts field, click the drop-down button to open the lookup.
+        expected: The Company accounts lookup should be displayed.
+        fixed: true
+      - action: In the list, find and select the desired record.
+        expected: The desired record should be selected in the lookup.
+        fixed: true
+      - action: In the list, click the link in the selected row.
+        expected: The Company accounts field should show the value from the selected row.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/create-advanced-rules-journals
+        title: Create advanced rules for journals
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn starts with General ledger, Journal setup, Journal names, and this recipe starts on the open Journal names page.
+      - Learn does not print a Save label, and the words desired record are not a control label.
+
+  - id: OOB-GL-JOURNAL-CONTROL-SEGMENT-302
+    title: Add valid segment values on journal control
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The journal control page is open.
+    triggers:
+      - '(?i)^\s*add valid segment values for (a |the )?journal\b'
+      - '(?i)^\s*restrict segment values on (a |the )?journal control\b'
+    required_fields: []
+    steps:
+      - action: On the Which segment values are valid for this journal FastTab, click Add.
+        expected: A new row should be available on the Which segment values are valid for this journal FastTab.
+        fixed: true
+      - action: In the Account structure field, click the drop-down button to open the lookup.
+        expected: The Account structure lookup should be displayed.
+        fixed: true
+      - action: In the list, find and select the desired record.
+        expected: The desired record should be selected in the Account structure lookup.
+        fixed: true
+      - action: In the list, click the link in the selected row.
+        expected: The Account structure field should show the value from the selected row.
+        fixed: true
+      - action: In the Segment field, click the drop-down button to open the lookup.
+        expected: The Segment lookup should be displayed.
+        fixed: true
+      - action: In the list, click the link in the selected row.
+        expected: The Segment field should show the value from the selected row.
+        fixed: true
+      - action: In the From value field, click the drop-down button to open the lookup.
+        expected: The From value lookup should be displayed.
+        fixed: true
+      - action: In the list, find and select the desired record.
+        expected: The desired record should be selected in the From value lookup.
+        fixed: true
+      - action: In the list, click the link in the selected row.
+        expected: The From value field should show the value from the selected row.
+        fixed: true
+      - action: In the To value field, click the drop-down button to open the lookup.
+        expected: The To value lookup should be displayed.
+        fixed: true
+      - action: In the list, find and select the desired record.
+        expected: The desired record should be selected in the To value lookup.
+        fixed: true
+      - action: In the list, click the link in the selected row.
+        expected: The To value field should show the value from the selected row.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/create-advanced-rules-journals
+        title: Create advanced rules for journals
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print a Save label.
+      - The Segment lookup on the page clicks the link without a separate find and select, and this recipe follows that.
+
+  - id: OOB-GL-JOURNAL-POSTING-RESTRICT-303
+    title: Set up posting restrictions for a journal name
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The journal control page is open.
+    triggers:
+      - '(?i)^\s*set up posting restrictions for (a |the )?journal name\b'
+      - '(?i)^\s*restrict posting on (a |the )?journal name by user group\b'
+    required_fields: []
+    steps:
+      - action: Close the page.
+        expected: The Journal names page should be displayed.
+        fixed: true
+      - action: Click Posting restrictions.
+        expected: The posting restrictions setup should be displayed.
+        fixed: true
+      - action: In the How do you want to set up posting restrictions field, select By user group.
+        expected: By user group should show in the How do you want to set up posting restrictions field.
+        fixed: true
+      - action: In the tree, check The group that you want to allow posting for this journal name.
+        expected: The selected group should be checked.
+        fixed: true
+      - action: Click OK.
+        expected: The posting restrictions setup should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/create-advanced-rules-journals
+        title: Create advanced rules for journals
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The tree step uses the task-guide placeholder text, not a printed group label.
+      - Learn does not say that Posting restrictions is on the Action pane, and it does not describe the page after OK.
+
+  - id: OOB-GL-POSTING-DEF-ENABLE-304
+    title: Enable posting definitions
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The General ledger parameters page is open.
+    triggers:
+      - '(?i)^\s*enable posting definitions\b'
+      - '(?i)^\s*use posting definitions\b'
+    required_fields: []
+    steps:
+      - action: Select the Use posting definitions option.
+        expected: The Use posting definitions option should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/posting-definitions
+        title: Posting definitions
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not name the FastTab that holds Use posting definitions.
+      - Learn names the Test posting definition wizard and does not give its clicks.
+
+  - id: OOB-GL-ENCUMBRANCE-ENABLE-305
+    title: Enable the encumbrance process
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The General ledger parameters page is open.
+    triggers:
+      - '(?i)^\s*enable (the )?encumbrance process\b'
+      - '(?i)^\s*turn on encumbrance processing\b'
+    required_fields: []
+    steps:
+      - action: Select Enable encumbrance process.
+        expected: Enable encumbrance process should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/example-posting-definitions
+        title: Posting definition examples
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not name the FastTab that holds Enable encumbrance process.
+
+  - id: OOB-GL-PO-POSTING-DEF-LINK-306
+    title: Associate a posting definition with a purchase order
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The Transaction posting definitions page is open in the Purchasing area.
+    triggers:
+      - '(?i)^\s*associate (a |the )?posting definition with (a |the )?purchase order\b'
+      - '(?i)^\s*link (a |the )?posting definition to (the )?purchase order transaction type\b'
+    required_fields: []
+    steps:
+      - action: In the Purchasing area, select the Purchase order transaction type.
+        expected: The Purchase order transaction type should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/example-posting-definitions
+        title: Posting definition examples
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - The match criteria and generated entry tables on the page are examples and are not steps.
+      - Learn does not print the control that opens the Transaction posting definitions page.
+
+  - id: OOB-GL-BUDGET-APPROP-ENABLE-307
+    title: Enable budget appropriation
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The General ledger parameters page is open.
+    triggers:
+      - '(?i)^\s*enable budget appropriation\b'
+      - '(?i)^\s*turn on budget appropriation\b'
+    required_fields: []
+    steps:
+      - action: Select Enable budget appropriation.
+        expected: Enable budget appropriation should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/example-posting-definitions
+        title: Posting definition examples
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not name the FastTab that holds Enable budget appropriation.
+
+  - id: OOB-GL-BUDGET-MODULE-SELECT-308
+    title: Choose the Budget module for a posting definition
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The Posting definitions page is open.
+    triggers:
+      - '(?i)^\s*choose (the )?budget module for (a |the )?posting definition\b'
+      - '(?i)^\s*set (the )?posting definition module to budget\b'
+    required_fields: []
+    steps:
+      - action: Select the Budget module.
+        expected: The Budget module should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/example-posting-definitions
+        title: Posting definition examples
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not describe the page that appears after the Budget module is selected.
+
+  - id: OOB-GL-BUDGET-POSTING-DEF-LINK-309
+    title: Associate a posting definition with an original budget
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The Transaction posting definitions page is open in the Budget area.
+    triggers:
+      - '(?i)^\s*associate (a |the )?posting definition with (an |the )?original budget\b'
+      - '(?i)^\s*link (a |the )?posting definition to original budget register entries\b'
+    required_fields: []
+    steps:
+      - action: Associate the posting definition with budget register entries that have a budget type of Original budget.
+        expected: The posting definition should be associated with Original budget register entries.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/example-posting-definitions
+        title: Posting definition examples
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to use budget codes for this association and does not print each budget code control.
+
+  - id: OOB-GL-EXRATE-PROVIDER-CONFIG-310
+    title: Configure an exchange rate provider
+    entity: currency
+    app: Finance and Operations
+    preconditions:
+      - The Configure exchange rate providers page is open.
+    triggers:
+      - '(?i)^\s*configure (an |the )?exchange rate provider\b'
+      - '(?i)^\s*set up (an |the )?currency exchange rate provider\b'
+    required_fields:
+      - Value
+    steps:
+      - action: Select the exchange rate provider.
+        expected: The exchange rate provider should be selected.
+        fixed: true
+      - action: Enter the Value for each key using Test Data.
+        expected: The Value for each key should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/import-currency-exchange-rates
+        title: Import currency exchange rates
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the Key column is added automatically and does not print the button used to add a provider.
+      - Learn says that beginning in Dynamics 365 Finance version 10.0.41, OANDA Central Banks is available with an upgraded license key from OANDA.
+
+  - id: OOB-GL-EXRATE-IMPORT-311
+    title: Import currency exchange rates
+    entity: currency
+    app: Finance and Operations
+    preconditions:
+      - The Import currency exchange rates page is open.
+    triggers:
+      - '(?i)^\s*import (a |the )?currency exchange rates?\.?$'
+      - '(?i)^\s*import foreign exchange reference rates?\.?$'
+    required_fields:
+      - Exchange rate type
+      - Exchange rate provider
+      - Import as of
+    steps:
+      - action: Select the exchange rate type.
+        expected: The exchange rate type should be selected.
+        fixed: true
+      - action: Select the exchange rate provider.
+        expected: The exchange rate provider should be selected.
+        fixed: true
+      - action: In the Import as of field, select the current date or a date range.
+        expected: The Import as of field should show the current date or a date range.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/import-currency-exchange-rates
+        title: Import currency exchange rates
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not print the control that runs the import.
+      - Learn describes the checkboxes Create necessary currency pairs, Override existing exchange rates, Prevent import on national holiday, and Rate from the previous day, and says some might not be available.
+      - Rate from the previous day is only for the provider Central Bank of Europe, which the same page also calls the European Central Bank.
+
+  - id: OOB-GL-EXRATE-DATE-RANGE-312
+    title: Import currency exchange rates for a date range
+    entity: currency
+    app: Finance and Operations
+    preconditions:
+      - The Import currency exchange rates page is open.
+    triggers:
+      - '(?i)^\s*import currency exchange rates for a date range\b'
+      - '(?i)^\s*import (a |the )?currency exchange rate for (a |the )?specific date range\b'
+    required_fields: []
+    steps:
+      - action: Select the exchange rate type.
+        expected: The exchange rate type should be selected.
+        fixed: true
+      - action: Select the exchange rate provider.
+        expected: The exchange rate provider should be selected.
+        fixed: true
+      - action: In the Import as of field, select a date range.
+        expected: The Import as of field should show a date range.
+        fixed: true
+      - action: Enter the start and end dates using Test Data.
+        expected: The start and end dates should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/import-currency-exchange-rates
+        title: Import currency exchange rates
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to enter or select the start and end dates and does not print separate field labels for them.
+
+  - id: OOB-GL-OANDA-PROVIDER-CONFIG-313
+    title: Configure the OANDA Rates V2 provider
+    entity: currency
+    app: Finance and Operations
+    preconditions:
+      - The Configure exchange rate providers page is open.
+    triggers:
+      - '(?i)^\s*configure (the )?(preview )?oanda rates v2 provider\b'
+      - '(?i)^\s*configure \(preview\) oanda rates v2\b'
+      - '(?i)^\s*set up (the )?(preview )?oanda rates v2 provider\b'
+    required_fields: []
+    steps:
+      - action: Add (Preview) OANDA Rates V2.
+        expected: The (Preview) OANDA Rates V2 provider should be added.
+        fixed: true
+      - action: Enter the API key using Test Data.
+        expected: The API key should be accepted.
+        fixed: true
+      - action: Select the required data sets in the Data set configuration field.
+        expected: The selected data sets should show in the Data set configuration field.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/oanda-rates-v2-documentation-draft-version-2
+        title: OANDA Rates V2 provider (preview)
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn marks this provider as preview and does not print the button label used to add it.
+      - Learn says to contact OANDA for an API key and does not give that key.
+
+  - id: OOB-GL-OANDA-EXRATE-IMPORT-314
+    title: Import currency exchange rates from OANDA Rates V2
+    entity: currency
+    app: Finance and Operations
+    preconditions:
+      - The Import currency exchange rates page is open.
+    triggers:
+      - '(?i)^\s*import currency exchange rates from (preview )?oanda rates v2\b'
+      - '(?i)^\s*import currency exchange rates from \(preview\) oanda rates v2\b'
+    required_fields: []
+    steps:
+      - action: Select the exchange rate type.
+        expected: The exchange rate type should be selected.
+        fixed: true
+      - action: Select (Preview) OANDA Rates V2 as the provider.
+        expected: (Preview) OANDA Rates V2 should show as the provider.
+        fixed: true
+      - action: Select the data set.
+        expected: The data set should be selected.
+        fixed: true
+      - action: Select the quote type.
+        expected: The quote type should be selected.
+        fixed: true
+      - action: Select the import date option.
+        expected: The import date option should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/oanda-rates-v2-documentation-draft-version-2
+        title: OANDA Rates V2 provider (preview)
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn groups the exchange rate type with the provider, and the data set with the quote type and import date option, and does not print separate button labels.
+      - Learn also names opening and closing bid, ask, and midpoint quotes, and high and low midpoint quotes, as quote types on this same import.
+
+  - id: OOB-GL-OANDA-SPOT-IMPORT-315
+    title: Import a real-time OANDA spot exchange rate
+    entity: currency
+    app: Finance and Operations
+    preconditions:
+      - The Import currency exchange rates page is open and (Preview) OANDA Rates V2 is the provider.
+    triggers:
+      - '(?i)^\s*import (a |the )?real-time spot exchange rate\b'
+      - '(?i)^\s*import (a |the )?oanda spot exchange rate\b'
+    required_fields: []
+    steps:
+      - action: Select Spot bid, Spot ask, or Spot midpoint as the quote type.
+        expected: The quote type should show Spot bid, Spot ask, or Spot midpoint.
+        fixed: true
+      - action: Select Current time as the import date option.
+        expected: The import date option should show Current time.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/oanda-rates-v2-documentation-draft-version-2
+        title: OANDA Rates V2 provider (preview)
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn states Spot bid, Spot ask, Spot midpoint, and Current time for a real-time import.
+
+  - id: OOB-GL-BANK-REPORT-CCY-FINISH-316
+    title: Finish adding reporting currency amounts to bank account transactions
+    entity: currency
+    app: Finance and Operations
+    preconditions:
+      - The Add reporting currency amounts to bank account transactions wizard is open.
+    triggers:
+      - '(?i)^\s*add reporting currency amounts to bank account transactions\b'
+      - '(?i)^\s*finish (the )?bank account reporting currency wizard\b'
+    required_fields: []
+    steps:
+      - action: Select Finish.
+        expected: The reporting currency amounts on the bank account transactions should be updated.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/dual-currency
+        title: Dual currency
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn starts this wizard at Cash and bank management, Setup, Add reporting currency amounts to bank account transactions, and this recipe starts on the open wizard.
+      - Learn says Cancel saves edits and does not update the amounts, and it does not print the page shown after Finish.
+
+  - id: OOB-GL-ASSET-REPORT-CCY-FINISH-317
+    title: Finish adding reporting currency amounts to fixed asset books
+    entity: currency
+    app: Finance and Operations
+    preconditions:
+      - The Add reporting currency amounts to fixed asset books wizard is open.
+    triggers:
+      - '(?i)^\s*add reporting currency amounts to fixed asset books\b'
+      - '(?i)^\s*finish (the )?fixed asset reporting currency wizard\b'
+    required_fields: []
+    steps:
+      - action: Set the Have you updated all the reporting currency amounts on the fixed asset book transactions option to Yes.
+        expected: The option should show Yes.
+        fixed: true
+      - action: Select Finish.
+        expected: The reporting currency amounts on the fixed asset book transactions should be updated.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/dual-currency
+        title: Dual currency
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn starts this wizard at Fixed assets, Setup, Add reporting currency amounts to fixed asset books, and this recipe starts on the open wizard.
+      - The option label on the page ends with a question mark, which the step omits so the action stays one sentence.
+      - Learn says that after the option is set to Yes, the wizard is no longer available.
+
+  - id: OOB-GL-CONSOL-DUAL-CCY-ENABLE-318
+    title: Enable dual currency in General ledger consolidation
+    entity: currency
+    app: Finance and Operations
+    preconditions:
+      - The Feature management workspace is open.
+    triggers:
+      - '(?i)^\s*enable dual currency functionality in general ledger consolidation\b'
+      - '(?i)^\s*turn on dual currency in general ledger consolidation\b'
+    required_fields: []
+    steps:
+      - action: Select Enable dual currency functionality in General ledger consolidation.
+        expected: Enable dual currency functionality in General ledger consolidation should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/dual-currency
+        title: Dual currency
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not describe a confirmation after this selection.
+
+  - id: OOB-GL-COLUMN-REPORT-CCY-319
+    title: Show reporting currency from the ledger on a column definition
+    entity: currency
+    app: Finance and Operations
+    preconditions:
+      - The column definition is open.
+    triggers:
+      - '(?i)^\s*show reporting currency from the ledger on (a |the )?column definition\b'
+      - '(?i)^\s*set (the )?column definition currency display to reporting currency from ledger\b'
+    required_fields: []
+    steps:
+      - action: In the Currency display setting, select Reporting currency from ledger.
+        expected: The Currency display setting should show Reporting currency from ledger.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/dual-currency
+        title: Dual currency
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also offers a Translate option for the reporting currency and does not print a currency code.
+
+  - id: OOB-GL-JOURNAL-REPORT-CCY-320
+    title: Override the reporting currency exchange rate on a journal line
+    entity: currency
+    app: Finance and Operations
+    preconditions:
+      - The journal line is open on the General tab.
+    triggers:
+      - '(?i)^\s*override (the )?reporting currency exchange rate\b'
+      - '(?i)^\s*change (the )?reporting currency exchange rate on (a |the )?journal line\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/dual-currency
+        title: Dual currency
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the reporting currency exchange rate is on the General tab of the journal lines and does not print the field label.
+
+  - id: OOB-GL-REVAL-PROFILE-CREATE-321
+    title: Create a currency revaluation posting profile
+    entity: currency
+    app: Finance and Operations
+    preconditions:
+      - The Currency revaluation posting profile page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?currency revaluation posting profile\b'
+      - '(?i)^\s*set up (a |the )?currency revaluation posting profile\b'
+    required_fields:
+      - Main account
+    steps:
+      - action: In the Currency code field, select All for all currencies or Table for a specific currency.
+        expected: The Currency code field should show All or Table.
+        fixed: true
+      - action: In the Account code field, select All, Group, or Table.
+        expected: The Account code field should show All, Group, or Table.
+        fixed: true
+      - action: In the Main account field, select the currency revaluation posting account.
+        expected: The Main account field should show the selected account.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/currency-revalue-posting-profile
+        title: Currency revaluation posting profiles
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn calls the Main account field mandatory and does not print a New or Save label.
+      - Learn names General ledger, Accounts payable, Accounts receivable, and Bank sections and does not print a step that opens those tabs.
+
+  - id: OOB-GL-MAIN-MANUAL-BLOCK-322
+    title: Block manual entry on a main account
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The Main accounts page is open.
+    triggers:
+      - '(?i)^\s*block manual entry on (a |the )?main account\b'
+      - '(?i)^\s*set do not allow manual entry on (a |the )?main account\b'
+    required_fields: []
+    steps:
+      - action: Select the Do not allow manual entry checkbox.
+        expected: The Do not allow manual entry checkbox should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/recommended-practices-pstg-prfles
+        title: Recommended practices for posting profiles
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - The checkbox sentence says Do not allow manual entry, and a later sentence on the page writes Do not all manual entry.
+
+  - id: OOB-GL-AUTO-TYPE-CREATE-323
+    title: Create default posting types for automatic transactions
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The Accounts for automatic transactions page is open.
+    triggers:
+      - '(?i)^\s*create default posting types for automatic transactions\b'
+      - '(?i)^\s*add default posting types on accounts for automatic transactions\b'
+    required_fields: []
+    steps:
+      - action: Select Create default types.
+        expected: The most common posting types should be added.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/accounts-for-auto-transactions
+        title: Accounts for automatic transactions
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not describe a dialog after Create default types.
+
+  - id: OOB-GL-AUTO-ACCOUNT-SELECT-324
+    title: Select the main account for an automatic transaction
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The Accounts for automatic transactions page is open and a posting type row is present.
+    triggers:
+      - '(?i)^\s*set (the )?main account for (an |a )?automatic transaction\b'
+      - '(?i)^\s*assign (a |the )?main account to (an |a )?automatic transaction posting type\b'
+    required_fields: []
+    steps:
+      - action: In the Main account field, select the main account.
+        expected: The Main account field should show the selected main account.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/accounts-for-auto-transactions
+        title: Accounts for automatic transactions
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says a blank Main account can produce the message that the account for the posting type cannot be found.
+      - The posting type tables on the page are examples and are not steps.
+
+  - id: OOB-GL-VENDOR-PAY-BANK-325
+    title: Set a vendor method of payment to a bank account
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The vendor methods of payment record is open on the General FastTab.
+    triggers:
+      - '(?i)^\s*set (a |the )?vendor method of payment to (a )?bank account\b'
+      - '(?i)^\s*choose (a )?bank account for (a |the )?vendor method of payment\b'
+    required_fields: []
+    steps:
+      - action: In the Account type field, select Bank.
+        expected: The Payment account field should be ready for a bank account.
+        fixed: true
+      - action: In the Payment account field, select the bank account.
+        expected: The Payment account field should show the selected bank account.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/accts-payble-posting
+        title: Accounts payable posting
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints Accounts payable, Payment setup, Methods of payment, and this recipe starts on the open record.
+      - Cash discounts and charges codes on this page do not include a click path.
+
+  - id: OOB-GL-VENDOR-PAY-LEDGER-326
+    title: Set a vendor method of payment to a ledger account
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The vendor methods of payment record is open on the General FastTab.
+    triggers:
+      - '(?i)^\s*set (a |the )?vendor method of payment to (a )?ledger account\b'
+      - '(?i)^\s*choose (a )?ledger account for (a |the )?vendor method of payment\b'
+    required_fields: []
+    steps:
+      - action: In the Account type field, select Ledger.
+        expected: The Payment account field should be ready for a main account.
+        fixed: true
+      - action: In the Payment account field, select the main account.
+        expected: The Payment account field should show the selected main account.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/accts-payble-posting
+        title: Accounts payable posting
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Ledger in Account type when Cash and bank management is not used, then select the main account in Payment account.
+
+  - id: OOB-GL-VENDOR-BRIDGE-ACCOUNT-327
+    title: Set the bridging account on a vendor method of payment
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The vendor methods of payment record is open on the General FastTab.
+    triggers:
+      - '(?i)^\s*set (the )?bridging account on (a |the )?vendor method of payment\b'
+      - '(?i)^\s*enter (a |the )?bridging account for (a |the )?vendor method of payment\b'
+    required_fields: []
+    steps:
+      - action: Enter the main account in the Bridging account field using Test Data.
+        expected: The Bridging account field should show the entered main account.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/accts-payble-posting
+        title: Accounts payable posting
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not print a separate save label for the Bridging account field.
+
+  - id: OOB-GL-VENDOR-PAY-FEE-328
+    title: Set a vendor payment fee main account
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The Payment fee page is open.
+    triggers:
+      - '(?i)^\s*set (a |the )?vendor payment fee main account\b'
+      - '(?i)^\s*assign (a |the )?main account to (a |the )?vendor payment fee\b'
+    required_fields: []
+    steps:
+      - action: In the Charge field, select Ledger.
+        expected: The Main account field should be available.
+        fixed: true
+      - action: In the Main account field, select the main account.
+        expected: The Main account field should show the selected main account.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/accts-payble-posting
+        title: Accounts payable posting
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Main account field becomes unavailable when Charge is Vendor.
+
+  - id: OOB-GL-CUST-PAY-BANK-329
+    title: Set a customer method of payment to a bank account
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The customer methods of payment record is open on the General FastTab.
+    triggers:
+      - '(?i)^\s*set (a |the )?customer method of payment to (a )?bank account\b'
+      - '(?i)^\s*choose (a )?bank account for (a |the )?customer method of payment\b'
+    required_fields: []
+    steps:
+      - action: In the Account type field, select Bank.
+        expected: The Payment account field should be ready for a bank account.
+        fixed: true
+      - action: In the Payment account field, select the bank account.
+        expected: The Payment account field should show the selected bank account.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/accts-recvble-posting
+        title: Accounts receivable posting
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - This article does not print the methods of payment menu path, and it places the Posting section on the General FastTab.
+      - Cash discounts, charges codes, and commission posting on this page do not include a click path.
+
+  - id: OOB-GL-CUST-PAY-LEDGER-330
+    title: Set a customer method of payment to a ledger account
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The customer methods of payment record is open on the General FastTab.
+    triggers:
+      - '(?i)^\s*set (a |the )?customer method of payment to (a )?ledger account\b'
+      - '(?i)^\s*choose (a )?ledger account for (a |the )?customer method of payment\b'
+    required_fields: []
+    steps:
+      - action: In the Account type field, select Ledger.
+        expected: The Payment account field should be ready for a main account.
+        fixed: true
+      - action: In the Payment account field, select the main account.
+        expected: The Payment account field should show the selected main account.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/accts-recvble-posting
+        title: Accounts receivable posting
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Ledger in Account type and then the main account in Payment account.
+
+  - id: OOB-GL-CUST-BRIDGE-ACCOUNT-331
+    title: Set the bridging account on a customer method of payment
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The customer methods of payment record is open on the General FastTab.
+    triggers:
+      - '(?i)^\s*set (the )?bridging account on (a |the )?customer method of payment\b'
+      - '(?i)^\s*enter (a |the )?bridging account for (a |the )?customer method of payment\b'
+    required_fields: []
+    steps:
+      - action: Enter the main account in the Bridging account field using Test Data.
+        expected: The Bridging account field should show the entered main account.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/accts-recvble-posting
+        title: Accounts receivable posting
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not print a separate save label for the Bridging account field.
+
+  - id: OOB-GL-CUST-PAY-FEE-332
+    title: Set a customer payment fee main account
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The customer payment fee record is open.
+    triggers:
+      - '(?i)^\s*set (a |the )?customer payment fee main account\b'
+      - '(?i)^\s*assign (a |the )?main account to (a |the )?customer payment fee\b'
+    required_fields: []
+    steps:
+      - action: In the Charge field, select Ledger.
+        expected: The Main account field should be available.
+        fixed: true
+      - action: In the Main account field, select the main account.
+        expected: The Main account field should show the selected main account.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/accts-recvble-posting
+        title: Accounts receivable posting
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to set the Main account field when Charge is Ledger, and that the field is unavailable when Charge is Customer.
+      - Learn does not print the customer payment fee page title.
+
+  - id: OOB-GL-CUST-RECON-DIFF-333
+    title: Print the customer to ledger reconciliation report with differences only
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The Customer to ledger reconciliation report is open for printing.
+    triggers:
+      - '(?i)^\s*print (the )?customer to ledger reconciliation report with differences only\b'
+      - '(?i)^\s*show differences only on (the )?customer to ledger reconciliation report\b'
+    required_fields: []
+    steps:
+      - action: Select the Differences only parameter.
+        expected: The Differences only parameter should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/accts-recvble-posting
+        title: Accounts receivable posting
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not print the name of the dialog that contains Differences only.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/ledger-journal-types
+    reason: The page lists journal types in a reference table and does not give a click path.

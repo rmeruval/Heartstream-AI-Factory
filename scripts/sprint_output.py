@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Resolve Sprint output folders and write the per-test-case pack.
 
-Finished workbooks go in Sprints/<current>/<feature>/.
-Each test-case folder is Sprints/<current>/<feature>/<user-story-id>/<Test Case ID>/.
+Finished workbooks go in <content-clone>/Sprints/<current>/<feature>/.
+Each test-case folder is <content-clone>/Sprints/<current>/<feature>/<user-story-id>/<Test Case ID>/.
+The content clone is content_repo.local_clone. These folders are not written inside the factory.
 Test-case working JSON stays under artifacts/intake/test_cases/<input-stem>/.
 
   python scripts/sprint_output.py resolve --input <workbook> --json
@@ -49,29 +50,49 @@ def sanitize_feature_name(name: str) -> str:
     return cleaned or "feature"
 
 
+def _config_data() -> dict[str, Any]:
+    try:
+        import yaml
+    except ImportError:
+        return {}
+    for relative in (".cursor/config.yaml", ".claude/config.yaml"):
+        path = ROOT / relative
+        if path.is_file():
+            return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    return {}
+
+
 def load_sprint_config() -> tuple[str, str]:
     root_name = "Sprints"
     current = "Sprint_1"
-    for relative in (".cursor/config.yaml", ".claude/config.yaml"):
-        path = ROOT / relative
-        if not path.is_file():
-            continue
-        try:
-            import yaml
-        except ImportError:
-            break
-        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-        sprints = data.get("sprints")
-        if isinstance(sprints, dict):
-            root_name = str(sprints.get("root") or root_name)
-            current = str(sprints.get("current") or current)
-            break
+    sprints = _config_data().get("sprints")
+    if isinstance(sprints, dict):
+        root_name = str(sprints.get("root") or root_name)
+        current = str(sprints.get("current") or current)
     return root_name, current
 
 
+def content_clone() -> Path:
+    """Local test-suite checkout. Sprint and process folders are written only here."""
+    block = _config_data().get("content_repo")
+    raw = ""
+    if isinstance(block, dict):
+        raw = str(block.get("local_clone") or "").strip()
+    if not raw:
+        raise SystemExit("FAIL: content_repo.local_clone is not set")
+    clone = Path(raw)
+    if not clone.is_absolute():
+        clone = ROOT / clone
+    return clone.resolve()
+
+
 def sprint_dir() -> Path:
-    root_name, current = load_sprint_config()
-    return ROOT / root_name / current
+    _root_name, current = load_sprint_config()
+    return content_clone() / "Sprints" / current
+
+
+def process_dir() -> Path:
+    return content_clone() / "Business_Sub_Process"
 
 
 def working_dir(stem: str) -> Path:
@@ -151,8 +172,8 @@ def _blocked(question: str) -> dict[str, Any]:
 def _workbook_sprint_feature(workbook: Path) -> Path | None:
     """Return the feature folder when the workbook already sits under the current sprint.
 
-    ``Sprints/Sprint_1/<feature>/...`` returns that feature folder.
-    A workbook placed directly in ``Sprints/Sprint_1/`` returns None.
+    ``<content-clone>/Sprints/Sprint_1/<feature>/...`` returns that feature folder.
+    A workbook placed directly in the sprint directory returns None.
     """
     sprint = sprint_dir().resolve()
     parent = workbook.resolve().parent
@@ -245,6 +266,8 @@ def resolve_feature(
         "feature": feature,
         "feature_dir": str(feature_path),
         "sprint_dir": str(sprint_dir()),
+        "process_dir": str(process_dir()),
+        "process_feature_dir": str(process_dir() / feature),
         "working_dir": str(working_dir(stem)),
         "question": None,
     }

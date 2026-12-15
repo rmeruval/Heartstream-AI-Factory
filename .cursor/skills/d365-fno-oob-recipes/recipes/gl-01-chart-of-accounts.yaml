@@ -1,0 +1,921 @@
+area: general-ledger-chart-of-accounts
+recipes:
+  - id: OOB-GL-TOTALS-001
+    title: Open account intervals for a total main account
+    entity: main account
+    app: Finance and Operations
+    preconditions:
+      - A Total main account is open on the General tab.
+    triggers:
+      - '(?i)^\s*open (the )?account interval page\b'
+      - '(?i)^\s*configure (the )?total main account type\b'
+    required_fields: []
+    steps:
+      - action: On the General tab, select Totals.
+        expected: The Account interval page should be displayed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/main-account-types"
+        title: Main account types
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Totals on the General tab after a Total main account type is selected.
+      - Learn says Total main accounts cannot be suspended and does not give the Active from or Active to clicks.
+
+  - id: OOB-GL-CATEGORY-NEW-001
+    title: Create a main account category
+    entity: main account
+    app: Finance and Operations
+    preconditions:
+      - The Main account categories page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?main account categor(y|ies)\b'
+      - '(?i)^\s*set up (a |the )?main account categor(y|ies)\b'
+      - '(?i)^\s*add (a |the )?main account categor(y|ies)\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new main account category should be ready for entry.
+        fixed: true
+      - action: Enter the Main account category and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: true
+      - action: In the Main account type field, select the main account type.
+        expected: The selected main account type should be shown.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/set-up-main-account-categories"
+        title: Set up main account categories
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not describe the screen that Select New opens.
+      - Learn states this article uses the USMF demo company.
+      - Learn states default main account categories can be renamed and not deleted, and it does not give the rename clicks.
+
+  - id: OOB-GL-CATEGORY-LINK-001
+    title: Link main accounts to a main account category
+    entity: main account
+    app: Finance and Operations
+    preconditions:
+      - A main account category is open.
+    triggers:
+      - '(?i)^\s*link main accounts to (a |the )?main account categor(y|ies)\b'
+      - '(?i)^\s*assign main accounts to (a |the )?main account categor(y|ies)\b'
+    required_fields: []
+    steps:
+      - action: Click Link main accounts.
+        expected: A list of main accounts should be displayed.
+        fixed: true
+      - action: Select or clear the Linked option for the main accounts.
+        expected: The Linked column should show the chosen main accounts.
+        fixed: true
+      - action: Select OK.
+        expected: The Yes confirmation should be displayed.
+        fixed: true
+      - action: Select Yes.
+        expected: The link list should close.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/set-up-main-account-categories"
+        title: Set up main account categories
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also says to check the boxes in the Linked column.
+      - Learn does not describe the prompt after OK or the page after Yes.
+
+  - id: OOB-GL-ALIAS-NEW-001
+    title: Create a ledger account alias
+    entity: main account
+    app: Finance and Operations
+    preconditions:
+      - The Ledger account alias page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?ledger account alias\b'
+      - '(?i)^\s*set up (a |the )?ledger account alias\b'
+      - '(?i)^\s*create (an |a |the )?account alias\b'
+    required_fields: []
+    steps:
+      - action: Click New.
+        expected: A new ledger account alias should be ready for entry.
+        fixed: true
+      - action: Enter the Ledger account alias using Test Data.
+        expected: The entered value should be accepted.
+        fixed: true
+      - action: In the Account structure field, select the structure the account and dimensions belong to.
+        expected: The account structure should be shown.
+        fixed: true
+      - action: In the Company field, in the list, select the company that the alias applies to.
+        expected: The company should be shown.
+        fixed: true
+      - action: Enter the Ledger account alias definition using Test Data.
+        expected: The account and dimensions should be accepted.
+        fixed: true
+      - action: In the Initial focus field, select the dimension that will have focus when the alias is used.
+        expected: The initial focus dimension should be shown.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/set-up-ledger-account-alias"
+        title: Set up a ledger account alias
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to type a value in the Ledger account alias field and to specify the account and dimensions in Ledger account alias definition.
+      - Learn does not list the segment labels inside Ledger account alias definition.
+      - Learn says the account and dimensions populate when the shortcut is used, and focus then moves to the Initial focus dimension.
+      - Learn states this procedure uses demo data company USMF.
+
+  - id: OOB-GL-MAIN-NEW-001
+    title: Create a main account
+    entity: main account
+    app: Finance and Operations
+    preconditions:
+      - The Main accounts page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?main account\b(?!\s+categor)'
+      - '(?i)^\s*add (a |the )?main account to (a |the |an existing )?chart of accounts\b'
+    required_fields: []
+    steps:
+      - action: Click New.
+        expected: A new main account should be ready for entry.
+        fixed: true
+      - action: Enter the Main account and Name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: true
+      - action: In the Main account type field, select the main account type.
+        expected: The selected main account type should be shown.
+        fixed: true
+      - action: In the list, select the account category the main account belongs to.
+        expected: The account category should be selected.
+        fixed: true
+      - action: In the list, click the link in the selected row.
+        expected: The selected account category should be applied.
+        fixed: true
+      - action: Change the default debit or credit balance.
+        expected: The debit or credit balance should show the changed value.
+        fixed: true
+      - action: In the Default currency field, select a value from the list of currencies.
+        expected: The currency list should be displayed.
+        fixed: true
+      - action: In the list, find and select the desired record.
+        expected: The currency record should be selected.
+        fixed: true
+      - action: In the list, click the link in the selected row.
+        expected: The selected currency should be applied.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/create-main-account"
+        title: Create a main account
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the debit or credit balance control.
+      - Learn does not list the main account type values on this page.
+      - Learn does not describe what the list link opens.
+      - The same recording continues with legal entity overrides and financial reporting, which are separate recipes.
+      - Learn states this recording uses the USMF demo company.
+
+  - id: OOB-GL-MAIN-OVERRIDE-001
+    title: Add a legal entity override on a main account
+    entity: main account
+    app: Finance and Operations
+    preconditions:
+      - The main account is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?legal entity override on (a |the )?main account\b'
+      - '(?i)^\s*set (a |the )?legal entity override on (a |the )?main account\b'
+    required_fields: []
+    steps:
+      - action: Toggle the expansion of the Legal entity overrides section.
+        expected: The Legal entity overrides section should be expanded.
+        fixed: true
+      - action: Click Add to select a legal entity.
+        expected: A list of legal entities should be displayed.
+        fixed: true
+      - action: In the list, select the Legal entity.
+        expected: The legal entity should be selected.
+        fixed: true
+      - action: Click Add.
+        expected: The legal entity should be added to the overrides.
+        fixed: true
+      - action: In the list, mark the selected row.
+        expected: The override row should be marked.
+        fixed: true
+      - action: Select or clear the Suspended checkbox.
+        expected: The Suspended checkbox should show the chosen state.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/create-main-account"
+        title: Create a main account
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print a control label for toggling the section or for marking the row.
+      - Learn prints Add twice and does not name a dialog.
+      - Learn states this recording uses the USMF demo company.
+
+  - id: OOB-GL-MAIN-FX-001
+    title: Set financial reporting on a main account
+    entity: main account
+    app: Finance and Operations
+    preconditions:
+      - The main account is open.
+    triggers:
+      - '(?i)^\s*set financial reporting on (a |the )?main account\b'
+      - '(?i)^\s*set (the )?exchange rate type on (a |the )?main account\b'
+      - '(?i)^\s*set (the )?currency translation type on (a |the )?main account\b'
+    required_fields: []
+    steps:
+      - action: Expand the Financial reporting section.
+        expected: The Financial reporting section should be expanded.
+        fixed: true
+      - action: In the Exchange rate type field, click the drop-down button to open the lookup.
+        expected: The Exchange rate type lookup should be displayed.
+        fixed: true
+      - action: In the list, select the Exchange rate type for the account.
+        expected: The exchange rate type should be selected.
+        fixed: true
+      - action: In the list, click the link in the selected row.
+        expected: The selected exchange rate type should be applied.
+        fixed: true
+      - action: In the Currency translation type field, select the method for calculating exchange rates for the account.
+        expected: The currency translation type should be shown.
+        fixed: true
+      - action: Close the page.
+        expected: The main account page should close.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/create-main-account"
+        title: Create a main account
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print a text label for the drop-down button.
+      - Learn does not print the close control.
+      - Learn states this recording uses the USMF demo company.
+
+  - id: OOB-GL-MAIN-DELETE-001
+    title: Delete a main account
+    entity: main account
+    app: Finance and Operations
+    preconditions:
+      - The Main accounts page is open.
+    triggers:
+      - '(?i)^\s*delete (a |the )?main account\b'
+      - '(?i)^\s*remove (a |the )?main account\b'
+    required_fields: []
+    steps:
+      - action: Select the main account that you want to delete.
+        expected: The main account should be selected.
+        fixed: true
+      - action: Select Delete.
+        expected: A confirmation should be displayed.
+        fixed: true
+      - action: Confirm the action.
+        expected: A reference check should run before the deletion is committed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/delete-main-account"
+        title: Delete a main account
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select Delete and confirm the action, and it does not print the confirm button label.
+      - Learn says a reference check message can appear while the main account is checked for references.
+      - Learn describes suspend or rename when deletion is blocked and does not give those clicks.
+
+  - id: OOB-GL-ALLOC-NEW-001
+    title: Create an allocation term
+    entity: main account
+    app: Finance and Operations
+    preconditions:
+      - The main account is open.
+    triggers:
+      - '(?i)^\s*create (an |a |the )?allocation term\b'
+      - '(?i)^\s*add (an |a |the )?allocation term\b'
+    required_fields: []
+    steps:
+      - action: On the Legal entity overrides FastTab, select Add.
+        expected: The company selection should be displayed.
+        fixed: true
+      - action: Select the Company.
+        expected: The company should be selected.
+        fixed: true
+      - action: Select Add.
+        expected: The company should be added on the legal entity override.
+        fixed: true
+      - action: Select the Allocation check box.
+        expected: The Allocation check box should be selected.
+        fixed: true
+      - action: Select Allocation terms.
+        expected: The allocation terms should be displayed.
+        fixed: true
+      - action: Select New.
+        expected: A new allocation term should be ready for entry.
+        fixed: true
+      - action: Enter the Percent using Test Data.
+        expected: The entered percent should be accepted.
+        fixed: true
+      - action: On the Source financial dimension FastTab, select Specific or Unspecific in Selection criteria for each financial dimension.
+        expected: The selection criteria should be shown for each financial dimension.
+        fixed: true
+      - action: In the drop-down box, select the financial dimension value when Selection criteria is Specific.
+        expected: The financial dimension value should be shown for each Specific dimension.
+        fixed: true
+      - action: On the Destination ledger account FastTab, in the To account field, select the main account.
+        expected: The destination main account should be shown.
+        fixed: true
+      - action: Select Yes or No in Keep source financial dimensions for each financial dimension.
+        expected: The keep option should be shown for each financial dimension.
+        fixed: true
+      - action: In the drop-down box, select the financial dimension value when Keep source financial dimensions is No.
+        expected: The destination financial dimension value should be shown.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/main-account-allocation-terms"
+        title: Allocation terms
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the Allocation terms button is available after the Allocation check box is selected.
+      - Learn says Unspecific and Yes need no further value.
+      - Learn does not print a text label for the drop-down box.
+      - Learn says to repeat these steps for each additional allocation and to close all pages, and it does not print the close control.
+      - Learn names a Total percent field that shows the sum of the allocations.
+      - Learn says a warning can display on save when the destination main account matches the source, and it does not print Save in this procedure.
+      - Learn says a shared chart of accounts needs allocation terms for each legal entity.
+
+  - id: OOB-GL-ALLOC-EDIT-001
+    title: Edit an allocation term
+    entity: main account
+    app: Finance and Operations
+    preconditions:
+      - The main account is open.
+    triggers:
+      - '(?i)^\s*edit (an |a |the )?allocation term\b'
+      - '(?i)^\s*modify (an |a |the )?allocation term\b'
+    required_fields: []
+    steps:
+      - action: On the Legal entity overrides FastTab, select Add.
+        expected: The company selection should be displayed.
+        fixed: true
+      - action: Select the Company.
+        expected: The company should be selected.
+        fixed: true
+      - action: Select Add.
+        expected: The company should be added on the legal entity override.
+        fixed: true
+      - action: Select the Allocation check box.
+        expected: The Allocation check box should be selected.
+        fixed: true
+      - action: Select Allocation terms.
+        expected: The allocation terms should be displayed.
+        fixed: true
+      - action: Select Edit.
+        expected: The default allocation term should be open for edit.
+        fixed: true
+      - action: Enter the Percent using Test Data.
+        expected: The entered percent should be accepted.
+        fixed: true
+      - action: On the Source financial dimension FastTab, select Specific or Unspecific in Selection criteria for each financial dimension.
+        expected: The selection criteria should be shown for each financial dimension.
+        fixed: true
+      - action: In the drop-down box, select the financial dimension value when Selection criteria is Specific.
+        expected: The financial dimension value should be shown for each Specific dimension.
+        fixed: true
+      - action: On the Destination ledger account FastTab, in the To account field, select the main account.
+        expected: The destination main account should be shown.
+        fixed: true
+      - action: Select Yes or No in Keep source financial dimensions for each financial dimension.
+        expected: The keep option should be shown for each financial dimension.
+        fixed: true
+      - action: In the drop-down box, select the financial dimension value when Keep source financial dimensions is No.
+        expected: The destination financial dimension value should be shown.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/main-account-allocation-terms"
+        title: Allocation terms
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select Edit to modify the default record.
+      - Learn says Unspecific and Yes need no further value.
+      - Learn does not print a text label for the drop-down box.
+      - Learn does not print the close control.
+
+  - id: OOB-GL-ALLOC-COPY-001
+    title: Copy an allocation term
+    entity: main account
+    app: Finance and Operations
+    preconditions:
+      - An allocation term is selected.
+    triggers:
+      - '(?i)^\s*copy (an |a |the )?allocation term\b'
+      - '(?i)^\s*duplicate (an |a |the )?allocation term\b'
+    required_fields: []
+    steps:
+      - action: Select the Copy button.
+        expected: A duplicate of the selected allocation should be displayed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/main-account-allocation-terms"
+        title: Allocation terms
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Copy button duplicates the selected allocation and does not describe the screen that opens.
+
+  - id: OOB-GL-TAG-DELIMITER-001
+    title: Set the financial tag delimiter
+    entity: main account
+    app: Finance and Operations
+    preconditions:
+      - The General ledger parameters page is open.
+    triggers:
+      - '(?i)^\s*set (the )?financial tag delimiter\b'
+      - '(?i)^\s*define (the )?financial tag delimiter\b'
+    required_fields: []
+    steps:
+      - action: Select Financial tags.
+        expected: The Financial tags settings should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered delimiter should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-tag"
+        title: Financial tags
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to specify the delimiter and does not print the field label.
+      - Learn says to define the delimiter before any financial tags, and that it cannot be changed after it is defined.
+      - Learn says the delimiter must not be used in tag values.
+
+  - id: OOB-GL-TAG-NEW-001
+    title: Create a financial tag
+    entity: main account
+    app: Finance and Operations
+    preconditions:
+      - The Financial tags feature is enabled.
+      - The Financial tags page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?financial tag\b(?!\s+rule)'
+      - '(?i)^\s*add (a |the )?financial tag\b(?!\s+rule)'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new financial tag should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered label should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Value type field, select Text, List, or Custom list.
+        expected: The selected value type should be shown.
+        fixed: true
+      - action: In the Use values from field, select the value source when the Value type is List.
+        expected: The value source should be shown when the value type is List.
+        fixed: true
+      - action: Select Tag values when the Value type is Custom list.
+        expected: The custom list of tag values should be displayed.
+        fixed: true
+      - action: Select Activate.
+        expected: The financial tag should be activated.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-tag"
+        title: Financial tags
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to enter a label and does not print the field label.
+      - Learn says the label must start with a letter or underscore and can contain only letters, numbers, and underscores.
+      - Learn says a tag can be deactivated and cannot be deleted, and it does not give the deactivate clicks.
+      - Learn describes journal header defaulting and does not name those entry controls.
+      - Learn states Fixed list and Fixed custom list are a later value-type change, covered by a separate recipe.
+
+  - id: OOB-GL-TAG-FIXED-001
+    title: Change a financial tag to a fixed list
+    entity: main account
+    app: Finance and Operations
+    preconditions:
+      - The Financial tags page is open.
+    triggers:
+      - '(?i)^\s*change (a |the )?financial tag to (a )?fixed (custom )?list\b'
+      - '(?i)^\s*set (a |the )?financial tag value type to fixed (custom )?list\b'
+    required_fields: []
+    steps:
+      - action: Select the financial tag.
+        expected: The financial tag should be selected.
+        fixed: true
+      - action: In the Value type field, select Fixed list or Fixed custom list.
+        expected: The fixed value type should be shown.
+        fixed: true
+      - action: Select Activate.
+        expected: The financial tag should be activated.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-tag"
+        title: Financial tags
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn states Fixed list and Fixed custom list begin in Dynamics 365 Finance version 10.0.44.
+      - Learn states only values that exist in the list are accepted after this change.
+      - Learn does not print a separate control label for selecting the tag row.
+
+  - id: OOB-GL-TAG-VOUCHER-001
+    title: Edit financial tags on a posted voucher
+    entity: main account
+    app: Finance and Operations
+    preconditions:
+      - The Allow edits to internal data on general ledger vouchers feature is enabled.
+      - Voucher transactions is open.
+    triggers:
+      - '(?i)^\s*edit financial tags on (a |the )?posted voucher\b'
+      - '(?i)^\s*correct (the )?financial tags after posting\b'
+    required_fields: []
+    steps:
+      - action: Use the query to find the transactions to edit.
+        expected: The matching voucher transactions should be listed.
+        fixed: true
+      - action: Select the lines in Voucher transactions.
+        expected: The lines should be selected.
+        fixed: true
+      - action: Select Edit internal voucher data.
+        expected: The selected lines should be displayed with current financial tags and new financial tags.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The new financial tag values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-tag"
+        title: Financial tags
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to enable Allow edits to internal data on general ledger vouchers, and that Financial tags must also be enabled for tag edits.
+      - Learn does not name the query control.
+      - Learn says the current tag values default into the new tags and does not name each new tag field.
+      - Learn names a Bulk update selected records button for mass updates and does not describe that dialog.
+
+  - id: OOB-GL-TAG-FILTER-001
+    title: Filter voucher transactions by financial tag
+    entity: main account
+    app: Finance and Operations
+    preconditions:
+      - The voucher transactions query page is open.
+    triggers:
+      - '(?i)^\s*filter voucher transactions by (a |the )?financial tag\b'
+      - '(?i)^\s*filter (the )?voucher transactions by financial tag\b'
+    required_fields: []
+    steps:
+      - action: Select General journal account entry as the table.
+        expected: The financial tag fields should appear with their configured names.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-tag"
+        title: Financial tags
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says not to select the Financial tags table, which shows generic Tag01 and Tag02 names.
+      - Learn does not print the query table-selector label.
+      - Learn says deactivated tags can be shown by selecting Show inactive financial tags, and it does not expand that click.
+
+  - id: OOB-GL-TAGRULE-NEW-001
+    title: Create a financial tag rule
+    entity: main account
+    app: Finance and Operations
+    preconditions:
+      - The Financial tag defaulting rules feature is enabled.
+      - At least one financial tag exists in the company.
+      - The Financial tag rules page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?financial tag rule\b'
+      - '(?i)^\s*add (a |the )?financial tag rule\b'
+    required_fields:
+      - Transaction entry point
+      - Transaction level
+      - Target
+    steps:
+      - action: Select New.
+        expected: The new financial tag rule dialog should be displayed.
+        fixed: true
+      - action: Enter Transaction entry point, Transaction level, and Target using Test Data.
+        expected: The required values should be accepted.
+        fixed: true
+      - action: On the Formula tab, enter a Power Fx formula using Test Data.
+        expected: The formula should be accepted on the Formula tab.
+        fixed: true
+      - action: On the Conditions tab, build the conditions and outcomes.
+        expected: The conditions and outcomes should be shown.
+        fixed: true
+      - action: Review the Name, Enabled, and Overwrite existing value values.
+        expected: The Name, Enabled, and Overwrite existing value values should be shown.
+        fixed: true
+      - action: Select OK.
+        expected: The new financial tag rule should be saved.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-tag-defaulting"
+        title: Financial tag rules
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn states this feature is available as of Microsoft Dynamics 365 Finance version 10.0.42 in Feature management.
+      - Learn says General journal and Global general journal share one financial tag rule setup.
+      - Learn names Transaction entry point, Transaction level, and Target as required and says the dialog has other fields it does not name.
+      - Learn does not print the rule builder control labels on the Conditions tab.
+      - Learn says system rules can be enabled or disabled and does not give those clicks.
+
+  - id: OOB-GL-TAGRULE-SIM-001
+    title: Simulate a financial tag rule
+    entity: main account
+    app: Finance and Operations
+    preconditions:
+      - The Financial tag rules page is open.
+    triggers:
+      - '(?i)^\s*simulate (a |the )?financial tag rule\b'
+    required_fields: []
+    steps:
+      - action: Select Simulate.
+        expected: The simulation should be displayed.
+        fixed: true
+      - action: Choose an existing journal.
+        expected: The simulation should show the financial tag value for each line.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-tag-defaulting"
+        title: Financial tag rules
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn also says to select Simulate while creating a new rule.
+      - Learn does not print the journal chooser label.
+
+  - id: OOB-GL-TAGRULE-COPYIN-001
+    title: Copy a financial tag rule within a legal entity
+    entity: main account
+    app: Finance and Operations
+    preconditions:
+      - A financial tag rule is selected in the current legal entity.
+    triggers:
+      - '(?i)^\s*copy (a |the )?financial tag rule within (a |the )?legal entity\b'
+    required_fields: []
+    steps:
+      - action: Select Copy within legal entity.
+        expected: The copy wizard should be displayed.
+        fixed: true
+      - action: On the first page of the copy wizard, select the additional transaction type destinations.
+        expected: The selected destinations should be shown.
+        fixed: true
+      - action: On the second page of the wizard, review the selections.
+        expected: The selections should be shown for review.
+        fixed: true
+      - action: Select Finish.
+        expected: The copy wizard should finish.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-tag-defaulting"
+        title: Financial tag rules
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print a button label separate from Copy within legal entity.
+      - Learn does not describe the page after Finish.
+
+  - id: OOB-GL-TAGRULE-COPYTO-001
+    title: Copy a financial tag rule to another legal entity
+    entity: main account
+    app: Finance and Operations
+    preconditions:
+      - The Financial tag rules page is open.
+    triggers:
+      - '(?i)^\s*copy (a |the )?financial tag rule to another legal entity\b'
+      - '(?i)^\s*copy (a |the )?financial tag rule to (a |the )?other legal entity\b'
+    required_fields: []
+    steps:
+      - action: Select one or more financial tag rules.
+        expected: The rules should be selected.
+        fixed: true
+      - action: Select Copy to other legal entity.
+        expected: The copy wizard should be displayed.
+        fixed: true
+      - action: Review the legal entities on the first page of the copy wizard.
+        expected: The legal entities where tags are defined and active should be shown.
+        fixed: true
+      - action: On the Mapping options page, map the rule to the tag when the tag name differs.
+        expected: The tag name mapping should be shown.
+        fixed: true
+      - action: On the last page of the wizard, review the selections.
+        expected: The selections should be shown for review.
+        fixed: true
+      - action: Select Finish.
+        expected: The copy wizard should finish.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-tag-defaulting"
+        title: Financial tag rules
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the first page shows legal entities and does not say to select them.
+      - Learn does not print a button label separate from Copy to other legal entity.
+      - Learn does not print the mapping control labels on the Mapping options page.
+      - Learn does not describe the page after Finish.
+
+  - id: OOB-GL-DIM-ENTITY-001
+    title: Create an entity-backed financial dimension
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The Financial dimensions page is open.
+      - The system is in maintenance mode.
+    triggers:
+      - '(?i)^\s*create (an |a |the )?entity-backed financial dimension\b'
+      - '(?i)^\s*add (an |a |the )?entity-backed financial dimension\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new financial dimension should be ready for entry.
+        fixed: true
+      - action: In the Use values from field, select a system-defined entity.
+        expected: The selected entity should be shown.
+        fixed: true
+      - action: Enter the Dimension name using Test Data.
+        expected: The entered dimension name should be accepted.
+        fixed: true
+      - action: Select Activate.
+        expected: The activation message should be displayed.
+        fixed: true
+      - action: Select Close on the activation message.
+        expected: The activation message should close.
+        fixed: true
+      - action: Select Activate.
+        expected: The batch activation schedule should be displayed.
+        fixed: true
+      - action: Select Dimension values.
+        expected: The dimension values list should be displayed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/define-financial-dimensions"
+        title: Define financial dimensions
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn states the system must be in maintenance mode when activating financial dimensions.
+      - Learn states the dimension name must start with a letter or underscore and cannot contain spaces or special characters.
+      - Learn says not to use the chart of accounts delimiter in the dimension name.
+      - Learn says the second Activate can run as a batch and does not name the date or time fields.
+      - The custom dimension procedure on this page selects Activate twice and does not include Close.
+      - Learn says a company name in the dimension values list means the values are company specific.
+      - Learn states this guide uses the USMF demo company.
+
+  - id: OOB-GL-DIM-CUSTOM-001
+    title: Create a custom financial dimension
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The Financial dimensions page is open.
+      - The system is in maintenance mode.
+    triggers:
+      - '(?i)^\s*create (a |the )?custom financial dimension\b'
+      - '(?i)^\s*add (a |the )?custom financial dimension\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new financial dimension should be ready for entry.
+        fixed: true
+      - action: In the Use values from field, select Custom dimension.
+        expected: Custom dimension should be shown.
+        fixed: true
+      - action: Enter the Dimension name using Test Data.
+        expected: The entered dimension name should be accepted.
+        fixed: true
+      - action: Select Activate.
+        expected: The table should update with the financial dimension name.
+        fixed: true
+      - action: Select Activate.
+        expected: The batch activation schedule should be displayed.
+        fixed: true
+      - action: On the Action pane, select Dimension values.
+        expected: The Financial dimension values page should be displayed.
+        fixed: true
+      - action: Select New.
+        expected: A new dimension value should be ready for entry.
+        fixed: true
+      - action: Enter the Dimension value and Description using Test Data.
+        expected: The entered dimension value and description should be accepted.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/define-financial-dimensions"
+        title: Define financial dimensions
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to specify a format mask and does not print that field label.
+      - Learn states dimension values have a maximum length of 30 characters.
+      - Learn states the dimension name must start with a letter or underscore and cannot contain spaces or special characters.
+      - Learn says not to use the chart of accounts delimiter in the dimension name or dimension value.
+      - The entity-backed procedure on this page selects Close on the activation message between the two Activate clicks, and this procedure does not.
+      - Learn says the second Activate can run by batch and does not name the date or time fields.
+      - Learn states this guide uses the USMF demo company.
+
+  - id: OOB-GL-DIM-ACTIVATE-001
+    title: Activate a financial dimension
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - A financial dimension is selected on the Financial dimensions page.
+      - The system is in maintenance mode.
+    triggers:
+      - '(?i)^\s*activate (an |a |the )?financial dimension\b'
+      - '(?i)^\s*activate (an |a |the )?inactive financial dimension\b'
+    required_fields: []
+    steps:
+      - action: Select Activate.
+        expected: The activation message should be displayed.
+        fixed: true
+      - action: Select Close on the activation message.
+        expected: The activation message should close.
+        fixed: true
+      - action: Select Activate.
+        expected: The batch activation schedule should be displayed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/define-financial-dimensions"
+        title: Define financial dimensions
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - These clicks follow the entity-backed procedure.
+      - The custom dimension procedure on the same page selects Activate twice and does not include Close.
+      - Learn says the second Activate can be scheduled as a batch and does not name the date or time fields.
+      - Learn states the system must be in maintenance mode when activating financial dimensions.
+
+  - id: OOB-GL-DIM-ACTALL-001
+    title: Activate all financial dimensions
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The Financial dimensions page is open.
+      - The system is in maintenance mode.
+    triggers:
+      - '(?i)^\s*activate all financial dimensions\b'
+      - '(?i)^\s*activate inactive financial dimensions\b'
+    required_fields: []
+    steps:
+      - action: Select Activate all.
+        expected: The Status changes field should show the dimensions updated to active.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/define-financial-dimensions"
+        title: Define financial dimensions
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Activate all updates every inactive or renamed dimension, so it does not need to be repeated for each dimension.
+      - Learn points to Financial dimension activation for conditions that can block activation and does not list those conditions here.
+      - Learn states the system must be in maintenance mode when activating financial dimensions.
+
+skipped:
+  - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/plan-chart-of-accounts"
+    reason: The page is planning guidance, and its delimiter change is only a menu path with no click sequence on an open page.
+  - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/plan-local-chart-of-accounts"
+    reason: The numbered items are planning outlines for a local chart of accounts and do not name a click path on an open page.
+  - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-tag-financial-dimension"
+    reason: The page compares financial tags with financial dimensions and has no click path.
+  - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-tag-rule-reference"
+    reason: The page is a field reference for financial tag rules and has no click path.
+  - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-dimensions"
+    reason: The page explains financial dimension types and does not include a click path.

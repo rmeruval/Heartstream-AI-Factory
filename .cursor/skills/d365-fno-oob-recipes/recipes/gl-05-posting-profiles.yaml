@@ -1,0 +1,995 @@
+area: general-ledger-posting-profiles
+recipes:
+  - id: OOB-GL-LEASE-ACCOUNTS-401
+    title: Assign lease posting accounts
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The Lease posting parameters page is open.
+    triggers:
+      - '(?i)^\s*assign (the |a )?lease posting accounts?\b'
+      - '(?i)^\s*configure (the |a )?lease posting accounts?\b'
+      - '(?i)^\s*set up (the |a )?lease posting accounts?\b'
+    required_fields: []
+    steps:
+      - action: Select the Accounts tab.
+        expected: The Accounts tab should be displayed.
+        fixed: true
+      - action: Open the Lease accounts FastTab.
+        expected: The Lease accounts FastTab should be displayed.
+        fixed: true
+      - action: In the Account Code field, select Group.
+        expected: Group should be selected in the Account Code field.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/asset-leasing/set-up-lease-posting-accts
+        title: Set up lease posting accounts
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to determine the main accounts for finance and operating leases for the corresponding posting type and does not print those field labels.
+      - The entry step is the lease group in Account/Group number plus any main accounts the story names. Learn does not print a sample lease group.
+      - Learn calls an operating-lease main account a required field for IFRS 16 and says the system does not use it. The control label is not printed, so required_fields stays empty.
+      - Learn says to use separate accounts for operating and finance leases for each posting type except Lease expense offset and Lease increase/decrease.
+      - The ledger account table on the page is a list of examples, not values this recipe enters.
+      - Learn says to use Lease increase/decrease as the posting type for additional asset considerations and to post to the Right-of-use asset main account.
+  - id: OOB-GL-LEASE-EXECUTORY-402
+    title: Assign executory cost accounts
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The Lease posting parameters page is open on the Accounts tab.
+    triggers:
+      - '(?i)^\s*assign (the |a )?executory cost accounts?\b'
+      - '(?i)^\s*set up executory costs? on (the )?lease posting parameters\b'
+      - '(?i)^\s*configure executory cost accounts? for lease posting\b'
+    required_fields: []
+    steps:
+      - action: Open the Executory costs FastTab.
+        expected: The Executory costs FastTab should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/asset-leasing/set-up-lease-posting-accts
+        title: Set up lease posting accounts
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select an expense in Expense type and then assign the finance and operating accounts for each book. It does not print the expense value or the account field labels.
+      - Learn names the Executory costs FastTab and the Expense type field, and does not print the finance or operating account field labels.
+      - Learn says the selected finance or operating account is debited when the scheduled expense invoice is posted, and says to use Lease expense offset as the posting type for executory costs. That behavior is not a step.
+  - id: OOB-GL-FA-PROFILE-403
+    title: Create a fixed asset posting profile
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Fixed asset posting profiles page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?fixed asset posting profiles?\b'
+      - '(?i)^\s*set up (a |the )?fixed asset posting profiles?\b'
+      - '(?i)^\s*add (a |the )?fixed asset posting profiles?\b'
+    required_fields: []
+    steps:
+      - action: Click New.
+        expected: A new fixed asset posting profile should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the toolbar, click Add.
+        expected: A new ledger account line should be available.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the drop-down menu under the Ledger accounts FastTab, select Acquisition adjustment.
+        expected: Acquisition adjustment should be selected.
+        fixed: true
+      - action: Click Add.
+        expected: A new ledger account line should be available.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the drop-down menu, on the Ledger accounts FastTab, select Depreciation.
+        expected: Depreciation should be selected.
+        fixed: true
+      - action: Click Add.
+        expected: A new ledger account line should be available.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the drop-down menu under the Ledger accounts FastTab, select Depreciation adjustment.
+        expected: Depreciation adjustment should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/set-up-fixed-asset-posting-profiles
+        title: Set up fixed asset posting profiles
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not describe the screen after New or Add.
+      - The first entry step is Posting profile and Description. Learn says to type a value and does not print sample values.
+      - The second entry step is Book and Main account for the opening Acquisition line. Learn says the guide starts with Acquisition and does not print a click to select Acquisition. Offset account can be entered or left blank.
+      - The third entry step is Book and Main account for Acquisition adjustment. Learn says to use the same accounts as Acquisition.
+      - The fourth entry step is Book, Main account, and Offset account for Depreciation.
+      - Learn says to leave Groupings set to All and does not include a click on Groupings.
+      - The same Learn task continues in OOB-GL-FA-LEDGER-404 because the procedure is longer than 12 steps.
+  - id: OOB-GL-FA-LEDGER-404
+    title: Add disposal ledger lines on a fixed asset posting profile
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The fixed asset posting profile is open, and Depreciation adjustment is selected on the Ledger accounts FastTab.
+    triggers:
+      - '(?i)^\s*add depreciation adjustment accounts? (to |on )(a |the )?fixed asset posting profile\b'
+      - '(?i)^\s*add disposal sale ledger accounts? (to |on )(a |the )?fixed asset posting profile\b'
+      - '(?i)^\s*add disposal scrap ledger accounts? (to |on )(a |the )?fixed asset posting profile\b'
+    required_fields: []
+    steps:
+      - action: Click Add.
+        expected: A new ledger account line should be available.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the drop-down menu under the Ledger accounts FastTab, select Disposal - sale.
+        expected: Disposal - sale should be selected.
+        fixed: true
+      - action: Click Add.
+        expected: A new ledger account line should be available.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the drop-down menu under the Ledger accounts FastTab, select Disposal - scrap.
+        expected: Disposal - scrap should be selected.
+        fixed: true
+      - action: Click Add.
+        expected: A new ledger account line should be available.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Disposal FastTab.
+        expected: The Disposal FastTab should be expanded.
+        fixed: true
+      - action: Click Add.
+        expected: A new disposal line should be available.
+        fixed: true
+      - action: In the Post value field, select Acquisition value.
+        expected: Acquisition value should be selected in the Post value field.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/set-up-fixed-asset-posting-profiles
+        title: Set up fixed asset posting profiles
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The first entry step is Book, Main account, and Offset account for Depreciation adjustment. Learn says to use the same accounts as Depreciation.
+      - The second entry step is Book and Main account for Disposal - sale. Learn says the offset account can be entered or left blank.
+      - The third entry step is Book and Main account for Disposal - scrap. Learn says to use the same accounts for Disposal sale and Disposal scrap.
+      - The fourth entry step is Book, Main account, and Offset account for the Acquisition value disposal line.
+      - Learn says Acquisition value addresses Acquisition and Acquisition adjustment values for all years, and that those transaction types can be defined separately.
+      - Learn says the Sales value type will be set to All and does not include a click to select it.
+      - Learn does not describe the screen after Add or Expand.
+      - The same Learn task continues in OOB-GL-FA-DISPOSAL-405.
+  - id: OOB-GL-FA-DISPOSAL-405
+    title: Add fixed asset disposal sale post values
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The fixed asset posting profile is open on the Disposal FastTab, and the Acquisition value sale line is entered.
+    triggers:
+      - '(?i)^\s*add disposal sale post values? (to |on )(a |the )?fixed asset posting profile\b'
+      - '(?i)^\s*add depreciation disposal lines? on (a |the )?fixed asset posting profile\b'
+    required_fields: []
+    steps:
+      - action: Click Add.
+        expected: A new disposal line should be available.
+        fixed: true
+      - action: In the Post value field, select Depreciation (prior years).
+        expected: Depreciation (prior years) should be selected in the Post value field.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Click Add.
+        expected: A new disposal line should be available.
+        fixed: true
+      - action: In the Post value field, select Depreciation (this year).
+        expected: Depreciation (this year) should be selected in the Post value field.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Click Add.
+        expected: A new disposal line should be available.
+        fixed: true
+      - action: In the Post value field, select Depreciation adjustments (prior years).
+        expected: Depreciation adjustments (prior years) should be selected in the Post value field.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Click Add.
+        expected: A new disposal line should be available.
+        fixed: true
+      - action: In the Post value field, select Depreciation adjustments (this year).
+        expected: Depreciation adjustments (this year) should be selected in the Post value field.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/set-up-fixed-asset-posting-profiles
+        title: Set up fixed asset posting profiles
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Each entry step is Book, Main account, and Offset account for the post value selected in the previous step.
+      - Learn types Book before it selects Post value. These steps select the printed Post value before the entry step.
+      - One Learn line omits the word the before Post value field and puts Depreciation (prior years) in quotes. The step uses the wording of the other Post value lines.
+      - The same Learn task continues in OOB-GL-FA-SCRAP-406.
+  - id: OOB-GL-FA-SCRAP-406
+    title: Add the net book value and first scrap disposal lines
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The fixed asset posting profile is open on the Disposal FastTab, and the depreciation adjustments for this year sale line is entered.
+    triggers:
+      - '(?i)^\s*add (a |the )?net book value disposal line on (a |the )?fixed asset posting profile\b'
+      - '(?i)^\s*set (the )?sale or scrap field to scrap on (a |the )?fixed asset posting profile\b'
+      - '(?i)^\s*add (the )?first scrap disposal lines? on (a |the )?fixed asset posting profile\b'
+    required_fields: []
+    steps:
+      - action: Click Add.
+        expected: A new disposal line should be available.
+        fixed: true
+      - action: In the Post value field, select Net book value.
+        expected: Net book value should be selected in the Post value field.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Sale or scrap field, select Scrap.
+        expected: Scrap should be selected in the Sale or scrap field.
+        fixed: true
+      - action: Click Add.
+        expected: A new disposal line should be available.
+        fixed: true
+      - action: In the Post value field, select Acquisition value.
+        expected: Acquisition value should be selected in the Post value field.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Click Add.
+        expected: A new disposal line should be available.
+        fixed: true
+      - action: In the Post value field, select Depreciation (prior years).
+        expected: Depreciation (prior years) should be selected in the Post value field.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/set-up-fixed-asset-posting-profiles
+        title: Set up fixed asset posting profiles
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Each entry step is Book, Main account, and Offset account for the post value selected in the previous step.
+      - Learn selects Scrap in Sale or scrap once, after the sale Net book value line, and then adds the scrap lines.
+      - The same Learn task continues in OOB-GL-FA-SCRAPLINE-407.
+  - id: OOB-GL-FA-SCRAPLINE-407
+    title: Add the remaining scrap disposal post values
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The fixed asset posting profile is open on the Disposal FastTab, Sale or scrap is Scrap, and the depreciation prior years scrap line is entered.
+    triggers:
+      - '(?i)^\s*add (the )?remaining scrap disposal lines? on (a |the )?fixed asset posting profile\b'
+      - '(?i)^\s*add scrap post values? (to |on )(a |the )?fixed asset posting profile\b'
+    required_fields: []
+    steps:
+      - action: Click Add.
+        expected: A new disposal line should be available.
+        fixed: true
+      - action: In the Post value field, select Depreciation (this year).
+        expected: Depreciation (this year) should be selected in the Post value field.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Click Add.
+        expected: A new disposal line should be available.
+        fixed: true
+      - action: In the Post value field, select Depreciation adjustments (prior years).
+        expected: Depreciation adjustments (prior years) should be selected in the Post value field.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Click Add.
+        expected: A new disposal line should be available.
+        fixed: true
+      - action: In the Post value field, select Depreciation adjustments (this year).
+        expected: Depreciation adjustments (this year) should be selected in the Post value field.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Click Add.
+        expected: A new disposal line should be available.
+        fixed: true
+      - action: In the Post value field, select Net book value.
+        expected: Net book value should be selected in the Post value field.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/set-up-fixed-asset-posting-profiles
+        title: Set up fixed asset posting profiles
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Each entry step is Book, Main account, and Offset account for the post value selected in the previous step.
+      - These four scrap lines are the rest of the Learn task after Acquisition value and Depreciation (prior years).
+      - Learn does not describe the screen after Add.
+  - id: OOB-GL-INV-PROFILE-408
+    title: Configure an inventory posting profile line
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The Inventory posting page is open.
+    triggers:
+      - '(?i)^\s*configure (an |the )?inventory posting profile\b'
+      - '(?i)^\s*set up (an |the )?inventory posting profile\b'
+      - '(?i)^\s*add (an |a |the )?inventory posting profile line\b'
+    required_fields: []
+    steps:
+      - action: Select the tab for the type of transaction.
+        expected: The selected tab should be displayed.
+        fixed: true
+      - action: Select the radio button for the posting type.
+        expected: The selected posting type should be shown.
+        fixed: true
+      - action: Select New.
+        expected: A new inventory posting line should be available.
+        fixed: true
+      - action: In the Item code field, select Table, Group, All, or Category.
+        expected: The selected Item code option should be shown.
+        fixed: true
+      - action: In the Account code field, select Table, Group, or All.
+        expected: The selected Account code option should be shown.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/inventory-posting-profiles
+        title: Inventory posting profiles
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not name the tab control. Its example tab is Purchase order, and its example posting type is Purchase expenditure for expense.
+      - The entry step is Item relation, Category relation, Account relation, Sales tax group, and Main account.
+      - Learn says Item relation is the item number when Item code is Table, the item group when Item code is Group, and blank when Item code is All or Category. Category relation is used when Item code is Category.
+      - The Account code bullets say step 5 and name a vendor number or vendor group in Account relation. Account relation is blank when Account code is All.
+      - Learn says a blank Sales tax group applies the posting type to all existing tax groups, and that tax-group posting applies only to sales and purchases.
+      - Learn says a new main account can be created from the Main account details page and does not give those clicks.
+      - Learn does not describe the screen after New.
+  - id: OOB-GL-INV-TRANS-409
+    title: View inventory transactions for a document line
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - A source document line, such as a purchase order line or sales order line, is open.
+    triggers:
+      - '(?i)^\s*view inventory transactions for (a |the )?(document |order )?line\b'
+      - '(?i)^\s*view inventory transactions on (a |the )?(purchase order|sales order) line\b'
+    required_fields: []
+    steps:
+      - action: Select Inventory.
+        expected: The Inventory command should be available.
+        fixed: true
+      - action: Select Transactions.
+        expected: The inventory transactions for that line should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/inventory-posting-profiles
+        title: Inventory posting profiles
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to view inventory transactions for a source document line by selecting Inventory and then selecting Transactions.
+      - Learn also says the Inventory transactions page can be opened under Inventory and warehouse management or Cost management. That menu path is not a step.
+  - id: OOB-GL-SALES-CATEGORY-410
+    title: Create revenue posting by sales category
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The Inventory posting page is open.
+    triggers:
+      - '(?i)^\s*create revenue posting by sales categor(y|ies)\b'
+      - '(?i)^\s*assign ledger postings? for (a |the )?sales categor(y|ies)\b'
+      - '(?i)^\s*set up sales category posting\b'
+    required_fields: []
+    steps:
+      - action: Select the Sales tab.
+        expected: The Sales tab should be displayed.
+        fixed: true
+      - action: Select the radio button for the posting type you want to configure, such as Revenue.
+        expected: The selected posting type should be shown.
+        fixed: true
+      - action: Select New.
+        expected: A new sales posting line should be available.
+        fixed: true
+      - action: In the Item code field, select Category.
+        expected: Category should be selected in the Item code field.
+        fixed: true
+      - action: In the Account code field, select Table, Group, or All.
+        expected: The selected Account code option should be shown.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/sales-order-posting
+        title: Sales order posting
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Revenue is the example posting type. Learn does not say it is the only radio button.
+      - The entry step is Category relation, Account relation, Sales tax group, and Main account. Learn enters Category relation before Account code.
+      - Learn says All applies the posting profile to all customers and leaves Account relation blank. Its bullets say Table selects a vendor number and Group selects a vendor group, and they refer to step 6.
+      - Learn says a blank Sales tax group applies the posting type to all existing tax groups.
+      - The earlier sections state checkbox conditions for packing slip, invoice, and deferred revenue and do not number those clicks.
+      - Learn does not describe the screen after New.
+  - id: OOB-GL-PO-PARAMS-411
+    title: Set purchase order posting checkboxes on inventory parameters
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The Inventory and warehouse management parameters page is open.
+    triggers:
+      - '(?i)^\s*set inventory parameters for purchase order posting\b'
+      - '(?i)^\s*enable purchase order posting checkboxes on inventory parameters\b'
+    required_fields: []
+    steps:
+      - action: Select the Post product receipt in ledger checkbox.
+        expected: The Post product receipt in ledger checkbox should be selected.
+        fixed: true
+      - action: Select the Post packing slip in ledger checkbox.
+        expected: The Post packing slip in ledger checkbox should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/purchase-order-posting
+        title: Purchase order posting
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn selects Post product receipt in ledger so a purchase order product receipt can post to the general ledger.
+      - Learn selects Post packing slip in ledger for fixed receipt price and for purchase charges and stock variation.
+      - Learn does not print where on the page these checkboxes sit.
+      - Learn mentions the Post physical tax option in the accrued sales tax row and does not include it in the setup steps.
+  - id: OOB-GL-PO-MODEL-412
+    title: Set item model group checkboxes for purchase order posting
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The item model group for the purchase order line is open.
+    triggers:
+      - '(?i)^\s*set item model group checkboxes for purchase order posting\b'
+      - '(?i)^\s*configure (the )?item model group for purchase order ledger posting\b'
+    required_fields: []
+    steps:
+      - action: Select the Post physical inventory checkbox.
+        expected: The Post physical inventory checkbox should be selected.
+        fixed: true
+      - action: Select the Post financial inventory checkbox.
+        expected: The Post financial inventory checkbox should be selected.
+        fixed: true
+      - action: Select the Accrue liability on product receipt checkbox.
+        expected: The Accrue liability on product receipt checkbox should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/purchase-order-posting
+        title: Purchase order posting
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn selects Post physical inventory and Accrue liability on product receipt for a product receipt that posts to the general ledger.
+      - Learn selects Post financial inventory for a purchase order invoice that posts to the general ledger.
+      - Learn selects all three checkboxes for purchase charges and stock variation.
+      - Learn does not say to clear a checkbox that one of those activities does not name.
+  - id: OOB-GL-PO-FIXED-413
+    title: Set fixed receipt price for purchase order posting
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The item model group for the purchase order item is open.
+    triggers:
+      - '(?i)^\s*set (the )?fixed receipt price for purchase order posting\b'
+      - '(?i)^\s*configure fixed receipt price on (the )?item model group for (a |the )?purchase order\b'
+    required_fields: []
+    steps:
+      - action: Select the Post physical inventory checkbox.
+        expected: The Post physical inventory checkbox should be selected.
+        fixed: true
+      - action: Select the Fixed receipt price checkbox.
+        expected: The Fixed receipt price checkbox should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/purchase-order-posting
+        title: Purchase order posting
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also says to select Post packing slip in ledger on the Inventory and warehouse management parameters page for fixed receipt price.
+      - Learn says to specify Fixed receipt price profit, Fixed receipt price loss, and Fixed receipt price offset on the inventory posting profile and does not give those line clicks on this page.
+  - id: OOB-GL-PO-CHARGE-414
+    title: Select the charge account checkbox for purchase charges
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The Accounts payable parameters page is open on the Invoice tab.
+    triggers:
+      - '(?i)^\s*enable (the )?charge account checkbox for purchase charges\b'
+      - '(?i)^\s*set post to charge account for purchase order posting\b'
+    required_fields: []
+    steps:
+      - action: Select the Post to charge account in ledger checkbox.
+        expected: The Post to charge account in ledger checkbox should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/purchase-order-posting
+        title: Purchase order posting
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Charge posting type is not used when Post to charge account in ledger is selected, and says to use Stock variation instead. That behavior is not a step.
+      - The same charges procedure also names item model group checkboxes, Generate charges on product receipt, and Post packing slip in ledger. Those clicks are the other purchase order posting recipes from this page.
+  - id: OOB-GL-PO-GENCHARGE-415
+    title: Generate charges on the product receipt
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The Procurement and sourcing parameters page is open.
+    triggers:
+      - '(?i)^\s*generate charges on (the |a )?product receipt\b'
+      - '(?i)^\s*enable generate charges on product receipt for purchase order posting\b'
+    required_fields: []
+    steps:
+      - action: Select the Generate charges on product receipt checkbox.
+        expected: The Generate charges on product receipt checkbox should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/purchase-order-posting
+        title: Purchase order posting
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn includes this checkbox in the purchase charges and stock variation steps.
+      - Learn says to configure Fixed asset receipt and Prepayment on the Purchase order tab of the inventory posting profile and does not give the line clicks on this page.
+      - The posting-type table is reference. It does not add clicks beyond the checkboxes in these recipes.
+  - id: OOB-GL-INV-FIXED-416
+    title: Set fixed receipt price for inventory posting
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The item model group for the inventory transaction line is open.
+    triggers:
+      - '(?i)^\s*configure fixed receipt price for inventory posting\b'
+      - '(?i)^\s*set (the )?fixed receipt price for (an |the )?inventory posting\b'
+    required_fields: []
+    steps:
+      - action: Select the Post physical inventory checkbox.
+        expected: The Post physical inventory checkbox should be selected.
+        fixed: true
+      - action: Select the Fixed receipt price checkbox.
+        expected: The Fixed receipt price checkbox should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/inventory-posting
+        title: Inventory posting
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to specify Fixed receipt price profit and Fixed receipt price loss on the Inventory posting profile page and does not give those clicks on this page.
+      - The transaction-type and posting-type tables, including catch weight and moving average, do not give a click path.
+  - id: OOB-GL-SCRAP-ACCOUNT-417
+    title: Set the production order scrap account
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The Production control parameters page is open.
+    triggers:
+      - '(?i)^\s*set (the )?scrap account for (a |the )?production order\b'
+      - '(?i)^\s*specify (a |the )?production scrap account\b'
+      - '(?i)^\s*configure (the )?scrap account on production control parameters\b'
+    required_fields: []
+    steps:
+      - action: Select the Standard update tab.
+        expected: The Standard update tab should be displayed.
+        fixed: true
+      - action: In the Scrap method field, select Scrap account.
+        expected: Scrap account should be selected in the Scrap method field.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/production-posting
+        title: Production postings
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The entry step is the Scrap account field. Learn says to select the main account where scrap for the error quantity is posted, and its example 510380 Production Scrap is an example.
+      - The rest of the page states posting-type conditions and sample accounts and does not number another click path.
+  - id: OOB-GL-COST-GROUP-418
+    title: Create an indirect cost group
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The Cost groups page is open.
+    triggers:
+      - '(?i)^\s*create (a |an |the )?cost group for indirect costs?\b'
+      - '(?i)^\s*create (a |an |the )?indirect cost groups?\b(?!\s+node\b)'
+      - '(?i)^\s*set up (a |an |the )?indirect cost groups?\b(?!\s+node\b)'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new cost group should be available.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Cost group type field, select Indirect.
+        expected: Indirect should be selected in the Cost group type field.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/indirect-cost-posting
+        title: Indirect cost posting
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The entry step is Cost group and Name. Learn examples MATOVH and Material overhead are examples.
+      - Learn says the Behavior field is optional and the labels are Fixed cost or Variable cost. This recipe does not choose one.
+      - Learn does not describe the screen after New.
+  - id: OOB-GL-COST-TOTAL-419
+    title: Create an indirect cost total node
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The Costing sheet page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?total node for indirect costs?\b'
+      - '(?i)^\s*add (a |the )?indirect cost total node\b'
+      - '(?i)^\s*create (a |the )?costing sheet total node\b'
+    required_fields: []
+    steps:
+      - action: In the tree, select a node that represents the cost of goods that you manufactured.
+        expected: That node should be selected in the tree.
+        fixed: true
+      - action: Select New.
+        expected: The new node entries should be available.
+        fixed: true
+      - action: In the Select node type field, select Total.
+        expected: Total should be selected in the Select node type field.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Header checkbox.
+        expected: The Header checkbox should be selected.
+        fixed: true
+      - action: Select the Total checkbox.
+        expected: The Total checkbox should be selected.
+        fixed: true
+      - action: Select OK.
+        expected: The new total node should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/indirect-cost-posting
+        title: Indirect cost posting
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The entry step is Code. Learn example Production Overheads is an example.
+      - Learn does not print which tree node is the manufactured cost of goods, and it does not describe the screen after OK.
+  - id: OOB-GL-COST-NODE-420
+    title: Create an indirect cost group node
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The Costing sheet page is open.
+    triggers:
+      - '(?i)^\s*create (an |a |the )?indirect cost group node\b'
+      - '(?i)^\s*add (a |the )?cost group node to (the )?costing sheet\b'
+      - '(?i)^\s*set up (an |a |the )?indirect cost group node\b'
+    required_fields: []
+    steps:
+      - action: In the tree, select the node that you want to create the indirect cost under.
+        expected: That node should be selected in the tree.
+        fixed: true
+      - action: Select New.
+        expected: The new node entries should be available.
+        fixed: true
+      - action: In the Select node type field, select Cost group.
+        expected: Cost group should be selected in the Select node type field.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The new cost group node should be accepted.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/indirect-cost-posting
+        title: Indirect cost posting
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The first entry step is Code and Description. Learn examples TRANSP and Transportation overhead are examples.
+      - The second entry step is Cost group. Learn example OVH1 Transport overhead is an example.
+      - Learn example parent is the total node for Production overhead. It does not print a fixed node label.
+      - Learn does not describe the screen after OK.
+  - id: OOB-GL-SURCHARGE-421
+    title: Create a surcharge indirect cost
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The Costing sheet page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?surcharge indirect cost\b'
+      - '(?i)^\s*add (a |the )?surcharge indirect cost to (the )?costing sheet\b'
+      - '(?i)^\s*set up (a |the )?surcharge indirect cost\b'
+    required_fields: []
+    steps:
+      - action: In the tree, select the indirect cost group node where you want to create the indirect cost.
+        expected: That node should be selected in the tree.
+        fixed: true
+      - action: Select New.
+        expected: The new node entries should be available.
+        fixed: true
+      - action: In the Select node type field, select Surcharge.
+        expected: Surcharge should be selected in the Select node type field.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The new surcharge node should be accepted.
+        fixed: true
+      - action: In the Subtype field, select Total.
+        expected: Total should be selected in the Subtype field.
+        fixed: true
+      - action: On the Absorption basis FastTab, select New.
+        expected: A new absorption basis line should be available.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Surcharge FastTab, select New.
+        expected: A new surcharge rate line should be available.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: "On the Ledger postings FastTab, enter Estimated indirect cost absorbed, Estimated cost of indirect costs consumed, WIP, Indirect cost absorbed, and Cost of indirect cost consumed, WIP using Test Data."
+        expected: The entered values should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/indirect-cost-posting
+        title: Indirect cost posting
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The first entry step is Code. Learn example Transportation Surcharge is an example.
+      - The second entry step is the absorption basis Code. Learn says to select a cost group and optionally repeat New and Code for more cost groups.
+      - The third entry step is Version, Site, and Percent on the Surcharge FastTab. Site is optional.
+      - The ledger posting step enters Estimated indirect cost absorbed; Estimated cost of indirect costs consumed, WIP; Indirect cost absorbed; and Cost of indirect cost consumed, WIP. Learn does not print sample accounts in the procedure.
+      - Learn says financial dimensions on the Financial dimensions FastTab are optional and does not print dimension labels.
+      - Learn does not describe the screen after New or OK.
+  - id: OOB-GL-INDIRECT-RATE-422
+    title: Create a rate indirect cost
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The Costing sheet page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?rate indirect cost\b'
+      - '(?i)^\s*add (a |the )?rate indirect cost to (the )?costing sheet\b'
+      - '(?i)^\s*set up (a |the )?rate indirect cost\b'
+    required_fields: []
+    steps:
+      - action: In the tree, select the indirect cost group node where you want to create the indirect cost.
+        expected: That node should be selected in the tree.
+        fixed: true
+      - action: Select New.
+        expected: The new node entries should be available.
+        fixed: true
+      - action: In the Select node type field, select Rate.
+        expected: Rate should be selected in the Select node type field.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The new rate node should be accepted.
+        fixed: true
+      - action: In the Subtype field, select Process, Setup, or Quantity.
+        expected: The selected subtype should be shown.
+        fixed: true
+      - action: On the Absorption basis FastTab, select New.
+        expected: A new absorption basis line should be available.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Rate FastTab, select New.
+        expected: A new rate line should be available.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: "On the Ledger postings FastTab, enter Estimated indirect cost absorbed, Estimated cost of indirect costs consumed, WIP, Indirect cost absorbed, and Cost of indirect cost consumed, WIP using Test Data."
+        expected: The entered values should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/indirect-cost-posting
+        title: Indirect cost posting
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says a Rate node uses the same procedure as Surcharge, with Rate, subtype Process or Setup or Quantity, the Rate FastTab, and an amount instead of a percent.
+      - This recipe does not choose among Process, Setup, and Quantity. The story names one of those labels.
+      - The first entry step is Code. The second is the absorption basis cost group. The third is Version, optional Site, and Amount. The fourth is the ledger posting main accounts.
+      - Learn also describes Output unit based and Input unit based as further label changes, and this file does not add a sixth recipe for them.
+      - For Output unit based, Learn says to select Output unit based, select subtype Quantity or Weight or Volume, skip the absorption basis steps, and use the Rate FastTab.
+      - For Input unit based, Learn says to select Input unit based, select subtype Weight or Volume, keep the absorption basis steps, and use the Rate FastTab.
+  - id: OOB-GL-ALLOC-REQUEST-428
+    title: Process an allocation request
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The Process allocation request page is open.
+      - At least one active ledger allocation rule exists.
+    triggers:
+      - '(?i)^\s*process (the |an )?allocation request\b'
+      - '(?i)^\s*process (the |a )?ledger allocation request\b'
+      - '(?i)^\s*create (an |the )?allocation journal from (an |the )?allocation request\b'
+    required_fields: []
+    steps:
+      - action: Enter Rule, As of date, and GL posting date using Test Data.
+        expected: The entered values should be accepted.
+        fixed: true
+      - action: In the Zero source field, select Stop.
+        expected: Stop should be selected in the Zero source field.
+        fixed: true
+      - action: In the Proposal options field, select Proposal only.
+        expected: Proposal only should be selected in the Proposal options field.
+        fixed: true
+      - action: Select OK.
+        expected: The allocation request should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/process-ledger-allocation-journal
+        title: Process ledger allocation journal
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The entry step is Rule, As of date, and GL posting date. Learn enters Rule and As of date, then Zero source and Proposal options, then GL posting date.
+      - Learn selects Stop for this task and says that choice stops the process and displays a message that a zero source amount is selected. The message is not an expected result of every run.
+      - Learn selects Proposal only so the result can be reviewed in Allocation journals before posting.
+      - Learn next says to go to General ledger, Allocations, Allocation journals. That navigation is not a step. Posting those lines is OOB-GL-ALLOC-POST-429.
+      - Learn says this task uses the USMF demo company.
+      - Learn does not describe the screen after OK.
+  - id: OOB-GL-ALLOC-POST-429
+    title: Post an allocation journal
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The Allocation journals page is open.
+    triggers:
+      - '(?i)^\s*post (the |an )?allocation journal\b'
+      - '(?i)^\s*post (the |an )?ledger allocation journal\b'
+    required_fields: []
+    steps:
+      - action: Select Lines.
+        expected: The allocation journal lines should be displayed.
+        fixed: true
+      - action: Select Post.
+        expected: The first Post command should be accepted.
+        fixed: true
+      - action: Select Post.
+        expected: The second Post command should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/process-ledger-allocation-journal
+        title: Process ledger allocation journal
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn lists Select Post on two consecutive steps and does not describe what either Post displays.
+      - Learn does not say to select a journal row before Lines.
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/costing-parameters-setup
+    reason: The page names landed cost setup pages and fields and tells you to use Action Pane buttons without naming those buttons or giving a click sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/standard-cost-variance-posting
+    reason: The page lists standard cost variance posting types and sample accounts and does not give a click-by-click procedure.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/ledger-allocation-rules
+    reason: The page describes ledger allocation methods and rule components and does not give a click-by-click procedure.

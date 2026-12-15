@@ -1,0 +1,964 @@
+area: general-ledger-general-journals
+recipes:
+  - id: OOB-GL-JOURNAL-GLOBAL-501
+    title: Create a journal on the Global general journal page
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The Global general journal page is open.
+    triggers:
+      - '(?i)^create (a |the )?global general journal\b'
+      - '(?i)^create (a |the )?journal in (a |another )?legal entity\b'
+    required_fields: []
+    steps:
+      - action: Select New journal.
+        expected: The legal entity and journal choices should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select lines for the created journal.
+        expected: The standard journal lines page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/general-journal-processing
+        title: General journal processing
+        retrieved: '2026-12-15'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the legal entity or journal field labels on New journal.
+      - Learn says Select lines opens the same standard journal lines page used from General journal, and other task guides call that control Lines.
+      - Learn names the feature Enable the Global general journal page to select multiple companies for posting and does not list those posting clicks.
+      - Learn says Simulate posting is on the Validate menu and does not list the clicks after that command.
+      - Learn says a system administrator uses the Journal unlock button when Locked by system is Yes, and that admin action is not a step.
+      - Learn names Save voucher template and Select voucher template under Functions, and it names periodic journals, without those clicks on this page.
+
+  - id: OOB-GL-JOURNAL-DELETE-501
+    title: Delete journal lines
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - An unposted general journal is open.
+    triggers:
+      - '(?i)^delete (?:all |the |all the )?journal lines\b'
+      - '(?i)^delete journal lines from (a |the )?journal\b'
+      - '(?i)^remove (?:all |the |all the )?journal lines\b'
+    required_fields: []
+    steps:
+      - action: Select Functions.
+        expected: The Functions commands should be displayed.
+        fixed: true
+      - action: Select Delete journal lines.
+        expected: The journal lines should be removed from the journal.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/general-journal-processing
+        title: General journal processing
+        retrieved: '2026-12-15'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Functions then Delete journal lines, and it does not name a confirmation button.
+      - Learn says posted transactions cannot be deleted.
+      - Learn also describes Delete journal performance using batch and does not give the scheduling clicks.
+      - The tenant sitemap shows a Delete command on journal voucher lines, while Learn says Functions then Delete journal lines.
+
+  - id: OOB-GL-JOURNAL-LOAD-501
+    title: Load ledger transactions into a journal
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The General journals page is open.
+    triggers:
+      - '(?i)^load ledger transactions\b'
+      - '(?i)^transfer ledger transactions (?:in)?to (a |the )?journal\b'
+    required_fields: []
+    steps:
+      - action: Select the journal.
+        expected: The journal should be selected.
+        fixed: true
+      - action: Select Lines.
+        expected: The journal lines page should be displayed.
+        fixed: true
+      - action: Select Functions.
+        expected: The Functions commands should be displayed.
+        fixed: true
+      - action: Select Load ledger transactions.
+        expected: The load ledger transactions options should be displayed.
+        fixed: true
+      - action: Enter Accrued transactions, Invert sign, Voucher, Unit, and Number of units using Test Data.
+        expected: The entered values should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/general-journal-processing
+        title: General journal processing
+        retrieved: '2026-12-15'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn also says a new journal can be entered before Lines.
+      - Learn does not name a button that confirms Load ledger transactions after the options are set.
+      - Learn names the Voucher choices Original voucher number, Same new voucher number for all vouchers, New voucher number per voucher, and New voucher number per transaction.
+      - Learn says Original voucher number can be used only when Check for voucher used is Accept duplicates or Warn in case of duplicates.
+      - Learn uses Yes for Accrued transactions and Invert sign, and its posting-date example selects Months and enters 1, as examples rather than fixed step values.
+      - The Filter button query is OOB-GL-JOURNAL-FILTER-501.
+      - Learn says to use the voucher list and also calls the same choice the Voucher field.
+
+  - id: OOB-GL-JOURNAL-FILTER-501
+    title: Filter loaded ledger transactions by journal batch number
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - Load ledger transactions is open.
+    triggers:
+      - '(?i)^filter loaded ledger transactions by journal batch number\b'
+      - '(?i)^add (a |the )?journal batch number to the (load )?query\b'
+      - '(?i)^limit (the )?loaded ledger transactions by journal batch number\b'
+    required_fields: []
+    steps:
+      - action: Select Filter.
+        expected: The query should be displayed.
+        fixed: true
+      - action: Expand the General journal account entry table on the Joins tab.
+        expected: The related tables should be displayed.
+        fixed: true
+      - action: Select the General journal entry table.
+        expected: The General journal entry table should be selected.
+        fixed: true
+      - action: Select Add table join.
+        expected: The table join choices should be displayed.
+        fixed: true
+      - action: Select Ledger entry journal.
+        expected: Ledger entry journal should be highlighted.
+        fixed: true
+      - action: Select Select.
+        expected: Ledger entry journal should be added under the Fiscal calendar period.
+        fixed: true
+      - action: On the Range tab, select Add.
+        expected: A new range row should be displayed.
+        fixed: true
+      - action: Select Ledger entry journal in the Table column.
+        expected: Ledger entry journal should be selected in the Table column.
+        fixed: true
+      - action: Select Journal batch number in the Field column.
+        expected: Journal batch number should be selected in the Field column.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/general-journal-processing
+        title: General journal processing
+        retrieved: '2026-12-15'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the default query Journal number field refers to Journal entry number, not Journal batch number.
+      - Learn says the Derived table column is set to the same table by default.
+      - Learn says to enter a Journal batch number value and does not print the value column label or a button that runs the query.
+
+  - id: OOB-GL-JOURNAL-RECALL-501
+    title: Recall a journal workflow
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The Workflow history page is open on the journal.
+      - The Resetting the workflow status for journals feature is enabled.
+    triggers:
+      - '(?i)^recall (a |the )?journal workflow\b'
+      - '(?i)^recall (a |the )?journal in workflow\b'
+      - '(?i)^reset (the )?workflow status for (a |the )?journal\b'
+    required_fields: []
+    steps:
+      - action: Select the Workflow button.
+        expected: The workflow command for the journal should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/general-journal-processing
+        title: General journal processing
+        retrieved: '2026-12-15'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn first says to enable Resetting the workflow status for journals in Feature management, and that admin click is not a step.
+      - Learn does not describe the page or dialog that the Workflow button opens.
+      - Learn limits this path to a journal whose workflow status is Unrecoverable.
+
+  - id: OOB-GL-JOURNAL-PERIODIC-501
+    title: Create a periodic journal
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The Periodic journals page is open.
+    triggers:
+      - '(?i)^create (a |the )?periodic journal\b'
+      - '(?i)^create (a |the )?recurring journal\b'
+      - '(?i)^set up (a |the )?periodic journal\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new periodic journal should be displayed.
+        fixed: true
+      - action: Enter Name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: true
+      - action: Select the link in the selected row.
+        expected: The Name value should be taken from the selected row.
+        fixed: true
+      - action: Enter Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: true
+      - action: Select Lines.
+        expected: The periodic journal lines page should be displayed.
+        fixed: true
+      - action: Enter Date and Account using Test Data.
+        expected: The entered values should be accepted.
+        fixed: true
+      - action: In the Description field, select the value using Test Data.
+        expected: The line description should be selected.
+        fixed: true
+      - action: Close the page.
+        expected: The page should close.
+        fixed: true
+      - action: Enter Debit and Offset account using Test Data.
+        expected: The entered values should be accepted.
+        fixed: true
+      - action: In the Unit field, select the value using Test Data.
+        expected: The unit should be selected.
+        fixed: true
+      - action: Enter Number of units and Last date using Test Data.
+        expected: The entered values should be accepted.
+        fixed: true
+      - action: Select Save.
+        expected: The periodic journal lines should remain on the page.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/post-periodic-journals
+        title: Post periodic journals
+        retrieved: '2026-12-15'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn calls these recurring journals as well as periodic journals.
+      - Learn confirms the Name lookup by clicking the link in the selected row before Description is typed, and it does not print a lookup title.
+      - Learn says to select Months in Unit and to enter 1 in Number of units for a monthly recurrence.
+      - Learn says Description on the line is selected, and Account and Offset account are specified as desired values.
+      - Learn says Close the page between the line Description and Debit, and it does not name that page.
+      - Learn mentions an Empty date field as a way to leave Date blank and does not give a separate step for it.
+      - Learn does not describe a message after Save.
+
+  - id: OOB-GL-JOURNAL-RETRIEVE-501
+    title: Retrieve a periodic journal
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The General journals page is open.
+    triggers:
+      - '(?i)^retrieve (a |the )?periodic journal\b'
+      - '(?i)^retrieve (a |the )?period journal\b'
+      - '(?i)^post (a |the )?periodic journal\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new general journal should be displayed.
+        fixed: true
+      - action: Enter Name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: true
+      - action: Select the desired record in the list.
+        expected: The journal name record should be highlighted.
+        fixed: true
+      - action: Select the link in the selected row.
+        expected: The Name value should be taken from the selected row.
+        fixed: true
+      - action: Enter Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: true
+      - action: Select Lines.
+        expected: The journal lines page should be displayed.
+        fixed: true
+      - action: Select Period journal.
+        expected: The period journal commands should be displayed.
+        fixed: true
+      - action: Select Retrieve journal.
+        expected: The retrieve journal fields should be displayed.
+        fixed: true
+      - action: Enter To date and Periodic journal number using Test Data.
+        expected: The entered values should be accepted.
+        fixed: true
+      - action: Select the link in the selected row.
+        expected: The periodic journal number should be taken from the selected row.
+        fixed: true
+      - action: Select OK.
+        expected: The retrieved periodic journal lines should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/post-periodic-journals
+        title: Post periodic journals
+        retrieved: '2026-12-15'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn records the Name lookup before Description is typed and does not print a lookup title.
+      - Learn does not include a Post click after retrieve.
+      - Learn says the retrieved journal can be reviewed, approved, or posted, and it does not name those later commands.
+      - Learn calls the command Period journal and also says periodic journal.
+      - The tenant sitemap did not find Period journal or Retrieve journal on an existing GenJrn voucher, while Learn says to select those commands on the lines Action pane.
+
+  - id: OOB-GL-JOURNAL-CREATE-501
+    title: Create a general journal
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The General journals page is open.
+    triggers:
+      - '(?i)^create (a |the )?general journal\b'
+      - '(?i)^create (a |the )?journal\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new general journal should be displayed.
+        fixed: true
+      - action: Select the drop-down button in the Name field.
+        expected: The Name lookup should be displayed.
+        fixed: true
+      - action: Select the desired record in the list.
+        expected: The journal name should be selected.
+        fixed: true
+      - action: Select Lines.
+        expected: The journal lines page should be displayed.
+        fixed: true
+      - action: Enter Account, Description, Debit, Credit, and Offset account using Test Data.
+        expected: The entered values should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/create-validate-journals
+        title: Create and validate journals
+        retrieved: '2026-12-15'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to find and select the desired Name record and does not say to click a link in the row.
+      - Learn says to enter an amount as either a Debit or a Credit.
+      - Learn says the account is based on the account type and the offset account is based on the Offset account type, and it does not give those type fields as steps.
+      - Validation is OOB-GL-JOURNAL-VALIDATE-501, posting is OOB-GL-JOURNAL-POST-501, and the voucher click is OOB-GL-JOURNAL-VOUCHER-501.
+      - The tenant sitemap titles the lines page Journal voucher after Lines.
+
+  - id: OOB-GL-JOURNAL-VALIDATE-501
+    title: Validate a general journal
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The general journal lines are open.
+    triggers:
+      - '(?i)^validate (a |the )?general journal\b'
+      - '(?i)^validate (a |the )?journal\b'
+      - '(?i)^validate journal lines\b'
+    required_fields: []
+    steps:
+      - action: On the general journal lines, select Validate.
+        expected: The Validate command should be displayed.
+        fixed: true
+      - action: On the general journal lines, select Validate.
+        expected: The journal lines should remain on the page.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/create-validate-journals
+        title: Create and validate journals
+        retrieved: '2026-12-15'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn records Validate twice and does not name a submenu or a result message.
+      - The tenant sitemap shows Validate in the journal voucher overflow, and Learn does not name More.
+
+  - id: OOB-GL-JOURNAL-POST-501
+    title: Post a general journal
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The general journal lines are open.
+    triggers:
+      - '(?i)^post (a |the )?general journal\b'
+      - '(?i)^post (a |the )?journal\b'
+    required_fields: []
+    steps:
+      - action: On the general journal, select Post.
+        expected: The journal lines should remain on the page.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/create-validate-journals
+        title: Create and validate journals
+        retrieved: '2026-12-15'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not describe a post dialog or a confirmation label.
+      - The task guide continues to Voucher after Post.
+
+  - id: OOB-GL-JOURNAL-VOUCHER-501
+    title: View the journal voucher
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The general journal lines are open.
+    triggers:
+      - '(?i)^view (the |a )?journal voucher\b'
+      - '(?i)^open (the |a )?journal voucher\b'
+      - '(?i)^view (the |a )?voucher on (the |a )?journal\b'
+    required_fields: []
+    steps:
+      - action: Select Voucher.
+        expected: The voucher should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/create-validate-journals
+        title: Create and validate journals
+        retrieved: '2026-12-15'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not describe the page that Voucher opens.
+
+  - id: OOB-GL-JOURNAL-INTEGRITY-501
+    title: Validate dimension data integrity
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The general journal lines are open.
+    triggers:
+      - '(?i)^validate (the )?data integrity\b'
+      - '(?i)^validate dimension data integrity\b'
+      - '(?i)^validate (the )?financial dimension data integrity\b'
+    required_fields: []
+    steps:
+      - action: Right-click the dimension combination in the account.
+        expected: The shortcut menu should be displayed.
+        fixed: true
+      - action: Select Validate data integrity.
+        expected: The data integrity check should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/create-validate-journals
+        title: Create and validate journals
+        retrieved: '2026-12-15'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to right-click the dimension combination in the account and then select Validate data integrity from the drop down menu.
+      - Learn does not describe the menu result.
+      - Learn says that if errors are found the dimension value is renamed, and that status is on the Misc tab of System administration Periodic tasks Data maintenance, under Dimension value rename and modify chart of accounts delimiter.
+      - Those rename clicks are not named on the journal and are not steps in this recipe.
+
+  - id: OOB-GL-JOURNAL-REVERSE-501
+    title: Reverse an entire journal
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The general journal list is open.
+      - Mass reversals for multiple documents is enabled.
+    triggers:
+      - '(?i)^reverse (?:an |a |the )?entire journal\b'
+      - '(?i)^reverse (a |the )?journal posting\b'
+      - '(?i)^reverse (a |the )?posted journal\b'
+    required_fields: []
+    steps:
+      - action: Filter on the posted journals.
+        expected: The posted journals should be listed.
+        fixed: true
+      - action: Open the Lines view on the journal.
+        expected: The journal lines should be displayed.
+        fixed: true
+      - action: Select the Reverse entire journal menu.
+        expected: The voucher count, line count, and total amount should be shown.
+        fixed: true
+      - action: Select Yes or No.
+        expected: The transaction date choice should be accepted.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Reverse.
+        expected: The reversal result should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/reverse-journal-posting
+        title: Reverse journal posting
+        retrieved: '2026-12-15'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the filter control label.
+      - Learn says to open the Lines view and does not print a Lines button label in this section.
+      - Learn says Yes uses the existing transaction dates and No is for a new transaction date, and it does not print those field captions.
+      - Learn asks for a comment on the reversal, and for a transaction date only when No is selected.
+      - When the voucher has 100 lines or fewer, Learn says the result is a dialog box and to select OK to close it.
+      - When the voucher has more than 100 lines, Learn says the reversal runs as a batch job and does not say to select OK.
+      - Learn says to turn on Mass reversals for multiple documents before this reversal.
+      - Learn says related journals from Automatic split of large financial journals are reversed together, and that this reversal is a background process.
+      - Learn says a second reversal while one is in progress shows the message Reversal is already in progress.
+
+  - id: OOB-GL-JOURNAL-REVERSE-502
+    title: Reverse vouchers from the voucher transaction list
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The voucher transaction list is open.
+      - Mass reversals for multiple documents is enabled.
+    triggers:
+      - '(?i)^reverse (?:a |the |one or more )?vouchers?\b'
+      - '(?i)^reverse vouchers from the voucher transaction list\b'
+      - '(?i)^reverse selected vouchers\b'
+    required_fields: []
+    steps:
+      - action: Select the Reverse entire journal dropdown menu.
+        expected: The voucher count, line count, and total amount should be shown.
+        fixed: true
+      - action: Select Yes or No.
+        expected: The transaction date choice should be accepted.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Reverse.
+        expected: The reversal result should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/reverse-journal-posting
+        title: Reverse journal posting
+        retrieved: '2026-12-15'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select the Reverse entire journal dropdown menu for vouchers and does not name a separate voucher command.
+      - Learn says Yes uses the existing transaction dates and No is for a new transaction date, and it does not print those field captions.
+      - Learn asks for a comment, and for a transaction date only when No is selected.
+      - When there are 100 voucher lines or fewer, Learn says the result is a dialog box and to select OK to close it.
+      - When there are more than 100 voucher lines, Learn says the reversal runs as a batch job and does not say to select OK.
+      - Learn says vendor payments cannot be reversed with this menu.
+      - Learn says reversal of related split journals is not available from the Voucher transaction inquiry page.
+
+  - id: OOB-GL-YEAREND-REVERSE-501
+    title: Reverse year-end close
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The Year-end close page is open.
+    triggers:
+      - '(?i)^reverse (the )?year-end close\b'
+      - '(?i)^reverse (the )?year end close\b'
+    required_fields: []
+    steps:
+      - action: Select the company and fiscal year records for the year-end close.
+        expected: Those year-end close records should be selected.
+        fixed: true
+      - action: Select Reverse year-end close.
+        expected: The Reverse year-end close command should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/cant-reverse-transctns
+        title: Can't reverse a transaction
+        retrieved: '2026-12-15'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn places Reverse year-end close on the Year-end close page.
+      - Learn does not print the column labels for the company and fiscal year records, and it does not describe a confirmation dialog.
+      - Learn says this reversal deletes the closing and opening transactions and does not post a reversing voucher.
+      - Learn also describes re-closing the year when Delete existing year-end entries when re-closing the year is Yes, and it does not give clicks for that path.
+      - Other reasons on this page name commands on vendor, customer, bank, and fixed asset pages and do not give a general journal click sequence.
+
+  - id: OOB-GL-JOURNAL-TEMPLATE-501
+    title: Create journal lines for a voucher template
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The General journals page is open.
+    triggers:
+      - '(?i)^create journal lines for a voucher template\b'
+      - '(?i)^create a journal voucher for a template\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new general journal should be displayed.
+        fixed: true
+      - action: Select the drop-down button in the Name field.
+        expected: The Name lookup should be displayed.
+        fixed: true
+      - action: Select the desired record in the list.
+        expected: The journal name record should be highlighted.
+        fixed: true
+      - action: Select the link in the selected row.
+        expected: The Name value should be taken from the selected row.
+        fixed: true
+      - action: Select Lines.
+        expected: The journal lines page should be displayed.
+        fixed: true
+      - action: Enter Account type, Description, and Debit using Test Data.
+        expected: The entered values should be accepted.
+        fixed: true
+      - action: Select New.
+        expected: A new journal line should be displayed.
+        fixed: true
+      - action: Enter Account type, Description, and Debit using Test Data.
+        expected: The entered values should be accepted.
+        fixed: true
+      - action: Select New.
+        expected: A new journal line should be displayed.
+        fixed: true
+      - action: Enter Account, Description, and Credit using Test Data.
+        expected: The entered values should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/create-journal-entry-template
+        title: Create a journal entry using template
+        retrieved: '2026-12-15'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print a title for the Name lookup link.
+      - Learn uses Account type, Description, and Debit on the first two lines, then Account, Description, and Credit on the third line.
+      - Learn says to type a Credit value to balance the voucher.
+      - Learn clicks Post before Functions and Save voucher template, and that Post click is OOB-GL-JOURNAL-POST-501.
+      - Learn says any previously posted journal voucher can be saved as a template.
+
+  - id: OOB-GL-JOURNAL-TEMPLATE-502
+    title: Save a voucher template
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The posted journal voucher lines are open.
+    triggers:
+      - '(?i)^save (a |the )?voucher template\b'
+      - '(?i)^save (a |the )?posted journal voucher as a template\b'
+    required_fields: []
+    steps:
+      - action: Select Functions.
+        expected: The Functions commands should be displayed.
+        fixed: true
+      - action: Select Save voucher template.
+        expected: The save voucher template options should be displayed.
+        fixed: true
+      - action: Select OK.
+        expected: The save voucher template action should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/create-journal-entry-template
+        title: Create a journal entry using template
+        retrieved: '2026-12-15'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn assumes a Percent Template type and does not show a control that chooses Percent or Amount before OK.
+      - Learn says Percent converts amounts into percentage factors and Amount stores the actual amounts.
+      - Learn does not ask for a template name in the numbered steps.
+      - Learn does not describe a message after OK.
+
+  - id: OOB-GL-JOURNAL-TEMPLATE-503
+    title: Create a journal entry using a template
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The General journals page is open.
+    triggers:
+      - '(?i)^create a journal entry using a template\b'
+      - '(?i)^create a journal entry using a voucher template\b'
+      - '(?i)^apply (a |the )?voucher template\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new general journal should be displayed.
+        fixed: true
+      - action: Select the drop-down button in the Name field.
+        expected: The Name lookup should be displayed.
+        fixed: true
+      - action: Select the link in the selected row.
+        expected: The Name value should be taken from the selected row.
+        fixed: true
+      - action: Select Lines.
+        expected: The journal lines page should be displayed.
+        fixed: true
+      - action: Select Functions.
+        expected: The Functions commands should be displayed.
+        fixed: true
+      - action: Select Select voucher template.
+        expected: The voucher templates should be displayed.
+        fixed: true
+      - action: Select the template that was created earlier.
+        expected: The template should be selected.
+        fixed: true
+      - action: Select OK.
+        expected: The Amount field should be displayed for a Percent template.
+        fixed: true
+      - action: Enter Amount using Test Data.
+        expected: The entered values should be accepted.
+        fixed: true
+      - action: Select OK.
+        expected: The journal lines should show the applied template.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/create-journal-entry-template
+        title: Create a journal entry using template
+        retrieved: '2026-12-15'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn returns to General journals before New, and this recipe starts on that page.
+      - This half of the task guide clicks the link in the selected row and does not say to find the record first.
+      - Learn says to find the template created earlier and does not print the list label.
+      - Learn says you may need to select Previous step and then select the correct template if other templates exist.
+      - Learn says the Amount field is displayed only when the voucher template is a Percent type.
+      - Learn does not describe the journal lines after the last OK.
+
+  - id: OOB-GL-JOURNAL-VIEW-501
+    title: View journal entries or transactions
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The Voucher transactions inquiry is open.
+    triggers:
+      - '(?i)^view journal entries or transactions\b'
+      - '(?i)^view (a |the )?voucher transactions\b'
+      - '(?i)^search for voucher transactions\b'
+    required_fields: []
+    steps:
+      - action: Select the field for the filter criteria.
+        expected: The selected field should be ready for criteria.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Joins tab.
+        expected: The Joins tab should be displayed.
+        fixed: true
+      - action: Select Tables/General journal entry.
+        expected: General journal entry should be selected in the tree.
+        fixed: true
+      - action: Select Add table join.
+        expected: The table join should be added.
+        fixed: true
+      - action: Select the Range tab.
+        expected: The Range tab should be displayed.
+        fixed: true
+      - action: Select OK.
+        expected: The voucher transactions that meet the criteria should be listed.
+        fixed: true
+      - action: Select Transaction origin.
+        expected: The transaction origin should be displayed.
+        fixed: true
+      - action: Select Original document.
+        expected: The original document should be displayed.
+        fixed: true
+      - action: Close the page.
+        expected: The original document page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/view-journal-entries-or-transactions
+        title: View journal entries or transactions
+        retrieved: '2026-12-15'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not name the filter field.
+      - Learn says a range separates values with two periods.
+      - Learn says to select Cancel if you decide not to add an additional table, and that alternative is not a step.
+      - Learn says various buttons above the grid can be used and that some may be unavailable, and it does not name those buttons.
+      - Learn does not print the close control label.
+
+  - id: OOB-GL-JOURNAL-EDIT-501
+    title: Edit internal voucher data
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The Voucher transactions SysQuery dialog box is open.
+    triggers:
+      - '(?i)^edit internal voucher data\b'
+      - '(?i)^edit internal data on (a |the )?general ledger vouchers?\b'
+      - '(?i)^edit (the )?(?:description|financial tags) on (a |the )?posted voucher\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the lines for the vouchers to edit.
+        expected: The voucher lines should be selected.
+        fixed: true
+      - action: Select Edit voucher.
+        expected: The Edit voucher commands should be displayed.
+        fixed: true
+      - action: Select Edit internal voucher data.
+        expected: The Edit internal voucher data page should be displayed.
+        fixed: true
+      - action: Enter New description, New financial tags, and Reason for edit using Test Data.
+        expected: The entered values should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/allow-edits-internal-data-gl-vouchers
+        title: Allow edits to internal data on general ledger vouchers
+        retrieved: '2026-12-15'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to enter search criteria in the SysQuery dialog box and does not name the fields or a button that closes the dialog.
+      - Learn lists Ledger account, Account name, Voucher, Current description, New description, Current financial tags, and New financial tags.
+      - Learn says only New description and New financial tags can be edited, and that those values can be deleted.
+      - Learn says the new fields default to the current values.
+      - Learn says the Reason for edit note appears on the Audit trail of voucher edits page.
+      - Learn says the user must be an Accounting manager or Accounting supervisor, or a role that was given the permission, and that assignment is not a step.
+      - Bulk update is OOB-GL-JOURNAL-BULK-501.
+
+  - id: OOB-GL-JOURNAL-BULK-501
+    title: Bulk update internal voucher data
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The Edit internal voucher data page is open.
+    triggers:
+      - '(?i)^bulk update (the )?selected voucher records\b'
+      - '(?i)^bulk update internal voucher data\b'
+      - '(?i)^bulk update (the )?(?:description|financial tags) on (a |the )?voucher\b'
+    required_fields: []
+    steps:
+      - action: Select the rows to edit.
+        expected: The rows should be selected.
+        fixed: true
+      - action: Select Bulk update selected records.
+        expected: The bulk update fields should be displayed.
+        fixed: true
+      - action: In the Field to edit field, select the description or financial tag field.
+        expected: The field to edit should be selected.
+        fixed: true
+      - action: Enter New value using Test Data.
+        expected: The entered values should be accepted.
+        fixed: true
+      - action: Select Update.
+        expected: The selected records should show the new value.
+        fixed: true
+      - action: Enter Reason for edit using Test Data.
+        expected: The entered values should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/allow-edits-internal-data-gl-vouchers
+        title: Allow edits to internal data on general ledger vouchers
+        retrieved: '2026-12-15'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select the description or financial tag field in Field to edit, and it does not print the option captions beyond those words.
+      - Learn says Update writes the new value onto all the selected records.
+      - Learn says to enter Reason for edit after the row changes, on the Edit internal voucher data page.
+
+  - id: OOB-GL-JOURNAL-AUDIT-501
+    title: View the audit trail for a voucher
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The voucher transactions results are open.
+    triggers:
+      - '(?i)^view the audit trail for (a |the )?voucher\b'
+      - '(?i)^view (the )?audit trail of (a |the )?voucher edit\b'
+    required_fields: []
+    steps:
+      - action: Select Edit voucher.
+        expected: The Edit voucher commands should be displayed.
+        fixed: true
+      - action: Select Audit trail of voucher edits.
+        expected: The audit trail for the selected voucher should be displayed.
+        fixed: true
+      - action: Select the Created date and time value.
+        expected: The View edited voucher properties page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/allow-edits-internal-data-gl-vouchers
+        title: Allow edits to internal data on general ledger vouchers
+        retrieved: '2026-12-15'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says this path shows only the selected voucher record.
+      - Learn says to drill down on Created date and time and does not name a separate drill-down control.
+      - Learn says View edited voucher properties shows the previous and updated descriptions and financial tags.
+      - Learn lists Created date and time, Reason for edit, and Created by on the audit trail.
+
+  - id: OOB-GL-JOURNAL-AUDIT-502
+    title: View the audit trail of voucher edits
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The Audit trail of voucher edits dialog box is open.
+    triggers:
+      - '(?i)^view the audit trail of voucher edits\b'
+      - '(?i)^view voucher edit history\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Audit trail of edits page should be displayed.
+        fixed: true
+      - action: Select the Created date and time value.
+        expected: The View edited voucher properties page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/allow-edits-internal-data-gl-vouchers
+        title: Allow edits to internal data on general ledger vouchers
+        retrieved: '2026-12-15'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn opens this inquiry from General ledger, Periodic tasks, Audit trail of voucher edits, and this recipe starts in that dialog box.
+      - Learn does not name the criteria fields.
+      - Learn says to leave the criteria blank and select OK to view the audit trail for every voucher.
+      - Learn says to drill down on Created date and time to open View edited voucher properties.
+
+  - id: OOB-GL-JOURNAL-BATCH-501
+    title: Post journals in batch
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The Post journals page is open.
+    triggers:
+      - '(?i)^post journals in batch\b'
+      - '(?i)^run journal posting in batch\b'
+      - '(?i)^set up journal posting in batch\b'
+    required_fields: []
+    steps:
+      - action: Select Select.
+        expected: The query dialog box should be displayed.
+        fixed: true
+      - action: Select the Late selection option.
+        expected: The Late selection option should be selected.
+        fixed: true
+      - action: Select the Transfer errors option.
+        expected: The Transfer errors option should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/posting-performance
+        title: Financial journal posting performance
+        retrieved: '2026-12-15'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not describe the clicks inside the query dialog box, or how that dialog box is closed.
+      - Learn says that after the query dialog box is closed, selected records appear in the Overview grid unless Late selection is selected.
+      - Learn says to select Late selection for a recurring batch job.
+      - Learn does not name a final Post or Batch button on this page.
+      - Learn describes number-sequence preallocation, Lines limit, lock escalation, and delayed tax calculation without a click sequence in this recipe.
+      - Learn names Sales Tax as a command that calculates tax when delayed tax calculation is on, and it does not give the page or the steps.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/posting-fail-imbalance
+    reason: The page explains why an imbalanced voucher cannot be posted and does not give a click-by-click user sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/general-journal-establishments
+    reason: The page explains establishment and registration ID rules for invoices from general journals and does not give a click-by-click user sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/open-lines-excel-journals-documents
+    reason: The page lists Excel templates and names the Open lines in Excel button but does not give a click-by-click sequence for publishing lines.

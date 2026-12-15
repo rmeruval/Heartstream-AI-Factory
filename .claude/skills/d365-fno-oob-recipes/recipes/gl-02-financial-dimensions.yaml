@@ -1,0 +1,1271 @@
+area: general-ledger-financial-dimensions
+recipes:
+  - id: OOB-GL-DIMENSION-RENAME-101
+    title: Rename a financial dimension value by primary key
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The source entity record for an entity-backed financial dimension value is open.
+    triggers:
+      - '(?i)^\s*rename (a |the )?financial dimension value by primary key\b'
+      - '(?i)^\s*rename (the )?primary key (of|for) (a |the )?financial dimension value\b'
+    required_fields: []
+    steps:
+      - action: Select Options.
+        expected: The Options commands should be displayed.
+        fixed: true
+      - action: Select Record info.
+        expected: Record info should be displayed.
+        fixed: true
+      - action: Select Rename Primary Key.
+        expected: The entry for the new name should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The new name should be entered.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: A dialog indicating the value is renamed should be displayed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/modifying-deleting-financial-dimensions"
+        title: Modifying and deleting financial dimensions
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says some entities, such as customers and vendors, do not support direct renaming of their identifier and require Rename Primary Key."
+      - "Learn does not print the label of the field where the new name is entered."
+      - "Learn says to acknowledge any dialogs indicating the value is renamed and does not name those dialog buttons."
+      - "Learn says entity-backed dimension values are renamed on the source entity page, not on the Financial dimension values page, and it does not name the controls for that standard rename."
+      - "Learn says a financial dimension or dimension value usually cannot be deleted once it is referenced, and it does not give a click sequence that completes a delete."
+
+  - id: OOB-GL-DIMENSION-SUSPEND-102
+    title: Suspend a financial dimension value
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The Financial dimensions page is open.
+    triggers:
+      - '(?i)^\s*suspend (a |the )?financial dimension value\b'
+      - '(?i)^\s*suspend (a |the )?dimension value on (the )?financial dimensions page\b'
+    required_fields: []
+    steps:
+      - action: Select the financial dimension.
+        expected: The financial dimension should be selected.
+        fixed: true
+      - action: Select Dimension values.
+        expected: The dimension values should be displayed.
+        fixed: true
+      - action: Select the dimension value.
+        expected: The dimension value should be selected.
+        fixed: true
+      - action: Select Edit.
+        expected: The dimension value should be editable.
+        fixed: true
+      - action: Mark the financial dimension value as suspended.
+        expected: The dimension value should be marked suspended.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/modifying-deleting-financial-dimensions"
+        title: Modifying and deleting financial dimensions
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to mark the value as suspended and does not print that control label."
+      - "Learn does not name a Save control after the value is marked suspended."
+      - "Learn says suspended values are hidden from lookups but can be renamed and reused later."
+      - "Learn says to check deletion-scan status on the Data maintenance page. Those clicks are OOB-GL-DIMENSION-SCAN-132."
+
+  - id: OOB-GL-DIMENSION-VALUES-131
+    title: View financial dimension values
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The Financial dimensions page is open.
+    triggers:
+      - '(?i)^\s*view (the )?financial dimension values(?!\s+in excel)\b'
+      - '(?i)^\s*check financial dimension values for duplicates\b'
+    required_fields: []
+    steps:
+      - action: Select the financial dimension.
+        expected: The financial dimension should be selected.
+        fixed: true
+      - action: Select Dimension values.
+        expected: The dimension values should be displayed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/modifying-deleting-financial-dimensions"
+        title: Modifying and deleting financial dimensions
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says dimension value names must be unique and to select the dimension, then Dimension values, to check for duplicates."
+      - "Learn does not describe a duplicate indicator on that list."
+
+  - id: OOB-GL-DIMENSION-SCAN-132
+    title: Review the deletion reference scan for a financial dimension value
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The Data maintenance page is open.
+    triggers:
+      - '(?i)^\s*review (the )?deletion reference scan for (a |the )?financial dimension value\b'
+      - '(?i)^\s*check references before deleting (a |the )?financial dimension value\b'
+    required_fields: []
+    steps:
+      - action: Select the Misc tab.
+        expected: The Misc tab should be displayed.
+        fixed: true
+      - action: Select Include system actions.
+        expected: System actions should be included in the list.
+        fixed: true
+      - action: Find the Process pending requests for validation for deleting a value data maintenance action.
+        expected: That data maintenance action should be shown so its execution logs can be reviewed.
+        fixed: true
+      - action: Read the Last status column.
+        expected: The Last status column should show the run status.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/modifying-deleting-financial-dimensions"
+        title: Modifying and deleting financial dimensions
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn's menu path is System administration, Periodic tasks, Data maintenance. This recipe starts on that page."
+      - "Learn says to find the action and review its execution logs. It does not name a control that opens the logs."
+      - "Learn says the Last status column shows Completed when the run finished successfully."
+
+  - id: OOB-GL-JOURNAL-VALIDATE-103
+    title: Validate journal lines for dimension combinations
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The journal is open.
+    triggers:
+      - '(?i)^\s*validate journal lines for (invalid )?dimension combinations\b'
+      - '(?i)^\s*validate (the )?financial dimension data on journal lines\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Lines.
+        expected: The journal lines should be displayed.
+        fixed: true
+      - action: On the Action Pane, select the Validate dropdown.
+        expected: The Validate options should be displayed.
+        fixed: true
+      - action: Select Validate.
+        expected: Any problems should be displayed as messages.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-dimension-data-validation"
+        title: Dimension data validation
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn says Validate checks all journal lines for errors such as missing accounts, invalid dimension combinations, or amounts that do not balance."
+
+  - id: OOB-GL-VOUCHER-VALIDATE-104
+    title: Validate a voucher only for dimension data
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The journal is open.
+    triggers:
+      - '(?i)^\s*validate (the )?voucher only for dimension data\b'
+      - '(?i)^\s*validate voucher-level dimension rules on (a |the )?journal\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Lines.
+        expected: The journal lines should be displayed.
+        fixed: true
+      - action: On the Action Pane, select the Validate dropdown.
+        expected: The Validate options should be displayed.
+        fixed: true
+      - action: Select Validate voucher only.
+        expected: The voucher-only check should finish.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-dimension-data-validation"
+        title: Dimension data validation
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn says Validate voucher only checks voucher-level rules, such as whether the voucher balances by currency, and it does not describe the message or dialog that appears."
+
+  - id: OOB-GL-SIMULATE-POSTING-105
+    title: Simulate posting for dimension data validation
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The journal is open.
+    triggers:
+      - '(?i)^\s*simulate posting to check dimension data\b'
+      - '(?i)^\s*simulate posting for dimension data validation\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Lines.
+        expected: The journal lines should be displayed.
+        fixed: true
+      - action: On the Action Pane, select the Validate dropdown.
+        expected: The Validate options should be displayed.
+        fixed: true
+      - action: Select Simulate posting.
+        expected: The simulated posting results should be displayed, including generated distributions.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-dimension-data-validation"
+        title: Dimension data validation
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn says Simulate posting runs the full posting process without creating accounting entries, so you can see what would be posted, including generated distributions."
+
+  - id: OOB-GL-INTEGRITY-VALIDATE-106
+    title: Validate dimension data integrity from a journal line
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The journal lines are open.
+    triggers:
+      - '(?i)^\s*validate data integrity for (a |the )?journal line account\b'
+      - '(?i)^\s*validate (the )?dimension combination from (a |the )?journal line\b'
+    required_fields: []
+    steps:
+      - action: Right-click the Account field.
+        expected: The commands for the Account field should be displayed.
+        fixed: true
+      - action: Select Validate data integrity.
+        expected: The Dimension data validation page should be displayed with the record ID filled in.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-dimension-data-validation"
+        title: Dimension data validation
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn says this opens the Dimension data validation page so the check can be run without leaving the journal."
+
+  - id: OOB-GL-DIMENSION-VALIDATE-107
+    title: Run dimension data validation
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The Dimension data validation page is open.
+    triggers:
+      - '(?i)^\s*run dimension data validation\b'
+      - '(?i)^\s*validate (a |the )?(ledger|default) dimension record\b'
+    required_fields: []
+    steps:
+      - action: Enter Dimension type, Reference record ID, Date, and Company using Test Data.
+        expected: The entered values should be accepted.
+        fixed: true
+      - action: Select Run.
+        expected: An Is valid result should be displayed.
+        fixed: true
+      - action: Select Detailed results.
+        expected: Each individual check that was performed should be displayed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-dimension-data-validation"
+        title: Dimension data validation
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn states Dimension type is Ledger dimension to validate a ledger account combination, or Default dimension to validate a default dimension set."
+      - "Learn does not say that Dimension type, Reference record ID, Date, or Company is required."
+
+  - id: OOB-GL-VALUES-EXCEL-108
+    title: Open financial dimension values in Excel
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The Financial dimension values page is open.
+    triggers:
+      - '(?i)^\s*open financial dimension values in excel\b'
+      - '(?i)^\s*open (the )?financial dimension values workbook in excel\b'
+    required_fields: []
+    steps:
+      - action: Select the Excel button.
+        expected: A dropdown with Open in Excel and Export to Excel should be displayed.
+        fixed: true
+      - action: Select Financial dimension values under Open in Excel.
+        expected: The Financial dimension values workbook should open.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-dimension-values-export-excel-odata"
+        title: Export and edit dimension data in Excel by using the OData plug-in
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn does not state whether Open in Excel is a separate click or only the dropdown section that lists the workbook."
+      - "Learn says the workbook stays live and that edits can be published back to Finance from Excel, and it does not name the Excel publish control."
+      - "Learn says these workbooks use the Financial dimension values entity and follow Data Management Framework export scope. Custom dimension values are always exported. For entity-backed dimensions, only values used as dimensions or values whose properties were modified are returned. Unused entity-backed values do not appear."
+
+  - id: OOB-GL-OVERRIDES-EXCEL-109
+    title: Open financial dimension value legal entity overrides in Excel
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The Financial dimension values page is open.
+    triggers:
+      - '(?i)^\s*open financial dimension value legal entity overrides in excel\b'
+    required_fields: []
+    steps:
+      - action: Select the Excel button.
+        expected: A dropdown with Open in Excel and Export to Excel should be displayed.
+        fixed: true
+      - action: Select Financial dimension value legal entity overrides under Open in Excel.
+        expected: The Financial dimension value legal entity overrides workbook should open.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-dimension-values-export-excel-odata"
+        title: Export and edit dimension data in Excel by using the OData plug-in
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn does not state whether Open in Excel is a separate click or only the dropdown section that lists the workbook."
+      - "Learn says the workbook stays live and that edits can be published back to Finance from Excel, and it does not name the Excel publish control."
+      - "Learn says unused entity-backed values do not appear in these workbooks."
+
+  - id: OOB-GL-TRANSLATIONS-EXCEL-110
+    title: Open financial dimension value translations in Excel
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The Financial dimension values page is open.
+    triggers:
+      - '(?i)^\s*open financial dimension value translations in excel\b'
+    required_fields: []
+    steps:
+      - action: Select the Excel button.
+        expected: A dropdown with Open in Excel and Export to Excel should be displayed.
+        fixed: true
+      - action: Select Financial dimension value translations under Open in Excel.
+        expected: The Financial dimension value translations workbook should open.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-dimension-values-export-excel-odata"
+        title: Export and edit dimension data in Excel by using the OData plug-in
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn does not state whether Open in Excel is a separate click or only the dropdown section that lists the workbook."
+      - "Learn says the workbook stays live and that edits can be published back to Finance from Excel, and it does not name the Excel publish control."
+      - "Learn says unused entity-backed values do not appear in these workbooks."
+
+  - id: OOB-GL-VALUES-EXPORT-111
+    title: Export financial dimension values to Excel
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The Financial dimension values page is open.
+    triggers:
+      - '(?i)^\s*export financial dimension values to excel\b'
+      - '(?i)^\s*export (the )?custom list financial dimension\b'
+    required_fields: []
+    steps:
+      - action: Select the Excel button.
+        expected: A dropdown with Open in Excel and Export to Excel should be displayed.
+        fixed: true
+      - action: Select Custom list financial dimension under Export to Excel.
+        expected: A static export of the dimension values visible in the grid should be created.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-dimension-values-export-excel-odata"
+        title: Export and edit dimension data in Excel by using the OData plug-in
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn introduces Custom list financial dimension with the words such as, and it does not state whether Export to Excel is a separate click."
+      - "Learn says this export includes all dimension values whether or not they are used, and the exported file is read-only."
+      - "Learn says to use this export when a value is visible on the Financial dimension values page but missing from an Open in Excel workbook."
+
+  - id: OOB-GL-VALUE-PROPERTY-112
+    title: Set a property on a financial dimension value
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The Financial dimension values page is open.
+    triggers:
+      - '(?i)^\s*set (a )?property on (a |the )?financial dimension value\b'
+      - '(?i)^\s*make (a |the )?financial dimension value available to the odata add-in\b'
+    required_fields: []
+    steps:
+      - action: Select the financial dimension value.
+        expected: The financial dimension value should be selected.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The property values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-dimension-values-export-excel-odata"
+        title: Export and edit dimension data in Excel by using the OData plug-in
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to set any property, such as an Active from date or a Suspended status, and it does not name one field as the property control."
+      - "Learn does not name an Edit or Save control for this update."
+      - "Learn says that after a property is set, the value appears in later OData add-in workbooks and Data Management Framework exports."
+
+  - id: OOB-GL-DERIVED-SETUP-113
+    title: Configure derived dimensions
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The dimensions page is open.
+    triggers:
+      - '(?i)^\s*configure derived dimensions\b'
+      - '(?i)^\s*set up derived dimensions\b'
+      - '(?i)^\s*add (a )?derived dimension segment\b'
+    required_fields: []
+    steps:
+      - action: Select the dimension.
+        expected: The dimension should be selected.
+        fixed: true
+      - action: Select Derived dimensions.
+        expected: The Derived dimensions page should be displayed.
+        fixed: true
+      - action: Select Add segment.
+        expected: The segment should appear as a column.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The dimension combinations should be entered in the grid.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/derived-dimensions"
+        title: Derived dimensions
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to enter the dimension combinations in the first column and does not print the grid column labels."
+      - "Learn also describes an Add segment page and does not name the control that closes it before the grid is edited."
+      - "Learn says derived dimensions can be configured only for dimensions shared across legal entities, not for company-specific dimensions."
+      - "Learn says that by default derived dimensions do not override existing values."
+      - "Learn names the Derived dimensions entity and the Derived dimensions value entity for import and does not give a click sequence for that import."
+
+  - id: OOB-GL-DERIVED-REPLACE-114
+    title: Replace existing dimension values with derived values
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The Derived dimensions page is open.
+    triggers:
+      - '(?i)^\s*replace existing dimension values with derived values\b'
+      - '(?i)^\s*allow derived dimensions to override existing values\b'
+    required_fields: []
+    steps:
+      - action: Select the Replace existing dimension values with derived values checkbox.
+        expected: The Replace existing dimension values with derived values checkbox should be selected.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/derived-dimensions"
+        title: Derived dimensions
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn says the default is that derived dimensions do not override existing values, and this checkbox changes that behavior."
+
+  - id: OOB-GL-DERIVED-LOCK-115
+    title: Prevent changes to a derived dimension
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The Add segment page is open from Derived dimensions.
+    triggers:
+      - '(?i)^\s*prevent changes to (a |the )?derived dimension\b'
+      - '(?i)^\s*lock (a |the )?derived dimension after it is derived\b'
+    required_fields: []
+    steps:
+      - action: Set the option at the bottom of the Add segment page to Yes.
+        expected: The option should be set to Yes.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/derived-dimensions"
+        title: Derived dimensions
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn does not print the label of the option at the bottom of the Add segment page. It says the default is off and to change it to Yes to prevent the dimension from being changed after it is derived."
+      - "Learn says prevent changes applies only when the entered dimension value has derived values set up for it."
+
+  - id: OOB-GL-DERIVED-SHARED-116
+    title: Check whether a financial dimension is shared
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The Financial dimensions page is open.
+    triggers:
+      - '(?i)^\s*check whether (a |the )?financial dimension is shared\b'
+      - '(?i)^\s*check whether (a |the )?financial dimension is company-specific\b'
+    required_fields: []
+    steps:
+      - action: Select Dimension values.
+        expected: The dimension values should be displayed.
+        fixed: true
+      - action: Read the company name at the bottom of the tile.
+        expected: The bottom of the tile should show the company name when the dimension is company-specific.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/derived-dimensions"
+        title: Derived dimensions
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to select Dimension values from the action pane and that company-specific dimensions show the company name at the bottom of the tile."
+      - "Learn does not describe what a shared dimension shows on the tile, and it does not print a Shared label."
+
+  - id: OOB-GL-STRUCTURE-CREATE-117
+    title: Create an account structure
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The Configure account structures page is open.
+    triggers:
+      - '(?i)^\s*create (an |the |a )?(new )?account structure\b'
+      - '(?i)^\s*add (an |the |a )?(new )?account structure\b'
+    required_fields: []
+    steps:
+      - action: On the Action pane, click New.
+        expected: The drop dialog should be displayed.
+        fixed: true
+      - action: Enter Account structure and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: true
+      - action: Click Create.
+        expected: The new account structure should be displayed.
+        fixed: true
+      - action: In the Segments and allowed values, click Add segment.
+        expected: The dimensions list should be displayed.
+        fixed: true
+      - action: In the dimensions list, select the dimension to add.
+        expected: The dimension should be selected.
+        fixed: true
+      - action: At the end of the list, click Add segment.
+        expected: The dimension should be added as a segment.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/create-account-structures"
+        title: Creating, modifying, and deleting account structures
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says the steps use the USMF demo data company."
+      - "Learn does not name which dimension to select, and it says to repeat adding segments as needed."
+      - "Learn does not describe the screen that appears after Create."
+      - "Learn does not say that Account structure or Description is required."
+
+  - id: OOB-GL-STRUCTURE-CRITERIA-118
+    title: Set allowed values on an account structure
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The account structure is open with its segments added.
+    triggers:
+      - '(?i)^\s*set allowed values on (an |the |a )?account structure\b'
+      - '(?i)^\s*add criteria to (an |the |a )?account structure\b'
+    required_fields: []
+    steps:
+      - action: In the Allowed value details section, select the segment to edit the allowed values.
+        expected: The allowed value fields for that segment should be displayed.
+        fixed: true
+      - action: In the Operator field, select an option.
+        expected: The Operator field should show the selected option.
+        fixed: true
+      - action: Enter Value and through using Test Data.
+        expected: The Value and through fields should show the entered values.
+        fixed: true
+      - action: In the Allowed value details section, click Apply.
+        expected: The criteria should be applied on the segment.
+        fixed: true
+      - action: In the grid, select the segment to edit the allowed values.
+        expected: The segment field should be ready for a value.
+        fixed: true
+      - action: Enter CostCenter using Test Data.
+        expected: The entered value should be accepted.
+        fixed: true
+      - action: In the Segments and allowed values, click Add.
+        expected: The grid should be ready for another value.
+        fixed: true
+      - action: Enter MainAccount using Test Data.
+        expected: The entered value should be accepted.
+        fixed: true
+      - action: In the grid, select the segment to edit the allowed values.
+        expected: The segment field should be ready for a value.
+        fixed: true
+      - action: Enter Department and CostCenter using Test Data.
+        expected: The entered values should be accepted.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/create-account-structures"
+        title: Creating, modifying, and deleting account structures
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says the steps use the USMF demo data company and tells you to repeat the allowed-value steps as needed."
+      - "Learn says to select an option in the Operator field, such as is between and includes, and then type Value and through. This recipe does not enter the example values."
+      - "Learn says to click Add new criteria and repeat Operator, Value, through, and Apply. That repeat is the same clicks."
+      - "Learn prints the CostCenter, MainAccount, and Department fields in the walkthrough after the Cost Center, main account, and Department examples. Those labels follow that walkthrough."
+      - "Learn does not say that Operator, Value, or through is required."
+
+  - id: OOB-GL-STRUCTURE-ACTIVATE-119
+    title: Activate an account structure
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The draft account structure is open.
+    triggers:
+      - '(?i)^\s*activate (an |the |a )?(draft |new )?account structure\b'
+      - '(?i)^\s*make (an |the |a )?(draft )?account structure active\b'
+    required_fields: []
+    steps:
+      - action: On the Action pane, click Validate.
+        expected: The validation check should finish.
+        fixed: true
+      - action: On the Action pane, click Activate.
+        expected: The page should be ready for the next Activate click.
+        fixed: true
+      - action: Click Activate.
+        expected: The structure should be marked as Activating.
+        fixed: true
+      - action: Select View activation status.
+        expected: A dialog box should appear showing the individual tasks, each task status, and completion time.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/create-account-structures"
+        title: Creating, modifying, and deleting account structures
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn does not describe what is displayed after Validate, and it does not name the dialog that the second Activate click confirms."
+      - "Learn also says you can select View on the Action Pane and then Activation status."
+      - "Learn says not to cancel a running activation. Canceling resets the process, and resubmitting starts the work over from the beginning. It does not resume from where it left off."
+      - "Learn says account structure activation is not the same as dimension activation, it cannot be performed in maintenance mode, and posted transactions are not affected."
+      - "Learn says if activation fails, the structure reverts to Draft status and the error is typically not displayed on the account structure form. Check the batch job error log. Learn does not name the clicks for that log."
+
+  - id: OOB-GL-STRUCTURE-EDIT-120
+    title: Modify an existing account structure
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The account structure is selected on the Configure account structures page.
+    triggers:
+      - '(?i)^\s*modify (an |the |a )?(existing )?account structure\b'
+      - '(?i)^\s*edit (an |the |a )?(existing )?account structure\b'
+    required_fields: []
+    steps:
+      - action: Select Edit on the Action Pane.
+        expected: A draft copy of the account structure should be created.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The changes should be entered on the draft.
+        fixed: false
+        fields_from: story
+      - action: Select Validate to check your changes.
+        expected: The validation check should finish.
+        fixed: true
+      - action: Select Activate.
+        expected: The structure should be marked as Activating.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/create-account-structures"
+        title: Creating, modifying, and deleting account structures
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to update criteria, add or remove segments, or adjust ranges, and it does not name those fields in the modify section."
+      - "Learn says Edit creates a draft copy while the original stays active for ongoing transactions."
+      - "The modify section says Select Activate once and to wait for successful activation. The create walkthrough on this page clicks Activate twice."
+      - "Learn does not describe what is displayed after Validate on the modify path."
+
+  - id: OOB-GL-STRUCTURE-DELETE-121
+    title: Delete an account structure
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The Configure account structures page is open.
+      - Blocking unposted transactions that reference the account structure are already resolved.
+    triggers:
+      - '(?i)^\s*delete (an |the |a )?account structure\b'
+    required_fields: []
+    steps:
+      - action: Select the account structure to delete.
+        expected: The account structure should be selected.
+        fixed: true
+      - action: Select Delete on the Action Pane.
+        expected: The delete command should run for the selected account structure.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/create-account-structures"
+        title: Creating, modifying, and deleting account structures
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn does not name a confirmation dialog after Delete."
+      - "Learn says you cannot delete an account structure if unposted transactions reference it. It describes filtering the journal by Show and Not posted, selecting Lines, and using Delete or updating the ledger account or offset account. It gives General ledger, Journal entries, General journals only as an example path, so those clicks are not a separate recipe."
+
+  - id: OOB-GL-STRUCTURE-DUPLICATE-122
+    title: Duplicate account structure criteria
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The account structure is open on a line that already has seven criteria for a segment.
+    triggers:
+      - '(?i)^\s*duplicate criteria on (an |the |a )?account structure\b'
+      - '(?i)^\s*add more than seven criteria to (an |the |a )?account structure\b'
+    required_fields: []
+    steps:
+      - action: Select Duplicate in the Segment and Allowed values section.
+        expected: The criteria should be copied to a new line.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The extra criteria should be entered on the new line.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/configure-account-structures"
+        title: Account structures overview
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to type over or modify the Allowed value details section and does not name those fields on this page."
+      - "Learn says each line can hold up to seven criteria, and an upgrade from Microsoft Dynamics AX 2012 is not supported when more than seven criteria are specified."
+      - "Learn says the Validate button performs a limited check and might pass even when overlapping criteria exist. Full overlap detection runs only during activation."
+      - "Learn says to separate criteria values with semicolons, and that a single asterisk means every nonblank value is valid."
+      - "Learn describes moving main account values between structures by editing and activating both structures in two passes, and it does not name the fields, so that move is not a separate recipe."
+      - "Learn says the Add Segment button is disabled when the structure already has 11 segments."
+
+  - id: OOB-GL-STRUCTURE-FORCE-123
+    title: Force update unposted transactions on account structure activation
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The account structure activation dialog box is open for a draft account structure.
+    triggers:
+      - '(?i)^\s*force update unposted transactions for (an |the |a )?account structure\b'
+      - '(?i)^\s*force update (an |the |a )?account structure activation\b'
+    required_fields: []
+    steps:
+      - action: Select Force update in the Update unposted transactions section.
+        expected: The Force update option should be selected.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/account-structure-improvement"
+        title: Account structure activation performance enhancement
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says the dialog appears when you select Activate for a draft account structure. This recipe starts with that dialog open."
+      - "Learn does not state whether the Update unposted transactions tab is a separate click, and it does not name the control that confirms the dialog after Force update is selected."
+      - "Learn says to use Force update only when an error occurs or Microsoft Support directs you to use it."
+      - "Learn also says to select View activation status, or View on the Action Pane and then Activation status. View activation status is the last step of OOB-GL-STRUCTURE-ACTIVATE-119, after Activate. This page does not add a second recipe for that click."
+
+  - id: OOB-GL-RULE-CREATE-124
+    title: Create an advanced rule structure
+    entity: main account
+    app: Finance and Operations
+    preconditions:
+      - The Advanced rule structures page is open.
+    triggers:
+      - '(?i)^\s*create (an |the |a )?(new )?advanced rule structure\b'
+      - '(?i)^\s*set up (an |the |a )?(new )?advanced rule structure\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The Advanced rule structure field should be displayed.
+        fixed: true
+      - action: Enter Advanced rule structure using Test Data.
+        expected: The entered name should be accepted.
+        fixed: true
+      - action: Select OK.
+        expected: The advanced rule structure should be ready for a segment.
+        fixed: true
+      - action: Select Add segment.
+        expected: The list of segments should be displayed.
+        fixed: true
+      - action: In the list of segments, select the financial dimension.
+        expected: The financial dimension should be selected.
+        fixed: true
+      - action: Select Add segment.
+        expected: The financial dimension should be added as a segment.
+        fixed: true
+      - action: Select Activate.
+        expected: The advanced rule structure should be activated.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/create-assign-advanced-rule-structures"
+        title: Create and assign advanced rule structures
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says this guide uses the USMF demo company, and its example segment is Store. That example is not entered here."
+      - "Learn does not name a confirmation dialog after Activate."
+      - "Learn says advanced rule structures apply only to the Ledger account type, the main account, and they do not validate financial dimensions for non-ledger accounts like Vendor, Customer, or Bank."
+      - "Learn does not say that Advanced rule structure is required."
+
+  - id: OOB-GL-RULE-ADD-125
+    title: Add an advanced rule to an account structure
+    entity: main account
+    app: Finance and Operations
+    preconditions:
+      - The account structure is selected on the Configure account structures page.
+    triggers:
+      - '(?i)^\s*add (an |the |a )?advanced rule to (an |the |a )?account structure\b'
+      - '(?i)^\s*create (an |the |a )?advanced rule on (an |the |a )?account structure\b'
+    required_fields: []
+    steps:
+      - action: Select Edit.
+        expected: The account structure should be open for changes.
+        fixed: true
+      - action: Select Advanced rules.
+        expected: The advanced rules page should be displayed.
+        fixed: true
+      - action: Select New.
+        expected: The drop dialog should be displayed.
+        fixed: true
+      - action: Enter Advanced rule and Name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: true
+      - action: Select Create.
+        expected: The new advanced rule should be displayed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/create-assign-advanced-rule-structures"
+        title: Create and assign advanced rule structures
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn says you can select Advanced rules instead of Edit, and that path prompts you to put the account structure in Draft mode. This recipe follows the numbered Edit step and does not name that prompt button."
+      - "Learn does not say that Advanced rule or Name is required."
+
+  - id: OOB-GL-RULE-ASSIGN-126
+    title: Assign an advanced rule structure to an account structure
+    entity: main account
+    app: Finance and Operations
+    preconditions:
+      - The advanced rule is open on the account structure.
+    triggers:
+      - '(?i)^\s*assign (an |the |a )?advanced rule structure to (an |the |a )?account structure\b'
+      - '(?i)^\s*add criteria and assign (an |the |a )?advanced rule structure\b'
+    required_fields: []
+    steps:
+      - action: Select Add new criteria.
+        expected: The criteria fields should be displayed.
+        fixed: true
+      - action: In the Where field, select a main account or a financial dimension.
+        expected: The Where field should show the selected value.
+        fixed: true
+      - action: In the Operator field, select an option.
+        expected: The Operator field should show the selected option.
+        fixed: true
+      - action: Enter Value and through using Test Data.
+        expected: The Value and through fields should show the entered values.
+        fixed: true
+      - action: Select Add to open the drop dialog.
+        expected: The drop dialog should be displayed.
+        fixed: true
+      - action: In the list, select the advanced rule structure.
+        expected: The advanced rule structure should be selected.
+        fixed: true
+      - action: Select Add.
+        expected: The advanced rule structure should be added.
+        fixed: true
+      - action: Close the page.
+        expected: The page should close.
+        fixed: true
+      - action: Select Activate.
+        expected: The account structure activation should start.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/create-assign-advanced-rule-structures"
+        title: Create and assign advanced rule structures
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to select main account or a financial dimension in the Where field, and to select an option in the Operator field, such as is between and includes. Value and through are typed. This recipe does not enter the example values."
+      - "Learn says Close the page and does not print the close control label."
+      - "Learn does not describe the activation dialog or status after the final Activate."
+      - "Learn does not say that Where, Operator, Value, or through is required."
+
+  - id: OOB-GL-ACCOUNT-COMBINATION-134
+    title: Enter an account and dimension combination
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The page with the segmented entry control is open.
+    triggers:
+      - '(?i)^\s*enter (an |the |a )?account and dimension combination\b'
+      - '(?i)^\s*enter (a |the )?ledger account in (the )?segmented entry control\b'
+    required_fields: []
+    steps:
+      - action: "Enter {fields} using Test Data."
+        expected: The values should appear in the Account field.
+        fixed: false
+        fields_from: story
+      - action: Press Tab.
+        expected: The combination should be checked against account structures and derived dimensions.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/enter-account-dimension-combinations-segmented-entry-control"
+        title: Enter account and dimension combinations (segmented entry control)
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn names the Account field and says you can type or select each segment. It does not print a fixed list of segment labels."
+      - "Learn says the control does not block input while you type. Validation runs when you leave the field, move to another field, press Tab, or take an action on the page."
+      - "Learn says you can paste one full combination into the control. It says you cannot bulk paste from Excel into the Account and Offset account columns across multiple general journal lines."
+      - "Learn names Data Management Framework as a bulk alternative and does not give those clicks on this page."
+
+  - id: OOB-GL-SEGMENT-LOOKUP-135
+    title: Look up a segment in the segmented entry control
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The segmented entry control has focus and the lookup is closed.
+    triggers:
+      - '(?i)^\s*look up (a |the )?segment in (the )?segmented entry control\b'
+      - '(?i)^\s*open (the )?segment lookup for (an |the |a )?account and dimension combination\b'
+    required_fields: []
+    steps:
+      - action: Press Alt+Down Arrow.
+        expected: The lookup should open.
+        fixed: true
+      - action: Select a segment value.
+        expected: The selected value should be shown for the segment.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/enter-account-dimension-combinations-segmented-entry-control"
+        title: Enter account and dimension combinations (segmented entry control)
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says a second Alt+Down Arrow moves focus to the segments in the flyout."
+      - "Learn says the chart of accounts delimiter, Right Arrow, and Left Arrow move between segments. Esc closes the lookup. Alt+W switches between Show all and Show valid."
+      - "Learn does not print a label for the control that accepts the highlighted lookup value."
+
+  - id: OOB-GL-JOURNAL-EXCEL-136
+    title: Open general journal lines in Excel
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The general journal is open.
+    triggers:
+      - '(?i)^\s*open (the )?general journal lines in excel\b'
+      - '(?i)^\s*edit (the )?general journal lines in excel\b'
+    required_fields: []
+    steps:
+      - action: Select Open in Excel.
+        expected: The journal lines should open in a spreadsheet.
+        fixed: true
+      - action: "Enter {fields} using Test Data."
+        expected: The edits should be accepted in the spreadsheet.
+        fixed: false
+        fields_from: story
+      - action: Publish the changes.
+        expected: The changes should be sent back to Finance and Operations.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/enter-account-dimension-combinations-segmented-entry-control"
+        title: Enter account and dimension combinations (segmented entry control)
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to open the general journal, select Open in Excel, edit the journal lines, and publish the changes back. It does not print the Excel publish control label."
+      - "This page points to the financial dimension values Excel article for more information. The journal workbook is a different page from the Financial dimension values workbooks."
+
+  - id: OOB-GL-JOURNAL-NAME-DIM-137
+    title: Set default financial dimensions on a journal name
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The Journal names page is open.
+    triggers:
+      - '(?i)^\s*set default financial dimensions on (a |the )?journal name\b'
+      - '(?i)^\s*define default financial dimensions for (a |the )?journal name\b'
+    required_fields: []
+    steps:
+      - action: Select the journal name.
+        expected: The journal name should open.
+        fixed: true
+      - action: Select the Financial dimensions FastTab.
+        expected: The Financial dimensions FastTab should be displayed.
+        fixed: true
+      - action: "Enter {fields} using Test Data."
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/dimensions-default-values"
+        title: Default financial dimensions on financial journals
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn's scenario selects the GenJrn journal name and sets BUSINESSUNIT and DEPARTMENT. Those names and values are the example, not the field list."
+      - "Learn does not name a Save control on the journal name."
+
+  - id: OOB-GL-LINE-DIMENSIONS-138
+    title: View account financial dimensions on a journal line
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The journal lines are open and the account type is not Ledger.
+    triggers:
+      - '(?i)^\s*view financial dimensions for (the )?journal line account\b'
+      - '(?i)^\s*show (the )?account financial dimensions on (a |the )?journal line\b'
+    required_fields: []
+    steps:
+      - action: Select Financial dimensions.
+        expected: The Financial dimensions menu should open.
+        fixed: true
+      - action: Select Account.
+        expected: The financial dimensions for the account should be displayed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/dimensions-default-values"
+        title: Default financial dimensions on financial journals
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to select Financial dimensions, then Account, to view financial dimensions for non-ledger account types."
+      - "The scenario account and dimension values are examples and are not steps."
+
+  - id: OOB-GL-FIXED-DIMENSION-139
+    title: Set a fixed financial dimension on a main account
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The main account is open and a legal entity override row is selected.
+    triggers:
+      - '(?i)^\s*set (a |the )?fixed financial dimension on (a |the )?main account\b'
+      - '(?i)^\s*set (a |the )?financial dimension to fixed value on (a |the )?main account\b'
+    required_fields: []
+    steps:
+      - action: Select Default dimensions.
+        expected: Default dimensions for the legal entity override should open.
+        fixed: true
+      - action: Set the dimension to Fixed value.
+        expected: The dimension should show Fixed value.
+        fixed: true
+      - action: "Enter {fields} using Test Data."
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/dimensions-default-values"
+        title: Default financial dimensions on financial journals
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Adding the legal entity override is OOB-GL-ACCOUNT-OVERRIDE-001. This recipe starts after that row is selected."
+      - "Learn's scenario uses main account 170150, legal entity USMF, dimension BUSINESSUNIT, and value 003. Those are examples."
+      - "Learn does not print the label of the value field next to Fixed value, and it does not name a Save control."
+      - "Learn says a fixed dimension on a ledger account is treated like a default dimension during journal entry, and posting replaces the journal value with the fixed value. That behavior is not a step."
+
+  - id: OOB-GL-FIXED-CLEAR-140
+    title: Set a financial dimension back to Not fixed
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - Default dimensions for the legal entity override are open.
+    triggers:
+      - '(?i)^\s*set (a |the )?financial dimension to not fixed on (a |the )?main account\b'
+      - '(?i)^\s*clear (the )?fixed financial dimension on (a |the )?main account\b'
+    required_fields: []
+    steps:
+      - action: Set the dimension to Not fixed.
+        expected: The dimension should show Not fixed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/dimensions-default-values"
+        title: Default financial dimensions on financial journals
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to select Default dimensions from the Legal entity overrides section and set the dimension back to Not fixed, or enter a valid fixed value."
+      - "Learn does not name a Save control."
+
+  - id: OOB-GL-VOUCHER-VIEW-141
+    title: View the posted voucher from a financial journal
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The financial journal is open after the voucher is posted.
+    triggers:
+      - '(?i)^\s*view (the )?posted voucher on (a |the )?financial journal\b'
+      - '(?i)^\s*open (the )?posted voucher from (a |the )?financial journal\b'
+    required_fields: []
+    steps:
+      - action: Select Voucher.
+        expected: The posted voucher should be displayed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/dimensions-default-values"
+        title: Default financial dimensions on financial journals
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says the fixed dimension value is shown on the accounting entry when you view the voucher, and the journal line keeps the value that was on screen before posting."
+
+  - id: OOB-GL-TEMPLATE-CREATE-127
+    title: Create a financial dimension default template
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The Financial dimension default templates page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?financial dimension default template\b'
+      - '(?i)^\s*set up (a |the )?financial dimension default template\b'
+      - '(?i)^\s*maintain (a |the )?financial dimension default template\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The Template ID field should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The template identifier, percentage, and financial dimension values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Add.
+        expected: The line should be added.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The next percentage and financial dimension values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Add.
+        expected: The line should be added.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The final percentage and financial dimension values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The financial dimension default template should be saved.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/maintain-financial-dimension-default-templates"
+        title: Maintain financial dimension default templates
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn names the Template ID field. It does not print labels for the percentage or the financial dimension values."
+      - "Learn tells you to enter a second percentage so that less than 100 percent is allocated, then a third percentage so that the total equals 100 percent. This recipe does not write those percentages."
+      - "Learn does not say that Template ID is required."
+
+  - id: OOB-GL-BALANCE-LEDGER-128
+    title: Set the balancing financial dimension on the ledger
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The Ledger page is open.
+    triggers:
+      - '(?i)^\s*set (the |a )?balancing financial dimension on (the )?ledger\b'
+      - '(?i)^\s*choose (the |a )?balancing financial dimension for (the )?ledger\b'
+    required_fields: []
+    steps:
+      - action: In the Balancing financial dimension field, select the financial dimension.
+        expected: The financial dimension should be selected in the Balancing financial dimension field.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/set-up-balance-dimensions"
+        title: How do I set up balancing financial dimensions?
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says this field lets you select only one financial dimension, and it says not to select it until the balance sheet is already balanced for that dimension."
+      - "Learn says the balancing financial dimension must be included in all account structures assigned to the ledger and must not allow blanks. It does not give those account structure clicks on this page."
+      - "Learn says this option and Require the dimension to be balanced are mutually exclusive. If both are set, the financial dimensions setup takes precedence."
+      - "Learn does not name a Save control on the Ledger page."
+
+  - id: OOB-GL-BALANCE-INTERUNIT-129
+    title: Define interunit accounts for a balancing financial dimension
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The Accounts for automatic transactions page is open.
+    triggers:
+      - '(?i)^\s*define interunit (debit and credit )?accounts for (a |the )?balancing financial dimension\b'
+      - '(?i)^\s*set (the )?interunit debit and credit main accounts\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The interunit debit and credit main accounts should be entered.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/set-up-balance-dimensions"
+        title: How do I set up balancing financial dimensions?
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to define the interunit debit and credit main accounts on the Accounts for automatic transactions page and does not print the field labels."
+      - "Learn does not name a Save control for those accounts."
+
+  - id: OOB-GL-BALANCE-REQUIRE-130
+    title: Require a financial dimension to be balanced
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The financial dimension to balance is open on the Financial dimensions page.
+    triggers:
+      - '(?i)^\s*require (a |the )?financial dimension to be balanced\b'
+      - '(?i)^\s*mark (a |the )?balancing financial dimension as required\b'
+    required_fields: []
+    steps:
+      - action: Mark the Require the dimension to be balanced field.
+        expected: The financial dimension should be marked as required for balancing.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/set-up-balance-dimensions"
+        title: How do I set up balancing financial dimensions?
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn does not state whether Require the dimension to be balanced is a checkbox, or which value marks it."
+      - "Learn says more than one financial dimension can be marked on this page."
+      - "Learn says posting definitions must already be defined and does not give those clicks on this page."
+      - "Learn says if both this field and the Ledger balancing financial dimension are set, the financial dimensions functionality takes precedence."
+      - "Learn says this functionality is typically used by public sector companies and is not linked to a public sector configuration key."
+skipped:
+  - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/default-dimensions"
+    reason: "The page explains how account structures, advanced rules, fixed dimensions, and balancing dimensions work together during posting and does not give a click-by-click user sequence."

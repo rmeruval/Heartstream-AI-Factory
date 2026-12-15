@@ -1,0 +1,828 @@
+area: general-ledger-journal-sources-reports
+recipes:
+  - id: OOB-GL-MASTER-DELETE-601
+    title: Delete a main account master record
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The Main accounts page is open.
+    triggers:
+      - '(?i)^\s*delete (a |the )?main account master record\b'
+      - '(?i)^\s*delete (a |the )?master record in (a |the )?financial journal\b'
+      - '(?i)^\s*delete (a |the )?main account from (a |the )?financial journal\b'
+    required_fields: []
+    steps:
+      - action: Select the main account to delete.
+        expected: The main account should be selected.
+        fixed: true
+      - action: Select Delete.
+        expected: A message should ask whether to proceed with the default account scan.
+        fixed: true
+      - action: Select OK.
+        expected: A message should ask whether to view the current status of the delete check.
+        fixed: true
+      - action: Select OK.
+        expected: A page should show the scan of the main account.
+        fixed: true
+      - action: Refresh the page.
+        expected: The Status field should show the scan status.
+        fixed: true
+      - action: Select the related page link.
+        expected: The related page should be displayed.
+        fixed: true
+      - action: Select the back arrow.
+        expected: The Dimension value delete check result page should be displayed.
+        fixed: true
+      - action: Delete the references that have been corrected or cleared of the main account.
+        expected: The reference list should be updated.
+        fixed: true
+      - action: Go to the Main accounts page.
+        expected: The Main accounts page should be displayed.
+        fixed: true
+      - action: Select Delete.
+        expected: The status Delete allowed should be displayed.
+        fixed: true
+      - action: Return to the Main accounts page.
+        expected: The Main accounts page should be displayed.
+        fixed: true
+      - action: Select Delete.
+        expected: The record should be removed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/master-rec-del
+        title: Delete master records in financial journals
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints this click sequence for a MainAccount example and names Customer, Vendor, Project, BankAccount, and FixedAsset without a separate click sequence.
+      - Learn does not print a Refresh button label.
+      - Learn does not print the control that closes the checking message.
+      - Learn does not print the controls that clear the main account on the related page.
+      - Learn does not print a button name for the back arrow or for deleting the corrected references.
+      - Learn does not print the control that opens the Main accounts page from the check result page.
+      - Learn says the later status text is Delete allowed and Record was prepared for delete, and that you may attempt to delete it again.
+
+  - id: OOB-GL-ACCRUAL-LINE-602
+    title: Enter a general journal line for a ledger accrual
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The General journals list is open.
+    triggers:
+      - '(?i)^\s*enter (a |the )?general journal line for (a |the )?ledger accrual transaction\b'
+      - '(?i)^\s*enter (a |the )?journal line for (a |the )?ledger accrual\b'
+    required_fields: []
+    steps:
+      - action: Select the desired journal in the list.
+        expected: The journal should be selected.
+        fixed: true
+      - action: Click the link in the Journal batch number field.
+        expected: The journal lines should be displayed.
+        fixed: true
+      - action: Mark the selected row in the list.
+        expected: The row should be marked.
+        fixed: true
+      - action: Enter Account, Description, Debit, and Offset account using Test Data.
+        expected: The entered values should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/create-ledger-accrual-transactions
+        title: Create ledger accrual transactions
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn also says to create a new journal and does not print those clicks.
+      - Learn says find and select the journal and does not print a Find label.
+      - Learn does not print a control label for marking the row.
+      - Learn uses an insurance expense sentence as an example and does not make it a field value.
+      - The ledger accrual clicks that follow this line are a separate recipe because the task guide is longer than 12 steps.
+
+  - id: OOB-GL-ACCRUAL-CREATE-603
+    title: Create ledger accrual transactions
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The general journal lines are open.
+      - A line is marked and Account, Description, Debit, and Offset account are entered.
+    triggers:
+      - '(?i)^\s*create (a |the )?ledger accrual transactions?\b'
+      - '(?i)^\s*generate (a |the )?ledger accrual transactions?\b'
+      - '(?i)^\s*apply (an |a |the )?accrual scheme on (a |the )?ledger accrual transaction\b'
+    required_fields: []
+    steps:
+      - action: Click Functions.
+        expected: The Ledger accruals command should be displayed.
+        fixed: true
+      - action: Click Ledger accruals.
+        expected: A form with the Accrual identification field should be displayed.
+        fixed: true
+      - action: In the Accrual identification field, click the drop-down button to open the lookup.
+        expected: The lookup should be displayed.
+        fixed: true
+      - action: Select the accrual scheme in the list.
+        expected: The accrual scheme should be selected.
+        fixed: true
+      - action: Click the link in the selected row.
+        expected: The selected row should be applied to Accrual identification.
+        fixed: true
+      - action: Enter Start date using Test Data.
+        expected: The entered date should be accepted.
+        fixed: true
+      - action: Click Transactions.
+        expected: A transactions page should be displayed.
+        fixed: true
+      - action: Close the page.
+        expected: The transactions page should close.
+        fixed: true
+      - action: Click OK.
+        expected: The journal lines should be displayed.
+        fixed: true
+      - action: Click Post.
+        expected: The journal page should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/create-ledger-accrual-transactions
+        title: Create ledger accrual transactions
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the dialog title after Ledger accruals or the transactions page title.
+      - Learn does not print a label for the drop-down button or for Close.
+      - Learn spells the scheme accural in the selection step.
+      - Learn does not describe what the selected row link changes.
+      - Learn does not describe a post dialog or the page that appears after Post.
+      - Journal line entry before Functions is a separate recipe because the task guide is longer than 12 steps.
+
+  - id: OOB-GL-SOURCE-FILTER-604
+    title: Filter the accounting source explorer
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The Accounting source explorer page is open.
+    triggers:
+      - '(?i)^\s*filter (the )?accounting source explorer\b'
+      - '(?i)^\s*apply (a |the )?filter on (the )?accounting source explorer\b'
+      - '(?i)^\s*open advanced filtering on (the )?accounting source explorer\b'
+    required_fields: []
+    steps:
+      - action: Select Advanced filtering in the Action pane.
+        expected: The filter options should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered filter values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/accounting-source-explorer
+        title: Accounting source explorer
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the page is blank when opened from General ledger > Inquiries and reports > Accounting source explorer, and later prints Inquiries and report in the same path.
+      - When Accounting source explorer updated advanced filtering is enabled, Learn says the Select parameters dialog is shown.
+      - When that feature is not enabled, Learn says the Inquiry page opens.
+      - Learn does not list the filter field labels and names date ranges, financial dimensions, ledger account, and dimensions as guidance.
+      - Learn says you can go to the source document and does not print that control.
+      - Learn says to select Initialize process automations for Accounting source explorer preprocessor and does not give the rest of that setup sequence.
+
+  - id: OOB-GL-SOURCE-EXPORT-605
+    title: Export ledgers from the accounting source explorer
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The Accounting source explorer page is open.
+      - The Accounting source explorer advanced file export feature is enabled.
+    triggers:
+      - '(?i)^\s*export (the )?accounting source explorer\b'
+      - '(?i)^\s*run (the )?multiledger export\b'
+      - '(?i)^\s*export multiple ledgers from (the )?accounting source explorer\b'
+    required_fields: []
+    steps:
+      - action: Select Export.
+        expected: The export menu should be displayed.
+        fixed: true
+      - action: Select Multiledger export.
+        expected: A dialog to select multiple companies for export should be displayed.
+        fixed: true
+      - action: Select the Fiscal calendar.
+        expected: The Fiscal calendar should be selected.
+        fixed: true
+      - action: Select the Fiscal year.
+        expected: The Fiscal year should be selected.
+        fixed: true
+      - action: Select the Period name.
+        expected: The Period name should be selected.
+        fixed: true
+      - action: Select each Ledger name.
+        expected: Each selected Ledger name should be included for export.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/accounting-source-explorer
+        title: Accounting source explorer
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says this export starts in Dynamics 365 Finance version 10.0.45.
+      - Learn says advanced filtering is not required before Multiledger export.
+      - Learn says to select each Ledger name and does not print the button that starts the export.
+      - Learn says each legal entity exports to a separate Excel sheet in the same file.
+
+  - id: OOB-GL-PENDING-GENERATE-606
+    title: Generate accounting for a document pending accounting
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The Documents pending accounting page is open.
+      - A document line is selected.
+    triggers:
+      - '(?i)^\s*generate accounting for (a |the )?document pending accounting\b'
+      - '(?i)^\s*submit (a |the )?document pending accounting for journalization\b'
+    required_fields: []
+    steps:
+      - action: Select Generate accounting.
+        expected: The document should be submitted for journalization.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/documents-pending-accounting
+        title: Documents pending accounting
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Generate accounting button and does not print a step that selects the document line.
+      - Learn does not describe the page that appears after Generate accounting.
+      - Learn names the Accounting framework processor background process and does not print its setup clicks.
+
+  - id: OOB-GL-PENDING-DISTRIBUTION-607
+    title: View accounting distributions for a document pending accounting
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The Documents pending accounting page is open.
+      - A document in the list is selected.
+    triggers:
+      - '(?i)^\s*view (the )?accounting distributions for (a |the )?document pending accounting\b'
+      - '(?i)^\s*view distributions for (a |the )?document pending accounting\b'
+    required_fields: []
+    steps:
+      - action: Select View distributions.
+        expected: The accounting distributions for the selected document should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/documents-pending-accounting
+        title: Documents pending accounting
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says View distributions shows the accounting distributions for a selected document in the list.
+      - Learn does not print a step that selects the document line.
+
+  - id: OOB-GL-PENDING-ERRORLOG-608
+    title: View the error log for a document pending accounting
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The Documents pending accounting page is open.
+      - A document whose accounting state indicates errors is selected.
+    triggers:
+      - '(?i)^\s*view (the )?error log for (a |the )?document pending accounting\b'
+      - '(?i)^\s*open (the )?error log for (a |the )?document pending accounting\b'
+    required_fields: []
+    steps:
+      - action: Select View error log.
+        expected: The error message details should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/documents-pending-accounting
+        title: Documents pending accounting
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn also says the same details are available from the Error log link on the document line.
+      - Learn does not print the error log page title.
+
+  - id: OOB-GL-TRIALDETAIL-IMPORT-609
+    title: Import the trial balance with transactional detail configuration
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The Electronic reporting page is open.
+    triggers:
+      - '(?i)^\s*import (the )?trial balance with transactional detail configuration\b'
+      - '(?i)^\s*import (the )?trial balance with transactional detail report\b'
+    required_fields: []
+    steps:
+      - action: Select Repositories for the Microsoft provider.
+        expected: The repositories for the Microsoft provider should be displayed.
+        fixed: true
+      - action: Select Open.
+        expected: The configuration list should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The filtered configuration list should be displayed.
+        fixed: false
+        fields_from: story
+      - action: Select Trial balance with transactional detail (excel).
+        expected: The configuration should be selected.
+        fixed: true
+      - action: Select Import.
+        expected: The imported configuration should be shown in the list.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/public-sector/general-ledger-public-sector-trial-balance
+        title: Trial balance with transactional detail report
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to scroll or add a filter for the configuration name that begins with Trial, and it does not print the filter control label.
+      - Learn says the updated report can then be run and the results are available in Microsoft Excel.
+      - Learn says to enable Amount details from the General journal account entry are displayed on the Trial balance with transactional detail report in Feature management, and it does not print those clicks.
+
+  - id: OOB-GL-TRIALDETAIL-RUN-610
+    title: Run the trial balance with transactional detail report
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The Trial balance with transactional detail report parameters are open.
+    triggers:
+      - '(?i)^\s*run (the )?trial balance with transactional detail\b'
+      - '(?i)^\s*generate (the )?trial balance with transactional detail\b'
+      - '(?i)^\s*print (the )?trial balance with transactional detail\b'
+    required_fields: []
+    steps:
+      - action: Enter Primary financial dimension set, From date, To date, Posting layer, Include opening transaction amount in detail, and Closing transaction using Test Data.
+        expected: The entered values should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/public-sector/general-ledger-public-sector-trial-balance
+        title: Trial balance with transactional detail report
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the menu path or the control that starts the report.
+      - Learn does not print the label for the choice among Posted transactions, Pending transactions, and All transactions.
+      - Learn does not print the label for the unposted transaction types and lists those types in the report parameters.
+      - Learn says the date range must be 31 days or less and that only one posting layer can be selected.
+
+  - id: OOB-GL-STATEMENT-FORMAT-611
+    title: Select the general ledger statement by main account format
+    entity: main account
+    app: Finance and Operations
+    preconditions:
+      - The General ledger parameters page is open.
+    triggers:
+      - '(?i)^\s*select (the )?general ledger statement by main account format\b'
+      - '(?i)^\s*set (the )?general ledger statement by main account format\b'
+    required_fields: []
+    steps:
+      - action: Select the Ledger tab.
+        expected: The Ledger tab should be displayed.
+        fixed: true
+      - action: Select the Electronic reporting FastTab.
+        expected: The Electronic reporting FastTab should be displayed.
+        fixed: true
+      - action: Select General ledger statement by main account (Excel) in the General ledger statement by main account field.
+        expected: The General ledger statement by main account field should show General ledger statement by main account (Excel).
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/general-ledger-statement-by-main-account
+        title: General ledger statement by main account
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select the General ledger statement by main account (Excel) format.
+      - Learn names the ER configurations to import and points to another page for the download clicks, so those clicks are not in this recipe.
+      - Learn says to set Default for model mapping to Yes for SAF-T General model mapping and does not print the page or clicks for that option.
+
+  - id: OOB-GL-STATEMENT-ENABLE-612
+    title: Enable features for the general ledger statement by main account
+    entity: main account
+    app: Finance and Operations
+    preconditions:
+      - The Feature management workspace is open.
+    triggers:
+      - '(?i)^\s*enable (the )?features for (the )?general ledger statement by main account\b'
+      - '(?i)^\s*enable (the )?general ledger statement by main account features\b'
+    required_fields: []
+    steps:
+      - action: Select the All tab.
+        expected: The All tab should be displayed.
+        fixed: true
+      - action: Select Optimization of query data source creation time during execution of ER reports.
+        expected: The feature should be selected.
+        fixed: true
+      - action: Select Optimize datasets memory consumption at ER reports runtime.
+        expected: The feature should be selected.
+        fixed: true
+      - action: Select Enable now.
+        expected: The selected features should be shown as enabled.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/general-ledger-statement-by-main-account
+        title: General ledger statement by main account
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says find and select the two features and does not print a search box label.
+      - Learn lists both features and then one Enable now action, and it does not describe a confirmation.
+
+  - id: OOB-GL-STATEMENT-RUN-613
+    title: Generate the general ledger statement by main account report
+    entity: main account
+    app: Finance and Operations
+    preconditions:
+      - The General ledger statement by main account report dialog is open.
+    triggers:
+      - '(?i)^\s*generate (a |the )?general ledger statement by main account\b'
+      - '(?i)^\s*run (a |the )?general ledger statement by main account\b'
+      - '(?i)^\s*print (a |the )?general ledger statement by main account\b'
+    required_fields: []
+    steps:
+      - action: Enter From date, To date, Currency, Main financial dimension set, Group by main account, Include reversed, Posting layers, Sales tax specification, Settlement period, and Split file by main accounts using Test Data.
+        expected: The entered values should be accepted.
+        fixed: true
+      - action: Select Records to include.
+        expected: The filter for report data should be displayed.
+        fixed: true
+      - action: Select the Run in the background FastTab.
+        expected: The Run in the background FastTab should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Run the report in batch mode.
+        expected: The batch run should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/general-ledger-statement-by-main-account
+        title: General ledger statement by main account
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn gives the menu path General ledger > Inquiries and reports > Ledger reports > General ledger statement by main account and this recipe starts on the open dialog.
+      - Learn says Currency is Accounting currency or Reporting currency.
+      - Learn says dates must fall within one fiscal year.
+      - Learn says Sales tax specification is available only when Group by main account is cleared.
+      - Learn does not print the fields inside Records to include and says to filter by one or more main accounts.
+      - Learn does not print the batch parameter labels or the run button label on the Run in the background FastTab.
+      - Learn says batch output can be found under Organization administration > Electronic reporting > Electronic reporting jobs.
+      - Learn says the report in Excel format is available as of version 10.0.27.
+
+  - id: OOB-GL-SAFT-ENABLE-614
+    title: Enable the SAF-T electronic report feature
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The Feature management workspace is open.
+    triggers:
+      - '(?i)^\s*enable (the )?saf-t electronic report feature\b'
+      - '(?i)^\s*enable (the )?standard audit file for tax feature\b'
+    required_fields: []
+    steps:
+      - action: Select the All tab.
+        expected: The All tab should be displayed.
+        fixed: true
+      - action: Select the Standard Audit File for Tax (SAF-T) electronic report feature.
+        expected: The feature should be selected.
+        fixed: true
+      - action: Select Enable now.
+        expected: The feature should be shown as enabled.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/standard-audit-file
+        title: Standard Audit File for Tax (SAF-T) electronic report
+        retrieved: "2026-12-15"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the feature is available as of version 10.0.26.
+      - Learn says find and select the feature and does not print a search box label.
+      - Learn does not describe a confirmation after Enable now.
+
+  - id: OOB-GL-SAFT-FORMAT-615
+    title: Select the SAF-T electronic report format
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The General ledger parameters page is open.
+    triggers:
+      - '(?i)^\s*select (the )?saf-t electronic report format\b'
+      - '(?i)^\s*set (the )?saf-t electronic report format\b'
+    required_fields: []
+    steps:
+      - action: Select the Standard Audit File for Tax (SAF-T) tab.
+        expected: The Standard Audit File for Tax (SAF-T) tab should be displayed.
+        fixed: true
+      - action: Select the ER format configuration in the Standard Audit File for Tax (SAF-T) field.
+        expected: The Standard Audit File for Tax (SAF-T) field should show the selected ER format configuration.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/standard-audit-file
+        title: Standard Audit File for Tax (SAF-T) electronic report
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select the ER format configuration that must be used and does not name one configuration.
+      - Learn repeats the navigation to General ledger parameters before the report menu path.
+
+  - id: OOB-GL-SAFT-RUN-616
+    title: Run the SAF-T electronic report
+    entity: general ledger
+    app: Finance and Operations
+    preconditions:
+      - The Standard Audit File for Tax (SAF-T) report dialog is open.
+    triggers:
+      - '(?i)^\s*run (the )?saf-t electronic report\b'
+      - '(?i)^\s*generate (the )?saf-t electronic report\b'
+      - '(?i)^\s*run (the )?standard audit file for tax\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/standard-audit-file
+        title: Standard Audit File for Tax (SAF-T) electronic report
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to specify the required parameters and does not name them.
+      - Learn gives the menu path General ledger > Inquiries and reports > Standard Audit File for Tax (SAF-T) > Standard Audit File for Tax (SAF-T) and this recipe starts on the open dialog.
+      - Learn does not describe the page or file that appears after OK.
+      - Learn lists country and region regulatory features and does not give click steps for them.
+
+  - id: OOB-GL-VOUCHER-ALLOW-617
+    title: Allow multiple transactions within one voucher
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The General ledger parameters page is open.
+    triggers:
+      - '(?i)^\s*allow multiple transactions within one voucher\b'
+      - '(?i)^\s*enable (the )?one voucher parameter\b'
+    required_fields: []
+    steps:
+      - action: Select the Ledger tab.
+        expected: The Ledger tab should be displayed.
+        fixed: true
+      - action: Set Allow multiple transactions within one voucher to Yes.
+        expected: Allow multiple transactions within one voucher should be Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/one-voucher
+        title: One voucher
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says some or all of this functionality is available as part of a preview release and is subject to change.
+      - Learn states the option value Yes and does not print the control type.
+      - Learn does not give a journal-line click path on this page.
+
+  - id: OOB-GL-VOUCHER-NUMBER-618
+    title: Set one voucher number only
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The Journal names page is open.
+    triggers:
+      - '(?i)^\s*use one voucher number only\b'
+      - '(?i)^\s*enter (a |the )?journal with one voucher number only\b'
+    required_fields: []
+    steps:
+      - action: Set the New voucher field to One voucher number only.
+        expected: The New voucher field should show One voucher number only.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/one-voucher
+        title: One voucher
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says every line added to the journal is then included in the same voucher.
+      - Learn does not say to select a journal name row before setting New voucher.
+      - Learn says some or all of this functionality is available as part of a preview release and is subject to change.
+
+  - id: OOB-GL-VOUCHER-BALANCE-619
+    title: Set new voucher in connection with balance
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The Journal names page is open.
+    triggers:
+      - '(?i)^\s*use new voucher in connection with balance\b'
+      - '(?i)^\s*enter (a |the )?one voucher in connection with balance\b'
+    required_fields: []
+    steps:
+      - action: Set the New voucher field to In connection with balance.
+        expected: The New voucher field should show In connection with balance.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/one-voucher
+        title: One voucher
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn uses In connection with balance for a multiline voucher with no offset account and for a single-line voucher whose account and offset account are both subledger account types.
+      - Learn does not say to select a journal name row before setting New voucher.
+      - Learn says some or all of this functionality is available as part of a preview release and is subject to change.
+
+  - id: OOB-GL-DIST-SPLIT-620
+    title: Split an accounting distribution
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The accounting distributions for a parent distribution are open.
+    triggers:
+      - '(?i)^\s*split (an |a |the )?accounting distribution\b'
+      - '(?i)^\s*split parent accounting distributions\b'
+    required_fields: []
+    steps:
+      - action: Select Split.
+        expected: New accounting distributions should be generated.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/accounting-distributions
+        title: Accounting distributions
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the Split button might be enabled for parent distributions and that the split can be based on percentage, amount, or quantity.
+      - Learn does not print those basis controls or name the form that hosts the button.
+
+  - id: OOB-GL-DIST-EQUAL-621
+    title: Distribute an accounting distribution equally
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The accounting distributions for a parent distribution are open.
+    triggers:
+      - '(?i)^\s*distribute (an |a |the )?accounting distribution equally\b'
+      - '(?i)^\s*allocate (an |a |the )?accounting distribution equally\b'
+    required_fields: []
+    steps:
+      - action: Select Split.
+        expected: New accounting distributions should be generated.
+        fixed: true
+      - action: Select Distribute equally.
+        expected: The amount should be allocated equally across the distributions.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/accounting-distributions
+        title: Accounting distributions
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to use the Distribute equally button in combination with Split and does not state the order.
+      - Learn does not print a dialog for Distribute equally.
+
+  - id: OOB-GL-DIST-RESET-622
+    title: Reset an accounting distribution
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The accounting distributions are open and more than one distribution exists for the parent.
+    triggers:
+      - '(?i)^\s*reset (an |a |the )?accounting distribution\b'
+      - '(?i)^\s*restore (the )?default accounting distributions\b'
+    required_fields: []
+    steps:
+      - action: Select Reset.
+        expected: The default accounting distributions should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/accounting-distributions
+        title: Accounting distributions
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the Reset button might be enabled for parent distributions when more than one distribution exists.
+      - Learn says Reset deletes the existing distributions and regenerates the default distributions, and it does not describe a confirm dialog.
+
+  - id: OOB-GL-DIST-CORRECT-623
+    title: Correct an accounting distribution
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The accounting distributions are open for a document that supports corrections.
+    triggers:
+      - '(?i)^\s*correct (an |a |the )?accounting distribution\b'
+      - '(?i)^\s*create correcting accounting distributions\b'
+    required_fields: []
+    steps:
+      - action: Select Correct.
+        expected: New accounting distributions should be created.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/accounting-distributions
+        title: Accounting distributions
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the Correct button appears for documents that support corrections.
+      - Learn says Correct first creates reversing distributions that cannot be modified, then new distributions that can be modified if the originals could.
+      - Learn does not describe a dialog.
+
+  - id: OOB-GL-DIST-VIEW-624
+    title: View accounting distributions
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The source document is open.
+    triggers:
+      - '(?i)^\s*view accounting distributions on (a |the )?source document\b'
+      - '(?i)^\s*show accounting distributions for all document lines\b'
+    required_fields: []
+    steps:
+      - action: Select View distributions.
+        expected: The accounting distributions for all lines and monetary amounts on the document should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/accounting-distributions
+        title: Accounting distributions
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says you cannot modify the accounting distributions from this view.
+      - Distribute amounts is the option Learn describes for viewing and modifying one header or line, and it does not print a separate click sequence.
+      - Learn also names Project details, Reference Parent information, and Reference Document information.
+
+  - id: OOB-GL-SOURCE-SEGMENT-625
+    title: Display accounting source explorer segments
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The Accounting source explorer page is open.
+    triggers:
+      - '(?i)^\s*display (the )?accounting source explorer segments\b'
+      - '(?i)^\s*show accounting source explorer segments in separate columns\b'
+    required_fields: []
+    steps:
+      - action: Select the financial dimension set.
+        expected: Segments should be displayed in separate columns.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/accounting-source-explorer
+        title: Accounting source explorer
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select the appropriate financial dimension set and does not print a more specific control label.
+
+  - id: OOB-GL-PENDING-LINK-626
+    title: Open the error log link on a document pending accounting
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The Documents pending accounting page is open and a document line shows an Error log link.
+    triggers:
+      - '(?i)^\s*open (the )?error log link for (a |the )?document pending accounting\b'
+      - '(?i)^\s*open (the )?error log on (a |the )?pending document line\b'
+    required_fields: []
+    steps:
+      - action: Select the Error log link on the document line.
+        expected: The error message details should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/documents-pending-accounting
+        title: Documents pending accounting
+        retrieved: "2026-12-15"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the Error log link on the document line shows the same error message details as View error log.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/auto-split-journal
+    reason: The page describes automatic split behavior for large financial journals and does not give a click path.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/subledger-transfer
+    reason: The page describes subledger transfer options and does not give a click path.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/view-journal-entries-transactions
+    reason: The page lists inquiry pages and ledger reports and does not give a click path.
