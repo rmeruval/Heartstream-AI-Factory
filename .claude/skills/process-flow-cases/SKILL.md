@@ -16,14 +16,14 @@ Do not read a Draw.io folder. Skip a file whose name says Do Not Use, including 
 
 A process case is created when every user story of that feature has functional test cases, even if those cases have not been executed. The folder is `<process_feature_dir>` from `python scripts/sprint_output.py resolve --feature-name "<feature>" --json`. That path is `process_feature_dir` in the test-suite clone. It does not include a sprint level and it is not a folder in the factory. Functional cases stay in `<feature_dir>` under `Sprints/Sprint_<n>` in that same clone.
 
-Before writing the process folder, run `python scripts/publish_sprint_content.py pull`. Exit 2 stops the write. Do not discard uncommitted files in the clone.
+Before writing the process folder, run `python scripts/publish_sprint_content.py pull --application <CRM-or-FNO>`. Exit 2 stops the write. Do not discard uncommitted files in the clone. Sales, Sales Hub, Customer Service Hub, and CRM use `--application CRM` (branch `crm`). Finance and Operations uses `--application FNO` (branch `fno`). If the run cites both or neither, stop and ask which one. Do not pick. Do not use `main`. The commit author is the Git user name and email from Cursor on this machine, including the GitHub account linked there. The factory config does not store that name. If Git has no user name or email, exit 2 and ask the operator to set both in Cursor. Do not write a name into the config.
 
 - A feature whose stories all have functional cases is written at `<process_feature_dir>`.
 - A feature whose stories are still split across functional sprints is skipped.
 
 `67 - Lead Scoring & Qualification` functional cases are in the test-suite clone under `Sprints/Sprint_1/67 - Lead Scoring & Qualification` and `Sprints/Sprint_2/67 - Lead Scoring & Qualification`. The sprint plan names Sprint 2 as the sprint where that feature is complete. Its process cases are in that clone at `Business_Sub_Process/67 - Lead Scoring & Qualification`.
 
-After that feature folder is written, ask **Should I push Sprints and Business_Sub_Process to the test-suite repo?** Only **Yes** runs `python scripts/publish_sprint_content.py push --command process-flow-cases`. Silence is not yes. **No** leaves the new files unpushed in the clone. A failed push is non-blocking. Keep the process folder. Record `content_repo_push_failed` with `blocking: false`.
+After that feature folder is written, ask **Should I push Sprints and Business_Sub_Process to the test-suite repo branch <crm or fno>?** Only **Yes** runs `python scripts/publish_sprint_content.py push --application <CRM-or-FNO> --command process-flow-cases`. Silence is not yes. **No** leaves the new files unpushed in the clone. A failed push is non-blocking. Keep the process folder. Record `content_repo_push_failed` with `blocking: false`.
 
 ## Process case folder
 

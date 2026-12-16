@@ -2,12 +2,17 @@
 """Pull and push the test-suite clone.
 
 Sprints and Business_Sub_Process are written in the local clone, not in the
-factory. pull fast-forwards that clone. push commits those folders and pushes
-main. The command asks the operator before it runs push. This script does not
-read ADO_Token and it does not change the factory git config.
+factory. pull fast-forwards the crm or fno branch. push commits those
+folders and pushes that branch. main is never pushed. The command asks the
+operator before it runs push. This script does not read ADO_Token and it does
+not change the factory git config.
 
-  python scripts/publish_sprint_content.py pull
-  python scripts/publish_sprint_content.py push --command generate-test-cases-from-user-stories
+  python scripts/publish_sprint_content.py pull --application CRM
+  python scripts/publish_sprint_content.py push --command generate-test-cases-from-user-stories --application FNO
+
+The commit author is read from this machine's Git user name and email. Cursor
+uses those values for the linked GitHub account. They are not stored in the
+factory config.
 """
 from __future__ import annotations
 
@@ -28,6 +33,11 @@ from tool_paths import asset  # noqa: E402
 
 GIT = ["git", "-c", "core.autocrlf=false", "-c", "core.safecrlf=false"]
 ATTRIBUTES = "* -text\n*.png binary\n*.xlsx binary\n*.xlsm binary\n*.docx binary\n"
+AUTHOR_QUESTION = (
+    "Set the Git author name and email for the GitHub account in Cursor. "
+    "The factory config does not store them."
+)
+APP_KEYS = ("CRM", "FNO")
 
 
 class PublishError(Exception):
@@ -57,13 +67,19 @@ def load_settings(factory: Path, config_path: Path | None) -> dict:
     if not isinstance(block, dict):
         raise PublishError("content_repo is missing from config")
     remote = str(block.get("remote") or "").strip()
-    branch = str(block.get("branch") or "").strip()
     clone_raw = str(block.get("local_clone") or "").strip()
-    author_name = str(block.get("author_name") or "").strip()
-    author_email = str(block.get("author_email") or "").strip()
+    branches_raw = block.get("branches")
     paths = block.get("paths")
-    if not remote or not branch or not clone_raw or not author_name or not author_email:
-        raise PublishError("content_repo needs remote, branch, local_clone, author_name, and author_email")
+    if not remote or not clone_raw:
+        raise PublishError("content_repo needs remote and local_clone")
+    if not isinstance(branches_raw, dict):
+        raise PublishError("content_repo.branches must map CRM and FNO")
+    branches: dict[str, str] = {}
+    for key in APP_KEYS:
+        name = str(branches_raw.get(key) or "").strip()
+        if not name or name == "main":
+            raise PublishError(f"content_repo.branches.{key} must name crm or fno, not main")
+        branches[key] = name
     if not isinstance(paths, list) or not paths:
         raise PublishError("content_repo.paths must name the folders to publish")
     roots = []
@@ -81,12 +97,41 @@ def load_settings(factory: Path, config_path: Path | None) -> dict:
         raise PublishError("content_repo.local_clone must sit outside the factory")
     return {
         "remote": remote,
-        "branch": branch,
+        "branches": branches,
         "clone": clone,
-        "author_name": author_name,
-        "author_email": author_email,
         "roots": roots,
+        "config_path": path,
     }
+
+
+def branch_for(settings: dict, application: str) -> str:
+    key = application.strip().upper()
+    if key == "MAIN" or not key:
+        raise PublishError("main is not a test-suite push branch")
+    branch = settings["branches"].get(key)
+    if not branch or branch == "main":
+        raise PublishError("application must be CRM or FNO")
+    return branch
+
+
+def _global_git(key: str) -> str:
+    proc = subprocess.run(
+        ["git", "config", "--global", "--get", key],
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode != 0:
+        return ""
+    return proc.stdout.strip()
+
+
+def resolve_author() -> tuple[str, str]:
+    """Read the Git identity Cursor uses on this machine. Do not read the factory config."""
+    name = _global_git("user.name")
+    email = _global_git("user.email")
+    if not name or "@" not in email or " " in email:
+        raise PublishError(AUTHOR_QUESTION)
+    return name, email
 
 
 def author_env(name: str, email: str) -> dict[str, str]:
@@ -198,7 +243,11 @@ def ensure_clone(clone: Path, remote: str, branch: str) -> None:
             git(clone, "checkout", branch)
             git(clone, "pull", "--ff-only", "origin", branch)
     elif local_ref.returncode != 0:
-        git(clone, "symbolic-ref", "HEAD", f"refs/heads/{branch}")
+        head = git(clone, "rev-parse", "--verify", "HEAD", check=False)
+        if head.returncode == 0:
+            git(clone, "checkout", "-B", branch)
+        else:
+            git(clone, "symbolic-ref", "HEAD", f"refs/heads/{branch}")
 
 
 def commit_changes(clone: Path, roots: list[str], message: str, env: dict[str, str]) -> str | None:
@@ -236,23 +285,28 @@ def is_dirty(clone: Path) -> bool:
     return bool(proc.stdout.strip())
 
 
-def _payload(settings: dict, command: str) -> dict:
+def _payload(settings: dict, command: str, branch: str) -> dict:
     return {
         "status": "failed",
         "remote": settings["remote"],
-        "branch": settings["branch"],
+        "branch": branch,
         "commit": None,
         "command": command,
         "error": "",
     }
 
 
-def pull(factory: Path, config_path: Path | None, out: Path | None) -> int:
-    """Fast-forward the test-suite clone. Do not commit and do not push."""
+def pull(factory: Path, application: str, config_path: Path | None, out: Path | None) -> int:
+    """Fast-forward the crm or fno branch. Do not commit and do not push main."""
     settings = load_settings(factory, config_path)
+    try:
+        resolve_author()
+        branch = branch_for(settings, application)
+    except PublishError as exc:
+        print(f"content repo failed: {exc}", file=sys.stderr)
+        return 2
     clone: Path = settings["clone"]
-    branch = settings["branch"]
-    payload = _payload(settings, "pull")
+    payload = _payload(settings, "pull", branch)
     try:
         if is_dirty(clone):
             raise PublishError("the test-suite clone has uncommitted changes")
@@ -274,12 +328,17 @@ def pull(factory: Path, config_path: Path | None, out: Path | None) -> int:
     return 0
 
 
-def push(factory: Path, command: str, config_path: Path | None, out: Path | None) -> int:
-    """Commit the clone's sprint and process folders, then push. Do not pull."""
+def push(factory: Path, command: str, application: str, config_path: Path | None, out: Path | None) -> int:
+    """Commit the clone's sprint and process folders, then push crm or fno. Do not pull. Do not push main."""
     settings = load_settings(factory, config_path)
+    try:
+        author_name, author_email = resolve_author()
+        branch = branch_for(settings, application)
+    except PublishError as exc:
+        print(f"content repo failed: {exc}", file=sys.stderr)
+        return 2
     clone: Path = settings["clone"]
-    branch = settings["branch"]
-    payload = _payload(settings, command)
+    payload = _payload(settings, command, branch)
     try:
         if not (clone / ".git").is_dir():
             raise PublishError("the test-suite clone is missing; run pull first")
@@ -294,12 +353,14 @@ def push(factory: Path, command: str, config_path: Path | None, out: Path | None
                     raise PublishError(f"the test-suite clone has no {branch} branch; run pull first")
             write_attributes(clone)
             write_clone_ignore(clone)
-            env = author_env(settings["author_name"], settings["author_email"])
+            env = author_env(author_name, author_email)
             message = f"Publish Sprints and Business_Sub_Process after {command}."
             sha = commit_changes(clone, settings["roots"], message, env)
             head = git(clone, "rev-parse", "HEAD", check=False)
             head_sha = head.stdout.strip() if head.returncode == 0 else None
             payload["commit"] = sha or head_sha
+            if branch == "main":
+                raise PublishError("main is not a test-suite push branch")
             if head_sha and head_sha != remote_sha(clone, branch):
                 git(clone, "push", "-u", "origin", f"HEAD:{branch}", env=env)
                 payload["status"] = "pushed"
@@ -321,6 +382,7 @@ def _add_common(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--factory-root", type=Path, default=ROOT)
     parser.add_argument("--config", type=Path)
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--application", required=True, help="CRM or FNO")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -335,12 +397,12 @@ def main(argv: list[str] | None = None) -> int:
     factory = args.factory_root.resolve()
     try:
         if args.action == "pull":
-            return pull(factory, args.config, args.out)
+            return pull(factory, args.application, args.config, args.out)
         command = " ".join(args.command.split())
         if not command:
             print("content repo failed: command name is empty", file=sys.stderr)
             return 2
-        return push(factory, command, args.config, args.out)
+        return push(factory, command, args.application, args.config, args.out)
     except PublishError as exc:
         print(f"content repo failed: {exc}", file=sys.stderr)
         return 2
