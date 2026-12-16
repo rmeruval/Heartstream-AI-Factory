@@ -31,7 +31,7 @@ After `extract-stories`, before `scripts/cursor_tc_requirement_layer.py prepare`
 python scripts/resolve_design_documents.py --stories artifacts/intake/test_cases/<input-stem>/<date>-msd-source-stories.json --out artifacts/intake/test_cases/<input-stem>/<date>-design-document-index.json
 ```
 
-Pass `--skip-sdd` when the operator supplied `sdd_path`. Pass `--skip-fdd` when the operator supplied `fdd_path`. Then intake-safety each path in `scan_paths`. Pass `--design-index` to `prepare`. Pass `--sdd` or `--fdd` only for the operator override. An override replaces the folder file for that role.
+`scripts/cursor_tc_requirement_layer.py prepare` runs this same resolver itself when `--design-index` is omitted, so a run can no longer drop the CRM solution design by skipping this step. The resolver step stays the way to see and intake-scan `scan_paths` first. The SDD is the application knowledge base: for each story the requirement layer reads only the SDD passages that share the story's vocabulary (a short SDD is read whole), uses them as context that settles a story gap, and does not turn the SDD's own sentences into operator questions. The FDD stays scoped to its feature. Pass `--skip-sdd` when the operator supplied `sdd_path`. Pass `--skip-fdd` when the operator supplied `fdd_path`. Then intake-safety each path in `scan_paths`. Pass `--design-index` to `prepare`. Pass `--sdd` or `--fdd` only for the operator override. An override replaces the folder file for that role.
 
 ## Match
 

@@ -486,7 +486,7 @@ def denormalize_register_rows(rulebook: dict[str, Any], cases: list[dict[str, An
             elif status_mode != "empty":
                 row[roles["status"]] = cell_str(case.get("status") or status_default)
             out.append(row)
-    return out
+    return [{key: repair_mojibake(str(value)) if isinstance(value, str) else value for key, value in item.items()} for item in out]
 
 
 _STEP_BAND = re.compile(r"^(TS)(\d{2})$")
@@ -721,6 +721,44 @@ def execution_status_for(case: dict[str, Any]) -> str:
     return "Not Executed"
 
 
+_PENDING_STATUS = re.compile(
+    r"Execution Status:\s*(?:Blocked|Pending)\b[^|]*",
+    re.I,
+)
+_MOJIBAKE_HINT = re.compile("[\u00c2\u00c3\u00e2][\u0080-\u00bf\u0152\u0153\u0160\u0161\u0178\u017d\u017e\u0192\u02c6\u02dc\u2013-\u203a\u20ac\u2122]")
+
+
+def repair_mojibake(text: str) -> str:
+    """Undo UTF-8 text that was decoded as Windows-1252 (for example an em dash shown as a-circumflex plus euro sign)."""
+    if not text or not _MOJIBAKE_HINT.search(text):
+        return text
+    for _ in range(2):
+        try:
+            fixed = text.encode("cp1252").decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            break
+        if fixed == text:
+            break
+        text = fixed
+        if not _MOJIBAKE_HINT.search(text):
+            break
+    return text
+
+
+def case_is_pending(case: dict[str, Any]) -> bool:
+    """A case the operator must still settle: blocked shell or any Pending execution status."""
+    if case.get("blocked") is True:
+        return True
+    status = cell_str(case.get("execution_status"))
+    if re.match(r"(?i)\s*(blocked|pending)", status):
+        return True
+    return _PENDING_STATUS.search(cell_str(case.get("description"))) is not None
+
+
+def description_is_pending(description: str) -> bool:
+    return _PENDING_STATUS.search(description or "") is not None
+
+
 def public_case_id(case: dict[str, Any], sequence: int) -> str:
     explicit = cell_str(case.get("public_case_id"))
     if explicit:
@@ -868,6 +906,10 @@ def denormalize_import_rows(rulebook: dict[str, Any], cases: list[dict[str, Any]
         header[roles["priority_category"]] = default_priority_category(case)
         header[roles["pretest_setup"]] = ensure_pretest_headings(case, rulebook)
         header[roles["description"]] = compose_case_description(case, sequence)
+        if case_is_pending(case) and not description_is_pending(header[roles["description"]]):
+            header[roles["description"]] = (
+                f"{header[roles['description']]} | Execution Status: {BLOCKED_EXECUTION_STATUS}"
+            )
         out.append(header)
         steps = case.get("steps") or []
         for index, step in enumerate(steps, start=1):
@@ -1169,7 +1211,6 @@ def _write_import_sheet(
     roles = rulebook["columns"]["ado_import"]["roles"]
     title_key = str(roles["title"])
     description_key = str(roles["description"])
-    blocked_marker = f"Execution Status: {BLOCKED_EXECUTION_STATUS}"
     clarification_fill = _solid_fill(_style_colors(styling)["clarification_row"])
     highlight = False
     for offset, row in enumerate(import_rows):
@@ -1177,7 +1218,7 @@ def _write_import_sheet(
         title = str(row.get(title_key) or "")
         description = str(row.get(description_key) or "")
         if title or description:
-            highlight = blocked_marker in description
+            highlight = description_is_pending(description)
         for column, name in enumerate(cols, start=1):
             ws.cell(excel_row, column, row.get(name, ""))
         _apply_data_row_style(ws, excel_row, n, styling, wrap_idx)
@@ -1386,7 +1427,8 @@ def _write_isv_sheet(
 
 def write_register_csv(path: Path, cols: list[str], rows: list[dict[str, str]]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8", newline="") as f:
+    # utf-8-sig: Excel reads a BOM-less UTF-8 file as Windows-1252 and shows an em dash as a-circumflex plus euro sign.
+    with path.open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=cols, lineterminator="\n", extrasaction="ignore")
         writer.writeheader()
         writer.writerows(rows)

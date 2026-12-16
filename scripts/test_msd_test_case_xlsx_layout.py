@@ -121,6 +121,29 @@ def test_workbook_applies_rulebook_styling() -> None:
         assert critical == 0, findings
 
 
+def test_pending_status_variants_are_highlighted_without_exact_marker() -> None:
+    from msd_test_case_xlsx_layout import case_is_pending, description_is_pending
+
+    assert description_is_pending("Execution Status: Pending Confirmation | x")
+    assert description_is_pending("Execution Status: Blocked - Pending Clarification")
+    assert not description_is_pending("Execution Status: Not Executed")
+    assert case_is_pending({"execution_status": "Pending Confirmation"})
+    assert case_is_pending({"blocked": True, "description": "Test Case ID: x | Execution Status: Not Executed"})
+    assert not case_is_pending({"description": "Execution Status: Not Executed"})
+
+
+def test_mojibake_titles_are_repaired_and_csv_has_bom() -> None:
+    from msd_test_case_xlsx_layout import repair_mojibake, write_register_csv
+
+    bad = "116767-AC1 \u00e2\u20ac\u201d Verify: a user can add"
+    assert repair_mojibake(bad) == "116767-AC1 \u2014 Verify: a user can add"
+    assert repair_mojibake("plain \u2014 text") == "plain \u2014 text"
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp) / "w.csv"
+        write_register_csv(out, ["Title"], [{"Title": "a \u2014 b"}])
+        assert out.read_bytes().startswith(b"\xef\xbb\xbf")
+
+
 def test_blocked_clarification_rows_are_highlighted() -> None:
     from openpyxl import load_workbook
 
@@ -804,6 +827,8 @@ def main() -> int:
         test_good_workbook_passes,
         test_workbook_applies_rulebook_styling,
         test_blocked_clarification_rows_are_highlighted,
+        test_pending_status_variants_are_highlighted_without_exact_marker,
+        test_mojibake_titles_are_repaired_and_csv_has_bom,
         test_id_pattern_and_denorm,
         test_session_phrase_in_step_fails,
         test_stated_criterion_without_a_case_fails,

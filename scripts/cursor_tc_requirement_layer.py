@@ -11,6 +11,7 @@ Claude commands do not call this script.
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import json
 import re
@@ -202,11 +203,17 @@ def _immutable(story: dict[str, Any]) -> dict[str, str]:
     return {field: str(story.get(field) or "") for field in IMMUTABLE_FIELDS}
 
 
+@functools.lru_cache(maxsize=64)
+def _sentences_tuple(cleaned: str) -> tuple[str, ...]:
+    return tuple(part.strip() for part in _SENTENCE.split(cleaned) if part.strip())
+
+
 def _sentences(text: str) -> list[str]:
+    """Split once per distinct text. An SDD in the context is searched for every story sentence."""
     cleaned = str(text or "").strip()
     if not cleaned:
         return []
-    return [part.strip() for part in _SENTENCE.split(cleaned) if part.strip()]
+    return list(_sentences_tuple(cleaned))
 
 
 def _tokens(text: str) -> set[str]:
@@ -414,6 +421,37 @@ def build_corpus(
     }
 
 
+_SDD_EXCERPT_MAX_SENTENCES = 60
+_SDD_MIN_SHARED_TOKENS = 3
+_SDD_WHOLE_TEXT_MAX_CHARS = 20000
+
+
+def _design_excerpt(story: dict[str, Any], text: str) -> str:
+    """Keep the solution-design sentences that speak about this story.
+
+    The SDD is the application knowledge base: one file covers every feature. Analysing the whole
+    file against one story raises thousands of unrelated gaps and false contradictions, so the
+    story reads only the passages that share its vocabulary. The file stays unmodified.
+    """
+    story_tokens = (
+        _tokens(str(story.get("title") or ""))
+        | _tokens(str(story.get("description") or ""))
+        | _tokens(str(story.get("acceptance_criteria") or ""))
+    )
+    if len(text) <= _SDD_WHOLE_TEXT_MAX_CHARS:
+        return text
+    if not story_tokens:
+        return ""
+    scored: list[tuple[int, int, str]] = []
+    for position, sentence in enumerate(_sentences(text)):
+        shared = len(story_tokens & _tokens(sentence))
+        if shared >= _SDD_MIN_SHARED_TOKENS:
+            scored.append((shared, position, sentence))
+    scored.sort(key=lambda item: (-item[0], item[1]))
+    kept = sorted(scored[:_SDD_EXCERPT_MAX_SENTENCES], key=lambda item: item[1])
+    return "\n".join(sentence for _shared, _position, sentence in kept)
+
+
 def _related_supplements(story: dict[str, Any], supplements: list[dict[str, Any]]) -> list[dict[str, Any]]:
     locator = str(story.get("source_locator") or "")
     title_tokens = _tokens(str(story.get("title") or "")) | _tokens(str(story.get("description") or ""))
@@ -422,6 +460,11 @@ def _related_supplements(story: dict[str, Any], supplements: list[dict[str, Any]
         scope = supplement.get("applies_to_locators")
         if isinstance(scope, list):
             if locator in scope:
+                if str(supplement.get("source_type") or "") == "SDD":
+                    excerpt = _design_excerpt(story, str(supplement.get("text") or ""))
+                    if not excerpt:
+                        continue
+                    supplement = {**supplement, "text": excerpt, "excerpt": True}
                 related.append(supplement)
             continue
         if title_tokens and title_tokens & _tokens(str(supplement.get("text") or "")):
@@ -488,24 +531,39 @@ def _covered_by_acceptance(sentence: str, acceptance: str) -> bool:
 
 
 def _contradictions(rows: list[dict[str, str]]) -> list[tuple[dict[str, str], dict[str, str]]]:
+    """Pairs that share most words and differ in negation.
+
+    Tokens and negation are computed once per sentence and only opposite-negation sentences that
+    share a word are compared. A 500 KB solution design in the context stays tractable. The pairs
+    and their order are the same as comparing every sentence with every later one.
+    """
+    tokens = [_tokens(row["sentence"]) for row in rows]
+    negated = [bool(_NEGATION.search(row["sentence"])) for row in rows]
+    postings: dict[bool, dict[str, list[int]]] = {True: {}, False: {}}
+    for index, row_tokens in enumerate(tokens):
+        bucket = postings[negated[index]]
+        for token in row_tokens:
+            bucket.setdefault(token, []).append(index)
     found: list[tuple[dict[str, str], dict[str, str]]] = []
     for left_index, left in enumerate(rows):
-        left_tokens = _tokens(left["sentence"])
+        left_tokens = tokens[left_index]
         if len(left_tokens) < 3:
             continue
-        for right in rows[left_index + 1 :]:
+        counts: dict[int, int] = {}
+        opposite = postings[not negated[left_index]]
+        for token in left_tokens:
+            for right_index in opposite.get(token, ()):
+                if right_index > left_index:
+                    counts[right_index] = counts.get(right_index, 0) + 1
+        for right_index in sorted(counts):
+            shared = counts[right_index]
+            if shared < 3:
+                continue
+            right = rows[right_index]
             if left["document_id"] == right["document_id"]:
                 continue
-            right_tokens = _tokens(right["sentence"])
-            shared = left_tokens & right_tokens
-            union = left_tokens | right_tokens
-            if len(shared) < 3 or not union:
-                continue
-            if len(shared) / len(union) < 0.55:
-                continue
-            left_neg = bool(_NEGATION.search(left["sentence"]))
-            right_neg = bool(_NEGATION.search(right["sentence"]))
-            if left_neg == right_neg:
+            union = len(left_tokens) + len(tokens[right_index]) - shared
+            if not union or shared / union < 0.55:
                 continue
             found.append((left, right))
     return found
@@ -582,6 +640,14 @@ def _fields_listed(context: str) -> bool:
     return False
 
 
+@functools.lru_cache(maxsize=64)
+def _validation_stated_in(context: str) -> bool:
+    return any(
+        _VALIDATION_REF.search(part) and (_THRESHOLD.search(part) or _MODAL.search(part)) for part in _sentences(context)
+    ) or _criteria_listed(context)
+
+
+@functools.lru_cache(maxsize=64)
 def _criteria_listed(context: str) -> bool:
     for part in _sentences(context):
         if re.search(r"\b(qualif\w*|criteria|eligib\w*)\b", part, re.I) and _named_list(part):
@@ -734,9 +800,7 @@ def _evidence_questions(sentence: str, context: str) -> list[tuple[str, str, str
                     f"What criteria determine whether a {subject} qualifies as {article}{term}?",
                 )
             )
-    validation_stated = any(
-        _VALIDATION_REF.search(part) and (_THRESHOLD.search(part) or _MODAL.search(part)) for part in _sentences(context)
-    ) or _criteria_listed(context)
+    validation_stated = _validation_stated_in(context)
     if _VALIDATION_REF.search(sentence) and not validation_stated:
         named = re.search(r"\b([A-Za-z]+)\s+qualification\b", sentence)
         subject = f"a {named.group(1).lower()}" if named else "it"
@@ -921,6 +985,10 @@ def analyze_corpus(corpus: dict[str, Any], prior_gaps: list[dict[str, Any]] | No
                             "coverage": "generic_authorized_and_unauthorized_user",
                         }
                     )
+            if row["source_type"] == "SDD":
+                # The solution design is the application knowledge base. It answers a story's gaps through
+                # `context`; its own sentences do not become questions for the operator.
+                continue
             for kind, description, question in _evidence_questions(sentence, context):
                 key = (kind, question)
                 if key in seen_questions:
@@ -1377,10 +1445,41 @@ def _clarification_payload(path: Path | None) -> dict[str, Any]:
     return {"schema_version": "1.0", "clarifications": rows}
 
 
+def _auto_design_index(args: argparse.Namespace, stories_payload: dict[str, Any]) -> dict[str, Any] | None:
+    """Resolve SDD and FDD files when the operator flow skipped resolve_design_documents.py.
+
+    The design index is a required input to the corpus. A run that forgot the resolver step
+    must not silently drop the CRM solution design, so prepare runs the same resolver itself.
+    """
+    import resolve_design_documents as resolver
+
+    root = resolver.DEFAULT_ROOT
+    if not root.is_dir():
+        return None
+    index = resolver.resolve_stories(
+        _stories_of(stories_payload),
+        root,
+        skip_sdd=bool(args.sdd),
+        skip_fdd=bool(args.fdd),
+    )
+    out = Path(args.corpus).with_name(Path(args.corpus).name.replace("requirement-corpus", "design-document-index"))
+    if out == Path(args.corpus):
+        out = Path(args.corpus).with_name("design-document-index.json")
+    _write_json(out, index)
+    print(f"design index (auto-resolved): {out}", file=sys.stderr)
+    blocked = resolver.blocking_findings(index)
+    if blocked:
+        for item in blocked:
+            print(item["question"], file=sys.stderr)
+        raise SystemExit(2)
+    return index
+
+
 def prepare(args: argparse.Namespace) -> int:
     stories_path = Path(args.stories)
     stories_payload = _load_json(stories_path)
     before = json.dumps(_stories_of(stories_payload), sort_keys=True)
+    design_index = _load_json(Path(args.design_index)) if args.design_index else (None if args.no_auto_design else _auto_design_index(args, stories_payload))
     corpus = build_corpus(
         stories_payload,
         stories_path=stories_path,
@@ -1390,7 +1489,7 @@ def prepare(args: argparse.Namespace) -> int:
         ado_path=Path(args.ado) if args.ado else None,
         attachment_paths=[Path(path) for path in args.attachment],
         consultant_excel=Path(args.consultant_excel) if args.consultant_excel else None,
-        design_index=_load_json(Path(args.design_index)) if args.design_index else None,
+        design_index=design_index,
     )
     after = json.dumps(_stories_of(_load_json(stories_path)), sort_keys=True)
     if before != after:
@@ -1444,6 +1543,11 @@ def main(argv: list[str] | None = None) -> int:
     prep.add_argument("--attachment", action="append", default=[])
     prep.add_argument("--consultant-excel")
     prep.add_argument("--design-index")
+    prep.add_argument(
+        "--no-auto-design",
+        action="store_true",
+        help="Do not resolve SDD and FDD from inputs/design when --design-index is omitted.",
+    )
     prep.add_argument("--corpus", required=True)
     prep.add_argument("--gaps", required=True)
     prep.add_argument("--clarifications", required=True)

@@ -72,6 +72,7 @@ def _prepare(paths: dict[str, Path], extra: list[str] | None = None) -> int:
         str(paths["manifest"]),
         "--register",
         str(paths["register"]),
+        *(["--no-auto-design"] if "--design-index" not in (extra or []) else []),
         *(extra or []),
     ]
     return layer.main(argv)
