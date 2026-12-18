@@ -38,7 +38,7 @@ Bootstrap Excel is used **only once** during factory setup to author the ruleboo
 | 2c Confirm gaps | Primary | test-agent dispatches the specialist on its agent spec. Evidence quotes stay verbatim. Do not add a business concept the sources do not contain. |
 | 2d Clarify | Gate | `generation-gate` exit 2 stops Act when a source contradiction, or another row with `withholds_workbook`, is open. An implied unsettled branch is recorded and authored as a blocked shell. It does not stop the cases whose outcomes are already stated. Operator answers are mirrored into the clarification register. |
 | 3 Plan story | Primary | test-agent dispatches the specialist on its agent spec. One case per stated branch, including blocked shells, partial cases, named roles, and dictionary-only conflicts; source text stays unchanged. |
-| 4 Author cases | Primary | test-agent dispatches the specialist on its agent spec. One case per stated branch, including blocked shells, partial cases, named roles, and dictionary-only conflicts. It loads `.claude/skills/d365-crm-oob-recipes/SKILL.md` and writes any standard Dynamics 365 action the story names as that recipe's steps. Each recipe used adds an `OOB` row to the case's `traceability`. |
+| 4 Author cases | Primary | test-agent dispatches the specialist on its agent spec. One case per stated branch, including blocked shells, partial cases, named roles, and dictionary-only conflicts. A CRM story loads `.claude/skills/d365-crm-oob-recipes/SKILL.md`. A Finance and Operations story loads `.claude/skills/d365-fno-oob-recipes/SKILL.md`. It writes any standard Dynamics 365 action the story names as that recipe's steps. Each recipe used adds an `OOB` row to the case's `traceability`. |
 | 4b Align preconditions | Primary | test-agent dispatches the specialist on its agent spec. Align preconditions with Step 1. |
 | 5 Write workbook | Primary | test-agent dispatches the specialist on its agent spec, then `msd_test_case_xlsx.py write`. |
 | 6 Validate | Primary | test-agent dispatches the specialist on its agent spec, then `validate-msd-test-case-xlsx.py` (incl. precondition coherence), then `cursor_tc_requirement_layer.py validate-traceability` and `attach-traceability`. |
@@ -99,7 +99,7 @@ User Story Excel, and each supplied SDD, FDD, ADO comment file, attachment, and 
 `msd-test-case-rulebook-template.yaml`, `msd-test-case-extraction-template.md`, `msd-test-case-rows-json-template.md`, `audit-trail-template.md`
 
 ## Use Skills
-`.claude/skills/intake-safety/SKILL.md`, `.claude/skills/design-documents/SKILL.md`, `.claude/skills/msd-test-cases-from-user-stories/SKILL.md`, `.claude/skills/d365-crm-oob-recipes/SKILL.md`
+`.claude/skills/intake-safety/SKILL.md`, `.claude/skills/design-documents/SKILL.md`, `.claude/skills/msd-test-cases-from-user-stories/SKILL.md`, `.claude/skills/d365-crm-oob-recipes/SKILL.md`, `.claude/skills/d365-fno-oob-recipes/SKILL.md`
 
 ## Execution Policy
 Plan → Act → Observe → Reflect (max 3). Iteration 1 Observe pass with validator PASS → stop.

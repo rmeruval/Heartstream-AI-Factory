@@ -1252,7 +1252,7 @@ def _index(corpus: dict[str, Any], clarifications: list[dict[str, Any]], rules: 
     for item in rules:
         if item.get("rule_id"):
             index["BR"].add(str(item["rule_id"]))
-    index["OOB"] = oob_recipes.recipe_ids(oob_recipes.load_recipes())
+    index["OOB"] = oob_recipes.recipe_ids(oob_recipes.load_all_recipes())
     return index
 
 
@@ -1291,7 +1291,7 @@ def validate_traceability(
             for row in rows
             if isinstance(row, dict) and row.get("source_type") == "OOB"
         }
-        for recipe in oob_recipes.expanded_recipes(step_actions, oob_recipes.load_recipes()):
+        for recipe in oob_recipes.expanded_recipes(step_actions, oob_recipes.load_all_recipes()):
             if str(recipe.get("id")) not in cited_oob:
                 errors.append(f"{case_id} uses recipe {recipe.get('id')} without an OOB traceability row")
         for row in rows:
@@ -1395,7 +1395,7 @@ def attach_traceability(cases: list[dict[str, Any]], out_path: Path) -> None:
             "Tenant Verified",
         ]
     )
-    recipes = oob_recipes.recipe_by_id(oob_recipes.load_recipes())
+    recipes = oob_recipes.recipe_by_id(oob_recipes.load_all_recipes())
     for case in cases:
         rows = case.get("traceability") if isinstance(case.get("traceability"), list) else []
         if not rows:

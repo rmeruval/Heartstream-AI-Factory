@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Dynamics 365 out-of-box UI recipes: loader, trigger matcher, expansion check.
 
-Recipes live in `.claude/skills/d365-crm-oob-recipes/recipes/*.yaml`. They are
+CRM recipes live in `.claude/skills/d365-crm-oob-recipes/recipes/*.yaml`.
+Finance and Operations recipes live in `d365-fno-oob-recipes`. They are
 navigation only. They never carry a business rule. The validator uses this
 module to fail a case whose Step Action still holds the collapsed sentence a
-recipe replaces, and the traceability layer uses it to index `OOB-*` ids.
+recipe replaces, and the traceability layer uses it to index `OOB-*` ids
+from either library.
 
 Usage:
     python scripts/oob_recipes.py validate [--dir PATH]
@@ -25,15 +27,26 @@ except ImportError:  # pragma: no cover
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SKILL_NAME = "d365-crm-oob-recipes"
+FNO_SKILL_NAME = "d365-fno-oob-recipes"
+LIBRARIES = {"CRM": SKILL_NAME, "FNO": FNO_SKILL_NAME}
+# Tokens already registered in config.yaml playwright_execution.applications.
+APPLICATION_TOKENS = {
+    "CRM": ("CRM", "Sales", "Sales Hub", "Customer Service Hub"),
+    "FNO": ("Finance and Operations",),
+}
 # The skill is kept identically in both tool trees. Either tree alone must work, so the
 # loader takes the first one that exists. `scripts/tool_asset_parity.py check` keeps them equal.
 TOOL_TREES = (".claude", ".cursor")
 DEFAULT_DIR = REPO_ROOT / ".claude" / "skills" / SKILL_NAME / "recipes"
 
 
-def skill_dirs() -> list[Path]:
-    """Every tool tree's copy of the skill folder that exists, in TOOL_TREES order."""
-    return [REPO_ROOT / tree / "skills" / SKILL_NAME for tree in TOOL_TREES if (REPO_ROOT / tree / "skills" / SKILL_NAME).is_dir()]
+def skill_dirs(skill_name: str = SKILL_NAME) -> list[Path]:
+    """Every tool tree's copy of one skill folder that exists, in TOOL_TREES order."""
+    return [
+        REPO_ROOT / tree / "skills" / skill_name
+        for tree in TOOL_TREES
+        if (REPO_ROOT / tree / "skills" / skill_name).is_dir()
+    ]
 ID_PATTERN = re.compile(r"^OOB-[A-Z0-9]+(?:-[A-Z0-9]+)*-\d{3}$")
 LEARN_HOST = "learn.microsoft.com"
 # Steps the rulebook writes for every case. No recipe trigger may swallow them.
@@ -72,19 +85,121 @@ def _norm(text: Any) -> str:
 _CACHE: dict[str, tuple[tuple[tuple[str, int], ...], list[dict[str, Any]]]] = {}
 
 
-def recipe_dir(path: str | Path | list[str] | tuple[str, ...] | None = None) -> Path:
-    """Resolve the recipes folder. `path` may be one path or a list of candidates (first existing wins)."""
+def recipe_dir(
+    path: str | Path | list[str] | tuple[str, ...] | None = None,
+    skill_name: str = SKILL_NAME,
+) -> Path:
+    """Resolve one recipes folder. `path` may be one path or a list of candidates (first existing wins)."""
     if not path:
-        for folder in skill_dirs():
+        for folder in skill_dirs(skill_name):
             if (folder / "recipes").is_dir():
                 return folder / "recipes"
-        return DEFAULT_DIR
+        return REPO_ROOT / ".claude" / "skills" / skill_name / "recipes"
     candidates = [path] if isinstance(path, (str, Path)) else list(path)
     resolved = [Path(item) if Path(item).is_absolute() else REPO_ROOT / item for item in candidates]
     for item in resolved:
         if item.is_dir():
             return item
     return resolved[0]
+
+
+def library_recipe_dir(library: str) -> Path:
+    """First existing recipes folder for CRM or FNO."""
+    skill_name = LIBRARIES.get(library) or SKILL_NAME
+    return recipe_dir(skill_name=skill_name)
+
+
+def load_library(library: str) -> list[dict[str, Any]]:
+    """Recipes for one application library. CRM is the default skill."""
+    return load_recipes(library_recipe_dir(library))
+
+
+def load_all_recipes() -> list[dict[str, Any]]:
+    """CRM recipes, then FNO recipes. Ids are unique across both libraries."""
+    seen: set[str] = set()
+    recipes: list[dict[str, Any]] = []
+    for library in ("CRM", "FNO"):
+        for item in load_library(library):
+            rid = str(item.get("id") or "")
+            if rid and rid in seen:
+                continue
+            if rid:
+                seen.add(rid)
+            recipes.append(item)
+    return recipes
+
+
+def cited_libraries(text: str) -> list[str]:
+    """Application keys whose config tokens appear in `text`, in CRM then FNO order."""
+    blob = str(text or "")
+    found: list[str] = []
+    for key, tokens in APPLICATION_TOKENS.items():
+        for token in sorted(tokens, key=len, reverse=True):
+            if re.search(rf"(?<!\w){re.escape(token)}(?!\w)", blob, re.I):
+                found.append(key)
+                break
+    return found
+
+
+def case_citation_text(case: dict[str, Any] | None) -> str:
+    """Application citation on a case. Application / ISV wins over story prose."""
+    if not case:
+        return ""
+    explicit: list[str] = []
+    for key in ("application_isv", "application", "Application / ISV"):
+        if case.get(key):
+            explicit.append(str(case.get(key)))
+    for step in case.get("steps") or []:
+        if isinstance(step, dict):
+            for key in ("application_isv", "Application / ISV"):
+                if step.get(key):
+                    explicit.append(str(step.get(key)))
+    if explicit:
+        return " ".join(explicit)
+    parts = [
+        case.get("pretest_setup"),
+        case.get("preconditions"),
+        case.get("description"),
+        case.get("test_case_description"),
+        case.get("area_path"),
+        case.get("nearest_feature_title"),
+    ]
+    return " ".join(str(part) for part in parts if part)
+
+
+def library_for_case(case: dict[str, Any] | None) -> str | None:
+    """CRM or FNO when the case cites exactly one application. None when both or neither."""
+    found = cited_libraries(case_citation_text(case))
+    if len(found) == 1:
+        return found[0]
+    return None
+
+
+def is_recipe_input_row(action: str, recipes: Iterable[dict[str, Any]]) -> bool:
+    """True when this Step Action is a matched recipe's filled input row."""
+    text = re.sub(r"\s+", " ", str(action or "")).strip()
+    if not text:
+        return False
+    normal = _norm(text)
+    for recipe in recipes:
+        for step in recipe.get("steps") or []:
+            if not isinstance(step, dict):
+                continue
+            template = str(step.get("action") or "")
+            if "{fields}" not in template:
+                if _norm(template) == normal and _ENTRY_ACTION.search(template):
+                    return True
+                continue
+            prefix, suffix = template.split("{fields}", 1)
+            head, tail = _norm(prefix), _norm(suffix)
+            if head and not normal.startswith(head):
+                continue
+            if tail and not normal.endswith(tail):
+                continue
+            middle = normal[len(head) : len(normal) - len(tail) if tail else None].strip(" ,")
+            if middle:
+                return True
+    return False
 
 
 def load_recipes(path: str | Path | list[str] | tuple[str, ...] | None = None) -> list[dict[str, Any]]:

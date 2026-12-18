@@ -2,11 +2,12 @@
 name: d365-fno-oob-recipes
 description: >-
   Out-of-box Dynamics 365 Finance and Operations UI action recipes distilled from
-  Microsoft Learn for the eight FNO.xlsx modules. Use when a batch is writing those
-  recipes from manifest.yaml, or when a later test-case run is told to load this
-  skill. Learn-only: recipes are not tenant-verified until a browser capture
-  confirms them. The recipe folder starts empty. Do not start a batch from this
-  file; follow instruction.md when the operator starts one.
+  Microsoft Learn for the eight FNO.xlsx modules. Load this skill during
+  /generate-test-cases-from-user-stories when the story or feature cites Finance
+  and Operations. Also use it when a batch is writing those recipes from
+  manifest.yaml. Learn-only: recipes are not tenant-verified until a browser
+  capture confirms them. Do not start a batch from this file; follow
+  instruction.md when the operator starts one.
 ---
 
 # Dynamics 365 Finance and Operations out-of-box recipes
@@ -17,10 +18,10 @@ expected business outcome, or any HeartStream-specific behavior.
 
 ## Who loads this skill, and when
 
-A recipe batch loads `instruction.md` and writes YAML under `recipes/`. The test-case
-command still loads `d365-crm-oob-recipes` for CRM. It does not load this skill while
-`recipes/` has no recipe files. Wire it into `/generate-test-cases-from-user-stories`
-only after a batch has written recipes and the operator asks for that.
+A recipe batch loads `instruction.md` and writes YAML under `recipes/`.
+`/generate-test-cases-from-user-stories` loads this skill in Act when the story or
+feature cites Finance and Operations. CRM stories keep `d365-crm-oob-recipes`.
+When the story cites both applications, or none, do not pick a recipe library.
 
 When it is loaded, the source order is:
 

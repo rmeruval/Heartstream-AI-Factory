@@ -1670,19 +1670,53 @@ def _value_in_text(value: str, text: str) -> bool:
     return re.search(rf"(?i)(?<!\w){re.escape(value)}(?!\w)", text) is not None
 
 
-def check_oob_expansion(case_id: str, steps: list[dict[str, Any]], rulebook: dict[str, Any]) -> list[str]:
+def _case_recipe_library(case: dict[str, Any] | None) -> str | None:
+    import oob_recipes
+
+    if case is None:
+        return "CRM"
+    found = oob_recipes.cited_libraries(oob_recipes.case_citation_text(case))
+    if len(found) == 1:
+        return found[0]
+    if len(found) > 1:
+        return None
+    return "CRM"
+
+
+def _recipes_for_case(case: dict[str, Any] | None, rulebook: dict[str, Any]) -> tuple[list[dict[str, Any]], str]:
+    import oob_recipes
+
+    library = _case_recipe_library(case)
+    if library:
+        folder = oob_recipes.library_recipe_dir(library)
+        return oob_recipes.load_recipes(folder), str(folder)
+    cfg = (((rulebook.get("generation") or {}).get("steps") or {}).get("oob_recipes") or {})
+    where = cfg.get("dirs") or cfg.get("dir")
+    return [], str(where)
+
+
+def check_oob_expansion(
+    case_id: str,
+    steps: list[dict[str, Any]],
+    rulebook: dict[str, Any],
+    case: dict[str, Any] | None = None,
+) -> list[str]:
     """Fail a Step Action that still holds the collapsed sentence an OOB recipe replaces.
 
-    Recipes come from `generation.steps.oob_recipes.dir`. The check is off when that
-    key is absent or `enforce` is false. It never counts steps.
+    The library is the one for that case's cited application. CRM is used when no
+    case is supplied, or when the case cites no application, so the existing CRM
+    fixtures still run. Both applications do not pick a library. The check is off
+    when `oob_recipes` is absent or `enforce` is false. It never counts steps.
     """
     cfg = (((rulebook.get("generation") or {}).get("steps") or {}).get("oob_recipes") or {})
     if not cfg or cfg.get("enforce") is False:
         return []
     import oob_recipes
 
-    where = cfg.get("dirs") or cfg.get("dir")
-    recipes = oob_recipes.load_recipes(where)
+    library = _case_recipe_library(case)
+    if case is not None and library is None:
+        return []
+    recipes, where = _recipes_for_case(case, rulebook)
     if not recipes:
         # Fail closed. An empty or missing library would switch the check off without a word.
         return [f"case {case_id}: OOB recipe library not found at {where}; enforcement cannot run"]
@@ -1818,15 +1852,31 @@ def check_authoring_contract(
                         f"case {cid}: Step copies tester value {concrete!r} from Test Data field {label!r}"
                     )
                     critical += 1
-        for finding in check_oob_expansion(cid, steps, rulebook):
+        for finding in check_oob_expansion(cid, steps, rulebook, case):
             findings.append(finding)
             critical += 1
+        import oob_recipes
+
+        recipe_rows, _where = _recipes_for_case(case, rulebook)
+        if not recipe_rows:
+            recipe_rows = oob_recipes.load_all_recipes()
+        step_actions = [_step_text(step, "step_action", "detailed_test_step") for step in steps]
+        cited_oob = {
+            str(row.get("source_reference") or "")
+            for row in (case.get("traceability") or [])
+            if isinstance(row, dict) and row.get("source_type") == "OOB"
+        }
+        used_recipes = [
+            recipe
+            for recipe in recipe_rows
+            if str(recipe.get("id") or "") in cited_oob
+        ] or oob_recipes.expanded_recipes(step_actions, recipe_rows)
         for step in steps:
             action = _step_text(step, "step_action", "detailed_test_step")
             if step_sentence_count(action) > 1:
                 findings.append(f"case {cid}: Step Action has more than one sentence")
                 critical += 1
-            if step_enters_multiple_fields(action):
+            if step_enters_multiple_fields(action) and not oob_recipes.is_recipe_input_row(action, used_recipes):
                 findings.append(f"case {cid}: Step Action enters more than one field")
                 critical += 1
             if step_mixes_navigation_with_entry(action):

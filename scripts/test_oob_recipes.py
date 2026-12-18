@@ -14,7 +14,12 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import cursor_tc_requirement_layer as layer  # noqa: E402
 import oob_recipes  # noqa: E402
-from msd_test_case_xlsx_layout import check_oob_expansion, load_rulebook  # noqa: E402
+from msd_test_case_xlsx_layout import (  # noqa: E402
+    check_authoring_contract,
+    check_oob_expansion,
+    load_rulebook,
+    step_enters_multiple_fields,
+)
 
 RULEBOOK = load_rulebook(ROOT / "docs" / "intake" / "msd-test-case-rulebook.yaml")
 
@@ -136,6 +141,7 @@ def test_both_tool_trees_load_the_skill() -> None:
             "rules/09-agent-orchestration.md",
             "rules/22-behavior-provenance-and-anti-invention.md",
             "skills/d365-crm-oob-recipes/SKILL.md",
+            "skills/d365-fno-oob-recipes/SKILL.md",
         ],
         ".cursor": [
             "commands/generate-test-cases-from-user-stories.md",
@@ -147,15 +153,24 @@ def test_both_tool_trees_load_the_skill() -> None:
             "rules/09-agent-orchestration.mdc",
             "rules/22-behavior-provenance-and-anti-invention.mdc",
             "skills/d365-crm-oob-recipes/SKILL.md",
+            "skills/d365-fno-oob-recipes/SKILL.md",
         ],
     }
     for base, files in tree.items():
         for name in files:
             text = (ROOT / base / name).read_text(encoding="utf-8")
+            if name.endswith("d365-crm-oob-recipes/SKILL.md"):
+                assert "d365-crm-oob-recipes" in text, f"{base}/{name} does not name the OOB skill"
+                continue
+            if name.endswith("d365-fno-oob-recipes/SKILL.md"):
+                assert "d365-fno-oob-recipes" in text, f"{base}/{name} does not name the FNO OOB skill"
+                continue
             assert "d365-crm-oob-recipes" in text, f"{base}/{name} does not name the OOB skill"
+            assert "d365-fno-oob-recipes" in text, f"{base}/{name} does not name the FNO OOB skill"
     for name in (".claude/templates/generic-step-denylist.md", ".cursor/templates/generic-step-denylist.md"):
         text = (ROOT / name).read_text(encoding="utf-8")
         assert "fewer than **2**" not in text, f"{name} still has a step-count floor"
+        assert "d365-fno-oob-recipes" in text, f"{name} does not name the FNO recipe folder"
     assert "OOB" in (ROOT / ".cursor/subagents/msd-test-case-extractor.md").read_text(encoding="utf-8")
 
 
@@ -199,6 +214,77 @@ def test_either_tree_alone_is_enough() -> None:
         finally:
             oob_recipes.REPO_ROOT = saved
             oob_recipes._CACHE.clear()
+
+
+def test_fno_trigger_matches_only_the_fno_library() -> None:
+    sentence = "Create a main account category."
+    fno = oob_recipes.load_library("FNO")
+    crm = oob_recipes.load_library("CRM")
+    found = oob_recipes.match_composite(sentence, fno)
+    assert found and str(found["id"]).startswith("OOB-GL-"), found
+    assert oob_recipes.match_composite(sentence, crm) is None
+    fno_case = {
+        "application_isv": "Finance and Operations",
+        "steps": _case([sentence]),
+    }
+    findings = check_oob_expansion("TC-FNO", fno_case["steps"], RULEBOOK, fno_case)
+    assert findings and found["id"] in findings[0], findings
+    crm_case = {"application_isv": "Sales Hub", "steps": _case([sentence])}
+    assert check_oob_expansion("TC-CRM", crm_case["steps"], RULEBOOK, crm_case) == []
+
+
+def test_recipe_input_row_with_several_fields_passes() -> None:
+    action = "Enter Account, Debit, and Credit using Test Data."
+    assert step_enters_multiple_fields(action)
+    fno = oob_recipes.load_library("FNO")
+    assert oob_recipes.is_recipe_input_row(action, fno)
+    recipe = next(
+        item
+        for item in fno
+        if any("{fields}" in str(step.get("action") or "") for step in item.get("steps") or [])
+    )
+    steps = []
+    for step in recipe["steps"]:
+        text = str(step["action"]).replace("{fields}", "Account, Debit, and Credit")
+        steps.append({"step_action": text, "step_expected": str(step.get("expected") or "The step should complete.")})
+    case = {
+        "test_case_id": "TC-FNO-1",
+        "test_case_title": "1-AC1 — Verify: journal lines",
+        "user_story_id": "1",
+        "application_isv": "Finance and Operations",
+        "test_case_description": "The accountant creates the journal.",
+        "description": "Requirement: journal\nTest Case ID: TC-FNO-1",
+        "steps": steps,
+        "traceability": [{"source_type": "OOB", "source_reference": recipe["id"]}],
+        "happy_path_criteria": ["The journal is created."],
+    }
+    findings, _critical = check_authoring_contract([case], RULEBOOK)
+    assert not any("enters more than one field" in item for item in findings), findings
+    bare = {
+        **case,
+        "traceability": [],
+        "steps": _case(["Enter Topic, Currency, Company, and Owner using Test Data."]),
+    }
+    bare_findings, _bare_critical = check_authoring_contract([bare], RULEBOOK)
+    assert any("enters more than one field" in item for item in bare_findings), bare_findings
+
+
+def test_fno_traceability_id_resolves() -> None:
+    ids = oob_recipes.recipe_ids(oob_recipes.load_all_recipes())
+    assert "OOB-TIMELINE-CALL-001" in ids
+    assert any(item.startswith("OOB-GL-") for item in ids)
+    corpus = {"stories": [{"us_ref": "1", "acceptance_items": []}]}
+    analysis = {"cited_requirements": [{"id": "1"}]}
+    recipe_id = next(item for item in ids if item.startswith("OOB-GL-"))
+    case = {
+        "test_case_id": "TC1",
+        "steps": _case(["Select Save."]),
+        "traceability": [
+            {"source_type": "US", "source_reference": "1"},
+            {"source_type": "OOB", "source_reference": recipe_id},
+        ],
+    }
+    assert layer.validate_traceability(corpus, analysis, [], [], [case]) == []
 
 
 def test_tool_paths_find_the_surviving_tree() -> None:
