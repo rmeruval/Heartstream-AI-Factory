@@ -1,0 +1,500 @@
+area: fixed-assets
+recipes:
+  - id: OOB-FA-DEPRPROP-CREATE-150
+    title: Create a depreciation proposal
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Create depreciation proposal page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?depreciation proposal\b(?!\s+across)'
+      - '(?i)^\s*propose depreciation for fixed assets\b'
+      - '(?i)^\s*create (a |the )?fixed asset depreciation journal\b'
+    required_fields: []
+    steps:
+      - action: In the Name of journal field, select an option from the drop-down menu.
+        expected: The selected journal name should be shown.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Create journal.
+        expected: The Create journal selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/create-depreciation-proposal
+        title: Create a depreciation proposal
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Fixed assets, Journal entries, Create depreciation proposal, and it also calls that page the Create acquisition or depreciation proposals for fixed assets page.
+      - Learn does not name the options in the Name of journal drop-down.
+      - The entry step is the To date field.
+      - Learn illustrates a summarized description with sample dates, and those dates are not entered here.
+      - Summarize depreciation, Filter, and the batch option are separate recipes on this page.
+      - Learn says the budget depreciation proposal includes assets in Open and Not yet acquired status, and the actual depreciation proposal includes assets in Open status only.
+      - Learn says this task uses the USMF demo company and the accountant role, and those demo values are not entered here.
+
+  - id: OOB-FA-DEPRPROP-SUMMARIZE-151
+    title: Summarize a depreciation proposal
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Create depreciation proposal page is open.
+    triggers:
+      - '(?i)^\s*summarize (the |a )?depreciation proposal\b'
+      - '(?i)^\s*summarize monthly depreciation\b'
+    required_fields: []
+    steps:
+      - action: Select the Summarize depreciation option.
+        expected: The Summarize depreciation option should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/create-depreciation-proposal
+        title: Create a depreciation proposal
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says this option summarizes monthly depreciations into one journal line.
+      - Learn does not say whether Summarize depreciation is a checkbox.
+
+  - id: OOB-FA-DEPRPROP-FILTER-152
+    title: Filter a depreciation proposal
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Create depreciation proposal page is open.
+    triggers:
+      - '(?i)^\s*filter (the |a )?depreciation proposal\b'
+      - '(?i)^\s*filter depreciation by asset group\b'
+    required_fields: []
+    steps:
+      - action: Select Filter.
+        expected: The filter should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/create-depreciation-proposal
+        title: Create a depreciation proposal
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to use the Filter option to filter by asset, asset group, or other criteria, and it does not print those filter fields.
+
+  - id: OOB-FA-DEPRPROP-BATCH-153
+    title: Propose depreciation in a batch
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Create depreciation proposal page is open.
+    triggers:
+      - '(?i)^\s*propose depreciation in (a |the )?batch\b'
+      - '(?i)^\s*run (the |a )?depreciation proposal in (a |the )?batch\b'
+    required_fields: []
+    steps:
+      - action: Select the batch option.
+        expected: The batch option should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/create-depreciation-proposal
+        title: Create a depreciation proposal
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select the batch option and does not print a more specific control label.
+      - Learn says that when the batch option is selected, other tasks can continue, and the system calculates depreciation for value models.
+      - Learn describes depreciation proposal performance behavior, including a batch task description that uses Depreciation task number and Journal number, and it does not give further clicks.
+
+  - id: OOB-FA-DEPRPROP-POST-154
+    title: Review and post a depreciation proposal journal
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Fixed assets journal page is open.
+    triggers:
+      - '(?i)^\s*post (the |a )?depreciation proposal journal\b'
+      - '(?i)^\s*review depreciation entries on (the |a )?fixed assets journal\b'
+      - '(?i)^\s*post lines on (the |a )?fixed assets depreciation journal\b'
+    required_fields: []
+    steps:
+      - action: In the list, select the desired record.
+        expected: The selected journal should be shown.
+        fixed: true
+      - action: Select Lines.
+        expected: The journal lines should be displayed.
+        fixed: true
+      - action: Select Post.
+        expected: The Post selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/create-depreciation-proposal
+        title: Create a depreciation proposal
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Fixed assets, Journal entries, Fixed assets journal, then find and select the desired record.
+      - Learn does not name a search control, so this recipe only selects the record.
+      - Learn does not name a confirmation button after Post.
+
+  - id: OOB-FA-FACTOR-SELECT-155
+    title: Select factor depreciation on a profile
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Depreciation profiles page is open.
+    triggers:
+      - '(?i)^\s*set up factor depreciation\b'
+      - '(?i)^\s*use (the |a )?factor depreciation method\b'
+      - '(?i)^\s*select (the |a )?factor depreciation method\b'
+    required_fields: []
+    steps:
+      - action: In the Method field, select Factor.
+        expected: The Factor field and the Interval field should appear.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/factor-depreciation
+        title: Factor depreciation
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Factor field and the Interval field appear when Factor is selected, and it does not give clicks to enter those fields.
+      - Learn states factor ranges for progressive, digressive, and straight line depreciation, and the examples are calculations rather than clicks.
+
+  - id: OOB-FA-DEPRCROSS-SETUP-156
+    title: Set up a cross-company depreciation journal
+    entity: legal entity
+    app: Finance and Operations
+    preconditions:
+      - The Fixed assets parameters page is open.
+    triggers:
+      - '(?i)^\s*set up (a |the )?cross[- ]company depreciation journal\b'
+      - '(?i)^\s*add (a |the )?fixed asset proposal journal for (a |each )?legal entit(y|ies)\b'
+      - '(?i)^\s*define (a |the )?depreciation journal name on fixed asset parameters\b'
+    required_fields: []
+    steps:
+      - action: Expand the Fixed asset proposals section.
+        expected: The Fixed asset proposals section should be displayed.
+        fixed: true
+      - action: Click Add.
+        expected: The Add selection should be accepted.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/calculate-fixed-asset-depreciation-legal-entities
+        title: Calculate fixed asset depreciation across legal entities
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Fixed assets, Setup, Fixed assets parameters.
+      - Learn names the Posting layer field and the Journal name field and says to enter or select a value in each, so this recipe enters both on the new row.
+      - Learn says to repeat the journal setup on the Fixed assets parameters page in each legal entity, and it does not give the clicks that change company.
+
+  - id: OOB-FA-DEPRCROSS-RUN-157
+    title: Run fixed asset depreciation across legal entities
+    entity: legal entity
+    app: Finance and Operations
+    preconditions:
+      - The Create depreciation proposal page is open.
+    triggers:
+      - '(?i)^\s*calculate fixed asset depreciation across legal entities\b'
+      - '(?i)^\s*run fixed asset depreciation across legal entities\b'
+      - '(?i)^\s*create (a |the )?depreciation proposal across legal entities\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the legal entities to include in the depreciation run.
+        expected: The selected legal entities should be shown.
+        fixed: true
+      - action: Select Yes in the Post journals field.
+        expected: Yes should be shown in the Post journals field.
+        fixed: true
+      - action: Select Create journal.
+        expected: The Create journal selection should be accepted.
+        fixed: true
+      - action: Go to the Fixed assets journal page.
+        expected: The Fixed assets journal page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/calculate-fixed-asset-depreciation-legal-entities
+        title: Calculate fixed asset depreciation across legal entities
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Fixed assets, Journal entries, Create depreciation proposal, and the entry fields on that page are Posting layer and To date.
+      - Learn says to enter or select Posting layer, so the entry step covers that field together with To date.
+      - Learn says the journal name defaults from Fixed assets parameters and can be changed for the current legal entity, and it does not number that change.
+      - Learn says that after the Multi-company purpose feature is enabled under Feature management, an organization hierarchy appears in the multi-company control, and it does not print that control label.
+      - Learn names Dynamics 365 Finance version 10.0.44 for that multi-company control.
+      - Learn says the list shows only legal entities that have journals set up for Fixed asset proposals.
+      - Learn says filtering fields include fixed assets, groups, and books, and it does not print those field labels.
+      - Learn says the Batch processing option is enabled by default and that creation and posting then run in the background, and it does not say to click that option.
+      - Learn says this procedure uses the accountant role and USMF demo data, and those demo values are not entered here.
+      - The last step follows Learn path Fixed assets, Journal entries, Fixed assets journal.
+
+  - id: OOB-FA-CONV-CRITERIA-158
+    title: Set mass update depreciation convention criteria
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Mass update page is open.
+    triggers:
+      - '(?i)^\s*change (the |a )?depreciation conventions? for multiple fixed assets\b'
+      - '(?i)^\s*set (the |a )?mass update depreciation convention criteria\b'
+    required_fields: []
+    steps:
+      - action: In the Depreciation book field, click the drop-down button to open the lookup.
+        expected: The lookup should be displayed.
+        fixed: true
+      - action: In the list, click the link in the selected row.
+        expected: The selected depreciation book should be shown.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Current depreciation convention field, select an option.
+        expected: The selected depreciation convention should be shown.
+        fixed: true
+      - action: In the New depreciation convention field, select an option.
+        expected: The selected depreciation convention should be shown.
+        fixed: true
+      - action: Expand the Records to include section.
+        expected: The Records to include section should be displayed.
+        fixed: true
+      - action: Click Filter.
+        expected: The filter should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/change-depreciation-conventions-multiple-fixed-assets
+        title: Change depreciation conventions for multiple fixed assets
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Fixed assets, Periodic tasks, Mass update.
+      - The entry step is Placed in service start and Placed in service end.
+      - Learn says only assets in the selected depreciation book that were placed in service between those dates, and that already use the current depreciation convention, are updated.
+      - Learn says to verify the report will print to the desired destination, and it does not name that control.
+      - Learn does not name the link text in the lookup.
+      - The filter and OK steps continue in OOB-FA-CONV-FILTER-159.
+      - Learn says this task guide uses the USMF demo company, and those demo values are not entered here.
+
+  - id: OOB-FA-CONV-FILTER-159
+    title: Filter and run a depreciation convention mass update
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The mass update filter is open.
+    triggers:
+      - '(?i)^\s*filter (the |a )?depreciation convention mass update by fixed asset group\b'
+      - '(?i)^\s*run (the |a )?fixed asset depreciation convention mass update\b'
+    required_fields: []
+    steps:
+      - action: In the list, select the Fixed asset group.
+        expected: Fixed asset group should be selected.
+        fixed: true
+      - action: In the Criteria field, click the drop-down button to open the lookup.
+        expected: The lookup should be displayed.
+        fixed: true
+      - action: Select the desired Fixed asset group.
+        expected: The fixed asset group should be selected in the lookup.
+        fixed: true
+      - action: In the list, click the link in the selected row.
+        expected: The selected fixed asset group should be shown in Criteria.
+        fixed: true
+      - action: Click OK.
+        expected: The OK selection should be accepted.
+        fixed: true
+      - action: Click OK.
+        expected: The Mass update report should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/change-depreciation-conventions-multiple-fixed-assets
+        title: Change depreciation conventions for multiple fixed assets
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - This recipe continues OOB-FA-CONV-CRITERIA-158 after Filter is opened.
+      - Learn prints two Click OK steps and does not name the dialog each one closes.
+      - Learn says the results are shown on the Mass update report.
+      - Learn does not name the link text in the lookup.
+
+  - id: OOB-FA-MANUAL-PROFILE-160
+    title: Set up a manual depreciation profile
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Depreciation profiles page is open.
+    triggers:
+      - '(?i)^\s*set up (a |the )?manual depreciation profile\b'
+      - '(?i)^\s*create (a |the )?manual depreciation schedule\b'
+      - '(?i)^\s*use (the |a )?manual depreciation method\b'
+    required_fields: []
+    steps:
+      - action: In the Method field, select Manual.
+        expected: Manual should be shown in the Method field.
+        fixed: true
+      - action: On the General FastTab, in the Period frequency field, select a value.
+        expected: The selected period frequency should be shown.
+        fixed: true
+      - action: Select Manual schedules.
+        expected: The Fixed asset depreciation profile schedules page should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/manual-depreciation
+        title: Manual depreciation
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select Manual in the Method field on the Depreciation profiles page.
+      - Learn lists Period frequency values Yearly, Monthly, Quarterly, Half-Yearly, and Daily.
+      - Learn says to select Manual schedules and set up a percentage for each posting interval on the Fixed asset depreciation profile schedules page.
+      - The entry step is the Percentage column for each interval.
+      - Learn says the percentages do not have to total 100, and a message appears when Cumulative percentage is not 100.
+      - Learn does not print that message text as a control label.
+      - The interval examples are calculations rather than clicks.
+
+  - id: OOB-FA-REDUCEBAL-PROFILE-161
+    title: Set up reducing balance depreciation
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Depreciation profiles page is open.
+    triggers:
+      - '(?i)^\s*set up reducing balance depreciation\b'
+      - '(?i)^\s*use (the |a )?reducing balance depreciation method\b'
+      - '(?i)^\s*select (the |a )?reducing balance depreciation method\b'
+    required_fields: []
+    steps:
+      - action: In the Method field, select Reducing balance.
+        expected: Reducing balance should be shown in the Method field.
+        fixed: true
+      - action: On the General FastTab, in the Depreciation year field, select Calendar or Fiscal.
+        expected: The selected depreciation year should be shown.
+        fixed: true
+      - action: On the General FastTab, in the Period frequency field, select a value.
+        expected: The selected period frequency should be shown.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Full depreciation option.
+        expected: The Full depreciation option should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/reduce-balance-depreciation
+        title: Reducing balance depreciation
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select Reducing balance in the Method field on the Depreciation profiles page.
+      - Learn says the default Depreciation year option is Calendar, and this recipe does not select that default for you.
+      - For Calendar, Learn lists Period frequency values Yearly, Monthly, Quarterly, Half-Yearly, and Daily.
+      - For Fiscal, Learn lists Period frequency values Yearly and Fiscal period.
+      - The entry step is the Percentage field.
+      - Learn says to select the Full depreciation option to fully depreciate an asset.
+      - Learn says some countries or regions do not use a switchover to a straight line method, and it does not give a click for that switchover.
+      - The yearly examples are calculations rather than clicks.
+
+  - id: OOB-FA-SLREMAIN-PROFILE-162
+    title: Set up straight line life remaining depreciation
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Depreciation profiles page is open.
+    triggers:
+      - '(?i)^\s*set up straight line life remaining depreciation\b'
+      - '(?i)^\s*use (the |a )?straight line life remaining depreciation method\b'
+    required_fields: []
+    steps:
+      - action: In the Method field, select Straight line life remaining.
+        expected: Straight line life remaining should be shown in the Method field.
+        fixed: true
+      - action: In the Depreciation year field, select Calendar or Fiscal.
+        expected: The selected depreciation year should be shown.
+        fixed: true
+      - action: In the Period frequency field, select a value.
+        expected: The selected period frequency should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/straight-line-life-remaining-depreciation
+        title: Straight line life remaining depreciation
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select Straight line life remaining in the Method field on the Depreciation profiles page, then select Depreciation year and Period frequency.
+      - Learn says the default Depreciation year value is Calendar, and this recipe does not select that default for you.
+      - For Calendar, Learn lists Period frequency values Yearly, Monthly, Quarterly, Half-Yearly, and Daily.
+      - For Fiscal, Learn lists Period frequency values Yearly and Fiscal period.
+      - Learn does not give an entry click for service life on this page.
+      - The yearly examples are calculations rather than clicks.
+
+  - id: OOB-FA-SLSERVICE-PROFILE-163
+    title: Set up straight line service life depreciation
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Depreciation profiles page is open.
+    triggers:
+      - '(?i)^\s*set up straight line service life depreciation\b'
+      - '(?i)^\s*use (the |a )?straight line service life depreciation method\b'
+    required_fields: []
+    steps:
+      - action: In the Method field, select Straight line service life.
+        expected: Straight line service life should be shown in the Method field.
+        fixed: true
+      - action: In the Depreciation year field, select Calendar or Fiscal.
+        expected: The selected depreciation year should be shown.
+        fixed: true
+      - action: In the Period frequency field, select a value.
+        expected: The selected period frequency should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/straight-line-service-life-depreciation
+        title: Straight line service life depreciation
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select Straight line service life in the Method field on the Depreciation profiles page, then select Depreciation year and Period frequency.
+      - Learn says the default Depreciation year option is Calendar, and this recipe does not select that default for you.
+      - For Calendar, Learn lists Period frequency values Yearly, Monthly, Quarterly, Half-yearly, and Daily.
+      - Learn says the Daily period frequency is only available for specific localizations.
+      - For Fiscal, Learn lists Period frequency values Yearly and Fiscal period.
+      - Learn does not give an entry click for service life or salvage value on this page.
+      - The unchanged-asset and modified-asset examples are calculations rather than clicks.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/depreciation-effects-reversals
+    reason: The page explains how a reversal can overstate or understate later depreciation and gives calculation examples, and it does not give a click-by-click sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/depreciation-methods-conventions
+    reason: The page lists depreciation conventions and depreciation methods and does not give a click-by-click sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/fixed-asset-acquisition-posting-accounts
+    reason: The page says to select Acquisition and Acquisition adjustment on the Ledger accounts tab and then explains account roles, and it does not give the clicks to enter the accounts.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/fixed-asset-depreciation
+    reason: The page explains depreciation adjustments, extraordinary depreciation, special allowances, calendars, and posting dates, and it does not give a click-by-click sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/round-off-amount-depreciation-calculations
+    reason: The page defines the Round-off depreciation field on the book setup pages and shows rounding examples, and it does not give a click-by-click sequence.

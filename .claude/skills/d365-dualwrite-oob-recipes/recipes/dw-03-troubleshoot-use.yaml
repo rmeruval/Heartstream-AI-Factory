@@ -1,0 +1,1327 @@
+area: dualwrite-troubleshoot-use
+recipes:
+  - id: OOB-DW-LIVE-ROLE-001
+    title: Assign a team role for dual-write privileges
+    entity: security role
+    app: Dual-write (Dataverse)
+    preconditions:
+      - The team page is open for editing in the customer engagement app.
+    triggers:
+      - '(?i)^\s*assign (a |the )?dual-write team role\b'
+      - '(?i)^\s*open manage team roles for dual-write\b'
+    required_fields: []
+    steps:
+      - action: Select Manage roles.
+        expected: The Manage Team Roles dialog box should be displayed.
+        fixed: true
+      - action: In the Manage Team Roles dialog box, assign the role that has the read/write privilege.
+        expected: The role should be assigned.
+        fixed: true
+      - action: Select OK in the Manage Team Roles dialog box.
+        expected: The Manage Team Roles dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-troubleshooting-live-sync
+        title: Troubleshoot live synchronization problems
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to find the business unit that the Data Integration connection set maps, then open Setting, Security, and the team. Those opens are the precondition. Learn does not print the business-unit page label.
+      - Learn does not name the role beyond one that has the read/write privilege for the relevant tables.
+      - Learn says the path is Setting, Security. That spelling is the page text.
+      - Assigning a security role in Power Platform admin center is OOB-DW-SEC-ROLE-001. This page uses Manage roles on the team.
+
+  - id: OOB-DW-LIVE-RUNTIME-001
+    title: Delete DualWrite Runtime Configuration rows
+    entity: connection
+    app: Dual-write (Dataverse)
+    preconditions:
+      - Advanced Find is open in the Dataverse environment.
+    triggers:
+      - '(?i)^\s*delete (the )?dualwrite runtime configuration rows\b'
+      - '(?i)^\s*find (the )?dualwrite runtime configuration\b'
+    required_fields: []
+    steps:
+      - action: Select DualWrite Runtime Configuration.
+        expected: DualWrite Runtime Configuration should be selected.
+        fixed: true
+      - action: Select the column to view.
+        expected: The selected column should be shown.
+        fixed: true
+      - action: Select Results to view the configurations.
+        expected: The configurations should be displayed.
+        fixed: true
+      - action: Delete all the instances.
+        expected: The instances should be removed from the results.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-troubleshooting-live-sync
+        title: Troubleshoot live synchronization problems
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Advanced Settings, then Advanced Find. That navigation is the precondition.
+      - Learn says to select the column to view and does not name the column.
+      - Learn says to delete all the instances and does not print the Delete control label.
+      - Learn says to stop all entity maps before relinking. Those Stop clicks are OOB-DW-MAP-STOP-001.
+
+  - id: OOB-DW-LIVE-EXCELDEL-001
+    title: Delete dual-write project rows in the Excel add-in
+    entity: connection
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - DualWriteProjectConfigurationEntity is open in the finance and operations Excel add-in.
+    triggers:
+      - '(?i)^\s*delete dual-write project rows in (the )?excel add-in\b'
+      - '(?i)^\s*publish dual-write project row deletions\b'
+    required_fields: []
+    steps:
+      - action: Select the records that have problems in the dual-write map and project.
+        expected: Those records should be selected.
+        fixed: true
+      - action: Delete the records that have problems in the dual-write map and project.
+        expected: The selected records should be marked for deletion.
+        fixed: true
+      - action: Publish the changes by using the Excel add-in.
+        expected: The publish should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-troubleshooting-live-sync
+        title: Troubleshoot live synchronization problems
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to enable design mode and add DualWriteProjectConfigurationEntity to a worksheet, and points those clicks to another article. Design mode is the precondition. This page does not print the design-mode control label.
+      - Learn says two records exist for every dual-write mapping. That count is not a step value.
+      - Learn says publish deletes the records from the entity and underlying tables. The expected result is the publish control, not a business sync outcome.
+      - Learn repeats this Excel sequence for a changed Dataverse environment. The same clicks are this recipe.
+      - Learn also describes X++ methods, computed columns, and database sync that are not UI clicks.
+
+  - id: OOB-DW-LIVE-DEBUG-001
+    title: Set IsDebugMode on the dual-write project
+    entity: connection
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - DualWriteProjectConfigurationEntity is open in the finance and operations Excel add-in.
+    triggers:
+      - '(?i)^\s*set (the )?dual-write isdebugmode flag\b'
+      - '(?i)^\s*enable dual-write verbose logging\b'
+    required_fields: []
+    steps:
+      - action: Set the IsDebugMode flag to Yes.
+        expected: The IsDebugMode flag should show Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-troubleshooting-live-sync
+        title: Troubleshoot live synchronization problems
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to set the IsDebugMode flag to Yes on the project. Yes is the flag value Learn states.
+      - Learn says verbose logs are in the DualWriteErrorLog table and gives a table-browser address. The address contains periods, so it is not an action.
+      - The same Excel design-mode caveat as OOB-DW-LIVE-EXCELDEL-001 applies.
+
+  - id: OOB-DW-LIVE-PARALLEL-001
+    title: Configure entity execution parameters for parallel processing
+    entity: data entity
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Entity settings tab is open on the Data import/export framework parameters page.
+    triggers:
+      - '(?i)^\s*configure entity execution parameters for parallel processing\b'
+      - '(?i)^\s*enable parallel processing for dual-write import\b'
+    required_fields: []
+    steps:
+      - action: Select Configure entity execution parameters.
+        expected: The entity execution parameters should be displayed.
+        fixed: true
+      - action: Enter the Import threshold record count and Import task count using Test Data.
+        expected: The parameter values should be accepted.
+        fixed: true
+      - action: Select Save on the entity execution parameters.
+        expected: The entity execution parameters should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-troubleshooting-dual-write-module
+        title: Troubleshoot dual-write problems in finance and operations apps
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open Data management, Framework parameters, then Entity settings. Opening Framework parameters and the Entity settings tab is OOB-DW-SCHEMA-REFRESH-001. This recipe starts on that tab.
+      - Learn names Import threshold record count and Import task count and does not state values.
+      - Learn says a missing Dual-write page should be a support ticket, that a 401 means only the setup user can create a map, and that a stop 403 should be a Data Integration ticket. Those are not clicks.
+      - Learn says to sign in with an InPrivate or incognito window and to unblock third-party cookies. Those are browser actions, not Dual-write controls.
+      - Learn says to select Refresh tables when a Dataverse column is missing. That click is OOB-DW-KEY-REFRESH-001.
+      - Learn says to update dual-write solutions for a version mismatch and does not give that click. The version strings contain periods and are not actions.
+
+  - id: OOB-DW-VENDOR-ORG-001
+    title: Create organization vendor design workflows
+    entity: vendor
+    app: Dual-write (Dataverse)
+    preconditions:
+      - The workflow process list is open.
+    triggers:
+      - '(?i)^\s*create (the )?organization vendor design workflows\b'
+      - '(?i)^\s*activate (the )?organization vendor workflows\b'
+    required_fields: []
+    steps:
+      - action: Create a workflow process for the Vendor table for the Organization type.
+        expected: The workflow process templates should be displayed.
+        fixed: true
+      - action: Select the Create Vendors in Accounts Table template.
+        expected: The Create Vendors in Accounts Table template should be selected.
+        fixed: true
+      - action: Select OK for the Create Vendors in Accounts Table workflow.
+        expected: The workflow should be created.
+        fixed: true
+      - action: Create another workflow process for the Vendor table for the Organization type.
+        expected: The workflow process templates should be displayed.
+        fixed: true
+      - action: Select the Update Vendors in Accounts Table template.
+        expected: The Update Vendors in Accounts Table template should be selected.
+        fixed: true
+      - action: Select OK for the Update Vendors in Accounts Table workflow.
+        expected: The workflow should be created.
+        fixed: true
+      - action: Create a workflow process for the Account table for the Organization type.
+        expected: The workflow process templates should be displayed.
+        fixed: true
+      - action: Select the Create Vendors in Vendors Table template.
+        expected: The Create Vendors in Vendors Table template should be selected.
+        fixed: true
+      - action: Create another workflow process for the Account table for the Organization type.
+        expected: The workflow process templates should be displayed.
+        fixed: true
+      - action: Select the Update Vendors in Vendors Table template.
+        expected: The Update Vendors in Vendors Table template should be selected.
+        fixed: true
+      - action: Select Convert to a background workflow for the Organization type.
+        expected: The workflow should be set as a background workflow.
+        fixed: true
+      - action: Activate the workflows for the Account and Vendor tables.
+        expected: The workflows should be activated.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/vendor-switch
+        title: Switch between vendor designs
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not name the page that hosts Create a workflow process, and it does not print that button label. The recipe app value is Dual-write (Dataverse) because the Vendor and Account tables are the Dataverse side.
+      - Learn says to select OK after the first two Organization templates and does not say to select OK after the Vendors Table templates.
+      - Learn says to configure the workflows as real-time or background. It prints Convert to a background workflow and does not print a real-time control label.
+      - Learn says to activate the workflows to start using the Account table for vendors of the Organization type.
+
+  - id: OOB-DW-VENDOR-PERSON-001
+    title: Create person vendor design workflows
+    entity: vendor
+    app: Dual-write (Dataverse)
+    preconditions:
+      - The workflow process list is open.
+    triggers:
+      - '(?i)^\s*create (the )?person vendor design workflows\b'
+      - '(?i)^\s*activate (the )?person vendor workflows\b'
+    required_fields: []
+    steps:
+      - action: Create a workflow process for the Vendor table for the Person type.
+        expected: The workflow process templates should be displayed.
+        fixed: true
+      - action: Select the Create Vendors of type Person in Contacts Table template.
+        expected: The Create Vendors of type Person in Contacts Table template should be selected.
+        fixed: true
+      - action: Select OK for the Create Vendors of type Person in Contacts Table workflow.
+        expected: The workflow should be created.
+        fixed: true
+      - action: Create another workflow process for the Vendor table for the Person type.
+        expected: The workflow process templates should be displayed.
+        fixed: true
+      - action: Select the Update Vendors of type Person in Contacts Table template.
+        expected: The Update Vendors of type Person in Contacts Table template should be selected.
+        fixed: true
+      - action: Select OK for the Update Vendors of type Person in Contacts Table workflow.
+        expected: The workflow should be created.
+        fixed: true
+      - action: Create a workflow process for the Contact table for the Person type.
+        expected: The workflow process templates should be displayed.
+        fixed: true
+      - action: Select the Create Vendors of type Person in Vendors Table template.
+        expected: The Create Vendors of type Person in Vendors Table template should be selected.
+        fixed: true
+      - action: Create another workflow process for the Contact table for the Person type.
+        expected: The workflow process templates should be displayed.
+        fixed: true
+      - action: Select the Update Vendors of type Person in Vendors Table template.
+        expected: The Update Vendors of type Person in Vendors Table template should be selected.
+        fixed: true
+      - action: Select Convert to a background workflow for the Person type.
+        expected: The workflow should be set as a background workflow.
+        fixed: true
+      - action: Activate the workflows for the Contact and Vendor tables.
+        expected: The workflows should be activated.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/vendor-switch
+        title: Switch between vendor designs
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select OK after the first two Person templates and does not say to select OK after the Vendors Table templates.
+      - Learn says these workflows start using the Contact table for vendors of the Person type.
+      - The same unlabeled create control and real-time caveat as OOB-DW-VENDOR-ORG-001 apply.
+
+  - id: OOB-DW-QTC-INSTALL-001
+    title: Install the Dual-write Supply Chain solution
+    entity: solution
+    app: Dual-write (Dataverse)
+    preconditions:
+      - Power Platform admin center is open.
+    triggers:
+      - '(?i)^\s*install (the )?dual-write supply chain solution\b'
+      - '(?i)^\s*add (the )?dual-write supply chain solution\b'
+    required_fields: []
+    steps:
+      - action: On the navigation pane, select Environments.
+        expected: The environments list should be displayed.
+        fixed: true
+      - action: Open the environment to integrate with Supply Chain Management.
+        expected: The environment should be open.
+        fixed: true
+      - action: On the Resources tile, select Dynamics 365 apps.
+        expected: The Dynamics 365 apps page should be displayed.
+        fixed: true
+      - action: On the toolbar, select Install app.
+        expected: The Install Dynamics 365 apps dialog box should be displayed.
+        fixed: true
+      - action: Select the Dual-write Supply Chain solution row.
+        expected: The Dual-write Supply Chain solution row should be selected.
+        fixed: true
+      - action: In the Install Dynamics 365 apps dialog box, select Next.
+        expected: The installation wizard should be displayed.
+        fixed: true
+      - action: Select the ellipsis button for the Dual-write Supply Chain solution row.
+        expected: The row menu should be displayed.
+        fixed: true
+      - action: Select Details for the Dual-write Supply Chain solution.
+        expected: The Details dialog box should be displayed.
+        fixed: true
+      - action: Read the Version value in the Details dialog box.
+        expected: The Version value should be shown.
+        fixed: true
+      - action: Close the Details dialog box.
+        expected: The Details dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/add-efficiency-in-quote-to-cash-enable
+        title: Enable and configure extra efficiency in quote-to-cash with Dynamics 365 Sales
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to follow the on-screen instructions after Next and does not print those wizard labels.
+      - Learn says to select Cancel instead of Next when the Status field already shows the app is installed, enabled, and up to date. That alternate is OOB-DW-QTC-CANCEL-001.
+      - Learn does not print the close control on the Details dialog box.
+      - Learn prints required solution and product versions with periods. Those version strings are not actions. Confirm the Version value against the prerequisites on the page.
+      - Learn says not to update this solution unless Supply Chain Management is at the release the page names.
+      - The prospect integration page repeats these install clicks. That page uses this recipe.
+
+  - id: OOB-DW-QTC-CANCEL-001
+    title: Cancel Dual-write Supply Chain solution install
+    entity: solution
+    app: Dual-write (Dataverse)
+    preconditions:
+      - The Install Dynamics 365 apps dialog box is open.
+      - The Dual-write Supply Chain solution row shows that the app is installed, enabled, and up to date.
+    triggers:
+      - '(?i)^\s*cancel (the )?dual-write supply chain solution install\b'
+    required_fields: []
+    steps:
+      - action: In the Install Dynamics 365 apps dialog box, select Cancel.
+        expected: The Install Dynamics 365 apps dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/add-efficiency-in-quote-to-cash-enable
+        title: Enable and configure extra efficiency in quote-to-cash with Dynamics 365 Sales
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Cancel when the Dual-write Supply Chain solution is already installed, enabled, and up to date.
+
+  - id: OOB-DW-QTC-APPLY-001
+    title: Apply the supply chain extended entity maps
+    entity: solution
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Dual-write page is open.
+    triggers:
+      - '(?i)^\s*apply (the )?supply chain extended entity maps\b'
+      - '(?i)^\s*apply (the )?dual-write supply chain solution maps\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Apply solution.
+        expected: The Apply solution dialog box should be displayed.
+        fixed: true
+      - action: Select the map whose Display name is Dynamics 365 Supply Chain Management extended entity maps.
+        expected: That map should be selected.
+        fixed: true
+      - action: Select Apply in the Apply solution dialog box.
+        expected: The Apply solution dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/add-efficiency-in-quote-to-cash-enable
+        title: Enable and configure extra efficiency in quote-to-cash with Dynamics 365 Sales
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open the page from System administration, Workspaces, Data management, then Dual-write. Opening Dual-write from the Data management tile is OOB-DW-MAP-OPEN-001. This page prints Dual-write, and that recipe prints Dual Write.
+      - Learn says the extended entity maps row is the minimum and recommends selecting all listed maps. The step selects the named minimum. Learn does not print a select-all label.
+      - This page prints Apply solution. The lifecycle page prints Apply Solution. Those labels differ.
+      - The prospect integration page repeats these Apply solution clicks. That page uses this recipe.
+
+  - id: OOB-DW-QTC-FEATRUN-001
+    title: Run the sales feature parameters map
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Dual-write page is open.
+    triggers:
+      - '(?i)^\s*run (the )?sales feature parameters map\b'
+      - '(?i)^\s*initial sync (the )?sales feature parameters\b'
+    required_fields: []
+    steps:
+      - action: Select the Dynamics 365 Sales feature parameters (msdyn_supplychainfeaturestates) row.
+        expected: The row should be selected.
+        fixed: true
+      - action: On the Action Pane, select Run for the feature parameters map.
+        expected: The Initial writes and related table map(s) dialog box should be displayed.
+        fixed: true
+      - action: Select the Initial sync checkbox.
+        expected: The Initial sync checkbox should be selected.
+        fixed: true
+      - action: Select Finance and operations apps for Master for initial sync.
+        expected: Master for initial sync should show Finance and operations apps.
+        fixed: true
+      - action: Select Run to apply the feature parameters settings.
+        expected: The dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/add-efficiency-in-quote-to-cash-enable
+        title: Enable and configure extra efficiency in quote-to-cash with Dynamics 365 Sales
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the dialog shows a single row for the selected table map.
+      - Learn says to select the Initial sync checkbox and to select Finance and operations apps for Master for initial sync. Those are the choices Learn states.
+      - Learn says the solution will not work correctly unless this initial synchronization is run. This recipe does not state that data synchronized.
+      - The run-dialog recipe OOB-DW-MAP-RUN-001 uses Run and Initial Sync. This page prints Initial sync and a Master for initial sync value.
+
+  - id: OOB-DW-QTC-CDSSTOP-001
+    title: Stop the CDS sales maps
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Dual-write page is open.
+    triggers:
+      - '(?i)^\s*stop (the )?cds sales maps\b'
+    required_fields: []
+    steps:
+      - action: Select the CDS sales map rows that show Running.
+        expected: Those rows should be selected.
+        fixed: true
+      - action: On the Action Pane, select Stop for the CDS sales maps.
+        expected: Stop should be accepted for the selected rows.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/add-efficiency-in-quote-to-cash-enable
+        title: Enable and configure extra efficiency in quote-to-cash with Dynamics 365 Sales
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the rows CDS Sales order headers (salesorders), CDS Sales order lines (salesorderdetails), CDS sales quotation header (quotes), and CDS sales quotation lines (quotedetails).
+      - Learn says to select a row and Stop only when its Status is Running.
+
+  - id: OOB-DW-QTC-QUOTEVER-001
+    title: Choose the sales quotation header map version
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Dual-write page is open.
+    triggers:
+      - '(?i)^\s*choose (the )?sales quotation header map version\b'
+      - '(?i)^\s*save (the )?sales quotation header map version\b'
+    required_fields: []
+    steps:
+      - action: Select the Version link for the Dynamics 365 Sales quotation header (quotes) row.
+        expected: The Table map version dialog box should be displayed.
+        fixed: true
+      - action: In the Table map version dialog box, select the version.
+        expected: The version should be selected.
+        fixed: true
+      - action: Select Save in the Table map version dialog box.
+        expected: The Table map version dialog box should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/add-efficiency-in-quote-to-cash-enable
+        title: Enable and configure extra efficiency in quote-to-cash with Dynamics 365 Sales
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names two version choices and the Supply Chain Management releases they match. Those version strings contain periods, so they are not copied into the action.
+      - Learn says selecting the later version on an unsupported Supply Chain Management release returns an error. This recipe does not state that error as a step result.
+
+  - id: OOB-DW-QTC-SALESRUN-001
+    title: Run the Dynamics 365 Sales maps
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Dual-write page is open.
+    triggers:
+      - '(?i)^\s*run (the )?dynamics 365 sales maps\b'
+    required_fields: []
+    steps:
+      - action: Select the Dynamics 365 Sales map rows that show Not running.
+        expected: Those rows should be selected.
+        fixed: true
+      - action: On the Action Pane, select Run for the Dynamics 365 Sales maps.
+        expected: Run should be accepted for the selected rows.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/add-efficiency-in-quote-to-cash-enable
+        title: Enable and configure extra efficiency in quote-to-cash with Dynamics 365 Sales
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the rows Dynamics 365 Sales order headers (salesorders), Dynamics 365 Sales order lines (salesorderdetails), Dynamics 365 Sales quotation header (quotes), and Dynamics 365 Sales quotation lines (quotedetails).
+      - Learn says to select a row and Run only when its Status is Not running.
+      - Learn names four features to turn on in Feature management and does not print the Feature management enable control. Those feature names are not a click on this page.
+
+  - id: OOB-DW-QTC-PARAMS-001
+    title: Set Dynamics 365 Sales integration parameters
+    entity: parameter
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Accounts receivable parameters page is open.
+    triggers:
+      - '(?i)^\s*set (the )?dynamics 365 sales integration parameters\b'
+      - '(?i)^\s*configure extra efficiency in quote-to-cash\b'
+    required_fields: []
+    steps:
+      - action: Select the Dynamics 365 Sales integration tab.
+        expected: The Dynamics 365 Sales integration tab should be displayed.
+        fixed: true
+      - action: Enter Integrate quotation lifecycles, Copy quotation data to sales orders, Make Supply Chain Management price master, Use message processor, Calculate and push prices, Messages per task, Create quotation journal in batch, Create quotation confirmation journal in batch, Copy quotation data to sales order in batch, Calculate and push prices and totals in batch, and Default ownership using Test Data.
+        expected: The entered values should be shown on the Dynamics 365 Sales integration tab.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/add-efficiency-in-quote-to-cash-enable
+        title: Enable and configure extra efficiency in quote-to-cash with Dynamics 365 Sales
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn's path is Accounts receivable, Setup, Accounts receivable parameters.
+      - Learn places the fields on the General and Message processor and Sales quotation FastTabs of the Dynamics 365 Sales integration tab. It does not state values.
+      - Learn says which feature must be enabled before a field is available. That dependency is not a separate click on this page.
+      - The seamless sync page uses Accounts receivable, Accounts receivable setup, Accounts receivable parameters, and the General FastTab. That path differs.
+
+  - id: OOB-DW-SYNC-OPTIONS-001
+    title: Set seamless sync options
+    entity: parameter
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Accounts receivable parameters page is open on the General FastTab.
+    triggers:
+      - '(?i)^\s*set (the )?seamless sync options\b'
+      - '(?i)^\s*turn on seamless sync with dynamics 365 sales\b'
+    required_fields: []
+    steps:
+      - action: On the General FastTab, select Yes for Make Supply Chain Management price master.
+        expected: Make Supply Chain Management price master should show Yes.
+        fixed: true
+      - action: On the General FastTab, select Yes for Auto sync line data to Sales.
+        expected: Auto sync line data to Sales should show Yes.
+        fixed: true
+      - action: On the General FastTab, select Yes for Auto sync totals to Sales.
+        expected: Auto sync totals to Sales should show Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/add-efficiency-in-quote-to-cash-seamless-sync
+        title: Enable and configure seamless sync with Dynamics 365 Sales
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn's path is Accounts receivable, Accounts receivable setup, Accounts receivable parameters.
+      - Learn says Make Supply Chain Management price master must be Yes before either auto-sync option, and Auto sync totals to Sales can be Yes only when Auto sync line data to Sales is Yes. Yes is the option Learn states.
+      - Learn says you might set one or both auto-sync options to No for custom pricing logic. No is the other printed option and is not a step in this recipe.
+      - Learn says custom forms need the seamless sync library. Those clicks are OOB-DW-FORM-LIBRARY-001, OOB-DW-FORM-ONLOAD-001, and OOB-DW-FORM-ONSAVE-001.
+      - Learn describes a Syncing from F&O message on the Quote page. That message is not a control to select, and this recipe does not state that data synchronized.
+
+  - id: OOB-DW-SYNC-COPY-001
+    title: Set copy quotation data to sales orders
+    entity: parameter
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Accounts receivable parameters page is open on the Dynamics 365 Sales Integration FastTab.
+    triggers:
+      - '(?i)^\s*set copy quotation data to sales orders\b'
+    required_fields: []
+    steps:
+      - action: On the Dynamics 365 Sales Integration FastTab, select Yes for Copy quotation data to sales orders.
+        expected: Copy quotation data to sales orders should show Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/add-efficiency-in-quote-to-cash-seamless-sync
+        title: Enable and configure seamless sync with Dynamics 365 Sales
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to set Copy quotation data to sales orders to Yes when users add manual line discount amounts in Sales. Yes is the option Learn states.
+      - Learn spells this FastTab Dynamics 365 Sales Integration. The quote-to-cash parameters page spells the tab Dynamics 365 Sales integration.
+
+  - id: OOB-DW-PRICE-QUOTE-001
+    title: Select Price Quote
+    entity: quotation
+    app: Dual-write (Dataverse)
+    preconditions:
+      - The quotation is open in Sales.
+    triggers:
+      - '(?i)^\s*price (a |the )?sales quotation from supply chain management\b'
+      - '(?i)^\s*run price quote on (a |the )?quotation\b'
+    required_fields: []
+    steps:
+      - action: Select Price Quote.
+        expected: Price Quote should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/add-efficiency-in-quote-to-cash-seamless-sync
+        title: Enable and configure seamless sync with Dynamics 365 Sales
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says users select Price Quote when the price date type is Today or when Sales price lists coexist with Supply Chain Management trade agreements. It also prints Price quote.
+      - Learn places the control in Sales. The recipe app value is Dual-write (Dataverse) because the library has no Sales Hub app value.
+      - This recipe does not state that prices were calculated or synced.
+      - The pricing-engine page and the quote-to-cash use page name the same control. Those pages use this recipe.
+
+  - id: OOB-DW-PRICE-ORDER-001
+    title: Select Price Order
+    entity: sales order
+    app: Dual-write (Dataverse)
+    preconditions:
+      - The sales order is open in Sales.
+    triggers:
+      - '(?i)^\s*price (a |the )?sales order from supply chain management\b'
+      - '(?i)^\s*run price order on (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: Select Price Order.
+        expected: Price Order should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/add-efficiency-in-quote-to-cash-seamless-sync
+        title: Enable and configure seamless sync with Dynamics 365 Sales
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also prints Price order. This recipe uses Price Order from the sentence that says to select Price Quote or Price Order.
+      - Learn places the control in Sales. The recipe app value is Dual-write (Dataverse) because the library has no Sales Hub app value.
+      - This recipe does not state that prices were calculated or synced.
+      - The pricing-engine page and the quote-to-cash use page name the same control. Those pages use this recipe.
+
+  - id: OOB-DW-PROSPECT-PARAMS-001
+    title: Set prospect integration parameters
+    entity: parameter
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Accounts receivable parameters page is open.
+    triggers:
+      - '(?i)^\s*set (the )?prospect integration parameters\b'
+      - '(?i)^\s*enable prospects in (the )?sales quotation lifecycle\b'
+    required_fields: []
+    steps:
+      - action: On the Dynamics 365 Sales integration tab, select Yes for Integrate quotation lifecycles.
+        expected: Integrate quotation lifecycles should show Yes.
+        fixed: true
+      - action: On the Dynamics 365 Sales integration tab, select Yes for Integrate prospects.
+        expected: Integrate prospects should show Yes.
+        fixed: true
+      - action: On the Prospect FastTab, enter the Default relation type using Test Data.
+        expected: The Default relation type should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/prospects-in-prospect-to-cash-enable
+        title: Enable and configure prospect integration in prospect-to-cash with Dynamics 365 Sales
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to set Integrate quotation lifecycles and Integrate prospects to Yes. Yes is the value Learn states.
+      - Learn says to set Default relation type to the default prospect type that is also set on Sales and marketing parameters. It does not name that shared value, so the field is entered from Test Data.
+      - The Prospects tab on Sales and marketing parameters is OOB-DW-PROSPECT-TYPE-001. Learn's path is Sales and marketing, Setup, Sales and marketing parameters.
+      - Learn recommends selecting a default customer group and does not name the value.
+      - Installing the Dual-write Supply Chain solution is OOB-DW-QTC-INSTALL-001. Apply solution is OOB-DW-QTC-APPLY-001.
+      - Learn names required map versions with periods. Those version strings are not actions. The map set depends on the Supply Chain Management release and whether the global address book solution is deployed.
+      - Learn says not to run the CDS Contacts V2 map in Supply Chain Management when the global address book solution is deployed.
+
+  - id: OOB-DW-PROSPECT-TYPE-001
+    title: Set the prospect type on Sales and marketing parameters
+    entity: parameter
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Sales and marketing parameters page is open.
+    triggers:
+      - '(?i)^\s*set (the )?prospect type on sales and marketing parameters\b'
+      - '(?i)^\s*set (the )?prospect table source to relation table\b'
+    required_fields: []
+    steps:
+      - action: On the Sales and marketing parameters page, select the Prospects tab.
+        expected: The Prospects tab should be displayed.
+        fixed: true
+      - action: Select Prospect in the Type field.
+        expected: Type should show Prospect.
+        fixed: true
+      - action: Select Relation table in the Table source field.
+        expected: Table source should show Relation table.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/prospects-in-prospect-to-cash-enable
+        title: Enable and configure prospect integration in prospect-to-cash with Dynamics 365 Sales
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to set Type to Prospect and Table source to Relation table. Those are the values Learn states.
+      - Learn recommends selecting a default customer group and does not name that value.
+      - Learn's path is Sales and marketing, Setup, Sales and marketing parameters.
+
+  - id: OOB-DW-PROSPECT-STOP-001
+    title: Stop the maps retired by prospect setup
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Dual-write page is open.
+    triggers:
+      - '(?i)^\s*stop (the )?maps retired by prospect setup\b'
+    required_fields: []
+    steps:
+      - action: Select the CDS sales order headers (salesorders), CDS sales order lines (salesorderdetails), CDS sales order lines V2 (salesorderdetails), CDS sales quotation header (quotes), and CDS sales quotation lines (quotedetails) rows.
+        expected: Those rows should be selected.
+        fixed: true
+      - action: On the Action Pane, select Stop for the maps retired by prospect setup.
+        expected: Stop should be accepted for the selected rows.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/prospects-in-prospect-to-cash-enable
+        title: Enable and configure prospect integration in prospect-to-cash with Dynamics 365 Sales
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to stop these maps because they are no longer required. The older Supply Chain Management option on the page does not include Dynamics 365 Sales feature management states. The later options also stop Dynamics 365 Sales feature management states (msdyn_supplychainfeaturestates).
+      - Learn does not print a separate control for choosing among the three setup options. The option depends on the release and the global address book solution, which this page states and this recipe does not choose.
+
+  - id: OOB-DW-PROSPECT-RUN-001
+    title: Run the prospect integration table maps
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Dual-write page is open.
+    triggers:
+      - '(?i)^\s*run (the )?prospect integration table maps\b'
+    required_fields: []
+    steps:
+      - action: Select the prospect integration table maps that show Not running.
+        expected: Those rows should be selected.
+        fixed: true
+      - action: On the Action Pane, select Run for the prospect integration table maps.
+        expected: Run should be accepted for the selected rows.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/prospects-in-prospect-to-cash-enable
+        title: Enable and configure prospect integration in prospect-to-cash with Dynamics 365 Sales
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn lists a different required map set for each combination of Supply Chain Management release and global address book solution, and it prints a version for each map. Those version strings contain periods, so they are not copied into the action.
+      - Learn says to select a map and Run when its Status is Not running.
+      - Learn names the prospect features in Feature management and does not print the enable control.
+
+  - id: OOB-DW-QTC-OWN-001
+    title: Set default sales quotation ownership
+    entity: quotation
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Accounts receivable parameters page is open on the Dynamics 365 Sales integration tab.
+    triggers:
+      - '(?i)^\s*set (the )?default sales quotation ownership\b'
+    required_fields: []
+    steps:
+      - action: On the Sales quotation FastTab, in the Default ownership field, select the ownership.
+        expected: The Default ownership field should show the selected ownership.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/add-efficiency-in-quote-to-cash-use
+        title: Work with added efficiency in quote-to-cash with Dynamics 365 Sales
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names the Default ownership values Based on origin, Supply Chain Management, and Dynamics 365 Sales. The step does not choose among them.
+      - Learn's path is Accounts receivable, Setup, Accounts receivable parameters.
+
+  - id: OOB-DW-QTC-OWNCHG-001
+    title: Change sales quotation ownership
+    entity: quotation
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - One sales quotation is selected.
+    triggers:
+      - '(?i)^\s*change (the )?sales quotation ownership\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, on the Follow up tab, select Change ownership.
+        expected: The ownership dropdown dialog box should be displayed.
+        fixed: true
+      - action: In the Ownership field, select the ownership.
+        expected: The Ownership field should show the selected ownership.
+        fixed: true
+      - action: Select OK to apply the ownership change.
+        expected: The ownership dropdown dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/add-efficiency-in-quote-to-cash-use
+        title: Work with added efficiency in quote-to-cash with Dynamics 365 Sales
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to find the quotation, for example from Sales and marketing, Sales quotations, All quotations, and to select only one quotation.
+      - Learn names the Ownership values Based on origin, Supply Chain Management, and Dynamics 365 Sales. The step does not choose among them.
+      - Learn says the user needs the Change defaulted sales quotation ownership privilege and the Maintain sales quotation ownership duty, and that the quotation must be Created or Send in Supply Chain Management and Draft or Active in Sales.
+      - Learn says ownership cannot be changed from Sales.
+      - Learn gives a table-browser address for SalesQuotationOwnershipChangeLog. The address contains periods, so it is not an action.
+
+  - id: OOB-DW-QTC-PUSH-001
+    title: Push price and totals
+    entity: quotation
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The sales quotation or sales order is selected.
+    triggers:
+      - '(?i)^\s*push price and totals to sales\b'
+      - '(?i)^\s*recalculate and push prices to sales\b'
+    required_fields: []
+    steps:
+      - action: On the Quotation tab or the Sell tab, select Push price and totals.
+        expected: Push price and totals should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/add-efficiency-in-quote-to-cash-use
+        title: Work with added efficiency in quote-to-cash with Dynamics 365 Sales
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Quotation tab is for quotations and the Sell tab is for orders, on the Action Pane.
+      - Learn says the calculation runs synchronously or asynchronously based on Accounts receivable parameters. This recipe does not state that prices were synced.
+      - Selecting Price Quote is OOB-DW-PRICE-QUOTE-001. Selecting Price Order is OOB-DW-PRICE-ORDER-001.
+
+  - id: OOB-DW-QTC-TOTALS-001
+    title: Calculate and push totals for Sales
+    entity: quotation
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Calculate sales order totals for Sales dialog or the Calculate sales quotation totals for Sales dialog is open.
+    triggers:
+      - '(?i)^\s*calculate and push totals for sales\b'
+      - '(?i)^\s*calculate sales quotation totals for sales\b'
+    required_fields: []
+    steps:
+      - action: Enter the Ignore documents updated before field using Test Data.
+        expected: The Ignore documents updated before field should be accepted.
+        fixed: true
+      - action: On the Records to include FastTab, select Filter.
+        expected: The query dialog box should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The filter criteria should be shown.
+        fixed: false
+        fields_from: story
+      - action: Select OK to calculate and push totals.
+        expected: The dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/add-efficiency-in-quote-to-cash-use
+        title: Work with added efficiency in quote-to-cash with Dynamics 365 Sales
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn's paths are Sales and Marketing, Periodic tasks, Calculate sales order totals for Sales, and Sales and Marketing, Periodic tasks, Calculate sales quotation totals for Sales.
+      - Learn says the Ignore documents updated before field is the age in days and does not state a number.
+      - Learn says the filter fields work as they do for other queries and does not name them, so that entry takes its fields from the story.
+      - Learn says these jobs cannot be set to recur. It does not print that control.
+      - Learn says to go to Sales and marketing, Accounts receivable, Periodic tasks, Calculate sales totals to schedule totals, and does not give the schedule clicks.
+
+  - id: OOB-DW-QTC-BATCH-001
+    title: Set sales integration batch options
+    entity: parameter
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Accounts receivable parameters page is open on the Dynamics 365 Sales integration tab.
+    triggers:
+      - '(?i)^\s*set (the )?sales integration batch options\b'
+    required_fields: []
+    steps:
+      - action: Enter Calculate and push prices and totals in batch, Copy quotation data to sales order in batch, Create quotation journal in batch, Create quotation confirmation journal in batch, and Messages per task using Test Data.
+        expected: The entered values should be shown on the Dynamics 365 Sales integration tab.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/add-efficiency-in-quote-to-cash-use
+        title: Work with added efficiency in quote-to-cash with Dynamics 365 Sales
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Yes on Calculate and push prices and totals in batch runs asynchronously and No runs synchronously. Learn recommends Yes. Those choices are not written as the step value.
+      - Learn says Yes on Copy quotation data to sales order in batch copies asynchronously and No copies when the order is created. Learn recommends Yes.
+      - Learn says Yes on the journal options creates the journals asynchronously. It says a Messages per task value of 0 processes 30 messages and that 50 usually works. Those numbers are not step values.
+
+  - id: OOB-DW-QTC-MSGJOB-001
+    title: Schedule the Dynamics 365 Sales integration message processor
+    entity: parameter
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Dynamics 365 Sales integration message processor dialog box is open.
+    triggers:
+      - '(?i)^\s*schedule (the )?dynamics 365 sales integration message processor\b'
+      - '(?i)^\s*run (the )?sales integration message processor batch\b'
+    required_fields: []
+    steps:
+      - action: On the Run in the background FastTab, enter {fields} using Test Data.
+        expected: The schedule values should be shown.
+        fixed: false
+        fields_from: story
+      - action: Select OK to apply the message processor schedule.
+        expected: The dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/add-efficiency-in-quote-to-cash-use
+        title: Work with added efficiency in quote-to-cash with Dynamics 365 Sales
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn's path is Sales and Marketing, Periodic tasks, Dynamics 365 Sales integration message processor.
+      - Learn says to specify how, when, and how often on the Run in the background FastTab and does not name those fields.
+      - Learn says the Message processor messages page monitors the queue and points the clicks to another article.
+
+  - id: OOB-DW-PROSPECT-CONVERT-001
+    title: Convert a prospect to a customer
+    entity: prospect
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The prospect is open.
+    triggers:
+      - '(?i)^\s*convert (a |the )?prospect to (a )?customer\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, on the General tab, in the Convert group, select Convert to customer.
+        expected: Convert to customer should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/prospects-in-prospect-to-cash-use
+        title: Work with prospects in prospect-to-cash with Dynamics 365 Sales
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn's path is Sales and Marketing, Relationships, Prospects, All prospects.
+      - Learn describes the customer, relationship type, and address results of this control. Those results are not steps.
+      - Creating the prospect, address, and contact records is not given a New label on this page.
+
+  - id: OOB-DW-PROSPECT-SEND-001
+    title: Send a quotation for a prospect
+    entity: quotation
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The sales quotation is selected.
+    triggers:
+      - '(?i)^\s*send (a |the )?quotation for (a |the )?prospect\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, on the Quotation tab, in the Generate group, select Send quotation.
+        expected: Send quotation should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/prospects-in-prospect-to-cash-use
+        title: Work with prospects in prospect-to-cash with Dynamics 365 Sales
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn's path is Sales and Marketing, Sales Quotations, All quotations.
+      - Learn does not describe the screen after Send quotation.
+
+  - id: OOB-DW-PROSPECT-QCONVERT-001
+    title: Convert a prospect to a customer from the quotation
+    entity: quotation
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The sales quotation is selected.
+    triggers:
+      - '(?i)^\s*convert (a |the )?prospect from (the )?quotation\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, on the Follow up tab, in the Modify group, select Convert to customer.
+        expected: Convert to customer should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/prospects-in-prospect-to-cash-use
+        title: Work with prospects in prospect-to-cash with Dynamics 365 Sales
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says no dialog box appears, by design.
+      - This control is on the quotation Follow up tab. The prospect General tab control is OOB-DW-PROSPECT-CONVERT-001.
+
+  - id: OOB-DW-PROSPECT-CONFIRM-001
+    title: Confirm a prospect quotation
+    entity: quotation
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The sales quotation page is open.
+    triggers:
+      - '(?i)^\s*confirm (a |the )?prospect quotation\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, on the Follow up tab, in the Generate group, select Confirm.
+        expected: Confirm should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/prospects-in-prospect-to-cash-use
+        title: Work with prospects in prospect-to-cash with Dynamics 365 Sales
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn describes a sales order and a quotation status after Confirm. Those results are not steps.
+
+  - id: OOB-DW-PROSPECT-ORDER-001
+    title: Create an order from a Sales quotation
+    entity: quotation
+    app: Dual-write (Dataverse)
+    preconditions:
+      - The quotation is activated in Sales.
+    triggers:
+      - '(?i)^\s*create (an |the )?order from (a |the )?sales quotation\b'
+    required_fields: []
+    steps:
+      - action: Select Create order on the Sales quotation.
+        expected: Create order should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/prospects-in-prospect-to-cash-use
+        title: Work with prospects in prospect-to-cash with Dynamics 365 Sales
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to activate the quotation and then select Create order. It does not print the activate control label.
+      - Learn places the control in Sales. The recipe app value is Dual-write (Dataverse) because the library has no Sales Hub app value.
+      - Learn describes relationship type and quotation status results. Those results are not steps.
+      - Changing Relationship type, Is prospect, and Is customer are field edits Learn describes without a separate button label.
+
+  - id: OOB-DW-PRICE-RECALC-001
+    title: Recalculate a sales order price
+    entity: sales order
+    app: Dual-write (Dataverse)
+    preconditions:
+      - An existing sales order is open in Sales.
+    triggers:
+      - '(?i)^\s*recalculate (a |the )?sales order price\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Recalculate.
+        expected: Recalculate should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/pricing-engine
+        title: Sync on demand with the Supply Chain Management pricing engine
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Price order for a new order and Recalculate for an existing order. Price order is OOB-DW-PRICE-ORDER-001. Price quote is OOB-DW-PRICE-QUOTE-001.
+      - Learn's path is Sales, Orders.
+      - Learn names the columns Detail Amount, Discount %, Discount, Pre-Freight Amount, Freight Amount, Total Tax, and Total Amount as filled after the control. This recipe does not state that those amounts were calculated.
+      - Learn says a similar process applies to quotations and does not repeat the quotation clicks.
+
+  - id: OOB-DW-PRICE-MANUALADD-001
+    title: Add the Manual entry trade agreement policy
+    entity: parameter
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Accounts receivable parameters page is open on the Prices tab, on the Trade agreement evaluation FastTab.
+    triggers:
+      - '(?i)^\s*add (the )?manual entry trade agreement policy\b'
+    required_fields: []
+    steps:
+      - action: Add the Manual entry row on the Trade agreement evaluation FastTab.
+        expected: The Manual entry row should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/pricing-engine
+        title: Sync on demand with the Supply Chain Management pricing engine
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to add or remove the Manual entry policy row and does not print the add control label.
+      - Learn says the Use system pricing calculation option is at Settings, Administration, System settings, Sales. It does not print that control's label beyond the option name.
+
+  - id: OOB-DW-PRICE-MANUALDEL-001
+    title: Remove the Manual entry trade agreement policy
+    entity: parameter
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Accounts receivable parameters page is open on the Prices tab, on the Trade agreement evaluation FastTab.
+    triggers:
+      - '(?i)^\s*remove (the )?manual entry trade agreement policy\b'
+    required_fields: []
+    steps:
+      - action: Remove the Manual entry row on the Trade agreement evaluation FastTab.
+        expected: The Manual entry row should be removed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/pricing-engine
+        title: Sync on demand with the Supply Chain Management pricing engine
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to add or remove the row and does not print the remove control label.
+      - The Commerce page says to clear a Manual entry check box. That control is OOB-DW-COMMERCE-MANUAL-001. This page describes a row.
+
+  - id: OOB-DW-PRICE-SYSCALC-001
+    title: Set Use system pricing calculation
+    entity: parameter
+    app: Dual-write (Dataverse)
+    preconditions:
+      - The Sales tab of System settings is open.
+    triggers:
+      - '(?i)^\s*set (the )?use system pricing calculation option\b'
+    required_fields: []
+    steps:
+      - action: Enter the Use system pricing calculation option using Test Data.
+        expected: The Use system pricing calculation option should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/pricing-engine
+        title: Sync on demand with the Supply Chain Management pricing engine
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn's path is Settings, Administration, System settings, Sales.
+      - Learn says No makes Supply Chain Management responsible for pricing calculations and Yes also applies part of the Sales pricing calculation. Those values are not written in the step.
+      - Learn places the option in Sales. The recipe app value is Dual-write (Dataverse) because the library has no Sales Hub app value.
+
+  - id: OOB-DW-COMMERCE-MANUAL-001
+    title: Clear Manual entry for Commerce pricing
+    entity: parameter
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Accounts receivable parameters page is open on the Prices tab, on the Trade agreement evaluation FastTab.
+    triggers:
+      - '(?i)^\s*clear (the )?manual entry check box for commerce pricing\b'
+      - '(?i)^\s*turn off trade agreement evaluation for manual entry\b'
+    required_fields: []
+    steps:
+      - action: Clear the Manual entry check box on the Trade agreement evaluation FastTab.
+        expected: The Manual entry check box should be cleared.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/commerce-pricing
+        title: Use the Dynamics 365 Commerce pricing engine with Dynamics 365 Sales
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to do this in the Commerce environment.
+      - Learn says users select Price quote to price a quotation with the Commerce pricing engine. That control is OOB-DW-PRICE-QUOTE-001.
+      - Learn says Commerce pricing is only for quotation creation and that sales order integration is not available. That limit is not a click.
+      - Learn says to follow Prospect-to-cash in dual-write before this page. Those clicks are not on this page.
+
+  - id: OOB-DW-PO-SYNC-001
+    title: Sync a purchase order from Supply Chain Management
+    entity: purchase order
+    app: Dual-write (Dataverse)
+    preconditions:
+      - The purchase order or purchase order line is open in Dataverse.
+    triggers:
+      - '(?i)^\s*sync (a |the )?purchase order from supply chain management\b'
+      - '(?i)^\s*sync procurement data on demand\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Sync.
+        expected: Sync should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/scm-field-service-procurement
+        title: Integrate procurement between Supply Chain Management and Field Service
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn's path is Inventory, Purchase Order. It says to select New or an existing row, then select the purchase order or purchase order line, then Sync. New is not repeated here.
+      - Learn says all shared columns are synced. This recipe does not state that data synchronized.
+      - Learn says the four vendor workflows are activated automatically when OneFSSCM is installed, and otherwise must be activated. Those workflows are OOB-DW-VENDOR-ORG-001. This page prints table in lowercase. The vendor design page prints Table.
+      - Learn says to use initial write for the listed templates. Running a map is OOB-DW-MAP-RUN-001. The template names are not a new control.
+      - Learn prints product version numbers with periods. Those strings are not actions.
+
+  - id: OOB-DW-NOTE-CE-001
+    title: Add a timeline note in the customer engagement app
+    entity: note
+    app: Dual-write (Dataverse)
+    preconditions:
+      - The account record is open in the customer engagement app.
+    triggers:
+      - '(?i)^\s*add (a |the )?timeline note for dual-write\b'
+      - '(?i)^\s*create (a |the )?customer engagement note for dual-write\b'
+    required_fields: []
+    steps:
+      - action: In the Timeline pane, select the plus sign.
+        expected: The timeline activity list should be displayed.
+        fixed: true
+      - action: Select Note in the Timeline pane.
+        expected: The note form should be displayed.
+        fixed: true
+      - action: Enter the title and description using Test Data.
+        expected: The title and description should be shown.
+        fixed: true
+      - action: Select Add note on the timeline.
+        expected: The note should be shown on the timeline.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/notes-integration
+        title: Note integration
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select the plus sign and then Note.
+      - Learn says the new note is added to the customer timeline. It does not state a finance and operations sync result in this step.
+      - Opening the finance and operations attachment is OOB-DW-NOTE-OPEN-001.
+      - Learn says file attachments are not supported.
+
+  - id: OOB-DW-NOTE-OPEN-001
+    title: Open note attachments in finance and operations
+    entity: note
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The same customer record is open in the finance and operations app.
+    triggers:
+      - '(?i)^\s*open (the )?note attachments in finance and operations\b'
+    required_fields: []
+    steps:
+      - action: Select the Attachments button (paperclip symbol).
+        expected: The Attachments page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/notes-integration
+        title: Note integration
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Attachments button in the upper-right corner indicates that the record has an attachment, and that the note created in the customer engagement app is on the Attachments page.
+      - This recipe does not state that the note synchronized.
+
+  - id: OOB-DW-NOTE-FO-001
+    title: Add a note attachment in finance and operations
+    entity: note
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Attachments page is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?note attachment in finance and operations\b'
+    required_fields: []
+    steps:
+      - action: On the Attachments page, select Note under New.
+        expected: The note should be ready for entry.
+        fixed: true
+      - action: Enter the title and instructions using Test Data.
+        expected: The title and instructions should be shown.
+        fixed: true
+      - action: In the Restriction field on the note, select Internal or External.
+        expected: The Restriction field should show the selected value.
+        fixed: true
+      - action: Select Save on the finance and operations note.
+        expected: The note should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/notes-integration
+        title: Note integration
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select New, then Note, enter a title and a brief set of instructions, and select Save. It does not print a field label for the instructions.
+      - Learn says to open the note and select Internal or External in the Restriction field. Both values are printed. The step does not choose one.
+      - Learn says to update the record in the customer engagement app to find the note on the timeline. It does not print that refresh control.
+
+  - id: OOB-DW-NOTE-URL-001
+    title: Add a URL attachment in finance and operations
+    entity: note
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Attachments page is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?url attachment in finance and operations\b'
+    required_fields: []
+    steps:
+      - action: On the Attachments page, select URL under New.
+        expected: The URL attachment should be ready for entry.
+        fixed: true
+      - action: Enter the title and the URL using Test Data.
+        expected: The title and the URL should be shown.
+        fixed: true
+      - action: In the Restriction field on the URL, select Internal or External.
+        expected: The Restriction field should show the selected value.
+        fixed: true
+      - action: Select Save on the URL attachment.
+        expected: The URL attachment should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/notes-integration
+        title: Note integration
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says customer engagement apps have no URL type and dual-write integrates the URL as a note. This recipe does not state that the URL synchronized.
+      - Learn says file attachments are not supported.
+      - The map names in the templates table are reference text and are not clicks.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-troubleshooting-verify-config
+    reason: The only click is the Dual-write tile, which is already OOB-DW-MAP-OPEN-001, and seeing the Company column does not name a control.

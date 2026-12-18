@@ -1,0 +1,919 @@
+area: project-management-accounting
+recipes:
+  - id: OOB-PMA-ADJUST-SELECT-001
+    title: Adjust project transactions
+    entity: project
+    app: Finance and Operations
+    preconditions:
+      - The Adjust transactions page is open.
+    triggers:
+      - '(?i)^\s*adjust (the |a )?project transactions\b'
+      - '(?i)^\s*adjust transactions on (the )?adjust transactions page\b'
+    required_fields: []
+    steps:
+      - action: Select Select.
+        expected: The transaction selection should be displayed.
+        fixed: true
+      - action: Select the transactions to adjust.
+        expected: The selected transactions should be marked.
+        fixed: true
+      - action: Select Adjust.
+        expected: The adjustment lines should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: A check mark should appear in the Pending adjustment column.
+        fixed: false
+        fields_from: story
+      - action: Select Post.
+        expected: The Post selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/project-operations/project-accounting/project-adjustments
+        title: Project adjustments
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the control Select and does not name the search criteria or the form that opens.
+      - Learn says to modify the attributes on the line, or to enter default system values, and it does not name those attributes or that control.
+      - The lower half of the page shows pending changes, and Learn does not name those fields.
+      - Learn says the system prompts for an adjustment date and defaults it to the current date, and it does not name the prompt controls.
+      - Learn names the Clear adjustments posting cache page under Periodic and Transactions and does not print the control that runs it.
+      - Learn says posting typically creates a reversal and a new transaction and sets the original Invoice Status to Adjusted.
+      - Feature management enablement for multi-select and for adjustment posting performance is admin setup, and those clicks are not in this recipe.
+
+  - id: OOB-PMA-ADJUST-POSTED-002
+    title: Adjust posted project transactions
+    entity: project
+    app: Finance and Operations
+    preconditions:
+      - The Posted project transactions page is open and the transactions to adjust are selected.
+    triggers:
+      - '(?i)^\s*adjust (the )?posted project transactions\b'
+      - '(?i)^\s*adjust selected posted project transactions\b'
+    required_fields: []
+    steps:
+      - action: Select Adjustment.
+        expected: The Adjust transactions page should open for the selected transactions.
+        fixed: true
+      - action: Select Adjust.
+        expected: The adjustment lines should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: A check mark should appear in the Pending adjustment column.
+        fixed: false
+        fields_from: story
+      - action: Select Post.
+        expected: The Post selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/project-operations/project-accounting/project-adjustments
+        title: Project adjustments
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn calls the control the Adjustment button on Posted project transactions.
+      - With multi-select enabled, the selected rows are already on Adjust transactions and Select is not used.
+      - Learn says the Adjustment button is disabled when any selected transaction cannot be adjusted, or when credit notes and journals are selected together.
+      - Learn quotes a warning when many records are selected and does not name the response buttons.
+      - If multi-select is disabled, Learn says only one record stays selected and the Select transactions dialog appears, and it does not name that dialog's controls.
+      - Line attributes, the adjustment date prompt, and the Clear adjustments posting cache control are unnamed on this page.
+
+  - id: OOB-PMA-ADJUST-RETRY-003
+    title: Retry a failed project adjustment
+    entity: project
+    app: Finance and Operations
+    preconditions:
+      - The Adjust transactions status page is open.
+    triggers:
+      - '(?i)^\s*retry (a |the )?failed project adjustment\b'
+      - '(?i)^\s*adjust (a |the )?failed project transaction\b'
+    required_fields: []
+    steps:
+      - action: Select the failed adjustment.
+        expected: The failed adjustment should be selected.
+        fixed: true
+      - action: Select Adjust transaction.
+        expected: The adjustment process should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Post.
+        expected: The Post selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/project-operations/project-accounting/project-adjustments
+        title: Project adjustments
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the reason column shows the error text and does not name the row-selection control.
+      - Learn says Adjust transaction runs the adjustment again and the form does not keep the previous change.
+      - Post is the last step of the adjustment process on this page, and the status section does not repeat that label.
+      - Learn says a failed adjustment can be deleted to leave the list and does not print the delete control.
+      - Learn says a failed posting shows an Infolog with a view errors link to this page.
+      - Learn names Max batch tasks for adjustment tasks on the General tab and does not give the clicks that set it.
+
+  - id: OOB-PMA-ADJUST-DATE-004
+    title: Set the project date from the adjustment date
+    entity: project
+    app: Finance and Operations
+    preconditions:
+      - The Adjust transactions form is open.
+      - The Enable editing of project date for project adjustments feature is enabled.
+    triggers:
+      - '(?i)^\s*set (the )?project date from (the )?adjustment date\b'
+      - '(?i)^\s*default (the )?project date from (the )?adjustment date\b'
+    required_fields: []
+    steps:
+      - action: Select Set project date from adjustment date.
+        expected: The project date should default from the adjustment date.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/project-operations/project-accounting/project-adjustments
+        title: Project adjustments
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn calls Set project date from adjustment date a default values toggle on the Adjust transactions form.
+      - Learn says the Project date on the bottom grid of the Adjustments form can be edited and was previously read only, and it does not name the other grid columns.
+      - Learn does not give the Feature management clicks that enable the toggle.
+
+  - id: OOB-PMA-QUOTE-CONFIRM-005
+    title: Send a project quotation for confirmation
+    entity: project quotation
+    app: Finance and Operations
+    preconditions:
+      - The Project quotation page is open.
+    triggers:
+      - '(?i)^\s*send (a |the )?project quotation for confirmation\b'
+      - '(?i)^\s*confirm (a |the )?project quotation\b'
+    required_fields: []
+    steps:
+      - action: Select the project quotation.
+        expected: The project quotation should be selected.
+        fixed: true
+      - action: On the Follow up tab, in the Generate group, select Confirm.
+        expected: The Confirm quotation page should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Confirm quotation page, select OK.
+        expected: The Send quotation page should be displayed.
+        fixed: true
+      - action: On the Send quotation page, select Options.
+        expected: The Print destination settings page should be displayed.
+        fixed: true
+      - action: On the Print destination settings page, select OK.
+        expected: The OK selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/project-operations/prod-pma/confirm-update-send-project-quotation
+        title: Confirm, update, and send a project quotation
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to set the required parameters on the Confirm quotation page and does not list them.
+      - Learn gives an example of turning on Print confirmation under Print options before OK.
+      - This procedure uses the singular Project quotation page name.
+      - Learn does not describe the screen after OK on Print destination settings.
+
+  - id: OOB-PMA-QUOTE-EDIT-006
+    title: Update a project quotation
+    entity: project quotation
+    app: Finance and Operations
+    preconditions:
+      - The Project quotations page is open.
+      - The quotation status is Created.
+    triggers:
+      - '(?i)^\s*update (a |the )?project quotation\b'
+      - '(?i)^\s*edit (a |the )?project quotation\b'
+      - '(?i)^\s*modify (a |the )?project quotation\b'
+    required_fields: []
+    steps:
+      - action: Select the project quotation.
+        expected: The project quotation should be selected.
+        fixed: true
+      - action: On the Action Pane, select Edit.
+        expected: The quotation should be ready for editing.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The Save selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/project-operations/prod-pma/confirm-update-send-project-quotation
+        title: Confirm, update, and send a project quotation
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the quotation status must be Created before it can be modified.
+      - Learn says to update the necessary field information and does not name those fields.
+      - Learn uses the plural Project quotations page name in this procedure.
+
+  - id: OOB-PMA-QUOTE-SEND-007
+    title: Send a project quotation to a customer
+    entity: project quotation
+    app: Finance and Operations
+    preconditions:
+      - The Project quotations page is open.
+    triggers:
+      - '(?i)^\s*send (a |the )?project quotation to (a |the )?customer\b'
+      - '(?i)^\s*mark (a |the )?project quotation as sent\b'
+    required_fields: []
+    steps:
+      - action: Select the project quotation.
+        expected: The project quotation should be selected.
+        fixed: true
+      - action: On the Quote tab, in the Process group, select Send quotation.
+        expected: The quotation status should show Sent.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/project-operations/prod-pma/confirm-update-send-project-quotation
+        title: Confirm, update, and send a project quotation
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the quotation status updates to Sent and that the quotation cannot be modified after that.
+      - Learn does not name the grid control used to select the quotation.
+
+  - id: OOB-PMA-QUOTE-TRANSFER-008
+    title: Transfer a project quotation to a project
+    entity: project
+    app: Finance and Operations
+    preconditions:
+      - The Project quotations page is open.
+      - The project quotation status is Confirmed.
+    triggers:
+      - '(?i)^\s*transfer (a |the )?project quotation to (a |the )?(new or existing )?project\b'
+      - '(?i)^\s*transfer (a |the )?quotation to (a |the )?(new or existing )?project\b'
+    required_fields: []
+    steps:
+      - action: Select the project quotation.
+        expected: The project quotation should be selected.
+        fixed: true
+      - action: On the Follow up tab, in the Modify group, select Transfer to project.
+        expected: The Transfer quotation to project wizard should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/project-operations/prod-pma/transfer-quote-new-existing-project
+        title: Transfer a quotation to a project
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to follow the Transfer quotation to project wizard and does not print the wizard pages or buttons.
+      - Learn says some or all quotation lines can go to a new or existing project and does not name those choices.
+      - Learn says the quotation status must be Confirmed.
+
+  - id: OOB-PMA-GRANT-NEW-009
+    title: Create a project grant
+    entity: project
+    app: Finance and Operations
+    preconditions:
+      - The Grants page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?project grant\b'
+      - '(?i)^\s*add (a |the )?project grant\b'
+    required_fields: []
+    steps:
+      - action: Select New > Grant.
+        expected: The grant details page should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/project-operations/prod-pma/project-grants
+        title: Project grants
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Grant ID, Grant name, and Description on the General FastTab and says most other fields are optional.
+      - Learn names FastTabs General, Contact information, Dates and deadlines, Associated projects and project contracts, Setup, and Drawdown details.
+      - Associated projects and project contracts can be edited only when Grant status is Active or Awarded.
+      - Learn names Add funding source, Add project contract, Add project, and Add for contact information, and it does not give the later clicks.
+      - Learn names the Subgrantor option and does not give its click sequence.
+
+  - id: OOB-PMA-GRANT-COPY-010
+    title: Copy a project grant
+    entity: project
+    app: Finance and Operations
+    preconditions:
+      - The Grants page is open.
+    triggers:
+      - '(?i)^\s*copy (a |the )?project grant\b'
+      - '(?i)^\s*create (a |the )?project grant from (a |an )?copy\b'
+    required_fields: []
+    steps:
+      - action: Select New > Copy from grant.
+        expected: The copy from grant page should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The grant details page should show the copied grant.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered changes should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/project-operations/prod-pma/project-grants
+        title: Project grants
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to enter an alphanumeric identifier and a name and does not print those field labels on the copy page.
+      - Learn says to review the copied grant and make required changes, and it does not say to select Save.
+      - Learn does not name the copy dialog.
+
+  - id: OOB-PMA-GRANT-EDIT-011
+    title: Edit a project grant
+    entity: project
+    app: Finance and Operations
+    preconditions:
+      - The Grants page is open.
+    triggers:
+      - '(?i)^\s*edit (a |the )?project grant\b'
+      - '(?i)^\s*modify (a |the )?project grant\b'
+      - '(?i)^\s*update (a |the )?project grant\b'
+    required_fields: []
+    steps:
+      - action: Select the grant.
+        expected: The grant should be selected.
+        fixed: true
+      - action: On the Action Pane, on the Grant tab, in the Maintain group, select Edit.
+        expected: The grant details should be ready for editing.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/project-operations/prod-pma/project-grants
+        title: Project grants
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to review the grant details and make required changes, and it does not say to select Save.
+      - Learn does not name the fields that can be changed.
+
+  - id: OOB-PMA-PROJECT-ADDIN-012
+    title: Configure the Microsoft Project client add-in
+    entity: project
+    app: Finance and Operations
+    preconditions:
+      - The Project management workspace is open.
+    triggers:
+      - '(?i)^\s*configure (the )?microsoft project client add-in\b'
+      - '(?i)^\s*install (the )?microsoft project client add-in\b'
+    required_fields: []
+    steps:
+      - action: Select Configure project client add-in from the Links Setup section.
+        expected: The add-in prompt should be displayed.
+        fixed: true
+      - action: Select Open.
+        expected: The run prompt should be displayed.
+        fixed: true
+      - action: Select Run.
+        expected: The Run selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/project-operations/prod-pma/project-integration
+        title: Microsoft Project client integration
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to click Configure project client add-in from the Links Setup section of the Project management workspace, then Open, then Run.
+      - Learn does not say whether Open and Run are Finance and Operations buttons or download prompts.
+      - Learn says this integration support ends by January 2025.
+      - Learn says the July update, version 10.0.4, requires KB 4054797 and KB 4055884.
+
+  - id: OOB-PMA-WBS-OPEN-013
+    title: Open a draft work breakdown structure in Microsoft Project
+    entity: project
+    app: Finance and Operations
+    preconditions:
+      - The project page is open.
+      - The work breakdown structure is in draft status.
+    triggers:
+      - '(?i)^\s*open (a |the )?draft work breakdown structure in microsoft project\b'
+      - '(?i)^\s*check out and check in (a |the )?draft work breakdown structure\b'
+    required_fields: []
+    steps:
+      - action: On the Plan tab, select Open in Microsoft Project.
+        expected: The work breakdown structure should open in Microsoft Project Client.
+        fixed: true
+      - action: On the Microsoft Dynamics 365 tab, select Check out.
+        expected: The work breakdown structure should be checked out.
+        fixed: true
+      - action: On the Microsoft Dynamics 365 tab, select Check in.
+        expected: The Check in selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/project-operations/prod-pma/project-integration
+        title: Microsoft Project client integration
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Edits between Check out and Check in are made in Microsoft Project Client, and Learn does not name those controls.
+      - Learn lists the values that sync on check-in as Task name, Start date, Finish date, Predecessors, Resource names, Category, Resource category, Work hours, Notes, and Priority.
+      - Learn says other columns added in Microsoft Project Client are not saved.
+      - Learn also says to select Open on the Microsoft Dynamics 365 tab and then select the Legal entity and Project, which is the same opening sequence as creating a work breakdown structure in Microsoft Project Client.
+      - If no project team exists, Learn says to select the Resources button on the Microsoft Dynamics 365 tab and does not describe that form.
+      - For Internet Explorer, Learn says to select Save, or Save and open, and not to rename the file.
+      - Learn says this integration support ends by January 2025.
+
+  - id: OOB-PMA-WBS-CREATE-014
+    title: Create a work breakdown structure in Microsoft Project
+    entity: project
+    app: Finance and Operations
+    preconditions:
+      - Microsoft Project Client is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?work breakdown structure in microsoft project\b'
+      - '(?i)^\s*check out (a |the )?project work breakdown structure in microsoft project\b'
+    required_fields: []
+    steps:
+      - action: On the Microsoft Dynamics 365 tab, select Open.
+        expected: The Legal entity and Project selection should be displayed.
+        fixed: true
+      - action: Select the Legal entity.
+        expected: The selected legal entity should be shown.
+        fixed: true
+      - action: Select the Project.
+        expected: The selected project should be shown.
+        fixed: true
+      - action: On the Microsoft Dynamics 365 tab, select Check out.
+        expected: The work breakdown structure should be checked out.
+        fixed: true
+      - action: On the Microsoft Dynamics 365 tab, select Check in.
+        expected: The Check in selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/project-operations/prod-pma/project-integration
+        title: Microsoft Project client integration
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not name the Microsoft Project Client controls used to build the schedule between Check out and Check in.
+      - Learn says this integration support ends by January 2025.
+
+  - id: OOB-PMA-WBS-REPLACE-015
+    title: Replace a project work breakdown structure from Microsoft Project
+    entity: project
+    app: Finance and Operations
+    preconditions:
+      - Microsoft Project Client is open.
+      - The schedule has been created in Microsoft Project Client.
+    triggers:
+      - '(?i)^\s*replace (an |the )?existing project work breakdown structure\b'
+      - '(?i)^\s*replace (a |the )?work breakdown structure from microsoft project\b'
+    required_fields: []
+    steps:
+      - action: On the Microsoft Dynamics 365 tab, select Save changes > Replace existing project.
+        expected: The legal entity and project selection should be displayed.
+        fixed: true
+      - action: Select the Legal entity.
+        expected: The selected legal entity should be shown.
+        fixed: true
+      - action: Select the Project.
+        expected: The selected project should be shown.
+        fixed: true
+      - action: Select OK.
+        expected: The OK selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/project-operations/prod-pma/project-integration
+        title: Microsoft Project client integration
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to create the schedule in Microsoft Project Client before Replace existing project and does not name those controls.
+      - Learn says this integration support ends by January 2025.
+
+  - id: OOB-PMA-PROJECT-NEW-016
+    title: Create a project from Microsoft Project
+    entity: project
+    app: Finance and Operations
+    preconditions:
+      - Microsoft Project Client is open.
+      - The schedule has been created in Microsoft Project Client.
+    triggers:
+      - '(?i)^\s*create (a |the )?project from microsoft project\b'
+      - '(?i)^\s*save (a |the )?microsoft project schedule to (a |the )?new project\b'
+    required_fields: []
+    steps:
+      - action: On the Microsoft Dynamics 365 tab, select Save changes > Save to new Project.
+        expected: The new project page should be displayed.
+        fixed: true
+      - action: Select the Legal entity.
+        expected: The selected legal entity should be shown.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Project type.
+        expected: The selected project type should be shown.
+        fixed: true
+      - action: Select the Project group.
+        expected: The selected project group should be shown.
+        fixed: true
+      - action: Select the Project contract ID.
+        expected: The selected project contract should be shown.
+        fixed: true
+      - action: Select the Calendar.
+        expected: The selected calendar should be shown.
+        fixed: true
+      - action: Select OK.
+        expected: The OK selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/project-operations/prod-pma/project-integration
+        title: Microsoft Project client integration
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Project ID, if necessary, and Project name as the values to enter.
+      - Learn says a new project contract can be created by selecting New and does not describe that form.
+      - Learn says the project ID format does not support an underscore, a period, a space, a slash, or a comma.
+      - Learn says to create the schedule in Microsoft Project Client first and does not name those controls.
+      - Learn says this integration support ends by January 2025.
+
+  - id: OOB-PMA-STAGE-RENAME-017
+    title: Rename a project stage
+    entity: project
+    app: Finance and Operations
+    preconditions:
+      - The Project management and accounting parameters page is open.
+    triggers:
+      - '(?i)^\s*rename (a |the )?project stage\b'
+      - '(?i)^\s*modify (a |the )?project stage name\b'
+      - '(?i)^\s*change (a |the )?project stage name\b'
+    required_fields: []
+    steps:
+      - action: Select the Project stage tab.
+        expected: The Project stage tab should be displayed.
+        fixed: true
+      - action: In the Language field, select the language.
+        expected: The selected language should be shown.
+        fixed: true
+      - action: Select the project stage.
+        expected: The project stage should be selected.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered project stage name should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/project-operations/prod-pma/tasks/rename-project
+        title: Rename or modify a project stage
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to enter the new name in the Project stage field.
+      - Learn says to select a predefined or user-defined stage in the list and does not name that list.
+      - Learn says Finance provides five predefined project stages and three user-defined stages and does not name them on this page.
+      - Learn says this task uses the USSI data set and does not print sample stage names.
+
+  - id: OOB-PMA-WBS-ROLE-018
+    title: Assign a role on a work breakdown structure template
+    entity: project
+    app: Finance and Operations
+    preconditions:
+      - The Work breakdown structure templates page is open.
+      - A WBS template is selected.
+    triggers:
+      - '(?i)^\s*assign (a |the )?role on (a |the )?work breakdown structure template\b'
+      - '(?i)^\s*assign (a |the )?role to (a |the )?wbs template\b'
+      - '(?i)^\s*set (a |the )?role on (a |the )?wbs template\b'
+    required_fields: []
+    steps:
+      - action: Select Details for a selected WBS template.
+        expected: The WBS template details should be displayed.
+        fixed: true
+      - action: Select a task in the list.
+        expected: The task should be selected.
+        fixed: true
+      - action: In the Role field, select a role.
+        expected: The selected role should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/project-operations/prod-pma/set-up-roles-wbs-template
+        title: Set up roles on Work breakdown structure templates
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not name a control that saves the template after the role is selected.
+
+  - id: OOB-PMA-WBS-ACTIVITY-019
+    title: Add activities on a project work breakdown structure
+    entity: project
+    app: Finance and Operations
+    preconditions:
+      - The All projects page is open.
+    triggers:
+      - '(?i)^\s*add activit(y|ies) on (a |the )?project work breakdown structure\b'
+      - '(?i)^\s*create (a |the )?work breakdown structure activit(y|ies)\b'
+    required_fields: []
+    steps:
+      - action: Select the project.
+        expected: The project should be selected.
+        fixed: true
+      - action: Select Plan > Activities > Work breakdown structure.
+        expected: The Work breakdown structure page should be displayed.
+        fixed: true
+      - action: Select New.
+        expected: A new activity line should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/project-operations/prod-pma/set-up-roles-wbs-template
+        title: Set up roles on Work breakdown structure templates
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to add level-one activities and to set dates and effort hours, and the illustration is not printed as field labels.
+      - Learn's sample activity names and the sample project name are not control labels.
+      - Learn does not say whether New is selected once per line.
+
+  - id: OOB-PMA-WBS-PUBLISH-020
+    title: Publish a work breakdown structure task and assign a resource
+    entity: project
+    app: Finance and Operations
+    preconditions:
+      - The Work breakdown structure page is open.
+      - A task line is selected.
+    triggers:
+      - '(?i)^\s*publish (a |the )?work breakdown structure task\b'
+      - '(?i)^\s*assign (a |the )?resource on (a |the )?published work breakdown structure task\b'
+    required_fields: []
+    steps:
+      - action: In the Role field, select a role.
+        expected: The selected role should be shown.
+        fixed: true
+      - action: Select Publish.
+        expected: The Publish selection should be accepted.
+        fixed: true
+      - action: In the Resource field, select a resource.
+        expected: The resource should be selected.
+        fixed: true
+      - action: Select Accept.
+        expected: The resource assignment should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/project-operations/prod-pma/set-up-roles-wbs-template
+        title: Set up roles on Work breakdown structure templates
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn's example uses a named worker and named roles, and those names are not control labels.
+      - Learn defines Accept as confirm changes to the resource assigned to a task.
+      - Learn also names Cancel and Assign automatically on the Launch resource assignment page.
+
+  - id: OOB-PMA-WBS-TEAM-021
+    title: Auto generate a team on a work breakdown structure
+    entity: project
+    app: Finance and Operations
+    preconditions:
+      - The Work breakdown structure page is open.
+      - Roles and effort hours are set and the structure has been published.
+    triggers:
+      - '(?i)^\s*auto[- ]generate (a |the )?(project )?team on (a |the )?work breakdown structure\b'
+      - '(?i)^\s*auto[- ]generate (the )?project team from (the )?work breakdown structure\b'
+    required_fields: []
+    steps:
+      - action: Select Auto generate team.
+        expected: A message box should be displayed.
+        fixed: true
+      - action: Select Yes.
+        expected: The Yes selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/project-operations/prod-pma/set-up-roles-wbs-template
+        title: Set up roles on Work breakdown structure templates
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Auto generate team after roles and effort hours are set and the structure is released.
+      - Learn's example then reads a generated resource name, and that sample name is not a control label.
+      - Learn does not print the message box text.
+
+  - id: OOB-PMA-WBS-SOFT-022
+    title: Soft assign a work breakdown structure resource at full capacity
+    entity: project
+    app: Finance and Operations
+    preconditions:
+      - The Work breakdown structure page is open.
+    triggers:
+      - '(?i)^\s*soft assign (a |the )?work breakdown structure resource\b'
+      - '(?i)^\s*soft-assign (a |the )?resource at full capacity\b'
+    required_fields: []
+    steps:
+      - action: In the Resource field, open the lookup.
+        expected: The resource lookup should be displayed.
+        fixed: true
+      - action: Select Launch resource assignments.
+        expected: The Launch resource assignment page should be displayed.
+        fixed: true
+      - action: Select a worker for the task.
+        expected: The worker should be selected.
+        fixed: true
+      - action: Select Soft assign > Full capacity.
+        expected: The soft assignment should be accepted.
+        fixed: true
+      - action: On the Work breakdown structure page, select Save.
+        expected: The Save selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/project-operations/prod-pma/set-up-roles-wbs-template
+        title: Set up roles on Work breakdown structure templates
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to open the lookup and does not print a button label for it.
+      - Learn says the Launch resource assignment page is used to hard-book or soft-book and does not name the worker list.
+      - Learn says no warning appears that the specified resource count is now 2, because the number of resources remains 1.
+      - Learn says to validate the resource assignment on the work breakdown structure before Save and does not name a Validate control.
+
+  - id: OOB-PMA-RESOURCE-SETUP-023
+    title: Set up a worker as a project resource
+    entity: project
+    app: Finance and Operations
+    preconditions:
+      - The Workers page is open.
+    triggers:
+      - '(?i)^\s*set up (a |the )?worker as (a |the )?project resource\b'
+      - '(?i)^\s*add (a |the )?worker as (a |the )?project resource\b'
+    required_fields: []
+    steps:
+      - action: Select the worker.
+        expected: The worker should be selected.
+        fixed: true
+      - action: Open the worker record.
+        expected: The worker record should be displayed.
+        fixed: true
+      - action: On the Action Pane, select Project > Setup > Project setup.
+        expected: The project setup page should be displayed.
+        fixed: true
+      - action: Select a calendar.
+        expected: The selected calendar should be shown.
+        fixed: true
+      - action: Close the page.
+        expected: The page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/project-operations/prod-pma/set-up-project-resources
+        title: Set up project resources
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the calendar field label or the control that closes the page.
+      - Learn says to set up a calendar on the Calendars page and does not give those clicks.
+      - Learn lists resource-request tasks and does not give a click sequence for them.
+
+  - id: OOB-PMA-RESOURCE-ASSIGN-024
+    title: Pre-assign a project to a resource
+    entity: project
+    app: Finance and Operations
+    preconditions:
+      - The Assign projects page is open.
+    triggers:
+      - '(?i)^\s*pre-assign (a |the )?project to (a |the )?resource\b'
+      - '(?i)^\s*preassign (a |the )?project to (a |the )?(project )?resource\b'
+    required_fields: []
+    steps:
+      - action: On the Projects tab, in the Remaining projects list, select the project.
+        expected: The project should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/project-operations/prod-pma/set-up-project-resources
+        title: Set up project resources
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not name a control that confirms the pre-assignment or the control that opens the Assign projects page.
+
+  - id: OOB-PMA-RESOURCE-LEND-025
+    title: Set up an intercompany project resource
+    entity: project
+    app: Finance and Operations
+    preconditions:
+      - The lending company is selected.
+      - The worker is already set up as a project resource.
+      - The Intercompany accounting page is open.
+    triggers:
+      - '(?i)^\s*set up (an |the )?intercompany project resource\b'
+      - '(?i)^\s*lend (a |the )?project resource to (another |a )?company\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new intercompany accounting record should be ready for entry.
+        fixed: true
+      - action: In the Legal entity ID field, select the legal entity.
+        expected: The selected legal entity should be shown.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save selection should be accepted.
+        fixed: true
+      - action: On Transfer price, select New.
+        expected: A new transfer price record should be ready for entry.
+        fixed: true
+      - action: In the Borrowing legal entity field, select the borrowing legal entity.
+        expected: The selected borrowing legal entity should be shown.
+        fixed: true
+      - action: In the Resource field, select a resource or leave the field blank.
+        expected: The Resource field should show the chosen value.
+        fixed: true
+      - action: On the Intercompany tab of Project management and accounting parameters, set the Enable intercompany resource scheduling and timesheets option to Yes.
+        expected: The option should show Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/project-operations/prod-pma/set-up-project-resources
+        title: Set up project resources
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select the lending company in Legal entity ID and to fill in the remaining fields, and it does not name those fields.
+      - Learn says to leave Resource blank to lend every resource, or select one resource to lend only that resource.
+      - Learn does not print the control that opens Transfer price or Project management and accounting parameters.
+      - Learn does not say to select Save on Transfer price or on the parameters page.
+
+  - id: OOB-PMA-RESOURCE-FIND-026
+    title: Find a lending resource in the borrowing company
+    entity: project
+    app: Finance and Operations
+    preconditions:
+      - The Resources list page is open in the borrowing company.
+    triggers:
+      - '(?i)^\s*find (the )?lending resource in (the )?borrowing company\b'
+      - '(?i)^\s*verify (an |the )?intercompany resource in (the )?borrowing company\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The resource name should appear in the resource list.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/project-operations/prod-pma/set-up-project-resources
+        title: Set up project resources
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to use the search filter on the Resources list page and does not print the filter label.
+      - The value is the resource name created in the lending company.
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/project-operations/prod-pma/project-group-categories-line-properties
+    reason: The page explains how project groups, categories, and line properties determine ledger postings and does not give a click-by-click user sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/project-operations/project-accounting/financial-tags-for-project-financial-transactions
+    reason: The page describes where financial tags can be entered and which feature to enable, and it does not give a click-by-click user sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/project-operations/prod-pma/project-quotations
+    reason: The page introduces project quotations and what they can contain, and it does not give a click-by-click user sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/project-operations/prod-pma/project-contracts
+    reason: The page explains funding sources, funding rules, and billing rule examples and does not give a click-by-click user sequence.

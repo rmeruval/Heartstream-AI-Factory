@@ -1,0 +1,1368 @@
+area: dualwrite-lifecycle-sync
+recipes:
+  - id: OOB-DW-ALM-CORE-001
+    title: Install the Dual Write Core solution
+    entity: solution
+    app: Dual-write (Dataverse)
+    preconditions:
+      - Power Apps is open.
+    triggers:
+      - '(?i)^\s*install (the )?dual write core solution\b'
+      - '(?i)^\s*import (the )?dual write core solution from marketplace\b'
+    required_fields: []
+    steps:
+      - action: In Power Apps, select Solutions in the left pane.
+        expected: The Solutions list should be displayed.
+        fixed: true
+      - action: Select Open Marketplace.
+        expected: Marketplace should be displayed.
+        fixed: true
+      - action: Search for the solution named Dual Write Core.
+        expected: The Dual Write Core solution should be listed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/app-lifecycle-management
+        title: Application lifecycle management
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to follow the prompts to import the solution and does not print those prompt labels.
+      - Learn says a managed solution cannot be modified and can be uninstalled after import, and that an unmanaged solution overwrites existing customizations. It does not give those uninstall clicks.
+
+  - id: OOB-DW-ALM-MAPSOL-001
+    title: Install the dual-write table maps solution
+    entity: solution
+    app: Dual-write (Dataverse)
+    preconditions:
+      - Power Apps is open.
+    triggers:
+      - '(?i)^\s*install (the )?dataverse add-in for finance and operations\b'
+      - '(?i)^\s*import (the )?dual-write table maps solution\b'
+    required_fields: []
+    steps:
+      - action: In Power Apps, select Solutions in the left pane.
+        expected: The Solutions list should be displayed.
+        fixed: true
+      - action: Select Open Marketplace.
+        expected: Marketplace should be displayed.
+        fixed: true
+      - action: Search for the solution named Dataverse Add-in for finance and operations package.
+        expected: The Dataverse Add-in for finance and operations package should be listed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/app-lifecycle-management
+        title: Application lifecycle management
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to follow the prompts to import the solution and does not print those prompt labels.
+      - The finance and operations click that applies the solution is OOB-DW-ALM-APPLY-001.
+      - Learn also prints the plural label Apply Solutions in the new-environments section.
+
+  - id: OOB-DW-ALM-APPLY-001
+    title: Apply a dual-write solution
+    entity: solution
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Dual-write page is open in the finance and operations app.
+    triggers:
+      - '(?i)^\s*apply (the )?dual-write solution on (the )?dual-write page\b'
+      - '(?i)^\s*apply solution for (the )?dual-write table maps\b'
+    required_fields: []
+    steps:
+      - action: On the Dual-write page, select Apply Solution.
+        expected: The default table maps should be shown as published.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/app-lifecycle-management
+        title: Application lifecycle management
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says that after you apply the solution, the default table maps are published. That sentence is the page result Learn states.
+      - The Marketplace import that precedes this click is OOB-DW-ALM-MAPSOL-001.
+      - Learn also prints Apply Solutions. This recipe uses the install-section label Apply Solution.
+
+  - id: OOB-DW-ALM-NEWSOL-001
+    title: Create a dual-write solution and add table maps
+    entity: solution
+    app: Dual-write (Dataverse)
+    preconditions:
+      - Power Apps is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?dual-write solution\b'
+      - '(?i)^\s*add (a |the )?dual write table map to (a |the )?solution\b'
+    required_fields: []
+    steps:
+      - action: In Power Apps, select Solutions in the left pane.
+        expected: The Solutions list should be displayed.
+        fixed: true
+      - action: Select New solution.
+        expected: The new solution form should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be shown.
+        fixed: false
+        fields_from: story
+      - action: Select the publisher for the dual-write solution.
+        expected: The publisher should be selected.
+        fixed: true
+      - action: Select Create for the dual-write solution.
+        expected: The new solution should appear on the Solutions list page.
+        fixed: true
+      - action: Select the dual-write solution.
+        expected: The solution should be open.
+        fixed: true
+      - action: Select Add existing for the dual-write solution.
+        expected: The Add existing menu should be displayed.
+        fixed: true
+      - action: Select Other for the dual-write solution.
+        expected: The Other menu should be displayed.
+        fixed: true
+      - action: Select Dual Write table map.
+        expected: The list of table maps should be displayed.
+        fixed: true
+      - action: Select the customized table maps.
+        expected: The customized table maps should be selected.
+        fixed: true
+      - action: Add the selected dual-write table maps to the solution.
+        expected: The solution should contain the selected table maps.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/app-lifecycle-management
+        title: Application lifecycle management
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn's example solution name is MyCustomTableMaps. That name is an example and is not a step value.
+      - Learn does not print the solution-name field label.
+      - Learn says to select the same publisher that was selected when the table map was saved.
+      - Learn says to point to Other. The point gesture is not a separate printed label, so the step selects Other.
+      - Learn says to add the selected maps to the solution and does not print that add control label.
+      - Adding a table map with Add Table is OOB-DW-MAP-ADDTABLE-001. This page prints Add Table, and that recipe prints Add table map.
+      - Learn says to specify the publisher and the version number when the table map is saved. Those prompts are on the customize-mapping recipes.
+
+  - id: OOB-DW-ALM-EXPORT-001
+    title: Export a dual-write solution
+    entity: solution
+    app: Dual-write (Dataverse)
+    preconditions:
+      - The Solutions list is open in Power Apps.
+    triggers:
+      - '(?i)^\s*export (a |the )?dual-write solution\b'
+      - '(?i)^\s*publish (a |the )?dual-write solution changes\b'
+    required_fields: []
+    steps:
+      - action: Select the dual-write solution to export.
+        expected: The solution should be selected.
+        fixed: true
+      - action: Select Export for the dual-write solution.
+        expected: The export options should be displayed.
+        fixed: true
+      - action: Enter the version number using Test Data.
+        expected: The version number should be accepted.
+        fixed: true
+      - action: Select managed or unmanaged.
+        expected: The selected solution type should be shown.
+        fixed: true
+      - action: Select Export to finish the solution export.
+        expected: The export should continue.
+        fixed: true
+      - action: Select Publish all changes.
+        expected: The publish action should be accepted.
+        fixed: true
+      - action: Select Check for issues.
+        expected: The check result should be displayed.
+        fixed: true
+      - action: Select Next to publish all your changes.
+        expected: The solution should be exported to a zip file.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/app-lifecycle-management
+        title: Application lifecycle management
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to update the version number, select managed or unmanaged, and export as a managed solution. The managed choice is the path Learn states for this procedure. The step keeps both printed choices.
+      - Learn places Publish all changes, Check for issues, and Next before the export finishes, after the first Export selection.
+      - Learn says to run the solution checker and make sure there are no problems before export. It does not print a separate solution-checker label beyond Check for issues.
+      - Publishing the package to Marketplace is described on another article and is not a click on this page.
+
+  - id: OOB-DW-ALM-IMPORT-001
+    title: Import a dual-write solution package
+    entity: solution
+    app: Dual-write (Dataverse)
+    preconditions:
+      - The Solutions list is open in Power Apps.
+    triggers:
+      - '(?i)^\s*import (a |the )?dual-write solution package\b'
+    required_fields: []
+    steps:
+      - action: Select Import to import the package.
+        expected: The import should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/app-lifecycle-management
+        title: Application lifecycle management
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not describe the screen after Import.
+      - Applying the imported solution on the Dual-write page is OOB-DW-ALM-APPLY-001.
+      - Learn says to verify that the customized table maps appear on the dual-write table maps list and that previous customizations are preserved. It does not print a Verify control.
+
+  - id: OOB-DW-ALM-VERSION-001
+    title: Choose a dual-write table map version
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The dual-write table map list is open.
+    triggers:
+      - '(?i)^\s*choose (a |the )?dual-write table map version\b'
+      - '(?i)^\s*use (the )?table map version for dual-write\b'
+    required_fields: []
+    steps:
+      - action: Select Table Map version.
+        expected: The table map version choice should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/app-lifecycle-management
+        title: Application lifecycle management
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to use the Table Map version button to select which table map to use when a solution contains different implementations. It does not print the control that chooses the map after the button.
+      - Learn's example map name is contacts - CDS Contacts V2. That name is an example.
+
+  - id: OOB-DW-ALM-UPGRADE-001
+    title: Upgrade dual-write table maps
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Dual-write page is open and the upgrade notification is displayed.
+    triggers:
+      - '(?i)^\s*upgrade (the )?dual-write table maps\b'
+      - '(?i)^\s*upgrade table maps for solution awareness\b'
+    required_fields: []
+    steps:
+      - action: Select Upgrade table maps.
+        expected: A notification should be displayed when the upgrade is completed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/app-lifecycle-management
+        title: Application lifecycle management
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says a notification prompts you to upgrade, and to select Upgrade table maps at the top of the page.
+      - Learn says the upgrade takes a few minutes. No wait step is written.
+      - Importing the dual-write core solution before this click is OOB-DW-ALM-CORE-001.
+
+  - id: OOB-DW-RESET-WIZARD-001
+    title: Reset the dual-write link
+    entity: connection
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Dual-write page is open.
+      - All dual-write maps are stopped.
+    triggers:
+      - '(?i)^\s*reset (the )?dual-write link\b'
+      - '(?i)^\s*reset (the )?dual-write connections\b'
+    required_fields: []
+    steps:
+      - action: Select Reset link.
+        expected: The Reset link to Dataverse wizard should open on the Choose environment page.
+        fixed: true
+      - action: Select the Acknowledge Reset checkbox.
+        expected: The Acknowledge Reset checkbox should be selected.
+        fixed: true
+      - action: On the Choose environment page, select Next.
+        expected: The Select legal entities page should be displayed.
+        fixed: true
+      - action: Select the legal entities to reset.
+        expected: The selected legal entities should be shown.
+        fixed: true
+      - action: On the Select legal entities page, select Next.
+        expected: The Health check page should be displayed.
+        fixed: true
+      - action: On the Health check page, select Next.
+        expected: The Summary page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/reset
+        title: Reset dual-write connections
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to stop all dual-write maps before a reset. Those Stop clicks are OOB-DW-MAP-STOP-001.
+      - Learn says None is selected by default on the legal entities page. That default is not a step value.
+      - Learn says that if running maps were not stopped, a Force Reset checkbox appears on the Choose environment page and must be selected. Later on the same page Learn calls Force Reset a button. The control type is not settled, so it is not a step.
+      - Learn names Power Platform Link Dataverse Environment as the default recommended option and Current Dataverse Environment as the other option. Scenario 2 says Next replaces the current Dataverse database with the Power Platform link database, and that keeping the current database means selecting Cancel and opening a support case. The introduction says to select Current Dataverse Environment when that link should be recreated. Those statements conflict, so neither option is a step.
+      - Learn says a reset clears dual-write configuration and restores the connection from the Power Platform integration setup. This recipe stops on the Summary page and does not state that data was cleared.
+      - Learn says that after a reset you must bring the maps back with Apply Solution. That click is OOB-DW-ALM-APPLY-001.
+      - Scenario 4, a cloud-hosted environment, uses the same Acknowledge Reset path. Learn says there is no Power Platform integration setup in that scenario.
+
+  - id: OOB-DW-RESET-PPID-001
+    title: Set the Power Platform Environment ID before reset
+    entity: connection
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Power Platform integration page is open.
+      - The Power Platform integration setup has no Dataverse organization ID.
+    triggers:
+      - '(?i)^\s*set (the )?power platform environment id for dual-write\b'
+      - '(?i)^\s*choose (the )?current dataverse environment id\b'
+    required_fields: []
+    steps:
+      - action: In the Power Platform Environment ID field, select Current Dataverse Environment.
+        expected: Current Dataverse Environment should be selected.
+        fixed: true
+      - action: Select Save for the Power Platform Environment ID.
+        expected: The change should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/reset
+        title: Reset dual-write connections
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to do this when Reset link reports that a Power Platform link to Dataverse must be set up, and then to reinitiate the reset. The reset clicks are OOB-DW-RESET-WIZARD-001.
+      - Learn does not name the navigation that opens Power Platform integration on this page.
+
+  - id: OOB-DW-NUMSEQ-CLEAR-001
+    title: Clear Call validate Field method for a data entity
+    entity: data entity
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Data entities page is open.
+    triggers:
+      - '(?i)^\s*disable (the )?autonumber field validation\b'
+      - '(?i)^\s*turn off field validation for dual-write initial synchronization\b'
+    required_fields: []
+    steps:
+      - action: Select a data entity to update.
+        expected: The data entity should be selected.
+        fixed: true
+      - action: Clear the Call validate Field method checkbox.
+        expected: The Call validate Field method checkbox should be cleared.
+        fixed: true
+      - action: Select Save on the data entity.
+        expected: The data entity should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-numseq
+        title: Configure number sequences and autonumber columns when using dual-write
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to clear Call validate Field method for the autonumber field. It does not print a separate autonumber field control.
+      - Learn describes Manual, Smallest, Largest, Next, To a higher number, To a lower number, and Continuous on the number sequence, and says those settings are on the Accounts receivable parameters and Number sequences pages. This page does not give those clicks.
+      - Learn says to set Continuous to Yes when the finance and operations counter should not increase during initial synchronization. It does not give that click on this page.
+
+  - id: OOB-DW-FORM-LIBRARY-001
+    title: Add the seamless sync form library
+    entity: form
+    app: Dual-write (Dataverse)
+    preconditions:
+      - The custom Order, Quote, Order Product, or Quote Product form is open in the Power Apps Maker portal.
+    triggers:
+      - '(?i)^\s*add (the )?seamless sync form library\b'
+      - '(?i)^\s*add (the )?msdyn_d365scm form library\b'
+    required_fields: []
+    steps:
+      - action: Select Form libraries.
+        expected: The form libraries should be displayed.
+        fixed: true
+      - action: Select Add library.
+        expected: The add library control should be displayed.
+        fixed: true
+      - action: Add the library named msdyn_d365scm.
+        expected: The msdyn_d365scm library should be present.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/seamless-sync-info-on-custom-forms
+        title: Display seamless sync information on custom forms in Dynamics 365 Sales
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select Add library when the library named msdyn_d365scm is not already present. It does not print the picker label after Add library.
+      - Learn places these clicks in the Power Apps Maker portal. The recipe app value is Dual-write (Dataverse) because the library has no Sales Hub app value.
+      - The On Load and On Save handler names contain a period, so they are separate recipes and the exact names are in those notes.
+
+  - id: OOB-DW-FORM-ONLOAD-001
+    title: Add the seamless sync On Load handler
+    entity: form
+    app: Dual-write (Dataverse)
+    preconditions:
+      - The custom Order, Quote, Order Product, or Quote Product form is open in the Power Apps Maker portal.
+    triggers:
+      - '(?i)^\s*add (the )?seamless sync on load handler\b'
+    required_fields: []
+    steps:
+      - action: Open the On Load event for the custom form.
+        expected: The On Load event should be displayed.
+        fixed: true
+      - action: Add the On Load handler function for seamless sync.
+        expected: The On Load handler should be shown on the event.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/seamless-sync-info-on-custom-forms
+        title: Display seamless sync information on custom forms in Dynamics 365 Sales
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the handler function D365AutoSyncController.activateAutoSync. That name contains a period, so it is not copied into the action.
+      - Learn does not print the control label used to add the handler.
+
+  - id: OOB-DW-FORM-ONSAVE-001
+    title: Add the seamless sync On Save handler
+    entity: form
+    app: Dual-write (Dataverse)
+    preconditions:
+      - The custom Order or Quote form is open in the Power Apps Maker portal.
+      - The grid on the form is editable.
+    triggers:
+      - '(?i)^\s*add (the )?seamless sync on save handler\b'
+    required_fields: []
+    steps:
+      - action: Open the On Save event for the grid.
+        expected: The On Save event should be displayed.
+        fixed: true
+      - action: Add the On Save handler function for seamless sync.
+        expected: The On Save handler should be shown on the event.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/seamless-sync-info-on-custom-forms
+        title: Display seamless sync information on custom forms in Dynamics 365 Sales
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the handler function D365AutoSyncController.onSaveDetailsGrid. That name contains a period, so it is not copied into the action.
+      - Learn states this click only when the grid on a custom Order or Quote form is editable. The Order Product and Quote Product section does not state it.
+      - Learn does not print the control label used to add the handler.
+
+  - id: OOB-DW-STATUS-USERFORM-001
+    title: Add Integration user mode to the User form
+    entity: user
+    app: Dual-write (Dataverse)
+    preconditions:
+      - The User form is open from Customize the System.
+    triggers:
+      - '(?i)^\s*add integration user mode to (the )?user form\b'
+    required_fields: []
+    steps:
+      - action: In Field Explorer, double-click Integration user mode.
+        expected: Integration user mode should be added to the form.
+        fixed: true
+      - action: Select Save on the User form.
+        expected: The User form should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/sales-status-map
+        title: Set up the mapping for the sales order status columns
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn's path to the form is Settings, Customization, Customize the System, User table, Form, User. Those opens are the precondition.
+      - Learn places these clicks in Sales. The recipe app value is Dual-write (Dataverse) because the library has no Sales Hub app value.
+      - The status enumeration tables on this page are reference text and are not clicks.
+
+  - id: OOB-DW-STATUS-USERMODE-001
+    title: Set Integration user mode on DualWrite IntegrationUser
+    entity: user
+    app: Dual-write (Dataverse)
+    preconditions:
+      - The Users page is open.
+    triggers:
+      - '(?i)^\s*set integration user mode for (the )?dualwrite integration user\b'
+      - '(?i)^\s*enable integration user mode on dualwrite integrationuser\b'
+    required_fields: []
+    steps:
+      - action: Select the Application Users view.
+        expected: The Application Users view should be displayed.
+        fixed: true
+      - action: Select the DualWrite IntegrationUser entries.
+        expected: The DualWrite IntegrationUser entries should be selected.
+        fixed: true
+      - action: Select Yes for Integration user mode.
+        expected: Integration user mode should show Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/sales-status-map
+        title: Set up the mapping for the sales order status columns
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to change the view from Enabled Users to Application Users and does not print the view-selector label.
+      - Learn says to select the two DualWrite IntegrationUser entries and to change Integration user mode to Yes. Yes is the column value Learn states.
+      - Learn's IsSOPIntegrationEnabled procedure is an organization API address and a browser console script. It does not name a form control, so it is not a recipe. The script's sample identifier is an example.
+
+  - id: OOB-DW-PARTY-APP-001
+    title: Add the Party entity to a model-driven app
+    entity: party
+    app: Dual-write (Dataverse)
+    preconditions:
+      - The custom solution is open.
+    triggers:
+      - '(?i)^\s*add (the )?party entity to (a |the )?app\b'
+      - '(?i)^\s*add (the )?party page to (a |the )?model-driven app\b'
+    required_fields: []
+    steps:
+      - action: Under the Components node, select the Model-driven Apps node.
+        expected: The Model-driven Apps node should be selected.
+        fixed: true
+      - action: Select Add Existing.
+        expected: The Select Solution Components dialog box should be displayed.
+        fixed: true
+      - action: In the Select Solution Components dialog box, select the app.
+        expected: The app should be selected.
+        fixed: true
+      - action: Open the app.
+        expected: App Designer should be displayed.
+        fixed: true
+      - action: On the Components tab, under Artifacts, select Entities.
+        expected: The entity list should be displayed.
+        fixed: true
+      - action: Select the Party (msdyn_party) entity.
+        expected: The Party entity should be selected.
+        fixed: true
+      - action: Select Save after the Party entity is selected.
+        expected: The app should be saved.
+        fixed: true
+      - action: Select the msdyn_partyelectronicaddress, msdyn_vendor, msdyn_postaladdress, and msdyn_contactforparty entities.
+        expected: Those entities should be selected.
+        fixed: true
+      - action: Select Save after the related party entities are selected.
+        expected: The app should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/view-party
+        title: View party data
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn's example app is Sales Team Member. That name is an example.
+      - Learn does not print the control label for Open the app.
+      - Learn says the related entities make their Quick Create dialog boxes available on the parties page.
+      - The site map clicks are OOB-DW-PARTY-SITEMAP-001.
+      - Learn names the Customers, Vendors, Postal Addresses, Electronic Addresses, and Associated Contacts tabs. It does not print a New control for those tabs. Person and Organization are party types Learn names without a New label.
+
+  - id: OOB-DW-PARTY-SITEMAP-001
+    title: Add the Party subarea to the site map
+    entity: party
+    app: Dual-write (Dataverse)
+    preconditions:
+      - The app is open in App Designer.
+    triggers:
+      - '(?i)^\s*add (the )?party subarea to (the )?site map\b'
+      - '(?i)^\s*publish (the )?party entity on (the )?site map\b'
+    required_fields: []
+    steps:
+      - action: In the Site Map section, select the Edit button (pencil symbol) on the Site Map tile.
+        expected: Sitemap Designer should be displayed.
+        fixed: true
+      - action: Drag Subarea from the Components tab to the section to customize.
+        expected: The new subarea should be shown in the section.
+        fixed: true
+      - action: Select the Edit button (pencil symbol) next to the new subarea.
+        expected: The Properties tab should be displayed.
+        fixed: true
+      - action: On the Properties tab, select Entity in the Type field.
+        expected: Type should show Entity.
+        fixed: true
+      - action: Select Party in the Entity field.
+        expected: Entity should show Party.
+        fixed: true
+      - action: Select Save on the site map properties.
+        expected: The site map should be saved.
+        fixed: true
+      - action: Select Publish to make the Party entity available.
+        expected: The Party entity should be available in the app.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/view-party
+        title: View party data
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to drag Subarea. That gesture is the step, and Learn does not print a different Subarea command label.
+      - Learn's example section is Customers. That section name is an example.
+      - Learn says to select Save and then Publish to make the Party entity available in the app.
+
+  - id: OOB-DW-ASYNC-SETUP-001
+    title: Set up a dual-write async integration job
+    entity: integration job
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Integration jobs page is open.
+    triggers:
+      - '(?i)^\s*set up (a |the )?dual-write async integration job\b'
+      - '(?i)^\s*create (a |the )?dual-write async integration job\b'
+    required_fields: []
+    steps:
+      - action: Create an integration job.
+        expected: The integration job should be displayed.
+        fixed: true
+      - action: Select Add a table map.
+        expected: The list of tables that are enabled for Async mode should be displayed.
+        fixed: true
+      - action: Select the tables that are enabled for Async mode.
+        expected: The selected tables should be shown.
+        fixed: true
+      - action: Select Save on the integration job.
+        expected: The integration job should be saved.
+        fixed: true
+      - action: Select Start to initiate Async mode.
+        expected: The integration job status should change to Active.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-async
+        title: Set up and manage dual-write async in finance and operations apps (preview)
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says this article is prerelease documentation and that the feature is a preview, is not meant for production use, and might have restricted functionality.
+      - Learn requires finance and operations apps platform update 64 or later and a Dual-write Core solution version it prints with dotted numbers. Those version strings are not actions.
+      - Learn says to go to Data Management, Dual-write, Integration jobs. That navigation is the precondition.
+      - Learn does not print the control label for creating an integration job.
+      - Learn says Select Start might take a few minutes and that the status changes to Active. No wait step is written. Active is the job status Learn names, not a record sync result.
+      - Add a table map on this page is not the Add table map label on the customize-mappings recipe.
+
+  - id: OOB-DW-ASYNC-STOP-001
+    title: Stop a dual-write async integration job
+    entity: integration job
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The integration job is open.
+    triggers:
+      - '(?i)^\s*stop (a |the )?dual-write async integration job\b'
+      - '(?i)^\s*stop (the )?async process\b'
+    required_fields: []
+    steps:
+      - action: Select Stop to stop the async process.
+        expected: The async process should be stopped.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-async
+        title: Set up and manage dual-write async in finance and operations apps (preview)
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Stop to stop the async process. It does not name the status shown after Stop.
+      - The same preview caveat as the setup recipe applies to this page.
+
+  - id: OOB-DW-ASYNC-SEQUENCE-001
+    title: Update the dual-write async table map sequence
+    entity: integration job
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The integration job is open.
+    triggers:
+      - '(?i)^\s*update (the )?dual-write async table map sequence\b'
+      - '(?i)^\s*change (the )?async table group sequence\b'
+    required_fields: []
+    steps:
+      - action: Select the group for the Async job.
+        expected: The group should be selected.
+        fixed: true
+      - action: Select Stop for the Async job.
+        expected: The Async job should be stopped.
+        fixed: true
+      - action: Select the table group.
+        expected: The table group should be selected.
+        fixed: true
+      - action: Update the table map sequence as required.
+        expected: The updated sequence should be shown.
+        fixed: true
+      - action: Restart the Async job.
+        expected: The Async job should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-async
+        title: Set up and manage dual-write async in finance and operations apps (preview)
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select the group and stop the Async job, then select the table group. It does not print a separate Stop label in this section. The initial setup section prints Select Stop.
+      - Learn does not print the control used to update the table map sequence.
+      - Learn says to restart the Async job and does not print a Restart label or the status after restart.
+      - Learn's sequence example is a parent table above a child table. That order is an example.
+
+  - id: OOB-DW-ASYNC-ERRORS-001
+    title: Open dual-write async sync errors
+    entity: sync error
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The dual-write async error dashboard is open.
+    triggers:
+      - '(?i)^\s*open (the )?dual-write async synch errors\b'
+      - '(?i)^\s*view (the )?synch errors for dual-write async\b'
+    required_fields: []
+    steps:
+      - action: Select the Synch errors tab.
+        expected: The sync error details should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-async-error
+        title: Manage errors in dual-write async in finance and operations apps (preview)
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the Synch errors tab provides details of the errors. It does not say to select the tab as a separate control. Learn also writes Sync errors table.
+      - Learn says you can filter by date and time, entity, and data source. It does not name the filter control or the filter fields.
+      - Learn says this article is prerelease documentation and that the feature is a preview.
+
+  - id: OOB-DW-ASYNC-RETRY-001
+    title: Retry dual-write async sync errors
+    entity: sync error
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Synch errors tab is open.
+      - The integration job for dual-write synchronization is active.
+    triggers:
+      - '(?i)^\s*retry (the )?dual-write async sync errors\b'
+    required_fields: []
+    steps:
+      - action: Select Retry on the Synch errors tab.
+        expected: The retry request should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-async-error
+        title: Manage errors in dual-write async in finance and operations apps (preview)
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Retry as the action for selected records based on the filter criteria. It does not number the click.
+      - Learn says retry and dismiss work only when the integration job is active.
+      - Learn says you can queue up to five requests for an integration job, and each request can process up to 10000 records. Those limits are not steps.
+      - Learn says reconciliation runs in the background. No wait step is written. This recipe does not state that records synchronized.
+
+  - id: OOB-DW-ASYNC-DISMISS-001
+    title: Dismiss dual-write async sync errors
+    entity: sync error
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Synch errors tab is open.
+      - The integration job for dual-write synchronization is active.
+    triggers:
+      - '(?i)^\s*dismiss (the )?dual-write async sync errors\b'
+    required_fields: []
+    steps:
+      - action: Select Dismiss on the Synch errors tab.
+        expected: The dismiss request should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-async-error
+        title: Manage errors in dual-write async in finance and operations apps (preview)
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Dismiss as the action that permanently removes records from the error queue. It does not number the click.
+      - Learn says that after records are dismissed they are no longer available for reporting or retries. This recipe does not state a business outcome beyond the dismiss control.
+      - The same request limits as the retry recipe apply.
+
+  - id: OOB-DW-TRACE-ON-001
+    title: Turn on the plug-in trace log
+    entity: trace log
+    app: Dual-write (Dataverse)
+    preconditions:
+      - The Administration page is open in Dynamics 365.
+    triggers:
+      - '(?i)^\s*turn on (the )?plug-in trace log\b'
+      - '(?i)^\s*enable (the )?plugin trace log\b'
+    required_fields: []
+    steps:
+      - action: Select System Settings.
+        expected: System Settings should be displayed.
+        fixed: true
+      - action: Select the Customization tab.
+        expected: The Customization tab should be displayed.
+        fixed: true
+      - action: In the custom work flow activity tracing section, select All.
+        expected: The dropdown should show All.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-troubleshooting
+        title: General troubleshooting
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn's path is Settings in the top navigation bar, then Administration, then System Settings. Settings and Administration are the precondition.
+      - Learn says to select the Customization tab and plug-in, and does not print a separate plug-in control label.
+      - Learn does not print the dropdown label. It says to change the dropdown in the custom work flow activity tracing section to All.
+      - Learn names the other dropdown values Exception and Off. Off is how Learn says tracing is turned off later. Those choices are not steps in this recipe.
+      - Learn says the required role is System admin.
+      - Learn also describes browser cookie settings and a HAR export. Those browser controls are not Dual-write controls and are not recipes.
+      - Learn describes IsDebugMode on DualWriteProjectConfiguration through the Excel add-in and points the design-mode clicks to another article. Those clicks are not on this page.
+
+  - id: OOB-DW-TRACE-VIEW-001
+    title: View a plug-in trace log entry
+    entity: trace log
+    app: Dual-write (Dataverse)
+    preconditions:
+      - The Dynamics 365 Settings page is open.
+    triggers:
+      - '(?i)^\s*view (the )?plug-in trace log\b'
+      - '(?i)^\s*open (a |the )?plugin trace log entry\b'
+    required_fields: []
+    steps:
+      - action: Select Plugin Trace Log.
+        expected: The list of trace logs should be displayed.
+        fixed: true
+      - action: Open the trace log entry.
+        expected: The trace log entry should be displayed.
+        fixed: true
+      - action: Read the Message Block in the Execution section.
+        expected: The Message Block should show the plug-in information that is available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-troubleshooting
+        title: General troubleshooting
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Plugin Trace Log is in the Customizations section.
+      - Learn says entries can be found by Type Name or Message Name and does not print a search control.
+      - Learn says exception details are provided if available. This recipe does not state an error outcome.
+      - Learn says the required role is System admin.
+
+  - id: OOB-DW-TRACE-EVENT-001
+    title: Review the AX-DualWriteSync operational log
+    entity: trace log
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Lifecycle Services project is open.
+    triggers:
+      - '(?i)^\s*review (the )?ax-dualwritesync operational log\b'
+      - '(?i)^\s*open (the )?dual-write sync event log\b'
+    required_fields: []
+    steps:
+      - action: Select the Cloud-hosted environments tile.
+        expected: The cloud-hosted environments should be displayed.
+        fixed: true
+      - action: Use Remote Desktop to sign in to the finance and operations virtual machine.
+        expected: The virtual machine session should be displayed.
+        fixed: true
+      - action: Open Event viewer.
+        expected: Event viewer should be displayed.
+        fixed: true
+      - action: Select Applications and Services Logs.
+        expected: Applications and Services Logs should be displayed.
+        fixed: true
+      - action: Under Applications and Services Logs, select Microsoft.
+        expected: Microsoft should be displayed.
+        fixed: true
+      - action: Under Microsoft, select Dynamics.
+        expected: Dynamics should be displayed.
+        fixed: true
+      - action: Under Dynamics, select AX-DualWriteSync.
+        expected: AX-DualWriteSync should be displayed.
+        fixed: true
+      - action: Under AX-DualWriteSync, select Operational.
+        expected: The Operational log should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-troubleshooting
+        title: General troubleshooting
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn places these clicks in Lifecycle Services and Windows Event Viewer. The recipe app value is Dual-write (Finance and Operations) because the library has no Lifecycle Services app value.
+      - Learn says to use the local account shown in Lifecycle Services. That account is not written here.
+      - Learn says the required role is System administrator.
+      - Learn says to review the list of recent errors. The log contents are not a step result beyond the Operational log opening.
+
+  - id: OOB-DW-UNLINK-001
+    title: Unlink the Dataverse environment
+    entity: connection
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Dual-write page is open.
+    triggers:
+      - '(?i)^\s*unlink (the )?dataverse environment from dual-write\b'
+      - '(?i)^\s*unlink (a |the )?finance and operations dual-write environment\b'
+    required_fields: []
+    steps:
+      - action: Select all running mappings.
+        expected: The running mappings should be selected.
+        fixed: true
+      - action: Select Stop for the running mappings.
+        expected: Stop should be accepted for the running mappings.
+        fixed: true
+      - action: Select Unlink environment.
+        expected: The unlink confirmation should be displayed.
+        fixed: true
+      - action: Select Yes to confirm the operation.
+        expected: The confirmation should be closed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-troubleshooting
+        title: General troubleshooting
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to open the page from Workspaces, Data management, and the Dual Write tile. Opening that tile is OOB-DW-MAP-OPEN-001.
+      - Learn does not print a control label for selecting all running mappings.
+      - Stopping one selected map is OOB-DW-MAP-STOP-001. This page says to select all running mappings and then Stop.
+      - Learn says you can now link a new environment. The link clicks are not on this page.
+      - Learn says the required role is System administrator for either finance and operations apps or Dataverse.
+
+  - id: OOB-DW-SCHEMA-REFRESH-001
+    title: Refresh the finance and operations entity list
+    entity: data entity
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Data management workspace is open.
+    triggers:
+      - '(?i)^\s*refresh (the )?finance and operations entity list\b'
+    required_fields: []
+    steps:
+      - action: Select Framework parameters.
+        expected: The Data import/export framework parameters page should be displayed.
+        fixed: true
+      - action: Select the Entity settings tab.
+        expected: The Entity settings tab should be displayed.
+        fixed: true
+      - action: Select Refresh entity list.
+        expected: The entity list refresh should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-troubleshooting
+        title: General troubleshooting
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the list might take more than 30 minutes to refresh. No wait step is written.
+      - Learn says to open Data entities afterward to check that the expected entities are listed. It does not print a check control.
+      - Deleting and re-adding an entity is OOB-DW-SCHEMA-READD-001.
+
+  - id: OOB-DW-SCHEMA-READD-001
+    title: Delete and re-add a data entity
+    entity: data entity
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Data entities page is open.
+    triggers:
+      - '(?i)^\s*re-add (a |the )?finance and operations data entity\b'
+      - '(?i)^\s*delete and re-add (a |the )?data entity\b'
+    required_fields: []
+    steps:
+      - action: Select the data entity to re-add.
+        expected: The data entity should be selected.
+        fixed: true
+      - action: Select Delete for that data entity.
+        expected: The data entity should be removed from the list.
+        fixed: true
+      - action: Select New to re-add the data entity.
+        expected: The data entity entry should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be shown.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-troubleshooting
+        title: General troubleshooting
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to note the target entity, staging table, entity name, and other settings before deletion, and to re-add the entity by using that data. It does not name the form fields, so the entry step takes its fields from the story.
+      - Learn says you might need to stop processing groups that are using the entities before deletion. It does not give those stop clicks.
+      - Learn does not describe the screen that Select New opens.
+
+  - id: OOB-DW-INTEGRATOR-REFRESH-001
+    title: Refresh entities in Data integrator
+    entity: data entity
+    app: Dual-write (Dataverse)
+    preconditions:
+      - The data integration project is open in Power Platform admin center.
+    triggers:
+      - '(?i)^\s*refresh entities in (the )?data integrator\b'
+    required_fields: []
+    steps:
+      - action: Select Refresh entities.
+        expected: The entity refresh should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-troubleshooting
+        title: General troubleshooting
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to sign in to Power Platform admin center, select Data integration, and open the project. That navigation is the precondition.
+      - Learn does not describe the screen after Refresh entities.
+
+  - id: OOB-DW-ORDERLINE-INFO-001
+    title: Enable the order line Information form
+    entity: order line
+    app: Dual-write (Dataverse)
+    preconditions:
+      - The Order Line table is open at the forms node.
+    triggers:
+      - '(?i)^\s*enable (the )?order line information form\b'
+      - '(?i)^\s*show (the )?sales order line information form\b'
+    required_fields: []
+    steps:
+      - action: Select the Information form.
+        expected: The Information form should be selected.
+        fixed: true
+      - action: Select Enable security roles.
+        expected: The security setting should be displayed.
+        fixed: true
+      - action: Select Display to everyone.
+        expected: The security setting should show Display to everyone.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-troubleshooting
+        title: General troubleshooting
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to change the security setting to Display to everyone and does not print the control type for that change. Display to everyone is the setting Learn names.
+      - Learn says the Information option can be missing from New Order Line when Project Operations is installed. This recipe does not state that the option returns.
+
+  - id: OOB-DW-CONSENT-ACCEPT-001
+    title: Accept dual-write app consent
+    entity: connection
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The admin consent page is open.
+    triggers:
+      - '(?i)^\s*accept (the )?dual-write admin consent\b'
+      - '(?i)^\s*provide dual-write app consent\b'
+    required_fields: []
+    steps:
+      - action: Select Accept to consent.
+        expected: The consent page should accept the selection.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-troubleshooting-initial-setup
+        title: Troubleshoot issues during initial setup
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to sign in with admin credentials at the admin consent address it prints, then select Accept. The address is not an action because it contains periods. Learn says to use InPrivate or incognito if the address does not open.
+      - Learn says the consent installs the app in the tenant so Dataverse can communicate with finance and operations apps.
+      - Learn says the Dual-write page 404 occurs when this consent step is not complete. Checking Enterprise applications is described without a click sequence.
+      - The health check that must pass before linking is OOB-DW-HEALTH-RUN-001. Learn does not give clicks for removing duplicate cdm_company rows, for making an environment discoverable, or for assigning a Power Apps license.
+
+  - id: OOB-DW-INITSYNC-JOB-001
+    title: Open initial sync execution details
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Initial sync details tab is open.
+    triggers:
+      - '(?i)^\s*open (the )?initial sync execution details\b'
+      - '(?i)^\s*find (the )?finops initial sync job\b'
+    required_fields: []
+    steps:
+      - action: Select the execution on the Initial sync details tab.
+        expected: The Execution details screen should be displayed.
+        fixed: true
+      - action: Search for the FinOps job name in the Execution group id column.
+        expected: The matching job history row should be shown.
+        fixed: true
+      - action: Select the Execution details button.
+        expected: The execution details should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-troubleshooting-initial-sync
+        title: Troubleshoot problems during initial synchronization
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Opening the Initial sync details tab is OOB-DW-MAP-INITTAB-001. This page says to select the tab and then the execution.
+      - Learn says the Execution details screen provides the FinOps job name, and to search Job history in Data management for that name in the Execution group id column.
+      - Learn does not print the Job history navigation label beyond Job history.
+      - Running a map is OOB-DW-MAP-RUN-001. Skip initial sync is OOB-DW-MAP-SKIPLIVE-001.
+      - Learn's workaround for maps with more than 10 lookup fields says to remove lookup fields, save, run initial sync, and finally run with Skip initial sync. It does not print a new control for removing a lookup field.
+
+  - id: OOB-DW-INITSYNC-VENDORDEL-001
+    title: Remove vendor self-reference columns from the map
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Vendors V2 (msdyn_vendors) table mapping is open on the Table mappings tab.
+    triggers:
+      - '(?i)^\s*remove (the )?vendor self-reference columns\b'
+      - '(?i)^\s*delete primarycontactpersonid from (the )?vendor map\b'
+    required_fields: []
+    steps:
+      - action: In the left filter, select the finance and operations Vendors V2 value.
+        expected: The Vendors V2 value should be selected.
+        fixed: true
+      - action: In the right filter, select the Sales Vendor value.
+        expected: The Sales Vendor value should be selected.
+        fixed: true
+      - action: Search for primarycontactperson.
+        expected: The PrimaryContactPersonId column should be shown.
+        fixed: true
+      - action: Select Actions for the PrimaryContactPersonId column.
+        expected: The Actions menu should be displayed.
+        fixed: true
+      - action: Select Delete for the PrimaryContactPersonId column.
+        expected: The PrimaryContactPersonId column should be removed from the mapping.
+        fixed: true
+      - action: Search for InvoiceVendorAccountNumber.
+        expected: The InvoiceVendorAccountNumber column should be shown.
+        fixed: true
+      - action: Select Actions for the InvoiceVendorAccountNumber column.
+        expected: The Actions menu should be displayed.
+        fixed: true
+      - action: Select Delete for the InvoiceVendorAccountNumber column.
+        expected: The InvoiceVendorAccountNumber column should be removed from the mapping.
+        fixed: true
+      - action: Select Save on the Vendors V2 mapping.
+        expected: The mapping should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-troubleshooting-initial-sync
+        title: Troubleshoot problems during initial synchronization
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints the left filter value as finance and operations apps.Vendors V2 and the right filter value as Sales.Vendor. Those strings contain a period, so the actions name the table without that period.
+      - Learn says to search for primarycontactperson to find the PrimaryContactPersonId source column, then select Actions and Delete, and to repeat that for InvoiceVendorAccountNumber.
+      - Turning change tracking off is OOB-DW-INITSYNC-VENDORTRACK-001. Running the map is OOB-DW-MAP-RUN-001. Adding a column back is OOB-DW-MAP-ADDCOL-001.
+
+  - id: OOB-DW-INITSYNC-VENDORTRACK-001
+    title: Disable change tracking for Vendors V2
+    entity: data entity
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Data management workspace is open.
+    triggers:
+      - '(?i)^\s*disable change tracking for (the )?vendors v2 table\b'
+    required_fields: []
+    steps:
+      - action: Select the Data tables tile.
+        expected: The data tables list should be displayed.
+        fixed: true
+      - action: Select the Vendors V2 table.
+        expected: The Vendors V2 table should be selected.
+        fixed: true
+      - action: On the Action Pane, select Options for the Vendors V2 table.
+        expected: The Options menu should be displayed.
+        fixed: true
+      - action: Select Change tracking for the Vendors V2 table.
+        expected: The change tracking choices should be displayed.
+        fixed: true
+      - action: Select Disable Change Tracking for the Vendors V2 table.
+        expected: Change tracking should be disabled for the Vendors V2 table.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-troubleshooting-initial-sync
+        title: Troubleshoot problems during initial synchronization
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select the Data tables tile, the Vendors V2 table, Options, Change tracking, and Disable Change Tracking.
+      - Learn says to turn change tracking back on after the later initial synchronization. It prints Disable Change Tracking and does not print the enable label in this section.
+
+  - id: OOB-DW-INITSYNC-CUSTDEL-001
+    title: Remove customer self-reference columns from the map
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Customers V3 (accounts) table mapping is open on the Table mappings tab.
+    triggers:
+      - '(?i)^\s*remove (the )?customer self-reference columns\b'
+      - '(?i)^\s*delete contactpersonid from (the )?customer map\b'
+    required_fields: []
+    steps:
+      - action: In the left filter, select the finance and operations Customers V3 value.
+        expected: The Customers V3 value should be selected.
+        fixed: true
+      - action: In the right filter, select the Dataverse Account value.
+        expected: The Dataverse Account value should be selected.
+        fixed: true
+      - action: Search for contactperson.
+        expected: The ContactPersonID column should be shown.
+        fixed: true
+      - action: Select Actions for the ContactPersonID column.
+        expected: The Actions menu should be displayed.
+        fixed: true
+      - action: Select Delete for the ContactPersonID column.
+        expected: The ContactPersonID column should be removed from the mapping.
+        fixed: true
+      - action: Search for InvoiceAccount.
+        expected: The InvoiceAccount column should be shown.
+        fixed: true
+      - action: Select Actions for the InvoiceAccount column.
+        expected: The Actions menu should be displayed.
+        fixed: true
+      - action: Select Delete for the InvoiceAccount column.
+        expected: The InvoiceAccount column should be removed from the mapping.
+        fixed: true
+      - action: Select Save on the Customers V3 mapping.
+        expected: The mapping should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-troubleshooting-initial-sync
+        title: Troubleshoot problems during initial synchronization
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints the left filter value as finance and operations app.Customers V3 and the right filter value as Dataverse.Account. Those strings contain a period, so the actions name the table without that period.
+      - Learn says to search for contactperson to find the ContactPersonID source column. Later it also writes ContactPersonId.
+      - Learn says to repeat the Actions and Delete steps for the InvoiceAccount column.
+      - Turning change tracking off is OOB-DW-INITSYNC-CUSTTRACK-001.
+      - Learn says the reverse direction uses a data integration project in Power Apps between Sales.Account and finance and operations apps.Customers V3, and the filter button. The filter control is OOB-DW-MAP-FILTER-001. The project wizard controls and the sample filter query are not named as buttons on this page.
+
+  - id: OOB-DW-INITSYNC-CUSTTRACK-001
+    title: Disable change tracking for Customers V3
+    entity: data entity
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Data management workspace is open.
+    triggers:
+      - '(?i)^\s*disable change tracking for (the )?customers v3 table\b'
+    required_fields: []
+    steps:
+      - action: Select the Data tables tile.
+        expected: The data tables list should be displayed.
+        fixed: true
+      - action: Select the Customers V3 table.
+        expected: The Customers V3 table should be selected.
+        fixed: true
+      - action: On the Action Pane, select Options for the Customers V3 table.
+        expected: The Options menu should be displayed.
+        fixed: true
+      - action: Select Change tracking for the Customers V3 table.
+        expected: The change tracking choices should be displayed.
+        fixed: true
+      - action: Select Disable Change Tracking for the Customers V3 table.
+        expected: Change tracking should be disabled for the Customers V3 table.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-troubleshooting-initial-sync
+        title: Troubleshoot problems during initial synchronization
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn gives the same Options, Change tracking, and Disable Change Tracking clicks for Customers V3 as for Vendors V2.
+      - Learn says to turn change tracking back on after the later synchronization and does not print the enable label.
+
+  - id: OOB-DW-INITSYNC-LOCALE-001
+    title: Set the source data format language locale
+    entity: data entity
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Source data formats page is open in Data management.
+    triggers:
+      - '(?i)^\s*set (the )?source data format language locale\b'
+    required_fields: []
+    steps:
+      - action: Enter the Language locale on the Source data formats page using Test Data.
+        expected: The Language locale should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-troubleshooting-initial-sync
+        title: Troubleshoot problems during initial synchronization
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to change the Language locale field under Source data formats to en-us. That value is not written in the step.
+      - Learn does not print the navigation that opens Source data formats beyond the Data management module.
+
+  - id: OOB-DW-INITSYNC-DIXF-001
+    title: Restart the data import export framework service
+    entity: service
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - Microsoft Management Console is open on the Services pane.
+    triggers:
+      - '(?i)^\s*restart (the )?data import export framework service\b'
+    required_fields: []
+    steps:
+      - action: Read the Microsoft Dynamics 365 Data import export framework service.
+        expected: The service state should be shown.
+        fixed: true
+      - action: Restart the Microsoft Dynamics 365 Data import export framework service.
+        expected: The service should be shown as running.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-troubleshooting-initial-sync
+        title: Troubleshoot problems during initial synchronization
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to make sure the Microsoft Dynamics 365 Data import export framework service is running and to restart it if it is stopped. It does not print the Services restart control label.
+      - Learn says the required role for the 400 Bad Request issue is System admin.
+      - These clicks are on the finance and operations virtual machine. The recipe app value is Dual-write (Finance and Operations) because the library has no other app value for that surface.
+
+  - id: OOB-DW-INITSYNC-DTAPP-001
+    title: Replace the DtAppID client
+    entity: connection
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Microsoft Entra applications page is open.
+    triggers:
+      - '(?i)^\s*replace (the )?dtappid client\b'
+      - '(?i)^\s*re-add (the )?dtappid client\b'
+    required_fields: []
+    steps:
+      - action: Delete the DtAppID client.
+        expected: The DtAppID client should be removed from the list.
+        fixed: true
+      - action: Add the DtAppID client.
+        expected: The DtAppID client should be shown again.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-troubleshooting-initial-sync
+        title: Troubleshoot problems during initial synchronization
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to delete the DtAppID client on the Microsoft Entra applications page and then add it again. It does not print the Delete or Add control labels.
+      - Learn does not describe the screen used to add the client again.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/bootstrap-company-data
+    reason: The page describes an Azure Data Factory deployment and a Data management export, and it does not give a Dual-write workspace or Dataverse click sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/filtering-intercompany-orders
+    reason: The page gives filter query strings for extended tables, and the filter control is already OOB-DW-MAP-FILTER-001.
+  - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/initial-sync-guidance
+    reason: The page states limits and a guidance matrix, and running or skipping initial sync is already OOB-DW-MAP-RUN-001 and OOB-DW-MAP-SKIPLIVE-001.

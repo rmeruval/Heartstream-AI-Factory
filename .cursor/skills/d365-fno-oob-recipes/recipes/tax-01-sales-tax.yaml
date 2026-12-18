@@ -1,0 +1,558 @@
+area: sales-tax
+recipes:
+  - id: OOB-TAX-ROUNDING-001
+    title: Set the sales tax authority rounding form
+    entity: sales tax
+    app: Finance and Operations
+    preconditions:
+      - The Sales tax authorities page is open on the General FastTab.
+    triggers:
+      - '(?i)^\s*set (the )?rounding form on (a |the )?sales tax authority\b'
+      - '(?i)^\s*set (the )?sales tax authority round-off\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/round-sales-tax-payments
+        title: Sales tax payments and rounding rules
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Rounding form field and the Round-off field on the General FastTab. The example selects Normal and enters 1.00. Those values are examples, not recipe values.
+      - Learn lists the Rounding form options as Normal, Downward, Rounding-up, and Own advantage, and does not print whether Rounding form is a list.
+      - Learn says a Round-off value of 0.00 behaves as 0.01 for Normal, and as 1.00 for Downward, Rounding-up, and Own advantage.
+      - Learn says the example then goes to Tax > Declarations > Sales tax > Settle and post sale tax. The settle clicks are on the Create a sales tax payment page and are OOB-TAX-PAYMENT-015.
+      - Learn says the rounding difference posts to the Sales tax rounding account selected in Accounts for automatic transactions, and it does not give that click path on this page.
+
+  - id: OOB-TAX-PERLINE-002
+    title: Set sales tax amount per invoice line
+    entity: sales tax
+    app: Finance and Operations
+    preconditions:
+      - The General ledger parameters page is open.
+    triggers:
+      - '(?i)^\s*set (the )?sales tax amount per invoice line\b'
+      - '(?i)^\s*store (the )?sales tax amount on each invoice line\b'
+    required_fields: []
+    steps:
+      - action: On the Sales tax tab, expand Tax options.
+        expected: Tax options should be expanded.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/sales-tax-calculation-rounding
+        title: Sales tax calculation and rounding
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The entry step is Sales tax amount per invoice line. Learn says set it to Yes or No and does not print the control type.
+      - Learn says Yes stores the calculated sales tax amount on each line during confirmation or posting and populates the per-line Sales tax amount field.
+      - Learn says No still calculates sales tax for the document, and the per-line Sales tax amount field remains blank or zero.
+      - Learn says the change applies after you save it and does not retroactively populate documents that were already processed.
+      - The rest of this page is calculation examples and does not give a click path.
+
+  - id: OOB-TAX-DIRECTION-003
+    title: Override sales tax direction on a main account
+    entity: sales tax
+    app: Finance and Operations
+    preconditions:
+      - The Main accounts page is open.
+    triggers:
+      - '(?i)^\s*override (the )?sales tax direction on (a |the )?main account\b'
+      - '(?i)^\s*override (the )?sales tax direction for (a |the )?legal entity\b'
+    required_fields: []
+    steps:
+      - action: Select the Legal entity overrides FastTab.
+        expected: The Legal entity overrides FastTab should be displayed.
+        fixed: true
+      - action: Add a legal entity.
+        expected: The Legal entity overrides FastTab should remain displayed.
+        fixed: true
+      - action: Select Sales tax.
+        expected: Sales tax should be selected.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/sales-tax-calculation-on-general-journal
+        title: Sales tax calculation on general journal lines
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says add a legal entity and does not print the add control.
+      - Learn says select Sales tax and does not say whether that is a field, a column, or a command.
+      - The entry step is the sales tax direction. Learn says select Purchase for the Sales tax receivable direction and Sales for the Sales tax payable direction.
+      - Learn says this override applies when the voucher contains Ledger as either the account or the offset account.
+      - Learn names the feature Enable independent sales tax calculation of general journals and does not give a click path to turn it on.
+
+  - id: OOB-TAX-DIRECTION-LINE-004
+    title: Set sales tax direction on a general journal line
+    entity: sales tax
+    app: Finance and Operations
+    preconditions:
+      - The general journal line is open and the Account type is not Ledger.
+    triggers:
+      - '(?i)^\s*override (the )?sales tax direction on (a |the )?general journal line\b'
+      - '(?i)^\s*set sales tax direction on (a |the )?offset ledger account\b'
+    required_fields: []
+    steps:
+      - action: On the General tab, set Sales tax direction to Yes.
+        expected: Sales tax direction should be set to Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/sales-tax-calculation-on-general-journal
+        title: Sales tax calculation on general journal lines
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says set Sales tax direction to Yes on the General tab to override the sales tax direction for the offset ledger account when Account type is not Ledger.
+      - Learn does not print whether Sales tax direction is a checkbox or a list.
+
+  - id: OOB-TAX-VENDINV-ADJUST-005
+    title: Adjust sales tax on a vendor invoice journal
+    entity: sales tax
+    app: Finance and Operations
+    preconditions:
+      - The Invoice journal page is open.
+    triggers:
+      - '(?i)^\s*adjust (the )?sales tax on (a |the )?vendor invoice journal\b'
+      - '(?i)^\s*calculate and adjust sales tax on (a |the )?vendor invoice\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new row should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Action Pane, select Lines.
+        expected: The invoice journal lines should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Sales tax.
+        expected: The Total actual sales tax amount field should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Reset actual from calculated amounts.
+        expected: The Reset actual from calculated amounts command should be accepted.
+        fixed: true
+      - action: Select OK.
+        expected: The OK command should be accepted.
+        fixed: true
+      - action: Select Save.
+        expected: The Save command should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/calculate-adjust-sales-tax-vendor-invoice
+        title: Calculate and adjust sales tax on a vendor invoice
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The first entry step is the Name field. Learn says select an option in the drop-down menu and does not name the journal name.
+      - The second entry step is Account, Invoice, Credit, and Offset account. Learn says specify the desired values for Account and Offset account, type a value in Invoice, and enter a number in Credit.
+      - The third entry step is Total actual sales tax amount.
+      - Learn says that on the Adjustment tab the sales tax amounts can be adjusted per sales tax code, and it does not give a click to open that tab before Reset actual from calculated amounts.
+      - Learn uses the DEMF demo company only as the task company.
+      - Learn does not name the form that opens after Select Sales tax, and it does not say what OK or Save shows.
+      - Resolve sales tax differences prints Reset actuals to calculated, which is a different label from Reset actual from calculated amounts.
+
+  - id: OOB-TAX-VENDINV-OPEN-006
+    title: Open sales tax on a pending vendor invoice
+    entity: sales tax
+    app: Finance and Operations
+    preconditions:
+      - The Pending vendor invoices page is open.
+    triggers:
+      - '(?i)^\s*open sales tax on (a |the )?pending vendor invoice\b'
+      - '(?i)^\s*view sales tax transactions on (a |the )?vendor invoice\b'
+    required_fields: []
+    steps:
+      - action: Select and open an invoice.
+        expected: The Vendor invoice page should be displayed.
+        fixed: true
+      - action: On the Action Pane, on the Financials tab, select Sales tax.
+        expected: The Sales tax transactions page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/resolve-sales-tax-differences-purchase-orders-invoices
+        title: Resolve sales tax differences
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says select and open an invoice and does not name the invoice.
+      - Learn says to compare sales tax codes and amounts with the vendor invoice and does not give a click for that comparison.
+      - Learn says to change invoice lines, including tax groups, before changing sales tax on the Sales tax transactions page, because a tax group change might recalculate earlier sales tax changes.
+      - Learn says putting an invoice on hold is described in Key tasks Vendor invoices and does not give that click path here.
+
+  - id: OOB-TAX-VENDINV-GROUP-007
+    title: Change tax groups on a vendor invoice
+    entity: sales tax
+    app: Finance and Operations
+    preconditions:
+      - The Sales tax transactions page is open for the vendor invoice.
+    triggers:
+      - '(?i)^\s*change (the )?tax groups on (a |the )?vendor invoice\b'
+      - '(?i)^\s*select different tax groups for (a |the )?vendor invoice lines\b'
+    required_fields: []
+    steps:
+      - action: Close the Sales tax transactions page.
+        expected: The Vendor invoice page should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, on the Financials tab, select Sales tax.
+        expected: The Sales tax transactions page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/resolve-sales-tax-differences-purchase-orders-invoices
+        title: Resolve sales tax differences
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says close the Sales tax transactions page and does not print the close control.
+      - The entry step is the tax groups. Learn says select different tax groups for one or more invoice lines and does not name the tax group fields.
+
+  - id: OOB-TAX-VENDINV-OVERRIDE-008
+    title: Override calculated sales tax on a vendor invoice
+    entity: sales tax
+    app: Finance and Operations
+    preconditions:
+      - The Sales tax transactions page is open on the Adjustment tab.
+    triggers:
+      - '(?i)^\s*override (the )?calculated sales tax on (a |the )?vendor invoice\b'
+      - '(?i)^\s*correct (the )?sales tax amount on (a |the )?vendor invoice\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Override calculated sales tax checkbox.
+        expected: The Override calculated sales tax checkbox should be selected.
+        fixed: true
+      - action: Close the Sales tax transactions page.
+        expected: The Vendor invoice page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/resolve-sales-tax-differences-purchase-orders-invoices
+        title: Resolve sales tax differences
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The entry step is Total calculated sales tax amount on the Adjustment tab.
+      - Learn says that if there is a difference for a special line, set the Adjust sales tax field to Detail, and it does not give a separate click sequence for that case.
+      - Learn says that if an adjustment is required for a negative line, update a corresponding tax code amount with a negative amount, and it does not name that tax code field.
+      - Learn says an optional tax rate check goes to Tax > Indirect taxes > Sales tax > Sales tax codes and does not give the clicks on that page.
+      - Learn says to save or post the invoice and does not name one button.
+      - Learn does not print the close control for the Sales tax transactions page.
+
+  - id: OOB-TAX-VENDINV-DELETE-009
+    title: Delete non-derived sales tax codes on a vendor invoice
+    entity: sales tax
+    app: Finance and Operations
+    preconditions:
+      - The Sales tax transactions page is open for the vendor invoice.
+    triggers:
+      - '(?i)^\s*delete (the )?non-derived sales tax codes on (a |the )?vendor invoice\b'
+      - '(?i)^\s*remove (the )?non-derived sales tax code lines\b'
+    required_fields: []
+    steps:
+      - action: Delete the sales tax code lines that are not included in the tax groups for the invoice lines.
+        expected: Those sales tax code lines should no longer be listed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/resolve-sales-tax-differences-purchase-orders-invoices
+        title: Resolve sales tax differences
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says delete the sales tax code lines and does not print the delete control.
+      - Learn says a sales tax code line might not be included when the invoice was created by a service.
+      - Learn says that if Keep sales tax adjustments for PO invoices is selected on the Accounts payable parameters page, transactions cannot be posted when they include sales tax code lines that are not derived from the intersection of the tax groups.
+
+  - id: OOB-TAX-VENDINV-RESET-010
+    title: Reset actual sales tax amounts to calculated
+    entity: sales tax
+    app: Finance and Operations
+    preconditions:
+      - The Sales tax transactions page is open on the Adjustment tab.
+    triggers:
+      - '(?i)^\s*reset actuals to calculated on (a |the )?vendor invoice\b'
+      - '(?i)^\s*reset (the )?actual sales tax amount to (the )?calculated amount\b'
+    required_fields: []
+    steps:
+      - action: Select Reset actuals to calculated.
+        expected: The sales tax code lines should be shown for review.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Override calculated sales tax checkbox.
+        expected: The Override calculated sales tax checkbox should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/resolve-sales-tax-differences-purchase-orders-invoices
+        title: Resolve sales tax differences
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says review the sales tax code lines after Reset actuals to calculated and does not name a review control.
+      - The entry step is Actual sales tax amount. Learn says change that amount as required.
+      - Calculate and adjust sales tax on a vendor invoice prints Reset actual from calculated amounts, which is a different label from Reset actuals to calculated.
+
+  - id: OOB-TAX-JOURNAL-ADJUST-011
+    title: Adjust sales tax through a general journal
+    entity: sales tax
+    app: Finance and Operations
+    preconditions:
+      - The General journals page is open.
+    triggers:
+      - '(?i)^\s*adjust sales tax through (a |the )?general journal\b'
+      - '(?i)^\s*post (a |the )?manual sales tax transaction on (a |the )?general journal\b'
+    required_fields: []
+    steps:
+      - action: Create a record.
+        expected: A new general journal row should be displayed.
+        fixed: true
+      - action: Select Lines.
+        expected: The journal lines should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the General tab, select the Sales tax code.
+        expected: The Sales tax code should be selected.
+        fixed: true
+      - action: Select Post.
+        expected: The Post command should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/adjust-sales-tax-via-general-journals
+        title: Adjust sales tax through general journals
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says create a record and does not print the create control.
+      - The entry step is Account, Debit or Credit, and Offset account. Learn says enter the tax account number, the sales tax amount in Debit or Credit, and the offset account number.
+      - Learn says select the sales tax code on the General tab and does not name the code. The story supplies the code.
+      - Learn says the sales tax group and item sales tax group do not apply, and the tax account must be maintained in the ledger posting group of the selected sales tax code.
+      - Learn prints the path as General ledger > Journals entries > General journals.
+      - Learn does not describe a post dialog.
+
+  - id: OOB-TAX-DELAY-ENTITY-012
+    title: Enable delayed tax calculation for a legal entity
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The General ledger parameters page is open.
+    triggers:
+      - '(?i)^\s*enable delayed tax calculation for (a |the )?legal entity\b'
+      - '(?i)^\s*turn on delayed tax calculation at (the )?legal entity level\b'
+    required_fields: []
+    steps:
+      - action: On the Sales tax tab, on the General FastTab, set the Delayed tax calculation option to Yes.
+        expected: Delayed tax calculation should be set to Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/enable-delayed-tax-calculation
+        title: Enable delayed tax calculation on journals
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the journal header setting has priority, the journal name setting is taken from the journal name, and a new journal name takes the General ledger parameters setting.
+      - Learn says tax amounts are calculated only when a user selects Sales Tax or posts the journal when delayed tax calculation is on.
+      - Learn does not print whether Delayed tax calculation is a checkbox or a list.
+
+  - id: OOB-TAX-DELAY-NAME-013
+    title: Enable delayed tax calculation for a journal name
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The Journal names page is open.
+    triggers:
+      - '(?i)^\s*enable delayed tax calculation for (a |the )?journal name\b'
+      - '(?i)^\s*turn on delayed tax calculation at (the )?journal name level\b'
+    required_fields: []
+    steps:
+      - action: On the General FastTab, in the Sales tax section, set the Delayed tax calculation option to Yes.
+        expected: Delayed tax calculation should be set to Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/enable-delayed-tax-calculation
+        title: Enable delayed tax calculation on journals
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not print whether Delayed tax calculation is a checkbox or a list.
+      - Learn says the journal header setting has priority over the journal name setting.
+
+  - id: OOB-TAX-DELAY-HEADER-014
+    title: Enable delayed tax calculation on a journal header
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The General journals page is open.
+    triggers:
+      - '(?i)^\s*enable delayed tax calculation on (a |the )?journal header\b'
+      - '(?i)^\s*turn on delayed tax calculation at (the )?journal header level\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new general journal should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Setup tab, set the Delayed tax calculation option to Yes.
+        expected: Delayed tax calculation should be set to Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/enable-delayed-tax-calculation
+        title: Enable delayed tax calculation on journals
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The entry step is the journal name. Learn says select a journal name and does not name the field.
+      - Learn does not print whether Delayed tax calculation is a checkbox or a list.
+      - Learn says the journal header setting has priority over the journal name and legal entity settings.
+
+  - id: OOB-TAX-PAYMENT-015
+    title: Settle and post sales tax
+    entity: sales tax
+    app: Finance and Operations
+    preconditions:
+      - The Settle and post sales tax page is open.
+    triggers:
+      - '(?i)^\s*settle and post sales tax\b'
+      - '(?i)^\s*create (a |the )?sales tax payment\b'
+    required_fields: []
+    steps:
+      - action: In the Settlement period field, select the dropdown button.
+        expected: The lookup should be displayed.
+        fixed: true
+      - action: In the list, select the link in the selected row.
+        expected: The settlement period should be shown in the Settlement period field.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Sales tax payments report should be printed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/create-sales-tax-payment
+        title: Create a sales tax payment
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says select the link in the selected row and does not name the settlement period. The story supplies the period.
+      - The entry step is From date and Transaction date.
+      - Learn says that if Include corrections is not selected on the General ledger parameters page, the settlement can be processed for different versions. Original is the first settlement for a period interval and can be processed only once. This page does not give the Include corrections click.
+      - Learn says the Enable Include corrections option on Sales tax settlement periods feature in Feature management makes Include corrections available per settlement period, and it does not give that feature click on this numbered procedure.
+      - Learn says starting in Finance version 10.0.24 the Separate sales tax payment report generation from sales tax settlement feature can omit the report. When that feature is enabled, no report is printed and this message is shown instead of the report. The sales tax settlement and posting is completed. The voucher is named in that message.
+      - Learn says the report can still be run from Tax > Inquiries and reports > Sales tax inquiries > Sales tax payments and does not give the clicks on that page.
+
+  - id: OOB-TAX-PAYMENT-PERF-016
+    title: Enable sales tax payment performance improvement
+    entity: sales tax
+    app: Finance and Operations
+    preconditions:
+      - The Feature management workspace is open.
+    triggers:
+      - '(?i)^\s*enable (the )?sales tax payment performance improvement\b'
+      - '(?i)^\s*turn on (the )?sales tax payment performance improvement feature\b'
+    required_fields: []
+    steps:
+      - action: On the All tab, search for Sales tax payment performance improvement.
+        expected: Sales tax payment performance improvement should be listed.
+        fixed: true
+      - action: Select Sales tax payment performance improvement.
+        expected: Sales tax payment performance improvement should be selected.
+        fixed: true
+      - action: Select Enable.
+        expected: The Enable command should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/create-sales-tax-payment
+        title: Create a sales tax payment
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says search for and select Sales tax payment performance improvement and does not print the search box label.
+      - Learn says the feature aggregates the accounting currency amount and the reporting currency amount onto one line when the main account, ledger dimension, and currency are the same.
+      - Learn does not describe a confirmation after Enable.
+
+  - id: OOB-TAX-OFFSET-017
+    title: Prevent offset tax transactions on a settlement period
+    entity: sales tax
+    app: Finance and Operations
+    preconditions:
+      - The Sales tax settlement periods page is open.
+    triggers:
+      - '(?i)^\s*prevent generating offset tax transactions\b'
+      - '(?i)^\s*stop offset tax transactions on (a |the )?sales tax settlement period\b'
+    required_fields: []
+    steps:
+      - action: Select a settlement period.
+        expected: The settlement period should be selected.
+        fixed: true
+      - action: On the General FastTab, set the Prevent generating offset tax transactions option to Yes.
+        expected: Prevent generating offset tax transactions should be set to Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/create-sales-tax-payment
+        title: Create a sales tax payment
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says select a settlement period and does not name the period. The story supplies the period.
+      - Learn does not print whether Prevent generating offset tax transactions is a checkbox or a list.
+      - Learn says a flighting named TaxReportGenOffsetTaxTransPerRecordSetFlighting can be activated on demand and does not give a click path.
+      - Learn says the flighting cannot be activated if there are customized fields on the tax transaction table, and it does not apply to Thailand, Poland, Hungary, Lithuania, Malaysia, India, Italy, Russia, Czech Republic, Estonia, and Latvia.
+      - Learn says offset sales tax transactions are included on the Sales tax/Ledger reconciliation report.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/marginal-base-field
+    reason: The page explains how Marginal base and Calculation method values pick tax rates and does not give a click-by-click sequence on an open page.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/sales-tax-calculation-methods-origin-field
+    reason: The page explains Origin field calculation methods and examples and does not give a click-by-click sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/whole-amount-interval-options-sales-tax-codes
+    reason: The page explains Whole amount and Interval calculation and names Calculation method and Minimum and Maximum limit without a click-by-click sequence.

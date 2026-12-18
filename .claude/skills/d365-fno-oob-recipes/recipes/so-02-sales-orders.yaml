@@ -1,0 +1,1348 @@
+area: sales-orders
+recipes:
+  - id: OOB-SO-CHARGE-VIEW-051
+    title: Open maintain charges on a sales order line
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - A sales order is open and a sales order line is present.
+    triggers:
+      - '(?i)^open maintain charges on (a |the )?sales order line\b'
+      - '(?i)^view (the )?line charges on (a |the )?sales order\b'
+      - '(?i)^maintain charges for (a |the )?sales order line\b'
+    required_fields: []
+    steps:
+      - action: Select the sales order line on the Sales order lines FastTab.
+        expected: The sales order line should be selected.
+        fixed: true
+      - action: On the Sales order lines FastTab toolbar, select Financials.
+        expected: The Financials commands should be displayed.
+        fixed: true
+      - action: Select Maintain charges.
+        expected: The Maintain charges page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/line-charges-specific-unit
+        title: Units of measure for line-level charges
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn writes the line command as Financials Maintain charges on the toolbar.
+      - Learn also says the Sell tab Charges group has Maintain charges, and it names Delete and the back button on that page.
+      - Learn says to close Maintain charges with the back button on the Action Pane and does not print a text label for that button.
+      - Defining the auto charge, including Category Specific unit and Specific unit match, is OOB-SO-CHARGE-027.
+      - Creating the sales order is OOB-SO-ORDER-NEW-061 and opening Totals is OOB-SO-ORDER-TOTAL-063.
+      - Learn sample amounts for Total Charges are calculation results and are not a step.
+      - Learn says the feature Unit of measure for line level charges must be on, and that it is mandatory from version 10.0.45.
+
+  - id: OOB-SO-PRICE-KEEP-052
+    title: Keep prices when a sales line unit changes
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The overwrite prices and discounts prompt is open.
+    triggers:
+      - '(?i)^keep prices when (the )?sales line unit changes\b'
+      - '(?i)^decline (the )?overwrite prices and discounts prompt\b'
+      - '(?i)^leave prices unchanged after (a |the )?unit change\b'
+    required_fields: []
+    steps:
+      - action: Select No.
+        expected: The overwrite prompt should remain open for confirmation.
+        fixed: true
+      - action: Select OK.
+        expected: The sales order should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/line-charges-specific-unit
+        title: Units of measure for line-level charges
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select No and then OK when the unit change prompts to overwrite prices and discounts.
+      - Learn sample unit dz and the Total Charges amounts are calculation results and are not steps.
+      - Opening Totals after the unit change is OOB-SO-ORDER-TOTAL-063.
+
+  - id: OOB-SO-PERIOD-PARAM-053
+    title: Configure period charge parameters
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The Accounts receivable parameters page is open.
+    triggers:
+      - '(?i)^configure (the )?period charge parameters\b'
+      - '(?i)^set (the )?period charge parameters\b'
+      - '(?i)^update (the )?period charge charges fields\b'
+    required_fields: []
+    steps:
+      - action: Select the Prices tab.
+        expected: The Prices tab should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/period-charges
+        title: Period charges
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Quantity threshold source, Site and warehouse source, Required charge code match, and Extra batch helpers on the Charges FastTab.
+      - Learn names Invoice lines, Sales order lines, Invoice line, and Sales order as the source choices.
+      - Learn recommends Invoice lines, Invoice line, and Yes unless business requirements say otherwise, and those recommendations are not steps.
+      - Learn does not print a save button on this page.
+      - Learn says the Period charges feature must be on, is on by default from version 10.0.42, and is mandatory from version 10.0.45.
+
+  - id: OOB-SO-PERIOD-RULE-054
+    title: Create a period charge rule
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The Period charge rule page is open.
+    triggers:
+      - '(?i)^create (a |the )?period charge rule\b'
+      - '(?i)^add (a |the )?period charge rule\b'
+      - '(?i)^new period charge rule\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: A new period charge rule should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/period-charges
+        title: Period charges
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Name, Description, From invoice date, To invoice date, Account code, Account relation, Site, and Warehouse on the header.
+      - Learn names Type, Monetary threshold, Currency, Charge code, Include debit charge amount only, Quantity threshold, Unit, Include debit quantity only, Charge amount, Currency for charge amount, and Revenue account on a rule line.
+      - Learn says the Line details FastTab holds a description of the selected rule line.
+      - Learn says to use the toolbar buttons to add and remove rule lines and does not print those button labels.
+      - Learn does not print a save button for the rule.
+      - Learn says to select Delete on the Action Pane for an existing rule and does not name a confirmation button.
+      - Learn example customers US-001 and US-002 and the threshold amounts are scenario values and are not steps.
+
+  - id: OOB-SO-PERIOD-EDIT-055
+    title: Edit a period charge rule
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The Period charge rule page is open.
+    triggers:
+      - '(?i)^edit (a |the )?period charge rule\b'
+      - '(?i)^update (a |the )?period charge rule\b'
+      - '(?i)^change (a |the )?period charge rule\b'
+    required_fields: []
+    steps:
+      - action: Select the rule in the list pane.
+        expected: The rule should be selected.
+        fixed: true
+      - action: Select Edit on the Action Pane.
+        expected: The selected rule should be open for edit.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/period-charges
+        title: Period charges
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select the rule in the list pane and then select Edit on the Action Pane.
+      - Learn names the same header and line fields as when a rule is created.
+      - Learn does not print a save button after the edit.
+
+  - id: OOB-SO-PERIOD-RUN-056
+    title: Run the calculate period charge job
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The Calculate period charge dialog box is open.
+    triggers:
+      - '(?i)^run (the )?calculate period charge\b'
+      - '(?i)^calculate (the )?period charges?\b'
+      - '(?i)^schedule (the )?calculate period charge\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Calculate period charge dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/period-charges
+        title: Period charges
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Customer account, Rule name, From invoice date, To invoice date, Max invoice age, and Days per free text invoice on the Parameters FastTab.
+      - Learn says to select the Recurrence link on the Run in the background tab to define a recurring schedule and does not print those schedule controls.
+      - Learn says to leave From invoice date and To invoice date blank and set Max invoice age when the job is recurring.
+      - Learn says Select OK to run or schedule the job.
+
+  - id: OOB-SO-PERIOD-VIEW-057
+    title: Inspect a period charge free text invoice
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The All free text invoices page is open.
+    triggers:
+      - '(?i)^inspect (a |the )?period charge invoice\b'
+      - '(?i)^view (the )?line invoice base\b'
+      - '(?i)^open (the )?period charge rule line details\b'
+    required_fields: []
+    steps:
+      - action: Open the free text invoice.
+        expected: The free text invoice should be displayed.
+        fixed: true
+      - action: Select the free text invoice line.
+        expected: The free text invoice line should be selected.
+        fixed: true
+      - action: On the Invoice lines toolbar, select Line invoice base.
+        expected: The Line invoice base page should be displayed.
+        fixed: true
+      - action: Select the Period charge rule line FastTab.
+        expected: The Period charge rule line FastTab should be displayed.
+        fixed: true
+      - action: Select the Lines FastTab.
+        expected: The Lines FastTab should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/period-charges
+        title: Period charges
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Line invoice base is visible only for free text invoices created by a period charge calculation.
+      - Learn does not print the control used to open the free text invoice from the list.
+
+  - id: OOB-SO-PO-DELIVERY-058
+    title: Configure delivery sync for purchase orders from sales orders
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The Procurement and sourcing parameters page is open.
+    triggers:
+      - '(?i)^configure delivery (mode )?sync(hronization)? for purchase orders\b'
+      - '(?i)^set delivery mode sync(hronization)? on (the )?procurement parameters\b'
+      - '(?i)^configure terms of delivery sync for purchase orders\b'
+    required_fields: []
+    steps:
+      - action: Open the Delivery tab.
+        expected: The Delivery tab should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/create-purchase-order-sales-order
+        title: Create purchase orders from sales orders
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Synchronize on creation, Synchronize on update, and Copy from purchase header in the For delivery type stock field group.
+      - Learn says the For delivery type direct delivery field group uses the same field names for direct delivery lines.
+      - Learn says the feature Enable purch parameters to control delivery information sync on sales and purchase orders must be on, and version 10.0.41 or later is required.
+      - Learn does not print a save button on this page.
+
+  - id: OOB-SO-PO-CREATE-059
+    title: Create a purchase order from a sales order
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - A sales order is open and its lines are entered.
+    triggers:
+      - '(?i)^create (a |the )?purchase order from (a |the )?sales order\b'
+      - '(?i)^generate (a |the )?purchase order from (a |the )?sales order\b'
+      - '(?i)^make (a |the )?purchase order from (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Sales order.
+        expected: The Sales order commands should be displayed.
+        fixed: true
+      - action: Select Purchase order.
+        expected: The Create purchase order page should be displayed.
+        fixed: true
+      - action: Select the Include all option.
+        expected: The Include all option should be selected.
+        fixed: true
+      - action: In the Vendor account field, select the drop-down button to open the lookup.
+        expected: The vendor lookup should be displayed.
+        fixed: true
+      - action: In the list, find and select the desired record.
+        expected: The vendor record should be selected.
+        fixed: true
+      - action: In the list, select the link in the selected row.
+        expected: The selected vendor should appear in Vendor account.
+        fixed: true
+      - action: Select Validate.
+        expected: The Create purchase order page should remain displayed.
+        fixed: true
+      - action: Select OK.
+        expected: A message should state that one or more purchase orders are created.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/create-purchase-order-sales-order
+        title: Create purchase orders from sales orders
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select lines individually when only a subset should become purchase orders.
+      - Learn repeats the Vendor account lookup for each sales order line and uses demo items D0001 and T0020 only as examples.
+      - Learn says Validate is selected before OK and does not describe the validation result.
+      - Learn says the message states that one or more purchase orders are created, with one purchase order per vendor.
+      - Creating the sales order and its lines is OOB-SO-ORDER-NEW-061 and OOB-SO-ORDER-LINE-062.
+
+  - id: OOB-SO-PO-REVIEW-060
+    title: Review purchase orders related to a sales order
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The sales order is open after purchase orders were created from it.
+    triggers:
+      - '(?i)^review purchase orders related to (a |the )?sales order\b'
+      - '(?i)^open related orders for (a |the )?sales order\b'
+      - '(?i)^view purchase orders created from (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select General.
+        expected: The General commands should be displayed.
+        fixed: true
+      - action: Select Related orders.
+        expected: The Related orders page should be displayed.
+        fixed: true
+      - action: Select the link in the Purchase order field.
+        expected: The purchase order should be displayed.
+        fixed: true
+      - action: Expand or collapse the Line details section.
+        expected: The Line details section should be displayed.
+        fixed: true
+      - action: Select the Product tab.
+        expected: The Product tab should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/create-purchase-order-sales-order
+        title: Create purchase orders from sales orders
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Product tab shows Reference type, Reference number, and Reference lot for the sales order relation.
+      - Learn says the Reference number link opens the originating sales order and does not make that link a required step.
+
+  - id: OOB-SO-ORDER-NEW-061
+    title: Create a sales order
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The Create sales order dialog is open.
+    triggers:
+      - '(?i)^create (a |the )?sales order\b'
+      - '(?i)^enter (the )?sales order header\b'
+      - '(?i)^add (a |the )?sales order header\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The sales order should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/create-sales-orders
+        title: Create sales orders
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Customer account on the Create sales order dialog and uses US-004 only as a demo value.
+      - Learn says the dialog can be opened from Create sales order or from New on All sales orders, and those navigation clicks are not steps.
+      - Learn does not list other header fields on this page.
+
+  - id: OOB-SO-ORDER-LINE-062
+    title: Enter sales order line details
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^enter (the )?sales order line\b'
+      - '(?i)^add (a |the )?sales order line\b'
+      - '(?i)^set (the )?sales order line dimensions\b'
+    required_fields: []
+    steps:
+      - action: Under the Sales order lines section, select the Sales order line.
+        expected: The sales order line should be selected.
+        fixed: true
+      - action: Select Dimensions.
+        expected: The dimensions choices should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The sales order line grid should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/create-sales-orders
+        title: Create sales orders
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Color, Site, Warehouse, and Save setup on the Dimensions dialog, and the demo selection of those dimensions is not a step.
+      - Learn names Item number, Color, Quantity, Unit, Site, Unit price, Discount, Discount percent, and Net amount on the line, and uses T0004 only as a demo item.
+      - Learn says the Item number and Color values can be chosen from a lookup, and those values are entered on the same line form.
+      - Learn says Sales category, Unit, Site, Unit price, and Discount can already contain values copied from the product, header, or trade agreement.
+
+  - id: OOB-SO-ORDER-TOTAL-063
+    title: Open sales order totals
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^open (the )?sales order totals\b'
+      - '(?i)^view (the )?sales order totals\b'
+      - '(?i)^show (the )?totals for (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Sales order.
+        expected: The Sales order commands should be displayed.
+        fixed: true
+      - action: Select Totals.
+        expected: The Totals dialog box should be displayed.
+        fixed: true
+      - action: Select OK.
+        expected: The sales order should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/create-sales-orders
+        title: Create sales orders
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Totals dialog box shows the subtotal amount, total invoice amount, charges, sales tax, and the customer credit limit situation.
+      - Learn does not make those amounts a step.
+      - The same Totals command is also named on the line charges page and on the sales tax totals page.
+
+  - id: OOB-SO-EXTITEM-NEW-064
+    title: Add an external item description
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The External item description page is open.
+    triggers:
+      - '(?i)^add (an |the )?external item (description|identifier)\b'
+      - '(?i)^create (an |the )?external item description\b'
+      - '(?i)^specify (an |the )?external item identifier\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: A new external item description row should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save on the Action Pane.
+        expected: The External item description page should remain open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/external-item-product-search-lookup
+        title: Use external item identifiers to add products to orders
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names ABC code, Item number, External item number, Description, External item text, and the other dimension columns.
+      - Learn says to open the customer, then Sell, then Setup, then External item description, and those navigation clicks are not steps.
+      - Learn says the feature Enable lookup based search for Sales External Item Identifier field must be on, and that it is mandatory from version 10.0.49.
+
+  - id: OOB-SO-EXTITEM-COL-065
+    title: Show the External column on sales order lines
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^show (the )?external column on (the )?sales order lines?\b'
+      - '(?i)^insert (the )?external column on (the )?sales order\b'
+      - '(?i)^add (the )?external column to (the )?sales order lines?\b'
+    required_fields: []
+    steps:
+      - action: Open the Grid options dropdown list.
+        expected: The Grid options commands should be displayed.
+        fixed: true
+      - action: Select Insert columns.
+        expected: The Insert columns dialog should be displayed.
+        fixed: true
+      - action: Select the checkbox on the row whose Field name is External.
+        expected: The External checkbox should be selected.
+        fixed: true
+      - action: Select Update.
+        expected: The External column should be displayed on the sales order line grid.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/external-item-product-search-lookup
+        title: Use external item identifiers to add products to orders
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Grid options is the button with three dots at the right side of the heading row.
+      - Learn says to find the row with Field name External and select the checkbox in that row.
+
+  - id: OOB-SO-EXTITEM-LINE-066
+    title: Add a sales order line by external item
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The sales order is open and the External column is visible.
+    triggers:
+      - '(?i)^add a product using (its |the )?external item\b'
+      - '(?i)^add (a |the )?sales order line using (an |the )?external item\b'
+      - '(?i)^search (a |the )?sales order line by external item\b'
+    required_fields: []
+    steps:
+      - action: On the Sales order line FastTab toolbar, select Add line.
+        expected: A new sales order line should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The Item number and Product name fields should be filled.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/external-item-product-search-lookup
+        title: Use external item identifiers to add products to orders
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the External column accepts a typed value or a lookup selection, and search as you type filters by External item number and Description.
+      - Learn says Item number, Product name, and other related fields are filled from the item setup.
+      - Showing the External column is OOB-SO-EXTITEM-COL-065.
+
+  - id: OOB-SO-LINE-COPY-067
+    title: Copy lines from another sales order
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The sales order that will receive the lines is open.
+    triggers:
+      - '(?i)^copy lines (from|between) (another |all )?sales orders?\b'
+      - '(?i)^copy sales order lines\b'
+      - '(?i)^copy from all on (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, on the Sales order tab, in the Copy group, select From all.
+        expected: The Copy from all dialog should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the sales order in the Headers grid.
+        expected: The sales order should be selected.
+        fixed: true
+      - action: Select the checkbox for each line to copy in the Lines grid.
+        expected: The selected lines should be marked.
+        fixed: true
+      - action: Select OK.
+        expected: The current sales order should show the copied lines.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/copy-lines-between-sales-orders
+        title: Copy lines between sales orders
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Quantity factor, Invert sign, Copy charges, Recalculate price, Copy precisely, Delete order lines, and Copy order header on the Parameters FastTab.
+      - Learn says only one sales order can be copied from at a time.
+      - Learn says the Select all checkbox selects every line of the order chosen in the Headers grid.
+      - Learn says other FastTabs on the dialog copy related records in a similar way and does not name those FastTabs.
+
+  - id: OOB-SO-TAX-VALUE-068
+    title: Set a sales tax code value
+    entity: sales tax
+    app: Finance and Operations
+    preconditions:
+      - The Sales tax codes page is open.
+    triggers:
+      - '(?i)^set (a |the )?sales tax code value\b'
+      - '(?i)^enter (the )?sales tax code values?\b'
+      - '(?i)^open values for (a |the )?sales tax code\b'
+    required_fields: []
+    steps:
+      - action: Select the sales tax code in the list pane.
+        expected: The sales tax code should be displayed.
+        fixed: true
+      - action: On the Action Pane, on the Sales tax code tab, select Values.
+        expected: The values for the sales tax code should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/sales-tax-calculation
+        title: Calculate sales totals when prices include sales tax
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Value field on the sales tax code values page.
+      - Learn example sales tax code AV_CAST and the value 50 are sample setup and are not steps.
+      - Learn does not print a save button after the value is set.
+      - Learn says the sample also uses sales tax group CA and item sales tax group AU/VI.
+
+  - id: OOB-SO-TAX-PRICE-069
+    title: Set prices include sales tax on a sales order
+    entity: sales tax
+    app: Finance and Operations
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^set prices include sales tax on (a |the )?sales order\b'
+      - '(?i)^include sales tax in (the )?sales order price\b'
+      - '(?i)^mark (a |the )?sales order as prices include sales tax\b'
+    required_fields: []
+    steps:
+      - action: Select the Header tab.
+        expected: The Header tab should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/sales-tax-calculation
+        title: Calculate sales totals when prices include sales tax
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Prices include sales tax on the Setup FastTab of the Header tab.
+      - Learn example sets that option to Yes, and that value is not a step.
+      - Creating the sales order is OOB-SO-ORDER-NEW-061 and opening Totals is OOB-SO-ORDER-TOTAL-063.
+      - Learn sample invoice amounts are calculation results and are not steps.
+
+  - id: OOB-SO-TAX-GROUP-070
+    title: Set sales tax groups on a sales order line
+    entity: sales tax
+    app: Finance and Operations
+    preconditions:
+      - A sales order line is selected.
+    triggers:
+      - '(?i)^set (the )?sales tax groups? on (a |the )?sales order line\b'
+      - '(?i)^enter (the )?item sales tax group on (a |the )?sales order line\b'
+      - '(?i)^assign sales tax groups to (a |the )?sales order line\b'
+    required_fields: []
+    steps:
+      - action: On the Line details FastTab, select the Setup tab.
+        expected: The Setup tab should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/sales-tax-calculation
+        title: Calculate sales totals when prices include sales tax
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Item sales tax group and Sales tax group on the Setup tab.
+      - Learn example values AU/VI and CA are sample setup and are not steps.
+      - Entering the sales order line is OOB-SO-ORDER-LINE-062.
+
+  - id: OOB-SO-TAX-ADJUST-071
+    title: Adjust the actual sales tax amount
+    entity: sales tax
+    app: Finance and Operations
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^adjust (the )?actual sales tax amount\b'
+      - '(?i)^override (the )?calculated sales tax\b'
+      - '(?i)^change (the )?sales tax amount on (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, on the Sell tab, select Sales tax.
+        expected: The Temporary sales tax transactions dialog box should be displayed.
+        fixed: true
+      - action: Select the Adjustment tab.
+        expected: The Adjustment tab should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The sales order should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/sales-tax-calculation
+        title: Calculate sales totals when prices include sales tax
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Actual sales tax amount and Override calculated sales tax on the Adjustment tab.
+      - Learn says Override calculated sales tax should be selected automatically when Actual sales tax amount changes.
+      - Learn example amount 400 and sales tax code AV_CAST are sample values and are not steps.
+      - Opening Totals after the adjustment is OOB-SO-ORDER-TOTAL-063.
+
+  - id: OOB-SO-HOLD-CODE-072
+    title: Create an order hold code
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The Order hold codes page is open.
+    triggers:
+      - '(?i)^create (an |the )?order hold code\b'
+      - '(?i)^add (an |the )?order hold code\b'
+      - '(?i)^set up (an |the )?order hold code\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: A new order hold code should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The order hold code should remain open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/manage-order-holds
+        title: Manage order holds
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Hold code, Description, Role, Default for sales order, and Remove inventory reservations.
+      - Learn example values Call back and Collections agent are examples and are not steps.
+      - Learn says to edit an existing hold code by selecting Edit on the Action Pane and then selecting the hold code in the list pane.
+
+  - id: OOB-SO-HOLD-APPLY-073
+    title: Place a sales order on hold
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The All sales orders page is open.
+    triggers:
+      - '(?i)^place (a |the )?sales order on hold\b'
+      - '(?i)^put (a |the )?sales order on hold\b'
+      - '(?i)^apply (an |a |the )?order hold( code)? to (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: Select the sales order.
+        expected: The sales order should be selected.
+        fixed: true
+      - action: On the Action Pane, select the Sales order tab.
+        expected: The Sales order tab should be displayed.
+        fixed: true
+      - action: Select Order holds.
+        expected: The order holds for the sales order should be displayed.
+        fixed: true
+      - action: On the Action Pane, select New.
+        expected: A new order hold should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The order hold should remain open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/manage-order-holds
+        title: Manage order holds
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Hold code on the new hold.
+      - Learn says the All sales orders grid then shows a check mark in Do not process and a pause symbol in Hold.
+      - Learn says the Pick and pack buttons for picking lists and packing slips are disabled while the order is on hold.
+      - Learn says to go back to All sales orders and does not print a back control label.
+
+  - id: OOB-SO-HOLD-CHECKOUT-074
+    title: Check out an order hold
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The Order holds page is open.
+    triggers:
+      - '(?i)^check out (an |the )?order hold\b'
+      - '(?i)^check out (a |the )?sales order hold\b'
+      - '(?i)^take checkout of (an |the )?order hold\b'
+    required_fields: []
+    steps:
+      - action: Select the hold.
+        expected: The hold should be selected.
+        fixed: true
+      - action: On the Action Pane, select the Hold checkout tab.
+        expected: The Hold checkout commands should be displayed.
+        fixed: true
+      - action: Select Check out.
+        expected: The Checked out to column should show the user.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/manage-order-holds
+        title: Manage order holds
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also names Clear checkout and Override checkout on the Hold checkout tab.
+      - Learn says the Filter field and the Show list filter the holds and does not make that a required sequence.
+      - Learn says Checked out to shows the user ID after Check out.
+
+  - id: OOB-SO-HOLD-CLEAR-075
+    title: Clear holds on a sales order
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The Order holds page is open.
+    triggers:
+      - '(?i)^clear holds on (a |the )?sales order\b'
+      - '(?i)^remove (the )?holds? from (a |the )?sales order\b'
+      - '(?i)^clear (an |the )?order hold\b'
+    required_fields: []
+    steps:
+      - action: Select the hold.
+        expected: The hold should be selected.
+        fixed: true
+      - action: On the Action Pane, select the Clear hold tab.
+        expected: The Clear hold commands should be displayed.
+        fixed: true
+      - action: Select Clear holds.
+        expected: The Order holds page should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/manage-order-holds
+        title: Manage order holds
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Clear holds is used when the order requires no changes.
+      - Learn says Clear and submit clears the holds and submits the order, and that action applies only with call center functionality.
+      - Learn does not describe the page that appears after Clear holds.
+
+  - id: OOB-SO-HOLD-MODIFY-076
+    title: Clear holds and open the sales order
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The Order holds page is open.
+    triggers:
+      - '(?i)^clear holds and (open|modify) (the )?sales order\b'
+      - '(?i)^clear and modify (a |the )?sales order hold\b'
+      - '(?i)^clear (the )?hold and open (the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: Select the hold.
+        expected: The hold should be selected.
+        fixed: true
+      - action: On the Action Pane, select the Clear hold tab.
+        expected: The Clear hold commands should be displayed.
+        fixed: true
+      - action: Select Clear and modify.
+        expected: The sales order should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/manage-order-holds
+        title: Manage order holds
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Clear and modify clears the holds and then opens the order so it can be modified.
+
+  - id: OOB-SO-CONFIRM-ONE-077
+    title: Confirm a sales order
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^confirm (a |the |one )?sales order\.?\s*$'
+      - '(?i)^post (a |the )?sales order confirmation\.?\s*$'
+      - '(?i)^confirm (the )?open sales order\.?\s*$'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Sell.
+        expected: The Sell commands should be displayed.
+        fixed: true
+      - action: Select Confirm sales order.
+        expected: The confirmation options should be displayed.
+        fixed: true
+      - action: Expand the Parameters section.
+        expected: The Parameters section should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: A confirmation prompt should be displayed.
+        fixed: true
+      - action: Select Yes.
+        expected: The sales order page should be displayed.
+        fixed: true
+      - action: Close the page.
+        expected: The previous page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/confirm-sales-orders
+        title: Confirm sales orders
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Posting, Print confirmation, and Check credit limit on the Parameters section.
+      - Learn example sets Posting and Print confirmation to Yes, and those values are not steps.
+      - Learn says Check credit limit is copied from Credit and collections parameters and can be set to None, while Mandatory credit limit on the customer still checks the limit.
+      - Learn says Select Yes and does not print the prompt text.
+      - Learn does not print a button label for Close the page.
+
+  - id: OOB-SO-CONFIRM-VIEW-078
+    title: Open the sales order confirmation
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The sales order is open after it was confirmed.
+    triggers:
+      - '(?i)^open (the )?sales order confirmation\b'
+      - '(?i)^view (the )?sales order confirmation\b'
+      - '(?i)^show (the )?sales order confirmation document\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Options.
+        expected: The Options commands should be displayed.
+        fixed: true
+      - action: Select Change view.
+        expected: The Change view commands should be displayed.
+        fixed: true
+      - action: Select Header view.
+        expected: The header view should be displayed.
+        fixed: true
+      - action: On the Action Pane, select Sell.
+        expected: The Sell commands should be displayed.
+        fixed: true
+      - action: Select Sales order confirmation.
+        expected: The sales order confirmation should be displayed.
+        fixed: true
+      - action: Close the page.
+        expected: The previous page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/confirm-sales-orders
+        title: Confirm sales orders
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Document status is Confirmation after the order is confirmed.
+      - Learn does not print a button label for Close the page.
+
+  - id: OOB-SO-CONFIRM-MANY-079
+    title: Confirm multiple sales orders
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The Confirm sales order page is open.
+    triggers:
+      - '(?i)^confirm (multiple|several) sales orders\b'
+      - '(?i)^confirm sales orders in (a )?batch\b'
+      - '(?i)^summary confirm sales orders\b'
+    required_fields: []
+    steps:
+      - action: Select Select.
+        expected: The Range tab should be displayed.
+        fixed: true
+      - action: In the list on the Range tab, find and select the record that references the Customer account field.
+        expected: The Customer account range row should be selected.
+        fixed: true
+      - action: In the Criteria field, find and select the customer account.
+        expected: The customer account should be selected.
+        fixed: true
+      - action: Select OK.
+        expected: The Overview tab should list the matching orders.
+        fixed: true
+      - action: In the Summary update for field, select Order.
+        expected: The Summary update for field should show Order.
+        fixed: true
+      - action: In the Sales order field, select the order number for the summary order.
+        expected: The summary sales order should be selected.
+        fixed: true
+      - action: Select Arrange.
+        expected: The arranged orders should be displayed.
+        fixed: true
+      - action: Select OK.
+        expected: The next confirmation options should be displayed.
+        fixed: true
+      - action: Select OK.
+        expected: The Confirm sales order page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/confirm-sales-orders
+        title: Confirm sales orders
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the query button Select.
+      - Learn says the Overview tab lists the orders that match the query.
+      - Learn says Summary update for is copied from Default values for summary update on Accounts receivable parameters.
+      - Learn says summary updates require Invoice account and Currency, and other parameters can be set on Summary update parameters.
+      - Learn prints two Select OK steps after Arrange and does not describe each dialog.
+
+  - id: OOB-SO-TOTAL-CALC-080
+    title: Set calculate sales totals parameters
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The Calculate sales totals dialog is open.
+    triggers:
+      - '(?i)^run (the )?calculate sales totals\b'
+      - '(?i)^set (the )?calculate sales totals parameters\b'
+      - '(?i)^recalculate (the )?aggregated sales totals\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/calculate-sales-totals
+        title: Calculate sales totals
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Ignore documents updated before (days), Calculate totals for sales orders, Calculate totals for sales quotations, and Number of threads on the Parameters FastTab.
+      - Learn recommends looking back 7 to 30 days for routine recalculation, and that range is not a step.
+      - Learn says Select Recurrence to set the schedule and Select Alerts for notifications, and it does not print the label of the button that starts the job.
+      - Scheduling the job is OOB-SO-TOTAL-SCHED-081.
+
+  - id: OOB-SO-TOTAL-SCHED-081
+    title: Schedule calculate sales totals
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The Calculate sales totals dialog is open.
+    triggers:
+      - '(?i)^schedule (the )?calculate sales totals\b'
+      - '(?i)^set recurrence for (the )?calculate sales totals\b'
+      - '(?i)^schedule (the )?sales totals recalculation\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Recurrence.
+        expected: The recurrence schedule should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/calculate-sales-totals
+        title: Calculate sales totals
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Select Recurrence on the Run in the background FastTab and does not print the schedule field labels.
+      - Learn says Select Alerts to configure notifications and does not list those clicks.
+      - Learn does not print the label of the button that starts the job.
+
+  - id: OOB-SO-RESP-ASSIGN-082
+    title: Assign the employee responsible on a customer
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The customer record is open.
+    triggers:
+      - '(?i)^assign (the |an )?employee responsible\b'
+      - '(?i)^set (the )?employee responsible on (a |the )?customer\b'
+      - '(?i)^update (the )?employee responsible on (a |the )?customer\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Edit.
+        expected: The customer record should be open for edit.
+        fixed: true
+      - action: Expand the Sales demographics FastTab.
+        expected: The Sales demographics FastTab should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The customer record should remain open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/default-sales-responsible-from-customer
+        title: Default the sales responsible worker from the customer
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Employee responsible on the Sales demographics FastTab.
+      - Learn says the worker must have an employment record in the current legal entity unless Assign employee responsible from other legal entities is Yes on Accounts receivable parameters.
+      - Learn does not give the clicks that set that parameter.
+      - Learn says this defaulting is on by default from version 10.0.50 and does not need a feature in feature management.
+      - Learn says changing Employee responsible on the customer does not update existing sales orders.
+
+  - id: OOB-SO-RESP-ORDER-083
+    title: Set the sales responsible worker on a sales order
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^set (the )?sales responsible( worker)? on (a |the )?sales order\b'
+      - '(?i)^change (the )?sales responsible( worker)?\b'
+      - '(?i)^review (the )?sales responsible on (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: Switch to the Header view.
+        expected: The header view should be displayed.
+        fixed: true
+      - action: Expand the Setup FastTab.
+        expected: The Setup FastTab should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The sales order should remain open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/default-sales-responsible-from-customer
+        title: Default the sales responsible worker from the customer
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Sales responsible and Sales taker on the Setup FastTab.
+      - Learn says Sales responsible defaults from the ordering customer Employee responsible, and Sales taker defaults from the worker of the user who created the order.
+      - Learn says the worker lookups show only active workers.
+      - Learn says a blank Employee responsible leaves Sales responsible unchanged.
+      - Learn says changing Customer account reapplies the new customer default when Employee responsible is not blank.
+      - Creating the sales order is OOB-SO-ORDER-NEW-061.
+      - Learn says orders from quotations or sales agreements can copy these workers, and those document clicks are not on this page.
+
+  - id: OOB-SO-PAYLINK-NEW-084
+    title: Create a payment link for a sales order
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^create (a |the )?payment link( for (a |the )?sales order)?\b'
+      - '(?i)^generate (a |the )?payment link\b'
+      - '(?i)^create (a |the )?pay by link for (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: Select the Header tab.
+        expected: The Header tab should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select the Manage tab.
+        expected: The Manage tab should be displayed.
+        fixed: true
+      - action: Open the Credit card menu.
+        expected: The Credit card commands should be displayed.
+        fixed: true
+      - action: Select Create payment link.
+        expected: The payment link page should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Create link.
+        expected: The payment link should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/pay-by-link-with-adyen-connector
+        title: Pay-by-link payment with the Dynamics 365 Payment Connector for Adyen (preview)
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Method of payment on the Price and discount FastTab of the Header tab.
+      - Learn says Settlement type on the Setup FastTab might need to be None, as with credit cards.
+      - Learn says customer information is prepopulated on the payment link page.
+      - Learn says the salesperson copies the payment link and does not print a copy button.
+      - Learn says the screen refreshes every five seconds to check for the payment.
+      - Learn says this is a preview feature, and preview features are not meant for production use and might have restricted functionality.
+      - Learn says pay-by-link payment requires version 10.0.47 or later.
+      - Learn says the customer completes the payment outside Supply Chain Management.
+
+  - id: OOB-SO-PAYLINK-LATER-085
+    title: Select pay later on a payment link
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The payment link page is open.
+    triggers:
+      - '(?i)^pay later for (a |the )?sales order\b'
+      - '(?i)^choose pay later on (a |the )?payment link\b'
+      - '(?i)^hold (a |the )?sales order for pay later\b'
+    required_fields: []
+    steps:
+      - action: Select Pay later.
+        expected: The payment link page should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/pay-by-link-with-adyen-connector
+        title: Pay-by-link payment with the Dynamics 365 Payment Connector for Adyen (preview)
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the Pay later button is on the payment link dialog when pay later is enabled.
+      - Learn does not describe the page that appears after Pay later.
+      - Learn says pay later applies a hold code and waits for payment for the configured duration.
+      - Learn says this is a preview feature, and preview features are not meant for production use and might have restricted functionality.
+
+  - id: OOB-SO-PAYLINK-STATUS-086
+    title: Check a sales order payment link status
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^check (a |the )?sales order payment link status\b'
+      - '(?i)^check (the )?asynchronous payment status\b'
+      - '(?i)^refresh (the )?payment link status\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select the Sales order tab.
+        expected: The Sales order tab should be displayed.
+        fixed: true
+      - action: Select Asynchronous payments.
+        expected: The payment links for the sales order should be displayed.
+        fixed: true
+      - action: On the Action Pane, select Check status.
+        expected: The payment link status should be refreshed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/pay-by-link-with-adyen-connector
+        title: Pay-by-link payment with the Dynamics 365 Payment Connector for Adyen (preview)
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Asynchronous payments is in the Payments group on the Sales order tab.
+      - Learn says an Active status means the payment is not yet processed or the customer has not paid.
+      - Learn says this is a preview feature, and preview features are not meant for production use and might have restricted functionality.
+
+  - id: OOB-SO-PAYLINK-CANCEL-087
+    title: Cancel a sales order payment link
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The asynchronous payments page is open.
+    triggers:
+      - '(?i)^cancel (a |the )?payment link\b'
+      - '(?i)^cancel (a |the )?sales order payment link\b'
+      - '(?i)^void (a |the )?unused payment link\b'
+    required_fields: []
+    steps:
+      - action: Select the payment link.
+        expected: The payment link should be selected.
+        fixed: true
+      - action: On the Action Pane, select Cancel.
+        expected: The asynchronous payments page should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/pay-by-link-with-adyen-connector
+        title: Pay-by-link payment with the Dynamics 365 Payment Connector for Adyen (preview)
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Cancel is available only when the customer has not used the link for payment.
+      - Learn does not name a confirmation button after Cancel.
+      - Learn also says the salesperson can cancel the payment link from the payment link dialog and does not print that button label.
+      - Learn says this is a preview feature, and preview features are not meant for production use and might have restricted functionality.
+
+  - id: OOB-SO-PAYLINK-METHOD-088
+    title: Enable pay by link on a method of payment
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Methods of payment page is open.
+    triggers:
+      - '(?i)^enable pay by link on (a |the )?method of payment\b'
+      - '(?i)^allow pay by link for (a |the )?method of payment\b'
+      - '(?i)^turn on pay by link for (a |the )?method of payment\b'
+    required_fields: []
+    steps:
+      - action: Select the method of payment.
+        expected: The method of payment should be selected.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/pay-by-link-with-adyen-connector
+        title: Pay-by-link payment with the Dynamics 365 Payment Connector for Adyen (preview)
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Allow pay by link and Allow pay later on the General FastTab for methods of payment whose Payment type is Credit card or Electronic payment.
+      - Learn also names Hold code for payment confirmation and Order hold timeout for pending payments (minutes) on Accounts receivable parameters, General tab, Sales setup FastTab, and does not make those clicks part of this recipe.
+      - Learn says to schedule Process asynchronous payments for sales orders from Retail and Commerce, Retail and Commerce IT, Payments, then Recurrence, then OK twice.
+      - Learn says Commerce shared parameters, Payment notifications tab, has Payment notifications end point URL, Data verification HMAC key, and Payment notifications client ID, and Save is on the Action Pane.
+      - Learn says Payment services Custom settings can hold PaymentLinkDuration_Orders, Store, and RequiredShopperFields.
+      - Learn feature management names Enable unified payments experience in POS, Enable Payments Notification feature, Enable Pay By Link Payment feature, and Enable asynchronous payments for sales orders, and it says the two POS features do not affect sales orders.
+      - Learn says setup of the connector requires a Dynamics 365 Commerce license, and saving the HMAC details requires the Administrator or Commerce Payment Administrator role in Microsoft Power Platform.
+      - Learn Azure portal and Adyen portal steps are outside Finance and Operations and are not recipes.
+      - Learn says this is a preview feature, and preview features are not meant for production use and might have restricted functionality.
+      - Learn does not print a save button on Methods of payment in this procedure.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/establishments-on-sales-order-lines
+    reason: The page explains establishment defaulting and invoice validation and does not give a click-by-click sequence.

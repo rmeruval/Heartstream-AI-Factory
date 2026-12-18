@@ -1,0 +1,1048 @@
+area: dualwrite-setup-maps
+recipes:
+  - id: OOB-DW-LCS-CONFIGURE-001
+    title: Set up dual-write from Lifecycle Services
+    entity: connection
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Lifecycle Services Environment Details page is open.
+    triggers:
+      - '(?i)^\s*set up dual-write from lifecycle services\b'
+      - '(?i)^\s*configure dual-write from lifecycle services\b'
+      - '(?i)^\s*link (the |a )?finance and operations environment from lifecycle services\b'
+    required_fields: []
+    steps:
+      - action: Expand the Power Platform Integration section.
+        expected: The Dual-write application button should be displayed.
+        fixed: true
+      - action: Select the Dual-write application button.
+        expected: The terms and conditions should be displayed.
+        fixed: true
+      - action: Select Configure.
+        expected: A prompt to continue should be displayed.
+        fixed: true
+      - action: Select OK.
+        expected: The environment details page should remain available so setup progress can be refreshed.
+        fixed: true
+      - action: Select Link to Power Platform environment.
+        expected: A hyperlink to the dual-write administration area should be displayed when linking is complete.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/lcs-setup
+        title: Dual-write setup from Lifecycle Services
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn places these clicks on the Lifecycle Services Environment Details page. The recipe app value is Dual-write (Finance and Operations) because the library has no Lifecycle Services app value.
+      - Learn says to review the terms and conditions and then select Configure, and does not name the page the Dual-write application button opens.
+      - Learn says to select OK to continue, and does not name the prompt.
+      - Learn says setup typically takes 30 minutes or less, and linking typically takes less than five minutes. No wait step is written.
+      - Learn says to refresh the environment details page to monitor progress and does not print a Refresh label. Learn says a message informs you whether setup succeeded or failed, and that errors must be fixed before the next step.
+      - Learn says to use the hyperlink to sign in to the dual-write administration area and does not print the hyperlink text, so that sign-in is not a step.
+      - Learn says Power Platform integration for cloud-hosted development environments is deprecated and is not supported, and to use a Sandbox environment or a Unified Developer Environment.
+      - Learn describes a linking-mismatch warning and error code DW9003. The fixes point to other articles and are not clicks on this page.
+
+  - id: OOB-DW-HEALTH-RUN-001
+    title: Run the dual-write health check
+    entity: health check
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Dual-write page is open in the finance and operations apps environment.
+    triggers:
+      - '(?i)^\s*run (the |a )?dual-write health check\b'
+      - '(?i)^\s*start (the |a )?dual-write health check\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Health check.
+        expected: The dual-write health check wizard should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-health-check
+        title: Dual-write health check
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to follow the steps in the dual-write health check wizard and does not print the wizard control labels.
+      - Learn says the check has a prerequisite health check and a dependency validation, and that all errors in the prerequisite health check must be fixed before the dependency validation is done.
+      - Learn names the dependency validations APIHubConnection, StaleConfiguration, and BusinessUnit.
+      - Learn lists error codes on this page and points their fixes to other articles, except the company list and the default owning team clicks written as their own recipes.
+
+  - id: OOB-DW-HEALTH-LEGAL-001
+    title: View legal entities on the Dual-write page
+    entity: legal entity
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Dual-write page is open in the finance and operations apps environment.
+    triggers:
+      - '(?i)^\s*view (the )?legal entities on (the )?dual-write page\b'
+      - '(?i)^\s*open (the )?legal entities tab on (the )?dual-write page\b'
+    required_fields: []
+    steps:
+      - action: Select Environment details.
+        expected: Environment details should be displayed.
+        fixed: true
+      - action: Select the Legal entities tab.
+        expected: The list of legal entities should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-health-check
+        title: Dual-write health check
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select Environment details on the Dual-write page and review the list on the Legal entities tab. It does not say to select the tab as a separate control.
+      - Learn says to review the records in the Company (cdm_company) table in Dataverse and does not give those clicks on this page.
+      - The edit-legal-entity page calls the same area the Environment details button. This recipe keeps the health-check page wording.
+
+  - id: OOB-DW-HEALTH-TEAM-001
+    title: Read the default owning team on a company
+    entity: company
+    app: Dual-write (Dataverse)
+    preconditions:
+      - The Power Apps maker portal is open.
+    triggers:
+      - '(?i)^\s*read (the )?default owning team on (a |the )?company\b'
+      - '(?i)^\s*show (the )?default owning team column\b'
+    required_fields: []
+    steps:
+      - action: Select the environment that has the dual-write link to the finance and operations apps environment.
+        expected: The selected environment should be shown.
+        fixed: true
+      - action: Open the Tables list.
+        expected: The Tables list should be displayed.
+        fixed: true
+      - action: Open the Company table.
+        expected: The Company table should be displayed.
+        fixed: true
+      - action: Select to show the Default owning team column.
+        expected: The Default owning team column should be displayed.
+        fixed: true
+      - action: Read the Default owning team column.
+        expected: A value should be shown for every company that is selected to sync with dual-write maps.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-health-check
+        title: Dual-write health check
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select to show the Default owning team column when it is not already shown, and does not print that control label.
+      - Learn says to ensure a value is selected for every company that is selected to sync, and that the appropriate security roles are assigned to the selected default owning teams. It does not print the control used to select the value, so this recipe reads the column.
+      - Learn does not describe the screen after the environment is selected.
+
+  - id: OOB-DW-MAP-OPEN-001
+    title: Open Dual-write from Data management
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Data management workspace is open.
+    triggers:
+      - '(?i)^\s*open (the )?dual-write page from data management\b'
+      - '(?i)^\s*open (the )?dual write tile\b'
+    required_fields: []
+    steps:
+      - action: Select the Dual Write tile.
+        expected: The Dual-write page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/enable-entity-map
+        title: Enable table maps for dual-write
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints the tile label as Dual Write.
+      - Learn says that if table maps are missing or the page is blank, apply the Dual-write application solutions from the initial system setup. It does not give those Apply clicks.
+      - Learn names statuses Not running, Initializing, Running, Paused, and Resuming. Not running offers Run. Initializing and Resuming offer no action. Running offers Stop and Pause. Paused offers Run.
+
+  - id: OOB-DW-MAP-RUN-001
+    title: Run a dual-write table map
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Dual-write table map list is open.
+    triggers:
+      - '(?i)^\s*run (the |a )?dual-write (table )?map\b'
+      - '(?i)^\s*enable (the |a )?dual-write (table )?map\b'
+      - '(?i)^\s*run (the |a )?table map for dual-write\b'
+    required_fields: []
+    steps:
+      - action: Select the table map.
+        expected: The table map should be selected.
+        fixed: true
+      - action: Select Run.
+        expected: A dialog that lists the dependent tables should be displayed.
+        fixed: true
+      - action: Select Run in the dialog box.
+        expected: The table map list page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/enable-entity-map
+        title: Enable table maps for dual-write
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn's example table map name is Customers V3-Contacts. That name is an example.
+      - Learn says the table map and its related tables then go through the initial write phase. This recipe does not state that data synchronized.
+      - Learn says a Master for initial sync value is selected in this dialog when the same keys exist on both sides with competing attribute values. That click is its own recipe. Learn says the value does not control direction and that Dataverse is the default. The default is not written as a step value.
+      - Learn says you can select Show related table map(s), clear the Initial Sync checkbox, cancel the selection of a related table, or drag table maps to change order. Show related and the Initial Sync checkbox are their own recipes. Learn does not print a control label for canceling a selection or for the drag.
+
+  - id: OOB-DW-MAP-MASTER-001
+    title: Set Master for initial sync on a table map
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The run dialog for a table map is open.
+    triggers:
+      - '(?i)^\s*set (the )?master for initial sync\b'
+      - '(?i)^\s*choose (the )?master for initial sync\b'
+    required_fields: []
+    steps:
+      - action: Select a Master for initial sync value for every entity map in the list.
+        expected: The selected master should be shown for each entity map.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/enable-entity-map
+        title: Enable table maps for dual-write
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select a Master for initial sync value when records with the same keys are found on both sides and the keys have competing attribute values.
+      - Learn says the value is used only to resolve conflicts and does not control the direction data moves.
+      - Learn says Dataverse is used by default. That default is not entered in the step.
+
+  - id: OOB-DW-MAP-RELATED-001
+    title: Show related dual-write table maps
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The run dialog for a table map is open.
+    triggers:
+      - '(?i)^\s*show (the )?related (dual-write )?table maps?\b'
+    required_fields: []
+    steps:
+      - action: Select the Show related table map(s) option.
+        expected: The related table maps should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/enable-entity-map
+        title: Enable table maps for dual-write
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints the option as Show related table map(s).
+
+  - id: OOB-DW-MAP-SKIPCHECK-001
+    title: Clear the Initial Sync checkbox
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The run dialog for a table map is open.
+    triggers:
+      - '(?i)^\s*skip (the )?initial synchronization when running (a |the )?table map\b'
+      - '(?i)^\s*skip initial synchronization on (the |a )?table map dialog\b'
+    required_fields: []
+    steps:
+      - action: Clear the Initial Sync checkbox.
+        expected: The Initial Sync checkbox should be cleared.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/enable-entity-map
+        title: Enable table maps for dual-write
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says clearing the Initial Sync checkbox skips the initial synchronization. This recipe does not state a sync result.
+      - Learn prints Initial Sync on the checkbox. The control that turns on live writes from the Initial sync details tab is a different recipe.
+
+  - id: OOB-DW-MAP-PAUSE-001
+    title: Pause a dual-write table map
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Dual-write table map list is open and the table map status is Running.
+    triggers:
+      - '(?i)^\s*pause (the |a )?dual-write (table )?map\b'
+      - '(?i)^\s*pause (the |a )?table map\b'
+    required_fields: []
+    steps:
+      - action: Select the table map.
+        expected: The table map should be selected.
+        fixed: true
+      - action: Select Pause.
+        expected: The option to pause related tables should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/enable-entity-map
+        title: Enable table maps for dual-write
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the pause behavior is similar to Run and that you have the option to pause all the related tables. It does not print the confirm control in that dialog.
+      - Learn lists Pause as an available action while the status is Running.
+
+  - id: OOB-DW-MAP-STOP-001
+    title: Stop a dual-write table map
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Dual-write table map list is open and the table map status is Running.
+    triggers:
+      - '(?i)^\s*stop (the |a )?dual-write (table )?map\b'
+      - '(?i)^\s*stop (the |a )?table map\b'
+    required_fields: []
+    steps:
+      - action: Select the table map.
+        expected: The table map should be selected.
+        fixed: true
+      - action: Select Stop.
+        expected: The Stop action should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/enable-entity-map
+        title: Enable table maps for dual-write
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn lists Stop as an available action while the status is Running and does not describe the page or status after Stop.
+      - The customize-mappings page says to stop table maps before changing them, otherwise changes are not saved. It does not repeat these clicks.
+
+  - id: OOB-DW-MAP-INITTAB-001
+    title: Open the Initial sync details tab
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The table map list page is open.
+    triggers:
+      - '(?i)^\s*open (the )?initial sync details\b'
+      - '(?i)^\s*view (the )?initial sync details\b'
+    required_fields: []
+    steps:
+      - action: Select the Initial sync details tab.
+        expected: Details about errors that occur while pre-existing data is copied should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/enable-entity-map
+        title: Enable table maps for dual-write
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says you can view the details on the Initial sync details tab. It does not say to select the tab as a separate control.
+      - Learn says the tab shows details about errors that occur while pre-existing data is copied.
+
+  - id: OOB-DW-MAP-SKIPLIVE-001
+    title: Skip initial sync and turn on live writes
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Initial sync details tab is open.
+    triggers:
+      - '(?i)^\s*turn on live writes for (a |the )?table map\b'
+      - '(?i)^\s*skip (the )?initial write phase\b'
+    required_fields: []
+    steps:
+      - action: Select Skip initial sync.
+        expected: Live writes should be turned on.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/enable-entity-map
+        title: Enable table maps for dual-write
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Skip initial sync to skip the initial write phase and turn on live writes. The expected result is that control result. It is not a record-level sync outcome.
+      - This control is not the Initial Sync checkbox in the run dialog.
+
+  - id: OOB-DW-SEC-ROLE-001
+    title: Assign a security role to a dual-write team
+    entity: security role
+    app: Dual-write (Dataverse)
+    preconditions:
+      - The Power Platform admin center Environments page is open.
+      - The team name has already been recorded.
+    triggers:
+      - '(?i)^\s*assign (a |the )?dual-write security role\b'
+      - '(?i)^\s*assign (a )?security role to (a |the )?dual-write team\b'
+    required_fields: []
+    steps:
+      - action: Select the Power Apps environment that is associated with the Dataverse environment.
+        expected: The environment should be displayed.
+        fixed: true
+      - action: On the Access tab, in the Teams section, select See all.
+        expected: The teams should be displayed.
+        fixed: true
+      - action: Select the team name that matches the recorded name.
+        expected: The team should be selected.
+        fixed: true
+      - action: On the toolbar, select Manage Security Roles.
+        expected: The list of the security roles should be displayed.
+        fixed: true
+      - action: In the list of the security roles, select a role that has read permissions to the Dataverse table.
+        expected: The selected role should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/security-roles
+        title: Set up dual-write security roles and permissions
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to find and select the Power Apps environment. It does not describe the screen after the environment is selected.
+      - Learn does not print a sample team name. Earlier on the page, Learn tells you to sign in and open a teams query URL. That query is not a product control, so it is not a step.
+      - Learn names Dual-write runtime user and Dual-write app user for Dataverse users, the default owning team on the cdm_company record, a business user doing live synchronization, and the owning team for global records.
+      - Learn names System customizer or System administrator in Dataverse, and System Administrator in finance and operations apps, for a maker who must update table maps.
+      - Learn says a custom security role can be created and does not give those clicks. Learn's examples of built-in roles include Salesperson and Sales Manager.
+      - Learn says the global address book and party model solution needs a custom role and points to another article for the entity list.
+
+  - id: OOB-DW-OWNER-SET-001
+    title: Set the owning team on a global table map
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - A global table map is open under Table mappings.
+    triggers:
+      - '(?i)^\s*set (the )?owning team on (a |the )?global table map\b'
+      - '(?i)^\s*change (the )?owning team for (a |the )?global table\b'
+    required_fields: []
+    steps:
+      - action: In the Update owning team section, select a team in the Owning team field.
+        expected: The selected team should be shown.
+        fixed: true
+      - action: Select Save.
+        expected: The owning team value should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/user-specified-team-owner
+        title: User-specified team owner
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says a blank Owning team value indicates the default team. The blank value is not entered in a step.
+      - Learn's example table map is Global Products. That name is an example.
+      - Learn says to pick a new team after you create a new map with a new version, and does not describe the page after Save.
+      - Learn says the owning team setting works across initial and live sync and does not transfer across environments.
+      - Learn says the owner is shown on integrated records after initial sync and does not give the clicks for that view.
+
+  - id: OOB-DW-MAP-COLUMN-001
+    title: Customize a dual-write column mapping
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Dual-write page is open on the Table mappings tab.
+      - The table map is stopped.
+    triggers:
+      - '(?i)^\s*customize (a |the )?(dual-write )?column mapping\b'
+      - '(?i)^\s*change (a |the )?dual-write column mapping\b'
+    required_fields: []
+    steps:
+      - action: Select the table map to customize.
+        expected: The table map should be selected.
+        fixed: true
+      - action: Select a new or custom column from the finance and operations app or Dataverse.
+        expected: The selected column should be shown.
+        fixed: true
+      - action: Select the map type.
+        expected: The synchronization direction choices should be displayed.
+        fixed: true
+      - action: Select Save.
+        expected: Prompts for a publisher and a version number should be displayed.
+        fixed: true
+      - action: Enter the publisher and version number using Test Data.
+        expected: The publisher and version number should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/customizing-mappings
+        title: Customize table and column mappings
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to stop table maps before changing them, otherwise changes are not saved. The Stop clicks are OOB-DW-MAP-STOP-001.
+      - Learn does not print the column picker label.
+      - Learn describes bidirectional and unidirectional column assignment, with and without transforms, as symbols and does not print text labels for those symbols.
+      - Learn names transform types Default and Value map.
+      - Learn says the Worker Personal details entity in Dataverse does not contain the Professional Suffix field, and that new values cannot be saved to the Professional Suffix and Personal Suffix fields of the Worker entity while mapping Worker Personal details from Dataverse to the Worker entity. Learn says the DirNameAffixPersonalSuffix data source contains these fields.
+      - Learn does not describe the page after the publisher and version prompts.
+
+  - id: OOB-DW-MAP-ADDCOL-001
+    title: Add a dual-write column mapping
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The table mapping being customized is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?dual-write column mapping\b'
+      - '(?i)^\s*add (a |the )?column mapping on (a |the )?table map\b'
+    required_fields: []
+    steps:
+      - action: Select Add mapping.
+        expected: A list of existing or custom columns should be displayed.
+        fixed: true
+      - action: Select an existing or custom column in the list.
+        expected: The column should be added to the mapping.
+        fixed: true
+      - action: Select Save.
+        expected: Prompts for a publisher and a version number should be displayed.
+        fixed: true
+      - action: Enter the publisher and version number using Test Data.
+        expected: The publisher and version number should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/customizing-mappings
+        title: Customize table and column mappings
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn's illustration example is a birthdate column. That name is an example.
+      - Learn says to select Save and then follow the prompts to specify a publisher and a version number. It does not describe the page after the prompts.
+      - Learn says that when you create a new solution that uses modified table maps, you must specify the same publisher.
+
+  - id: OOB-DW-MAP-JSON-001
+    title: Show the value map JSON
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Transform section of the slide out pane is open.
+    triggers:
+      - '(?i)^\s*show (the )?value map json\b'
+      - '(?i)^\s*open (the )?transform json\b'
+    required_fields: []
+    steps:
+      - action: Select Show JSON.
+        expected: The field with the generated JSON for the value mappings should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/customizing-mappings
+        title: Customize table and column mappings
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says modifying and saving the JSON updates the value mapping fields, and does not print a separate save control for that field.
+      - Learn says entering the word null in a value mapping field is treated as a string. Learn shows a sample JSON document. That document is not entered in a step.
+
+  - id: OOB-DW-MAP-FILTER-001
+    title: Filter a dual-write table map
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The table mapping page is open.
+    triggers:
+      - '(?i)^\s*filter (a |the )?dual-write table map\b'
+      - '(?i)^\s*filter data on (a |the )?table map\b'
+    required_fields: []
+    steps:
+      - action: Select the filter button.
+        expected: The Edit query dialog box should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The filters should be shown in the Edit query dialog box.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/customizing-mappings
+        title: Customize table and column mappings
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn identifies the control as the filter button with a funnel symbol and does not print a text label.
+      - Learn's example returns accounts where the account type equals 3. That value is an example and is not written in the step.
+      - Learn does not name the fields in the Edit query dialog box, so the entry step takes its fields from the story.
+      - Learn does not name the control that closes the Edit query dialog box.
+      - Learn says dual-write source filters do not support nested lookups, and that query filters with the contains operator are not supported.
+      - Learn names comparison operators eq, ne, gt, ge, lt, and le, and logical operators and, or, and not.
+
+  - id: OOB-DW-MAP-ADDTABLE-001
+    title: Add a dual-write table map
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Dual-write page is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?dual-write table map\b'
+      - '(?i)^\s*create (a |the )?dual-write table map\b'
+    required_fields: []
+    steps:
+      - action: Select Add table map.
+        expected: The add table map flow should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/customizing-mappings
+        title: Customize table and column mappings
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn's example name is Address books. That name is an example.
+      - Learn does not name the fields or the next control after Add table map.
+      - Learn says to confirm the table maps that were modified and added, and to enable and test them, and does not print a Confirm control.
+      - Learn says that when you create a new solution that uses these modified table maps, you must specify the same publisher.
+
+  - id: OOB-DW-LEGAL-ADD-001
+    title: Add a legal entity after dual-write setup
+    entity: legal entity
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Dual-write table map list page is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?legal entity after dual-write setup\b'
+      - '(?i)^\s*add (a |the )?company to (the )?dual-write connection\b'
+    required_fields: []
+    steps:
+      - action: Select the Environment details button.
+        expected: The Legal entities tab should show the companies selected to link the environments.
+        fixed: true
+      - action: Select the Legal entities tab.
+        expected: The company list should be displayed.
+        fixed: true
+      - action: Select Add legal entity.
+        expected: The legal entity list should be ready for another company.
+        fixed: true
+      - action: Select or clear Skip initial writes for newly added legal entities.
+        expected: The option should show the chosen state.
+        fixed: true
+      - action: Select Save.
+        expected: A banner should display that the legal entities are updated successfully.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/edit-legal-entity
+        title: Edit a legal entity after dual-write setup
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn's example of a company already on the tab is USMF, and its example of a company to add is GBSI. Those names are examples and are not written in the steps.
+      - Learn says you are on the Legal entities tab after Environment details. Selecting the tab is included because the list is on that tab.
+      - Learn does not describe a picker after Add legal entity.
+      - Learn says the wizard can remove a company and does not print a remove control.
+      - Learn says the banner appears after the process completes. Learn says that if Skip initial writes for newly added legal entities is not selected, table maps that are running or paused go through the initial write process, and that you should not modify table maps until it completes.
+      - Learn says initial writes support up to 40 legal entities. Above that, initial writes are not processed for the newly added legal entities.
+      - Learn says the operation fails if a table map is already in the Initial writes state, or if you remove a company while a table map is in the Paused state.
+      - The health-check page says select Environment details, without the word button. This recipe keeps the edit-legal-entity wording.
+
+  - id: OOB-DW-KEY-ALTKEY-001
+    title: Check an alternate key on a Dataverse table
+    entity: integration key
+    app: Dual-write (Dataverse)
+    preconditions:
+      - The Power Apps maker portal is open.
+    triggers:
+      - '(?i)^\s*check (the |an )?alternate key on (a |the )?dataverse table\b'
+      - '(?i)^\s*verify (the |an )?alternate key for dual-write\b'
+    required_fields: []
+    steps:
+      - action: Select the Dataverse environment.
+        expected: The selected environment should be shown.
+        fixed: true
+      - action: Open the Dataverse table that is selected in the dual-write table map.
+        expected: The Dataverse table should be displayed.
+        fixed: true
+      - action: Read the alternate keys for the Dataverse table.
+        expected: At least one alternate key should be defined for the Dataverse table.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-integration-keys
+        title: Manage dual-write integration keys
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to open the Power Apps maker portal and select your Dataverse environment, then open the Dataverse table selected in the dual-write table map and ensure that at least one alternate key is defined.
+      - Learn does not print the control that creates an alternate key.
+      - Learn says to define integration keys only for Dataverse tables, and that finance and operations entities do not require integration keys.
+      - Learn says the alternate key used for the integration key should include only columns that application users cannot change.
+
+  - id: OOB-DW-KEY-REFRESH-001
+    title: Refresh dual-write integration keys
+    entity: integration key
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Dual-write administration workspace is open.
+    triggers:
+      - '(?i)^\s*refresh (the )?dual-write integration keys\b'
+      - '(?i)^\s*refresh tables for (an |the )?integration key\b'
+    required_fields: []
+    steps:
+      - action: Select the related table map.
+        expected: The table map should be selected.
+        fixed: true
+      - action: On the Action Pane, select Refresh tables.
+        expected: Integration keys for the table should be generated.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-integration-keys
+        title: Manage dual-write integration keys
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn calls this page the Dual-write administration workspace. Other pages in this batch call the same area the Dual-write page.
+      - Learn says integration keys are automatically generated from the alternate keys on the Dataverse table. This recipe does not state that records synchronized.
+      - Learn says you can refresh keys that are missing or incorrect, for example after an integration-key error, and does not name that error code on this page.
+      - Learn does not describe a confirmation after Refresh tables.
+
+  - id: OOB-DW-KEY-EDIT-001
+    title: Update a dual-write integration key
+    entity: integration key
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Dual-write administration workspace is open.
+    triggers:
+      - '(?i)^\s*update (a |the )?dual-write integration key\b'
+      - '(?i)^\s*modify (a |the )?dual-write integration key\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Environment details.
+        expected: Environment details should be displayed.
+        fixed: true
+      - action: Select the Integration key tab.
+        expected: The integration keys for the Dataverse tables in dual-write maps should be listed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The key properties should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The integration key should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-integration-keys
+        title: Manage dual-write integration keys
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to add, remove, or update the key properties for the integration key of the selected Dataverse table, and does not print separate control labels or field names. The entry step takes its fields from the story.
+      - Learn says the Integration key page lists one key for each Dataverse table included in a dual-write map.
+      - Learn does not describe the page after Save.
+      - Learn states mapping requirements for integration key fields and does not give clicks for them on this page.
+
+  - id: OOB-DW-PAUSE-QUEUE-001
+    title: View queued records for a paused table map
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - A table map in the Paused state is open.
+    triggers:
+      - '(?i)^\s*view queued records for (a |the )?paused table map\b'
+      - '(?i)^\s*open (the )?queued records for (a |the )?table map\b'
+    required_fields: []
+    steps:
+      - action: Select the Queued records tab.
+        expected: The queued records and the Total queued record count line should be displayed.
+        fixed: true
+      - action: Select Load more.
+        expected: More queued records should be displayed in the paginated view.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/pause-for-maintenance
+        title: Pause dual-write for maintenance
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says a pause can be active for a maximum of only one day, and that there is a maximum size of 1 GB of queued records. Learn says pending changes can be lost if paused maps are not reactivated in less than one day. No wait step is written.
+      - Learn says reaching either limit blocks additional records until the sync is resumed and the queued records are caught up.
+      - Learn says records can be filtered by the integration key and does not print the filter control label.
+      - Learn says queued records are stored in secure Microsoft Azure storage.
+
+  - id: OOB-DW-PAUSE-CATCHUP-001
+    title: Catch up synchronization of queued records
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The resume choices for a paused table map are displayed.
+    triggers:
+      - '(?i)^\s*catch up synchronization of queued records\b'
+      - '(?i)^\s*resume (a |the )?table map and catch up queued records\b'
+    required_fields: []
+    steps:
+      - action: Select Catch up synchronization of queued records.
+        expected: The Catch up synchronization of queued records option should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/pause-for-maintenance
+        title: Pause dual-write for maintenance
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not print the control that opens these resume choices. The enable-table-maps page lists Run as the available action while the status is Paused, and does not say that Run opens these choices. No Resume label is printed.
+      - Learn says this option handles records in the queue before live synchronization of new records, and that new records continue to be added to the queue until the queue is processed.
+
+  - id: OOB-DW-PAUSE-PRESERVE-001
+    title: Skip to live synchronization and preserve queued records
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The resume choices for a paused table map are displayed.
+    triggers:
+      - '(?i)^\s*skip to live synchronization preserving queued records\b'
+    required_fields: []
+    steps:
+      - action: Select Skip to live synchronization preserving queued records to catch up errors for retry.
+        expected: The option should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/pause-for-maintenance
+        title: Pause dual-write for maintenance
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints this option as Skip to live synchronization preserving queued records to catch up errors for retry.
+      - Learn says live synchronization of new records resumes immediately and queued records move to the Catch-up errors list, where retried records are processed asynchronously.
+      - Learn does not print the control that opens the resume choices.
+
+  - id: OOB-DW-PAUSE-DISCARD-001
+    title: Skip to live synchronization and discard queued records
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The resume choices for a paused table map are displayed.
+    triggers:
+      - '(?i)^\s*skip to live synchronization and discard queued records\b'
+    required_fields: []
+    steps:
+      - action: Select Skip to live synchronization and discard queued records.
+        expected: The option should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/pause-for-maintenance
+        title: Pause dual-write for maintenance
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says live synchronization resumes immediately and queued records are discarded and are not synchronized with the destination app.
+      - Learn does not print the control that opens the resume choices.
+
+  - id: OOB-DW-PAUSE-SKIPLIVE-001
+    title: Skip to live sync while a table map is resuming
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The table map is resuming and queued records are being processed.
+    triggers:
+      - '(?i)^\s*skip to live sync while (a |the )?table map is resuming\b'
+    required_fields: []
+    steps:
+      - action: Select Skip to live sync.
+        expected: The Skip to live sync action should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/pause-for-maintenance
+        title: Pause dual-write for maintenance
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Skip to live sync is available while a table map is resuming and queued records are being processed.
+      - Learn says live synchronization of new records resumes immediately rather than adding those new records to the queue.
+      - The Preserve queued records to catch-up errors option is a separate recipe. Learn prints catch-up with a hyphen on that option.
+
+  - id: OOB-DW-PAUSE-KEEPQ-001
+    title: Preserve queued records to catch-up errors
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Skip to live sync choices are displayed.
+    triggers:
+      - '(?i)^\s*preserve queued records to catch-up errors\b'
+    required_fields: []
+    steps:
+      - action: Select Preserve queued records to catch-up errors.
+        expected: The option should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/pause-for-maintenance
+        title: Pause dual-write for maintenance
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says remaining queued records move to the Catch-up errors list. Learn says that if this option is not selected, remaining queued records are discarded.
+      - This label is not the resume option Skip to live synchronization preserving queued records to catch up errors for retry.
+
+  - id: OOB-DW-ERR-VIEW-001
+    title: Open the consolidated activity view for a table map
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Dual-write page is open.
+    triggers:
+      - '(?i)^\s*open (the )?consolidated (activity|error) view for (a |the )?table map\b'
+      - '(?i)^\s*view (the )?dual-write activity log\b'
+    required_fields: []
+    steps:
+      - action: Select specific table maps.
+        expected: A consolidated view of the activities and errors for the table maps should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/errors-and-alerts
+        title: Error management and alert notifications
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select specific table maps to get a consolidated view of activities and errors, including error logs, and does not name an additional command.
+      - Learn says the activity log is a chronological list of events from the Not Running status to the Running status.
+      - Learn says logs can be downloaded for the next level of detail and does not print the download control label.
+
+  - id: OOB-DW-ERR-RERUN-001
+    title: Re-run initial sync execution
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Initial sync details tab is open.
+    triggers:
+      - '(?i)^\s*re-run (the )?initial sync execution\b'
+      - '(?i)^\s*rerun (the )?dual-write initial sync\b'
+    required_fields: []
+    steps:
+      - action: Select the individual project.
+        expected: The direction of the failed sync and the failure details should be displayed.
+        fixed: true
+      - action: Select Re-run execution.
+        expected: The Re-run execution action should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/errors-and-alerts
+        title: Error management and alert notifications
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says selecting the individual project shows the direction in which the sync failed, finance and operations app to Dataverse or the other way, and details of why it failed. Learn does not print a control label beyond the individual project.
+      - Learn prints the control as Re-run execution, with a hyphen.
+      - Learn says this retries the entire execution, including records that failed or errored in the last sync, and that when the operation finishes initial sync is completed and the table returns to the Running state. That statement is not written as the step expected result.
+
+  - id: OOB-DW-ERR-RERUNSKIP-001
+    title: Rerun execution without errors
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Initial sync details tab is open and a project is selected.
+    triggers:
+      - '(?i)^\s*rerun execution without errors\b'
+      - '(?i)^\s*rerun (the )?initial sync without errors\b'
+    required_fields: []
+    steps:
+      - action: Select Rerun execution without errors.
+        expected: The status should be marked Completed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/errors-and-alerts
+        title: Error management and alert notifications
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints this control as Rerun execution without errors, without a hyphen. The other control is Re-run execution.
+      - Learn says this lets you add new data and not retry the errored records.
+      - Learn says when the operation finishes, the status is marked Completed and then you can change the table to the Running state. Learn does not print the control that changes the table to Running.
+
+  - id: OOB-DW-ERR-RETRYSEL-001
+    title: Retry selected catch-up records
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Catch-up errors tab is open.
+    triggers:
+      - '(?i)^\s*retry selected (dual-write |catch-up )?records\b'
+    required_fields: []
+    steps:
+      - action: Select Retry selected records.
+        expected: The Retry selected records action should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/errors-and-alerts
+        title: Error management and alert notifications
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the detailed error message helps fix the underlying issue before retry. Learn says that when the retry is successful, Retry status is marked as Completed. That success mark is not written as the step expected result.
+      - Learn says the queue holds errored records for one day and then purges them.
+      - Learn says records can be deleted from the queue and does not print the delete control.
+
+  - id: OOB-DW-ERR-RETRYALL-001
+    title: Retry all catch-up records
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Catch-up errors tab is open.
+    triggers:
+      - '(?i)^\s*retry all (dual-write |catch-up )?records\b'
+    required_fields: []
+    steps:
+      - action: Select Retry All records.
+        expected: The Retry All records action should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/errors-and-alerts
+        title: Error management and alert notifications
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints the control as Retry All records.
+      - Learn says that when the retry is successful, Retry status is marked as Completed.
+      - Learn says the queue holds errored records for one day and then purges them.
+
+  - id: OOB-DW-ALERT-CREATE-001
+    title: Create dual-write alert settings
+    entity: alert
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The dual-write alert settings area is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?dual-write alert settings?\b'
+      - '(?i)^\s*set up (a |the )?dual-write alert\b'
+    required_fields: []
+    steps:
+      - action: Select Create alert settings.
+        expected: The alert settings should be displayed.
+        fixed: true
+      - action: Select whether notifications are sent to an individual or a group.
+        expected: The selected notification target should be shown.
+        fixed: true
+      - action: Select whether the dual-write system takes any action on your behalf.
+        expected: The selected action choice should be shown.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The notification values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/errors-and-alerts
+        title: Error management and alert notifications
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not name the page that contains Create alert settings, and does not describe the form that opens.
+      - Learn's illustration is a pause when 10 errors of the Application error type occur within 15 minutes. Those numbers and that type are an example. Learn does not print field labels for the threshold.
+      - Learn says group values are entered separated by commas and shows an example. The example is not copied. Learn does not name the field, so the entry step takes its fields from the story.
+      - Learn says alerts take effect only after table maps are restarted, and does not give the restart clicks.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/connection-setup
+    reason: The page lists setup scenarios and points to other articles, and does not name the controls for those actions.
+  - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/uninstall-solutions
+    reason: The page lists solution names in uninstall order and does not give a click sequence.

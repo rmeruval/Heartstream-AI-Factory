@@ -1,0 +1,613 @@
+area: fixed-assets
+recipes:
+  - id: OOB-FA-ASSET-NEW-001
+    title: Create a fixed asset
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Fixed assets list page is open.
+    triggers:
+      - '(?i)^\s*create (a |an |the )?fixed asset record\b'
+      - '(?i)^\s*manually create (a |an |the )?fixed asset\b'
+      - '(?i)^\s*add (a |an |the )?new fixed asset record\b'
+    required_fields: []
+    steps:
+      - action: On the Action pane, select New.
+        expected: A new fixed asset should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action pane, select Books.
+        expected: The Acquisition date and Acquisition price fields should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Close the page.
+        expected: The page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/create-fixed-asset
+        title: Create a fixed asset
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Fixed asset group as enter or select, Name, and Number when autonumber is not enabled, and it does not describe the form that New opens.
+      - Learn says the Number field defaults when Autonumber fixed assets is enabled on the parameters and the fixed asset group.
+      - Learn also says to enter additional information for the asset, the book, and the remaining books, and it does not name those fields.
+      - Learn says Close the page and does not print the close control label.
+      - Learn describes an Excel add-in or Data management import and does not give that click path.
+
+  - id: OOB-FA-ASSET-RENAME-002
+    title: Rename a fixed asset
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The fixed asset record is open.
+    triggers:
+      - '(?i)^\s*rename (a |the )?fixed asset\b'
+      - '(?i)^\s*mark (a |the )?fixed asset record as deleted\b'
+    required_fields: []
+    steps:
+      - action: Select Options.
+        expected: The Options command should be shown.
+        fixed: true
+      - action: Select Record info.
+        expected: The Record info command should be shown.
+        fixed: true
+      - action: Select Rename.
+        expected: The Rename command should open.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/create-fixed-asset
+        title: Create a fixed asset
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints the path Options, Record info, Rename and says to set the fixed asset number accordingly.
+      - Learn does not describe the Rename form or its field label.
+      - Learn says to rename instead of delete when the asset has posted book transactions, an unposted journal line, or an active fixed asset financial dimension.
+
+  - id: OOB-FA-BOOK-NODEPR-003
+    title: Set Calculate depreciation to No
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The asset book is open.
+    triggers:
+      - '(?i)^\s*set calculate depreciation to no on (a |the )?fixed asset book\b'
+      - '(?i)^\s*exclude (a |the )?fixed asset from depreciation calculation\b'
+    required_fields: []
+    steps:
+      - action: Set Calculate depreciation to No.
+        expected: Calculate depreciation should show No.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/create-fixed-asset
+        title: Create a fixed asset
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Calculate depreciation and the value No, and it does not print the control type or the path to the asset book.
+      - Learn also says to remove all associated fixed asset books and does not give those clicks.
+
+  - id: OOB-FA-ADDITION-NEW-004
+    title: Enter an addition to a fixed asset
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Fixed assets list page is open.
+    triggers:
+      - '(?i)^\s*enter an addition to (a |the )?fixed asset\b'
+      - '(?i)^\s*add (an |a |the )?addition to (a |the )?fixed asset\b'
+      - '(?i)^\s*create (a |an |the )?fixed asset addition\b'
+    required_fields: []
+    steps:
+      - action: In the list, find and select the fixed asset for the addition.
+        expected: The fixed asset row should be selected.
+        fixed: true
+      - action: In the list, select the link in the selected row.
+        expected: The selected fixed asset should open.
+        fixed: true
+      - action: On the Action pane, select Fixed asset.
+        expected: The Fixed asset command should be shown.
+        fixed: true
+      - action: Select Fixed asset additions.
+        expected: Fixed asset additions should be displayed.
+        fixed: true
+      - action: Select New.
+        expected: A new addition should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the General tab.
+        expected: The General tab should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/enter-addition-fixed-asset
+        title: Enter an addition to a fixed asset
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Name, Acquisition date, Unit cost, and Quantity on the new addition.
+      - Learn does not describe the page that Fixed asset additions opens.
+      - Learn says the addition total cost is informational and does not give a capitalization click.
+      - The procedure uses the Accountant role and USMF demo data.
+
+  - id: OOB-FA-ADDITION-LIFE-005
+    title: Set Increases service life on a fixed asset addition
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The General tab of the fixed asset addition is open.
+    triggers:
+      - '(?i)^\s*set increases service life on (a |the )?fixed asset addition\b'
+      - '(?i)^\s*record an increase in service life for (a |the )?fixed asset addition\b'
+    required_fields: []
+    steps:
+      - action: Set Increases service life to Yes.
+        expected: Increases service life should show Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/enter-addition-fixed-asset
+        title: Enter an addition to a fixed asset
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to set Increases service life to Yes only if the addition increases the service life.
+      - Learn says the field is informational and that service life is changed on the value models or depreciation books, and it does not give those clicks.
+
+  - id: OOB-FA-ACQPROP-NEW-006
+    title: Create a fixed asset acquisition proposal
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Fixed assets journal page is open.
+    triggers:
+      - '(?i)^\s*propose fixed asset acquisitions?\b'
+      - '(?i)^\s*create (an |a |the )?asset acquisition proposal\b'
+      - '(?i)^\s*create (an |a |the )?fixed asset acquisition proposal\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new fixed assets journal should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Action Pane, select Lines.
+        expected: The journal lines should be displayed.
+        fixed: true
+      - action: Select Proposals.
+        expected: The Proposals command should be shown.
+        fixed: true
+      - action: Select Acquisition proposal.
+        expected: The acquisition proposal should be displayed.
+        fixed: true
+      - action: Select Filter.
+        expected: The filter pane should be displayed.
+        fixed: true
+      - action: Select Reset to clear previous values.
+        expected: Previous filter values should be cleared.
+        fixed: true
+      - action: Select the Fixed asset number row.
+        expected: The Fixed asset number row should be selected.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The OK selection should be accepted.
+        fixed: true
+      - action: Select OK.
+        expected: The pane should close.
+        fixed: true
+      - action: Verify that the transaction lines are created.
+        expected: The transaction lines should be created.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/propose-fixed-asset-acquisitions
+        title: Propose fixed asset acquisitions
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to enter or select the Name field, and to enter or select the Criteria field.
+      - Learn says to set the remaining criteria and does not name those fields.
+      - Learn says to select OK twice to exit the pane and does not describe the first OK.
+      - Learn says only fixed assets with the acquisition date and acquisition price set on the book are included.
+      - The procedure uses the accountant role and USMF demo data.
+
+  - id: OOB-FA-ACQPROP-POST-007
+    title: Post a fixed asset acquisition proposal
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The acquisition proposal journal lines are open.
+    triggers:
+      - '(?i)^\s*post (the |an |a )?fixed asset acquisition proposal\b'
+      - '(?i)^\s*post (the |an |a )?acquisition proposal journal\b'
+    required_fields: []
+    steps:
+      - action: On the page, select the Books tab.
+        expected: The Books tab should be displayed.
+        fixed: true
+      - action: Select Post.
+        expected: The Post command should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/propose-fixed-asset-acquisitions
+        title: Propose fixed asset acquisitions
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select the Books tab and then Post, and it does not describe a confirmation label or the result of Post.
+
+  - id: OOB-FA-ACQPROP-EXCEL-008
+    title: Add fixed asset journal lines in Excel
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Fixed asset journal page is open.
+    triggers:
+      - '(?i)^\s*publish (a |the )?fixed asset journal from excel\b'
+      - '(?i)^\s*add fixed asset journal lines in excel\b'
+      - '(?i)^\s*open (the )?fixed asset journal lines in excel\b'
+    required_fields: []
+    steps:
+      - action: Create a new journal.
+        expected: A new journal should be ready for entry.
+        fixed: true
+      - action: Move to the Lines section on the page.
+        expected: The Lines section should be displayed.
+        fixed: true
+      - action: Select the Excel icon.
+        expected: The Excel icon command should be shown.
+        fixed: true
+      - action: Select a Fixed asset journal line.
+        expected: An Excel template that represents journal lines should open.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Publish the journal lines back into the system.
+        expected: The journal lines should be published back into the system.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/propose-fixed-asset-acquisitions
+        title: Propose fixed asset acquisitions
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - This section says Fixed asset journal, while the acquisition proposal section says Fixed assets journal.
+      - Learn says to create a new journal and does not print the New label in this section.
+      - Learn does not name the Excel template columns or the publish control label.
+      - Learn says default financial dimensions are included when they are already set up on the asset book, and it does not give those setup clicks.
+
+  - id: OOB-FA-RECLASS-RUN-009
+    title: Reclassify a fixed asset
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Reclassification page is open.
+    triggers:
+      - '(?i)^\s*reclassify (a |the )?fixed assets?\b'
+      - '(?i)^\s*transfer (a |the )?fixed asset to (a |the )?new fixed asset group\b'
+    required_fields: []
+    steps:
+      - action: In the Fixed asset group field, select the group to reclassify.
+        expected: The selected group should be shown.
+        fixed: true
+      - action: In the Fixed asset number field, select the fixed asset to reclassify.
+        expected: The selected fixed asset should be shown.
+        fixed: true
+      - action: In the New fixed asset group field, select a group to transfer the fixed asset to.
+        expected: The selected group should be shown.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The OK selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/reclassify-fixed-assets
+        title: Reclassify fixed assets
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Reclassification date as an entered date and Voucher series as enter or select.
+      - Learn says New fixed asset number is filled from a number sequence, and you enter a number only when no number sequence is set up.
+      - Learn does not describe the page after OK.
+
+  - id: OOB-FA-RPTCUR-POST-010
+    title: Post a fixed asset reporting currency adjustment
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The generated reporting currency adjustment journal is open.
+    triggers:
+      - '(?i)^\s*post (the |a )?fixed asset reporting currency adjustment\b'
+      - '(?i)^\s*validate (the |a )?fixed asset reporting currency adjustment journal\b'
+      - '(?i)^\s*review (a |the )?fixed asset reporting currency adjustment proposal\b'
+    required_fields: []
+    steps:
+      - action: Review the proposed reporting currency adjustments.
+        expected: The proposed reporting currency adjustments should be displayed.
+        fixed: true
+      - action: Validate the reporting currency adjustment journal.
+        expected: The validation command should be accepted.
+        fixed: true
+      - action: Post the reporting currency adjustment journal.
+        expected: The Post command should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/fixed-assets-report-currency
+        title: Fixed asset reporting currency adjustment overview
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to open the generated journal, review, validate, and post, and it does not print the Open, Validate, or Post control labels.
+      - Learn names Adjustment entry date, Journal name, and Reporting currency exchange rate source, and it does not give the clicks to set them or to generate the journal.
+      - Learn says the feature is opened from the Fixed assets periodic tasks menu after it is enabled, and it does not give those clicks.
+
+  - id: OOB-FA-DERIVED-ATTACH-011
+    title: Attach a derived book
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The primary book is open on the Books page.
+    triggers:
+      - '(?i)^\s*attach (a |the )?derived book\b'
+      - '(?i)^\s*add (a |the )?derived book to (a |the )?primary book\b'
+      - '(?i)^\s*set (a |the )?derived book transaction type\b'
+    required_fields: []
+    steps:
+      - action: Select the Derived books tab.
+        expected: The Derived books tab should be displayed.
+        fixed: true
+      - action: In the Book field, select the derived book.
+        expected: The selected book should be shown.
+        fixed: true
+      - action: In the Transaction type field, select the transaction type.
+        expected: The selected transaction type should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/post-derived-value-models
+        title: Post with derived books
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to create the books on the Books page and does not give those clicks.
+      - The example selects a book and Acquisition in Transaction type, and it does not say Acquisition is the only value.
+      - Learn says derived book transactions post automatically and that amounts can be viewed and modified in the Fixed assets journal before posting, and it does not give those clicks.
+
+  - id: OOB-FA-INVJRN-OFFSET-012
+    title: Enter a fixed asset on an invoice journal
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Journal voucher page is open.
+    triggers:
+      - '(?i)^\s*enter (a |the )?fixed asset on (an |the )?invoice journal\b'
+      - '(?i)^\s*select fixed assets on (an |the )?invoice journal voucher\b'
+    required_fields: []
+    steps:
+      - action: In the Offset account type field, select Fixed assets.
+        expected: Fixed assets should be shown as the offset account type.
+        fixed: true
+      - action: In the Offset account field, select a fixed asset number.
+        expected: The selected fixed asset number should be shown.
+        fixed: true
+      - action: Select the Fixed assets tab.
+        expected: The Fixed assets tab should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/enter-fixed-asset-transactions
+        title: Fixed asset transaction options
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to open the Journal voucher page from the Invoice journal page or the Invoice approval journal page, and it does not name that control.
+      - On the Fixed assets tab, Learn names Transaction type and Book.
+      - Learn says any fixed asset transaction type can be posted on the General journal page or in Fixed assets journals, and it does not give those clicks.
+
+  - id: OOB-FA-FTI-LINE-013
+    title: Enter a fixed asset on a free text invoice
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Free text invoice page is open.
+    triggers:
+      - '(?i)^\s*enter (a |the )?fixed asset on (a |the )?free text invoice\b'
+      - '(?i)^\s*dispose of (a |the )?fixed asset on (a |the )?free text invoice\b'
+    required_fields: []
+    steps:
+      - action: In the Invoice lines grid, select a line item.
+        expected: The line item should be selected.
+        fixed: true
+      - action: Select the Line details FastTab.
+        expected: The Line details FastTab should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/enter-fixed-asset-transactions
+        title: Fixed asset transaction options
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the fixed asset number and book on the Line details FastTab.
+      - Learn states that for free text invoices the fixed asset transaction type is always Disposal - sale and does not give a control for it.
+
+  - id: OOB-FA-PO-EXISTING-014
+    title: Enter an existing fixed asset on a purchase order
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The purchase order page is open.
+    triggers:
+      - '(?i)^\s*enter (an |the )?existing fixed asset on (a |the )?purchase order\b'
+      - '(?i)^\s*acquire (an |the )?existing fixed asset on (a |the )?purchase order\b'
+    required_fields: []
+    steps:
+      - action: Select the Line details FastTab.
+        expected: The Line details FastTab should be displayed.
+        fixed: true
+      - action: Select the Fixed assets tab.
+        expected: The Fixed assets tab should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/enter-fixed-asset-transactions
+        title: Fixed asset transaction options
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names fixed asset number, book, and transaction type for an existing fixed asset.
+      - Learn says to enter the required information and select OK to create the purchase order, and it does not name those fields.
+      - Learn says no fixed asset fields are available when the item uses a standard cost inventory model.
+
+  - id: OOB-FA-PO-NEW-015
+    title: Create a fixed asset from a purchase order
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The purchase order page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?fixed asset from (a |the )?purchase order\b'
+      - '(?i)^\s*add (a |the )?new fixed asset on (a |the )?purchase order line\b'
+    required_fields: []
+    steps:
+      - action: Select the Line details FastTab.
+        expected: The Line details FastTab should be displayed.
+        fixed: true
+      - action: Select the Fixed assets tab.
+        expected: The Fixed assets tab should be displayed.
+        fixed: true
+      - action: Select the New fixed asset option.
+        expected: The New fixed asset option should be shown.
+        fixed: true
+      - action: Select the fixed asset group to assign the new asset to.
+        expected: The selected fixed asset group should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/enter-fixed-asset-transactions
+        title: Fixed asset transaction options
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints the option as New fixed asset with a question mark, which is omitted here so the step stays one sentence.
+      - Learn says to enter the required information and select OK to create the purchase order, and it does not name those fields.
+      - Learn says no fixed asset fields are available when the item uses a standard cost inventory model.
+
+  - id: OOB-FA-TRANSFER-RUN-016
+    title: Transfer a fixed asset
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Fixed assets list page is open.
+    triggers:
+      - '(?i)^\s*transfer (a |the )?fixed asset book\b'
+      - '(?i)^\s*transfer (a |the )?fixed asset to (a |the )?new financial dimension\b'
+      - '(?i)^\s*transfer (a |the )?fixed asset\b'
+    required_fields: []
+    steps:
+      - action: In the list, find and select the fixed asset to transfer.
+        expected: The fixed asset row should be selected.
+        fixed: true
+      - action: On the Action Pane, select Fixed asset.
+        expected: The Fixed asset command should be shown.
+        fixed: true
+      - action: Select Transfer fixed assets.
+        expected: Transfer fixed assets should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Mark the books you want to transfer to a new financial dimension set.
+        expected: The marked books should be shown.
+        fixed: true
+      - action: Select the financial dimension you want to update for the selected fixed asset book.
+        expected: The selected financial dimension should be shown.
+        fixed: true
+      - action: In the Financial dimension field, select the dropdown button to open the lookup.
+        expected: The lookup should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Update.
+        expected: The transfer preview should be displayed.
+        fixed: true
+      - action: Review the transfer results.
+        expected: The transfer results should be displayed.
+        fixed: true
+      - action: Select Transfer.
+        expected: The Transfer command should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/transfer-fixed-asset
+        title: Transfer a fixed asset
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Transfer date and comments on the transfer, and it does not name the comment field label.
+      - Learn says the list shows all books and the existing financial dimension values for the selected book.
+      - Learn says all financial dimension values change on transfer, including dimensions left blank.
+      - Learn says to set other financial dimension values and does not name those dimensions.
+      - Learn says you can preview the changes and review results before Transfer, and it does not describe the result of Transfer.
+      - Learn does not say to open the fixed asset record before Transfer fixed assets.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/fixed-asset-management-workspace
+    reason: The page describes workspace tiles, search, valuations, and analytics and does not give a click-by-click user sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/fixed-asset-roll-forward-report
+    reason: The page describes roll forward report columns and points to another article for the Electronic reporting import, with no click path to run the report.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/derived-books
+    reason: The page explains derived book posting behavior and does not give a click-by-click user sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/fixed-asset-value-model-depreciation-book-merge
+    reason: The page compares book, value model, and depreciation book behavior and does not give a click-by-click user sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/number-books-per-journal
+    reason: The page explains how batch jobs split books across journals and names the parameters fields without a click-by-click sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/post-fixed-asset-transactions-posting-layers
+    reason: The page explains posting layers and gives only the Journal names menu path, with no click sequence on an open page.

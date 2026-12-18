@@ -1,0 +1,797 @@
+area: dualwrite-training-setup-sales
+recipes:
+  - id: OOB-DW-TRN-ENV-DEPLOY-001
+    title: Deploy a Dataverse environment in the Power Platform admin center
+    entity: Dataverse environment
+    app: Dual-write (Dataverse)
+    preconditions:
+      - The Power Platform admin center is open and signed in with an admin account.
+    triggers:
+      - '(?i)^\s*deploy (a |the |new )?dataverse environment\b'
+      - '(?i)^\s*create (a |the |new )?dataverse environment for dual-write\b'
+    required_fields: []
+    steps:
+      - action: Select the Environments tab.
+        expected: The list of environments should be displayed.
+        fixed: true
+      - action: Select New.
+        expected: The new environment form should be displayed.
+        fixed: true
+      - action: Enter Name, Region, Type, and Create a database for this environment using Test Data.
+        expected: The values should be displayed on the form.
+        fixed: false
+        fields_from: story
+      - action: Select Next.
+        expected: The language, domain, and currency options should be displayed.
+        fixed: true
+      - action: Change the Language to the language named in Test Data.
+        expected: The chosen language should be displayed.
+        fixed: false
+        fields_from: story
+      - action: Select the word here to create a custom domain name.
+        expected: The custom domain name option should be displayed.
+        fixed: true
+      - action: Select the appropriate currency.
+        expected: The chosen currency should be displayed.
+        fixed: true
+      - action: Set the Enable Dynamics 365 apps option to Yes.
+        expected: The option should show Yes.
+        fixed: true
+      - action: Select Save.
+        expected: The environment should begin to initialize.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/training/modules/set-up-dual-write-finance-operations/exercise
+        title: Exercise - Install dual-write
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn gives the address admin.powerplatform.microsoft.com for opening the admin center. The case's own step opens it.
+      - Learn sets Create a database for this environment to Yes and does not print the control type for Region and Type.
+      - Learn says to select the word here to create a custom domain name, otherwise the system generates one. The domain step is optional.
+      - Learn says to wait for the environment to initialize and continue when the state is Ready. No wait step is written.
+      - Learn lists prerequisites that the user is an admin in the Power Platform admin center and that the finance and operations apps environment is version 10.0.9 or above.
+
+  - id: OOB-DW-TRN-CORE-INSTALL-001
+    title: Install the Dual-write core solution app
+    entity: Dual-write core solution
+    app: Dual-write (Dataverse)
+    preconditions:
+      - The Environments tab of the Power Platform admin center is open.
+    triggers:
+      - '(?i)^\s*install (the )?dual-write core solution\b'
+    required_fields: []
+    steps:
+      - action: Select the new environment.
+        expected: The environment details should be displayed.
+        fixed: true
+      - action: Select Resources on the bar above the environment list.
+        expected: The resources options should be displayed.
+        fixed: true
+      - action: Select Dynamics 365 Apps.
+        expected: The list of Dynamics 365 apps should be displayed.
+        fixed: true
+      - action: Select Install App.
+        expected: The list of available apps should be displayed.
+        fixed: true
+      - action: Select the Dual-write core solution app.
+        expected: The app should be selected.
+        fixed: true
+      - action: Select Next.
+        expected: The terms of service should be displayed.
+        fixed: true
+      - action: Agree to the terms of service.
+        expected: The Install option should be available.
+        fixed: true
+      - action: Select Install.
+        expected: The solution should begin to install.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/training/modules/set-up-dual-write-finance-operations/exercise
+        title: Exercise - Install dual-write
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to make sure the status shows Installed before the next steps. No wait step is written.
+      - Learn does not print the control used to agree to the terms of service.
+
+  - id: OOB-DW-TRN-ORCH-INSTALL-001
+    title: Install the Dual-write application orchestration solution
+    entity: Dual-write application orchestration solution
+    app: Dual-write (Dataverse)
+    preconditions:
+      - The Environments tab of the Power Platform admin center is open and the Dual-write core solution is installed.
+    triggers:
+      - '(?i)^\s*install (the )?dual-write application orchestration solution\b'
+    required_fields: []
+    steps:
+      - action: Select the new environment.
+        expected: The environment details should be displayed.
+        fixed: true
+      - action: Select Resources on the bar above the environment list.
+        expected: The resources options should be displayed.
+        fixed: true
+      - action: Select Dynamics 365 Apps.
+        expected: The list of Dynamics 365 apps should be displayed.
+        fixed: true
+      - action: Select Install App.
+        expected: The list of available apps should be displayed.
+        fixed: true
+      - action: Search for and select Dual-write application orchestration solution.
+        expected: The app should be selected.
+        fixed: true
+      - action: Select Install.
+        expected: The solution should begin to install.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/training/modules/set-up-dual-write-finance-operations/exercise
+        title: Exercise - Install dual-write
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the best practice is to install the orchestration solution after the core solution.
+      - Learn says to make sure the status shows Installed before the next steps. No wait step is written.
+
+  - id: OOB-DW-TRN-ENTRA-APP-001
+    title: Create Microsoft Entra ID application records in the finance and operations app
+    entity: Microsoft Entra ID application
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The finance and operations apps environment is open and the user is a system administrator.
+    triggers:
+      - '(?i)^\s*create (the )?microsoft entra id application records\b'
+    required_fields: []
+    steps:
+      - action: Go to System Administration > Setup > Microsoft Entra ID Applications.
+        expected: The Microsoft Entra ID applications page should be displayed.
+        fixed: true
+      - action: Select New.
+        expected: A new application row should be displayed.
+        fixed: true
+      - action: Enter Name and User ID using Test Data.
+        expected: The values should be displayed on the row.
+        fixed: false
+        fields_from: story
+      - action: Select New again.
+        expected: A second application row should be displayed.
+        fixed: true
+      - action: Enter Name and User ID for the second record using Test Data.
+        expected: The values should be displayed on the second row.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: Both records should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/training/modules/set-up-dual-write-finance-operations/exercise
+        title: Exercise - Install dual-write
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn gives the example names Dataverse to finance and operations apps and Dataverse to finance and operations apps 2 and says User ID must be the environment admin and a Microsoft Entra ID administrator. No value is written in the steps.
+      - Learn uses the label Microsoft Entra ID Applications in the path.
+      - Learn does not print a Save control other than the bold word Save.
+
+  - id: OOB-DW-TRN-ENTITY-REFRESH-001
+    title: Refresh the entity list in Data management
+    entity: entity list
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The finance and operations apps environment is open.
+    triggers:
+      - '(?i)^\s*refresh (the )?entity list in data management\b'
+    required_fields: []
+    steps:
+      - action: Go to Workspaces > Data management > Framework Parameters > Entity Settings.
+        expected: The Entity Settings tab should be displayed.
+        fixed: true
+      - action: Select Refresh Entity List.
+        expected: The entity list should begin to refresh.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/training/modules/set-up-dual-write-finance-operations/exercise
+        title: Exercise - Install dual-write
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn calls refreshing the entity list a common practice that is necessary so dual-write works properly.
+      - Learn says to wait for the entity list to refresh completely before the next steps. No wait step is written.
+
+  - id: OOB-DW-TRN-APPUSER-ADD-001
+    title: Add the first Dataverse application user with System Administrator
+    entity: application user
+    app: Dual-write (Dataverse)
+    preconditions:
+      - The Power Platform admin center is open and the new Dataverse environment is available.
+    triggers:
+      - '(?i)^\s*grant finance and operations apps access to dataverse\b'
+      - '(?i)^\s*add (the )?dataverse application user for dual-write\b'
+    required_fields: []
+    steps:
+      - action: Select the Environment tab.
+        expected: The list of environments should be displayed.
+        fixed: true
+      - action: Select the new Dataverse environment.
+        expected: The environment details should be displayed.
+        fixed: true
+      - action: Select Settings.
+        expected: The settings options should be displayed.
+        fixed: true
+      - action: Select Users + Permissions.
+        expected: The Users + Permissions options should be displayed.
+        fixed: true
+      - action: Select Application Users.
+        expected: The list of application users should be displayed.
+        fixed: true
+      - action: Select New to create a new application user.
+        expected: The new application user pane should be displayed.
+        fixed: true
+      - action: Select Add an App.
+        expected: The app search should be displayed.
+        fixed: true
+      - action: Search for Dataverse to finance and operations apps using the Application ID from Test Data.
+        expected: The matching app should be displayed.
+        fixed: false
+        fields_from: story
+      - action: Select the Default Business Unit.
+        expected: The business unit should be displayed.
+        fixed: true
+      - action: Select the pencil icon next to Security Roles.
+        expected: The security role list should be displayed.
+        fixed: true
+      - action: Select the System Administrator security role.
+        expected: The role should be selected.
+        fixed: true
+      - action: Select Create.
+        expected: The application user should be created.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/training/modules/set-up-dual-write-finance-operations/exercise
+        title: Exercise - Install dual-write
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn gives this first application ID as 00000015-0000-0000-c000-000000000000. The step takes the ID from Test Data.
+      - Learn says that if the user already exists in the application users, ensure it has the System Administrator security role.
+      - Learn writes the address as admin.powerportal.microsoft.com for this section and admin.powerplatform.microsoft.com for the deploy section. The case's own step opens the admin center.
+      - Learn writes Environment tab in this section and Environments tab in the install sections.
+
+  - id: OOB-DW-TRN-TEAM-ROLE-001
+    title: Assign System Administrator to the default team
+    entity: team
+    app: Dual-write (Dataverse)
+    preconditions:
+      - The Power Platform admin center is open on the Environment tab.
+    triggers:
+      - '(?i)^\s*assign system administrator to the default team\b'
+    required_fields: []
+    steps:
+      - action: Return to Environment tab > Settings > Users + Permissions.
+        expected: The Users + Permissions options should be displayed.
+        fixed: true
+      - action: Select Teams.
+        expected: The list of teams should be displayed.
+        fixed: true
+      - action: Select the default team that matches the Default Business Unit.
+        expected: The team should be selected.
+        fixed: true
+      - action: Select Manage Security Roles.
+        expected: The security role list should be displayed.
+        fixed: true
+      - action: Select System Administrator for the team.
+        expected: The role should be selected.
+        fixed: true
+      - action: Select Save.
+        expected: The team security role should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/training/modules/set-up-dual-write-finance-operations/exercise
+        title: Exercise - Install dual-write
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn lists this procedure as steps 13 to 17 of the Grant finance and operations apps access to Dataverse section, between the two application users.
+
+  - id: OOB-DW-TRN-APPUSER-ADD-002
+    title: Add the second Dataverse application user with System Administrator
+    entity: application user
+    app: Dual-write (Dataverse)
+    preconditions:
+      - The Power Platform admin center is open on the Application Users list of the new environment.
+    triggers:
+      - '(?i)^\s*add (the )?second dataverse application user for dual-write\b'
+    required_fields: []
+    steps:
+      - action: Select Application Users again.
+        expected: The list of application users should be displayed.
+        fixed: true
+      - action: Create a new application user.
+        expected: The new application user pane should be displayed.
+        fixed: true
+      - action: Select Add an App.
+        expected: The app search should be displayed.
+        fixed: true
+      - action: Search for Dataverse to finance and operations apps using the second Application ID from Test Data.
+        expected: The matching app should be displayed.
+        fixed: false
+        fields_from: story
+      - action: Select the Default Business Unit.
+        expected: The business unit should be displayed.
+        fixed: true
+      - action: Select the pencil icon next to Security Roles.
+        expected: The security role list should be displayed.
+        fixed: true
+      - action: Select the System Administrator security role.
+        expected: The role should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/training/modules/set-up-dual-write-finance-operations/exercise
+        title: Exercise - Install dual-write
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn gives this second application ID as 2e49aa60-1bd3-43b6-8ab6-03ada3d9f08b. The step takes the ID from Test Data.
+      - Learn ends this section after selecting System Administrator and does not print a final Create control. The first application user procedure ends with Create, so confidence is derived.
+
+  - id: OOB-DW-TRN-LINK-CREATE-001
+    title: Link the finance and operations apps environment to a Dataverse environment
+    entity: environment link
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The finance and operations apps environment is open and the Dual-write core and orchestration solutions are installed.
+    triggers:
+      - '(?i)^\s*link (the )?finance and operations (apps )?environment (to|and) (a |the )?dataverse environment\b'
+      - '(?i)^\s*create (a |the )?dual-write link to (a |the )?dataverse environment\b'
+    required_fields: []
+    steps:
+      - action: Go to Workspaces > Data management > Dual Write.
+        expected: The Dual-write page should be displayed.
+        fixed: true
+      - action: Select New Link to Environment.
+        expected: The link wizard should be displayed.
+        fixed: true
+      - action: Select the Dataverse environment that you want to connect to.
+        expected: The environment should be selected.
+        fixed: true
+      - action: Select Next.
+        expected: The legal entity selection should be displayed.
+        fixed: true
+      - action: Select all legal entities that you need to link the two environments.
+        expected: The legal entities should be selected.
+        fixed: true
+      - action: Select Next.
+        expected: The health checks should be displayed.
+        fixed: true
+      - action: Read the health checks.
+        expected: The health checks should be displayed with check marks or missing check marks.
+        fixed: true
+      - action: Select Next.
+        expected: The summary of the link information should be displayed.
+        fixed: true
+      - action: Select Create.
+        expected: The link should be created.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/training/modules/set-up-dual-write-finance-operations/exercise
+        title: Exercise - Install dual-write
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Next only when all health checks show check marks. If check marks are missing, return to the earlier sections and ensure all solutions, application users, teams, and business units are complete.
+      - Learn writes Dual Write in the path and Dual-write elsewhere.
+      - The Next step after the health check is written as its own step because Learn lists it after the health check validation.
+
+  - id: OOB-DW-TRN-MAP-APPLY-001
+    title: Apply the dual-write solution and run table maps
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The environments are linked and the Dual-write page shows Apply solution.
+    triggers:
+      - '(?i)^\s*apply (the )?dual-write solution and run table maps\b'
+    required_fields: []
+    steps:
+      - action: Select Apply solution.
+        expected: The available solutions should be displayed.
+        fixed: true
+      - action: Select the available solutions.
+        expected: The solutions should be selected.
+        fixed: true
+      - action: Select Apply.
+        expected: The solutions should be applied.
+        fixed: true
+      - action: Select a table map, or series of table maps, to turn on.
+        expected: The table maps should be selected.
+        fixed: true
+      - action: Select Run.
+        expected: A prompt to show related table maps should be displayed.
+        fixed: true
+      - action: Select Yes on the option to show related table maps.
+        expected: The related table maps should be displayed.
+        fixed: true
+      - action: Read the list of selected table maps.
+        expected: The table maps should be displayed as selected.
+        fixed: true
+      - action: Select Run on the related table maps prompt.
+        expected: The table maps should begin to initialize.
+        fixed: true
+      - action: Read the status of the table maps.
+        expected: The status should be displayed as Initializing or Running.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/training/modules/set-up-dual-write-finance-operations/exercise
+        title: Exercise - Install dual-write
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Wait for all maps to initialize and the status should update to Running. No wait step is written and no step claims the map is running.
+      - Learn describes the statuses Not running, Initializing, Running, Paused, and Resuming on the basic navigation page.
+
+  - id: OOB-DW-TRN-SALES-PRICING-001
+    title: Set Sales system pricing and discount calculation settings
+    entity: Sales system settings
+    app: Dual-write (Dataverse)
+    preconditions:
+      - Dynamics 365 Sales is open as an administrator.
+    triggers:
+      - '(?i)^\s*set (up )?sales system settings for prospect-to-cash\b'
+    required_fields: []
+    steps:
+      - action: Go to Settings > Administration > System Settings > Sales.
+        expected: The Sales system settings should be displayed.
+        fixed: true
+      - action: Set the Use system pricing calculation option to Yes.
+        expected: The option should show Yes.
+        fixed: true
+      - action: Set the Discount calculation method column to Line item.
+        expected: The column should show Line item.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/training/modules/convert-prospects-sales-customers/2-prerequisites
+        title: Prerequisites and mapping setup
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print a Save control for these settings and no save step is written.
+      - The recipe app value is Dual-write (Dataverse) because the library has no Sales app value and Learn places these settings in Dynamics 365 Sales.
+      - Learn refers to Discount calculation method as a column.
+
+  - id: OOB-DW-TRN-SCM-LINK-001
+    title: Link Supply Chain Management to Dataverse with the Dual-write wizard
+    entity: environment link
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - Supply Chain Management is open.
+    triggers:
+      - '(?i)^\s*link supply chain management to (microsoft )?dataverse\b'
+    required_fields: []
+    steps:
+      - action: Open the Data management workspace.
+        expected: The Data management workspace should be displayed.
+        fixed: true
+      - action: Select the Dual-write tile.
+        expected: The Dual-write page should be displayed.
+        fixed: true
+      - action: Select New link to environment.
+        expected: The Set up link to Dataverse wizard should be displayed.
+        fixed: true
+      - action: On the Choose environment page, select the environment to link to.
+        expected: The environment should be selected.
+        fixed: true
+      - action: Select your legal entities to link.
+        expected: A health check should run.
+        fixed: true
+      - action: Review the privacy notice and the summary.
+        expected: The summary should be displayed.
+        fixed: true
+      - action: Select Create.
+        expected: The link should be created.
+        fixed: true
+      - action: Select Apply solution on the Dual-write page.
+        expected: The entity maps downloaded with the link should be available to apply.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/training/modules/convert-prospects-sales-customers/2-prerequisites
+        title: Prerequisites and mapping setup
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn lists applying the dual-write application orchestration solution as step 8 and does not name a control for it, so no step is written for it.
+      - Learn says the Choose environment page displays all Dataverse environments the signed-in user is an administrator for.
+      - Learn says that after the solution is applied the default entity maps show as published.
+
+  - id: OOB-DW-TRN-QUICKCREATE-001
+    title: Enable Allow quick create on the Quote Line table
+    entity: Quote Line
+    app: Dual-write (Dataverse)
+    preconditions:
+      - Dynamics 365 Sales is open as an administrator.
+    triggers:
+      - '(?i)^\s*enable allow quick create on the quote line\b'
+      - '(?i)^\s*verify the quote line quick create parameter\b'
+    required_fields: []
+    steps:
+      - action: Select the settings icon in the upper navigation bar.
+        expected: The settings menu should be displayed.
+        fixed: true
+      - action: Select Advanced Settings.
+        expected: The advanced settings should be displayed.
+        fixed: true
+      - action: Select the Customize the System option.
+        expected: The solution customization view should be displayed.
+        fixed: true
+      - action: Select the Quote Line menu item.
+        expected: The Quote Line table options should be displayed.
+        fixed: true
+      - action: In the Data Services section, select the Allow quick create checkbox.
+        expected: The checkbox should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/training/modules/convert-prospects-sales-customers/3-quotations
+        title: Sales quotations
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn gives this check for organizations that also use Dynamics 365 Field Service and calls it the Quote Line Quick Create parameter.
+      - Learn does not print a Save or Publish control and no step is written for it.
+
+  - id: OOB-DW-TRN-QUOTE-ORIGIN-001
+    title: View quotation origin and ownership in Supply Chain Management
+    entity: sales quotation
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - Supply Chain Management is open and Integrate quotation lifecycles is enabled.
+    triggers:
+      - '(?i)^\s*view (the )?origin and ownership of (a |the )?sales quotation\b'
+    required_fields: []
+    steps:
+      - action: Go to Sales and marketing > Sales quotations > All quotations.
+        expected: The list of quotations should be displayed.
+        fixed: true
+      - action: Select the open quotation.
+        expected: The quotation details should be displayed.
+        fixed: true
+      - action: Expand the Sales quotation header FastTab.
+        expected: The Quotation creation section should be displayed.
+        fixed: true
+      - action: Read the Origin and Ownership fields in the Quotation creation section.
+        expected: The Origin and Ownership fields should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/training/modules/convert-prospects-sales-customers/5-dual-write
+        title: Dual-write solution for Sales
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the Origin and Ownership fields become visible when Integrate quotation lifecycles is enabled in Supply Chain Management.
+      - Learn does not print an expand control for the FastTab and no label for opening the quotation beyond find the open quotation.
+      - Learn says Sales shows the same information in the Integration section of the Quote page. No Sales step is written.
+      - Possible Ownership values per Learn are Based on origin, Dynamics 365 Sales, and Supply Chain Management. No value is asserted.
+
+  - id: OOB-DW-TRN-QUOTE-CREATE-001
+    title: Create a sales quotation line in Supply Chain Management
+    entity: sales quotation
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - Supply Chain Management is open on a company that has data, such as the demo data company USMF named by Learn.
+    triggers:
+      - '(?i)^\s*create (a |the )?sales quotation for (a )?prospect in supply chain management\b'
+    required_fields: []
+    steps:
+      - action: Go to Sales and marketing > Sales quotations > All quotations.
+        expected: The list of quotations should be displayed.
+        fixed: true
+      - action: Select New.
+        expected: The create sales quotation dialog should be displayed.
+        fixed: true
+      - action: In the Account type field, select Prospect.
+        expected: The Prospect field should be displayed.
+        fixed: true
+      - action: Enter the Prospect using Test Data.
+        expected: The prospect should be displayed in the field.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The sales quotation should be displayed with its lines.
+        fixed: true
+      - action: Enter the Item, Site, and Quantity on the quotation line using Test Data.
+        expected: The values should be displayed on the line.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The quotation line should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/training/modules/convert-prospects-sales-customers/exercise
+        title: Demonstration - Create and edit sales quotations
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says that creating a quotation from the Sales and marketing area sets the type to Sales quotation automatically, and a project quotation must be created from the Project management and accounting module.
+      - Learn says that if valid trade agreements exist for the item, the price and discounts are copied to the line automatically, and the Unit price field should contain a value.
+      - Learn says quotations can be created for a sales category when the item number is not known. No category step is written.
+      - Learn says to expand the General section before selecting OK. The step is not written because Learn gives no control other than the section name.
+
+  - id: OOB-DW-TRN-QUOTE-TOTALS-001
+    title: View sales quotation totals and run price simulation
+    entity: sales quotation
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - A sales quotation with a line is open in Supply Chain Management.
+    triggers:
+      - '(?i)^\s*view (the )?totals on (a |the )?sales quotation\b'
+      - '(?i)^\s*run (a )?price simulation on (a |the )?sales quotation\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Sales quotation.
+        expected: The Sales quotation options should be displayed.
+        fixed: true
+      - action: Select Totals.
+        expected: The totals should be displayed.
+        fixed: true
+      - action: Select OK.
+        expected: The totals should be closed.
+        fixed: true
+      - action: Select the sales quotation line.
+        expected: The line should be selected.
+        fixed: true
+      - action: On the Action Pane, select Quotation.
+        expected: The Quotation options should be displayed.
+        fixed: true
+      - action: Select Price simulation.
+        expected: The Run price simulation page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/training/modules/convert-prospects-sales-customers/exercise
+        title: Demonstration - Create and edit sales quotations
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn describes the Run price simulation page as a place to adjust expected revenue or profitability, create as many simulations as wanted with New, and apply a suggestion to the quotation line. No simulation values are written.
+      - Learn says that applying a simulation recalculates the line and deletes discounts that were on the line before the simulation. This is a Learn caveat and no step asserts it.
+
+  - id: OOB-DW-TRN-QUOTE-SEND-001
+    title: Send a sales quotation
+    entity: sales quotation
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - A sales quotation is open in Supply Chain Management.
+    triggers:
+      - '(?i)^\s*send (a |the )?sales quotation to (a |the )?prospect\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Quotation.
+        expected: The Quotation options should be displayed.
+        fixed: true
+      - action: Select Send quotation.
+        expected: The Send quotation dialog should be displayed.
+        fixed: true
+      - action: Select Yes in the Print quotation field.
+        expected: The field should show Yes.
+        fixed: true
+      - action: Select OK.
+        expected: The quotation report should begin to generate.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/training/modules/convert-prospects-sales-customers/exercise
+        title: Demonstration - Create and edit sales quotations
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the report may take a minute to generate and not to close the page until it has generated. No wait step is written.
+
+  - id: OOB-DW-TRN-QUOTE-CONVERT-001
+    title: Convert a quotation prospect to a customer
+    entity: sales quotation
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - A sales quotation for a prospect is selected on the All quotations page in Supply Chain Management.
+    triggers:
+      - '(?i)^\s*convert (the |a )?quotation prospect to (a )?customer\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Follow up.
+        expected: The Follow up options should be displayed.
+        fixed: true
+      - action: Select Convert to customer.
+        expected: The Convert to customer dialog should be displayed.
+        fixed: true
+      - action: Enter the Customer account using Test Data.
+        expected: The value should be displayed in the field.
+        fixed: false
+        fields_from: story
+      - action: Select Check.
+        expected: A message about the account number should be displayed.
+        fixed: true
+      - action: Select OK.
+        expected: The dialog should close.
+        fixed: true
+      - action: Close the page.
+        expected: The quotation list should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/training/modules/convert-prospects-sales-customers/exercise
+        title: Demonstration - Create and edit sales quotations
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to make sure a message shows that the account number is free to use. The message wording is not printed.
+      - Learn says the system has now created a new customer account for the prospect. This is a Learn statement of behavior and no step asserts it.
+
+  - id: OOB-DW-TRN-QUOTE-CONFIRM-001
+    title: Confirm a sales quotation and open its sales orders
+    entity: sales quotation
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - A sales quotation is selected on the All quotations page in Supply Chain Management.
+    triggers:
+      - '(?i)^\s*confirm (the |a )?sales quotation and view sales orders\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Follow up.
+        expected: The Follow up options should be displayed.
+        fixed: true
+      - action: Select Confirm.
+        expected: The Confirm dialog should be displayed.
+        fixed: true
+      - action: Enter the Reason using Test Data.
+        expected: The reason should be displayed in the field.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The dialog should close.
+        fixed: true
+      - action: On the Action Pane, select General.
+        expected: The General options should be displayed.
+        fixed: true
+      - action: Select Sales orders.
+        expected: The Sales orders page should be displayed.
+        fixed: true
+      - action: Close the page.
+        expected: The quotation should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/training/modules/convert-prospects-sales-customers/exercise
+        title: Demonstration - Create and edit sales quotations
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not say what the Sales orders page contains after confirmation. No step asserts an order exists.
+      - Learn says to enter or select a value in the Reason field. The step uses Test Data.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/scm-field-service-procurement
+    reason: Already covered by OOB-DW-PO-SYNC-001 in dw-03-troubleshoot-use.yaml; the rest of the page is concept and status mapping.
+  - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/notes-integration
+    reason: Already covered by OOB-DW-NOTE-CE-001, OOB-DW-NOTE-FO-001, OOB-DW-NOTE-OPEN-001, and OOB-DW-NOTE-URL-001 in dw-03-troubleshoot-use.yaml.
+  - url: https://learn.microsoft.com/en-us/training/modules/set-up-dual-write-finance-operations/dual-write-basic-navigation
+    reason: Concept unit with table-map statuses and no click-by-click sequence; run, pause, and stop are covered by OOB-DW-MAP-RUN-001, OOB-DW-MAP-PAUSE-001, and OOB-DW-MAP-STOP-001.
+  - url: https://learn.microsoft.com/en-us/training/modules/set-up-dual-write-finance-operations/installation-setup
+    reason: Concept summary of linking and statuses; the same link steps are written in full from the exercise as OOB-DW-TRN-LINK-CREATE-001.
+  - url: https://learn.microsoft.com/en-us/training/modules/convert-prospects-sales-customers/4-orders
+    reason: Concept unit on discount calculation and rounding with no click-by-click sequence.
+  - url: https://learn.microsoft.com/en-us/training/modules/convert-prospects-sales-customers/6-invoices
+    reason: Concept unit describing Invoice table behavior with no click-by-click sequence.
+  - url: https://learn.microsoft.com/en-us/training/modules/procurement-field-service-supply-chain-management/2-prerequisites-install
+    reason: Concept unit listing prerequisites and solution install order with no click-by-click sequence.
+  - url: https://learn.microsoft.com/en-us/training/modules/procurement-field-service-supply-chain-management/3-synchronization
+    reason: Concept unit listing tables and templates to sync with no click-by-click sequence.

@@ -1,0 +1,1459 @@
+area: budgeting
+recipes:
+  - id: OOB-BUD-REGISTER-NEW-001
+    title: Create a budget register entry
+    entity: budget register
+    app: Finance and Operations
+    preconditions:
+      - The Budget register entry page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?budget register entr(y|ies)\b'
+      - '(?i)^\s*enter (a |the )?budget register entr(y|ies)\b'
+      - '(?i)^\s*add (a |the )?budget register entr(y|ies)\b'
+    required_fields: []
+    steps:
+      - action: On the Budget register entry FastTab, select a budget model.
+        expected: The selected budget model should be shown.
+        fixed: true
+      - action: On the Budget register entry FastTab, select a budget code.
+        expected: The selected budget code should be shown.
+        fixed: true
+      - action: In the Budget account entries grid, select Add line.
+        expected: A new budget account entry line should be ready for entry.
+        fixed: true
+      - action: Enter the date using Test Data.
+        expected: The entered date should be accepted.
+        fixed: true
+      - action: Select an account structure.
+        expected: The selected account structure should be shown.
+        fixed: true
+      - action: Enter the financial dimension values using Test Data.
+        expected: The entered financial dimension values should be accepted.
+        fixed: true
+      - action: Enter the budget amount and the budget amount type using Test Data.
+        expected: The entered budget amount and budget amount type should be accepted.
+        fixed: true
+      - action: Select a currency.
+        expected: The selected currency should be shown.
+        fixed: true
+      - action: On the Action Pane, select Update budget balances.
+        expected: The page should offer OK or batch criteria.
+        fixed: true
+      - action: Select OK.
+        expected: The OK selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/budget-register-entries
+        title: Create budget register entries
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the reason code is optional and does not include it in the numbered steps.
+      - Learn says to select OK or enter batch criteria, and it does not print the batch criteria labels.
+      - Learn says that when a workflow is activated for the budget code, the budget register entry submits to that workflow.
+      - Learn says the Amount type defaults from the Main account type in Dimension values, and it does not give a click for that default.
+      - Learn names a Budget register entries performance enhancement that splits Completed and Draft pages in Feature management, and it does not give those clicks.
+
+  - id: OOB-BUD-REGISTER-TRANSFER-001
+    title: Create a budget transfer
+    entity: budget register
+    app: Finance and Operations
+    preconditions:
+      - The Budget register entry page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?budget transfer\b'
+      - '(?i)^\s*transfer (a |the )?budget register amount\b'
+      - '(?i)^\s*enter (a |the )?budget transfer register\b'
+    required_fields: []
+    steps:
+      - action: On the Budget register entry FastTab, select a budget model.
+        expected: The selected budget model should be shown.
+        fixed: true
+      - action: On the Budget register entry FastTab, select a budget code that uses the Transfer budget type.
+        expected: The selected budget code should be shown.
+        fixed: true
+      - action: In the Budget account entries grid, select Add line.
+        expected: A new budget account entry line should be ready for entry.
+        fixed: true
+      - action: Enter the account structure, financial dimension values, and a negative amount using Test Data.
+        expected: The entered values should be accepted.
+        fixed: true
+      - action: Select Add line.
+        expected: Another budget account entry line should be ready for entry.
+        fixed: true
+      - action: Enter the account structure, financial dimension values, and a positive amount using Test Data.
+        expected: The entered values should be accepted.
+        fixed: true
+      - action: Select Update budget balances.
+        expected: The page should offer OK or batch criteria.
+        fixed: true
+      - action: Select OK.
+        expected: The OK selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/budget-register-entries
+        title: Create budget register entries
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn illustrates the negative and positive amounts with sample figures, and those figures are not entered here.
+      - Learn says that when several accounts receive the amount, add lines and enter a negative amount on each line.
+      - Learn says that when a workflow is activated for the budget code, the budget transfer request is submitted to that workflow, and OK or batch criteria applies when a workflow is not activated.
+      - Learn does not print the batch criteria labels.
+
+  - id: OOB-BUD-REGISTER-PERIOD-001
+    title: Allocate a budget register entry across periods
+    entity: budget register
+    app: Finance and Operations
+    preconditions:
+      - A saved budget register entry line is open on the Budget register entry page.
+    triggers:
+      - '(?i)^\s*allocate (a |the )?budget register entr(y|ies) across periods\b'
+      - '(?i)^\s*spread (a |the )?budget register entr(y|ies) across periods\b'
+    required_fields: []
+    steps:
+      - action: Select Allocate across periods.
+        expected: The period allocation key selection should be displayed.
+        fixed: true
+      - action: Select a period allocation key.
+        expected: The selected period allocation key should be shown.
+        fixed: true
+      - action: Select Allocate.
+        expected: A reversal entry and new budget account entries should be displayed.
+        fixed: true
+      - action: Select Update budget balances.
+        expected: The page should offer OK or batch criteria.
+        fixed: true
+      - action: Select OK.
+        expected: The OK selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/budget-register-entries
+        title: Create budget register entries
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to enter the date, account structure, financial dimension values, amount, and amount type, and then save the line, before Allocate across periods.
+      - Learn says to verify the new lines in the Budget account entries grid after Allocate.
+      - Learn does not print the batch criteria labels.
+      - Learn describes period allocation keys and the fiscal calendar, and it does not give setup clicks on this page.
+
+  - id: OOB-BUD-REGISTER-DIM-001
+    title: Allocate a budget register entry to dimensions
+    entity: budget register
+    app: Finance and Operations
+    preconditions:
+      - A saved budget register entry line is open on the Budget register entry page.
+    triggers:
+      - '(?i)^\s*allocate (a |the )?budget register entr(y|ies) to dimensions\b'
+      - '(?i)^\s*allocate (a |the )?budget register entr(y|ies) to financial dimensions\b'
+    required_fields: []
+    steps:
+      - action: Select Allocate to dimensions.
+        expected: The budget allocation term selection should be displayed.
+        fixed: true
+      - action: Select a budget allocation term.
+        expected: The selected budget allocation term should be shown.
+        fixed: true
+      - action: Select Allocate.
+        expected: A reversal entry and new budget account entries should be displayed.
+        fixed: true
+      - action: Select Update budget balances.
+        expected: The page should offer OK or batch criteria.
+        fixed: true
+      - action: Select OK.
+        expected: The OK selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/budget-register-entries
+        title: Create budget register entries
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to enter the date, account structure, financial dimension values, amount, and amount type, and then save the line, before Allocate to dimensions.
+      - Learn says budget allocation terms define the percentage allocated to financial dimension values, and it does not give the term setup clicks.
+      - Learn does not print the batch criteria labels.
+
+  - id: OOB-BUD-REGISTER-POSTDEF-001
+    title: View the posting definition on a budget register entry
+    entity: budget register
+    app: Finance and Operations
+    preconditions:
+      - A budget register entry is open and posting definitions are enabled.
+    triggers:
+      - '(?i)^\s*view (the )?posting definition on (a |the )?budget register entr(y|ies)\b'
+      - '(?i)^\s*open (the )?posting definition from (a |the )?budget register entr(y|ies)\b'
+    required_fields: []
+    steps:
+      - action: On the Posting definition field, select and hold or right-click.
+        expected: The field menu should be displayed.
+        fixed: true
+      - action: Select View details.
+        expected: The posting definition should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/budget-register-entries
+        title: Create budget register entries
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says this check applies when posting definitions are enabled.
+      - Learn says the posting definition shown is the one selected for the budget type or budget code on the Transaction posting definitions page.
+
+  - id: OOB-BUD-FORECAST-EXISTING-001
+    title: Add existing positions as forecast positions
+    entity: budgeting
+    app: Finance and Operations
+    preconditions:
+      - The page that contains Add existing positions is open.
+    triggers:
+      - '(?i)^\s*add existing positions as forecast positions\b'
+      - '(?i)^\s*create forecast positions from existing positions\b'
+      - '(?i)^\s*generate forecast positions for existing positions\b'
+    required_fields: []
+    steps:
+      - action: Select Add existing positions.
+        expected: The positions for the organization should be displayed.
+        fixed: true
+      - action: Enter the As of date using Test Data.
+        expected: The entered As of date should be accepted.
+        fixed: true
+      - action: Select a budget planning process.
+        expected: The selected budget planning process should be shown.
+        fixed: true
+      - action: Select a budget plan scenario.
+        expected: The selected budget plan scenario should be shown.
+        fixed: true
+      - action: Select positions in the list.
+        expected: The selected positions should be shown.
+        fixed: true
+      - action: Select OK.
+        expected: Forecast positions for the selected positions should be created.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/position-forecasting
+        title: Position forecasting
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Add existing positions function and does not name the menu item that opens it.
+      - Learn says only one forecast position can be created for each existing position in a budget planning process and scenario.
+      - Learn describes Assign a compensation group, a budget cost element, and an anniversary date as options on this function, and it does not give a separate click sequence for them.
+      - Learn also names Copy to scenario, Mass update, Add to positions, Update positions, Change dates, Update position rates, and Generate budget plan from forecast positions without a full click path.
+
+  - id: OOB-BUD-FORECAST-COPY-001
+    title: Copy a selected forecast position
+    entity: budgeting
+    app: Finance and Operations
+    preconditions:
+      - A forecast position is shown in the list.
+    triggers:
+      - '(?i)^\s*copy (the |a )?selected forecast position\b'
+      - '(?i)^\s*copy (a |the )?forecast position to a proposed position\b'
+    required_fields: []
+    steps:
+      - action: Select a forecast position.
+        expected: The forecast position should be selected.
+        fixed: true
+      - action: Select Copy the selected forecast position.
+        expected: A new forecast position in the Proposed forecast state should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/position-forecasting
+        title: Position forecasting
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the copy keeps the same data except the assigned worker and any notes on the budget cost elements.
+      - Learn says a new Human resources position is also created with a description of Created by forecast.
+      - Learn also says a completely new forecast position starts by selecting an existing job, a budget planning process, and a budget plan scenario, and it does not name the command for that path.
+
+  - id: OOB-BUD-FORECAST-INCREASE-001
+    title: Generate increases for a forecast position
+    entity: budgeting
+    app: Finance and Operations
+    preconditions:
+      - A forecast position with a step-based compensation group is open.
+    triggers:
+      - '(?i)^\s*generate increases for (a |the )?forecast position\b'
+      - '(?i)^\s*generate annual increases for (a |the )?forecast position\b'
+    required_fields: []
+    steps:
+      - action: Select Generate increases.
+        expected: An earnings budget cost element at the next highest step should be added.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/position-forecasting
+        title: Position forecasting
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the increase date comes from the compensation group Common date or from the forecast position Anniversary date.
+      - Learn says recalculation runs automatically when increases are generated.
+      - Learn says selecting Generate increases again does not add more records, because only one increase per calendar year is created.
+
+  - id: OOB-BUD-FORECAST-RECALC-001
+    title: Recalculate forecast position budget cost elements
+    entity: budgeting
+    app: Finance and Operations
+    preconditions:
+      - A forecast position is open and shows Requires calculation.
+    triggers:
+      - '(?i)^\s*recalculate (the |a )?forecast position budget cost elements\b'
+      - '(?i)^\s*recalculate (the |a )?forecast position\b'
+    required_fields: []
+    steps:
+      - action: Select Recalculate.
+        expected: The Recalculate action should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/position-forecasting
+        title: Position forecasting
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Recalculate button becomes available, and a Requires calculation message is displayed, after FTE, activation, or retirement date changes, or after a budget cost element is added or removed.
+      - Learn does not describe the screen after Recalculate.
+
+  - id: OOB-BUD-FORECAST-ADDPLAN-001
+    title: Add forecast positions to a budget plan
+    entity: budgeting
+    app: Finance and Operations
+    preconditions:
+      - A budget plan is open.
+    triggers:
+      - '(?i)^\s*add forecast positions to (a |the )?budget plan\b'
+      - '(?i)^\s*select forecast positions for (a |the )?budget plan\b'
+    required_fields: []
+    steps:
+      - action: Above the budget plan lines, select Add positions.
+        expected: Forecast positions that can be included should be displayed.
+        fixed: true
+      - action: Select the forecast positions to include.
+        expected: The selected forecast positions should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/position-forecasting
+        title: Position forecasting
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the button that confirms Add positions.
+      - Learn says the source can be only budget plan scenarios that the plan layout includes.
+      - Learn says one option on the Target tab can include an FTE scenario and main account, and they are not required.
+      - Learn says this selection removes existing budget plan lines for the forecast position being added and replaces them.
+
+  - id: OOB-BUD-JUSTIFY-ADDIN-001
+    title: Add the Microsoft Dynamics Office Add-in in Word
+    entity: budget plan
+    app: Finance and Operations
+    preconditions:
+      - A new Microsoft Word document is open.
+    triggers:
+      - '(?i)^\s*add (the )?microsoft dynamics office add-in in word\b'
+      - '(?i)^\s*set up (the )?microsoft dynamics office add-in for word\b'
+    required_fields: []
+    steps:
+      - action: On the ribbon, select Insert.
+        expected: The Insert ribbon should be displayed.
+        fixed: true
+      - action: Select Store.
+        expected: The store should be displayed.
+        fixed: true
+      - action: Search for Microsoft Dynamics Office Add-in.
+        expected: Microsoft Dynamics Office Add-in should be shown.
+        fixed: true
+      - action: Select Add.
+        expected: The add-in should be added.
+        fixed: true
+      - action: In the right pane, select Add server information.
+        expected: The server information fields should be displayed.
+        fixed: true
+      - action: Type the server URL using Test Data.
+        expected: The server URL should be accepted.
+        fixed: true
+      - action: Select OK.
+        expected: The OK selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/budget-planning-justification-docs
+        title: Budget planning justification documents
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to type or paste the server URL.
+      - Learn does not print the server URL field label.
+
+  - id: OOB-BUD-JUSTIFY-WORD-001
+    title: Define a justification template in Word
+    entity: budget plan
+    app: Finance and Operations
+    preconditions:
+      - The Microsoft Dynamics Office Add-in is signed in on the open Word document.
+    triggers:
+      - '(?i)^\s*define (a |the )?justification template in word\b'
+      - '(?i)^\s*create (a |the )?justification word template\b'
+    required_fields: []
+    steps:
+      - action: Select Design.
+        expected: The design options should be displayed.
+        fixed: true
+      - action: Select Add fields.
+        expected: The entity data source selection should be displayed.
+        fixed: true
+      - action: Select the BudgetPlanJustification entity data source.
+        expected: The BudgetPlanJustification fields should be available.
+        fixed: true
+      - action: Select Next.
+        expected: The header field selection should be displayed.
+        fixed: true
+      - action: Add the BudgetPlanName, BudgetPlanPreparer, ResponsibilityCenter, and DocumentNumber labels and values.
+        expected: The header labels and values should be shown in the document.
+        fixed: true
+      - action: Select Done.
+        expected: The header section should be completed.
+        fixed: true
+      - action: Select Add table.
+        expected: The entity data source selection should be displayed.
+        fixed: true
+      - action: Select the BudgetPlanJustification entity data source.
+        expected: The BudgetPlanJustification fields should be available.
+        fixed: true
+      - action: Select Next.
+        expected: The line field selection should be displayed.
+        fixed: true
+      - action: Add the EffectiveDate, ScenarioName, AccountDisplayValue, and AccountingCurrencyExpenseAmount fields.
+        expected: The line fields should be shown in the table.
+        fixed: true
+      - action: Save the document to the local computer.
+        expected: The document should be saved on the local computer.
+        fixed: true
+      - action: Close the file.
+        expected: The Word file should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/budget-planning-justification-docs
+        title: Budget planning justification documents
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says BudgetPlanJustification is required for a justification document.
+      - Learn says custom labels can be used instead of the standard header labels.
+      - Learn says comment fields can be added to the table when comments are available, and it does not name those fields.
+      - Learn says to add instructions and formatting before saving, and it does not name those controls.
+      - Learn says to close the file before continuing.
+
+  - id: OOB-BUD-JUSTIFY-TEMPLATE-001
+    title: Create a justification document template
+    entity: budget plan
+    app: Finance and Operations
+    preconditions:
+      - The Justification document templates page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?justification document template\b'
+      - '(?i)^\s*add (a |the )?justification document template\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The template file selection should be displayed.
+        fixed: true
+      - action: Browse to the Word document.
+        expected: The Word document should be chosen.
+        fixed: true
+      - action: Enter the template display name and description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: true
+      - action: Select OK.
+        expected: The OK selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/budget-planning-justification-docs
+        title: Budget planning justification documents
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select New and browse to the Word document, and it does not print the browse control label.
+
+  - id: OOB-BUD-JUSTIFY-ASSIGN-001
+    title: Assign a justification template to a budget planning process
+    entity: budget plan
+    app: Finance and Operations
+    preconditions:
+      - The Budget planning process page is open.
+    triggers:
+      - '(?i)^\s*assign (a |the )?justification template to (a |the )?budget planning process\b'
+      - '(?i)^\s*set (the )?justification document template on (a |the )?budget planning process\b'
+    required_fields: []
+    steps:
+      - action: Select the budget planning process.
+        expected: The budget planning process should be selected.
+        fixed: true
+      - action: Select Edit.
+        expected: The budget planning process should be editable.
+        fixed: true
+      - action: In the Justification document template field, select the template.
+        expected: The selected template should be shown.
+        fixed: true
+      - action: Save the budget planning process.
+        expected: The save should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/budget-planning-justification-docs
+        title: Budget planning justification documents
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to save the process and does not print the save control label.
+
+  - id: OOB-BUD-JUSTIFY-UPLOAD-001
+    title: Create and upload a budget plan justification
+    entity: budget plan
+    app: Finance and Operations
+    preconditions:
+      - A budget plan is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?new justification on (a |the )?budget plan\b'
+      - '(?i)^\s*upload (a |the )?personalized justification document\b'
+    required_fields: []
+    steps:
+      - action: In the Justification dropdown menu, select Create new justification.
+        expected: The justification should be ready for details.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered details should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Justification dropdown menu, select to upload the personalized document.
+        expected: The upload command should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/budget-planning-justification-docs
+        title: Budget planning justification documents
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to create a new budget plan or open an existing one before Create new justification.
+      - Learn says to fill in the details and does not name those fields.
+      - Learn does not print the Justification menu label used to upload the personalized document.
+
+  - id: OOB-BUD-NARRATIVE-EDIT-001
+    title: Add a budget plan narrative
+    entity: budget plan
+    app: Finance and Operations
+    preconditions:
+      - A budget plan is open and the Budget plan narrative feature is enabled.
+    triggers:
+      - '(?i)^\s*add (a |the )?budget plan narrative\b'
+      - '(?i)^\s*edit (the |a )?budget plan narrative\b'
+      - '(?i)^\s*enter (a |the )?budget plan narrative\b'
+    required_fields: []
+    steps:
+      - action: Select Header.
+        expected: The Header view should be displayed.
+        fixed: true
+      - action: Expand the Budget plan narrative section.
+        expected: The Budget plan narrative section should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered narrative should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/budget-narrative
+        title: Budget plan narrative
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to enable Budget plan narrative and the New HTML editor control in Feature management, and it does not print those clicks.
+      - Learn says the narrative fields are not typically visible in the Line view.
+      - Learn says to add descriptions or revenue information and does not print the field labels.
+      - Learn marks this functionality as a preview that can change.
+      - Learn says no extra permissions are required to modify the budget plan narrative.
+
+  - id: OOB-BUD-NARRATIVE-COPY-001
+    title: Copy a budget plan with narrative fields
+    entity: budget plan
+    app: Finance and Operations
+    preconditions:
+      - The Budget plans page is open.
+    triggers:
+      - '(?i)^\s*copy (a |the )?budget plan with narrative fields\b'
+      - '(?i)^\s*copy (a |the )?budget plan narrative to a new plan\b'
+    required_fields: []
+    steps:
+      - action: Select the budget plan to copy.
+        expected: The budget plan should be selected.
+        fixed: true
+      - action: On the Action Pane, on the Budget plan tab, in the New group, select Copy of.
+        expected: The Copy a budget plan dialog box should be displayed.
+        fixed: true
+      - action: Select Include budget description.
+        expected: Include budget description should be selected.
+        fixed: true
+      - action: Select Include revenue summary.
+        expected: Include revenue summary should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/budget-narrative
+        title: Budget plan narrative
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Include budget plan narrative when copying budget plans feature adds these flags, and it does not print the feature-management clicks.
+      - Learn does not print the button that completes Copy of after the flags are selected.
+      - Learn says the selected narrative fields are copied to the new plan after the budget plan is copied.
+
+  - id: OOB-BUD-NARRATIVE-GENERATE-001
+    title: Include narrative fields when generating a budget plan from a budget plan
+    entity: budget plan
+    app: Finance and Operations
+    preconditions:
+      - The Generate budget plan from a budget plan page is open.
+    triggers:
+      - '(?i)^\s*include narrative fields when generating a budget plan from a budget plan\b'
+      - '(?i)^\s*copy narrative fields while generating a budget plan from a budget plan\b'
+    required_fields: []
+    steps:
+      - action: In the Action field, select Create a new budget plan.
+        expected: The narrative flags should be available.
+        fixed: true
+      - action: Select Include budget description.
+        expected: Include budget description should be selected.
+        fixed: true
+      - action: Select Include revenue summary.
+        expected: Include revenue summary should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/budget-narrative
+        title: Budget plan narrative
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the flags are available only when the Action field is set to Create a new budget plan.
+      - Learn does not print the button that runs the generation after the flags are selected.
+
+  - id: OOB-BUD-EXCEL-GENERATE-001
+    title: Generate a budget plan Excel template
+    entity: budget plan
+    app: Finance and Operations
+    preconditions:
+      - The Budget plans list is open.
+    triggers:
+      - '(?i)^\s*generate (a |the )?budget plan excel template\b'
+      - '(?i)^\s*generate (a |the )?budget plan document template\b'
+    required_fields: []
+    steps:
+      - action: Click New.
+        expected: A new budget plan document should be ready for entry.
+        fixed: true
+      - action: Select Add line.
+        expected: A new line should be ready for entry.
+        fixed: true
+      - action: Click Layouts.
+        expected: The budget plan document layout configuration should be displayed.
+        fixed: true
+      - action: Select Template > Generate.
+        expected: An Excel file for this layout should be generated.
+        fixed: true
+      - action: Select Template > View.
+        expected: The budget plan document template should open.
+        fixed: true
+      - action: Save the Excel file to the local drive.
+        expected: The Excel file should be saved on the local drive.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/budget-planning-excel-templates
+        title: Budget planning templates for Excel
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to add lines and does not name the line fields in this procedure.
+      - Learn says the layout cannot be edited after an Excel template is associated, and that the template must be deleted and regenerated to change the layout, and it does not give the delete clicks.
+      - Learn says elements are included when Available in Worksheet is True, and overlapping elements are not allowed together.
+      - The budget planning article says to confirm a warning after Template > Generate and to upload with Layout > Upload. This page says Template > Generate and Template > Upload, and it does not mention a warning.
+
+  - id: OOB-BUD-EXCEL-HEADER-001
+    title: Add header fields to a budget plan Excel template
+    entity: budget plan
+    app: Finance and Operations
+    preconditions:
+      - The generated budget plan Excel template is open.
+    triggers:
+      - '(?i)^\s*add header fields to (a |the )?budget plan excel template\b'
+      - '(?i)^\s*add budget plan header fields in excel\b'
+    required_fields: []
+    steps:
+      - action: Select the top row in the Excel file.
+        expected: The top row should be selected.
+        fixed: true
+      - action: Insert empty rows.
+        expected: Empty rows should be inserted.
+        fixed: true
+      - action: Click Design in the Data Connector.
+        expected: The Design tab should be displayed.
+        fixed: true
+      - action: Click Add fields.
+        expected: The entity data source selection should be displayed.
+        fixed: true
+      - action: Select BudgetPlanHeader as the entity data source.
+        expected: The BudgetPlanHeader fields should be available.
+        fixed: true
+      - action: Point the cursor to the desired location in the Excel file.
+        expected: The location should be selected.
+        fixed: true
+      - action: Click Add label.
+        expected: The field label should be added.
+        fixed: true
+      - action: Select Add Value.
+        expected: The value field should be added.
+        fixed: true
+      - action: Click Done.
+        expected: The designer should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/budget-planning-excel-templates
+        title: Budget planning templates for Excel
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not name which BudgetPlanHeader fields to add.
+      - Learn says the same user should be signed in to Finance and the Microsoft Dynamics Office Add-in Data Connector.
+
+  - id: OOB-BUD-EXCEL-FORMULA-001
+    title: Add a calculated column to a budget plan Excel template
+    entity: budget plan
+    app: Finance and Operations
+    preconditions:
+      - The budget plan Excel template is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?calculated column to (a |the )?budget plan excel template\b'
+      - '(?i)^\s*add (a |the )?formula column to (a |the )?budget plan template\b'
+    required_fields: []
+    steps:
+      - action: Click Design in the Data connector.
+        expected: The design options should be displayed.
+        fixed: true
+      - action: Click Edit next to BudgetPlanWorksheet.
+        expected: The columns available in the template should be displayed.
+        fixed: true
+      - action: Click Formula.
+        expected: The new column fields should be displayed.
+        fixed: true
+      - action: Enter the column name and Formula using Test Data.
+        expected: The column name and formula should be accepted.
+        fixed: true
+      - action: Click Update.
+        expected: The column should be inserted.
+        fixed: true
+      - action: Save the Excel file.
+        expected: The Excel file should be saved.
+        fixed: true
+      - action: Close the Excel file.
+        expected: The Excel file should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/budget-planning-excel-templates
+        title: Budget planning templates for Excel
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to repeat these steps for another calculated column.
+      - Learn shows sample formulas that use AxTable1 and does not require those formulas.
+      - Learn says to create the formula in the spreadsheet and copy it into the Formula field.
+
+  - id: OOB-BUD-EXCEL-UPLOAD-001
+    title: Upload a budget plan Excel template
+    entity: budget plan
+    app: Finance and Operations
+    preconditions:
+      - The Layouts page is open and the Excel template is saved.
+    triggers:
+      - '(?i)^\s*upload (a |the )?budget plan excel template\b'
+      - '(?i)^\s*upload (a |the )?budget plan document template\b'
+    required_fields: []
+    steps:
+      - action: Select Template > Upload.
+        expected: The upload should be accepted for the budget plan.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/budget-planning-excel-templates
+        title: Budget planning templates for Excel
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to click Template > Upload in Layouts.
+      - The budget planning article instead says to upload by selecting Layout > Upload.
+
+  - id: OOB-BUD-EXCEL-WORKSHEET-001
+    title: Open a budget plan worksheet in Excel
+    entity: budget plan
+    app: Finance and Operations
+    preconditions:
+      - The budget plan document is open and the Layouts slider is closed.
+    triggers:
+      - '(?i)^\s*open (a |the )?budget plan worksheet in excel\b'
+      - '(?i)^\s*edit (a |the )?budget plan worksheet in excel\b'
+    required_fields: []
+    steps:
+      - action: Click Worksheet.
+        expected: The budget plan document should open in Excel.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/budget-planning-excel-templates
+        title: Budget planning templates for Excel
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also describes hiding Design by expanding Data connector options and clearing Enable design.
+      - Learn also describes locking the template by clicking the Data connector, clicking the arrow, and selecting Lock.
+      - Learn also describes Refresh All, Connection Properties, the Usage tab, and the Refresh data when opening the file check box.
+      - Those tip sequences are not separate recipes because this page already has five action sequences.
+
+  - id: OOB-BUD-PROCESS-ACTIVATE-001
+    title: Create and activate a budget planning process
+    entity: budget plan
+    app: Finance and Operations
+    preconditions:
+      - The Budget planning process page is open.
+    triggers:
+      - '(?i)^\s*create (a |an |the )?budget planning process\b'
+      - '(?i)^\s*activate (a |the )?budget planning process\b'
+    required_fields: []
+    steps:
+      - action: On the Budget planning process page, create a new record.
+        expected: A new budget planning process should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Actions > Activate.
+        expected: The Activate selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/budget-plan
+        title: Budget planning
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to create a new record and does not print the New control label.
+      - Learn names Budget planning process, Budget cycle, Ledger, Default account structure, Organization hierarchy, Budget planning workflow, and for each stage whether adding lines and modifying lines are allowed and the default layout.
+      - Learn illustrates company, cycle, account structure, and workflow values, and those example values are not steps.
+      - Learn says Alternate layouts can assign more layouts, and it does not expand those clicks.
+      - This page also numbers organizational hierarchy, user security, column creation, layout setup, and workflow stage setup, which are not separate recipes because the page already has five action sequences.
+
+  - id: OOB-BUD-PLAN-GENERATEGL-001
+    title: Generate a budget plan from the general ledger
+    entity: budget plan
+    app: Finance and Operations
+    preconditions:
+      - The Generate budget plan from General ledger page is open.
+    triggers:
+      - '(?i)^\s*generate (a |the )?budget plan from (the )?general ledger\b'
+      - '(?i)^\s*create (a |the )?budget plan from general ledger actuals\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered parameters should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Generate.
+        expected: The Generate selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/budget-plan
+        title: Budget planning
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to fill in the periodic process parameters and does not name those fields on this page.
+      - Learn says to open Budget plans afterward and select the Document number hyperlink.
+
+  - id: OOB-BUD-PLAN-OPEN-001
+    title: Open a budget plan document
+    entity: budget plan
+    app: Finance and Operations
+    preconditions:
+      - The Budget plans page is open.
+    triggers:
+      - '(?i)^\s*open (a |the )?budget plan document\b'
+      - '(?i)^\s*open (the )?budget plan from (the )?document number\b'
+    required_fields: []
+    steps:
+      - action: Select the Document number hyperlink.
+        expected: The budget plan should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/budget-plan
+        title: Budget planning
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to find the budget plan created by the generate process and open it from the Document number hyperlink.
+
+  - id: OOB-BUD-PLAN-ALLOCATE-001
+    title: Allocate budget plan lines from previous year actuals
+    entity: budget plan
+    app: Finance and Operations
+    preconditions:
+      - A budget plan document is open.
+    triggers:
+      - '(?i)^\s*allocate budget plan lines from previous year actuals\b'
+      - '(?i)^\s*create (the |a )?current year budget from previous year actuals\b'
+    required_fields: []
+    steps:
+      - action: Select all lines in the budget plan document grid.
+        expected: The budget plan lines should be selected.
+        fixed: true
+      - action: Select Allocate budget.
+        expected: The allocation fields should be displayed.
+        fixed: true
+      - action: Select the Allocation method.
+        expected: The selected allocation method should be shown.
+        fixed: true
+      - action: Select the Period key.
+        expected: The selected period key should be shown.
+        fixed: true
+      - action: Select the Source scenario.
+        expected: The selected source scenario should be shown.
+        fixed: true
+      - action: Select the Destination scenario.
+        expected: The selected destination scenario should be shown.
+        fixed: true
+      - action: Select Allocate.
+        expected: The allocation should be shown on the budget plan lines.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/budget-plan
+        title: Budget planning
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn's example uses the Sales curve period key and states that previous year actual amounts are copied across periods.
+      - Learn does not print the allocation method values on this page.
+
+  - id: OOB-BUD-PLAN-SUBMIT-001
+    title: Adjust a budget plan in Excel and submit it
+    entity: budget plan
+    app: Finance and Operations
+    preconditions:
+      - A budget plan document is open.
+    triggers:
+      - '(?i)^\s*adjust (a |the )?budget plan in excel and submit it\b'
+      - '(?i)^\s*publish (a |the )?budget plan from excel and submit it\b'
+      - '(?i)^\s*submit (a |the )?budget plan document to workflow\b'
+    required_fields: []
+    steps:
+      - action: Select Worksheet.
+        expected: The document should open in Excel.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered numbers should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Publish.
+        expected: The Publish selection should be accepted.
+        fixed: true
+      - action: Return to the budget plan document.
+        expected: The budget plan document should be displayed.
+        fixed: true
+      - action: Select Workflow > Submit.
+        expected: The workflow submission should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/budget-plan
+        title: Budget planning
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to adjust the numbers and does not name the Excel cells.
+      - Learn says that after the auto-approve workflow in this example completes, the budget plan document stage changes to Approved.
+      - Learn's workflow setup section creates a Budget planning workflows template with one Stage transition budget plan task, then stages named Initial and Submitted, and it does not expand every designer click.
+
+  - id: OOB-BUD-ALLOCATE-RUN-001
+    title: Run an allocation method on a budget plan
+    entity: budget plan
+    app: Finance and Operations
+    preconditions:
+      - A budget plan is open.
+    triggers:
+      - '(?i)^\s*run (an |the )?allocation method on (a |the )?budget plan\b'
+      - '(?i)^\s*allocate (the |a )?budget plan lines\b'
+    required_fields: []
+    steps:
+      - action: Select the lines to allocate.
+        expected: The lines should be selected.
+        fixed: true
+      - action: Click Allocate budget.
+        expected: The allocation fields should be displayed.
+        fixed: true
+      - action: Select an allocation method.
+        expected: The remaining fields should be set for that method.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Yes or No on the Append to plan option.
+        expected: The Append to plan choice should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/budget-planning-data-allocation
+        title: Budget planning data allocation
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Allocate across periods, Allocate to dimensions, Use ledger allocation rules, Aggregate, Distribute, and Copy from budget plan.
+      - Learn says the destination scenario can match the source or differ, and that a factor can multiply the source amounts.
+      - Learn says Append to plan No replaces existing lines and Yes adds new lines.
+      - Learn does not print the button that runs the allocation after Append to plan.
+      - Learn says to create an allocation schedule, a stage allocation, and an automated workflow task, and it does not give those clicks.
+
+  - id: OOB-BUD-GENERATE-FILTER-001
+    title: Filter the source of a generate budget plan process
+    entity: budget plan
+    app: Finance and Operations
+    preconditions:
+      - A generate budget plan periodic process page is open.
+    triggers:
+      - '(?i)^\s*filter (the )?source of (a |the )?generate budget plan process\b'
+      - '(?i)^\s*filter source data for (a |the )?budget plan generation\b'
+    required_fields: []
+    steps:
+      - action: On the Source tab, select the Filter button.
+        expected: The filter should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/budget-planning-integration-other-modules
+        title: Budget planning integration with other modules
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not print the filter dialog labels.
+      - Learn says fields added to the filter are also added to the page.
+      - Learn describes eight generation sources and three actions, Create a new budget plan, Replace the existing budget plan scenario, and Update the existing budget plan scenario and append new data, without a click path for each menu item.
+      - Learn names Factor, Minimum, Rounding rule, Historical, Aggregate total by, and Budget class as fields and does not give their click path on this page.
+
+  - id: OOB-BUD-PLAN-LINEQUERY-001
+    title: Open budget plan lines from the dimension set inquiry
+    entity: budget plan
+    app: Finance and Operations
+    preconditions:
+      - The Budget plans by dimension set inquiry is open.
+    triggers:
+      - '(?i)^\s*open budget plan lines from (the )?dimension set inquiry\b'
+      - '(?i)^\s*run (the )?budget plan lines query from (the )?dimension set inquiry\b'
+    required_fields: []
+    steps:
+      - action: Select a line.
+        expected: The line should be selected.
+        fixed: true
+      - action: Select the Budget plan lines button.
+        expected: The Budget plan lines query should run for the selected line.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/budget-planning-integration-other-modules
+        title: Budget planning integration with other modules
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the results are filtered for the dimension values of the selected line and that more parameters can be applied.
+      - Learn does not print those extra parameter labels.
+
+  - id: OOB-BUD-SUPPLY-QUERY-001
+    title: Open the supply forecast from the dimension set inquiry
+    entity: budget plan
+    app: Finance and Operations
+    preconditions:
+      - The Budget plans by dimension set inquiry is open.
+    triggers:
+      - '(?i)^\s*open (the )?supply forecast from (the )?budget plan inquiry\b'
+      - '(?i)^\s*run (the )?supply forecast query from (the )?dimension set inquiry\b'
+    required_fields: []
+    steps:
+      - action: Select the Supply forecast button.
+        expected: The supply forecast query should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/budget-planning-integration-other-modules
+        title: Budget planning integration with other modules
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the query searches for forecast lines that could have created the budget plan lines.
+
+  - id: OOB-BUD-DEMAND-QUERY-001
+    title: Open the demand forecast from the dimension set inquiry
+    entity: budget plan
+    app: Finance and Operations
+    preconditions:
+      - The Budget plans by dimension set inquiry is open.
+    triggers:
+      - '(?i)^\s*open (the )?demand forecast from (the )?budget plan inquiry\b'
+      - '(?i)^\s*run (the )?demand forecast query from (the )?dimension set inquiry\b'
+    required_fields: []
+    steps:
+      - action: Select the Demand forecast button.
+        expected: The demand forecast query should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/budget-planning-integration-other-modules
+        title: Budget planning integration with other modules
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the query searches for forecast lines that could have created the budget plan lines.
+      - Learn also names the Forecast positions by budget plan report and does not give its clicks.
+
+  - id: OOB-BUD-ANALYSIS-PARAMS-001
+    title: Set Budget analysis report parameters
+    entity: budget control
+    app: Finance and Operations
+    preconditions:
+      - The Budget analysis report parameter page is open.
+    triggers:
+      - '(?i)^\s*set (the )?budget analysis report parameters\b'
+      - '(?i)^\s*filter (the )?budget analysis report\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered parameter values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/public-sector/budget-analysis-report
+        title: Budget analysis report
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Financial dimension set, Budget model, Budget cycle time span, Account type, Group main accounts by category, Suppress accounts with zeroes, Show drilldown report links, Show pending transactions in drilldown reports, Dates to include, Budget, Actuals, Group by, Page break by, and Main accounts.
+      - Learn says Show pending transactions in drilldown reports is available when Show drilldown report links is selected.
+      - Learn does not print the control that generates the report.
+
+  - id: OOB-BUD-ANALYSIS-INQUIRY-001
+    title: Open the Budget analysis inquiry from the report
+    entity: budget control
+    app: Finance and Operations
+    preconditions:
+      - The Budget analysis report is open.
+    triggers:
+      - '(?i)^\s*open (the )?budget analysis inquiry from (the )?report\b'
+      - '(?i)^\s*open (the )?budget analysis inquiry for (an |the )?account\b'
+    required_fields: []
+    steps:
+      - action: Select the account name or number.
+        expected: The Budget analysis inquiry page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/public-sector/budget-analysis-report
+        title: Budget analysis report
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the inquiry shows the transactions that contribute to the amount on the report.
+
+  - id: OOB-BUD-ANALYSIS-DRILL-001
+    title: Open a Budget analysis drill-down report
+    entity: budget control
+    app: Finance and Operations
+    preconditions:
+      - The Budget analysis report is open and drill-down report links are shown.
+    triggers:
+      - '(?i)^\s*open (a |the )?budget analysis drill-down report\b'
+      - '(?i)^\s*open (a |the )?budget analysis drilldown report\b'
+    required_fields: []
+    steps:
+      - action: Select a drill-down report link.
+        expected: A drill-down report with transaction details should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/public-sector/budget-analysis-report
+        title: Budget analysis report
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the links open transaction details for revised budget, actual expenses or revenue, encumbrances, or preencumbrances.
+      - Learn says the drill-down can include pending transactions when that parameter is selected, and that those balances might differ from the Budget analysis report.
+      - Learn does not print the individual link labels.
+
+  - id: OOB-BUD-CONTROL-REPROCESS-001
+    title: Reprocess source documents in budget control data maintenance
+    entity: budget control
+    app: Finance and Operations
+    preconditions:
+      - The Budget control data maintenance page is open.
+    triggers:
+      - '(?i)^\s*reprocess (a |the )?budget control source documents?\b'
+      - '(?i)^\s*run (the )?source document reprocessing provider\b'
+    required_fields: []
+    steps:
+      - action: Enter the date range using Test Data.
+        expected: The entered date range should be accepted.
+        fixed: true
+      - action: Select Select scenarios.
+        expected: The scenario list should be displayed.
+        fixed: true
+      - action: Select Source document reprocessing provider.
+        expected: A dialog box should be displayed.
+        fixed: true
+      - action: Enter the document type and document number using Test Data.
+        expected: The documents that relieve each other should appear in the grid.
+        fixed: true
+      - action: Select Process documents.
+        expected: The remaining dialog boxes should be displayed.
+        fixed: true
+      - action: Complete the remaining dialog boxes.
+        expected: The remaining dialog boxes should be completed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/budget-control-tool
+        title: Budget control data maintenance tool
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to define a date range and does not print the date field labels.
+      - Learn says a wildcard or a comma-separated list can be used in Document number, and it shows sample document numbers that are not entered here.
+      - Learn does not name the remaining dialog boxes or their buttons.
+
+  - id: OOB-BUD-CONTROL-DIMVALUE-001
+    title: Update budget control dimension values
+    entity: budget control
+    app: Finance and Operations
+    preconditions:
+      - The Budget control data maintenance page is open.
+    triggers:
+      - '(?i)^\s*update budget control dimension values\b'
+      - '(?i)^\s*run (the )?budget control dimension values provider\b'
+    required_fields: []
+    steps:
+      - action: Enter the date range using Test Data.
+        expected: The entered date range should be accepted.
+        fixed: true
+      - action: Select Select scenarios.
+        expected: The scenario list should be displayed.
+        fixed: true
+      - action: Select Budget control dimension values provider.
+        expected: The grid should show the dimension combinations that must be updated when documents are found.
+        fixed: true
+      - action: Select the records to update.
+        expected: The selected records should be shown.
+        fixed: true
+      - action: Select Process documents.
+        expected: The Process documents selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/budget-control-tool
+        title: Budget control data maintenance tool
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the date range can be set to years before go-live or several years in the future, and it does not print the date field labels.
+      - Learn says Document status defaults to Confirmed, and that draft budget data requires the steps again with Draft selected.
+      - Learn does not print the control used to change Document status.
+
+  - id: OOB-BUD-PO-CARRY-001
+    title: Run the purchase order year-end process and carry forward budget
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The Purchase order year-end process page is open.
+      - The Include carry forward amount parameter is enabled on the Budget funds available tab.
+    triggers:
+      - '(?i)^\s*run (the |a )?purchase order year-end process and carry forward budget\b'
+      - '(?i)^\s*carry forward budget in (the |a )?purchase order year-end process\b'
+    required_fields: []
+    steps:
+      - action: In the lower pane, select Retrieve purchase orders.
+        expected: A query dialog box should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered criteria should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The lower pane should show the query results.
+        fixed: true
+      - action: Select Include all.
+        expected: All purchase orders from the query results should be included.
+        fixed: true
+      - action: In the Year-end option field, select Process and carry forward budget.
+        expected: Process and carry forward budget should be shown.
+        fixed: true
+      - action: Select an original budget code.
+        expected: The selected original budget code should be shown.
+        fixed: true
+      - action: Select a carry-forward budget code.
+        expected: The selected carry-forward budget code should be shown.
+        fixed: true
+      - action: In the Fiscal year field, select the fiscal year.
+        expected: The selected fiscal year should be shown.
+        fixed: true
+      - action: In the Type field, select the closing parameters type.
+        expected: The selected type should be shown.
+        fixed: true
+      - action: Read the Opening parameters.
+        expected: The Opening parameters should be displayed.
+        fixed: true
+      - action: Select Process.
+        expected: The purchase order year-end process should start.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/purchase-order-year-end-process
+        title: Purchase order year-end close
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names query criteria for date, date range, vendor account, purchase order type, purchase order balance, and financial dimensions, and it does not print every query label.
+      - Learn also offers the Include checkbox for each purchase order and Exclude all.
+      - Learn says no workflow must be selected for the original budget code or the carry-forward budget code.
+      - Learn says the fiscal calendar is changed on the Ledger page, and selecting the calendar name opens the Fiscal calendars page.
+      - Learn says Accounting date in Closing parameters cannot be changed, Type is typically Operating, and Closing requires a closing period.
+      - Learn says Opening parameters cannot be changed.
+      - Learn says to correct any messages and run the process again, and to review budget register entries, and it does not give those later clicks.
+      - Learn points prerequisite setup for budget control, encumbrances, and posting definitions to other pages.
+
+  - id: OOB-BUD-PO-NOCARRY-001
+    title: Run the purchase order year-end process without carrying forward budget
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The Purchase order year-end process page is open.
+      - The Include carry forward amount parameter is enabled on the Budget funds available tab.
+    triggers:
+      - '(?i)^\s*run (the |a )?purchase order year-end process without carrying forward budget\b'
+      - '(?i)^\s*close purchase order encumbrances without carrying forward budget\b'
+    required_fields: []
+    steps:
+      - action: In the lower pane, select Retrieve purchase orders.
+        expected: A query dialog box should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered criteria should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The lower pane should show the query results.
+        fixed: true
+      - action: Select Include all.
+        expected: All purchase orders from the query results should be included.
+        fixed: true
+      - action: In the Year-end option field, select Process and do not carry forward budget.
+        expected: Process and do not carry forward budget should be shown.
+        fixed: true
+      - action: In the Fiscal year field, select the fiscal year.
+        expected: The selected fiscal year should be shown.
+        fixed: true
+      - action: In the Type field, select the closing parameters type.
+        expected: The selected type should be shown.
+        fixed: true
+      - action: Read the Opening parameters.
+        expected: The Opening parameters should be displayed.
+        fixed: true
+      - action: Select Process.
+        expected: The purchase order year-end process should start.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/purchase-order-year-end-process
+        title: Purchase order year-end close
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names this option Process and do not carry forward budget.
+      - Learn says this option does not ask for the original budget code or the carry-forward budget code.
+      - Learn names the same query criteria, Include checkbox, Exclude all, fiscal year, Closing parameters, and Opening parameters as the carry-forward path.
+      - Learn says Accounting date cannot be changed and that selecting Closing as the type requires a closing period.
+      - Learn names the Enable non-retrievable purchase orders form for purchase order year-end process feature and the Non-retrievable purchase orders page, and it does not give those clicks.
+
+  - id: OOB-BUD-PO-VIEW-001
+    title: View a purchase order from the year-end process
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The Purchase order year-end process page is open and purchase orders are listed.
+    triggers:
+      - '(?i)^\s*view (a |the )?purchase order from (the )?year-end process\b'
+      - '(?i)^\s*view (a |the )?purchase order on (the )?year-end process page\b'
+    required_fields: []
+    steps:
+      - action: Select View purchase order.
+        expected: The purchase order should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/purchase-order-year-end-process
+        title: Purchase order year-end close
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says View purchase order shows the details of a purchase order.
+
+  - id: OOB-BUD-PO-JOURNAL-001
+    title: View the year-end subledger journal
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The Purchase order year-end process page is open and purchase orders are listed.
+    triggers:
+      - '(?i)^\s*view (the )?year-end subledger journal\b'
+      - '(?i)^\s*view (the )?purchase order year-end closing entries\b'
+    required_fields: []
+    steps:
+      - action: Select View subledger journal.
+        expected: The year-end closing and opening entries for the purchase order should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/purchase-order-year-end-process
+        title: Purchase order year-end close
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says View subledger journal shows the year-end closing and opening entries that will be generated for individual purchase orders.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/create-budget-transaction-accounts-total-accounts
+    reason: The page explains budgeting on total accounts and budget groups and does not give a click-by-click sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/budget-funds-available
+    reason: The page lists required budget funds available parameter combinations and warning conditions and does not give a click-by-click sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/budget-control-statistics-and-budget-analysis-report
+    reason: The page compares Budget control statistics with the Budget analysis report and does not give a click-by-click sequence.

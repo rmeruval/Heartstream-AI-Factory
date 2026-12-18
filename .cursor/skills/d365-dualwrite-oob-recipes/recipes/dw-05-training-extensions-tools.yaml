@@ -1,0 +1,493 @@
+area: dualwrite-training-extensions-tools
+recipes:
+  - id: OOB-DW-EXT-POSYNC-001
+    title: Sync a purchase order on demand from Dataverse
+    entity: purchase order
+    app: Dual-write (Dataverse)
+    preconditions:
+      - The Dataverse app that holds the Inventory area is open.
+    triggers:
+      - '(?i)^\s*sync (the |a )?purchase order (data )?(from|with) supply chain management\b'
+    required_fields: []
+    steps:
+      - action: Go to Inventory, then Purchase Order.
+        expected: The purchase order list should be displayed.
+        fixed: true
+      - action: Select New to create a purchase order, or select the row of an existing purchase order.
+        expected: The purchase order should be open.
+        fixed: true
+      - action: On the Action Pane, select Sync.
+        expected: The Sync command should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/training/modules/procurement-field-service-supply-chain-management/7-sync-procurement-data
+        title: Sync with the Supply Chain Management procurement data on demand
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn writes Inventory > Purchase Order and does not name the Dataverse app that shows this menu.
+      - Learn says all columns shared by Supply Chain Management from Dataverse and Field Service are synced. That is a Learn statement, not a case expected result.
+      - Learn lists when Sync is useful (several sequential changes to the same row, unsure of a second change, or an update error from Supply Chain Management). It does not state a wait time.
+  - id: OOB-DW-EXT-SEGTABLE-001
+    title: Create a custom table with a primary name column in Power Apps maker portal
+    entity: Dataverse table
+    app: Dual-write (Dataverse)
+    preconditions:
+      - The Power Apps maker portal is open and signed in.
+    triggers:
+      - '(?i)^\s*create (the |a )?(new )?(custom )?(dataverse )?table (for|in) (the )?(dual-write )?(extension|solution)\b'
+    required_fields: []
+    steps:
+      - action: In the top bar, select the Dataverse environment.
+        expected: The chosen environment should be shown.
+        fixed: true
+      - action: Go to Solutions and create a new solution.
+        expected: The new solution should be listed.
+        fixed: true
+      - action: Select the new solution.
+        expected: The solution contents should be displayed.
+        fixed: true
+      - action: Create a new table.
+        expected: The New table pane should be displayed.
+        fixed: true
+      - action: Enter the Display name and the Primary Name column values using Test Data.
+        expected: The values should be accepted in the New table pane.
+        fixed: false
+        fields_from: story
+      - action: Select Create.
+        expected: The table should be created.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/training/modules/extensions-finance-operations-power-platform/exercise-add-segment
+        title: Exercise - Add the Segment column in the Customers V3 (accounts) table map
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn creates a table named Segment with Primary Name column Segment code in the exercise. Those values are exercise data and are not copied here.
+      - Learn leaves Default Publisher selected for the exercise and advises choosing your own publisher in a real customization scenario.
+      - Learn does not print the label of the control that creates the new solution or the new table. The steps describe them.
+      - Learn says to extend all company-specific tables so they have an N:1 relationship with the cdm_Company table.
+  - id: OOB-DW-EXT-SEGKEY-001
+    title: Add an alternate key to a Dataverse table
+    entity: Dataverse table
+    app: Dual-write (Dataverse)
+    preconditions:
+      - The table is open in the Power Apps maker portal and its columns exist.
+    triggers:
+      - '(?i)^\s*(add|create) (the |an? )?alternate key (to|on|for) (the |a )?(dataverse )?table\b'
+    required_fields: []
+    steps:
+      - action: Select the Keys tab.
+        expected: The keys list should be displayed.
+        fixed: true
+      - action: Select Add key.
+        expected: The key pane should be displayed.
+        fixed: true
+      - action: Enter the key Display name using Test Data.
+        expected: The name should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the columns that form the key.
+        expected: The chosen columns should be listed in the key.
+        fixed: false
+        fields_from: story
+      - action: Select Done.
+        expected: The key should be listed on the Keys tab.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/training/modules/extensions-finance-operations-power-platform/exercise-add-segment
+        title: Exercise - Add the Segment column in the Customers V3 (accounts) table map
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names the key SegmentKey and selects the Company and Segment code columns in the exercise. Those are exercise values and are not copied here.
+      - Learn says the alternate key allows an integration key to be created automatically after a dual-write table map is created.
+      - Learn does not say whether the alternate key must also be marked Mandatory in this exercise. The Integration keys unit recommends it.
+  - id: OOB-DW-EXT-SEGLOOKUP-001
+    title: Add an existing table to a solution and add a lookup column to it
+    entity: Dataverse table
+    app: Dual-write (Dataverse)
+    preconditions:
+      - The solution is open in the Power Apps maker portal.
+    triggers:
+      - '(?i)^\s*add (a |the )?lookup column to (the )?(dataverse )?(account )?table\b'
+    required_fields: []
+    steps:
+      - action: Select Add existing.
+        expected: The add-existing menu should be displayed.
+        fixed: true
+      - action: Select Table, then select the existing table, and then select Next.
+        expected: The component options should be displayed.
+        fixed: false
+        fields_from: story
+      - action: Leave the Include all components and Include table metadata check boxes cleared and select Add.
+        expected: The table should be added to the solution.
+        fixed: true
+      - action: Select Add column.
+        expected: The new column pane should be displayed.
+        fixed: true
+      - action: Enter the Display name using Test Data.
+        expected: The name should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Lookup in the Data type field.
+        expected: The Lookup data type should be chosen.
+        fixed: true
+      - action: Select Done.
+        expected: The column pane should close.
+        fixed: true
+      - action: Select Save Table.
+        expected: The table changes should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/training/modules/extensions-finance-operations-power-platform/exercise-add-segment
+        title: Exercise - Add the Segment column in the Customers V3 (accounts) table map
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn adds the Account table and a Segment lookup column in the exercise. Table and column names are exercise values and are not copied here.
+      - Learn does not print how the target table of the lookup is chosen. This is left to the story.
+      - Learn then adds the column to the Account main form, filters it by company context, publishes all customizations, and checks the Account row in the Dataverse sales app. Those form steps are not written as a recipe because Learn gives no click path for the filter.
+  - id: OOB-DW-EXT-MAPCOLUMN-001
+    title: Add a column mapping to a copy of a stopped dual-write table map
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Dual-write workspace is open from Workspaces, then Data management, and the Dual-write table maps list page is displayed.
+    triggers:
+      - '(?i)^\s*add (a |the )?(new )?column mapping to (the )?(customers v3 )?(\(accounts\) )?(dual-write )?table map\b'
+    required_fields: []
+    steps:
+      - action: Select the table map in the list.
+        expected: The table map should be selected.
+        fixed: false
+        fields_from: story
+      - action: Select Stop.
+        expected: The map should stop.
+        fixed: true
+      - action: Select Save As.
+        expected: The Save As option should accept a name for the new table map.
+        fixed: true
+      - action: Save the new table map.
+        expected: The new table map should be listed.
+        fixed: true
+      - action: Select Refresh tables.
+        expected: The Dataverse metadata should be refreshed.
+        fixed: true
+      - action: Select Add mapping.
+        expected: A new column mapping row should be added.
+        fixed: true
+      - action: Select None on the left side of the new mapping.
+        expected: A column picker for the finance and operations apps side should be displayed.
+        fixed: true
+      - action: Select the finance and operations apps column and then select OK.
+        expected: The column should be shown on the left side of the mapping.
+        fixed: false
+        fields_from: story
+      - action: Select None on the right side of the new mapping.
+        expected: A column picker for the Dataverse side should be displayed.
+        fixed: true
+      - action: Select the Dataverse column and then select OK.
+        expected: The column should be shown on the right side of the mapping.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The mapping changes should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/training/modules/extensions-finance-operations-power-platform/exercise-add-segment
+        title: Exercise - Add the Segment column in the Customers V3 (accounts) table map
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn selects the Customers V3 (accounts) map, the SALESSEGMENTID column on the left, and new_segment.new_segmentcode [Segment (Segment code)] on the right. Those are exercise values and are not copied here.
+      - Learn says to filter the column picker by entering text. It prints no label for that search box.
+      - Learn writes "select the Save As button, and then save the new table map" and does not print the dialog fields.
+      - Learn then returns to the Dual-write table map list by selecting Dual-write, selects Integration key, and verifies the integration key for the new column. That check is not written as a step here.
+  - id: OOB-DW-EXT-MAPNEW-001
+    title: Add a new dual-write table map
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Dual-write table map list page is displayed.
+    triggers:
+      - '(?i)^\s*add (a |the )?new (dual-write )?table map\b'
+    required_fields: []
+    steps:
+      - action: Select Add table map.
+        expected: The add table map dialog should be displayed.
+        fixed: true
+      - action: Select the finance and operations apps table and the Dataverse table.
+        expected: Both tables should be shown in the dialog.
+        fixed: false
+        fields_from: story
+      - action: Enter the Publisher, Version, and Description values using Test Data.
+        expected: The values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The new table map should be listed.
+        fixed: true
+      - action: Select the new table map.
+        expected: The map details should be displayed.
+        fixed: true
+      - action: Add the column mappings for the table map.
+        expected: The columns should be listed in the map.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/training/modules/extensions-finance-operations-power-platform/exercise-add-segment
+        title: Exercise - Add the Segment column in the Customers V3 (accounts) table map
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn uses the Business segments table and maps SEGMENTCODE to new_segmentcode and SEGMENTDESCRIPTION to new_description. Those are exercise values and are not copied here.
+      - Learn does not print the labels of the dialog controls that pick the tables. The steps describe them.
+      - Learn writes "Finance and Operation apps" for the table label and does not print further label detail.
+  - id: OOB-DW-EXT-MAPINIT-001
+    title: Run a table map with initial sync and set the master
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Dual-write table map list page is displayed.
+    triggers:
+      - '(?i)^\s*run (the |a )?(dual-write )?(table )?map with (an )?initial sync\b'
+    required_fields: []
+    steps:
+      - action: Find and select the table map in the Dual-write table maps list.
+        expected: The table map should be selected.
+        fixed: false
+        fields_from: story
+      - action: Select Run.
+        expected: The run options should be displayed.
+        fixed: true
+      - action: Select the Initial sync option.
+        expected: The master options for the initial sync should be displayed.
+        fixed: true
+      - action: Set the master for the initial sync to finance and operations apps.
+        expected: The master should be shown.
+        fixed: false
+        fields_from: story
+      - action: Select Run in the run dialog.
+        expected: The run should be submitted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/training/modules/extensions-finance-operations-power-platform/exercise-add-segment
+        title: Exercise - Add the Segment column in the Customers V3 (accounts) table map
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn sets the master to finance and operations apps in this exercise. Which side is master for a HeartStream map comes from the story.
+      - Learn does not print how the master is chosen (list, option, or other control). The step describes it.
+      - Learn then verifies in Dynamics 365 Sales by using the Advanced Find feature. That read belongs to the target app and its expected result comes from the story.
+  - id: OOB-DW-EXT-PAUSE-001
+    title: Pause a running table map in the Data management workspace
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Dual-write page in the Data management workspace is open and the map is in Running status.
+    triggers:
+      - '(?i)^\s*pause (the |a )?(running )?(dual-write )?(table )?map for maintenance\b'
+    required_fields: []
+    steps:
+      - action: Select the map that is in Running status.
+        expected: The Pause button should be visible.
+        fixed: false
+        fields_from: story
+      - action: Select Pause.
+        expected: The map should show a paused state.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/training/modules/tools-finance-operations-power-platform/pause-resume-options
+        title: Pause and Resume options
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Pause button is only visible when a map in Running status is selected, and the map must be Running to be paused.
+      - Learn says Pause is multiselect, but if one selected map is not Running, neither map pauses.
+      - Learn says dependent maps are also paused, and delete actions are not supported while a map is paused.
+      - Learn does not print the exact text of the paused status.
+  - id: OOB-DW-EXT-RESUME-001
+    title: View queued records and resume a paused table map
+    entity: table map
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Dual-write page in the Data management workspace is open and the map is paused.
+    triggers:
+      - '(?i)^\s*resume (the |a )?(paused )?(dual-write )?(table )?map after maintenance\b'
+    required_fields: []
+    steps:
+      - action: Select the paused map.
+        expected: The Resume button should be visible.
+        fixed: false
+        fields_from: story
+      - action: Select the Queued Records tab.
+        expected: A list of incoming requests for the queued records should be displayed.
+        fixed: true
+      - action: Select Resume.
+        expected: The map should leave the paused state.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/training/modules/tools-finance-operations-power-platform/pause-resume-options
+        title: Pause and Resume options
+        retrieved: "2026-12-17"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says queued records are held in Microsoft Azure storage for seven days and the queue size is limited to 1GB. These are Learn caveats, not case expected results.
+      - Learn says that on resume the queued requests are processed in transactional order. That is a business outcome and is not written as an expected result here.
+      - Learn says a failed retry can be retried for a selected transaction or all transactions, and a queued row can be deleted. It prints no click path for those actions.
+  - id: OOB-DW-EXT-INITRERUN-001
+    title: Re-run an initial sync package execution
+    entity: initial sync
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - The Dual-write screen in the Data management workspace is open and a map with an initial sync has been run.
+    triggers:
+      - '(?i)^\s*re-?run (the |an? )?initial sync (execution|package)\b'
+    required_fields: []
+    steps:
+      - action: Select the tab for the initial sync details.
+        expected: The initial sync list should be displayed.
+        fixed: true
+      - action: Right-click the initial sync package in the list.
+        expected: The re-run options should be displayed.
+        fixed: true
+      - action: Select Re-run execution, or select Re-run execution without errors.
+        expected: The chosen re-run should start.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/training/modules/tools-finance-operations-power-platform/initial-sync
+        title: Initial sync
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Re-run execution re-runs the entire initial sync for the selected package, and Re-run execution without errors runs it for records that were not in the errored state or missing data.
+      - Learn says to first confirm that the corresponding data import or export project can be completed.
+      - Learn does not print the label of the tab for the initial sync details. The step describes it.
+      - Learn also lists a self-referencing field procedure and a database refresh procedure. They involve table maps, change tracking, and X++ or Excel add-in work with no exact control labels, so no recipe is written for them.
+  - id: OOB-DW-EXT-INITCG-001
+    title: Run initial sync for a map and open its execution detail
+    entity: initial sync
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - Dual-write is installed and the finance and operations apps and Dataverse environments are linked.
+    triggers:
+      - '(?i)^\s*run (the )?initial sync (for|on) (the |a |any )?(dual-write )?map and check (the )?implementation\b'
+    required_fields: []
+    steps:
+      - action: Go to Dual-write and select the table map.
+        expected: The table map should be selected.
+        fixed: false
+        fields_from: story
+      - action: Select Run.
+        expected: The run options should be displayed.
+        fixed: true
+      - action: Select Initial sync.
+        expected: The initial sync options should be displayed.
+        fixed: true
+      - action: Select the Initial Sync check box.
+        expected: The check box should be selected.
+        fixed: true
+      - action: Select the master for synchronization.
+        expected: The master should be shown.
+        fixed: false
+        fields_from: story
+      - action: Select the dependent map, if the map has one.
+        expected: The dependent map should be selected.
+        fixed: false
+        fields_from: story
+      - action: Select Run in the run dialog.
+        expected: The run should be submitted.
+        fixed: true
+      - action: Go to the Initial Sync tab.
+        expected: The initial sync details should be displayed.
+        fixed: true
+      - action: Copy the DWM Data management package implementation name.
+        expected: The name should be copied.
+        fixed: true
+      - action: Sign in to finance and operations apps and go to the Data management workspace.
+        expected: The Data management workspace should be displayed.
+        fixed: true
+      - action: Search by the start of the project name to find the project or implementation.
+        expected: The project or implementation should be listed.
+        fixed: true
+      - action: Select Execution detail.
+        expected: The execution detail should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/training/modules/tools-finance-operations-power-platform/exercise-troubleshoot
+        title: Exercise - Troubleshoot dual-write integration
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn uses the Customer groups (msdyn_customergroups) map and selects Dynamics 365 finance and operations as master in this exercise. Which map and master HeartStream uses comes from the story.
+      - Learn prints Run twice in the sequence without naming the dialog. The step says Run in the run dialog.
+      - Learn does not print the control that selects the dependent map.
+      - Learn says the initial synchronization can be skipped when data does not need to be synced.
+  - id: OOB-DW-EXT-ALERT-001
+    title: Create a dual-write alert setting
+    entity: alert setting
+    app: Dual-write (Finance and Operations)
+    preconditions:
+      - An administrator is signed in to the finance and operations apps environment.
+    triggers:
+      - '(?i)^\s*(create|set up|add) (a |the )?dual-write alert( setting)?\b'
+    required_fields: []
+    steps:
+      - action: Go to Workspaces, then Data management.
+        expected: The Data management workspace should be displayed.
+        fixed: true
+      - action: Select the Dual-Write tile.
+        expected: The Dual-write page should be displayed.
+        fixed: true
+      - action: Select Alert setting, then Create alert setting.
+        expected: The alert setting form should be displayed.
+        fixed: true
+      - action: Enter the alert name, conditions, error type, notification email, and trigger action using Test Data.
+        expected: The values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Restart the table maps that were paused or stopped by the alert.
+        expected: The maps should leave the paused or stopped state.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/training/modules/tools-finance-operations-power-platform/exercise-troubleshoot
+        title: Exercise - Troubleshoot dual-write integration
+        retrieved: "2026-12-17"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to send alerts to a group by entering comma-separated values, for example id1@contoso.com, id2@contoso.com. Learn does not print the field labels or the Save control for the form.
+      - The Alerting and automatic actions unit (same module) lists the error types and the None, Stop, and Pause actions but gives no click path.
+      - Learn says no automatic action restarts a map after an error is resolved, so an administrator restarts it manually.
+      - Learn does not print how a map is restarted. The step describes it.
+skipped:
+  - url: https://learn.microsoft.com/en-us/training/modules/procurement-field-service-supply-chain-management/6-status-management
+    reason: Concept unit that describes purchase order status mapping rules and has no click-by-click user sequence.
+  - url: https://learn.microsoft.com/en-us/training/modules/extensions-finance-operations-power-platform/integration-keys
+    reason: Concept unit on integration keys with recommendations and no click-by-click user sequence.
+  - url: https://learn.microsoft.com/en-us/training/modules/extensions-finance-operations-power-platform/company-striping
+    reason: Concept unit on company striping with recommendations and no click-by-click user sequence.
+  - url: https://learn.microsoft.com/en-us/training/modules/extensions-finance-operations-power-platform/application-lifecycle-management
+    reason: Concept unit on solutions, filtering, and environment lifecycle with no numbered UI sequence; column mapping is covered by OOB-DW-EXT-MAPCOLUMN-001.
+  - url: https://learn.microsoft.com/en-us/training/modules/extensions-finance-operations-power-platform/error-handling
+    reason: Concept unit listing potential issues and recommendations with no click-by-click user sequence.
+  - url: https://learn.microsoft.com/en-us/training/modules/tools-finance-operations-power-platform/alerting-automatic-actions
+    reason: Concept unit with an error table and alert actions and no click path; the alert setting click path is in the Troubleshoot exercise (OOB-DW-EXT-ALERT-001).
+  - url: https://learn.microsoft.com/en-us/training/modules/tools-finance-operations-power-platform/live-sync
+    reason: Telemetry queries, table browser, and plug-in trace log guidance with no step-numbered UI sequence and no exact control labels for the Dual-write workspace.
+  - url: https://learn.microsoft.com/en-us/training/modules/tools-finance-operations-power-platform/tools-performance-issues
+    reason: Concept unit naming Trace parser and Lifecycle Services filters with no click-by-click user sequence.

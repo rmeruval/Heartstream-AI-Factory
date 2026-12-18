@@ -1,0 +1,1003 @@
+area: credit-and-collections
+recipes:
+  - id: OOB-CC-POOL-NEW-001
+    title: Create a customer pool
+    entity: credit and collections
+    app: Finance and Operations
+    preconditions:
+      - The Customer pools page is open.
+    triggers:
+      - '(?i)^create (a |the )?customer pool\b'
+      - '(?i)^set up (a |the )?customer pool\b'
+      - '(?i)^add (a |the )?customer pool\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new customer pool should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Click Select pool criteria.
+        expected: The pool criteria should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The pool criteria should close.
+        fixed: true
+      - action: Select Preview customer pool.
+        expected: The customer pool preview should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/review-collections-information
+        title: Review collections information
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Pool ID and Pool description fields, and the Criteria field after Select pool criteria.
+      - Learn does not describe the screen that Select New or Preview customer pool opens.
+      - Learn says customer pools filter the Collections list page, related list pages, and aging snapshots.
+      - Learn states this task uses the USMF demo company.
+
+  - id: OOB-CC-AGENT-ASSIGN-001
+    title: Assign a customer pool to a collections agent
+    entity: credit and collections
+    app: Finance and Operations
+    preconditions:
+      - The Collections agents page is open.
+    triggers:
+      - '(?i)^assign (a |the )?customer pool to (a |the )?collections agent\b'
+      - '(?i)^add (a |the )?customer pool to (a |the )?collections agent\b'
+      - '(?i)^set (the )?default pool for (a |the )?collections agent\b'
+    required_fields: []
+    steps:
+      - action: Select the agent.
+        expected: The collections agent should be selected.
+        fixed: true
+      - action: Select Add.
+        expected: The pool assignment should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select or clear the Default pool checkbox.
+        expected: The Default pool checkbox should show the chosen value.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/review-collections-information
+        title: Review collections information
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select the agent and then select Add, and it names the Pool ID field.
+      - Learn does not print a label for the agent list.
+      - Learn says selecting Default pool includes all customer pools in filter lists, and clearing it leaves only pools assigned to that agent.
+      - Learn says agents are added to the team on Accounts receivable parameters, or to a team named Collections, and it does not give those clicks here.
+
+  - id: OOB-CC-PARAM-SET-001
+    title: Set collections parameters
+    entity: credit and collections
+    app: Finance and Operations
+    preconditions:
+      - The Accounts receivable parameters page is open.
+    triggers:
+      - '(?i)^set (the )?collections parameters\b'
+      - '(?i)^set up (the )?collections defaults\b'
+      - '(?i)^set (the )?write-off journal for collections\b'
+    required_fields: []
+    steps:
+      - action: Select the Collections tab.
+        expected: The Collections tab should be displayed.
+        fixed: true
+      - action: Expand the Collections defaults section.
+        expected: The Collections defaults section should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Write-off section.
+        expected: The Write-off section should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Email template section.
+        expected: The Email template section should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/review-collections-information
+        title: Review collections information
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Expand or collapse for each section.
+      - Learn says to select an aging period definition and a team in Collections defaults, and it does not print those field labels.
+      - Learn says the team list shows only teams with a team type of Collections.
+      - Learn says to select the journal name for daily ledger journals, the default reason code, and the option that creates a separate journal line for sales tax amounts, and it does not print those field labels.
+      - Learn says to select the email template for the Transactions to contact action, the customer statement attachment to contact action, and the email to salesperson action, and it does not print those field labels.
+      - Learn says the default aging period definition is under Collections defaults, and that a definition with more than six periods is not respected as the default.
+
+  - id: OOB-CC-COLLECT-REVIEW-001
+    title: Review customer collections details
+    entity: credit and collections
+    app: Finance and Operations
+    preconditions:
+      - A customer record is selected on the Aged balances list.
+    triggers:
+      - '(?i)^review collections information for (a |the )?customer\b'
+      - '(?i)^review (the )?customer collections details\b'
+      - '(?i)^open collections details for (a |the )?customer\b'
+    required_fields: []
+    steps:
+      - action: Expand the Address FactBox.
+        expected: The address information should be displayed.
+        fixed: true
+      - action: Expand the Contact FactBox.
+        expected: The contact information should be displayed.
+        fixed: true
+      - action: Expand the Aging FactBox.
+        expected: The aging information should be displayed.
+        fixed: true
+      - action: Expand the Credit limit FactBox.
+        expected: The credit limit information should be displayed.
+        fixed: true
+      - action: On the Action Pane, select Collect.
+        expected: The collections details for the customer should be displayed.
+        fixed: true
+      - action: Select an aging period definition.
+        expected: The selected aging period definition should be shown.
+        fixed: true
+      - action: Open the menu that lists Company and Customer.
+        expected: The Company and Customer choices should be displayed.
+        fixed: true
+      - action: Select one or more legal entities in the customer aging snapshot.
+        expected: The information for the selected legal entities should be shown.
+        fixed: true
+      - action: View the customer statement in Microsoft Excel.
+        expected: The customer statement should be displayed in Microsoft Excel.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/review-collections-information
+        title: Review collections information
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to expand the Address, Contact, Aging, and Credit limit FactBoxes, and it does not describe each FactBox beyond the information it shows.
+      - Learn does not name the page that Collect opens.
+      - Learn says the aging period definition from the customer aging snapshot is shown by default and controls the Aged balances and Credit information FactBoxes.
+      - Learn does not name the menu that lists Company and Customer. Company shows accounting currency amounts, and Customer shows the customer currency.
+      - Learn says the statement can use a starting date and can include only open transactions or both open and settled transactions, and it does not name those controls.
+      - Learn also names Communicate, Outlook email to the contact, a statement email, email to the sales representative, Documents, Original document, Show list, activity filters, and a collections case field, and it does not name a command for each of those.
+      - Updating the aging snapshot, changing collections status, processing a non-sufficient funds payment, writing off, and marking settlement are separate recipes.
+
+  - id: OOB-CC-SNAPSHOT-UPDATE-001
+    title: Update the customer aging snapshot from collections
+    entity: credit and collections
+    app: Finance and Operations
+    preconditions:
+      - The Collections page is open for the customer.
+    triggers:
+      - '(?i)^update (the )?aging snapshot for (a |the )?customer\b'
+      - '(?i)^refresh (the )?aging snapshot on (the )?collections page\b'
+      - '(?i)^update (the )?customer aging snapshot\b'
+    required_fields: []
+    steps:
+      - action: On the Collections page, update the aging snapshot using the current date.
+        expected: The aging snapshot should use the current date as the aging date.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/review-collections-information
+        title: Review collections information
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not name the command that updates the aging snapshot.
+      - Learn says a snapshot that contains several legal entities keeps that same set, and amounts are stored in the accounting currency of the legal entity you are signed in to.
+
+  - id: OOB-CC-STATUS-SET-001
+    title: Change the collections status
+    entity: credit and collections
+    app: Finance and Operations
+    preconditions:
+      - The Collections page is open and transactions are selected.
+    triggers:
+      - '(?i)^change (the )?collections status\b'
+      - '(?i)^set (the )?collections status on (a |the )?transaction\b'
+      - '(?i)^update (the )?collections status for (a |the )?transaction\b'
+    required_fields: []
+    steps:
+      - action: On the Collections page, change the collections status for the selected transactions.
+        expected: The collections status choices should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/review-collections-information
+        title: Review collections information
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not name the collections status control.
+      - Learn lists Not disputed, Disputed, Promised to pay, and Resolved.
+
+  - id: OOB-CC-NSF-PROCESS-001
+    title: Process a non-sufficient funds payment
+    entity: credit and collections
+    app: Finance and Operations
+    preconditions:
+      - The Collections page is open and a payment is selected.
+    triggers:
+      - '(?i)^process (a |the )?non-sufficient funds payment\b'
+      - '(?i)^process (a |the )?nsf payment\b'
+      - '(?i)^mark (a |the )?payment as non-sufficient funds\b'
+    required_fields: []
+    steps:
+      - action: On the Collections page, process the selected payment as a non-sufficient funds payment.
+        expected: The non-sufficient funds action for the selected payment should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/review-collections-information
+        title: Review collections information
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not name the command or the next screen.
+      - Learn says the button is available only when the selected transaction is a payment entered in a payment journal, a bank account is assigned, and the payment has not been canceled.
+
+  - id: OOB-CC-WRITEOFF-RUN-001
+    title: Write off selected collections transactions
+    entity: credit and collections
+    app: Finance and Operations
+    preconditions:
+      - The Collections page is open and transactions are selected.
+    triggers:
+      - '(?i)^write off (a |the )?customer transactions?\b'
+      - '(?i)^write off transactions on (the )?collections page\b'
+      - '(?i)^write off (the )?selected collections transactions\b'
+    required_fields: []
+    steps:
+      - action: On the Collections page, write off the selected transactions.
+        expected: The write-off action for the selected transactions should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/review-collections-information
+        title: Review collections information
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not name the write-off command or a confirmation dialog.
+      - Learn says on the parameters task that a daily journal name and a default reason code are used, and that the reason code can be changed during write-off, without those clicks on this page.
+
+  - id: OOB-CC-SETTLE-MARK-001
+    title: Mark collections transactions for settlement
+    entity: credit and collections
+    app: Finance and Operations
+    preconditions:
+      - The Collections page is open and transactions are selected.
+    triggers:
+      - '(?i)^mark (the )?selected transactions for settlement\b'
+      - '(?i)^settle transactions with each other\b'
+      - '(?i)^settle (the )?selected collections transactions\b'
+    required_fields: []
+    steps:
+      - action: On the Collections page, mark the selected transactions for settlement with each other.
+        expected: The selected transactions should be marked for settlement.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/review-collections-information
+        title: Review collections information
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to mark the selected transactions for settlement with each other, and it does not name the command.
+
+  - id: OOB-CC-AGINGDATA-RUN-001
+    title: Run customer aging data storage
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Customer aging data storage page is open.
+    triggers:
+      - '(?i)^run (the )?customer aging data storage\b'
+      - '(?i)^create (a |the )?customer aging data storage\b'
+      - '(?i)^start (the )?customer aging data storage process\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new customer aging data storage process should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The process should be submitted as a batch job.
+        fixed: true
+      - action: Refresh the Customer aging data storage page.
+        expected: Batch name, Batch run time, and Processing status should be displayed.
+        fixed: true
+      - action: Select the Filter button next to the Number of aging lines field.
+        expected: The filters added for the batch job should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/customer-aging-data-storage
+        title: Customer aging data storage
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Name field and says to set the remaining parameters as required, without printing those parameter labels.
+      - Learn says transaction details are optional and processing always runs in a batch job.
+      - Learn says Processing status is Ended and Number of aging lines is set when the batch finishes, or Waiting when the batch is recurring.
+      - Learn does not name a Refresh button.
+      - Learn says the page does not include the results and points to the Customer aging data storage data entity for export, without those clicks.
+      - Enabling Customer aging data storage in Feature management is administrator setup and is not a step here.
+
+  - id: OOB-CC-LETTER-SEQ-001
+    title: Create a collection letter sequence
+    entity: collection letter
+    app: Finance and Operations
+    preconditions:
+      - The Set up collection letter sequence page is open.
+    triggers:
+      - '(?i)^create (a |the )?collection letter sequence\b'
+      - '(?i)^set up (a |the )?collection letter sequence\b'
+      - '(?i)^add (a |the )?collection letter code to (a |the )?sequence\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new collection letter sequence should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Add.
+        expected: A new collection letter line should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Add.
+        expected: A new collection letter line should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select or clear the Block checkbox.
+        expected: The Block checkbox should show the chosen value.
+        fixed: true
+      - action: Expand the Note FastTab.
+        expected: The Note FastTab should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/create-collection-letter-sequence
+        title: Create a collection letter sequence
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Collection letter sequence, Description, Collection letter code, Main account, Fee in currency, Item sales tax group, Minimum overdue balance, Days, Block, and the note text.
+      - Learn says the header Description can store terms of payment for the fee invoice, and that the first line is entered before Add.
+      - Learn says the default fee currency is the legal entity currency and that a sequence is needed for every currency, and it does not name a currency click on the first line.
+      - Learn says to open the Item sales tax group lookup and select the link in the selected row.
+      - Learn says a sequence can contain up to five collection letter codes. This path follows the task two Add clicks.
+      - Learn says Block stops further deliveries and invoicing, and that clearing the hold is done in Invoicing and delivery on hold on the Customers page, which is not a step here.
+      - Learn says the note can be translated from the Translations menu, and it does not give those clicks.
+      - Learn states this task uses the USMF demo company.
+
+  - id: OOB-CC-LETTER-PROFILE-001
+    title: Assign a collection letter sequence on a posting profile
+    entity: collection letter
+    app: Finance and Operations
+    preconditions:
+      - The Customer posting profiles page is open.
+    triggers:
+      - '(?i)^assign (a |the )?collection letter sequence (to|on) (a |the )?posting profile\b'
+      - '(?i)^set (a |the )?collection letter sequence on (a |the )?customer posting profile\b'
+      - '(?i)^add (a |the )?collection letter sequence to (a |the )?posting profile\b'
+    required_fields: []
+    steps:
+      - action: Select Edit.
+        expected: The posting profile should be ready for editing.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Table restrictions tab.
+        expected: The Table restrictions tab should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/process-collection-letters
+        title: Process collection letters
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select a collection letter sequence from the list, and to leave it blank when letters should not be generated for that posting profile.
+      - Learn says to set the Table restrictions field to Yes so letters are created for the posting profile, and it does not print that field label.
+
+  - id: OOB-CC-LETTER-CREATE-001
+    title: Create collection letters
+    entity: collection letter
+    app: Finance and Operations
+    preconditions:
+      - The Create collection letters page is open.
+    triggers:
+      - '(?i)^create (the |a )?collection letters\b'
+      - '(?i)^generate (the |a )?collection letters\b'
+      - '(?i)^create (a |the )?collection letter for (a |the )?customer\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Records to include section.
+        expected: The Records to include section should be displayed.
+        fixed: true
+      - action: Select Filter.
+        expected: The filter should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The filter should close.
+        fixed: true
+      - action: Select OK.
+        expected: The create collection letters request should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/process-collection-letters
+        title: Process collection letters
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select the transaction types, a Collection letter option, and the Collection letter date, and it does not print the transaction type labels.
+      - Learn names Use posting profile from with the options Account and Select, and the Posting profile field when Select is used.
+      - Learn says to enter a customer in the Criteria field. Its demo customer is an example and is not a step value.
+      - Learn does not describe the screen after the final OK.
+      - Learn states this task uses the USMF demo company.
+
+  - id: OOB-CC-LETTER-PRINT-001
+    title: Print collection letters
+    entity: collection letter
+    app: Finance and Operations
+    preconditions:
+      - The Review and process collection letters page is open.
+    triggers:
+      - '(?i)^print (the |a )?collection letters?\b'
+      - '(?i)^print (a |the )?collection letter note\b'
+    required_fields: []
+    steps:
+      - action: In the Status field, select Created.
+        expected: The Status field should show Created.
+        fixed: true
+      - action: In the Printed field, select Not printed.
+        expected: The Printed field should show Not printed.
+        fixed: true
+      - action: Select Print.
+        expected: The print choices should be displayed.
+        fixed: true
+      - action: Select Collection letter note.
+        expected: The collection letter note parameters should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Records to include section.
+        expected: The Records to include section should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The collection letter should print.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/process-collection-letters
+        title: Process collection letters
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to enter the cutoff date for postings in the Parameters section and the collection letter note details under Records to include, and it does not print a cutoff date field label.
+      - Learn says Select OK to print the collection letter.
+
+  - id: OOB-CC-LETTER-POST-001
+    title: Post collection letters
+    entity: collection letter
+    app: Finance and Operations
+    preconditions:
+      - The Review and process collection letters page is open.
+    triggers:
+      - '(?i)^post (the |a )?collection letters?\b'
+      - '(?i)^post (a |the )?collection letter note\b'
+    required_fields: []
+    steps:
+      - action: Select Post.
+        expected: The posting date should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Records to include section.
+        expected: The Records to include section should be displayed.
+        fixed: true
+      - action: Select OK.
+        expected: The collection letter posting should be accepted.
+        fixed: true
+      - action: In the Status field, select Posted.
+        expected: The Status field should show Posted.
+        fixed: true
+      - action: In the Printed field, select an option.
+        expected: The Printed field should show the selected option.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/process-collection-letters
+        title: Process collection letters
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to enter the posting date for the collection letter, and it does not print a separate field label.
+      - Learn does not name which Printed option to select after posting.
+      - Learn does not describe a confirmation after OK.
+
+  - id: OOB-CC-LETTER-CUSTOMER-001
+    title: Create collection letters per customer
+    entity: collection letter
+    app: Finance and Operations
+    preconditions:
+      - The Accounts receivable parameters page is open.
+    triggers:
+      - '(?i)^create collection letters per customer\b'
+      - '(?i)^set create collection letter per to customer\b'
+      - '(?i)^control collection letters at the customer level\b'
+    required_fields: []
+    steps:
+      - action: Select the Collections tab.
+        expected: The Collections tab should be displayed.
+        fixed: true
+      - action: Change the value of Create collection letter per to Customer.
+        expected: Create collection letter per should show Customer.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/process-collection-letters
+        title: Process collection letters
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says that after this value is Customer, Review and process collection letters generates one collection letter for a customer with all overdue transactions.
+      - Learn does not give a save click.
+
+  - id: OOB-CC-LETTER-IGNORE-001
+    title: Ignore payments and credit memos for the collection letter code
+    entity: collection letter
+    app: Finance and Operations
+    preconditions:
+      - The Accounts receivable parameters page is open.
+    triggers:
+      - '(?i)^ignore payments and credit memos (when calculating )?(the )?collection letter code\b'
+      - '(?i)^exclude payments and credit memos from (the )?collection letter code\b'
+    required_fields: []
+    steps:
+      - action: Select the Collections tab.
+        expected: The Collections tab should be displayed.
+        fixed: true
+      - action: Select Yes in the Ignore payments and credit memos when calculating the collection letter code field.
+        expected: The field should show Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/process-collection-letters
+        title: Process collection letters
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names the field Ignore payments and credit memos when calculating the collection letter code.
+      - Learn does not give a save click.
+
+  - id: OOB-CC-PROCESS-DETAIL-001
+    title: Add a collections process detail
+    entity: credit and collections
+    app: Finance and Operations
+    preconditions:
+      - A process hierarchy is open on the Collections process setup page.
+    triggers:
+      - '(?i)^add (a |the )?collections process detail\b'
+      - '(?i)^add (a |the )?step to (a |the )?collections process hierarchy\b'
+      - '(?i)^create (a |the )?collections process step\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new process detail should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/collections-process-automate
+        title: Collections process automation
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Select New to add a process detail, and it names Description, Action type, Business document, When, Days in relation to the invoice due date, Pre-dunning, and Business purpose contact.
+      - Learn says Action type creates an activity, sends an email, or creates a collection letter, and that automation creates collection letters per customer.
+      - Learn says Pre-dunning can be marked for only one activity or email step in a hierarchy.
+      - Learn says an email action uses the recipient to reach a customer, sales group, or collections agent contact.
+      - Learn does not name a save button.
+      - Learn describes hierarchy fields such as quiet days, Exclude from process, Use prediction, and Use track step, and it does not give a separate click path for the hierarchy header.
+      - Learn says Finance insights is deprecated and that Customer payment predictions will be removed on June 8, 2027.
+      - Learn says Use track step is available when the Collections process automation track step enhancement feature is enabled, and it names release 10.0.43.
+
+  - id: OOB-CC-PROCESS-EMAIL-001
+    title: Edit the collections process email body
+    entity: credit and collections
+    app: Finance and Operations
+    preconditions:
+      - An email action type is open on the Collections process setup page, and Language and Subject are saved.
+    triggers:
+      - '(?i)^edit (the )?collections process email body\b'
+      - '(?i)^open (the )?collections process email html window\b'
+    required_fields: []
+    steps:
+      - action: Select Edit.
+        expected: A window that allows HTML content to be uploaded should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/collections-process-automate
+        title: Collections process automation
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Edit after Language and Subject are saved.
+      - Learn says an Outlook message can be saved as HTML and uploaded, and it does not give those clicks.
+      - Learn does not name the save control for Language and Subject.
+
+  - id: OOB-CC-PROCESS-HISTORY-001
+    title: View collections process history
+    entity: credit and collections
+    app: Finance and Operations
+    preconditions:
+      - A process hierarchy is selected on the Collections process setup page.
+    triggers:
+      - '(?i)^view (the )?collections process history\b'
+      - '(?i)^open (the )?collections process history\b'
+    required_fields: []
+    steps:
+      - action: Select Collections process history.
+        expected: The recent history for the selected process hierarchy should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/collections-process-automate
+        title: Collections process automation
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn calls Collections process history a button that shows recent history for the selected process hierarchy.
+      - Learn says a Voucher column on the history page shows voucher details, and this step does not open a voucher.
+
+  - id: OOB-CC-PROCESS-ASSIGNED-001
+    title: View customers assigned to a collections process
+    entity: credit and collections
+    app: Finance and Operations
+    preconditions:
+      - The Collections process setup page is open.
+    triggers:
+      - '(?i)^view customers assigned to (a |the )?collections process\b'
+      - '(?i)^open (the )?collections process assignment\b'
+    required_fields: []
+    steps:
+      - action: Select Collections process assignment.
+        expected: The customers assigned to the collections process should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/collections-process-automate
+        title: Collections process automation
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select the Collections process assignment action to view customers assigned to a collections process.
+      - Learn also names Preview customer assignment, Preview process assignment, and Manual assignment, which are separate recipes.
+
+  - id: OOB-CC-PROCESS-PREVIEW-001
+    title: Preview the hierarchy assigned to a customer
+    entity: credit and collections
+    app: Finance and Operations
+    preconditions:
+      - The Collections process setup page is open.
+    triggers:
+      - '(?i)^preview (the )?collections hierarchy for (a |the )?customer\b'
+      - '(?i)^preview which hierarchy (a |the )?customer is assigned\b'
+    required_fields: []
+    steps:
+      - action: Select Preview customer assignment.
+        expected: The hierarchy that the customer is assigned should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/collections-process-automate
+        title: Collections process automation
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Use Preview customer assignment to view the hierarchy that a specific customer is assigned.
+      - Learn does not say whether this command sits under Collections process assignment.
+
+  - id: OOB-CC-PROCESS-CUSTOMERS-001
+    title: Preview customers assigned by a collections process
+    entity: credit and collections
+    app: Finance and Operations
+    preconditions:
+      - The Collections process setup page is open.
+    triggers:
+      - '(?i)^preview customers assigned by (a |the )?collections process\b'
+      - '(?i)^preview (the )?collections process customer assignment\b'
+    required_fields: []
+    steps:
+      - action: Select Preview process assignment.
+        expected: The customers that the process assigns to a hierarchy should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/collections-process-automate
+        title: Collections process automation
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Use Preview process assignment to preview the customers that the process assigns to a hierarchy when it runs.
+      - Learn does not say whether this command sits under Collections process assignment.
+
+  - id: OOB-CC-PROCESS-MANUAL-001
+    title: Manually assign a customer to a collections process
+    entity: credit and collections
+    app: Finance and Operations
+    preconditions:
+      - The Collections process setup page is open.
+    triggers:
+      - '(?i)^manually assign (a |the )?customer to (a |the )?collections process\b'
+      - '(?i)^assign (a |the )?customer to (a |the )?collections process manually\b'
+    required_fields: []
+    steps:
+      - action: Select Manual assignment.
+        expected: The manually assigned customers should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/collections-process-automate
+        title: Collections process automation
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Select Manual assignment to view customers that you manually assigned or to select customers to assign.
+      - Learn does not print the customer selection controls.
+
+  - id: OOB-CC-PROCESS-SIM-001
+    title: Simulate a collections process
+    entity: credit and collections
+    app: Finance and Operations
+    preconditions:
+      - A process automation is selected on the Collections process setup page.
+    triggers:
+      - '(?i)^simulate (a |the )?collections process\b'
+      - '(?i)^preview (the )?actions (that )?(a |the )?collections process creates\b'
+    required_fields: []
+    steps:
+      - action: Select Process simulation.
+        expected: A preview of the actions that the process creates should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/collections-process-automate
+        title: Collections process automation
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Select the Process simulation action to preview the actions that the selected process automation creates if it runs.
+      - Learn says release 10.0.44 adds checkboxes for the invoice types to include and does not print those checkbox labels.
+
+  - id: OOB-CC-TRACKSTEP-SET-001
+    title: Turn on track step for a collections process hierarchy
+    entity: credit and collections
+    app: Finance and Operations
+    preconditions:
+      - A process hierarchy is open on the Collections process setup page.
+    triggers:
+      - '(?i)^enable track step on (a |the )?collections process hierarchy\b'
+      - '(?i)^turn on use track step for (a |the )?collections process\b'
+    required_fields: []
+    steps:
+      - action: Select the Use track step checkbox.
+        expected: The Use track step checkbox should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/config-paramtrs-collections-proc-automate
+        title: Configure parameters for collection process automation
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select the Use track step checkbox at the process hierarchy level before the process details.
+      - Learn says this parameter moved from Accounts receivable parameters to the hierarchy, and that existing hierarchies keep Use track step selected when the feature was already enabled.
+      - Learn describes Percentage of customers per batch task, Post collection letters automatically, Create activities for automations, Days to keep collections process automation history, and Exclude invoice after activating last process step, and it does not give the page or clicks for those parameters.
+      - Learn describes Enable payment predictions, benchmark percentages, business document templates, and notes for late and very late predictions, and it does not give those clicks.
+      - Learn says Finance insights is deprecated and that Customer payment predictions will be removed on June 8, 2027.
+
+  - id: OOB-CC-AGINGDEF-NEW-001
+    title: Create an aging period definition
+    entity: credit and collections
+    app: Finance and Operations
+    preconditions:
+      - The Aging period definitions page is open.
+    triggers:
+      - '(?i)^create (an |a |the )?aging period definition\b'
+      - '(?i)^set up (an |a |the )?aging period definition\b'
+      - '(?i)^add (an |a |the )?aging period line\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new aging period definition should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Add below.
+        expected: A new aging period line should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the period at the top of the grid.
+        expected: The period at the top of the grid should be selected.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Close the page.
+        expected: The Aging period definitions page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/set-up-accounts-receivable-aging-information
+        title: Set up and generate accounts receivable aging information
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Aging period definition, Description, Period, Unit, Interval, and Aging indicator.
+      - Learn says Interval options include Ledger period, Day, Week, Month, Quarter, Years, and Unlimited, and that Ledger period cannot be mixed with Day, Week, Month, Quarter, or Years.
+      - Learn says to update the top period description so it describes the oldest period.
+      - Learn does not describe a save button before Close the page.
+      - The review collections task says Select Add, select an indicator, select a printing direction of Forward or Backward, and Select Up and Down, and it does not print a printing direction field label. Those clicks are not on this page.
+      - Learn states this recording uses the USMF demo company.
+
+  - id: OOB-CC-AGING-RUN-001
+    title: Age customer balances
+    entity: credit and collections
+    app: Finance and Operations
+    preconditions:
+      - The Age customer balances page is open.
+    triggers:
+      - '(?i)^age (the )?customer balances\b'
+      - '(?i)^create (an |a |the )?customer aging snapshot\b'
+      - '(?i)^run (the )?age customer balances process\b'
+    required_fields: []
+    steps:
+      - action: In the Aging period definition field, select the aging period definition.
+        expected: The selected aging period definition should be shown.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Company range.
+        expected: The Company range should be displayed.
+        fixed: true
+      - action: Select the companies to include in the snapshot.
+        expected: The selected companies should be shown.
+        fixed: true
+      - action: Select Ok.
+        expected: A slider should appear, and a message center message should be available when the process finishes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/set-up-accounts-receivable-aging-information
+        title: Set up and generate accounts receivable aging information
+        retrieved: "2026-12-18"
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/review-collections-information
+        title: Review collections information
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says one active snapshot exists for each aging period definition and that all customers are included by default.
+      - Learn says to select the transaction date used for aging and an as-of date. It names Today's date and Selected date, and it does not print those field labels.
+      - The review collections task names the date type choices Transaction date, Due date, and Document date for the same Age customer balances page.
+      - Learn says the current company is selected by default on Company range.
+      - Learn says to wait for the slider to disappear and check the message center.
+      - Learn spells the final button Ok.
+
+  - id: OOB-CC-AGING-VIEW-001
+    title: View aged balances for a customer
+    entity: credit and collections
+    app: Finance and Operations
+    preconditions:
+      - The Aged balances page is open.
+    triggers:
+      - '(?i)^view (the )?aged balances for (a |the )?customer\b'
+      - '(?i)^open (the )?aging factbox for (a |the )?customer\b'
+      - '(?i)^review (the )?aged customer balances\b'
+    required_fields: []
+    steps:
+      - action: Select a customer with a balance.
+        expected: The customer should be selected.
+        fixed: true
+      - action: Expand the Aging FactBox area.
+        expected: The aged balances should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/set-up-accounts-receivable-aging-information
+        title: Set up and generate accounts receivable aging information
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the list shows customer balances and the aging icon shows the oldest transaction.
+      - Learn says the default aging period definition in the parameters determines the FactBox, and that it can be changed from the Collect menu, without those clicks here.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/set-up-collections
+    reason: The page lists collections setup topics and does not give a click-by-click user sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/customer-aging-snapshot
+    reason: The page describes aging snapshot fields and batch options and does not give a click-by-click user sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/customer-aging
+    reason: The page lists Customer aging report parameters and does not give a click-by-click user sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/process-collection-letters-example
+    reason: The page repeats collection letter setup, creation, and posting already covered by OOB-CC-LETTER-SEQ-001, OOB-CC-LETTER-CREATE-001, and OOB-CC-LETTER-POST-001, and the invoice clicks are USMF sample values.

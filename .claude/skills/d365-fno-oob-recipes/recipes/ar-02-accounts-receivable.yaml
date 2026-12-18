@@ -1,0 +1,1282 @@
+area: accounts-receivable
+recipes:
+  - id: OOB-AR-FTITEMPLATE-NEW-050
+    title: Create a free text invoice template
+    entity: free text invoice
+    app: Finance and Operations
+    preconditions:
+      - The Free text invoice templates page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?free text invoice template\b'
+      - '(?i)^\s*make (a |the )?free text invoice template\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new free text invoice template should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Invoice lines tab.
+        expected: The Invoice lines tab should be expanded.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Main account field, select a revenue account.
+        expected: The revenue account should be selected on the invoice line.
+        fixed: true
+      - action: In the Sales tax group field, select the drop-down button.
+        expected: The lookup should be displayed.
+        fixed: true
+      - action: In the list, select the link in the selected row.
+        expected: The selected sales tax group should be shown on the line.
+        fixed: true
+      - action: In the Item tax group field, select the item sales tax group.
+        expected: The item sales tax group list should be displayed.
+        fixed: true
+      - action: In the list, select the link in the selected row.
+        expected: The selected item sales tax group should be shown on the line.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/create-free-text-invoice-template-new
+        title: Create a free text invoice template
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Template name and Description on the header, and Description and Unit price on the first invoice line.
+      - Learn places Unit price after the tax group selections on the same line, and this recipe collects the line entries in one step.
+      - Learn says the template name uniquely identifies the template and no two templates can have the same name.
+      - Learn says to select the offset transaction account of a customer credit on the Customer posting profiles page and does not open that page in this procedure.
+      - Learn says the sales tax group for the invoice line is the default sales tax group for the customer account.
+      - Learn says the unit price is multiplied by the Quantity field to determine the invoice line amount.
+      - Learn continues with Add a new line and accounting distributions, which are OOB-AR-FTITEMPLATE-LINE-051 and OOB-AR-FTITEMPLATE-DIST-052.
+      - Learn uses the USMF demo company for this walkthrough.
+
+  - id: OOB-AR-FTITEMPLATE-LINE-051
+    title: Add a line to a free text invoice template
+    entity: free text invoice
+    app: Finance and Operations
+    preconditions:
+      - The free text invoice template is open on the Invoice lines tab.
+    triggers:
+      - '(?i)^\s*add (another |an extra )?invoice line to (a |the )?free text invoice template\b'
+      - '(?i)^\s*add (a )?second line on (a |the )?free text invoice template\b'
+    required_fields: []
+    steps:
+      - action: Add a new line to the free text invoice template.
+        expected: A new invoice line should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Main account field, select a revenue account.
+        expected: The revenue account should be selected on the invoice line.
+        fixed: true
+      - action: In the Sales tax group field, select the drop-down button.
+        expected: The lookup should be displayed.
+        fixed: true
+      - action: In the list, select the link in the selected row.
+        expected: The selected sales tax group should be shown on the line.
+        fixed: true
+      - action: In the Item sales tax group field, select the drop-down button.
+        expected: The lookup should be displayed.
+        fixed: true
+      - action: In the list, select the link in the selected row.
+        expected: The selected item sales tax group should be shown on the line.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/create-free-text-invoice-template-new
+        title: Create a free text invoice template
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Add a new line to free text invoice template and does not print the button label.
+      - Learn names Description, and it says to enter or view the number of units and the price per unit.
+      - Learn does not print the quantity field label on that step, and the unit price note calls the quantity the Quantity field.
+      - Learn names Item sales tax group on the second line, and the first line names Item tax group.
+      - Learn places the number of units and the unit price after the tax group selections, and this recipe collects those entries in one step.
+
+  - id: OOB-AR-FTITEMPLATE-DIST-052
+    title: Update accounting distributions on a free text invoice template
+    entity: free text invoice
+    app: Finance and Operations
+    preconditions:
+      - A free text invoice template invoice line is selected.
+    triggers:
+      - '(?i)^\s*change accounting distributions on (a |the )?free text invoice template\b'
+      - '(?i)^\s*modify accounting distributions for (a |the )?free text invoice template line\b'
+    required_fields: []
+    steps:
+      - action: Update the accounting distributions for the selected invoice line.
+        expected: The accounting distributions for the line should be displayed.
+        fixed: true
+      - action: Select Close.
+        expected: The accounting distributions should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/create-free-text-invoice-template-new
+        title: Create a free text invoice template
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to view and modify the accounting distributions for an individual line and any child lines, and it does not print the control that opens them.
+      - Learn says accounting distributions define how an amount is accounted for, such as revenue, tax, or charges.
+      - Learn says Select Close and does not say what Close closes.
+
+  - id: OOB-AR-FTITEMPLATE-SAVE-053
+    title: Save a free text invoice as a template
+    entity: free text invoice
+    app: Finance and Operations
+    preconditions:
+      - The free text invoice is open.
+    triggers:
+      - '(?i)^\s*save (a |the )?free text invoice as (a )?template\b'
+      - '(?i)^\s*save (a |the )?free text invoice to (a )?template\b'
+    required_fields: []
+    steps:
+      - action: On the Invoice tab, select Save to template.
+        expected: The template name and description should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/create-free-text-invoice-template-new
+        title: Create a free text invoice template
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to enter a name and a description for the template and does not print those field labels.
+      - Learn says a notification appears when a template with the same name already exists, and you can still select OK to replace it.
+      - Learn does not make OK part of the path when the template name is new.
+
+  - id: OOB-AR-INVLOG-RETAIN-054
+    title: Set the number of days to retain customer logging data
+    entity: free text invoice
+    app: Finance and Operations
+    preconditions:
+      - The Accounts receivable parameters page is open on Data maintenance under Updates.
+    triggers:
+      - '(?i)^\s*set (the )?customer invoice logging retention days\b'
+      - '(?i)^\s*enter (the )?days to retain customer logging data\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cust-inv-log-frame
+        title: Customer invoice logging framework for tracking sales order and free text invoice history in Dynamics 365 Finance
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Number of days to retain customer logging data parameter.
+      - Learn states a default and a maximum for this parameter, and those figures are not step values.
+      - Learn says to enable the Customer invoice logging framework for sales order and FTI history tracking feature in Feature management and does not print the enable button.
+      - Learn says data maintenance jobs are automatically scheduled from version 10.0.45 and names System administration, Periodic tasks, Data maintenance, without a click after that page opens.
+      - Learn says the Customer invoicing workspace shows Posted and Error columns, and that Sales order posting history and Free text invoice posting history tabs display data for the past 14 days by default.
+
+  - id: OOB-AR-INVLOG-POSTED-055
+    title: Open the posted count on the Customer invoicing workspace
+    entity: free text invoice
+    app: Finance and Operations
+    preconditions:
+      - The Customer invoicing workspace is open.
+    triggers:
+      - '(?i)^\s*open (the )?posted count on (the )?customer invoicing workspace\b'
+      - '(?i)^\s*view posted customer invoice history\b'
+    required_fields: []
+    steps:
+      - action: Select the Posted count.
+        expected: Detailed posted invoice information should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cust-inv-log-frame
+        title: Customer invoice logging framework for tracking sales order and free text invoice history in Dynamics 365 Finance
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the workspace now displays only two columns, Posted and Error.
+      - Learn says the Sales order posting history and Free text invoice posting history tabs display data for the past 14 days by default, and it does not say to click those tabs.
+
+  - id: OOB-AR-INVLOG-ERROR-056
+    title: Open the error count on the Customer invoicing workspace
+    entity: free text invoice
+    app: Finance and Operations
+    preconditions:
+      - The Customer invoicing workspace is open.
+    triggers:
+      - '(?i)^\s*open (the )?error count on (the )?customer invoicing workspace\b'
+      - '(?i)^\s*view customer invoice posting errors\b'
+    required_fields: []
+    steps:
+      - action: Select the Error count.
+        expected: Detailed error information should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cust-inv-log-frame
+        title: Customer invoice logging framework for tracking sales order and free text invoice history in Dynamics 365 Finance
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says invoices with errors have an additional Error details tab that shows specific error messages for sales order or free text invoice posting failures.
+      - Learn does not say to select the Error details tab.
+
+  - id: OOB-AR-LOGO-INSERT-057
+    title: Insert a company logo on a customized customer account statement
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The customized report design is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?company logo to (the )?customer account statement\b'
+      - '(?i)^\s*insert (a |the )?company logo on (the )?customer account statement\b'
+    required_fields: []
+    steps:
+      - action: Right-click the design.
+        expected: The design menu should be displayed.
+        fixed: true
+      - action: Select Insert.
+        expected: The Insert commands should be displayed.
+        fixed: true
+      - action: Select Image.
+        expected: The image should be inserted on the design.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/remove-logo-cust-stmt
+        title: Display the company logo on the customer account statement
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn writes Go to the report, right-click the design, and select Insert > Image.
+      - Learn says this approach displays the company logo even if the Include company logo option is unmarked, and it uses the same company logo for all companies.
+      - Learn says the image is not added to the temporary table if you clear the Include company logo option on the report dialog, and it does not give that click.
+      - Learn says the company logo is not part of the standard customer account statement report designs.
+      - Learn describes earlier versions that saved the company logo to a temporary table field, and those version numbers are not steps.
+
+  - id: OOB-AR-FTI-CORRECT-058
+    title: Correct a posted free text invoice
+    entity: free text invoice
+    app: Finance and Operations
+    preconditions:
+      - The posted free text invoice is open.
+    triggers:
+      - '(?i)^\s*correct (a |the )?posted free text invoice\b'
+      - '(?i)^\s*reissue (a |the )?corrected free text invoice\b'
+      - '(?i)^\s*create (a |the )?corrected free text invoice\b'
+    required_fields: []
+    steps:
+      - action: On the Invoice page, select Cancel.
+        expected: Correct invoice should be available.
+        fixed: true
+      - action: Select Correct invoice.
+        expected: The correction choices should be displayed.
+        fixed: true
+      - action: Select a reason code.
+        expected: The reason code should be selected.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the date for the new corrected invoice.
+        expected: The date should be selected.
+        fixed: true
+      - action: On the corrected invoice, post it.
+        expected: The corrected invoice should be posted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/correct-free-text-invoice
+        title: Correct a free text invoice
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select a reason code, add comments, and select the date for new corrected invoice, and it does not print the comments field label or the date field label.
+      - Learn says to modify the corrected invoice and post it, and it does not print the post button label.
+      - Learn says posting the corrected invoice creates a canceling invoice for a credit amount equal to the original invoice amount, and that the canceling invoice is settled against the original invoice.
+      - Learn says the All free text invoices page includes a Correction column, and the header shows Cancelling invoice or Corrected invoice with the invoice number.
+      - Learn says this feature is available only if the Free text invoice correction configuration key is selected.
+
+  - id: OOB-AR-FTITEMPLATE-ASSIGN-059
+    title: Assign a free text invoice template to a customer
+    entity: free text invoice
+    app: Finance and Operations
+    preconditions:
+      - The All customers page is open.
+    triggers:
+      - '(?i)^\s*assign (a |the )?free text invoice template to (a |the )?customer\b'
+      - '(?i)^\s*attach (a |the )?free text invoice template to (a |the )?customer\b'
+    required_fields: []
+    steps:
+      - action: In the list, find and select the record that you want.
+        expected: The customer record should be selected.
+        fixed: true
+      - action: On the Action Pane, select Invoice.
+        expected: The Invoice commands should be displayed.
+        fixed: true
+      - action: Select Recurring invoices.
+        expected: The recurring invoices page should be displayed.
+        fixed: true
+      - action: Select New.
+        expected: A new template assignment should be displayed.
+        fixed: true
+      - action: In the Template field, select the free text invoice template.
+        expected: The template lookup should be displayed.
+        fixed: true
+      - action: In the list, find and select the record that you want.
+        expected: The template record should be selected.
+        fixed: true
+      - action: In the list, select the link in the selected row.
+        expected: The selected template should be shown on the assignment.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Recurrence end section, select No end date or Billing end date.
+        expected: The selected recurrence end option should be shown.
+        fixed: true
+      - action: In the Generate recurring invoices by using the default values from section, select free text invoice template or the customer account.
+        expected: The selected default-value source should be shown.
+        fixed: true
+      - action: In the Recurrence pattern field, select Daily, Weekly, Monthly, or Yearly.
+        expected: The selected recurrence pattern should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/assign-free-text-invoice-template-customer
+        title: Assign a free text invoice template to a customer
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Billing start date, a recurring end date, Maximum cumulative amount, and Per.
+      - Learn enters Billing start date before the recurrence end option, and it enters Per after the recurrence pattern, on the same form as the other entries.
+      - Learn says Billing end date also asks for the last date that the invoice can be generated.
+      - Learn says No end date generates invoices until the template is removed from the customer account.
+      - Learn lists the default values taken from the free text invoice template or the customer account, including language, posting profile, sales tax group, item sales tax group, list code, country or region for delivery, currency, terms of payment, method of payment, payment specification, payment schedule, cash discount, financial dimensions, and giro money transfer slip.
+      - Learn gives example amounts and interval numbers, and those figures are not step values.
+      - Learn uses the USMF demo company for this task.
+
+  - id: OOB-AR-RECURINV-TOTALS-060
+    title: View recurring invoice group totals
+    entity: free text invoice
+    app: Finance and Operations
+    preconditions:
+      - The Post recurring invoices page is open.
+    triggers:
+      - '(?i)^\s*view (the )?recurring invoice group totals\b'
+      - '(?i)^\s*check totals for (a |the )?recurring invoice group\b'
+    required_fields: []
+    steps:
+      - action: In the list, click the link in the selected row.
+        expected: The recurring invoice group should be opened.
+        fixed: true
+      - action: Click Totals.
+        expected: The totals for the recurring invoice group should be displayed.
+        fixed: true
+      - action: Click Close.
+        expected: The totals should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/post-recurring-free-text-invoices
+        title: Generate and post recurring free text invoices
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select the recurring invoice group and to verify totals for the recurring invoice group.
+      - Learn says this page views and prints recurring invoices that have already been generated, and the steps do not show a Generate command.
+      - Learn uses the USMF demo company for this recording.
+
+  - id: OOB-AR-RECURINV-VALIDATE-061
+    title: Validate recurring free text invoices
+    entity: free text invoice
+    app: Finance and Operations
+    preconditions:
+      - The Post recurring invoices page is open.
+    triggers:
+      - '(?i)^\s*validate (the )?recurring free text invoices\b'
+      - '(?i)^\s*check (the )?recurring free text invoices for errors\b'
+    required_fields: []
+    steps:
+      - action: Click Validate.
+        expected: The selected invoices should be checked for errors without posting.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/post-recurring-free-text-invoices
+        title: Generate and post recurring free text invoices
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to verify that the selected invoices do not have errors, and not to post the invoices.
+
+  - id: OOB-AR-RECURINV-POST-062
+    title: Post recurring free text invoices
+    entity: free text invoice
+    app: Finance and Operations
+    preconditions:
+      - The Post recurring invoices page is open.
+    triggers:
+      - '(?i)^\s*post (the )?recurring free text invoices\b'
+      - '(?i)^\s*post (the )?selected recurring free text invoices\b'
+    required_fields: []
+    steps:
+      - action: Click Post.
+        expected: The selected invoices should be posted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/post-recurring-free-text-invoices
+        title: Generate and post recurring free text invoices
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Click Post and then Post the selected invoices.
+      - Learn does not describe a post dialog on this page.
+
+  - id: OOB-AR-RECURINV-DETAILS-063
+    title: View recurring free text invoice details
+    entity: free text invoice
+    app: Finance and Operations
+    preconditions:
+      - A recurring invoice group is open on the Post recurring invoices page.
+    triggers:
+      - '(?i)^\s*view (a |the )?recurring free text invoice details\b'
+      - '(?i)^\s*open details for (a |the )?recurring free text invoice\b'
+    required_fields: []
+    steps:
+      - action: Select a line.
+        expected: The line should be selected.
+        fixed: true
+      - action: Click Details.
+        expected: The free text invoice details should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/post-recurring-free-text-invoices
+        title: Generate and post recurring free text invoices
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says each line is a recurring free text invoice, and you can select a line and click Details to view free text invoice details.
+
+  - id: OOB-AR-SOINV-CREATE-064
+    title: Create an invoice from a sales order
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The Shipped but not invoiced sales orders page is open.
+    triggers:
+      - '(?i)^\s*create (an |a |the )?invoice from (a |the )?sales order\b'
+      - '(?i)^\s*invoice (a |the )?shipped sales order\b'
+      - '(?i)^\s*generate (an |a |the )?invoice for (a |the )?shipped sales order\b'
+    required_fields: []
+    steps:
+      - action: Select a sales order in the list.
+        expected: The sales order should be selected.
+        fixed: true
+      - action: On the Action Pane, select Invoice.
+        expected: The Invoice commands should be displayed.
+        fixed: true
+      - action: Select Generate.
+        expected: The Generate commands should be displayed.
+        fixed: true
+      - action: Select Invoice.
+        expected: The invoice page should be displayed.
+        fixed: true
+      - action: Expand the Parameters section.
+        expected: The Parameters section should be expanded.
+        fixed: true
+      - action: Set Posting to Yes.
+        expected: Posting should be Yes.
+        fixed: true
+      - action: In the Print field, select After.
+        expected: After should be selected in the Print field.
+        fixed: true
+      - action: Select Yes for Print invoice.
+        expected: Print invoice should be Yes.
+        fixed: true
+      - action: In the Print charges field, select Summarize.
+        expected: Summarize should be selected in the Print charges field.
+        fixed: true
+      - action: In the Check credit limit field, select Balance.
+        expected: Balance should be selected in the Check credit limit field.
+        fixed: true
+      - action: Select Cancel.
+        expected: The invoice page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/create-sales-order-invoices
+        title: Create sales order invoices
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn writes Invoice, Generate, Invoice as one path, and this recipe splits those clicks.
+      - Learn says the sales order has multiple packing slips and shows Multiple instead of the packing slip number.
+      - Learn says to set Posting to Yes to post the invoice, and that posting can be turned off to print the invoice, or a proforma invoice can be created instead.
+      - Learn says an option is used for batch jobs so the query runs when the batch job runs, and it does not name that control on this procedure.
+      - Learn says Print management can print multiple copies and send the invoice by email as a PDF file.
+      - Learn says the Show detail option does not apply to the Sales order invoice report.
+      - Learn ends this task guide with Select Cancel and does not show a later post confirmation.
+      - Learn uses the USMF demo company for this procedure.
+
+  - id: OOB-AR-SOINV-COMBINE-065
+    title: Combine sales orders into a single invoice
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The All sales orders page is open.
+    triggers:
+      - '(?i)^\s*combine (open )?sales orders into (a single |one |a )?invoice\b'
+      - '(?i)^\s*merge (open )?sales orders into (a single |one |a )?invoice\b'
+    required_fields: []
+    steps:
+      - action: Select multiple open sales orders from the same customer.
+        expected: The selected sales orders should be highlighted.
+        fixed: true
+      - action: On the Action pane, select Invoice.
+        expected: The Invoice commands should be displayed.
+        fixed: true
+      - action: Select Generate.
+        expected: The Generate commands should be displayed.
+        fixed: true
+      - action: Select Invoice.
+        expected: The invoice page should be displayed.
+        fixed: true
+      - action: Expand the Parameters section.
+        expected: The Parameters section should be expanded.
+        fixed: true
+      - action: In the Quantity field, select All.
+        expected: All should be selected in the Quantity field.
+        fixed: true
+      - action: In the Summary update for field, select Invoice account.
+        expected: Invoice account should be selected in the Summary update for field.
+        fixed: true
+      - action: Select Arrange.
+        expected: The sales orders should be merged into a single invoice.
+        fixed: true
+      - action: Click Cancel.
+        expected: A confirmation should be displayed.
+        fixed: true
+      - action: Select Yes.
+        expected: The invoice page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/create-sales-order-invoices
+        title: Create sales order invoices
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to locate a customer that has multiple invoices open and does not name that control.
+      - Learn says two invoices are listed in the Overview section before Arrange merges them.
+      - Learn ends this procedure with Click Cancel and Select Yes, and it does not describe the confirmation message.
+
+  - id: OOB-AR-SOINV-BATCH-066
+    title: Post sales order invoices in a batch
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The batch invoicing Invoice page is open.
+    triggers:
+      - '(?i)^\s*post sales order invoices in (a )?batch\b'
+      - '(?i)^\s*batch post (the )?sales order invoices\b'
+      - '(?i)^\s*run sales order invoicing in (a )?batch\b'
+    required_fields: []
+    steps:
+      - action: Select Select.
+        expected: The selection criteria should be displayed.
+        fixed: true
+      - action: Select OK.
+        expected: The query should be accepted.
+        fixed: true
+      - action: Select Batch.
+        expected: The batch controls should be displayed.
+        fixed: true
+      - action: Select Yes in Batch processing.
+        expected: Batch processing should be Yes.
+        fixed: true
+      - action: Select Recurrence.
+        expected: The recurrence choices should be displayed.
+        fixed: true
+      - action: Select Days.
+        expected: Days should be selected.
+        fixed: true
+      - action: Select OK.
+        expected: The recurrence should be accepted.
+        fixed: true
+      - action: Select OK.
+        expected: The batch setup should be accepted.
+        fixed: true
+      - action: Select Cancel.
+        expected: A confirmation should be displayed.
+        fixed: true
+      - action: Select Yes.
+        expected: The batch invoicing page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/create-sales-order-invoices
+        title: Create sales order invoices
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names the command Select and does not describe the query dialog.
+      - Learn selects Days and does not name the other recurrence choices in these steps.
+      - Learn selects OK after Days and OK again after the batch settings, and it does not name those dialogs.
+      - Learn ends this procedure with Select Cancel and Select Yes, and it does not describe the confirmation message.
+
+  - id: OOB-AR-PREPAY-PROPOSAL-067
+    title: Create a customer prepayment proposal
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?customer prepayment proposal\b'
+      - '(?i)^\s*propose (a |the )?customer prepayment on (a |the )?sales order\b'
+      - '(?i)^\s*define (a |the )?prepayment amount on (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: Select Invoice.
+        expected: The Invoice commands should be displayed.
+        fixed: true
+      - action: Select Prepayment.
+        expected: The Prepayment commands should be displayed.
+        fixed: true
+      - action: Select Payment proposal.
+        expected: The prepayment type choices should be displayed.
+        fixed: true
+      - action: Select Percentage or Fixed.
+        expected: The prepayment amount field for that type should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Sales category field, select the sales category.
+        expected: The sales category should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/customer-prepayment-invoice
+        title: Customer prepayment invoices
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn writes From the sales order, go to Invoice, Prepayment, and select Payment proposal.
+      - Learn says Percentage enables the Prepayment value field and shows Total prepayment amount, and Fixed enables Total prepayment amount.
+      - Learn says the entered fixed amount cannot exceed the sales order amount.
+      - Learn says Sales category is populated by default with the value chosen in Accounts receivable parameters.
+      - Learn does not print a confirm button on the proposal.
+      - Learn also gives a setup path for Feature management, the Sales order Prepayment posting type Customer prepayment, Check mandatory sales order confirmation, Synchronous prepayment settlement, Sales category, Prepayment application policy, number sequences, Initialize process automations, and Electronic reporting, and those clicks are not this recipe.
+      - Learn includes sample accounting entries for a prepayment and a final invoice, and those amounts are not steps.
+      - Learn says line-level prepayments use Prepayment information level Header or Line and a percentage or amount for each sales order line.
+
+  - id: OOB-AR-PREPAY-POST-068
+    title: Post a customer prepayment invoice
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The sales order with a confirmed prepayment proposal is open.
+    triggers:
+      - '(?i)^\s*post (a |the )?customer prepayment invoice\b'
+      - '(?i)^\s*generate (a |the )?customer prepayment invoice\b'
+    required_fields: []
+    steps:
+      - action: Select Invoice.
+        expected: The Invoice commands should be displayed.
+        fixed: true
+      - action: Select Prepayment.
+        expected: The Prepayment commands should be displayed.
+        fixed: true
+      - action: Select Prepayment invoice.
+        expected: The prepayment invoice page should be displayed.
+        fixed: true
+      - action: Select Post.
+        expected: The prepayment invoice status should show Pending.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/customer-prepayment-invoice
+        title: Customer prepayment invoices
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the page shows the customer invoice account, posting and due dates, prepayment invoice number, prepayment status, and prepayment amount.
+      - Learn says posting creates the open customer transaction and sets the status to Pending.
+      - Learn says to settle the prepayment by posting the customer payment journal and does not give those clicks on this page.
+
+  - id: OOB-AR-PREPAY-REVERSE-069
+    title: Reverse a customer prepayment invoice
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The posted customer prepayment invoice is open.
+    triggers:
+      - '(?i)^\s*reverse (a |the )?customer prepayment invoice\b'
+      - '(?i)^\s*reverse (a |the )?posted customer prepayment\b'
+    required_fields: []
+    steps:
+      - action: Select Reverse transaction.
+        expected: The reversal fields should be displayed.
+        fixed: true
+      - action: Select the Reversal posting date.
+        expected: The Reversal posting date should be selected.
+        fixed: true
+      - action: Select the Reason code.
+        expected: The Reason code should be selected.
+        fixed: true
+      - action: Select the Reason comment.
+        expected: The Reason comment should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/customer-prepayment-invoice
+        title: Customer prepayment invoices
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names the Reverse transaction button on the action pane.
+      - Learn says you can select the Reversal posting date, Reason code, and Reason comment before the reversal is posted.
+      - Learn does not print a second button that posts the reversal after those fields.
+
+  - id: OOB-AR-PREPAY-APPLY-070
+    title: Apply a customer prepayment to the final invoice
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^\s*apply (a |the )?customer prepayment to (the |a )?final invoice\b'
+      - '(?i)^\s*apply (a |the )?prepayment on (a |the )?sales order invoice\b'
+    required_fields: []
+    steps:
+      - action: Select Apply prepayment.
+        expected: The Select prepayments to apply list should be displayed.
+        fixed: true
+      - action: In the Select prepayments to apply list, select the prepayment.
+        expected: The prepayment should be selected.
+        fixed: true
+      - action: Select Apply prepayment.
+        expected: The selected prepayment should be marked to apply.
+        fixed: true
+      - action: Expand the Prepayment invoice FastTab.
+        expected: The prepayment application should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/customer-prepayment-invoice
+        title: Customer prepayment invoices
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Apply prepayment is available after prepayment invoice settlement, when the status is Received.
+      - Learn uses Apply prepayment to open the list and again to apply the selected prepayment.
+      - Learn says the selected prepayment is applied when the Automated prepayment settlement posting process runs, or in real time when Synchronous prepayment settlement is enabled.
+      - Learn says to expand the Prepayment invoice FastTab when the final invoice is issued.
+      - Learn says to settle the remaining amount through a customer payment journal and does not give those clicks here.
+
+  - id: OOB-AR-PREPAY-LINELEVEL-071
+    title: Enable line level prepayment flow
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Accounts receivable parameters page is open on the Updates tab.
+    triggers:
+      - '(?i)^\s*enable line level (customer )?prepayment flow\b'
+      - '(?i)^\s*turn on line level prepayment flow\b'
+    required_fields: []
+    steps:
+      - action: Select Invoice.
+        expected: The Invoice settings should be displayed.
+        fixed: true
+      - action: Set Enable line level prepayment flow to Yes.
+        expected: Enable line level prepayment flow should be Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/customer-prepayment-invoice
+        title: Customer prepayment invoices
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says this parameter is available starting in Dynamics 365 Finance version 10.0.49.
+      - Learn says to enable the Prepayment customer invoice feature in Feature management before using line-level prepayments, and it does not print that enable button.
+      - Learn says Header calculates the prepayment from the total sales order amount, and Line calculates it separately for each sales order line.
+      - Learn names Header and Line on Prepayment information level and does not give a separate click path beyond the prepayment proposal.
+
+  - id: OOB-AR-ZEROREV-SET-072
+    title: Post zero priced sales order lines to the revenue account
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Accounts receivable parameters page is open on the Ledger and sales tax tab.
+    triggers:
+      - '(?i)^\s*post zero priced sales order lines to (the )?revenue account\b'
+      - '(?i)^\s*update (the )?revenue account for zero priced sales order lines\b'
+    required_fields: []
+    steps:
+      - action: Select Yes for Post to Revenue account for zero priced and zero cost sales order invoice lines.
+        expected: The parameter should be Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/configure-customer-invoices
+        title: Create a customer invoice
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to this parameter on the Ledger and sales tax tab of Accounts receivable parameters.
+      - Learn says Yes updates the Revenue account for sales order invoice lines that have no price and no cost.
+      - Learn says the voucher then contains zero entries for the Customer balance and Revenue posting types, and the revenue account is defined on the Inventory posting parameter page.
+      - Learn says that if the option is not selected, those lines are not posted to the Revenue account.
+      - Learn describes posting dialog fields and points to Create sales order invoices, which is covered by OOB-AR-SOINV-CREATE-064, OOB-AR-SOINV-COMBINE-065, and OOB-AR-SOINV-BATCH-066.
+      - Learn says to delete an orphaned pro forma invoice by running Delete pro forma invoices manually under Sales and marketing, Periodic tasks, Clean up, and it does not give clicks after that page opens.
+
+  - id: OOB-AR-LINENUM-SET-073
+    title: Set sequential line numbers when posting customer invoice lines
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Accounts receivable parameters page is open on the Updates tab.
+    triggers:
+      - '(?i)^\s*set sequential (line )?numbers on customer invoice lines\b'
+      - '(?i)^\s*assign sequential line numbers when posting customer invoices\b'
+    required_fields: []
+    steps:
+      - action: Set Assign sequential line numbers when posting customer invoice lines to Yes or No.
+        expected: The selected numbering option should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/configure-customer-invoices
+        title: Create a customer invoice
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says No uses non-sequential numbering and Yes uses sequential numbering.
+      - Learn says Yes is required for legal entities that have a primary address in Italy, and also when the CustInvoiceTransRandLineCreationSeqNumFlight flight is disabled.
+      - Learn says the system assigns line creation sequence numbers during posting.
+
+  - id: OOB-AR-INVSPLIT-SITE-074
+    title: Split sales order invoices by site
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Accounts receivable parameters page is open on the Summary update tab.
+    triggers:
+      - '(?i)^\s*split (a |the )?sales order invoice by site\b'
+      - '(?i)^\s*split sales order invoices based on invoice site\b'
+    required_fields: []
+    steps:
+      - action: Select the Split based on invoice site option.
+        expected: The Split based on invoice site option should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/configure-customer-invoices
+        title: Create a customer invoice
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says this option creates one invoice per site when posting.
+      - Learn places the option on the Summary update tab of the Accounts receivable parameters page.
+
+  - id: OOB-AR-INVSPLIT-DELIVERY-075
+    title: Split sales order invoices by delivery address
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Accounts receivable parameters page is open on the Summary update tab.
+    triggers:
+      - '(?i)^\s*split (a |the )?sales order invoice by delivery address\b'
+      - '(?i)^\s*split sales order invoices based on delivery information\b'
+    required_fields: []
+    steps:
+      - action: Select the Split based on invoice delivery information option.
+        expected: The Split based on invoice delivery information option should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/configure-customer-invoices
+        title: Create a customer invoice
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says this option creates one invoice per sales order line delivery address when posting.
+      - Learn places the option on the Summary update tab of the Accounts receivable parameters page.
+
+  - id: OOB-AR-SALESTAXJOB-FIND-076
+    title: Find the customer invoice tax fields setup batch job
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The Batch jobs page is open.
+    triggers:
+      - '(?i)^\s*find (the )?customer invoice tax fields setup batch job\b'
+      - '(?i)^\s*check (the )?cust invoice tax fields setup batch job\b'
+    required_fields: []
+    steps:
+      - action: Find the job description that contains CustInvoiceTaxFieldsSysSetup.
+        expected: The CustInvoiceTaxFieldsSysSetup batch job should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/sales-entity-improve
+        title: Improve performance and efficiency of sales invoice entities
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to System administration, Inquiries, Batch jobs, and then find the job description that contains CustInvoiceTaxFieldsSysSetup.
+      - Learn does not name the filter control used to find the job.
+      - Learn says some or all of the functionality in this article is available as part of a preview release and is subject to change.
+      - Learn says the CustInvoiceTaxFieldsSysSetup script creates a batch job that updates Total tax, Total charge, and Header tax fields.
+      - Learn says the job may take three days or more to run, and that Synapse shows higher level record changes because the job touches all records.
+      - Learn encourages use of the Sales invoice headers V4 and Sales invoice lines V4 entities.
+
+  - id: OOB-AR-SETTLE-VIEW-077
+    title: View settlements for a customer transaction
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The customer transactions list page is open.
+    triggers:
+      - '(?i)^\s*view (the )?settlements for (a |the )?customer transaction\b'
+      - '(?i)^\s*open (the )?view settlements dialog for (a |the )?customer\b'
+    required_fields: []
+    steps:
+      - action: Select a transaction to research.
+        expected: The transaction should be selected.
+        fixed: true
+      - action: Select View settlements.
+        expected: The View settlements dialog box should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/customer-transactions-list-page
+        title: Customer transactions list page
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn starts from Accounts receivable, All customers, then Customer, Transactions, before the customer transactions list page.
+      - Learn says the View settlements dialog box shows the selected transaction and all documents settled against it.
+      - Learn names View related, View history, View accounting, and Export on the dialog, and it says View related changes to View settlements while related payments are shown.
+      - Learn says View history and View accounting each use Close to close the dialog.
+      - Learn says the Show field offers All, Closed, Open, and Open including closed on or after date, and that Hide currency revaluations hides currency translation transactions.
+
+  - id: OOB-AR-SETTLE-OPEN-078
+    title: Settle a customer transaction from View settlements
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The View settlements dialog box is open for a document that is not fully settled.
+    triggers:
+      - '(?i)^\s*settle (a |the )?customer transaction from view settlements\b'
+      - '(?i)^\s*open settle transactions for (a |the )?customer document\b'
+    required_fields: []
+    steps:
+      - action: Select one or more vouchers.
+        expected: The vouchers should be selected.
+        fixed: true
+      - action: Select Settle transactions.
+        expected: The Settle transactions dialog box should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/customer-transactions-list-page
+        title: Customer transactions list page
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Settle transactions appears only if the original document is not fully settled.
+      - Learn says the Settle transactions dialog box is where you select transactions for settlement, and it does not give the later settlement clicks here.
+
+  - id: OOB-AR-SETTLE-UNDO-079
+    title: Undo settlements for a customer transaction
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The View settlements dialog box is open for a document that was fully settled.
+    triggers:
+      - '(?i)^\s*undo (the )?settlements for (a |the )?customer transaction\b'
+      - '(?i)^\s*reverse (the )?customer transaction settlements\b'
+    required_fields: []
+    steps:
+      - action: Select one or more vouchers.
+        expected: The vouchers should be selected.
+        fixed: true
+      - action: Select Undo settlements.
+        expected: The Undo settlements dialog box should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/customer-transactions-list-page
+        title: Customer transactions list page
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Undo settlements appears only if the original document was fully settled.
+      - Learn says the Undo settlements dialog box is where you undo the settlements for that document, and it does not give the later undo clicks here.
+
+  - id: OOB-AR-GLOBALTXN-OPEN-080
+    title: View global customer transactions
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The customer transactions list page is open.
+    triggers:
+      - '(?i)^\s*view global customer transactions\b'
+      - '(?i)^\s*open global transactions for (a |the )?customer\b'
+    required_fields: []
+    steps:
+      - action: Select Global transactions.
+        expected: Transactions for the customer across legal entities should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/customer-transactions-list-page
+        title: Customer transactions list page
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also gives the path from All customers, Customer tab, Transactions group, Global transactions.
+      - Learn says the list shows transactions for customers that have the same party ID as the customer you started with.
+      - Learn says the menus vary by the legal entity of the transaction.
+
+  - id: OOB-AR-DUEDATE-EDIT-081
+    title: Update a customer transaction due date and cash discount dates
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The customer transactions list page is open and due dates are shown.
+    triggers:
+      - '(?i)^\s*update (the )?customer transaction due date\b'
+      - '(?i)^\s*change (the )?cash discount dates on (a |the )?customer transaction\b'
+      - '(?i)^\s*edit (the )?due date on (a |the )?customer transaction\b'
+    required_fields: []
+    steps:
+      - action: Select the due date for the transaction.
+        expected: The Update due date and cash discount dates dialog box should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Close.
+        expected: The dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/customer-transactions-list-page
+        title: Customer transactions list page
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the dialog shows the base date, due date, payment terms, cash discount terms, and cash discount dates.
+      - Learn says to select Close to save the changes.
+      - Learn enables this by setting Show due date and allow edit to Yes on the Settlements tab of Accounts receivable parameters, then Update all existing transactions or Continue without update.
+      - Learn says editing the base date, due date, discount dates, payment terms, or cash discount terms changes different parts of the transaction.
+
+  - id: OOB-AR-INVACCOUNT-SET-082
+    title: Set the invoice account on a sales order
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The sales order is open on the Invoice and delivery FastTab.
+    triggers:
+      - '(?i)^\s*set (the )?invoice account on (a |the )?sales order\b'
+      - '(?i)^\s*choose (a |the )?different invoice account for (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: In the Invoice account field, select the customer account to invoice.
+        expected: The invoice account should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/customer-inv-account
+        title: Customer and invoice accounts
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the invoice account can differ from the customer account on the order.
+      - Learn says that when the order customer is also the invoice recipient, the Invoice account field is updated with the order customer account and a manual selection is not needed.
+      - Learn says to provide the billing address of the invoice recipient and to align payment terms or credit limits with the invoice account, and it does not name those controls.
+
+  - id: OOB-AR-BOE-PROFILE-083
+    title: Set posting profile accounts for bills of exchange
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The Customer posting profiles page is open.
+    triggers:
+      - '(?i)^\s*set (the )?bill of exchange posting profile accounts\b'
+      - '(?i)^\s*set up posting profiles for bills of exchange\b'
+    required_fields: []
+    steps:
+      - action: In the Summary account field, select the summary account.
+        expected: The summary account should be selected.
+        fixed: true
+      - action: In the Settle account field, select the cash account.
+        expected: The cash account should be selected.
+        fixed: true
+      - action: In the Sales tax prepayments field, select the summary account.
+        expected: The sales tax prepayments account should be selected.
+        fixed: true
+      - action: In the Liabilities for discount account field, select the account.
+        expected: The liabilities for discount account should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/set-up-bills-exchange
+        title: Set up bills of exchange
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says these posting profiles are used with bills of exchange, protest bills of exchange, remittances for collection, and remittances for discount.
+      - Learn says to enter the default posting profiles on the Ledger and sales tax tab of Accounts receivable parameters and to define number sequences on the Number sequences tab, and it does not name those controls.
+      - Learn says to create at least five journal names for draw, protest, redraw, bank remittance, and settle bill of exchange, and it does not give the journal-name clicks.
+      - Learn says to set up at least one method of payment, payment fees, remittance fees, and a customer default method of payment on the Payment defaults tab, and it does not give those click sequences.
+
+  - id: OOB-AR-BOE-LAYOUT-084
+    title: Set up the bill of exchange document layout
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The Bank accounts page is open.
+    triggers:
+      - '(?i)^\s*set up (the )?bill of exchange document layout\b'
+      - '(?i)^\s*set (the )?document layout for (a |the )?bill of exchange\b'
+    required_fields: []
+    steps:
+      - action: Click Set up.
+        expected: The document layout setup should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/set-up-bills-exchange
+        title: Set up bills of exchange
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to click Set up and specify the document layout required for each bank account that will generate printed bills of exchange documents.
+      - Learn does not name the document layout fields.
+
+  - id: OOB-AR-BOE-REMITSPEC-085
+    title: Set the bill of exchange payment specification
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The Method of payment page is open.
+    triggers:
+      - '(?i)^\s*set (the )?bill of exchange payment specification\b'
+      - '(?i)^\s*enter (the )?remittance payment specification\b'
+    required_fields: []
+    steps:
+      - action: Select the Method of payment.
+        expected: The method of payment should be selected.
+        fixed: true
+      - action: In the action pane, select Payment specification.
+        expected: The Payment specification page should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The record should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/set-up-bills-exchange
+        title: Set up bills of exchange
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Payment specification parameter field and says to enter Remittance, and that value is not written in the step.
+      - Learn gives this path when Generate remittance does not create a remittance number for transactions in the Remittance Journal.
+      - Learn starts the path at Accounts receivable, Setup, Payments setup, Method of payment.
+
+  - id: OOB-AR-CUSTRENAME-ENABLE-086
+    title: Enable customer account rename data maintenance
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Feature management workspace is open.
+    triggers:
+      - '(?i)^\s*enable (the )?customer account rename data maintenance\b'
+      - '(?i)^\s*turn on customer account rename data maintenance\b'
+    required_fields: []
+    steps:
+      - action: Select All.
+        expected: All features should be displayed.
+        fixed: true
+      - action: Search for Customer account rename data maintenance.
+        expected: The Customer account rename data maintenance feature should be shown.
+        fixed: true
+      - action: Select the record.
+        expected: The feature record should be selected.
+        fixed: true
+      - action: Select Enable Now.
+        expected: The feature should be enabled.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/customer-data-maintenance
+        title: Customer account rename data maintenance
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Rename function on a customer record updates references from the old name to a new name, and that the function can fail.
+      - Learn says this feature continues to process out-of-sync records that still have the old name.
+      - Learn then goes to Credit and collections, Inquiries and reports, Data maintenance, Customer account rename data maintenance, which is OOB-AR-CUSTRENAME-CONTINUE-087.
+
+  - id: OOB-AR-CUSTRENAME-CONTINUE-087
+    title: Continue a customer account rename
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Customer account rename data maintenance page is open.
+    triggers:
+      - '(?i)^\s*continue (the )?customer account rename\b'
+      - '(?i)^\s*finish (a )?customer account rename for (an )?out of sync record\b'
+    required_fields: []
+    steps:
+      - action: Select a record.
+        expected: The rename process should continue for the selected record.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/customer-data-maintenance
+        title: Customer account rename data maintenance
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the page shows all records that have not been updated, and to select a record to continue the rename process.
+      - Learn does not print a control after the record is selected.
+      - Learn reaches this page from Credit and collections, Inquiries and reports, Data maintenance, Customer account rename data maintenance.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/close-accounts-receivable
+    reason: The page lists close-process pages and their usage and does not give a click-by-click user sequence.

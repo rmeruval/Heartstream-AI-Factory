@@ -1,0 +1,975 @@
+area: accounts-payable
+recipes:
+  - id: OOB-AP-VCINV-NEW-150
+    title: Create a vendor invoice in vendor collaboration
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The Vendor collaboration invoicing workspace is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?vendor invoice in (the )?vendor collaboration\b'
+      - '(?i)^\s*create (a |the )?new vendor invoice from (the )?vendor collaboration invoicing workspace\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The confirmation dialog box should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-portal-invoicing-workspace
+        title: Vendor collaboration invoicing workspace
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the confirmation dialog fields Purchase order (PO) number, Invoice number, Invoice date, and Invoice description, and it says the vendor provides the invoice number.
+      - Learn does not print the confirmation control on the dialog.
+      - Learn says that when a PO number is provided, all lines from the vendor purchase order appear, and that quantity and cost can be edited before the invoice is submitted, and it does not name those controls.
+      - Learn says a draft invoice can be submitted to workflow or deleted, and it does not print those control labels.
+      - Learn says files, notes, images, and URLs can be attached before submit, and it does not give that click path.
+
+  - id: OOB-AP-VCINV-TILE-151
+    title: Open invoices from a vendor collaboration summary tile
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The Vendor collaboration invoicing workspace is open.
+    triggers:
+      - '(?i)^\s*open vendor invoices from (a |the )?summary tile\b'
+      - '(?i)^\s*select (a |the )?summary tile on (the )?vendor collaboration invoicing workspace\b'
+    required_fields: []
+    steps:
+      - action: Select a tile under Summary tiles.
+        expected: A filtered view of the Invoices list page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-portal-invoicing-workspace
+        title: Vendor collaboration invoicing workspace
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says selecting a tile opens a filtered view of the Invoices list page, and it describes Draft, Submitted but not approved, Approved but not paid, and Paid without printing each tile label.
+      - Learn says the Vendor collaboration invoices list page shows payment statuses Unposted, Unpaid, Partially paid, and Fully paid, and it does not give the clicks to open that list.
+
+  - id: OOB-AP-INVFAIL-EDIT-152
+    title: Edit a vendor invoice that failed to import
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Vendor invoices that failed to import list page is open.
+    triggers:
+      - '(?i)^\s*edit (a |the )?vendor invoice that failed to import\b'
+      - '(?i)^\s*open (a |the )?failed vendor invoice import for edit\b'
+    required_fields: []
+    steps:
+      - action: Select Edit.
+        expected: The Vendor invoices that failed to import details page should open in edit mode.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-invoice-automation
+        title: Invoice automation for scanned documents
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says an attachment on a failed invoice does not display and must be reattached, and it does not give the reattach clicks.
+      - Learn gives numbered steps to create invoices and export Vendor invoice header, Vendor invoice line, and Vendor invoice document attachment through Data management, and those steps do not name the create, export, or download controls.
+      - Learn says the attachment viewer show or hide control is a button and does not print that button label.
+
+  - id: OOB-AP-INVFAIL-PENDING-153
+    title: Create a pending invoice from a failed import
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Vendor invoices that failed to import details page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?pending invoice from (a |the )?failed import\b'
+      - '(?i)^\s*create (a |the )?pending vendor invoice from (an |the )?import failure\b'
+    required_fields: []
+    steps:
+      - action: Select Create pending invoice.
+        expected: Pending invoice creation should start in the background.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-invoice-automation
+        title: Invoice automation for scanned documents
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Create pending invoice after the problems on the invoice are fixed, and it does not list the fields to fix.
+      - Learn says the pending invoice is created in the background and does not describe a confirmation message.
+
+  - id: OOB-AP-INVATT-DEFAULT-154
+    title: Set the default vendor invoice attachment
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Attachments page for the vendor invoice is open.
+    triggers:
+      - '(?i)^\s*set (the )?default attachment on (a |the )?vendor invoice\b'
+      - '(?i)^\s*mark (a |the )?vendor invoice attachment as (the )?default\b'
+    required_fields: []
+    steps:
+      - action: Select Is default attachment.
+        expected: The document should be marked as the default attachment.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-invoice-automation
+        title: Invoice automation for scanned documents
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Is default attachment option and says only one document can be the default, and it does not print the control type.
+      - Learn says the default attachment then appears in the attachment viewer when the invoice opens, and that the viewer shows no attachment when none is marked default.
+      - Learn says the attachment viewer show or hide button has no printed label on this page.
+
+  - id: OOB-AP-INVFAIL-PIN-155
+    title: Pin the vendor invoice import failures list
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Vendor invoices that failed to import list page is open.
+    triggers:
+      - '(?i)^\s*pin (the )?vendor invoice import failures\b'
+      - '(?i)^\s*add (the )?failed vendor invoice import list to (a |the )?workspace\b'
+    required_fields: []
+    steps:
+      - action: Select Options.
+        expected: The standard list page options should be displayed.
+        fixed: true
+      - action: Select Add to workspace.
+        expected: The pin choice for a list or a tile should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-invoice-automation
+        title: Invoice automation for scanned documents
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to use the Add to workspace option to pin the exceptions list page as a list or a tile, and it does not print the list or tile choice labels.
+
+  - id: OOB-AP-BROKER-CHARGES-156
+    title: Open broker charges from a sales order line
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^\s*view (the )?broker commission charges on (a |the )?sales order\b'
+      - '(?i)^\s*open (the )?broker charges from (a |the )?sales order line\b'
+    required_fields: []
+    steps:
+      - action: Select the order line.
+        expected: The order line should be selected.
+        fixed: true
+      - action: Select Sales order line.
+        expected: The Sales order line menu should be displayed.
+        fixed: true
+      - action: Select Financials.
+        expected: The Financials menu should be displayed.
+        fixed: true
+      - action: Select Manage charges.
+        expected: The charges page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/broker-contract
+        title: Broker contract management
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says broker contracts are registered on the Broker contracts page and does not give the register clicks.
+      - Learn says the contract Status must be Approved to apply to matching sales orders and does not give the status clicks.
+
+  - id: OOB-AP-BROKER-APPROVE-157
+    title: Approve a broker claim
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Broker claims page is open.
+    triggers:
+      - '(?i)^\s*approve (a |the )?broker claim\b'
+      - '(?i)^\s*approve (a |the )?broker fee claim\b'
+    required_fields: []
+    steps:
+      - action: In the Mark column, select the checkbox for the line.
+        expected: The Mark checkbox for the line should be selected.
+        fixed: true
+      - action: On the Action Pane, select Approve.
+        expected: The Broker claims page should show the result of Approve.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/broker-contract
+        title: Broker contract management
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not describe a confirmation dialog after Approve.
+      - Learn describes the expense journal reversal and the broker claim vendor invoice after approval, and those results are not extra clicks in this recipe.
+      - Learn says the Manual posting field on the Broker and royalty tab of Accounts payable parameters controls whether the claim invoice posts automatically, and it does not give those parameter clicks.
+
+  - id: OOB-AP-BROKER-PARTIAL-158
+    title: Partially approve a broker claim
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Broker claims page is open.
+    triggers:
+      - '(?i)^\s*partially approve (a |the )?broker claim\b'
+      - '(?i)^\s*approve (a |the )?partial broker claim\b'
+    required_fields: []
+    steps:
+      - action: Select the claim.
+        expected: The claim should be selected.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Approve.
+        expected: The Broker claims page should show the result of Approve.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/broker-contract
+        title: Broker contract management
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Approving field and says to enter the total quantity minus the returned units, and that quantity is not entered here.
+      - Learn says a difference between Approved and Qualified is recorded in the Difference field, and it does not describe a dialog after Approve.
+
+  - id: OOB-AP-BROKER-CLOSE-159
+    title: Close an unsettled broker claim
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Broker claims page is open.
+    triggers:
+      - '(?i)^\s*close (a |the )?unsettled broker claim\b'
+      - '(?i)^\s*close (a |the )?broker claim difference\b'
+    required_fields: []
+    steps:
+      - action: Select the unsettled claim line.
+        expected: The unsettled claim line should be selected.
+        fixed: true
+      - action: On the Action Pane, click Close.
+        expected: A prompt for the reason code should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/broker-contract
+        title: Broker contract management
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the system prompts for the reason code that explains the difference, and it does not print the reason code field label or a confirm control after the reason.
+      - Learn says the write-off expense account is specified in the Main account field for a reason code on the Differential reasons page, and it does not give those setup clicks.
+
+  - id: OOB-AP-ROYAL-VALIDATE-160
+    title: Validate a royalty agreement
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Royalty contracts page is open.
+    triggers:
+      - '(?i)^\s*validate (a |the )?royalty (agreement|contract)\b'
+      - '(?i)^\s*make (a |the )?royalty agreement valid\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Validation.
+        expected: The Validated option should show Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/royalty-contract
+        title: Royalty contract management
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open Royalty contracts by selecting Accounts payable, Broker and royalties, and Royalty agreements, and this recipe starts with that page already open.
+      - Learn names Cumulate sales by, Approval required, Accrual account, and Expense account on the General tab and does not give a separate click sequence for those fields.
+      - Learn says the Selection tab shows the products that qualify for a royalty fee and does not give the clicks to add those products.
+
+  - id: OOB-AP-ROYAL-TIER-161
+    title: Add a royalty amount tier
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Royalty contracts page is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?royalty amount tier\b'
+      - '(?i)^\s*set up (a |the )?royalty rate tier\b'
+    required_fields: []
+    steps:
+      - action: Select the Royalty amounts tab.
+        expected: The Royalty amounts tab should be displayed.
+        fixed: true
+      - action: Add a line for each tier.
+        expected: A royalty amount line should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/royalty-contract
+        title: Royalty contract management
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the From value and To value fields and does not print the control that adds a line.
+      - Learn says to add a line for each tier and does not print a save label.
+
+  - id: OOB-AP-ROYAL-PRICE-162
+    title: View the royalty fee on a sales order line
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^\s*view (the )?royalty fee on (a |the )?sales order line\b'
+      - '(?i)^\s*open (the )?royalty fasttab for (a |the )?sales order line\b'
+    required_fields: []
+    steps:
+      - action: Select Sales order line.
+        expected: The Sales order line menu should be displayed.
+        fixed: true
+      - action: Select View.
+        expected: The View menu should be displayed.
+        fixed: true
+      - action: Select Price details.
+        expected: The Price details page should be displayed.
+        fixed: true
+      - action: Select the Royalty FastTab.
+        expected: The Royalty FastTab should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/royalty-contract
+        title: Royalty contract management
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Royalty FastTab shows the royalty fee and that Royalty amount under Margin estimation on the Detail FastTab shows the fee per product unit.
+      - Learn says Price details requires Enable price details on the Prices tab of Accounts receivable parameters, and it does not include those clicks in this procedure.
+
+  - id: OOB-AP-ROYAL-CUMULATE-163
+    title: Cumulate royalty claims
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Royalty claims page is open.
+    triggers:
+      - '(?i)^\s*cumulate (the )?royalty claims\b'
+      - '(?i)^\s*recalculate (the )?royalty claims\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Cumulate.
+        expected: The Cumulate action should finish on the Royalty claims page.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/royalty-contract
+        title: Royalty contract management
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select Accounts payable, Broker and royalties, and Royalty claims, and this recipe starts with Royalty claims already open.
+      - Learn says Cumulate posts an accrual journal, and it does not describe a confirmation dialog.
+      - Learn says to select Royalty transactions on the Action Pane to see the accrual journal, and that view is not a separate recipe because this page already has five actions.
+      - Learn says a time-based claim has status To be calculated until the end of the period.
+
+  - id: OOB-AP-ROYAL-PROCESS-164
+    title: Process a royalty claim
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Royalty claims page is open.
+    triggers:
+      - '(?i)^\s*process (a |the )?royalty claim\b'
+      - '(?i)^\s*pass (a |the )?royalty claim to accounts payable\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Process.
+        expected: The claim status should show Completed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/royalty-contract
+        title: Royalty contract management
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Process changes the claim status to Completed and describes the accrual reversal and the vendor invoice, and those postings are not extra clicks.
+      - Learn says to open Royalty transactions to see the vendor invoice number, and it does not give that as part of the Process clicks.
+      - Learn says the royalty fees procurement category is set on the Broker and royalty tab of Accounts payable parameters and does not give those clicks.
+
+  - id: OOB-AP-CREDINV-PO-165
+    title: Reference an original invoice from a purchase order credit note
+    entity: vendor invoice
+    app: Finance and Operations
+    preconditions:
+      - The purchase order is open.
+    triggers:
+      - '(?i)^\s*link (a |the )?vendor credit note to (the |an )?original invoice on (a |the )?purchase order\b'
+      - '(?i)^\s*use credit invoicing on (a |the )?purchase order\b'
+    required_fields: []
+    steps:
+      - action: Select the Invoice tab.
+        expected: The Invoice tab should be displayed.
+        fixed: true
+      - action: In the Introduce group, select Credit invoicing.
+        expected: The credit invoicing entry should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/gbl-original-invoice-numbers-credit-notes-ap
+        title: Reference original invoices in credit notes (vendor invoices)
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to enter the reason for the correction and the reference to the original invoice, and it does not print those field labels.
+      - Learn says the Enable credit invoicing for vendor invoices feature must be enabled in Feature management, and it does not print the enable control.
+      - Learn says to create a new purchase order or use an existing one, and it does not give the purchase order create clicks on this page.
+      - Learn does not print a confirm or save label after the credit invoicing entry.
+
+  - id: OOB-AP-CREDINV-JRN-166
+    title: Reference an original invoice from a vendor journal credit note
+    entity: vendor invoice
+    app: Finance and Operations
+    preconditions:
+      - The vendor invoice journal, invoice register, or general journal is open and its lines are entered.
+    triggers:
+      - '(?i)^\s*use credit invoicing on (a |the )?vendor invoice journal\b'
+      - '(?i)^\s*link (a |the )?vendor credit note to (the |an )?original invoice on (a |the )?journal\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Functions.
+        expected: The Functions menu should be displayed.
+        fixed: true
+      - action: Select Credit invoicing.
+        expected: The credit invoicing entry should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/gbl-original-invoice-numbers-credit-notes-ap
+        title: Reference original invoices in credit notes (vendor invoices)
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to create a new journal and new journal lines and does not name those controls.
+      - Learn says the Credit invoicing command is visible in a general journal voucher when Account type is Vendor, and it does not give the clicks to set Account type.
+      - Learn says to enter the reason for the correction and the reference to the original invoice, and it does not print those field labels or a confirm control.
+
+  - id: OOB-AP-BRIDGE-METHOD-167
+    title: Enable bridging posting on a method of payment
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Methods of payment page is open.
+    triggers:
+      - '(?i)^\s*enable bridging posting on (a |the )?method of payment\b'
+      - '(?i)^\s*set (a |the )?method of payment to use bridging posting\b'
+    required_fields: []
+    steps:
+      - action: Select an existing method of payment.
+        expected: The selected method of payment should be displayed.
+        fixed: true
+      - action: Select the Bridging posting checkbox.
+        expected: The Bridging posting checkbox should be selected.
+        fixed: true
+      - action: In the Bridging account field, select the main account.
+        expected: The Bridging account field should show the selected main account.
+        fixed: true
+      - action: Close the page.
+        expected: The page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/set-up-and-process-bridged-payments
+        title: Set up and process bridged payments
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints the Accounts receivable menu path for Methods of payment and says the Accounts payable steps are similar, and it does not print the Accounts payable menu.
+      - Learn says to create a new method of payment as an alternative and does not print that create control.
+      - Learn does not print the close control label.
+      - OOB-GL-VENDOR-BRIDGE-ACCOUNT-327 sets the Bridging account on a vendor method of payment from a different Learn page and does not select Bridging posting.
+
+  - id: OOB-AP-BRIDGE-SELECT-168
+    title: Select bridged transactions in a general journal
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The General journals page is open.
+    triggers:
+      - '(?i)^\s*select bridged transactions in (a |the )?general journal\b'
+      - '(?i)^\s*clear bridged payments through (a |the )?general journal\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new journal should be displayed.
+        fixed: true
+      - action: In the Name field, select a name.
+        expected: The journal name should be selected.
+        fixed: true
+      - action: Select Lines.
+        expected: The journal lines should be displayed.
+        fixed: true
+      - action: Select Functions.
+        expected: The Functions menu should be displayed.
+        fixed: true
+      - action: Select Select bridged transactions.
+        expected: The bridged transactions should be displayed.
+        fixed: true
+      - action: Mark each payment that clears.
+        expected: Each clearing payment should be marked.
+        fixed: true
+      - action: Select Accept.
+        expected: The marked payments should be accepted on the journal.
+        fixed: true
+      - action: Post the journal.
+        expected: The journal should be posted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/set-up-and-process-bridged-payments
+        title: Set up and process bridged payments
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to General ledger, Journal entries, and General journals, and this recipe starts with General journals already open.
+      - Learn does not print the Post button label and says Post the journal.
+      - Learn says the Improved performance for selecting bridge transactions during the bank clearance process feature, named for Finance version 10.0.49, lets you filter bridge transactions, and it does not print the filter control labels.
+      - The customer payment journal steps on this page match the action already covered by OOB-CBM-BRIDGE-JOURNAL-142, and Learn prints the Accounts receivable customer payment journal path.
+
+  - id: OOB-AP-REM-ENABLE-169
+    title: Enable settle remainder for vendor settlements
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Accounts payable parameters page is open on Settlements.
+    triggers:
+      - '(?i)^\s*enable settle remainder for vendor settlements\b'
+      - '(?i)^\s*set (the )?settle remainder defaults for accounts payable\b'
+    required_fields: []
+    steps:
+      - action: Select the Settlement tab.
+        expected: The Settlement tab should be displayed.
+        fixed: true
+      - action: Click Enable settle remainder.
+        expected: The settle remainder settings should be displayed.
+        fixed: true
+      - action: In Default reason code, select a reason code.
+        expected: Default reason code should show the selected reason code.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Default journal name, select a payment journal.
+        expected: Default journal name should show the selected payment journal.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/settle-remainder
+        title: Settle remainder
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to click Accounts payable, Parameters, and Settlements, and this recipe starts with that parameters page already open.
+      - Learn says reason codes must already be set up in Accounts payable, Setup, and Vendor write-off reason codes, and it does not give those setup clicks.
+      - Learn says Default settle remainder account defaults from the write-off reason code and can be updated as needed, and the entry step is that account.
+      - Learn says a default journal name is required when settle remainder is enabled, and it does not print a save label.
+      - Learn also documents the Accounts receivable parameters path and customer write-off reason codes.
+
+  - id: OOB-AP-REM-JOURNAL-170
+    title: Settle the remainder from a journal
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Settlement page is open from the journal.
+    triggers:
+      - '(?i)^\s*settle (the |a )?remainder from (a |the )?journal\b'
+      - '(?i)^\s*settle (the |a )?remaining vendor amount from (a |the )?journal\b'
+    required_fields: []
+    steps:
+      - action: Select the invoices or transactions to settle.
+        expected: The selected invoices or transactions should be marked.
+        fixed: true
+      - action: Select the Settle remainder button.
+        expected: The dialog box should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Settle remainder.
+        expected: The Journal page should appear with an extra line for the settle remainder amount.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/settle-remainder
+        title: Settle remainder
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the dialog shows the amount, the date, the default reason code, and the default account, and that a new settlement reason changes the settlement account.
+      - Learn names Settle remainder against vendor account for vendor transactions and Settle remainder against customer account for customer transactions.
+      - Learn says that if a vendor or customer is added, an extra journal line moves the settlement amount to that vendor or customer.
+      - Learn does not print a separate mark control beyond selecting the invoices or transactions.
+
+  - id: OOB-AP-REM-EDITJRN-171
+    title: Settle the remainder of open transactions in a payment journal
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Settlement page is open for open vendor transactions.
+    triggers:
+      - '(?i)^\s*settle (the |a )?remainder of open vendor transactions in (a |the )?journal\b'
+      - '(?i)^\s*create (a |the )?payment journal for (a |the )?settle remainder\b'
+    required_fields: []
+    steps:
+      - action: Select the invoices or transactions to settle.
+        expected: The selected invoices or transactions should be marked.
+        fixed: true
+      - action: Select the Settle remainder button.
+        expected: The dialog box should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Yes for Edit in journal.
+        expected: The button should change to Create journal.
+        fixed: true
+      - action: Select Create journal.
+        expected: The journal page should open with a line for the settle remainder amount.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/settle-remainder
+        title: Settle remainder
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select Yes for Edit in journal to create a payment journal that can be edited, and that the button then changes to Create journal.
+      - Learn names Settle remainder against vendor account and Settle remainder against customer account on the dialog.
+      - Learn does not print a save label on the journal that opens.
+
+  - id: OOB-AP-REM-POST-172
+    title: Post the settle remainder without a journal
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Settlement page is open for open vendor transactions.
+    triggers:
+      - '(?i)^\s*post (the |a )?settle remainder without (a |the )?journal\b'
+      - '(?i)^\s*settle (the |a )?remainder of open vendor transactions without (a |the )?journal\b'
+    required_fields: []
+    steps:
+      - action: Select the invoices or transactions to settle.
+        expected: The selected invoices or transactions should be marked.
+        fixed: true
+      - action: Select the Settle remainder button.
+        expected: The dialog box should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Settle remainder.
+        expected: The settlement should post without a journal.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/settle-remainder
+        title: Settle remainder
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to choose whether to create a payment journal or just post without a journal, and it does not print the control that leaves Edit in journal unset.
+      - Learn says the button stays Settle remainder when a journal is not created.
+      - Learn names the dialog fields for amount, date, reason code, settlement account, and Settle remainder against vendor account.
+
+  - id: OOB-AP-CROSSRATE-173
+    title: Specify the cross rate on a vendor settlement
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The All vendors list page is open.
+    triggers:
+      - '(?i)^\s*specify (the |a )?cross rate\b'
+      - '(?i)^\s*enter (a |the )?cross rate when settling (a |the )?vendor payment\b'
+    required_fields: []
+    steps:
+      - action: Select the vendor whose open transactions you are settling.
+        expected: The vendor should be selected.
+        fixed: true
+      - action: Select Invoice.
+        expected: The Invoice menu should be displayed.
+        fixed: true
+      - action: Select Settle open transactions.
+        expected: The settle open transactions page should be displayed.
+        fixed: true
+      - action: Select the transaction that is the primary payment.
+        expected: The primary payment transaction should be selected.
+        fixed: true
+      - action: Select Mark payment.
+        expected: The Mark check box should be selected and an information icon should be shown in the Primary payment column.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/specify-cross-rate
+        title: Specify the cross rate
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Cross rate field as the exchange rate between the invoice currency and the payment currency as of the settlement date.
+      - Learn also documents the All customers path Collect then Settle open transactions, and the Procurement and sourcing All vendors list.
+      - Learn does not print a save label after the Cross rate is entered.
+
+  - id: OOB-AP-PAYFEE-VENDOR-174
+    title: Define a vendor payment fee charged to the vendor
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The Payment fee page is open.
+    triggers:
+      - '(?i)^\s*define (a |the )?vendor payment fee charged to the vendor\b'
+      - '(?i)^\s*create (a |the )?vendor payment fee for the vendor\b'
+    required_fields: []
+    steps:
+      - action: Click New.
+        expected: A new payment fee should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Charge field, select Vendor.
+        expected: The Charge field should show Vendor.
+        fixed: true
+      - action: Select the journal for this fee.
+        expected: The journal for the fee should be selected.
+        fixed: true
+      - action: Click Save.
+        expected: The payment fee should be saved.
+        fixed: true
+      - action: Click Payment fee setup.
+        expected: The Payment fee setup page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/tasks/define-vendor-payment-fees
+        title: Define vendor payment fees
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Fee ID, Name, and Fee description for the first entry step, and it says the Fee ID should describe when the fee is used.
+      - Learn says Vendor is used when the fee is assessed to the vendor, and that the main account is available only when Charge is Ledger.
+      - Learn says to select the Vendor disbursement journal for a vendor payment fee and does not print the journal field label.
+      - Learn says this task uses the USMF demo company, and those demo values are not entered here.
+
+  - id: OOB-AP-PAYFEE-LEDGER-175
+    title: Define a vendor payment fee charged to the ledger
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The Payment fee page is open.
+    triggers:
+      - '(?i)^\s*define (a |the )?vendor payment fee charged to the ledger\b'
+      - '(?i)^\s*create (a |the )?vendor payment fee expensed to the ledger\b'
+    required_fields: []
+    steps:
+      - action: Click New.
+        expected: A new payment fee should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Charge field, select Ledger.
+        expected: The Main account field should be available.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the journal for this fee.
+        expected: The journal for the fee should be selected.
+        fixed: true
+      - action: Click Save.
+        expected: The payment fee should be saved.
+        fixed: true
+      - action: Click Payment fee setup.
+        expected: The Payment fee setup page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/tasks/define-vendor-payment-fees
+        title: Define vendor payment fees
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The first entry step is Fee ID, Name, and Fee description.
+      - The second entry step is the main account where the fee is expensed, which Learn says is available only when Charge is Ledger.
+      - Learn says Ledger is used when the fee is expensed to the organization.
+      - Learn says to select the Vendor disbursement journal for a vendor payment fee and does not print the journal field label.
+      - OOB-GL-VENDOR-PAY-FEE-328 sets Charge to Ledger and the main account on an open Payment fee page from a different Learn page, and it does not create the fee.
+      - Learn says this task uses the USMF demo company, and those demo values are not entered here.
+
+  - id: OOB-AP-PAYFEE-SETUP-176
+    title: Set up when a vendor payment fee defaults
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The Payment fee setup page is open.
+    triggers:
+      - '(?i)^\s*set up (a |the )?vendor payment fee setup\b'
+      - '(?i)^\s*define when (a |the )?vendor payment fee defaults\b'
+    required_fields: []
+    steps:
+      - action: Select Table, Group, or All.
+        expected: The bank lookup should match the selected option.
+        fixed: true
+      - action: Select a bank group or a bank account.
+        expected: The bank group or bank account should be selected.
+        fixed: true
+      - action: Select the method of payment.
+        expected: The method of payment should be selected.
+        fixed: true
+      - action: Select the Payment specification.
+        expected: The Payment specification should be selected.
+        fixed: true
+      - action: Select whether the fee is a percentage, amount, or interval.
+        expected: The fee type should be selected.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Fee currency field, select the currency.
+        expected: The Fee currency field should show the selected currency.
+        fixed: true
+      - action: Click Save.
+        expected: The payment fee setup should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/tasks/define-vendor-payment-fees
+        title: Define vendor payment fees
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Table selects a single bank account, Group selects a bank group, and All uses the fee setup for all bank accounts, and it does not say the bank step is skipped when All is selected.
+      - Learn says Payment specification is used with electronic fund transfer methods of payment.
+      - Learn says the entry step is the percentage or the amount, and that an interval uses the Interval tab for tiered fees without listing those fields.
+      - Learn says Fee currency is the currency of the fee and that the payment currency defines when the fee rule is assessed.
+      - Learn does not print the field label for the percentage, amount, or interval choice, and a later note calls it Fee.
+
+  - id: OOB-AP-PAYTERM-NEW-177
+    title: Define vendor terms of payment
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The Terms of payment page is open.
+    triggers:
+      - '(?i)^\s*define (the )?vendor (terms of payment|payment terms)\b'
+      - '(?i)^\s*create (a |the )?vendor terms of payment\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new terms of payment row should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The terms of payment should be saved.
+        fixed: true
+      - action: Close the page.
+        expected: The page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/tasks/define-vendor-payment-terms
+        title: Define vendor payment terms
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Terms of payment field, the Description field, and the Days field for the entry step.
+      - Learn says Terms of payment defines how the due date is calculated and is not used to define the cash discount date.
+      - Learn explains Days with Payment method values Net and Current month and does not give a step to select Payment method.
+      - Learn does not print the close control label.
+      - Learn says this task uses the USMF demo company, and those demo values are not entered here.
+
+  - id: OOB-AP-CASHDISC-NEW-178
+    title: Define a vendor cash discount
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The Cash discounts page is open.
+    triggers:
+      - '(?i)^\s*define (a |the )?vendor cash discount\b'
+      - '(?i)^\s*create (a |the )?cash discount for vendor invoices\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new cash discount should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The cash discount should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/tasks/define-vendor-payment-terms
+        title: Define vendor payment terms
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Cash discount field, the Description field, the Days field, and the Discount field, and it says to enter the main account for customer invoices and the main account for vendor invoices without printing those main account field labels.
+      - Learn says Days calculates the cash discount date from Net or Current month, and it does not give a step to select Net or Current month.
+      - Learn says that if the vendor offers a tiered discount, select the next cash discount after the current one is expired, and it does not print that field label.
+      - Learn numbers Close the page before the Days, Discount, and main account steps, and this recipe enters those fields before Save so the steps can be run in order.
+      - Learn says the vendor main account is used when Discount offset accounts is Use main account for vendor discount, and that Accounts on the invoice lines posts the discount to the invoice line accounts.
+      - Learn says this task uses the USMF demo company, and those demo values are not entered here.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/centralized-payments-accounts-payable
+    reason: The page shows posting examples for centralized vendor payments and does not give a click-by-click sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/configure-settlement
+    reason: The page describes settlement parameters and their effects and does not give a click-by-click task sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-payments-workspace
+    reason: The page describes workspace tiles, grids, and Power BI visuals, and its numbered setup items are menu paths to other pages rather than a click sequence on the workspace.

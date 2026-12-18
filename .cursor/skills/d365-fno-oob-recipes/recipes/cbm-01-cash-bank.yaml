@@ -1,0 +1,1007 @@
+area: cash-and-bank-management
+recipes:
+  - id: OOB-CBM-CASHACCT-NEW-001
+    title: Set up a cash account
+    entity: cash and bank management
+    app: Finance and Operations
+    preconditions:
+      - The Cash accounts page is open.
+    triggers:
+      - '(?i)^\s*set up (a |the )?cash accounts?\b'
+      - '(?i)^\s*create (a |the )?petty cash accounts?\b'
+      - '(?i)^\s*add (a |the )?petty cash accounts?\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered cash account values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/petty-cash
+        title: Petty cash
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Cash, Name, Currency, Number sequence group, More currencies, and Negative cash, and it does not print a save button.
+      - Learn also numbers balance limit, cash posting profiles, number sequences, Cash parameters, and a Cash journal name, and those sequences are not this recipe.
+
+  - id: OOB-CBM-SLIP-NEW-002
+    title: Create a slip journal cash document
+    entity: cash and bank management
+    app: Finance and Operations
+    preconditions:
+      - The Slip journal page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?slip journal cash document\b'
+      - '(?i)^\s*enter (a |the )?cash document in (a |the )?slip journal\b'
+      - '(?i)^\s*record (a |the )?petty cash slip\b'
+    required_fields: []
+    steps:
+      - action: On the Slip journal page, create a journal.
+        expected: A new slip journal should be ready.
+        fixed: true
+      - action: On the Action Pane, select Lines.
+        expected: The journal lines should be displayed.
+        fixed: true
+      - action: Add a line.
+        expected: A new journal line should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered cash document values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Validate.
+        expected: The journal entries should be available to review.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/petty-cash
+        title: Petty cash
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says create a journal and add a line, and it does not print those button labels.
+      - Learn names Date, Account, Description, Debit, Credit, Offset account type, Offset account, Currency, and fields on the Cash order tab.
+      - Learn does not state what appears after Validate.
+
+  - id: OOB-CBM-PETTYLINE-NEW-003
+    title: Enter a petty cash line on a general journal
+    entity: cash and bank management
+    app: Finance and Operations
+    preconditions:
+      - The general journal lines are open.
+    triggers:
+      - '(?i)^\s*enter (a |the )?petty cash line\b'
+      - '(?i)^\s*create (a |the )?petty cash journal line\b'
+      - '(?i)^\s*record (a |the )?petty cash transaction on (a |the )?general journal\b'
+    required_fields: []
+    steps:
+      - action: Add a line.
+        expected: A new journal line should be ready for entry.
+        fixed: true
+      - action: In the Account type field, select Petty cash.
+        expected: Petty cash should be shown as the account type.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered petty cash line values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Invoice tab, enter {fields} using Test Data.
+        expected: The entered posting profiles should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/petty-cash
+        title: Petty cash
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Creating the general journal is OOB-GL-JOURNAL-CREATE-501, validation is OOB-GL-JOURNAL-VALIDATE-501, and posting is OOB-GL-JOURNAL-POST-501.
+      - Learn names Date, Account, Transaction text, Debit, Credit, Offset account type, Offset account, and Currency on the line.
+      - Learn says to specify posting profiles on the Invoice tab and does not name those fields.
+      - Learn says to select the Prepayment checkbox on the Payment tab when the transaction is a prepayment, and to set Representative fields, and it does not name the representative fields.
+
+  - id: OOB-CBM-CASHDOC-APPROVE-004
+    title: Approve a slip journal cash document
+    entity: cash and bank management
+    app: Finance and Operations
+    preconditions:
+      - The slip journal lines are open.
+    triggers:
+      - '(?i)^\s*approve (a |the )?slip journal cash document\b'
+      - '(?i)^\s*approve (a |the )?petty cash document\b'
+      - '(?i)^\s*approve (a |the )?cash reimbursement or disbursement\b'
+    required_fields: []
+    steps:
+      - action: Select the slip journal line.
+        expected: The slip journal line should be selected.
+        fixed: true
+      - action: Select Documents approval > Approve.
+        expected: The Approved status should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/petty-cash
+        title: Petty cash
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn also names Documents approval commands Confirm, Reject, and Reset status, and it does not include them in this approve path.
+      - Learn says the Approved status means cash funds are received or expended and the cash balance changes.
+
+  - id: OOB-CBM-CASHJOURNAL-POST-005
+    title: Post an approved cash journal
+    entity: cash and bank management
+    app: Finance and Operations
+    preconditions:
+      - An approved cash journal is open.
+    triggers:
+      - '(?i)^\s*post (an |the )?approved cash journal\b'
+      - '(?i)^\s*post (a |the )?slip journal\b'
+      - '(?i)^\s*post (a |the )?petty cash journal\b'
+    required_fields: []
+    steps:
+      - action: Select Post > Post.
+        expected: The Post command should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/petty-cash
+        title: Petty cash
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says only approved cash transactions can be posted, and it does not describe a dialog after Post > Post.
+      - Learn says journals with Rejected documents can be posted and will not generate vouchers for those transactions.
+
+  - id: OOB-CBM-LIQUIDITY-SET-006
+    title: Select liquidity accounts for cash flow forecasting
+    entity: cash and bank management
+    app: Finance and Operations
+    preconditions:
+      - The Cash flow forecast setup page is open on the General ledger tab.
+    triggers:
+      - '(?i)^\s*select liquidity accounts for cash flow forecasting\b'
+      - '(?i)^\s*set up (the )?cash flow forecast liquidity accounts\b'
+      - '(?i)^\s*choose main accounts for cash flow forecasting\b'
+    required_fields: []
+    steps:
+      - action: Select the main accounts to include for forecasting.
+        expected: The selected main accounts should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/cash-flow-forecasting
+        title: Cash flow forecasting
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print a save button after the main accounts are selected.
+      - Learn describes dependent account lines, Percent, Terms of payment, and Posting type, and it does not give a separate click path for those lines.
+      - Learn says Finance Insights is deprecated and will be removed on June 8, 2027, in the external source section.
+
+  - id: OOB-CBM-CASHFLOW-CALC-007
+    title: Calculate cash flow forecasts
+    entity: cash and bank management
+    app: Finance and Operations
+    preconditions:
+      - The Calculate cash flow forecasts page is open.
+    triggers:
+      - '(?i)^\s*calculate (the |a )?cash flow forecasts?\b'
+      - '(?i)^\s*run (the |a )?cash flow forecast calculation\b'
+      - '(?i)^\s*recalculate (the |a )?cash flow forecasts?\b'
+    required_fields: []
+    steps:
+      - action: In the Cash flow forecast calculation method field, select Total or New.
+        expected: The selected calculation method should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/cash-flow-forecasting
+        title: Cash flow forecasting
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Total clears and recalculates all forecast transactions, and New updates existing information for new transactions only.
+      - Learn does not print the button that starts the calculation.
+      - Learn says batch processing can be used and does not print those batch controls on this page.
+
+  - id: OOB-CBM-CASHFLOW-AUTO-008
+    title: Schedule cash flow forecast automation
+    entity: cash and bank management
+    app: Finance and Operations
+    preconditions:
+      - The Cash flow forecast automation page is open.
+    triggers:
+      - '(?i)^\s*schedule (a |the )?cash flow forecast automation\b'
+      - '(?i)^\s*create (a |the )?cash flow forecast automation schedule\b'
+      - '(?i)^\s*automate (the |a )?cash flow forecast calculation\b'
+    required_fields: []
+    steps:
+      - action: Select Create new process automation.
+        expected: The schedule type selection should be displayed.
+        fixed: true
+      - action: In the Schedule type drop-down menu, select Cash flow forecast automation.
+        expected: Cash flow forecast automation should be shown as the schedule type.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/cash-flow-forecasting
+        title: Cash flow forecasting
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to enable the Cash flow forecast automation feature in Feature management before opening this page, and it does not print a save button or the schedule fields.
+      - Learn says a schedule is required for each company, and existing cash flow forecast batch jobs must be cleared before the feature can be enabled.
+
+  - id: OOB-CBM-CASHFLOW-REFRESH-009
+    title: Refresh the cash flow liquidity measurement
+    entity: cash and bank management
+    app: Finance and Operations
+    preconditions:
+      - The Entity store page is open.
+    triggers:
+      - '(?i)^\s*refresh (the )?cash flow liquidity measurement\b'
+      - '(?i)^\s*refresh (the )?ledger liquidity measurement for cash flow\b'
+      - '(?i)^\s*update (the )?cash flow entity store measurement\b'
+    required_fields: []
+    steps:
+      - action: Select the LedgerCovLiquidityMeasurementV2 aggregate measurement.
+        expected: The aggregate measurement should be selected.
+        fixed: true
+      - action: Select Refresh.
+        expected: The Refresh command should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/cash-flow-forecasting
+        title: Cash flow forecasting
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not state what appears after Refresh.
+
+  - id: OOB-CBM-CASHFLOW-VIEWSALES-010
+    title: View cash flow forecasts for a sales order
+    entity: cash and bank management
+    app: Finance and Operations
+    preconditions:
+      - The All sales orders page is open and a sales order is selected.
+    triggers:
+      - '(?i)^\s*view (the )?cash flow forecasts? for (a |the )?sales order\b'
+      - '(?i)^\s*open (the )?cash flow forecasts? on (a |the )?sales order\b'
+      - '(?i)^\s*show (the )?sales order cash flow forecast\b'
+    required_fields: []
+    steps:
+      - action: On the Invoice tab, select Cash flow forecasts.
+        expected: The forecasted cash impact of the selected sales order should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/cash-flow-forecasting
+        title: Cash flow forecasting
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also says to select Cash flow forecasts on the purchase order Invoice tab, on Trial balance, on Supply forecast, and on Demand forecast.
+      - Learn says that on All projects, on the Plan tab, in the Forecast group, select Cash flow forecast, and that control is not this recipe.
+
+  - id: OOB-CBM-BANKWF-ACTIVATE-011
+    title: Activate bank account approval workflow
+    entity: bank account
+    app: Finance and Operations
+    preconditions:
+      - The Cash and bank master data change setup page is open.
+    triggers:
+      - '(?i)^\s*activate (a |the )?bank account approval workflow\b'
+      - '(?i)^\s*enable (a |the )?bank account change approval\b'
+      - '(?i)^\s*set up (a |the )?bank account lifecycle approval\b'
+    required_fields: []
+    steps:
+      - action: Select Change approval on modification.
+        expected: Change approval on modification should be selected.
+        fixed: true
+      - action: Select Change approval on creation.
+        expected: Change approval on creation should be selected.
+        fixed: true
+      - action: Select the Change history parameter.
+        expected: Change history should be selected.
+        fixed: true
+      - action: In the Data entity behavior field, select the approval workflow.
+        expected: The selected approval workflow should be shown.
+        fixed: true
+      - action: Select Save.
+        expected: The Save selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/bank-acct-workflow
+        title: Bank account lifecycle management
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says some or all of this functionality is available as a preview release and is subject to change.
+      - Learn does not list the Data entity behavior workflow options.
+      - Learn says the Bank account lifecycle management feature and an active Workflow for proposed bank account change workflow are prerequisites, and it does not give those clicks on this page.
+
+  - id: OOB-CBM-BANKWF-PROTECT-012
+    title: Activate protected bank account fields
+    entity: bank account
+    app: Finance and Operations
+    preconditions:
+      - The Protected fields page is open.
+    triggers:
+      - '(?i)^\s*activate protected bank account fields\b'
+      - '(?i)^\s*protect bank account fields for approval\b'
+      - '(?i)^\s*choose bank account fields that require change approval\b'
+    required_fields: []
+    steps:
+      - action: Activate the fields that should trigger an approval workflow.
+        expected: The activated fields should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/bank-acct-workflow
+        title: Bank account lifecycle management
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the Protected fields page is available when Change approval on modification is selected, and it does not print the activate control label.
+      - Learn says some or all of this functionality is available as a preview release and is subject to change.
+
+  - id: OOB-CBM-BANKWF-HISTORY-013
+    title: View bank account change history
+    entity: bank account
+    app: Finance and Operations
+    preconditions:
+      - The Bank accounts page is open.
+    triggers:
+      - '(?i)^\s*view (the )?bank account change history\b'
+      - '(?i)^\s*open (the )?bank account change history\b'
+      - '(?i)^\s*review (the )?bank account change history\b'
+    required_fields: []
+    steps:
+      - action: Select Changes.
+        expected: The Changes command should be accepted.
+        fixed: true
+      - action: Select Change history.
+        expected: The bank account change history should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/bank-acct-workflow
+        title: Bank account lifecycle management
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not state what appears after Changes and before Change history.
+      - Learn says some or all of this functionality is available as a preview release and is subject to change.
+
+  - id: OOB-CBM-FXSOURCE-SET-014
+    title: Set the bank revaluation exchange rate type source
+    entity: currency
+    app: Finance and Operations
+    preconditions:
+      - The Cash and bank management parameters page is open on the General tab.
+    triggers:
+      - '(?i)^\s*set (the )?bank revaluation exchange rate type source\b'
+      - '(?i)^\s*choose (the )?exchange rate type source for bank revaluation\b'
+      - '(?i)^\s*select (the )?exchange rate type source for bank revaluation\b'
+    required_fields: []
+    steps:
+      - action: In the Exchange rate type source field, select Ledger, Specific, or Bank.
+        expected: The selected exchange rate type source should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/bank-revaluation
+        title: Bank foreign currency revaluation
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print a save button after Exchange rate type source.
+      - Learn says Ledger uses the ledger setup, Specific uses types defined in the current legal entity, and Bank uses types defined on the bank account.
+      - Learn says a legal entity with a Russian, Polish, or Hungarian country or region code cannot use the foreign currency revaluation used by other countries or regions.
+      - Learn names the Exchange rate type enhancement for bank foreign currency revaluation feature before these steps.
+
+  - id: OOB-CBM-BANKREVAL-RUN-015
+    title: Run bank foreign currency revaluation
+    entity: currency
+    app: Finance and Operations
+    preconditions:
+      - The Foreign currency revaluation page is open.
+    triggers:
+      - '(?i)^\s*run (a |the )?bank foreign currency revaluation\b'
+      - '(?i)^\s*revalue (a |the )?foreign currency bank balances?\b'
+      - '(?i)^\s*process (a |the )?bank foreign currency revaluation\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Foreign currency revaluation.
+        expected: The Bank - foreign currency revaluation dialog box should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered revaluation criteria should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: A history record should be created for the revaluation run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/bank-revaluation
+        title: Bank foreign currency revaluation
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Revaluation date, Exchange rate date, legal entities, the bank account grid, and Preview before posting on the dialog.
+      - Learn says batch processing cannot be used when Preview before posting is Yes, and it does not print the batch controls.
+      - Learn says the Enhancements to bank foreign currency revaluation feature changes the calculation and requires Reset foreign currency revaluation, define dimension level before that logic can be used.
+
+  - id: OOB-CBM-BANKREVAL-REVERSE-016
+    title: Reverse a bank foreign currency revaluation
+    entity: currency
+    app: Finance and Operations
+    preconditions:
+      - The Foreign currency revaluation page is open.
+    triggers:
+      - '(?i)^\s*reverse (a |the )?bank foreign currency revaluation\b'
+      - '(?i)^\s*reverse (a |the )?bank revaluation transaction\b'
+      - '(?i)^\s*undo (a |the )?bank foreign currency revaluation\b'
+    required_fields: []
+    steps:
+      - action: Select Reverse transaction.
+        expected: A new foreign currency revaluation historical record should be created.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/bank-revaluation
+        title: Bank foreign currency revaluation
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says several revaluations must be reversed from the most current revaluation backward, and it does not print a confirm button.
+
+  - id: OOB-CBM-IBAN-EDIT-017
+    title: Edit an IBAN structure
+    entity: cash and bank management
+    app: Finance and Operations
+    preconditions:
+      - The IBAN structures page is open.
+    triggers:
+      - '(?i)^\s*edit (an |the )?iban structure\b'
+      - '(?i)^\s*update (an |the )?iban structure\b'
+      - '(?i)^\s*change (an |the )?iban structure\b'
+    required_fields: []
+    steps:
+      - action: Select Edit.
+        expected: The IBAN structure should be ready to update.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/iban-validation
+        title: Manage International Bank Account Number (IBAN) account validation
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not name the structure fields that can be changed or a save button.
+
+  - id: OOB-CBM-IBAN-RESET-018
+    title: Reset IBAN structures
+    entity: cash and bank management
+    app: Finance and Operations
+    preconditions:
+      - The IBAN structures page is open.
+    triggers:
+      - '(?i)^\s*reset (the )?iban structures?\b'
+      - '(?i)^\s*reload (the )?iban structure definitions\b'
+      - '(?i)^\s*load (the )?latest iban structure definitions\b'
+    required_fields: []
+    steps:
+      - action: Select Reset structures.
+        expected: The latest IBAN structure definitions should be loaded.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/iban-validation
+        title: Manage International Bank Account Number (IBAN) account validation
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn calls Reset structures a menu and says each new release includes the structure definitions.
+
+  - id: OOB-CBM-BANK-IBAN-019
+    title: Enter an IBAN on a bank account
+    entity: cash and bank management
+    app: Finance and Operations
+    preconditions:
+      - A bank account is open.
+    triggers:
+      - '(?i)^\s*enter (an |the )?iban on (a |the )?bank account\b'
+      - '(?i)^\s*add (an |the )?iban to (a |the )?bank account\b'
+      - '(?i)^\s*validate (an |the )?iban on (a |the )?bank account\b'
+    required_fields: []
+    steps:
+      - action: On the Additional information FastTab, enter {fields} using Test Data.
+        expected: The entered IBAN should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/iban-validation
+        title: Manage International Bank Account Number (IBAN) account validation
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to create a bank account and does not print the New button label.
+      - Learn says a length mismatch shows a warning and blocks continuing, and a bank account number or routing number mismatch shows a warning that still allows continuing.
+      - Learn does not print a save button.
+
+  - id: OOB-CBM-NETAGREE-NEW-020
+    title: Create a netting agreement
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The Netting agreement page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?netting agreement\b'
+      - '(?i)^\s*set up (a |the )?customer and vendor netting agreement\b'
+      - '(?i)^\s*add (a |the )?customer and vendor netting agreement\b'
+    required_fields: []
+    steps:
+      - action: On the Netting agreement page, create a record.
+        expected: A new netting agreement should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered name and description should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the journal name.
+        expected: The selected journal name should be shown.
+        fixed: true
+      - action: Select the main account.
+        expected: The selected main account should be shown.
+        fixed: true
+      - action: Select the finance dimension values.
+        expected: The selected finance dimension values should be shown.
+        fixed: true
+      - action: On the Parties FastTab, add a vendor account and a customer account.
+        expected: The vendor and customer pair should be shown.
+        fixed: true
+      - action: Activate the netting agreement.
+        expected: The netting agreement should be activated.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/net-customer-and-vendor-balances
+        title: Net customer and vendor balances
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to create a journal name of type Customer and vendor netting and a bridging main account first, and it does not give those click paths.
+      - Learn does not print the button labels for creating the agreement, adding the pair, or activating it.
+      - Learn names name and description as the values entered on the new record.
+
+  - id: OOB-CBM-NETTING-POST-021
+    title: Manually net customer and vendor balances
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The Customer and vendor balances netting page is open.
+    triggers:
+      - '(?i)^\s*net (the )?customer and vendor balances\b'
+      - '(?i)^\s*manually net (a |the )?customer and vendor\b'
+      - '(?i)^\s*post (a |the )?customer and vendor netting\b'
+    required_fields: []
+    steps:
+      - action: Select a customer and vendor pair.
+        expected: The customer and vendor pair should be selected.
+        fixed: true
+      - action: Select Create netting.
+        expected: The open customer invoices and open vendor invoices should be shown.
+        fixed: true
+      - action: Select the open customer invoices and the open vendor invoices.
+        expected: The selected invoices should be shown.
+        fixed: true
+      - action: Select Post.
+        expected: The netting journal should be posted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/net-customer-and-vendor-balances
+        title: Net customer and vendor balances
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the minimal amount between the customer invoice balance and the vendor invoice balance is the netting amount, and a netting journal with two lines is posted.
+      - Learn does not describe a confirmation dialog after Post.
+
+  - id: OOB-CBM-NETRULE-NEW-022
+    title: Create a netting rule
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The Netting rule page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?netting rule\b'
+      - '(?i)^\s*set up (a |the )?automatic netting rule\b'
+      - '(?i)^\s*add (a |the )?customer and vendor netting rule\b'
+    required_fields: []
+    steps:
+      - action: On the Netting rule page, create a record.
+        expected: A new netting rule should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered name and description should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select By due date - From oldest to newest, By due date - From newest to oldest, By invoice balance - From largest to smallest, or By invoice balance - From smallest to largest.
+        expected: The selected netting sequence should be shown.
+        fixed: true
+      - action: Select All or Selected for the netting agreement scope.
+        expected: The selected netting agreement scope should be shown.
+        fixed: true
+      - action: In the Include credit note and debit note field, select Yes or No.
+        expected: The selected Yes or No value should be shown.
+        fixed: true
+      - action: On the Netting criteria FastTab, enter {fields} using Test Data.
+        expected: The entered netting criteria should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Activate the netting rule.
+        expected: The netting rule should be activated.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/net-customer-and-vendor-balances
+        title: Net customer and vendor balances
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Selected scope requires a netting agreement list, and it does not print that list control.
+      - Learn says criteria can limit vendor accounts, customer accounts, or invoice currency, and it does not print those field labels beyond the FastTab.
+      - Learn does not print the button labels for creating or activating the rule.
+
+  - id: OOB-CBM-NETTING-AUTO-023
+    title: Run automatic netting
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The Customer and vendor balances netting page is open.
+    triggers:
+      - '(?i)^\s*run automatic customer and vendor netting\b'
+      - '(?i)^\s*start automatic customer and vendor netting\b'
+      - '(?i)^\s*execute (the )?automatic netting rule\b'
+    required_fields: []
+    steps:
+      - action: Select Automatic netting.
+        expected: The Automatic netting command should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/net-customer-and-vendor-balances
+        title: Net customer and vendor balances
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn also says Automatic netting can be selected on the Netting menu, and Process automation on that menu schedules periodic netting.
+      - Learn does not state what appears after Automatic netting.
+
+  - id: OOB-CBM-NETTING-REVERSE-024
+    title: Reverse a posted netting
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The Netting history page is open.
+    triggers:
+      - '(?i)^\s*reverse (a |the )?posted customer and vendor netting\b'
+      - '(?i)^\s*reverse (a |the )?netting transaction\b'
+      - '(?i)^\s*undo (a |the )?posted netting journal\b'
+    required_fields: []
+    steps:
+      - action: Select the netting transaction.
+        expected: The netting transaction should be selected.
+        fixed: true
+      - action: Select Reverse netting.
+        expected: The reverse netting command should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/net-customer-and-vendor-balances
+        title: Net customer and vendor balances
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Reverse netting unsettles the selected customer and vendor invoices and reverses the posted netting journal.
+      - Learn also says to select Print netting advice for the selected netting transaction, and that command is not this recipe.
+      - Learn says either the Customer legal entity or the Vendor legal entity must match the current legal entity for an intercompany agreement, and it does not include that setup here.
+
+  - id: OOB-CBM-DELAY-ENABLE-025
+    title: Enable delay settlement from journal posting
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Feature management workspace is open on the All tab.
+    triggers:
+      - '(?i)^\s*enable delay settlement from journal posting\b'
+      - '(?i)^\s*turn on delay settlement from journal posting\b'
+      - '(?i)^\s*enable (the )?delayed settlement feature\b'
+    required_fields: []
+    steps:
+      - action: Find Delay settlement from journal posting.
+        expected: The Delay settlement from journal posting feature should be shown.
+        fixed: true
+      - action: Select Delay settlement from journal posting.
+        expected: The feature details should be shown.
+        fixed: true
+      - action: Select Enable now.
+        expected: The feature should be enabled.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/delayed-settlements
+        title: Delay settlement from journal posting
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the feature applies to Customer payment and Vendor payment journals.
+      - Learn says turning the feature off later still processes settlements already in the queue and stops new settlements from being queued.
+      - Learn names Microsoft Dynamics 365 Finance version 10.0.49 as a prerequisite.
+
+  - id: OOB-CBM-DELAY-JOURNAL-026
+    title: Turn on delayed settlement for a payment journal name
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Journal names page is open.
+    triggers:
+      - '(?i)^\s*turn on delayed settlement for (a |the )?payment journal name\b'
+      - '(?i)^\s*enable delayed settlement on (a |the )?journal name\b'
+      - '(?i)^\s*allow delayed settlement on (a |the )?payment journal name\b'
+    required_fields: []
+    steps:
+      - action: Turn on delayed settlement for the journal.
+        expected: The delayed settlement toggle should be turned on.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/delayed-settlements
+        title: Delay settlement from journal posting
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the toggle appears for customer payment and vendor payment journal types, and it does not print the toggle label.
+
+  - id: OOB-CBM-QUEUE-SETTLE-027
+    title: Settle a queued settlement now
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Settlement in queue page is open and a queued settlement is selected.
+    triggers:
+      - '(?i)^\s*settle (a |the )?queued settlement now\b'
+      - '(?i)^\s*settle (a |the )?delayed settlement now\b'
+      - '(?i)^\s*process (a |the )?settlement in queue now\b'
+    required_fields: []
+    steps:
+      - action: Select Settle now.
+        expected: Immediate settlement of the selected entry should be triggered.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/delayed-settlements
+        title: Delay settlement from journal posting
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Settle now triggers immediate settlement of the selected entry.
+      - Learn also names View marked transactions on this page, and that command is not this recipe.
+
+  - id: OOB-CBM-QUEUE-BATCH-028
+    title: Settle a queued settlement in batch
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Settlement in queue page is open and a queued settlement is selected.
+    triggers:
+      - '(?i)^\s*settle (a |the )?queued settlement in batch\b'
+      - '(?i)^\s*batch (a |the )?queued settlement\b'
+      - '(?i)^\s*run (the )?queued settlement as a batch\b'
+    required_fields: []
+    steps:
+      - action: Select Settle in batch now.
+        expected: The settlement should run as a batch job.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/delayed-settlements
+        title: Delay settlement from journal posting
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Settle in batch now runs the settlement as a batch job, and it does not print the batch criteria labels.
+
+  - id: OOB-CBM-QUEUE-RESET-029
+    title: Reset a failed queued settlement
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Settlement in queue page is open and a failed settlement is selected.
+    triggers:
+      - '(?i)^\s*reset (a |the )?failed queued settlement\b'
+      - '(?i)^\s*reset (a |the )?failed delayed settlement\b'
+      - '(?i)^\s*clear (a |the )?failed settlement mark\b'
+    required_fields: []
+    steps:
+      - action: Select Reset failed settlement.
+        expected: The settlement mark should be removed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/delayed-settlements
+        title: Delay settlement from journal posting
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Reset failed settlement removes the settlement mark and does not reverse the posted payment.
+      - Learn says failed settlements are not retried by the background automation.
+
+  - id: OOB-CBM-CENTPAY-HIER-030
+    title: Set an organization hierarchy purpose to centralized payments
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Organization hierarchies page is open.
+    triggers:
+      - '(?i)^\s*set (an |the )?organization hierarchy purpose to centralized payments\b'
+      - '(?i)^\s*create (an |the )?organization hierarchy for centralized payments\b'
+      - '(?i)^\s*assign (the )?centralized payments hierarchy purpose\b'
+    required_fields: []
+    steps:
+      - action: Create a new organization hierarchy.
+        expected: A new organization hierarchy should be ready.
+        fixed: true
+      - action: In the Purpose field, select Centralized payments.
+        expected: Centralized payments should be shown as the purpose.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/set-up-centralized-payments
+        title: Set up centralized payments
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the button that creates the organization hierarchy or a save button.
+      - Learn says any legal entity in the hierarchy can process payments for any other legal entity in the hierarchy.
+      - Learn says posting profiles and methods of payment can be created or edited in the invoice legal entity, and it does not name those controls.
+
+  - id: OOB-CBM-CENTPAY-DISC-031
+    title: Choose where centralized payment cash discounts post
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - An intercompany relationship is open on the Intercompany accounting page.
+    triggers:
+      - '(?i)^\s*choose where centralized payment cash discounts post\b'
+      - '(?i)^\s*set (the )?centralized payments cash discount legal entity\b'
+      - '(?i)^\s*select (the )?cash discount posting legal entity for centralized payments\b'
+    required_fields: []
+    steps:
+      - action: On the Centralized payments tab, select the legal entity of the payment or the legal entity of the invoice for cash discounts.
+        expected: The selected cash discount posting option should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/set-up-centralized-payments
+        title: Set up centralized payments
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the option labels, only the legal entity of the payment and the legal entity of the invoice.
+      - Learn says this selection works with Cash discount administration on the Accounts payable parameters and Accounts receivable parameters pages.
+      - Learn does not print a save button.
+
+  - id: OOB-CBM-CENTPAY-DESC-032
+    title: Create default descriptions for intercompany settlement
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Default descriptions page is open.
+    triggers:
+      - '(?i)^\s*create default descriptions for intercompany settlement\b'
+      - '(?i)^\s*enter (an |the )?intercompany settlement description\b'
+      - '(?i)^\s*add (a |the )?default description for intercompany settlement\b'
+    required_fields: []
+    steps:
+      - action: Select a language for the intercompany settlement description.
+        expected: The selected language should be shown.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered description text should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/set-up-centralized-payments
+        title: Set up centralized payments
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Intercompany customer settlement and Intercompany vendor settlement as the descriptions to create.
+      - Learn says to select a language and enter text, and it does not name the text field or a save button.
+
+  - id: OOB-CBM-AUTOSET-ON-033
+    title: Turn on automatic settlement priority
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Accounts receivable parameters page is open on the Settlement tab.
+    triggers:
+      - '(?i)^\s*turn on automatic settlement priority\b'
+      - '(?i)^\s*enable automatic settlement and settlement priority\b'
+      - '(?i)^\s*set automatic settlement to use priority\b'
+    required_fields: []
+    steps:
+      - action: Set Automatic settlement to Yes.
+        expected: Automatic settlement should be set to Yes.
+        fixed: true
+      - action: Set Use priority for automatic settlements to Yes.
+        expected: Use priority for automatic settlements should be set to Yes.
+        fixed: true
+      - action: Select Manage priority.
+        expected: The settlement priority rules should be available to define.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/automatic-settlement-prioritization
+        title: Automatic settlement and prioritization
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also names the same options on the Accounts payable parameters page and does not repeat the clicks there.
+      - Learn does not print a save button.
+
+  - id: OOB-CBM-SETTLEPRI-ORDER-034
+    title: Arrange settlement priority attributes
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Settlement priority page is open.
+    triggers:
+      - '(?i)^\s*arrange (the )?settlement priority attributes\b'
+      - '(?i)^\s*define (the )?settlement priority sequence\b'
+      - '(?i)^\s*set (the )?automatic settlement priority order\b'
+    required_fields: []
+    steps:
+      - action: Select the attributes to include in the priority sequence.
+        expected: The selected attributes should be shown.
+        fixed: true
+      - action: Select Up or Down to arrange the attributes.
+        expected: The attribute order should change.
+        fixed: true
+      - action: Select the Active option.
+        expected: The attribute should be included in the settlement priority sequence.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/automatic-settlement-prioritization
+        title: Automatic settlement and prioritization
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Transaction type, Due date, Cash discount date, Transaction date, Transaction amount, and Voucher as attributes.
+      - Learn does not print a save button.
+      - The examples of default and priority settlement on this page describe behavior and do not add clicks.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/bank-management-workspace
+    reason: The page describes workspace tiles, charts, and related pages and does not give a click-by-click control sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/cash-discounts
+    reason: The page explains cash discount codes, defaulting priority, and examples and does not give a click-by-click sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/cash-discount-handling-overpayments
+    reason: The page explains overpayment scenarios and accounting entries and does not give a click-by-click sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/settlement-data-storage
+    reason: The page describes an automatic storage change that the user does not configure or drive.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/letters-of-credit-import-collections
+    reason: The page explains letters of credit and import collections and links to other articles without a click-by-click sequence.

@@ -1,0 +1,534 @@
+area: accounts-payable-payments
+recipes:
+  - id: OOB-AP-PROPOSAL-EDIT-200
+    title: Edit invoices for a selected payment
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The payment journal lines are open in the Payment proposal section.
+    triggers:
+      - '(?i)^\s*edit invoices for (a |the )?selected payment\b'
+      - '(?i)^\s*edit (the )?invoices on (a |the )?payment proposal\b'
+    required_fields: []
+    steps:
+      - action: In the action pane of the payment journal lines, select Edit invoices for selected payment.
+        expected: The invoice details for the selected payment should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/create-vendor-payments-payment-proposal
+        title: Create vendor payments by using a payment proposal
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn also names the button Edit invoices for select payment in the sentence about returning to the Payment proposal page."
+      - "Learn describes the payment proposal parameters, including Select invoices by, From date, To date, Minimum payment date, Amount limit, and Create payments without invoice preview, without naming the control that starts the proposal."
+      - "Learn says the Records to include FastTab can filter invoices or vendors, and the Advanced parameters tab includes centralized payment options."
+      - "Learn names the feature Payment proposal performance improvement by splitting into even batches and Vendor payment proposal automation without listing their clicks."
+      - "Learn says vendor bank account edits during a proposal depend on the Public sector configuration key, and it describes Norway dimension control and Italy Use future due date without a click path for those settings."
+
+  - id: OOB-AP-SUMMARY-VIEW-201
+    title: View summarization details for a bank payment
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - A summarized bank account transaction is open.
+    triggers:
+      - '(?i)^\s*view summarization details\b'
+      - '(?i)^\s*open (the )?payment summarization details\b'
+    required_fields: []
+    steps:
+      - action: Select View summarization details.
+        expected: The payment details of the summarized bank account transaction should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/summary-payment
+        title: Post detailed vendor and customer payments
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to select View summarization details on the Payment summarization details page, and it does not say whether that control opens the page or sits on it."
+      - "Learn says an asterisk appears in the Voucher number field for a summarized payment, and it does not name a control for that mark."
+      - "Learn says you can view the general ledger voucher of each payment, return to the bank account summarized transaction, or view the settlement information, and it does not print those control labels."
+      - "Learn says to enable the feature Ability to post detailed vendor and customer payments, but summarize amounts to bank account, and it names Summarize amounts in bank account and Summarization criteria on Journal names, without a click sequence for those settings."
+      - "Learn says bank transaction summarization is not supported for customer or vendor payment transactions that include payment fees."
+      - "Learn says to find the transactions at Cash and bank management, Bank accounts, Bank accounts, and that navigation stays outside this recipe."
+
+  - id: OOB-AP-CHECK-REVERSE-202
+    title: Reverse a posted vendor check
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The Checks page is open and Use review process for payment reversals is No.
+    triggers:
+      - '(?i)^\s*reverse (a |the )?posted vendor check\b'
+      - '(?i)^\s*reverse (a |the )?vendor payment\b'
+      - '(?i)^\s*reverse (a |the )?posted check\b'
+    required_fields: []
+    steps:
+      - action: Select the check to reverse.
+        expected: The check should be selected.
+        fixed: true
+      - action: Select Payment reversal.
+        expected: The date and reason for the reversal should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The History field group on the Check page should be updated.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/reverse-vendor-payment
+        title: Reverse a vendor payment
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says enter the date and select a reason for the reversal, and it does not print those field labels or a dialog name."
+      - "Learn says the numbered steps stop after the date and reason, and the comparison table says the check reverses immediately when you select OK on the Check page."
+      - "Learn says the check status updates to Cancellation when the reversal posts."
+      - "Learn says when Use review process for payment reversals is Yes, a check reversal journal is created and you must also select a journal name, and it does not print that field label."
+      - "Learn says financial reasons must be set up for both Bank and Vendor types before a reviewed reversal."
+      - "Learn says the numbered list also selects Payment reversal before the Cash and bank management parameters step, and that parameter change is setup."
+      - "Learn says a payment can be deleted only when its status is Created, an unposted check can be voided, and an unposted electronic payment can be rejected by changing Payment status."
+
+  - id: OOB-AP-REVERSAL-POST-203
+    title: Post a check reversal journal
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The Check reversals journal page is open.
+    triggers:
+      - '(?i)^\s*post (a |the )?check reversal journal\b'
+      - '(?i)^\s*approve and post (a |the )?check reversal journal\b'
+    required_fields: []
+    steps:
+      - action: Select the reversal journal to review.
+        expected: The reversal journal should be selected.
+        fixed: true
+      - action: Select Lines.
+        expected: The reversed check should be displayed.
+        fixed: true
+      - action: Select Post.
+        expected: The post should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/reverse-vendor-payment
+        title: Reverse a vendor payment
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says select the reversal journal to review, then select Lines, then select Post or Post and transfer, and it does not describe the page that appears after Post."
+      - "Learn says to reject the reversal, delete the reversal check journal, and it does not print a Delete button label."
+      - "Learn says if the journal is deleted, the original check remains on the Check page and the status is no longer Pending cancellation."
+
+  - id: OOB-AP-REVERSAL-TRANSFER-204
+    title: Post and transfer a check reversal journal
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The Check reversals journal page is open.
+    triggers:
+      - '(?i)^\s*post and transfer (a |the )?check reversal\b'
+      - '(?i)^\s*post and transfer (the )?reversal journal\b'
+    required_fields: []
+    steps:
+      - action: Select the reversal journal to review.
+        expected: The reversal journal should be selected.
+        fixed: true
+      - action: Select Lines.
+        expected: The reversed check should be displayed.
+        fixed: true
+      - action: Select Post and transfer.
+        expected: The post and transfer should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/reverse-vendor-payment
+        title: Reverse a vendor payment
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn names Post and transfer as an approval option beside Post, and it does not describe the page that appears after Post and transfer."
+      - "Learn says select the reversal journal to review and then select Lines before the approval option."
+
+  - id: OOB-AP-CHECK-CREATE-205
+    title: Create more checks for a bank account
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The bank account is open.
+    triggers:
+      - '(?i)^\s*create more checks for (a |the )?bank account\b'
+      - '(?i)^\s*add checks for (a |the )?bank account\b'
+    required_fields: []
+    steps:
+      - action: On the Set up tab, select Check numbers.
+        expected: The check numbers should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/reverse-vendor-payment
+        title: Reverse a vendor payment
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says enter the number of checks to create and does not print the field label."
+      - "Learn then says Create the checks and Generate the payment checks again without printing those control labels."
+      - "Learn says the quantity should be greater than or equal to the number of checks that you must print."
+      - "Learn also says on the Set up tab select Layout and review the Check number method field on the Check FastTab."
+      - "Learn says to verify available checks on Cash and bank management, Payment reversals, Checks, filter by the bank account, set Status to Created, and enable Include checks without dates."
+      - "Learn opens the bank account from Cash and bank management, Bank accounts, Bank accounts, and that navigation stays outside this recipe."
+
+  - id: OOB-AP-CHECK-ERFORMAT-206
+    title: Select the generic electronic check format
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - Cash and bank management checks for the bank account are open.
+    triggers:
+      - '(?i)^\s*enable (the )?generic electronic export format\b'
+      - '(?i)^\s*set (the )?check format to generic electronic export\b'
+    required_fields: []
+    steps:
+      - action: Select the Generic electronic Export format checkbox.
+        expected: The Generic electronic Export format checkbox should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/electronic-reporting-sample-vendor-checks
+        title: Electronic reporting sample vendor checks
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn then says select the appropriate check format as an export format configuration and does not print that control label."
+      - "Learn says specify the number of slip lines to print on the remittance, and it recommends 17 slip lines for the two sample check formats."
+      - "Learn says import at least one active check configuration into the Electronic reporting configurations before printing checks, and it points to Lifecycle Services without a click path on this page."
+      - "Learn names the sample formats Check in the middle (US) and Check on top stub below (US)."
+
+  - id: OOB-AP-CHECK-PRINTTEST-207
+    title: Print a test vendor check
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - Cash and bank management checks for the bank account are open.
+    triggers:
+      - '(?i)^\s*print (a |the )?test check\b'
+      - '(?i)^\s*print (a )?test vendor check\b'
+    required_fields: []
+    steps:
+      - action: Select the Print test option.
+        expected: The test check should be generated.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/electronic-reporting-sample-vendor-checks
+        title: Electronic reporting sample vendor checks
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn says the sample check formats work best when Margins is set to None in the advanced printer properties for Microsoft Excel."
+      - "Learn says after the test check is generated, enable editing of the Excel output and set all margins to 0, then compare the test copy with the check stock."
+      - "Learn says when payments are generated for the configured bank account in the payment journal, the checks print by using the specified format, and it does not name that generate control."
+
+  - id: OOB-AP-SETTLE-PARTIAL-208
+    title: Settle a partial vendor payment
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The Settle transactions page is open from the vendor payment journal line.
+    triggers:
+      - '(?i)^\s*settle (a |the )?partial vendor payment\b'
+      - '(?i)^\s*mark (a |the )?vendor invoice for (a )?partial settlement\b'
+    required_fields: []
+    steps:
+      - action: Mark the invoice for settlement.
+        expected: The Mark column should show Selected for that invoice.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/settle-partial-vendor-payment-before-discount-or-final-payment-after
+        title: Settle partial payment before discount date and final payment after discount date
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says mark the invoice for settlement and shows the Mark column as Selected, and it does not print a separate Mark button label."
+      - "Learn names Amount to settle and Use cash discount on the settle grid."
+      - "Learn says discount information appears at the bottom, including Cash discount date, Cash discount amount, Use cash discount, Cash discount taken, and Cash discount amount to take."
+      - "Learn says the payment is posted afterward and does not print the Post control on this page."
+      - "Learn also describes changing Use cash discount to Always after the discount date, which is a value on the same grid."
+      - "Learn says settlement parameters are on the Accounts payable parameters page, including that the vendor lets cash discounts be taken on partial payments."
+
+  - id: OOB-AP-SETTLE-POST-209
+    title: Post a vendor settlement
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The Settle transactions page is open and the vendor documents are marked.
+    triggers:
+      - '(?i)^\s*post (a |the )?vendor settlement\b'
+      - '(?i)^\s*post (the )?settlement of (a |the )?vendor credit note\b'
+    required_fields: []
+    steps:
+      - action: Select Post.
+        expected: The completed settlement should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/settle-partial-vendor-payment-discounts-vendor-credit-notes
+        title: Settle a partial vendor payment that has discounts on credit notes
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn says mark both the credit note and the invoice on the Settle transactions page, and it shows the Mark column as Selected."
+      - "Learn says discount information for the credit note appears at the bottom of the Settle open transactions page."
+      - "Learn says to review vendor transactions, select a vendor on the All vendors page and then on the Action Pane select Transactions, and the Vendor tab label is printed on the vendor transactions list page."
+
+  - id: OOB-AP-DISCOUNT-TAB-210
+    title: Open the Cash discount tab
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The Settle transactions page is open.
+    triggers:
+      - '(?i)^\s*open (the )?cash discount tab\b'
+      - '(?i)^\s*view (the )?cash discount tab on settle transactions\b'
+    required_fields: []
+    steps:
+      - action: Click the Cash discount tab.
+        expected: The cash discount dates and amounts should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/settle-partial-vendor-payment-multiple-discount-periods
+        title: Settle a partial vendor payment that has multiple discount periods
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn also says to update Amount to settle on the same settle grid, which is the entry in OOB-AP-SETTLE-PARTIAL-208."
+      - "Learn shows Cash discount date, Cash discount amount, Use cash discount, Cash discount taken, and Cash discount amount to take at the bottom of the Settle open transactions page."
+      - "Learn says the payment is posted afterward and does not print the Post control on this page."
+
+  - id: OOB-AP-DISCOUNT-ALWAYS-211
+    title: Set Use cash discount to Always
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Settle transactions page is open and the invoice is marked.
+    triggers:
+      - '(?i)^\s*set use cash discount to always\b'
+      - '(?i)^\s*change use cash discount to always\b'
+    required_fields: []
+    steps:
+      - action: In the Use cash discount field, select Always.
+        expected: Always should be shown in the Use cash discount field.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/take-cash-discount-outside-cash-discount-timeframe
+        title: Take a cash discount outside the cash discount period
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn shows Cash discount date, Cash discount amount, Use cash discount, Cash discount taken, and Cash discount amount to take at the bottom after this change."
+      - "Learn does not name a separate save control after the Use cash discount field is changed."
+
+  - id: OOB-AP-DISCOUNT-DATE-212
+    title: Calculate a cash discount from a selected date
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Settle transactions page is open and the invoice and payment are marked.
+    triggers:
+      - '(?i)^\s*set (the )?date to use for calculating discounts\b'
+      - '(?i)^\s*take (a |the )?cash discount using (a )?selected date\b'
+    required_fields: []
+    steps:
+      - action: In the Date to use for calculating discounts field, select Selected date.
+        expected: Selected date should be shown in the Date to use for calculating discounts field.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/take-cash-discount-outside-cash-discount-timeframe
+        title: Take a cash discount outside the cash discount period
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says enter a date that falls in the cash discount period and does not print the date field label."
+      - "Learn also shows Amount to settle being updated on the same page, which is the partial settlement entry."
+      - "Learn says this path applies when both the invoice and the payment have been posted."
+
+  - id: OOB-AP-VENDOR-TXN-213
+    title: Open vendor transactions
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The All vendors page is open.
+    triggers:
+      - '(?i)^\s*open (the )?vendor transactions list\b'
+      - '(?i)^\s*view transactions for (a |the )?vendor\b'
+    required_fields: []
+    steps:
+      - action: Select a vendor that has transactions.
+        expected: The vendor should be selected.
+        fixed: true
+      - action: On the Action Pane, on the Vendor tab, select Transactions.
+        expected: The Vendor transactions list page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-transaction-list-page
+        title: Vendor transactions list page
+        retrieved: "2026-12-18"
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/settle-partial-vendor-payment-discounts-vendor-credit-notes
+        title: Settle a partial vendor payment that has discounts on credit notes
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn on the credit note page says select a vendor on the All vendors page and then on the Action Pane select Transactions, and it does not name the Vendor tab."
+      - "Learn says the Show field offers All, Closed, Open, and Open including closed on or after date."
+      - "Learn says select the Hide currency revaluations check box to hide currency translation transactions."
+      - "Learn opens All vendors from Accounts payable, All vendors, and that navigation stays outside this recipe."
+
+  - id: OOB-AP-SETTLE-VIEW-214
+    title: View settlements for a vendor transaction
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The Vendor transactions list page is open.
+    triggers:
+      - '(?i)^\s*view settlements for (a |the )?vendor transaction\b'
+      - '(?i)^\s*open (the )?vendor settlement history\b'
+    required_fields: []
+    steps:
+      - action: Select a transaction to research.
+        expected: The transaction should be selected.
+        fixed: true
+      - action: On the Action Pane, select View settlements.
+        expected: The View settlements dialog box should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-transaction-list-page
+        title: Vendor transactions list page
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says select one or more vouchers and then select View related, View history, View accounting, Export, Settle transactions, or Undo settlements."
+      - "Learn says View related changes its label to View settlements while related payments are shown."
+      - "Learn says View history and View accounting each use Close to leave that view."
+      - "Learn says Settle transactions appears only when the original document is not fully settled and opens the Settle transactions dialog box, and it does not print the controls inside that dialog."
+      - "Learn says Undo settlements appears only when the original document was fully settled."
+      - "Learn says Export exports the selected vouchers to Microsoft Excel."
+
+  - id: OOB-AP-SETTLE-UNDO-215
+    title: Undo settlements for a vendor document
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The View settlements dialog box is open for a fully settled vendor document.
+    triggers:
+      - '(?i)^\s*undo (the )?vendor settlements\b'
+      - '(?i)^\s*undo settlements for (a |the )?vendor document\b'
+    required_fields: []
+    steps:
+      - action: Select Undo settlements.
+        expected: The Undo settlements dialog box should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-transaction-list-page
+        title: Vendor transactions list page
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn says Undo settlements appears only if the original document was fully settled, and the dialog is where you can undo the settlements for that document."
+      - "Learn does not print the controls inside the Undo settlements dialog box."
+
+  - id: OOB-AP-VENDOR-GLOBAL-216
+    title: View global transactions for a vendor
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The All vendors page is open.
+    triggers:
+      - '(?i)^\s*view global vendor transactions\b'
+      - '(?i)^\s*open global transactions for (a |the )?vendor\b'
+    required_fields: []
+    steps:
+      - action: Select a vendor.
+        expected: The vendor should be selected.
+        fixed: true
+      - action: On the Action Pane, on the Vendor tab, in the Transactions group, select Global transactions.
+        expected: The global transactions for the vendor should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-transaction-list-page
+        title: Vendor transactions list page
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says Global transactions shows transactions for vendors that have the same party ID, only for legal entities you can access."
+      - "Learn says the menus on the Vendor transactions list page vary depending on the legal entity of the selected transaction."
+      - "Learn opens All vendors from Accounts payable, All vendors, and that navigation stays outside this recipe."
+
+  - id: OOB-AP-DUE-EDIT-217
+    title: Update vendor due date and cash discount dates
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The Vendor transactions list page is open and Show due date and allow edit is Yes.
+    triggers:
+      - '(?i)^\s*update (the )?vendor due date\b'
+      - '(?i)^\s*change (the )?vendor cash discount dates\b'
+      - '(?i)^\s*edit (the )?vendor due date and cash discount dates\b'
+    required_fields: []
+    steps:
+      - action: Select the due date for the transaction.
+        expected: The Update due date and cash discount dates dialog box should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Close.
+        expected: The dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-transaction-list-page
+        title: Vendor transactions list page
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says the dialog shows the base date for due date and discount calculations, due date, payment terms, cash discount terms, and cash discount dates, and it does not print those as separate control labels."
+      - "Learn says select Close to save the changes."
+      - "Learn says the due date is added when Show due date and allow edit is Yes on the Settlements tab of Accounts payable parameters, and that setup is outside this recipe."
+      - "Learn says the setup dialog is Update payment information, with Update all existing transactions or Continue without update."
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/settle-partial-vendor-payment-or-final-payment-before-discount
+    reason: The clicks are mark the invoice, change Amount to settle, and open the Cash discount tab, which OOB-AP-SETTLE-PARTIAL-208 and OOB-AP-DISCOUNT-TAB-210 already cover.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/single-voucher-multiple-customer-vendor-records
+    reason: This page explains the accounting impact of one voucher with multiple customer or vendor records and does not give a click path.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/take-discount-more-calculated-discount-vendor-payment
+    reason: The page marks the invoice and changes Cash discount amount on Settle transactions, which OOB-AP-SETTLE-PARTIAL-208 already covers.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-payments-partial-amount
+    reason: This page explains partial payments, cash discounts, credit notes, and overpayments without a click path.

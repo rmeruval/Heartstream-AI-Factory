@@ -1,0 +1,1184 @@
+area: accounts-receivable
+recipes:
+  - id: OOB-AR-PAYDAY-NEW-001
+    title: Create a payment day
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Payment days page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?payment day\b'
+      - '(?i)^\s*set up (a |the )?payment day\b'
+      - '(?i)^\s*add (a |the )?payment day\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new payment day should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/establish-customer-payment-terms
+        title: Establish customer payment terms
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names the Payment day, Description, and Week/Month fields for this form.
+      - Learn says to enter a number in the Day of month field and shows 10 as an example, so that example is not entered here.
+      - Learn does not describe the screen that Select New opens.
+      - Learn says Accounts receivable and Accounts payable share the Terms of payment setup.
+
+  - id: OOB-AR-PAYTERM-NEW-001
+    title: Create terms of payment
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Terms of payment page is open.
+    triggers:
+      - '(?i)^\s*create (the |a )?terms of payment\b'
+      - '(?i)^\s*set up (the |a )?terms of payment\b'
+      - '(?i)^\s*establish customer payment terms\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new terms of payment record should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select a Payment method.
+        expected: The selected Payment method should be shown.
+        fixed: true
+      - action: Select a Payment day.
+        expected: The selected Payment day should be shown.
+        fixed: true
+      - action: Select Save.
+        expected: The Save selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/establish-customer-payment-terms
+        title: Establish customer payment terms
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names the Terms of payment field and the Description field for the entry step.
+      - Learn says Months, Days, Payment schedule, or Payment day can be used with the Payment method and does not make those entries a numbered step.
+      - Learn says that if the Terms of payment is Cash, set the Cash payment field on the Terms of payment page to No.
+      - Learn says a Payment calendar can adjust a calculated due date that lands on a non-workday and does not give those clicks.
+      - Learn names Net and COD as Payment method examples and does not require either value in the step.
+      - Learn does not describe the screen that Select New opens.
+
+  - id: OOB-AR-CASHDISC-NEW-001
+    title: Create a cash discount
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Cash discounts page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?cash discount\b'
+      - '(?i)^\s*set up (a |the )?cash discount\b'
+      - '(?i)^\s*set up cash discounts\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new cash discount should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Discount offset accounts field, select an option.
+        expected: The selected Discount offset accounts option should be shown.
+        fixed: true
+      - action: Select Save.
+        expected: The Save selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/establish-customer-payment-terms
+        title: Establish customer payment terms
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names the Cash discount, Description, Discount percentage, Main account for customer discounts, and Main account for vendor discounts fields for the entry step.
+      - Learn names the Discount offset accounts options Accounts on the invoice lines and Use main account for vendor invoices.
+      - Learn says that if a tiered cash discount is available, select the Next discount code that is relevant after this new cash discount.
+      - Learn does not describe the screen that Select New opens.
+
+  - id: OOB-AR-PAYMETHOD-NEW-001
+    title: Create a customer method of payment
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Methods of payment page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?customer method of payment\b'
+      - '(?i)^\s*set up (a |the )?customer method of payment\b'
+      - '(?i)^\s*establish (a |the )?customer method of payment\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new method of payment should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the payment status required for payments to be posted.
+        expected: The selected payment status should be shown.
+        fixed: true
+      - action: Select how customer payments should be created for invoices.
+        expected: The selected payment creation option should be shown.
+        fixed: true
+      - action: Select the type of payment.
+        expected: The selected payment type should be shown.
+        fixed: true
+      - action: Select the account type that payments post to.
+        expected: The selected account type should be shown.
+        fixed: true
+      - action: Select the bank account into which this payment is recorded.
+        expected: The selected bank account should be shown.
+        fixed: true
+      - action: Select whether this payment temporarily posts to a bridging account.
+        expected: The bridging selection should be shown.
+        fixed: true
+      - action: Select the File format tab.
+        expected: The File format tab should be displayed.
+        fixed: true
+      - action: Select the Payment control tab.
+        expected: The Payment control tab should be displayed.
+        fixed: true
+      - action: Select the Payment attributes tab.
+        expected: The Payment attributes tab should be displayed.
+        fixed: true
+      - action: Select Save.
+        expected: The Save selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/establish-customer-method-payment
+        title: Establish customer method of payment
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Method of payment field, the Description field, and the Bank transaction type field for the entry step.
+      - Learn says to enter the main account used for the bridging posting and does not print that field label.
+      - Learn does not print the field labels for the payment status, how customer payments are created, the type of payment, the account type, the bank account, or the bridging choice.
+      - Learn says to use the File format, Payment control, and Payment attributes tabs and does not print the controls on those tabs.
+      - Learn interleaves the Bank transaction type and bridging main account entries with the selections, and this recipe groups the same-form entries into one step.
+      - Learn says this task uses the USMF demo company.
+      - Learn does not describe the screen that Select New opens.
+
+  - id: OOB-AR-PAYFEE-NEW-001
+    title: Create a customer payment fee
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Payment fee page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?customer payment fee\b'
+      - '(?i)^\s*set up (a |the )?customer payment fee\b'
+      - '(?i)^\s*add (a |the )?customer payment fee\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new payment fee should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Charge field, select Customer or Ledger.
+        expected: The selected Charge value should be shown.
+        fixed: true
+      - action: In the Journal type field, select the journal type.
+        expected: The selected Journal type should be shown.
+        fixed: true
+      - action: Select Save.
+        expected: The Save selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/establish-customer-payment-fees
+        title: Set up customer payment fees
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names the Fee ID, Name, and Fee description fields for the entry step.
+      - Learn says to select Customer when the customer pays the fee and Ledger when the fee is an expense for the organization.
+      - Learn says this task selects Customer for Charge and Customer payment for Journal type, and those demo values are not fixed in the steps.
+      - Learn says this task uses the USMF demo company.
+      - Learn does not describe the screen that Select New opens.
+
+  - id: OOB-AR-PAYFEE-SETUP-001
+    title: Set up customer payment fee criteria
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - A customer payment fee is open.
+    triggers:
+      - '(?i)^\s*set up customer payment fee criteria\b'
+      - '(?i)^\s*define customer payment fee setup\b'
+      - '(?i)^\s*open payment fee setup for (a |the )?customer payment fee\b'
+    required_fields: []
+    steps:
+      - action: Select Payment fee setup.
+        expected: The Payment fee setup page should be displayed.
+        fixed: true
+      - action: In the Groupings field, select Table, Group, or All.
+        expected: The selected Groupings value should be shown.
+        fixed: true
+      - action: In the Bank relation field, select a bank group or a bank account.
+        expected: The selected Bank relation value should be shown.
+        fixed: true
+      - action: Select the link in the selected row.
+        expected: The selected bank relation should be accepted.
+        fixed: true
+      - action: In the Method of payment field, select the method of payment.
+        expected: The Method of payment lookup should be displayed.
+        fixed: true
+      - action: Select the desired record in the list.
+        expected: The selected method of payment should be shown.
+        fixed: true
+      - action: Select whether the fee is a percent, amount, or interval.
+        expected: The selected fee calculation should be shown.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Fee currency field, select the currency of the fee.
+        expected: The selected Fee currency should be shown.
+        fixed: true
+      - action: Select Save.
+        expected: The Save selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/establish-customer-payment-fees
+        title: Set up customer payment fees
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the field label for the percent, amount, or interval choice.
+      - Learn names the Payment currency and Percentage/Amount fields for the entry step.
+      - Learn says Payment currency is relevant as an extra criterion and is not always entered.
+      - Learn says that if the Percentage/Amount field is Interval, use the Interval tab to define the tiers, and it does not print those Interval tab clicks.
+      - Learn says to find and select the desired record in the Method of payment list.
+      - Learn says Groupings of Table shows bank accounts and Group shows bank groups.
+      - Learn says this task uses the USMF demo company and names the USMF OPER bank account and the check method of payment as examples, and those examples are not entered here.
+
+  - id: OOB-AR-SUMMARY-ENABLE-001
+    title: Enable Customer page summary
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Feature management workspace is open on the All tab.
+    triggers:
+      - '(?i)^\s*enable customer page summary\b'
+      - '(?i)^\s*turn on customer page summary\b'
+      - '(?i)^\s*enable the customer page summary feature\b'
+    required_fields: []
+    steps:
+      - action: On the All tab, select Customer page summary.
+        expected: The Customer page summary feature should be selected.
+        fixed: true
+      - action: Select Learn more.
+        expected: The AI terms should be displayed.
+        fixed: true
+      - action: Select Enable.
+        expected: The Enable selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/customerpagesummary
+        title: Customer page summary
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Select Learn more to learn more about the AI terms and does not say how to return before Select Enable.
+      - Learn says Customer page summary requires the latest hotfix for Dynamics 365 Finance version 10.0.39.
+      - Learn says a user must have at least one of the menu items CustTrans, SalesTable, SalesAgreementListPage, PDSRebateAgreements, or TAMRebateDeal to view the summary data.
+      - Learn says administrators can go to Feature management, search for Customer summary - Customer page summary, and turn it off, and it does not print the off control.
+      - Learn says this feature is powered by Microsoft Azure OpenAI Service large language model.
+
+  - id: OOB-AR-SUMMARY-VIEW-001
+    title: View the customer page summary
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The All customers page is open.
+    triggers:
+      - '(?i)^\s*view (the )?customer page summary\b'
+      - '(?i)^\s*show (the )?customer page summary\b'
+      - '(?i)^\s*view (the )?customer summary on all customers\b'
+    required_fields: []
+    steps:
+      - action: Select a customer.
+        expected: The AI-generated content should appear on the Summary FastTab.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/customerpagesummary
+        title: Customer page summary
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select a customer in the All customers workspace and does not print a control label for that row.
+      - Learn says the AI-generated content appears on the Summary FastTab.
+      - Learn says the summary uses customer invoices, customer payments, sales orders, sales agreements, rebates, outstanding invoices, and delayed order lines from the Finance environment.
+
+  - id: OOB-AR-CUSTOMER-COPY-001
+    title: Copy a customer from the Create customer dialog
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The All customers list page is open.
+    triggers:
+      - '(?i)^\s*copy (a |the )?customer\b'
+      - '(?i)^\s*copy (a |the )?customer to (a |the |this |another )?legal entity\b'
+      - '(?i)^\s*copy (a |the )?customer from (a |another )?legal entity\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The Create customer dialog box should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: A search dialog box should show a list of parties.
+        fixed: false
+        fields_from: story
+      - action: Select a party.
+        expected: Additional party information should be displayed.
+        fixed: true
+      - action: Set the Copy customer option to Yes.
+        expected: The Legal entity field should be displayed.
+        fixed: true
+      - action: Select the legal entity.
+        expected: The selected legal entity should be shown.
+        fixed: true
+      - action: Select Select.
+        expected: The new customer should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/copy-customer
+        title: Copy customers by using shared number sequences
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Name field for the entry that opens the party search dialog box.
+      - Learn says the General tab shows the phone number and address, the Roles tab shows roles and legal entities, and the Tax registration ID tab shows tax registration IDs.
+      - Learn says Copy customer is set to No by default.
+      - Learn says the Legal entity field is set by default when the customer exists in only one legal entity.
+      - Learn says a party can be copied only if it has a customer role in a legal entity that is not the current legal entity.
+      - Learn says the customer ID is not assigned until Save on a new customer, and a copy uses Select instead.
+      - Learn says to change the customer number sequence on Accounts receivable parameters, Number sequences tab, and it does not name the number sequence control.
+      - Learn says validation errors must be fixed before the copy can be saved and does not print those error messages.
+
+  - id: OOB-AR-CUSTOMER-TAXCOPY-001
+    title: Copy a customer by tax-exempt number search
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The All customers page is open.
+    triggers:
+      - '(?i)^\s*copy (a |the )?customer by tax-exempt number\b'
+      - '(?i)^\s*copy (a |the )?customer using tax-exempt number search\b'
+      - '(?i)^\s*copy (a |the )?customer from tax-exempt number search\b'
+    required_fields: []
+    steps:
+      - action: Select the Customer tab.
+        expected: The Customer tab commands should be displayed.
+        fixed: true
+      - action: In the Registration group, select Tax exempt number search.
+        expected: The Tax exempt number search dialog box should be displayed.
+        fixed: true
+      - action: Select a customer.
+        expected: The selected customer should be shown.
+        fixed: true
+      - action: Set the Copy customer option to Yes.
+        expected: The Copy customer option should show Yes.
+        fixed: true
+      - action: Select Select.
+        expected: The new customer should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/copy-customer
+        title: Copy customers by using shared number sequences
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Tax exempt number search is in the Registration group on the Customer tab on the Action Pane.
+      - Learn says the dialog box shows tax-exempt numbers, the customer ID, the customer name, and the legal entity.
+      - Learn says to select a customer and does not print a control label for that row.
+      - Learn says Copy customer is set to No by default.
+      - Learn says a customer can be copied only if it is in a legal entity that is not the current legal entity.
+      - Learn says Select creates the new customer.
+
+  - id: OOB-AR-APPROVAL-ENABLE-001
+    title: Enable customer approvals
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Accounts receivable parameters page is open.
+    triggers:
+      - '(?i)^\s*enable customer approvals\b'
+      - '(?i)^\s*turn on customer approvals\b'
+      - '(?i)^\s*enable the enable customer approvals option\b'
+    required_fields: []
+    steps:
+      - action: On the General tab, on the Customer approval FastTab, set the Enable customer approvals option to Yes.
+        expected: The Enable customer approvals option should show Yes.
+        fixed: true
+      - action: In the Data entity behavior field, select the data entity behavior.
+        expected: The selected data entity behavior should be shown.
+        fixed: true
+      - action: Select the Enable check box for every field that must be approved.
+        expected: The Enable check box should be selected for those fields.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/customer-workflow
+        title: Customer workflow
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names the Data entity behavior choices Allow changes without approval, Reject changes, and Create change proposals.
+      - Learn says the customer workflow is available in version 8.0.4.
+      - Learn says the customer workflow feature must be enabled before it can be used.
+
+  - id: OOB-AR-WORKFLOW-NEW-001
+    title: Create a proposed customer change workflow
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Accounts receivable workflows page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?proposed customer change workflow\b'
+      - '(?i)^\s*set up (a |the )?proposed customer change workflow\b'
+      - '(?i)^\s*add (a |the )?proposed customer change workflow\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The workflow choices should be displayed.
+        fixed: true
+      - action: Select Proposed customer change workflow.
+        expected: The Proposed customer change workflow should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/customer-workflow
+        title: Customer workflow
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to set up the workflow so that it matches the approval process and does not print the workflow designer clicks.
+      - Learn names the Workflow approval for proposed customer change workflow approval element.
+      - Learn does not describe the screen that Select New opens.
+
+  - id: OOB-AR-CHANGE-SUBMIT-001
+    title: Submit proposed customer changes
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - A customer is open and at least one proposed change exists.
+    triggers:
+      - '(?i)^\s*submit (the )?proposed customer changes\b'
+      - '(?i)^\s*submit (the )?customer change workflow\b'
+      - '(?i)^\s*send proposed customer changes for approval\b'
+    required_fields: []
+    steps:
+      - action: Select Proposed changes.
+        expected: The Proposed changes page should be displayed.
+        fixed: true
+      - action: Select Workflow.
+        expected: The Workflow commands should be displayed.
+        fixed: true
+      - action: Select Submit.
+        expected: The page should show the status Changes pending approval.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/customer-workflow
+        title: Customer workflow
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Proposed changes and Workflow menus appear after at least one proposed change is added.
+      - Learn says a changed workflow field reverts to its original value and a status message says the changes are not submitted.
+      - Learn says Select OK closes the Proposed changes page.
+
+  - id: OOB-AR-CHANGE-APPROVE-001
+    title: Approve proposed customer changes
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Customer page is open for a proposed change that is pending approval.
+    triggers:
+      - '(?i)^\s*approve (the )?proposed customer changes\b'
+      - '(?i)^\s*approve (the )?customer change workflow\b'
+      - '(?i)^\s*approve (a |the )?proposed customer change\b'
+    required_fields: []
+    steps:
+      - action: Select Proposed changes.
+        expected: The Proposed changes page should be displayed.
+        fixed: true
+      - action: Select Workflow.
+        expected: The Workflow commands should be displayed.
+        fixed: true
+      - action: Select Approve.
+        expected: The Approve selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/customer-workflow
+        title: Customer workflow
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the approver reviews the changes on the Proposed changes page and then selects Workflow then Approve.
+      - Learn says the fields are updated with the proposed values after all approvals are completed and does not describe a message.
+
+  - id: OOB-AR-CHANGE-DISCARD-001
+    title: Discard proposed customer changes
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Proposed changes page is open.
+    triggers:
+      - '(?i)^\s*discard (all )?(the )?proposed customer changes\b'
+      - '(?i)^\s*discard all customer change proposals\b'
+      - '(?i)^\s*discard proposed changes on (a |the )?customer\b'
+    required_fields: []
+    steps:
+      - action: Select Discard all change.
+        expected: The Discard all change selection should be accepted.
+        fixed: true
+      - action: Select OK.
+        expected: The Proposed changes page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/customer-workflow
+        title: Customer workflow
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names the Discard all change button at the bottom of the page.
+      - Learn says a Discard button next to a field discards the proposed value for that field and does not print a further click path.
+      - Learn says Select OK closes the page.
+
+  - id: OOB-AR-MANDATE-PARAM-001
+    title: Set direct debit mandate parameters
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The Accounts receivable parameters page is open.
+    triggers:
+      - '(?i)^\s*set (up )?(the )?direct debit mandate parameters\b'
+      - '(?i)^\s*set accounts receivable parameters for direct debit mandates\b'
+      - '(?i)^\s*update the direct debit mandate id\b'
+    required_fields: []
+    steps:
+      - action: Select the Direct debit tab.
+        expected: The Direct debit tab should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Number sequences tab.
+        expected: The Number sequences tab should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/sepa-direct-debit-mandate
+        title: Set up SEPA direct debit mandate
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to change the default parameters on the Direct debit tab as required and does not print those parameter labels.
+      - Learn names the Direct debit mandate ID field on the Number sequences tab.
+      - Learn says to create a number sequence for direct debit mandates on the Number sequences page and does not give those clicks.
+      - Learn says the legal entity primary address must be in Austria, Belgium, Germany, Spain, France, Italy, or the Netherlands.
+
+  - id: OOB-AR-MANDATE-PAY-001
+    title: Set a method of payment to require a mandate
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - A method of payment is open.
+    triggers:
+      - '(?i)^\s*set (a |the )?method of payment for direct debit mandates\b'
+      - '(?i)^\s*require (a |the )?direct debit mandate on (a |the )?method of payment\b'
+      - '(?i)^\s*set electronic payment to require a mandate\b'
+    required_fields: []
+    steps:
+      - action: In the Payment type field, select Electronic payment.
+        expected: Electronic payment should be shown in the Payment type field.
+        fixed: true
+      - action: In the Period field, select Invoice.
+        expected: Invoice should be shown in the Period field.
+        fixed: true
+      - action: Select the Require mandate option.
+        expected: The Require mandate option should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/sepa-direct-debit-mandate
+        title: Set up SEPA direct debit mandate
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn marks the Period field as optional and says to select Invoice when each customer can have multiple mandates.
+      - Learn says the Require mandate option is available only if Payment type is Electronic payment.
+      - Learn says the legal entity primary address must be in Austria, Belgium, Germany, Spain, France, Italy, or the Netherlands.
+
+  - id: OOB-AR-CARD-CUSTOMER-001
+    title: Add a credit card on the customer
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The Customers page is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?credit card to (a |the )?customer\b'
+      - '(?i)^\s*create (a |the )?customer credit card\b'
+      - '(?i)^\s*set up (a |the )?customer credit card\b'
+    required_fields: []
+    steps:
+      - action: Select Customer.
+        expected: The Customer commands should be displayed.
+        fixed: true
+      - action: Select Set up.
+        expected: The Set up commands should be displayed.
+        fixed: true
+      - action: Select Credit card.
+        expected: The credit card records should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/credit-card-authorizations
+        title: Credit card setup, authorization, and capture
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn writes the path as Customer, Set up, Credit card and does not say Select for each label.
+      - Learn does not print the credit card form field labels.
+      - Learn says credit card types for American Express, Discover, MasterCard, and Discover are set up on the Credit card types page and does not give those clicks.
+      - Learn says to set up and activate a payment service on the Payment services page and does not give those clicks.
+      - Learn says to specify credit card authorization parameters on the Accounts receivable parameters page and to set Payment type to Credit card on the Terms of payment page, and it does not give those clicks on this page.
+
+  - id: OOB-AR-CARD-REGISTER-001
+    title: Register a credit card on a sales order
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The Sales order page is open.
+    triggers:
+      - '(?i)^\s*register (a |the )?credit card on (a |the )?sales order\b'
+      - '(?i)^\s*register (a |the )?credit card from (a |the )?sales order\b'
+      - '(?i)^\s*register (a |the )?sales order credit card\b'
+    required_fields: []
+    steps:
+      - action: Select Manage.
+        expected: The Manage commands should be displayed.
+        fixed: true
+      - action: Select Customer.
+        expected: The Customer commands should be displayed.
+        fixed: true
+      - action: Select Credit card.
+        expected: The Credit card commands should be displayed.
+        fixed: true
+      - action: Select Register.
+        expected: The credit card registration should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/credit-card-authorizations
+        title: Credit card setup, authorization, and capture
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn writes the path as Manage, Customer, Credit card, Register and does not say Select for each label.
+      - Learn does not print the register form field labels.
+      - Learn says the Manage tab is on the Action Pane when it describes Authorize.
+
+  - id: OOB-AR-CARD-AUTHORIZE-001
+    title: Authorize a credit card on a sales order
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The Sales order page is open.
+    triggers:
+      - '(?i)^\s*authorize (a |the )?credit card on (a |the )?sales order\b'
+      - '(?i)^\s*authorize (a |the )?sales order credit card\b'
+      - '(?i)^\s*start credit card authorization on (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: On the Price and discounts FastTab, select a credit card in the credit card lookup.
+        expected: The selected credit card should be shown.
+        fixed: true
+      - action: On the Manage tab, select Credit card.
+        expected: The Credit card commands should be displayed.
+        fixed: true
+      - action: Select Authorize.
+        expected: The Authorize selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/credit-card-authorizations
+        title: Credit card setup, authorization, and capture
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select a credit card in the credit card lookup on the Price and discounts FastTab and does not print a field label for that lookup.
+      - Learn says the payment service sends that the credit card is approved or declined and does not name the message control.
+      - Learn says to void an authorization by changing the method of payment to another method that does not have a type of Credit card, and it does not give that click path.
+      - Learn says the Manage tab is on the Action Pane.
+
+  - id: OOB-AR-CARDMON-SET-001
+    title: Turn on cards payment status monitoring
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Accounts receivable parameters page is open on the Credit card tab.
+    triggers:
+      - '(?i)^\s*turn on cards payment status monitoring\b'
+      - '(?i)^\s*enable cards payment status monitoring\b'
+      - '(?i)^\s*set cards payment status monitoring to yes\b'
+    required_fields: []
+    steps:
+      - action: On the Setup FastTab, set the Cards payment status monitoring option to Yes.
+        expected: Cards payment status monitoring should show Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/credit-card-refactor
+        title: Process incomplete credit card payments
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says some or all of the functionality noted in this article is available as part of a preview release, and the content and the functionality are subject to change.
+      - Learn says to turn on the Improve cards payment processing flow in customer payment feature in the Feature management workspace and does not print the feature control label.
+      - Learn names the Credit card tab and the Setup FastTab for the Cards payment status monitoring option.
+
+  - id: OOB-AR-CARDPAY-OPEN-001
+    title: Open incomplete cards payments
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Open customer invoices page is open.
+    triggers:
+      - '(?i)^\s*open incomplete cards payments\b'
+      - '(?i)^\s*view incomplete cards payments\b'
+      - '(?i)^\s*open the incomplete cards payment page\b'
+    required_fields: []
+    steps:
+      - action: On the Invoice tab, select Incomplete cards payment.
+        expected: The Incomplete cards payment page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/credit-card-refactor
+        title: Process incomplete credit card payments
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Incomplete cards payment button is available only if the selected invoice is related to the card payment, or if no invoice is selected.
+      - Learn says that if no invoice is selected, the Incomplete cards payment page shows all incomplete cards payments.
+      - Learn says some or all of the functionality noted in this article is available as part of a preview release.
+
+  - id: OOB-AR-CARDPAY-RESUME-001
+    title: Resume an incomplete card payment
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Incomplete cards payment page is open.
+    triggers:
+      - '(?i)^\s*resume (an |the )?incomplete card payment\b'
+      - '(?i)^\s*resume (an |the )?incomplete cards payment\b'
+      - '(?i)^\s*continue (an |the )?incomplete card payment\b'
+    required_fields: []
+    steps:
+      - action: Select a line.
+        expected: The line should be selected.
+        fixed: true
+      - action: Select Resume.
+        expected: The Resume selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/credit-card-refactor
+        title: Process incomplete credit card payments
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select a line and does not print a control label for that row.
+      - Learn says the card payment process restarts from the last failed stage and does not describe a dialog.
+      - Learn says some or all of the functionality noted in this article is available as part of a preview release.
+
+  - id: OOB-AR-CARDPAY-END-001
+    title: Terminate an incomplete card payment
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Incomplete cards payment page is open.
+    triggers:
+      - '(?i)^\s*terminate (an |the )?incomplete card payment\b'
+      - '(?i)^\s*terminate (an |the )?incomplete cards payment\b'
+      - '(?i)^\s*end (an |the )?incomplete card payment\b'
+    required_fields: []
+    steps:
+      - action: Select a line.
+        expected: The line should be selected.
+        fixed: true
+      - action: Select Terminate.
+        expected: The Terminate selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/credit-card-refactor
+        title: Process incomplete credit card payments
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select a line and does not print a control label for that row.
+      - Learn says the card payment process ends and does not describe a dialog.
+      - Learn says that after Terminate the user must select View history and then Payment stage, and those clicks are OOB-AR-CARDPAY-HIST-001.
+      - Learn says some or all of the functionality noted in this article is available as part of a preview release.
+
+  - id: OOB-AR-CARDPAY-HIST-001
+    title: View incomplete card payment history
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Incomplete cards payment page is open.
+    triggers:
+      - '(?i)^\s*view incomplete card payment history\b'
+      - '(?i)^\s*view (the )?card payment stage history\b'
+      - '(?i)^\s*show (the )?incomplete card payment execution log\b'
+    required_fields: []
+    steps:
+      - action: Select a line.
+        expected: The line should be selected.
+        fixed: true
+      - action: Select View history.
+        expected: The viewer should list the processed payment stages.
+        fixed: true
+      - action: Select Payment stage.
+        expected: The execution log should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/credit-card-refactor
+        title: Process incomplete credit card payments
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select a line and does not print a control label for that row.
+      - Learn says the viewer lists all the processed payment stages.
+      - Learn says Select Payment stage shows the corresponding execution log.
+      - Learn says some or all of the functionality noted in this article is available as part of a preview release.
+
+  - id: OOB-AR-FTI-NEW-001
+    title: Create a free text invoice
+    entity: free text invoice
+    app: Finance and Operations
+    preconditions:
+      - The All free text invoices page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?free text invoice\b'
+      - '(?i)^\s*add (a |the )?free text invoice\b'
+      - '(?i)^\s*enter (a |the )?free text invoice\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new free text invoice should be displayed.
+        fixed: true
+      - action: In the Customer account field, select a value.
+        expected: The selected customer account should be shown.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Line details FastTab.
+        expected: The Line details FastTab should be displayed.
+        fixed: true
+      - action: Select the Financial dimensions line tab.
+        expected: The Financial dimensions line tab should be displayed.
+        fixed: true
+      - action: Select Sales tax.
+        expected: The sales tax calculated for the invoice should be displayed.
+        fixed: true
+      - action: Select OK.
+        expected: The OK selection should be accepted.
+        fixed: true
+      - action: Select Charges.
+        expected: The charges page should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Close the page.
+        expected: The free text invoice should be displayed.
+        fixed: true
+      - action: Select Totals.
+        expected: A summary of the invoice details and totals should be displayed.
+        fixed: true
+      - action: Select Close.
+        expected: The Close selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/create-free-text-invoice-new
+        title: Create a free text invoice
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Description, Main account, Quantity, and Unit price fields for the invoice entry step.
+      - Learn says Quantity and Unit price are optional.
+      - Learn names the Charges code and Charges value fields for the charges entry step.
+      - Learn says Close the page after the charges and does not print that control label.
+      - Learn says sales tax amounts can be viewed or overridden on the Adjustment tab and does not give those override clicks.
+      - Learn says the selected customer account is the invoice account by default, the accounting status starts with In process until the invoice is posted, and the invoice number is assigned when the invoice is posted.
+      - Learn says a SEPA direct debit mandate is entered automatically when the customer account is selected.
+      - Learn says dimensions are for the selected line only.
+      - Learn says the procedure uses the USMF demo company.
+      - Learn does not describe the screen after Select OK on the sales tax page.
+
+  - id: OOB-AR-FTI-POST-001
+    title: Post a free text invoice
+    entity: free text invoice
+    app: Finance and Operations
+    preconditions:
+      - A free text invoice is open.
+    triggers:
+      - '(?i)^\s*post (a |the )?free text invoice\b'
+      - '(?i)^\s*post (a |the )?customer free text invoice\b'
+      - '(?i)^\s*post and print (a |the )?free text invoice\b'
+    required_fields: []
+    steps:
+      - action: Select Post.
+        expected: The posting choices should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The OK selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/create-free-text-invoice-new
+        title: Create a free text invoice
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Select Post to post the invoice and that the user can still cancel before posting, and it does not print the cancel control label.
+      - Learn names Current and After for invoice printing timing, and it names the Credit limit type field.
+      - Learn says to set the print option to Yes and the post option to Yes, and it does not print those option labels.
+      - Learn says the Stop posting of free text invoices on first error parameter is on the Updates tab of Accounts receivable parameters and does not give those clicks in the posting steps.
+      - Learn names the Free text invoice posting improvement for totals calculation feature and the Free text invoice batch posting process improvement feature and does not give those clicks.
+      - Learn says the procedure uses the USMF demo company.
+      - Learn does not describe the screen after the final Select OK.
+
+  - id: OOB-AR-FTI-COPY-001
+    title: Copy free text invoice lines
+    entity: free text invoice
+    app: Finance and Operations
+    preconditions:
+      - A free text invoice with lines is open.
+    triggers:
+      - '(?i)^\s*copy free text invoice lines\b'
+      - '(?i)^\s*copy selected lines on (a |the )?free text invoice\b'
+      - '(?i)^\s*copy lines on (a |the )?free text invoice\b'
+    required_fields: []
+    steps:
+      - action: Select one or more lines.
+        expected: The lines should be selected.
+        fixed: true
+      - action: Select Copy selected lines.
+        expected: The copy options should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/create-free-text-invoice-new
+        title: Create a free text invoice
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the user can specify the number of copies and can also copy notes and attachments, and it does not print those field labels.
+      - Learn says the user can copy the distributions or let them be re-created when the invoice is posted, and it does not print that control label.
+      - Learn says the copied line information can be edited after the copy.
+      - Learn says the procedure uses the USMF demo company.
+
+  - id: OOB-AR-FTI-TEMPLATE-001
+    title: Create a free text invoice from a template
+    entity: free text invoice
+    app: Finance and Operations
+    preconditions:
+      - The free text invoice page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?free text invoice from (a |the )?template\b'
+      - '(?i)^\s*create (a |the )?free text invoice using (a |the )?template\b'
+      - '(?i)^\s*new free text invoice from (a |the )?template\b'
+    required_fields: []
+    steps:
+      - action: On the Invoice tab, select New from template.
+        expected: The template and customer choices should be displayed.
+        fixed: true
+      - action: Select the template name.
+        expected: The selected template name should be shown.
+        fixed: true
+      - action: Select the customer account.
+        expected: The new free text invoice should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/create-free-text-invoice-new
+        title: Create a free text invoice
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select a template name and the customer account and does not print those field labels as a form.
+      - Learn says default values such as the terms of payment and method of payment can be filled in from the customer or from the template.
+      - Learn does not print a confirm button after the template and customer account are selected.
+      - Learn says the procedure uses the USMF demo company.
+
+  - id: OOB-AR-FTI-RECALL-001
+    title: Recall a free text invoice workflow
+    entity: free text invoice
+    app: Finance and Operations
+    preconditions:
+      - A free text invoice with workflow status Unrecoverable is open.
+    triggers:
+      - '(?i)^\s*recall (a |the )?free text invoice workflow\b'
+      - '(?i)^\s*reset (a |the )?free text invoice workflow to draft\b'
+      - '(?i)^\s*recall (an |the )?unrecoverable free text invoice\b'
+    required_fields: []
+    steps:
+      - action: Select Recall.
+        expected: The workflow status Draft should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/create-free-text-invoice-new
+        title: Create a free text invoice
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says this feature is available if the Resetting the workflow status for free text invoices from Unrecoverable to Draft parameter on the Feature management page is turned on.
+      - Learn says Workflow history can be opened from Free text invoice or from Common then Inquires then Workflow, and that spelling is what Learn prints.
+      - Learn says Recall can also be selected on the All free text invoices page.
+      - Learn says the free text invoice becomes available for editing after the workflow status is reset to Draft.
+
+  - id: OOB-AR-FTI-TAG-001
+    title: Enter financial tags on a free text invoice
+    entity: free text invoice
+    app: Finance and Operations
+    preconditions:
+      - The Financial tags FastTab on a free text invoice is open.
+    triggers:
+      - '(?i)^\s*enter financial tags on (a |the )?free text invoice\b'
+      - '(?i)^\s*fill in financial tags on (a |the )?free text invoice\b'
+      - '(?i)^\s*set financial tags on (a |the )?free text invoice\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/free-text-inv-desc
+        title: Use financial tags to display free text invoice descriptions
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Financial tags FastTab on the header of the free text invoice and does not say to select that FastTab.
+      - Learn says header financial tag values are entered by default on the lines and can be updated on the line.
+      - Learn says a different description on each line should be defined only at the free text invoice line.
+      - Learn does not print the financial tag field labels.
+      - Learn says a split line copies the description defined through financial tags.
+
+  - id: OOB-AR-FTI-DISTRIB-001
+    title: Distribute amounts on a free text invoice
+    entity: free text invoice
+    app: Finance and Operations
+    preconditions:
+      - A free text invoice is open.
+    triggers:
+      - '(?i)^\s*distribute amounts on (a |the )?free text invoice\b'
+      - '(?i)^\s*change (the )?accounting distributions on (a |the )?free text invoice\b'
+      - '(?i)^\s*distribute free text invoice amounts\b'
+    required_fields: []
+    steps:
+      - action: Select Distribute amounts.
+        expected: The accounting distributions for the line and any child lines should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/accounting-distributions-subledger-journal-entries-free-text-invoices
+        title: Accounting distributions and subledger entries for free text invoices
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Distribute amounts views and changes the accounting distributions for an individual line and any child lines, such as taxes or charges.
+      - Learn says child line distributions can also be opened from the Sales tax transactions page or the Charges transactions page.
+      - Learn does not print the controls used to change a distribution.
+      - Learn says header amounts such as charges or currency rounding amounts can be changed and does not print those clicks.
+
+  - id: OOB-AR-FTI-VIEWDIST-001
+    title: View free text invoice distributions
+    entity: free text invoice
+    app: Finance and Operations
+    preconditions:
+      - A free text invoice is open.
+    triggers:
+      - '(?i)^\s*view accounting distributions for (a |the )?free text invoice\b'
+      - '(?i)^\s*view free text invoice distributions\b'
+      - '(?i)^\s*view distributions on (a |the )?free text invoice\b'
+    required_fields: []
+    steps:
+      - action: Select View distributions.
+        expected: The accounting distributions for all lines should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/accounting-distributions-subledger-journal-entries-free-text-invoices
+        title: Accounting distributions and subledger entries for free text invoices
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says View distributions shows the accounting distributions for all lines and cannot change them.
+      - Learn says header and line amounts can be viewed from this view.
+      - Learn lists view the sales tax, view the invoice total, view the cash flow, view accounting distributions, and view the subledger journal as ways to calculate taxes, and it does not print those as button labels except Distribute amounts and View distributions.
+      - Learn says the subledger journal can be viewed before posting and cannot be changed from that preview.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/customer-posting-profiles
+    reason: The page describes customer posting profile fields, account-code priority, and posting examples and does not give a click-by-click procedure.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/set-up-process-recurring-invoices
+    reason: The page describes recurring free text invoice templates, generation, posting, and printing and does not give a click-by-click procedure.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/free-text-invoice-optimization
+    reason: The page describes free text invoice loading performance and the Optimize invoice loading feature and does not give a click-by-click procedure.

@@ -1,0 +1,1194 @@
+area: sales-orders
+recipes:
+  - id: OOB-SO-ATPEXCL-001
+    title: Exclude supply types from ATP calculations
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The Accounts receivable parameters page is open.
+    triggers:
+      - '(?i)^exclude (purchase|production|inbound transfer) supply from atp\b'
+      - '(?i)^set atp supply exclusions\b'
+      - '(?i)^exclude purchase orders from atp calculations\b'
+    required_fields: []
+    steps:
+      - action: Open the Shipments tab.
+        expected: The Shipments tab should be displayed.
+        fixed: true
+      - action: Expand the Delivery control FastTab.
+        expected: The Delivery control FastTab should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/available-to-promise-supply-exclusions
+        title: Exclude purchase, production, or inbound transfer supply from ATP calculations (preview)
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints the ATP field group labels ATP excl. purchase orders, ATP excl. production orders, and ATP excl. inbound transfer orders, and says to set a field to Yes to exclude that supply or No to keep it eligible.
+      - Learn does not print a save or confirm button on this page.
+      - Learn says this is a preview feature, that preview features are not meant for production use, and that the feature named Configurable ATP with Receipt Control must be turned on in feature management.
+      - Learn says the feature is turned off by default and the three supply-exclusion settings are not available while it is off.
+      - Learn says the exclusions apply across the current legal entity, not to individual items or sales order lines.
+      - Learn says Supply Chain Management version 10.0.50 or later is required.
+
+  - id: OOB-SO-DDCTRL-002
+    title: Set the global default delivery date control
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The Accounts receivable parameters page is open.
+    triggers:
+      - '(?i)^set (the )?default delivery date control\b'
+      - '(?i)^set (the )?global default delivery date control\b'
+    required_fields: []
+    steps:
+      - action: Open the Shipments tab.
+        expected: The Shipments tab should be displayed.
+        fixed: true
+      - action: Expand the Delivery control FastTab.
+        expected: The Delivery control FastTab should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/calculate-delivery-dates-using-ctp
+        title: Calculate sales order delivery dates using CTP
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says On the Shipments tab, on the Delivery control FastTab, in the Delivery date control field, and does not print the words Open or Expand.
+      - Learn names the Delivery date control values None, Sales lead time, ATP, ATP + Issue margin, CTP, and Batch CTP.
+      - Learn says CTP with Planning Optimization requires Near real-time CTP, and Batch CTP has no effect with the deprecated master planning engine.
+      - Learn does not print a save button for this procedure.
+      - Learn says the features Improve Planning Optimization performance by merging and queueing plan regeneration jobs and Near real-time CTP must be turned on in Feature management, in that order, and does not list those Feature management clicks.
+
+  - id: OOB-SO-DDOVRD-003
+    title: Override delivery date control for a product
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The Released products page is open.
+    triggers:
+      - '(?i)^override (the )?delivery date control\b'
+      - '(?i)^set (the )?product delivery date control\b'
+    required_fields: []
+    steps:
+      - action: Select the product.
+        expected: The product should be selected.
+        fixed: true
+      - action: Select the Manage inventory tab.
+        expected: The Manage inventory commands should be displayed.
+        fixed: true
+      - action: Select Default order settings.
+        expected: The Default order settings page should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/calculate-delivery-dates-using-ctp
+        title: Calculate sales order delivery dates using CTP
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says select the product, then on the Action Pane, on the Manage inventory tab, in the Order settings group, select Default order settings.
+      - Learn names Override delivery control and Delivery date control on the Sales order FastTab, and the same method values as the global default.
+      - Learn does not print a save button for this procedure.
+      - Learn says Select the product and does not name a product column.
+
+  - id: OOB-SO-BATCHCTP-004
+    title: Schedule a Batch CTP dynamic plan
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The Master planning dialog box is open.
+    triggers:
+      - '(?i)^schedule (a |the )?batch ctp\b'
+      - '(?i)^run (a |the )?dynamic plan for batch ctp\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Recurrence.
+        expected: The recurrence schedule should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Master planning dialog box should be displayed.
+        fixed: true
+      - action: Select OK.
+        expected: The Master planning dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/calculate-delivery-dates-using-ctp
+        title: Calculate sales order delivery dates using CTP
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Master plan field on the Parameters FastTab and the Batch processing option on the Run in the background FastTab.
+      - Learn says Select Recurrence and set up the schedule as required, and does not print the schedule field labels or the name of the recurrence dialog.
+      - Learn says the first OK saves the schedule and the second OK creates the batch job and closes the dialog box.
+      - Learn says Batch CTP confirmed dates stay blank until the dynamic plan runs.
+
+  - id: OOB-SO-CTPHEAD-005
+    title: Change delivery date control on the sales order header
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^change (the )?sales order header to ctp\b'
+      - '(?i)^set (the )?sales order header delivery date control\b'
+    required_fields: []
+    steps:
+      - action: Select Header.
+        expected: The header information on the Sales order details page should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The Available ship and receipt dates dialog box should be displayed.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The sales order header should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/calculate-delivery-dates-using-ctp
+        title: Calculate sales order delivery dates using CTP
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Select Header to open the header information on the Sales order details page.
+      - Learn names the Delivery date control field on the Delivery FastTab and the values CTP and Batch CTP.
+      - Learn says Select OK to apply the changes, and the line procedure says the Available ship and receipt dates dialog box works the same way for the order header.
+      - Learn does not print an expand click for the Delivery FastTab.
+      - Learn also describes viewing Confirmed ship date and Confirmed receipt date on the Delivery FastTab after Header is selected, and that read is not a separate recipe.
+
+  - id: OOB-SO-CTPLINE-006
+    title: Change delivery date control on a sales order line
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The sales order is open on the Sales order details page.
+    triggers:
+      - '(?i)^change (the )?sales order line to ctp\b'
+      - '(?i)^set (the )?sales order line delivery date control\b'
+    required_fields: []
+    steps:
+      - action: On the Sales order line FastTab, select the sales order line.
+        expected: The sales order line should be selected.
+        fixed: true
+      - action: Select the Delivery tab on the Line details FastTab.
+        expected: The Delivery tab should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The Available ship and receipt dates dialog box should be displayed.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The sales order should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/calculate-delivery-dates-using-ctp
+        title: Calculate sales order delivery dates using CTP
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Delivery date control field on the Delivery tab of the Line details FastTab and the values CTP and Batch CTP.
+      - Learn says the Available ship and receipt dates dialog box appears and shows the available ship and receipt dates, and does not print a button on that dialog for the line procedure.
+      - Learn says On the Action Pane, select Save, and does not describe the page after Save.
+      - Learn also says to review Confirmed ship date, Confirmed receipt date, and Batch CTP status on the Delivery tab, and that read is not a separate recipe.
+      - Learn says Calculate confirmed delivery dates can recalculate confirmed dates and does not list the clicks that open that dialog.
+
+  - id: OOB-SO-DLVALT-007
+    title: Open delivery alternatives from Products and supply
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - A sales order line is open, mandatory sales line information is filled in, and Delivery date control is not None.
+    triggers:
+      - '(?i)^open delivery alternatives from products and supply\b'
+      - '(?i)^open (the )?delivery alternatives page from (the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: Select Products and supply.
+        expected: The Products and supply commands should be displayed.
+        fixed: true
+      - action: Select Delivery alternatives.
+        expected: The Delivery alternatives page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/delivery-alternatives
+        title: Delivery alternatives
+        retrieved: '2026-12-18'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints the path Select Products and supply > Delivery alternatives.
+      - Learn says the page opens only when mandatory sales line information is filled in and Delivery date control is not None.
+
+  - id: OOB-SO-DLVALT-008
+    title: Open delivery alternatives from Line details
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - A sales order line is open, mandatory sales line information is filled in, and Delivery date control is not None.
+    triggers:
+      - '(?i)^open delivery alternatives from line details\b'
+    required_fields: []
+    steps:
+      - action: Select Line details.
+        expected: The Line details commands should be displayed.
+        fixed: true
+      - action: Select Delivery.
+        expected: The Delivery commands should be displayed.
+        fixed: true
+      - action: Select Delivery alternatives.
+        expected: The Delivery alternatives page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/delivery-alternatives
+        title: Delivery alternatives
+        retrieved: '2026-12-18'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints the path Select Line details > Delivery > Delivery alternatives.
+
+  - id: OOB-SO-DLVALT-009
+    title: Open delivery alternatives for delayed order lines
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The Sales order processing and inquiry workspace is open, mandatory sales line information is filled in, and Delivery date control is not None.
+    triggers:
+      - '(?i)^open delivery alternatives for delayed order lines\b'
+    required_fields: []
+    steps:
+      - action: Select Orders and favorites.
+        expected: The Orders and favorites commands should be displayed.
+        fixed: true
+      - action: Select Delayed order lines.
+        expected: The Delayed order lines should be displayed.
+        fixed: true
+      - action: Select Delivery alternatives.
+        expected: The Delivery alternatives page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/delivery-alternatives
+        title: Delivery alternatives
+        retrieved: '2026-12-18'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open the Sales order processing and inquiry workspace and then select Orders and favorites > Delayed order lines > Delivery alternatives.
+
+  - id: OOB-SO-DLVALT-010
+    title: Apply a delivery alternative
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The Delivery alternatives page is open.
+    triggers:
+      - '(?i)^apply (a |the )?delivery alternative\b'
+      - '(?i)^update (the )?sales line from delivery alternatives\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The delivery alternatives list should be updated.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The sales line should show the highlighted values in the SELECTED columns.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/delivery-alternatives
+        title: Delivery alternatives
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the options Include other product variants, Include partial quantity, Include later dates, Mode of delivery, and Include procurement, and the Delivery type values Stock and Direct delivery.
+      - Learn says Include other product variants is not available for CTP, and Include procurement is supported for ATP and ATP + Issue margin.
+      - Learn does not print a control for choosing a delivery alternative row before OK.
+      - Learn says a quantity smaller than the sales line creates a delivery schedule, and that the commercial line can be updated, without a button label for that commercial line update.
+      - Learn says Setup can change the fields shown in a CTP explosion and does not list those field clicks.
+
+  - id: OOB-SO-DELSCH-011
+    title: Create a delivery schedule
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - A sales order is open and a sales order line has a quantity entered.
+    triggers:
+      - '(?i)^create (a |the )?delivery schedule\b'
+      - '(?i)^split (a |the )?sales order line into (a )?delivery schedule\b'
+    required_fields: []
+    steps:
+      - action: Select Sales order line.
+        expected: The Sales order line commands should be displayed.
+        fixed: true
+      - action: Select Delivery schedule.
+        expected: The Delivery schedule page should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select New.
+        expected: A new delivery schedule line should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The order lines should show the delivery schedule.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/create-delivery-schedule
+        title: Create delivery schedule
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Quantity field and the Requested ship date field on the delivery schedule lines.
+      - Learn says to move the cursor away from the second delivery line to update the page, and to use the Total and Remaining fields, without a named control for that move.
+      - Learn names the Charges conversion FastTab options Copy gross amounts and Allocate to delivery lines, and says only fixed charges can be divided.
+      - Learn says the original line becomes a commercial line and the new lines are delivery lines.
+      - Learn starts the task guide by creating a new sales order with New, Customer account, OK, Item number, and Quantity, and this recipe starts with that order already open.
+      - Learn does not say a new line appears after Select New, so that expected result is derived.
+
+  - id: OOB-SO-DELSCH-012
+    title: Post a packing slip for a delivery schedule
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The sales order is open and has delivery schedule lines.
+    triggers:
+      - '(?i)^post (a |the )?packing slip for (a |the )?delivery schedule\b'
+      - '(?i)^ship (a |the )?delivery schedule\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the commercial line.
+        expected: The commercial line should be selected.
+        fixed: true
+      - action: Select Pick and pack.
+        expected: The Pick and pack commands should be displayed.
+        fixed: true
+      - action: Select Post packing slip.
+        expected: The post packing slip page should be displayed.
+        fixed: true
+      - action: Expand the Parameters section.
+        expected: The Parameters section should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: A confirmation should be displayed.
+        fixed: true
+      - action: Select Yes.
+        expected: The sales order page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/create-delivery-schedule
+        title: Create delivery schedule
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Quantity field on the order, then the Quantity field on the packing slip where All is selected, and the Print packing slip field set to Yes.
+      - Learn says the packing slip is created for the delivery schedule lines and not the original order line.
+      - Learn does not print the name of the post packing slip page or the confirmation prompt before Select Yes.
+      - Learn ends with Close the page and does not name that close control.
+      - Learn says to enter a quantity bigger than the current one before selecting the commercial line, and the story supplies that quantity.
+
+  - id: OOB-SO-SERIAL-013
+    title: Enable serial numbers for the sales process
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The Tracking dimension groups page is open.
+    triggers:
+      - '(?i)^enable serial numbers for (the )?sales process\b'
+      - '(?i)^activate serial numbers in (the )?sales process\b'
+    required_fields: []
+    steps:
+      - action: Select Active in sales process.
+        expected: The Serial number control option should be set to Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/register-serial-numbers-sales-process
+        title: Working with serialized items
+        retrieved: '2026-12-18'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says selecting Active in sales process sets Serial number control to Yes on the Serial numbers FastTab and clears the other serial number selections except Blank issue allowed.
+      - Learn says Physical inventory for the Serial number dimension is cleared, so on-hand inventory is not tracked per serial number.
+      - Learn does not print the clicks that register serial numbers on a packing slip or invoice.
+
+  - id: OOB-SO-SERIAL-014
+    title: Allow blank serial numbers in the sales process
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The Tracking dimension groups page is open and Active in sales process is selected.
+    triggers:
+      - '(?i)^allow blank serial numbers\b'
+      - '(?i)^allow (a )?blank serial number issue\b'
+    required_fields: []
+    steps:
+      - action: Select Blank issue allowed.
+        expected: The Blank issue allowed option should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/register-serial-numbers-sales-process
+        title: Working with serialized items
+        retrieved: '2026-12-18'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Blank issue allowed overrides serial number control and allows packing and invoicing without registering serial numbers.
+      - Learn says more serial numbers than the shipped quantity cannot be posted.
+
+  - id: OOB-SO-SERIAL-015
+    title: Mark a serial number as not readable
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The Serial numbers page is open.
+    triggers:
+      - '(?i)^mark (a |the )?serial number not readable\b'
+      - '(?i)^select not readable for (a |the )?serial number\b'
+    required_fields: []
+    steps:
+      - action: Select Not readable.
+        expected: A blank line should be created for the item.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/register-serial-numbers-sales-process
+        title: Working with serialized items
+        retrieved: '2026-12-18'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says a blank line is created by selecting Not readable on the Serial numbers page when a serial number cannot be read or scanned.
+      - Learn says an inquiry on the packing slip journal line or invoice journal line can list serial numbers, and does not print those inquiry clicks.
+
+  - id: OOB-SO-DIRDEL-016
+    title: Create a direct delivery and open the related purchase order
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The sales order is open and its lines are entered.
+    triggers:
+      - '(?i)^create (a |the )?direct delivery for (a |the )?sales order\b'
+      - '(?i)^ship (a |the )?sales order as (a )?direct delivery\b'
+    required_fields: []
+    steps:
+      - action: Select Sales order.
+        expected: The Sales order commands should be displayed.
+        fixed: true
+      - action: Select Direct delivery.
+        expected: The Create delivery page should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: A message should state that the purchase order has been created.
+        fixed: true
+      - action: Expand the Line details section.
+        expected: The Line details section should be displayed.
+        fixed: true
+      - action: Select the Delivery tab.
+        expected: The Direct delivery field should be set to Yes.
+        fixed: true
+      - action: Select General.
+        expected: The General commands should be displayed.
+        fixed: true
+      - action: Select Related orders.
+        expected: The related orders should be displayed.
+        fixed: true
+      - action: Select the link in the Purchase order field.
+        expected: The purchase order should be displayed.
+        fixed: true
+      - action: Expand the Line details section.
+        expected: The Line details section should be displayed.
+        fixed: true
+      - action: Select the Address tab.
+        expected: The Address tab should be displayed.
+        fixed: true
+      - action: Select the Delivery tab.
+        expected: The Delivery tab should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/ship-orders-direct-deliveries
+        title: Ship orders as direct deliveries
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Include all field and the Vendor account field on the Create delivery page, and says Include all can be Yes or lines can be selected individually.
+      - Learn says Vendor account may already be filled from the default vendor, and a vendor must be entered when it is not.
+      - Learn says purchase quantity and pricing terms can be modified on Create delivery and does not list those field labels as a complete set.
+      - Learn says the purchase order line delivery address is the customer address and the line type is Direct delivery.
+      - Learn says the sales order packing slip is updated from the purchase order, and this recipe does not add those purchase-order receipt clicks.
+      - Learn starts the task by creating a sales order with New, Customer account, OK, Item number, Site, and Save, and this recipe starts with that order already open.
+      - Learn says the item needs a default vendor on the Purchase FastTab of the released product before the workbench subtask.
+
+  - id: OOB-SO-DIRDEL-017
+    title: Confirm and receive a direct delivery purchase order
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The direct delivery purchase order is open.
+    triggers:
+      - '(?i)^confirm (the )?direct delivery purchase order\b'
+      - '(?i)^post (the )?product receipt for (a |the )?direct delivery\b'
+    required_fields: []
+    steps:
+      - action: Select Purchase.
+        expected: The Purchase commands should be displayed.
+        fixed: true
+      - action: Select Confirmation.
+        expected: The purchase order confirmation should be displayed.
+        fixed: true
+      - action: Select OK.
+        expected: The purchase order should be displayed.
+        fixed: true
+      - action: Select Receive.
+        expected: The Receive commands should be displayed.
+        fixed: true
+      - action: Select Product receipt.
+        expected: The product receipt page should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The purchase order should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/ship-orders-direct-deliveries
+        title: Ship orders as direct deliveries
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says In the Product receipt field, type a value, and does not print a sample value or a format.
+      - Learn does not print the name of the confirmation dialog before Select OK.
+      - Learn says after the purchase order is received, the sales order status is updated to Delivered and the sales order can be invoiced from the sales order.
+      - Learn does not describe the page after the product receipt OK.
+
+  - id: OOB-SO-DIRDEL-018
+    title: Open the sales order related to a direct delivery
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The direct delivery purchase order is open after the product receipt.
+    triggers:
+      - '(?i)^open (the )?sales order related to (the )?direct delivery\b'
+      - '(?i)^open related orders for (a |the )?direct delivery\b'
+    required_fields: []
+    steps:
+      - action: Select General.
+        expected: The General commands should be displayed.
+        fixed: true
+      - action: Select Related orders.
+        expected: The related orders should be displayed.
+        fixed: true
+      - action: Highlight the desired record.
+        expected: The record should be highlighted.
+        fixed: true
+      - action: Select OK.
+        expected: The related sales order should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/ship-orders-direct-deliveries
+        title: Ship orders as direct deliveries
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Select Related orders and highlight the desired record, and does not name a column on that record.
+      - Learn then says Close the page and Select OK, and does not name the close control.
+      - Learn says the sales order can now be invoiced, and does not list the sales-order invoice clicks on this page.
+
+  - id: OOB-SO-DIRDEL-019
+    title: Mark a sales order line for direct delivery
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The sales order line is open.
+    triggers:
+      - '(?i)^mark (a |the )?sales order line for direct delivery\b'
+      - '(?i)^set (the )?sales order line to direct delivery\b'
+    required_fields: []
+    steps:
+      - action: Expand the Line details section.
+        expected: The Line details section should be displayed.
+        fixed: true
+      - action: Select the Delivery tab.
+        expected: The Delivery tab should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Direct delivery status should be set to To be direct delivered.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/ship-orders-direct-deliveries
+        title: Ship orders as direct deliveries
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Select Yes in the Direct delivery field, and that the field is already Yes when the released product is set up for direct delivery.
+      - Learn says Direct delivery status is To be direct delivered until the purchase order is created.
+      - Learn says to enter Direct delivery in the search bar to open the Direct delivery workbench, and does not name the search result control.
+      - Learn says the workbench Confirmation and Delivery tabs can confirm and receive the order, and does not print those workbench button labels.
+      - Learn starts this procedure by creating a sales order, and this recipe starts with the sales order line already open.
+
+  - id: OOB-SO-PACKSLIP-020
+    title: Post a packing slip without warehousing
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The sales order is open and on-hand quantity covers the order quantity.
+    triggers:
+      - '(?i)^post (a |the )?packing slip for (a |the )?sales order\b'
+      - '(?i)^ship (a |the )?sales order without warehousing\b'
+    required_fields: []
+    steps:
+      - action: Select Pick and pack.
+        expected: The Pick and pack commands should be displayed.
+        fixed: true
+      - action: Select Post packing slip.
+        expected: The post packing slip page should be displayed.
+        fixed: true
+      - action: Expand the Parameters section.
+        expected: The Parameters section should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Lines tab.
+        expected: The Lines tab should be displayed.
+        fixed: true
+      - action: Select the order line row.
+        expected: The order line row should be selected.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: A confirmation should be displayed.
+        fixed: true
+      - action: Select Yes.
+        expected: The sales order should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/ship-sales-orders-without-warehousing
+        title: Ship sales orders without warehousing
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Expand or collapse the Parameters section, and this recipe expands it.
+      - Learn names the Quantity field values All, Deliver now, and Picked, the Posting option, and the Print packing slip option.
+      - Learn names the Update field on the Lines tab and says to enter a number lower than the original quantity for a partial shipment.
+      - Learn does not print the name of the post packing slip page or the confirmation prompt before Select Yes.
+      - Learn says posting splits when lines ship from different sites or to different delivery addresses when the shipping policy requires a split.
+      - Learn starts by finding the order on All sales orders, and this recipe starts with the sales order already open.
+      - Learn says to close the page after Select Yes and does not name that close control.
+
+  - id: OOB-SO-PACKSLIP-021
+    title: Open the sales order header view after shipment
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The sales order is open after a packing slip was posted.
+    triggers:
+      - '(?i)^open (the )?header view on (a |the )?sales order\b'
+      - '(?i)^change (the )?sales order to header view\b'
+    required_fields: []
+    steps:
+      - action: Select Options.
+        expected: The Options commands should be displayed.
+        fixed: true
+      - action: Select Change view.
+        expected: The Change view commands should be displayed.
+        fixed: true
+      - action: Select Header view.
+        expected: The Header view should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/ship-sales-orders-without-warehousing
+        title: Ship sales orders without warehousing
+        retrieved: '2026-12-18'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says a full shipment changes order status from Open to Delivered, and a partial shipment leaves the status Open.
+      - Learn says Document status is set to Packing slip when at least one line has been shipped.
+
+  - id: OOB-SO-PACKSLIP-022
+    title: Open line quantity on a sales order
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^open line quantity on (a |the )?sales order\b'
+      - '(?i)^view line quantity for (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: Select General.
+        expected: The General commands should be displayed.
+        fixed: true
+      - action: Select Line quantity.
+        expected: The line quantities should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/ship-sales-orders-without-warehousing
+        title: Ship sales orders without warehousing
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Select Line quantity and then Close the page, and does not name the page that Line quantity opens or the close control.
+
+  - id: OOB-SO-PACKSLIP-023
+    title: Open the packing slip journal
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^open (the )?packing slip journal\b'
+      - '(?i)^view packing slips for (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: Select Pick and pack.
+        expected: The Pick and pack commands should be displayed.
+        fixed: true
+      - action: Select Packing slip.
+        expected: The Packing slip journal page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/ship-sales-orders-without-warehousing
+        title: Ship sales orders without warehousing
+        retrieved: '2026-12-18'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Packing slip journal page contains the packing slip documents generated for the order.
+
+  - id: OOB-SO-CHARGE-024
+    title: Enable automatic charges on sales orders
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The Accounts receivable parameters page is open.
+    triggers:
+      - '(?i)^enable auto charges on (a |the )?sales order\b'
+      - '(?i)^find auto charges for (a |the )?(header|line)\b'
+    required_fields: []
+    steps:
+      - action: Open the Prices tab.
+        expected: The Prices tab should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/automatic-charges-allocation
+        title: Automatic application of charges
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says On the Prices tab, on the Prices FastTab, and does not print the word Open.
+      - Learn names Find auto charges for header and Find auto charges for line, and says header applies to sales quotation and sales order headers and line applies to sales quotation and sales order lines.
+      - Learn does not print a save button for this procedure.
+      - Learn also describes the same two fields on Procurement and sourcing parameters for purchase orders, and this recipe uses the sales order path.
+
+  - id: OOB-SO-CHARGE-025
+    title: Create a sales charges code
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The Charges code page is open.
+    triggers:
+      - '(?i)^create (a |the )?sales charges code\b'
+      - '(?i)^create (a |the )?charges code for (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new charges code should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The charges code should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/automatic-charges-allocation
+        title: Automatic application of charges
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Charges code, Description, Item sales tax group, Prorate, and Maximum amount, and says Prorate is available only for sales orders and Maximum amount only for purchase orders.
+      - Learn names the Posting FastTab Debit and Credit sections with Type, Posting, and Account, and Type values Ledger, Customer, and Item.
+      - Learn says a Ledger type also uses Posting and Account, and names Broker fee and Customer settlement as posting examples.
+      - Learn says invoice matching validation for purchase charges is set on Accounts payable parameters, and that path is not this sales recipe.
+
+  - id: OOB-SO-CHARGE-026
+    title: Create a customer charge group
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The Customer charge groups page is open.
+    triggers:
+      - '(?i)^create (a |the )?customer charge group\b'
+      - '(?i)^create (a |the )?customer charges group\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new row should be added to the grid.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The customer charge group should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/automatic-charges-allocation
+        title: Automatic application of charges
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Charges group and Description fields.
+      - Learn then says to open the customer and set Charges group on the Sales order defaults FastTab in the Sales order section, and that assignment is on the customer page rather than this page.
+      - Learn also describes Vendor charges group for purchase orders, and this recipe uses Customer charge groups.
+
+  - id: OOB-SO-CHARGE-027
+    title: Define sales auto charges
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The Auto charges page is open.
+    triggers:
+      - '(?i)^define sales auto charges\b'
+      - '(?i)^create (a |an )?auto charge for (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The selected level should be displayed.
+        fixed: false
+        fields_from: story
+      - action: Select New.
+        expected: A new auto charge should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/automatic-charges-allocation
+        title: Automatic application of charges
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Level field with Header and Line, and says an existing auto charge can be selected to edit it or New can define a new one.
+      - Learn names Account code, Customer relation, Item code, Item relation, Mode of delivery code, and Mode of delivery relation, with Account code and Item code values Table, Group, and All.
+      - Learn says Item code can be selected only at the line level, and Mode of delivery fields apply to sales orders only.
+      - Learn says to use the toolbar on the Lines FastTab to add lines, and does not print the add button label on this page.
+      - Learn names line fields Currency, Charges code, Category, Unit, Charges value, Charges currency code, From amount, To amount, Sales tax group, Site, Warehouse, and Keep.
+      - Learn names Category values Fixed, Pcs, Percent, Intercompany percent, External, Specific unit, and Specific unit match.
+      - Learn does not print a save button in the define auto charges procedure.
+      - The compounding page later prints Add on the Lines FastTab toolbar, and this page does not.
+
+  - id: OOB-SO-CHARGE-028
+    title: Allocate sales order header charges to lines
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The sales order is open, a header charge is applied, and the order has at least one line.
+    triggers:
+      - '(?i)^allocate (the )?sales order header charges\b'
+      - '(?i)^allocate charges to (the )?sales order lines\b'
+    required_fields: []
+    steps:
+      - action: Select the Sell tab.
+        expected: The Sell commands should be displayed.
+        fixed: true
+      - action: Select Allocate charges.
+        expected: The Allocate charges to order lines dialog box should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Allocate.
+        expected: The Allocate charges to order lines dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/automatic-charges-allocation
+        title: Automatic application of charges
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says On the Sell tab, in the Charges group, select Allocate charges, and for purchase orders to use the Purchase tab.
+      - Learn names Charges allocation values Net amount, Quantity, and Per line, and the fields Allocate charges to lines, Allocate all, Received, Stocked, and Show selections and clear specific lines.
+      - Learn says Show selections and clear specific lines opens the Choose lines to exclude from allocation grid, where Include is cleared for a line to exclude, and the grid must stay open until Allocate.
+      - Learn says Select Allocate to apply the settings and close the dialog box.
+
+  - id: OOB-SO-CHGSEQ-029
+    title: Set header charge compounding parameters
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The Accounts receivable parameters page is open.
+    triggers:
+      - '(?i)^set (the )?header charge compounding\b'
+      - '(?i)^set (the )?value base for header charges\b'
+    required_fields: []
+    steps:
+      - action: Open the Prices tab.
+        expected: The Prices tab should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/auto-charge-sequence-compound
+        title: Auto charge compounding and sequencing
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says On the Prices tab, on the Prices FastTab, set Find auto charges for header to Yes, then on the Charges FastTab set the compounding fields, and does not print the word Open.
+      - Learn names Re-search on posting, Combine charges on combined invoices, and Value base for header charges.
+      - Learn names the Value base for header charges values Sum of line net amounts only and Sum including charge amounts.
+      - Learn says the feature Sequence and compound for customer charges must be turned on in Feature management, and Supply Chain Management version 10.0.38 or later is required.
+      - Learn says this feature adds Sequence, Compound, and Position columns for header charges.
+      - Learn does not print a save button for this procedure.
+      - Learn's summary invoice scenario uses Posting invoice, Summary update for, Arrange, Invoice, and Charges, and that scenario is not a separate recipe because this page already has five recipes.
+
+  - id: OOB-SO-CHGSEQ-030
+    title: Create a compounding header auto charge
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The Auto charges page is open.
+    triggers:
+      - '(?i)^create (a |the )?compound(?:ing)? header charge\b'
+      - '(?i)^set (the )?charge sequence and compound\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The selected level should be displayed.
+        fixed: false
+        fields_from: story
+      - action: Select New.
+        expected: A new auto charges record should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The auto charges record should remain displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Add.
+        expected: A second charge line should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The auto charges record should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/auto-charge-sequence-compound
+        title: Auto charge compounding and sequencing
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to set Level to Header, then New, then header fields Account code, Item code, Mode of delivery code, and Charge description, then Save.
+      - Learn says the Lines FastTab should include a blank line, and to select Add on the toolbar if it does not.
+      - Learn names line fields Sequence, Compound, Currency, Charges code, Category, Charges value, From amount, To amount, GST group, Keep, Site, and Warehouse.
+      - Learn's automatic application of charges page calls a line field Sales tax group, while this compounding example calls it GST group.
+      - Learn's example enters specific demo charge codes, currency, and amounts that are not part of this recipe.
+      - Learn says Compound applies only when Category is Percent, and charge sequences exist only at the header level.
+
+  - id: OOB-SO-CHGSEQ-031
+    title: Review and restore header auto charges
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^restore header auto charges\b'
+      - '(?i)^reapply header auto charges\b'
+      - '(?i)^open maintain charges on (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: Select the Sell tab.
+        expected: The Sell commands should be displayed.
+        fixed: true
+      - action: Select Maintain charges.
+        expected: The Maintain charges page should be displayed.
+        fixed: true
+      - action: Select Back.
+        expected: The sales order should be displayed.
+        fixed: true
+      - action: Select Header auto charges.
+        expected: The auto charge lines should be restored.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/auto-charge-sequence-compound
+        title: Auto charge compounding and sequencing
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says On the Action Pane, on the Sell tab, in the Charges group, select Maintain charges.
+      - Learn calls the return control the back button on the Action Pane and also the Back button.
+      - Learn says On the Sell tab, in the Calculate group, select Header auto charges, and that this restores only lines added from auto charges.
+      - Learn names Position, Sequence, and Compound on the Maintain charges page, and says each Position value must be unique for the order.
+      - Learn also says to select Totals on the Sales order tab in the View group, and the Totals dialog box is not a step in this recipe.
+
+  - id: OOB-SO-CHGSEQ-032
+    title: Include taxes in the auto charge value base
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The Auto charges page is open and Value base for header charges is Sum including charge amounts.
+    triggers:
+      - '(?i)^include taxes in (the )?value base\b'
+      - '(?i)^add sales tax codes to (the )?auto charge value base\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The selected level should be displayed.
+        fixed: false
+        fields_from: story
+      - action: Select the auto charge.
+        expected: The auto charge should be displayed.
+        fixed: true
+      - action: Select the line on the Lines FastTab.
+        expected: The charge line should be selected.
+        fixed: true
+      - action: Select Include taxes in value base.
+        expected: The Sales tax codes in value base for auto charge page should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The sales tax codes should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/auto-charge-sequence-compound
+        title: Auto charge compounding and sequencing
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Level is set to Header, then the auto charge is selected, then the line on the Lines FastTab.
+      - Learn says Include taxes in value base is available only when Value base for header charges is Sum including charge amounts.
+      - Learn says to add a line for each sales tax code and does not name the add control on the Sales tax codes in value base for auto charge page.
+
+  - id: OOB-SO-CHGSEQ-033
+    title: Confirm a sales order to re-search header charges
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The sales order is open and Re-search on posting is Yes.
+    triggers:
+      - '(?i)^confirm (a |the )?sales order to re-search header charges\b'
+      - '(?i)^re-search header charges on confirm\b'
+    required_fields: []
+    steps:
+      - action: Select the Sell tab.
+        expected: The Sell commands should be displayed.
+        fixed: true
+      - action: Select Confirm sales order.
+        expected: The Confirm sales order dialog box should be displayed.
+        fixed: true
+      - action: Select OK.
+        expected: The sales order should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/auto-charge-sequence-compound
+        title: Auto charge compounding and sequencing
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says On the Sell tab, in the Generate group, select Confirm sales order, then in the Confirm sales order dialog box select OK.
+      - Learn says Re-search on posting restores automatically applied header charges that were changed or deleted, and leaves manually added header charges unchanged.
+      - Learn says tiered charges are included in the re-search only for sales orders.
+      - Learn's example deletes charge lines and adds a manual charge before confirm, and those demo edits are not steps in this recipe.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/delivery-dates-available-promise-calculations
+    reason: The page explains delivery date control methods and ATP formulas and has no click path.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/order-entry-deadlines
+    reason: The page explains order entry deadline behavior and names setup pages without a click path.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/direct-deliveries
+    reason: OOB-SO-DIRDEL-016 already covers creating a direct delivery from an open sales order.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/delivery-schedules
+    reason: The page describes how delivery schedules work and does not name a click path.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/reserve-same-batch-sales-order
+    reason: The page names same-batch reservation settings and a conflict page without a click path.

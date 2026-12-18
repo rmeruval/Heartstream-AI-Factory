@@ -1,0 +1,1181 @@
+area: credit-and-collections
+recipes:
+  - id: OOB-CC-WRITEOFF-SETUP-051
+    title: Open write-off parameters
+    entity: write-off
+    app: Finance and Operations
+    preconditions:
+      - The Accounts receivable parameters page is open.
+    triggers:
+      - '(?i)^\s*set up (the )?write-off parameters\b'
+      - '(?i)^\s*open (the )?write-off parameters\b'
+    required_fields: []
+    steps:
+      - action: Select the Collections tab.
+        expected: The Collections tab should be displayed.
+        fixed: true
+      - action: Expand or collapse the Write-off section.
+        expected: The Write-off section should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/create-write-off-journal-customer
+        title: Create a write-off journal for a customer
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn describes the Write-off journal, a reason code, and Separate sales tax, and it does not print the controls that set them.
+      - Learn says to open Customer posting profiles and close that page, and it does not give a click that sets the write-off account.
+      - Learn uses the USMF demo company only as an example.
+
+  - id: OOB-CC-WRITEOFF-AGED-052
+    title: Write off a customer balance from aged balances
+    entity: write-off
+    app: Finance and Operations
+    preconditions:
+      - The Aged balances page is open.
+    triggers:
+      - '(?i)^\s*write off (a |the )?customer balance from (the )?aged balances\b'
+      - '(?i)^\s*write off (the )?aged balance for (a |the )?customer\b'
+    required_fields: []
+    steps:
+      - action: Select the row for the customer that you want to write off.
+        expected: The customer row should be selected.
+        fixed: true
+      - action: On the Action Pane, select Collect.
+        expected: The Collect commands should be displayed.
+        fixed: true
+      - action: Select Write off.
+        expected: OK should be available.
+        fixed: true
+      - action: Select OK.
+        expected: The page should be available to close.
+        fixed: true
+      - action: Close the page.
+        expected: The page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/create-write-off-journal-customer
+        title: Create a write-off journal for a customer
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not name the form that opens after Write off, only OK.
+      - Learn says to open General journals and select the journal batch number that contains the write-off, and it does not name that batch number or a Post action.
+      - Learn says one line reverses the customer balance and one or more lines post to the write-off account, as a description of the journal.
+      - Learn uses Birch Company only as an example.
+
+  - id: OOB-CC-WRITEOFF-TRANS-053
+    title: Write off transactions from the collections page
+    entity: write-off
+    app: Finance and Operations
+    preconditions:
+      - The Aged balances page is open.
+    triggers:
+      - '(?i)^\s*write off transactions from (the )?collections page\b'
+      - '(?i)^\s*write off (the |a )?selected customer transactions\b'
+    required_fields: []
+    steps:
+      - action: Select the name of the customer that has the transactions that you want to write off.
+        expected: The collections page for that customer should be displayed.
+        fixed: true
+      - action: Select the row for the first transaction.
+        expected: The first transaction row should be selected.
+        fixed: true
+      - action: Select the row for the second transaction.
+        expected: The second transaction row should be selected.
+        fixed: true
+      - action: Select Write off.
+        expected: The Reason comment field should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The page should be available to close.
+        fixed: true
+      - action: Close the page.
+        expected: The page should close.
+        fixed: true
+      - action: Close the page.
+        expected: The page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/create-write-off-journal-customer
+        title: Create a write-off journal for a customer
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The entry step is the Reason comment field. Learn uses Bad debts only as an example.
+      - Learn says to close the page twice before General journals, and it does not name the journal batch number or a Post action.
+      - Learn uses Cave Wholesales only as an example.
+      - Learn does not say that selecting the customer name opens a page, but the next steps are on the collections page.
+
+  - id: OOB-CC-WRITEOFF-INVOICE-054
+    title: Write off an invoice from open customer invoices
+    entity: write-off
+    app: Finance and Operations
+    preconditions:
+      - The Open customer invoices page is open.
+    triggers:
+      - '(?i)^\s*write off (an |a |the )?invoice from (the )?open customer invoices\b'
+      - '(?i)^\s*write off (an |a |the )?open customer invoice\b'
+    required_fields: []
+    steps:
+      - action: Select the line for an invoice.
+        expected: The invoice line should be selected.
+        fixed: true
+      - action: On the Action Pane, select Invoice.
+        expected: The Invoice commands should be displayed.
+        fixed: true
+      - action: Select Write off.
+        expected: OK should be available.
+        fixed: true
+      - action: Select OK.
+        expected: The page should be available to close.
+        fixed: true
+      - action: Close the page.
+        expected: The page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/create-write-off-journal-customer
+        title: Create a write-off journal for a customer
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not name the form that opens after Write off, and this path does not mention a Reason comment.
+      - Learn uses invoice CIV-000667 only as an example.
+
+  - id: OOB-CC-WRITEOFF-CUSTOMER-055
+    title: Write off a customer balance from the customer page
+    entity: write-off
+    app: Finance and Operations
+    preconditions:
+      - The All customers page is open.
+    triggers:
+      - '(?i)^\s*write off (a |the )?customer balance from (the )?customer page\b'
+      - '(?i)^\s*write off (a |the )?customer balance from all customers\b'
+    required_fields: []
+    steps:
+      - action: Select a customer account.
+        expected: The customer account should be selected.
+        fixed: true
+      - action: On the Action Pane, select Collect.
+        expected: The Collect commands should be displayed.
+        fixed: true
+      - action: Select Write off.
+        expected: OK should be available.
+        fixed: true
+      - action: Select OK.
+        expected: The page should be available to close.
+        fixed: true
+      - action: Close the page.
+        expected: The page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/create-write-off-journal-customer
+        title: Create a write-off journal for a customer
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not name the form that opens after Write off, and this path does not mention a Reason comment.
+      - Learn uses customer US-001 only as an example.
+
+  - id: OOB-CC-WORKSPACE-ENABLE-056
+    title: Enable the Collections coordinator workspace
+    entity: credit and collections
+    app: Finance and Operations
+    preconditions:
+      - The Feature management workspace is open.
+    triggers:
+      - '(?i)^\s*enable (the )?collections coordinator workspace\b'
+      - '(?i)^\s*turn on (the )?collections coordinator workspace feature\b'
+    required_fields: []
+    steps:
+      - action: Search for and select Collections coordinator workspace.
+        expected: Collections coordinator workspace should be selected.
+        fixed: true
+      - action: Select Enable.
+        expected: The Collections coordinator workspace feature should be enabled.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/collectionsworkspace
+        title: Collections coordinator workspace
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not name the search box and does not describe the page after Enable.
+
+  - id: OOB-CC-ACTIVITY-CLOSE-057
+    title: Close a collections activity
+    entity: credit and collections
+    app: Finance and Operations
+    preconditions:
+      - The Collections coordinator overview is open.
+    triggers:
+      - '(?i)^\s*close (a |the |an )?collections activity\b'
+      - '(?i)^\s*close activities on (the )?collections coordinator overview\b'
+    required_fields: []
+    steps:
+      - action: Highlight one or more activity lines.
+        expected: The activity lines should be highlighted.
+        fixed: true
+      - action: Select Close activity.
+        expected: The selected activities should be closed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/collectionsworkspace
+        title: Collections coordinator workspace
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn calls Close activity a link above the grid and does not name a confirmation button.
+      - Learn says to enter a new activity with the New activity option and does not describe that form.
+      - Learn names sort and filter on the Highest balances and Aged balances grids, the activity type dropdown on Customer timeline, and the phone symbol, without a click sequence.
+      - Learn names Change status, NSF payment, Write-off, Settle, Reprint, and View collections history as options that match the View customer collections details page, and it does not give those clicks.
+      - Learn prints the Disputed invoices tab as Disputed inovices.
+
+  - id: OOB-CC-ACTIVITY-DETAILS-058
+    title: Open activity details from Purpose
+    entity: credit and collections
+    app: Finance and Operations
+    preconditions:
+      - The Collections coordinator overview is open.
+    triggers:
+      - '(?i)^\s*open (the )?activity details from (the )?purpose field\b'
+      - '(?i)^\s*view (the )?collections activity details\b'
+    required_fields: []
+    steps:
+      - action: Hover over the Purpose field.
+        expected: More should be displayed.
+        fixed: true
+      - action: Select More.
+        expected: The Activity details should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/collectionsworkspace
+        title: Collections coordinator workspace
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to hover over the Purpose field and select More to open the Activity details.
+
+  - id: OOB-CC-WORKSPACE-OPEN-059
+    title: Open the workspace from a customer name
+    entity: credit and collections
+    app: Finance and Operations
+    preconditions:
+      - The Collections coordinator overview is open.
+    triggers:
+      - '(?i)^\s*open (the )?collections coordinator workspace for (a |the )?customer\b'
+      - '(?i)^\s*open (a |the )?customer from (the )?collections coordinator overview\b'
+    required_fields: []
+    steps:
+      - action: Select the Customer name in a grid.
+        expected: The Collections coordinator workspace for that customer should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/collectionsworkspace
+        title: Collections coordinator workspace
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also says to select a Customer account at the top of the page and then select View customer details, and to select the Customer account to open the Customers page.
+      - Learn says the Overview tab shows AI-generated text when the Collections coordinator summary feature is enabled, and that Create reminder email drafts an email, without those clicks on this page.
+
+  - id: OOB-CC-CONTACT-EMAIL-060
+    title: Start a blank email to the customer contact
+    entity: credit and collections
+    app: Finance and Operations
+    preconditions:
+      - The Collections coordinator workspace is open.
+    triggers:
+      - '(?i)^\s*email (the )?customer contact from (the )?collections coordinator\b'
+      - '(?i)^\s*start (a )?blank email to (the )?collections customer contact\b'
+    required_fields: []
+    steps:
+      - action: Select the Email button.
+        expected: A blank email to the customer contact should be started.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/collectionsworkspace
+        title: Collections coordinator workspace
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Collections contact value comes from the Credit and collections tab of the customer record.
+      - Learn says the phone symbol calls the customer in Microsoft Teams and does not name that control beyond phone symbol.
+
+  - id: OOB-CC-SUMMARY-CUSTOMER-061
+    title: Open Summary by Copilot from a customer name
+    entity: credit and collections
+    app: Finance and Operations
+    preconditions:
+      - The Collections coordinator workspace is open.
+    triggers:
+      - '(?i)^\s*open (the )?summary by copilot for (a |the )?customer\b'
+      - '(?i)^\s*show (the )?collections coordinator summary for (a |the )?customer\b'
+    required_fields: []
+    steps:
+      - action: Select a customer name.
+        expected: The Collections coordinator details page should be displayed with the Summary by Copilot field.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/collectionscoordinatorsummary
+        title: Collections coordinator summary
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the summary is generated for Balances and payment history and does not give clicks inside that field.
+      - Learn says the workspace and summary features are on by default in Feature management and does not give enable clicks on this page.
+      - Learn says Copilot in Microsoft Dynamics 365 Finance must be installed for the copilot functionality and does not give those clicks.
+
+  - id: OOB-CC-SUMMARY-VIEW-062
+    title: Open details with View customer details
+    entity: credit and collections
+    app: Finance and Operations
+    preconditions:
+      - The Collections coordinator workspace is open.
+    triggers:
+      - '(?i)^\s*view customer details (in|on|for) (the )?collections coordinator\b'
+      - '(?i)^\s*open collections coordinator details for (the )?selected customer account\b'
+    required_fields: []
+    steps:
+      - action: Select a Customer account at the top of the page.
+        expected: The customer account should be selected.
+        fixed: true
+      - action: Select View customer details.
+        expected: The Collections coordinator details page should be displayed with the Summary by Copilot field.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/collectionscoordinatorsummary
+        title: Collections coordinator summary
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select any customer name as the other way to open the same details page.
+
+  - id: OOB-CC-REMINDER-CREATE-063
+    title: Create a reminder email
+    entity: credit and collections
+    app: Finance and Operations
+    preconditions:
+      - The Collections coordinator details page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?reminder email\b'
+      - '(?i)^\s*generate (a |the )?collections reminder email\b'
+    required_fields: []
+    steps:
+      - action: Select Create reminder email.
+        expected: A message asking whether to create the reminder email should be displayed.
+        fixed: true
+      - action: Select Yes.
+        expected: A draft email should open in the default email service.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/collectionscoordinatorsummary
+        title: Collections coordinator summary
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn shows a message that a reminder email is created by using AI and asks whether to create the email.
+      - Learn says to review the draft before sending and does not give the send clicks.
+
+  - id: OOB-CC-REMINDER-DECLINE-064
+    title: Decline the reminder email
+    entity: credit and collections
+    app: Finance and Operations
+    preconditions:
+      - The Collections coordinator details page is open.
+    triggers:
+      - '(?i)^\s*decline (a |the )?reminder email\b'
+      - '(?i)^\s*do not create (a |the )?reminder email\b'
+    required_fields: []
+    steps:
+      - action: Select Create reminder email.
+        expected: A message asking whether to create the reminder email should be displayed.
+        fixed: true
+      - action: Select No.
+        expected: The Collections coordinator workspace should be displayed and no email should be generated.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/collectionscoordinatorsummary
+        title: Collections coordinator summary
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says No returns to the Collections coordinator workspace without generating an email.
+
+  - id: OOB-CC-REASON-NEW-065
+    title: Create a credit management reason
+    entity: credit limit
+    app: Finance and Operations
+    preconditions:
+      - The Credit management reasons page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?credit management reason\b'
+      - '(?i)^\s*add (a |the )?credit management reason\b'
+    required_fields: []
+    steps:
+      - action: In the Reason type field, select the reason type.
+        expected: The reason type should be selected.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-setup-information
+        title: Credit management setup
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The entry step is Reason and Description. Learn says the reason types are Hold, Release, or Status.
+      - Learn does not name a save button.
+      - Credit management workflows on this page name three workflow kinds and do not give clicks.
+      - Rank payment terms and Rank settlement discounts on this page are menu paths only.
+
+  - id: OOB-CC-CMGROUP-NEW-066
+    title: Create a credit management group
+    entity: credit limit
+    app: Finance and Operations
+    preconditions:
+      - The Credit management groups page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?credit management group\b'
+      - '(?i)^\s*add (a |the )?credit management group\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new credit management group line should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-setup-information
+        title: Credit management setup
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The entry step is the group ID and Description. Learn says the ID can have up to 10 characters and the name up to 60 characters.
+      - Learn says to assign the group on the Credit and collections FastTab of All customers and does not repeat those clicks here.
+      - Learn does not name a save button.
+
+  - id: OOB-CC-ACCTSTATUS-NEW-067
+    title: Create an account status
+    entity: credit limit
+    app: Finance and Operations
+    preconditions:
+      - The Account statuses page is open.
+    triggers:
+      - '(?i)^\s*create (an |a |the )?account status\b'
+      - '(?i)^\s*add (an |a |the )?credit account status\b'
+    required_fields: []
+    steps:
+      - action: Add an account status.
+        expected: An account status should be available to describe.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Invoicing and Delivery on Hold fields, select the hold type.
+        expected: The hold type should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-setup-information
+        title: Credit management setup
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The entry step is the description of the account status.
+      - Learn says the hold can be all processing, only invoice processing, or no processing, and it uses Normal only as an example.
+      - Learn does not name the button that adds an account status or a save button.
+
+  - id: OOB-CC-SCORING-RANGE-068
+    title: Create a scoring group with a range
+    entity: credit limit
+    app: Finance and Operations
+    preconditions:
+      - The Scoring groups page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?scoring group\b'
+      - '(?i)^\s*set up (a |the )?scoring group range\b'
+    required_fields: []
+    steps:
+      - action: Start a new scoring group.
+        expected: A scoring group should be available to name.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The scoring group name and description should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select a group type.
+        expected: The group type should be selected.
+        fixed: true
+      - action: Select Range as the score type.
+        expected: Range lines should be available.
+        fixed: true
+      - action: Add lines to define the range of values and the corresponding scores.
+        expected: Range lines should be available to enter.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The range values and score should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-setup-information
+        title: Credit management setup
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The first entry step is the scoring group name and description. The second is From value, To value, and Score.
+      - Learn says to choose from eight predefined group types or User defined, and it does not list the eight names.
+      - A User defined score type uses Value and Score instead of From value and To value, and that branch is not these steps.
+      - Learn does not name a save button.
+
+  - id: OOB-CC-AUTOLIMIT-NEW-069
+    title: Create an automatic credit limit
+    entity: credit limit
+    app: Finance and Operations
+    preconditions:
+      - The Automatic credit limits page is open.
+    triggers:
+      - '(?i)^\s*create (an |a |the )?automatic credit limit\b'
+      - '(?i)^\s*set up (an |a |the )?automatic credit limit\b'
+    required_fields: []
+    steps:
+      - action: Select a risk group.
+        expected: The risk group should be selected.
+        fixed: true
+      - action: Select the currency for the automatic credit limit.
+        expected: The currency should be selected.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The revenue amount should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the scoring group.
+        expected: The scoring group should be selected.
+        fixed: true
+      - action: Select the comparison operator.
+        expected: The comparison operator should be selected.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The comparison value and credit limit should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-setup-information
+        title: Credit management setup
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The first entry step is the revenue amount. The second is the comparison value and the credit limit.
+      - Learn points to the Financials page for the revenue comparison and does not give those clicks.
+      - Learn uses sample credit limits only as examples.
+      - This page also numbers risk classification, guarantee and insurance types, and coverage types, and it does not name a save button for them.
+      - Learn does not name a save button on Automatic credit limits.
+
+  - id: OOB-CC-CUSTCREDIT-EDIT-070
+    title: Add credit management information for a customer
+    entity: credit limit
+    app: Finance and Operations
+    preconditions:
+      - The customer is open on the Credit and collections FastTab.
+    triggers:
+      - '(?i)^\s*add credit management information for (a |the )?customer\b'
+      - '(?i)^\s*update (the )?customer credit management information\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The credit management values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-add-credit-mgmt-information-customer
+        title: Add credit management information for customers
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Unlimited credit limit, Exclude from credit management, the credit management group, Credit limit in customer's currency, Last review date, Next scheduled review date, Eligible credit limit, Eligible credit limit currency, Eligible credit limit date, Credit account status, Status reason, With agency, Title held, Business started date, Customer since, and notes.
+      - Learn uses Yes only as an example for the options and does not name a save button.
+      - Learn says another process shows Credit limit expiration date, Credit limit date, temporary credit limits, Insurance and guarantees, and Total credit limit, and those are not entered here.
+      - Learn says temporary credit limits are added through credit limit adjustments and does not repeat those clicks here.
+
+  - id: OOB-CC-INSURANCE-NEW-071
+    title: Create an insurance policy or guarantee
+    entity: credit limit
+    app: Finance and Operations
+    preconditions:
+      - The All customers page is open.
+    triggers:
+      - '(?i)^\s*create (an |a |the )?(insurance policy|guarantee) for (a |the )?customer\b'
+      - '(?i)^\s*add (an |a |the )?(insurance|guarantee) for (a |the )?customer\b'
+    required_fields: []
+    steps:
+      - action: Select a customer.
+        expected: The customer should be selected.
+        fixed: true
+      - action: On the Action Pane, on the Credit management tab, select Insurance and guarantees.
+        expected: The insurance and guarantees page should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The insurance or guarantee values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-add-credit-mgmt-information-customer
+        title: Add credit management information for customers
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The entry step is Identifier, Guarantee/Insurance type, Insurer/Guarantor, Policy coverage type, Identification, Effective, Expiration, Value, Currency, and Update credit limit.
+      - Learn says Identifier is Guarantee or Insurance, and Policy coverage type applies only when Identifier is Insurance.
+      - Learn says the insurer or guarantor comes from the global address book and does not give those clicks.
+      - Learn uses sample amounts only as examples and does not name a save button.
+      - Included in exposure is a separate action.
+
+  - id: OOB-CC-INSURANCE-EXPOSE-072
+    title: Include a policy in exposure
+    entity: credit limit
+    app: Finance and Operations
+    preconditions:
+      - The insurance or guarantee record is open.
+    triggers:
+      - '(?i)^\s*include (an |a |the )?(insurance policy|guarantee) in exposure\b'
+      - '(?i)^\s*mark (the )?included in exposure check box\b'
+    required_fields: []
+    steps:
+      - action: Select the Included in exposure check box.
+        expected: The Included in exposure check box should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-add-credit-mgmt-information-customer
+        title: Add credit management information for customers
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says this check box uses the full policy value in the exposure calculation instead of the Update credit limit percentage, and the sample amounts are examples.
+
+  - id: OOB-CC-CREDGROUP-NEW-073
+    title: Create a customer credit group
+    entity: credit limit
+    app: Finance and Operations
+    preconditions:
+      - The Customer credit groups page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?customer credit group\b'
+      - '(?i)^\s*set up (a |the )?customer credit group\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The customer credit group values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-customer-credit-groups
+        title: Customer credit groups
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The entry step is Group number, Description, Credit limit, Currency, and Credit limit to date.
+      - Learn says a customer credit group must have an expiration date and does not name a New or Save button.
+
+  - id: OOB-CC-CREDGROUP-ADD-074
+    title: Add a customer to a customer credit group
+    entity: credit limit
+    app: Finance and Operations
+    preconditions:
+      - The customer credit group is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?customer to (a |the )?customer credit group\b'
+      - '(?i)^\s*assign (a |the )?customer to (a |the )?customer credit group\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The legal entity and customer account should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-customer-credit-groups
+        title: Customer credit groups
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The entry step is the legal entity and the customer account ID. Learn does not name the add button.
+      - Learn says the system prompts to add the same customer account in other legal entities and does not name the prompt buttons.
+      - Learn says adding a customer changes that customer's credit limit expiration date to the group date, as behavior rather than a click.
+
+  - id: OOB-CC-CREDGROUP-AGE-075
+    title: View aged balances for a customer credit group
+    entity: credit limit
+    app: Finance and Operations
+    preconditions:
+      - The customer credit group is open.
+    triggers:
+      - '(?i)^\s*view aged balances for (a |the )?customer credit group\b'
+      - '(?i)^\s*open (the )?aging balance page for (a |the )?customer credit group\b'
+    required_fields: []
+    steps:
+      - action: Select Aged balances.
+        expected: The Aging balance page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-customer-credit-groups
+        title: Customer credit groups
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to use the Aged balances menu and that the Aging balance page shows a summary for the invoice customer accounts.
+
+  - id: OOB-CC-CLADJ-CREATE-076
+    title: Create a credit limit adjustment for a customer
+    entity: credit limit
+    app: Finance and Operations
+    preconditions:
+      - The Credit limit adjustments page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?credit limit adjustment\b'
+      - '(?i)^\s*add (a |the )?credit limit adjustment for (a |the )?customer\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new credit limit adjustment number should be displayed.
+        fixed: true
+      - action: Select Credit limit.
+        expected: Credit limit should be selected as the adjustment type.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The description should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Lines.
+        expected: The credit limit adjustment lines should be displayed.
+        fixed: true
+      - action: Select Customer adjustments.
+        expected: The customer adjustment line should be available.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The customer credit limit adjustment values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-credit-limit-adjustments
+        title: Credit limit adjustments
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The first entry step is the description. Learn does not print that field label.
+      - The second entry step is the customer account, the new credit limit, and the new expiration date. Learn does not print those field labels.
+      - Learn says a line cannot contain both a customer account and a customer credit group ID.
+      - Customer credit group adjustments is the menu for a group and is not these steps.
+      - Learn does not name a save button. The current credit limit and name appear as a result of the customer account.
+
+  - id: OOB-CC-CLADJ-TEMP-077
+    title: Create a temporary credit limit adjustment
+    entity: credit limit
+    app: Finance and Operations
+    preconditions:
+      - The Credit limit adjustments page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?temporary credit limit adjustment\b'
+      - '(?i)^\s*add (a |the )?temporary credit limit for (a |the )?customer\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new credit limit adjustment number should be displayed.
+        fixed: true
+      - action: Select Temporary credit limit.
+        expected: Temporary credit limit should be selected as the adjustment type.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The description should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Lines.
+        expected: The credit limit adjustment lines should be displayed.
+        fixed: true
+      - action: Select Customer adjustments.
+        expected: The customer adjustment line should be available.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The temporary credit limit values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-credit-limit-adjustments
+        title: Credit limit adjustments
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The first entry step is the description. The second is the customer account, the new credit limit, New from date, and New to date.
+      - Learn prints New from date and New to date and does not print the customer account or new credit limit field labels.
+      - Learn says an existing temporary credit limit and its dates appear when one is already active or future.
+      - Customer credit group adjustments is the menu for a group and is not these steps.
+      - Learn does not name a save button.
+
+  - id: OOB-CC-CLADJ-GENERATE-078
+    title: Generate credit limit adjustments from existing customers
+    entity: credit limit
+    app: Finance and Operations
+    preconditions:
+      - A credit limit adjustment journal is open.
+    triggers:
+      - '(?i)^\s*generate credit limit adjustments from existing customers\b'
+      - '(?i)^\s*generate credit limit adjustment lines from customers\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Generate.
+        expected: The Generate options should be displayed.
+        fixed: true
+      - action: Select From existing customer.
+        expected: A dialog box for customer criteria should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The credit limit adjustment entries should be created.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-credit-limit-adjustments
+        title: Credit limit adjustments
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The entry step is the adjustment value, Value type, the rounding value, Rounding form, the date method, and Records to include.
+      - Learn says Value type is Fixed value or Percentage, and the date method is Absolute or Relative.
+      - Learn uses 10.00 only as an example of a rounding value.
+      - From existing customer credit group uses the same criteria after that menu item and is not these steps.
+
+  - id: OOB-CC-CLADJ-AUTOGEN-079
+    title: Generate automatic credit limit adjustments
+    entity: credit limit
+    app: Finance and Operations
+    preconditions:
+      - A credit limit adjustment journal is open.
+    triggers:
+      - '(?i)^\s*generate automatic credit limits\b'
+      - '(?i)^\s*create credit limit adjustments from automatic credit limits\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Generate.
+        expected: The Generate options should be displayed.
+        fixed: true
+      - action: Select Automatic credit limits.
+        expected: A dialog for the new credit limits should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The expiration date should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The credit limit adjustment lines should be created.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-credit-limit-adjustments
+        title: Credit limit adjustments
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the dialog sets an expiration date for limits created from the risk groups customers are assigned to, and it does not print that field label.
+
+  - id: OOB-CC-CLADJ-POST-080
+    title: Post credit limit adjustments
+    entity: credit limit
+    app: Finance and Operations
+    preconditions:
+      - A credit limit adjustment journal with lines is open.
+    triggers:
+      - '(?i)^\s*post (the |a )?credit limit adjustments?\b'
+      - '(?i)^\s*post (the |a )?credit limit adjustment journal\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Post.
+        expected: The credit limit adjustment entries should be posted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-credit-limit-adjustments
+        title: Credit limit adjustments
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Post updates the customer credit limits.
+      - If a workflow is set up, Learn says to select Workflow and then Submit instead of Post, and it does not give those clicks.
+      - Learn says the Posted check box and Approval status show the result, and a workflow can include a Post Journal automatically task.
+      - Learn prints the workflow page as Credit management worfklow.
+
+  - id: OOB-CC-HOLD-POST-081
+    title: Release a credit hold with posting
+    entity: credit limit
+    app: Finance and Operations
+    preconditions:
+      - The All credit holds page is open.
+    triggers:
+      - '(?i)^\s*release (a |the )?sales order from (the )?credit hold with posting\b'
+      - '(?i)^\s*release (a |the )?credit hold with posting\b'
+      - '(?i)^\s*release (a |the )?sales order from (the )?credit hold\b'
+    required_fields: []
+    steps:
+      - action: Select a line in the hold list.
+        expected: The hold line should be selected.
+        fixed: true
+      - action: Select a Release reason.
+        expected: The release reason should be selected.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The Review date should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Release menu on the action pane.
+        expected: The Release options should be displayed.
+        fixed: true
+      - action: Select With posting.
+        expected: The sales order posting page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-sales-order-credit-holds
+        title: Credit holds for sales orders
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The entry step is the Review date. Learn says more than one line can be selected.
+      - Learn does not name the button that completes posting on the sales order posting page.
+      - Learn gives numbered field steps for blocking-rule tabs Days overdue, Account status, Terms of payment, Credit limit expired, Overdue amount, Sales order, and Credit limit used, and it does not name a save button.
+      - Rank payment terms is Terms of payment then Rank. Rank settlement discounts is Cash discount then Rank. Those setup sequences are not separate recipes.
+
+  - id: OOB-CC-HOLD-NOPOST-082
+    title: Release a credit hold without posting
+    entity: credit limit
+    app: Finance and Operations
+    preconditions:
+      - The All credit holds page is open.
+    triggers:
+      - '(?i)^\s*release (a |the )?sales order from (the )?credit hold without posting\b'
+      - '(?i)^\s*release (a |the )?credit hold without posting\b'
+    required_fields: []
+    steps:
+      - action: Select a line in the hold list.
+        expected: The hold line should be selected.
+        fixed: true
+      - action: Select a Release reason.
+        expected: The release reason should be selected.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The Review date should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Release menu on the action pane.
+        expected: The Release options should be displayed.
+        fixed: true
+      - action: Select Without posting.
+        expected: The hold should be removed without further processing.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-sales-order-credit-holds
+        title: Credit holds for sales orders
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The entry step is the Review date. Learn says this option removes the hold without further processing and the sales order can be posted manually.
+      - Learn says more than one line can be selected.
+
+  - id: OOB-CC-HOLD-REJECT-083
+    title: Reject a sales order in the hold list
+    entity: credit limit
+    app: Finance and Operations
+    preconditions:
+      - The All credit holds page is open.
+    triggers:
+      - '(?i)^\s*reject (a |the )?sales order (in|from) (the )?credit hold list\b'
+      - '(?i)^\s*reject (a |the )?credit management hold\b'
+    required_fields: []
+    steps:
+      - action: Select a line in the hold list.
+        expected: The hold line should be selected.
+        fixed: true
+      - action: Select the Reject menu on the action pane.
+        expected: The order should be removed from the hold list.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-sales-order-credit-holds
+        title: Credit holds for sales orders
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the sales order header updates to show that the order was rejected.
+      - Learn says more than one line can be selected. Its reject steps reuse the release wording for that selection.
+
+  - id: OOB-CC-HOLD-EVALUATE-084
+    title: Evaluate credit holds for release
+    entity: credit limit
+    app: Finance and Operations
+    preconditions:
+      - The All credit holds page is open.
+    triggers:
+      - '(?i)^\s*evaluate (sales orders|credit holds) for release\b'
+      - '(?i)^\s*evaluate (the )?credit management hold list for release\b'
+    required_fields: []
+    steps:
+      - action: Select the Evaluate for release menu.
+        expected: The evaluate options should be displayed.
+        fixed: true
+      - action: Select Process blocking rules.
+        expected: A slider for a single customer should be displayed.
+        fixed: true
+      - action: Select Ok.
+        expected: The process should run in the background.
+        fixed: true
+      - action: Select Refresh.
+        expected: The status of the orders should be updated.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-sales-order-credit-holds
+        title: Credit holds for sales orders
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also offers Process blocking rules for selected lines. The customer dropdown can be left blank for all customers. Learn does not print that field label beyond customer drop down.
+      - Learn says batch processing can be selected before Ok. It prints the confirm control as Ok.
+      - Learn says Ready to release is added when all blocking reasons are cleared. With posting or Without posting then follows the Automatically release parameter.
+
+  - id: OOB-CC-HOLD-FORCE-085
+    title: Force a credit hold on a sales order
+    entity: credit limit
+    app: Finance and Operations
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^\s*force (a )?credit hold on (a |the )?sales order\b'
+      - '(?i)^\s*place (a |the )?sales order on (a )?forced credit hold\b'
+      - '(?i)^\s*force (a )?credit hold\b'
+    required_fields: []
+    steps:
+      - action: Select Force credit hold in the Credit management tab on the Credit management action pane.
+        expected: The forced hold reason should be available to select.
+        fixed: true
+      - action: Select a Forced hold reason.
+        expected: The forced hold reason should be selected.
+        fixed: true
+      - action: Select OK.
+        expected: The sales order should be returned to the Credit management hold list.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-sales-order-credit-holds
+        title: Credit holds for sales orders
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also describes multiple orders from the Force credit hold periodic page as Forced hold reason, Records to include, and OK. The periodic tasks article names those controls differently.
+      - Learn says a forced hold is not released by the automatic process and remains until Release is used.
+      - Learn says free text invoices, point of sale orders, call center orders, and project invoices are outside this hold list.
+
+  - id: OOB-CC-FORCEHOLD-RUN-086
+    title: Run the force credit hold periodic task
+    entity: credit limit
+    app: Finance and Operations
+    preconditions:
+      - The Force credit hold page is open.
+    triggers:
+      - '(?i)^\s*run (the )?force credit hold periodic task\b'
+      - '(?i)^\s*force credit hold for multiple sales orders\b'
+    required_fields: []
+    steps:
+      - action: Select a reason.
+        expected: The reason should be selected.
+        fixed: true
+      - action: Use the filter to restrict the credit hold to sales order numbers and customer accounts.
+        expected: The filter should show the sales order and customer account restrictions.
+        fixed: true
+      - action: Select OK.
+        expected: The process should run.
+        fixed: true
+      - action: Use the Action center to view the sales orders that are on hold.
+        expected: The sales orders that are on hold should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-periodic-tasks
+        title: Periodic credit management tasks
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not name the filter fields or the reason field label beyond a reason.
+      - Learn says to run Calculate balance statistics and to set Batch processing to Yes for a batch job, and it does not give those clicks.
+      - Learn names the scores on Update risk scores and does not give the clicks.
+      - The credit holds article names Forced hold reason and Records to include for this same task.
+
+  - id: OOB-CC-BALSTAT-DELETE-087
+    title: Delete outdated balance statistics records
+    entity: credit limit
+    app: Finance and Operations
+    preconditions:
+      - The Delete outdated balance statistics records page is open.
+    triggers:
+      - '(?i)^\s*delete outdated balance statistics records\b'
+      - '(?i)^\s*delete (old |outdated )?customer balance statistics\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The Delete records until date should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: Records from before that date should be removed from the Customer balance statistics table.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-periodic-tasks
+        title: Periodic credit management tasks
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The entry step is Delete records until. Learn says the default is one year before the current date.
+      - Learn shows an error when the date is too early for the months in Balance statistics on Credit and collections parameters, and it does not print a fixed date.
+      - Learn names the Feature management feature Customer balance statistics deletion job and does not give the enable clicks.
+      - Learn lists recurring frames of 12 months to date, 6 months to date, and 3 months to date, and it does not give the schedule clicks.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-credit-mgmt-setup
+    reason: The page describes Credit and collections parameter options and does not give a click-by-click task sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/credit-limit-scenarios
+    reason: The page explains five credit limit scenarios and does not give a click-by-click user sequence.

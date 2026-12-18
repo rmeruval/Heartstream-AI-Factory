@@ -1,0 +1,594 @@
+area: sales-tax
+recipes:
+  - id: OOB-TAX-SOLINE-050
+    title: Set an item sales tax group and view line sales tax
+    entity: sales tax
+    app: Finance and Operations
+    preconditions:
+      - The All sales orders page is open.
+    triggers:
+      - '(?i)^\s*create sales tax transactions on (a |the )?sales order line\b'
+      - '(?i)^\s*set (a |an |the )?item sales tax group on (a |the )?sales order line\b'
+      - '(?i)^\s*view line sales tax on (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new sales order should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The sales order line list should be displayed.
+        fixed: true
+      - action: In the list, mark the row you want.
+        expected: The row should be marked.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Line details section.
+        expected: The Line details section should be displayed.
+        fixed: true
+      - action: Select the Setup tab.
+        expected: The Setup tab should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Financials.
+        expected: The Financials options should be displayed.
+        fixed: true
+      - action: Select Sales tax.
+        expected: The sales tax page should be displayed.
+        fixed: true
+      - action: Select OK.
+        expected: The sales tax page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/create-sales-tax-transactions-documents
+        title: Create sales tax transactions on documents
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn starts at Accounts receivable, Orders, All sales orders, which is not a step because the page is already open.
+      - The first entry step is Customer account, which Learn fills by opening the drop-down, selecting the record, and selecting the link, and Learn does not name a lookup button.
+      - The second entry step is Item number and Unit price, and Learn fills Item number by opening the drop-down and selecting the link.
+      - The third entry step is Item sales tax group on the Setup tab, which Learn fills by opening the drop-down, selecting the record, and selecting the link.
+      - Learn says Expand or collapse the Line details section, and this step expands it so the Setup tab can be reached.
+      - Learn does not print a control label for the sales order line row.
+      - Learn says a Sales tax group and an Item sales tax group are provided on document lines, and the numbered steps set only Item sales tax group.
+      - Learn does not name the page that Sales tax opens or describe the result of OK.
+      - Document sales tax from Sell is OOB-TAX-SODOC-051.
+
+  - id: OOB-TAX-SODOC-051
+    title: Add a sales order line and view document sales tax
+    entity: sales tax
+    app: Finance and Operations
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^\s*view document sales tax on (a |the )?sales order\b'
+      - '(?i)^\s*check sales tax for (the |a )?whole sales order\b'
+      - '(?i)^\s*add (a |the )?sales order line and view sales tax\b'
+    required_fields: []
+    steps:
+      - action: Select Add line.
+        expected: A new sales order line should be displayed.
+        fixed: true
+      - action: In the list, mark the row you want.
+        expected: The row should be marked.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Sell.
+        expected: The Sell options should be displayed.
+        fixed: true
+      - action: Select Sales tax.
+        expected: The sales tax page should be displayed.
+        fixed: true
+      - action: Select OK.
+        expected: The sales tax page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/create-sales-tax-transactions-documents
+        title: Create sales tax transactions on documents
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The entry step is Item number, Unit price, and Item sales tax group, and Learn fills the two lookups by opening the drop-down, selecting the record, and selecting the link.
+      - Learn does not repeat Line details or the Setup tab for the added line.
+      - Learn does not print a control label for the sales order line row.
+      - Learn does not name the page that Sales tax opens or describe the result of OK.
+      - Line sales tax from Financials is OOB-TAX-SOLINE-050.
+
+  - id: OOB-TAX-POSTGRP-052
+    title: Create a ledger posting group for sales tax
+    entity: sales tax
+    app: Finance and Operations
+    preconditions:
+      - The Ledger posting groups page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?ledger posting group for sales tax\b'
+      - '(?i)^\s*set up (a |the )?ledger posting group for sales tax\b'
+      - '(?i)^\s*add (a |the )?sales tax ledger posting group\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new ledger posting group should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The ledger posting group should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/set-up-ledger-posting-groups-sales-tax
+        title: Set up Ledger posting groups for sales tax
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn opens the page from the navigation pane and Modules, which is not a step because the page is already open.
+      - Learn names Ledger posting group, Description, Sales tax payable, Sales tax receivable, Use tax expense, Use tax payable, Settlement account, Vendor cash discount, and Customer case discount.
+      - Learn does not name the main account lookup beyond those fields.
+      - Learn says Sales tax receivable and Use tax expense are unavailable when Apply sales tax taxation rules is selected on the General ledger parameters page.
+      - Learn says Vendor cash discount and Customer case discount are optional, and that Cash discount codes supply the account when they are blank.
+      - Learn prints the field label Customer case discount.
+      - Learn does not describe the result of Save.
+
+  - id: OOB-TAX-AUTHORITY-053
+    title: Create a sales tax authority
+    entity: sales tax
+    app: Finance and Operations
+    preconditions:
+      - The Sales tax authorities page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?sales tax authority\b'
+      - '(?i)^\s*set up (a |the )?sales tax authority\b'
+      - '(?i)^\s*add (a |the )?sales tax authority\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new sales tax authority should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The sales tax authority should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/set-up-sales-tax-authorities
+        title: Set up sales tax authorities
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn starts at Tax, Indirect taxes, Sales tax, Sales tax authorities, which is not a step because the page is already open.
+      - Learn names Authority, Name, Vendor account, and Round-off.
+      - Learn says to open the Vendor account drop-down, select the record, and select the link, and it does not name a lookup button.
+      - Learn says to select the report layout and does not print that field label.
+      - Learn says to use the default layout when the report layouts do not match the sales tax authority, and it does not name the default layout control.
+      - Learn says to enter values in the Rounding form and the Round-off field, and it does not list the Rounding form fields or give a click that opens the Rounding form.
+      - Learn says rounding differences post to Accounts for automatic transactions, which is not a step on this page.
+      - Learn does not describe the result of Save.
+
+  - id: OOB-TAX-CODE-054
+    title: Create a sales tax code and enter its value
+    entity: sales tax
+    app: Finance and Operations
+    preconditions:
+      - The Sales tax codes page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?sales tax code\b'
+      - '(?i)^\s*set up (a |the )?sales tax code\b'
+      - '(?i)^\s*enter (a |the )?sales tax code value\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new sales tax code should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Calculation FastTab.
+        expected: The Calculation FastTab should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action pane at the top of the interface, select Sales tax code.
+        expected: The Sales tax code commands should be displayed.
+        fixed: true
+      - action: Select Values.
+        expected: The Value column should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The sales tax code value should be saved.
+        fixed: true
+      - action: Close the page.
+        expected: The page should close.
+        fixed: true
+      - action: Select Save.
+        expected: The sales tax code should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/set-up-sales-tax-codes
+        title: Set up sales tax codes
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn starts at Tax, Indirect taxes, Sales tax, Sales tax codes, which is not a step because the page is already open.
+      - The first entry step is Sales tax code, Name, Settlement period, and Ledger posting group.
+      - Learn says to open the Settlement period drop-down and to select a Ledger posting group, and it does not name those lookup controls.
+      - Learn says the Calculation FastTab has multiple fields and to fill them out as needed, and it does not name those fields except Origin.
+      - Learn says Origin Amount per unit multiplies the value by the quantity, and that any other origin uses the value as a percentage.
+      - The third entry step is the Value column.
+      - Learn names Type of tax values Standard VAT, Reduced VAT, VAT 0%, Excise, and Other, and it does not include Type of tax in the numbered steps.
+      - Learn does not describe the page that Values opens or print the close control label.
+      - Learn does not describe the result of Save.
+
+  - id: OOB-TAX-GROUP-055
+    title: Create a sales tax group
+    entity: sales tax
+    app: Finance and Operations
+    preconditions:
+      - The Sales tax groups page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?sales tax group\b'
+      - '(?i)^\s*set up (a |the )?sales tax group\b'
+      - '(?i)^\s*add (a |the )?sales tax group\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new sales tax group should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Setup section.
+        expected: The Setup section should be displayed.
+        fixed: true
+      - action: Select Add.
+        expected: A new setup row should be displayed.
+        fixed: true
+      - action: In the list, select the row.
+        expected: The row should be selected.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The sales tax group should be saved.
+        fixed: true
+      - action: Close the page.
+        expected: The page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/set-up-sales-tax-groups-item-sales-tax-groups
+        title: Set up sales tax groups and item sales tax groups
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn starts at Tax, Indirect taxes, Sales tax, Sales tax groups, which is not a step because the page is already open.
+      - The first entry step is Sales tax group and Description.
+      - The second entry step is Sales tax code, which Learn fills by opening the dropdown and selecting the link.
+      - Learn does not print a control label for the setup row.
+      - Learn does not describe the result of Save or print the close control label.
+      - The item sales tax group on the next page is OOB-TAX-ITEMGRP-056.
+
+  - id: OOB-TAX-ITEMGRP-056
+    title: Create an item sales tax group
+    entity: sales tax
+    app: Finance and Operations
+    preconditions:
+      - The Item sales tax groups page is open.
+    triggers:
+      - '(?i)^\s*create (a |an |the )?item sales tax group\b'
+      - '(?i)^\s*set up (a |an |the )?item sales tax group\b'
+      - '(?i)^\s*add (a |an |the )?item sales tax group\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new item sales tax group should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Add.
+        expected: A new row should be displayed.
+        fixed: true
+      - action: In the list, select the row.
+        expected: The row should be selected.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The item sales tax group should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/set-up-sales-tax-groups-item-sales-tax-groups
+        title: Set up sales tax groups and item sales tax groups
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn starts at Tax, Indirect taxes, Sales tax, Item sales tax groups, which is not a step because the page is already open.
+      - The first entry step is Item sales tax group and Description.
+      - The second entry step is Sales tax code, which Learn fills by opening the dropdown and selecting the link.
+      - Learn does not print a control label for the row.
+      - Learn does not expand a Setup section on this page and does not close the page after Save.
+      - Learn does not describe the result of Save.
+      - The sales tax group on the previous page is OOB-TAX-GROUP-055.
+
+  - id: OOB-TAX-RPTCODE-057
+    title: Create a sales tax reporting code
+    entity: sales tax
+    app: Finance and Operations
+    preconditions:
+      - The Sales tax reporting codes page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?sales tax reporting code\b'
+      - '(?i)^\s*set up (a |the )?sales tax reporting code\b'
+      - '(?i)^\s*add (a |the )?sales tax reporting code\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new sales tax reporting code should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The sales tax reporting code should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/set-up-sales-tax-reporting-codes
+        title: Set up sales tax reporting codes
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn opens the page from the navigation pane, which is not a step because the page is already open.
+      - Learn says to select the report layout and does not print that field label.
+      - Learn says the report layout filters the available reporting codes for a sales tax code.
+      - Learn names Reporting code, Report text, and Brief description.
+      - Learn says the reporting codes are later referred to on the Report setup FastTabs from the Sales tax code page, which is not a step here.
+      - Learn does not describe the result of Save.
+
+  - id: OOB-TAX-PERIOD-058
+    title: Create a sales tax settlement period
+    entity: sales tax
+    app: Finance and Operations
+    preconditions:
+      - The Sales tax settlement periods page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?sales tax settlement period\b'
+      - '(?i)^\s*set up (a |the )?sales tax settlement period\b'
+      - '(?i)^\s*add (a |the )?sales tax settlement period\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new sales tax settlement period should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Period intervals tab, select Add.
+        expected: A new period interval row should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select New period interval.
+        expected: Additional period intervals should be displayed.
+        fixed: true
+      - action: Close the page.
+        expected: The page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/set-up-sales-tax-settlement-periods
+        title: Set up sales tax settlement periods
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn starts at Tax, Indirect taxes, Sales tax, Sales tax settlement periods, which is not a step because the page is already open.
+      - The first entry step is Settlement period, Description, Authority, Terms of payment, the interval type, Period interval units, and the three checkboxes.
+      - Learn says the Authority value is chosen from a list and Terms of payment is chosen from a dropdown.
+      - Learn says to select a type for the settlement period intervals and does not print that field label.
+      - Learn names the checkboxes Use batch processing for sales tax settlement, Prevent generating offset tax transactions, and Include corrections, and it says to select or clear them.
+      - Learn says Include corrections is copied from the Sales tax tab on General ledger parameters and becomes available after the feature Enable Include corrections option on Sales tax settlement periods is enabled in Feature management, and it does not give those clicks.
+      - Learn gives a quarter of three months only as an example of Period interval units, not as a step value.
+      - The second entry step is From date and To date on the new period interval row.
+      - Learn says New period interval can create later periods automatically, and it does not describe that result.
+      - Learn does not print the close control label.
+
+  - id: OOB-TAX-POSTED-059
+    title: Filter posted sales tax
+    entity: sales tax
+    app: Finance and Operations
+    preconditions:
+      - The Posted sales tax page is open.
+    triggers:
+      - '(?i)^\s*filter posted sales tax\b'
+      - '(?i)^\s*show filters on posted sales tax\b'
+      - '(?i)^\s*view posted sales tax on the posted sales tax page\b'
+    required_fields: []
+    steps:
+      - action: Select Show filters.
+        expected: The filters should be displayed.
+        fixed: true
+      - action: Close the page.
+        expected: The page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/view-posted-sales-tax-transactions
+        title: View posted sales tax transactions
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn opens the page from the navigation pane and Modules, which is not a step because the page is already open.
+      - Learn does not name the filter fields that Show filters opens.
+      - Learn says the Delete action is not allowed for posted sales tax transactions.
+      - Learn does not print the close control label.
+      - Posted sales tax from a settlement interval is OOB-TAX-INTERVAL-060, and posted sales tax from a sales tax code is OOB-TAX-CODEPOST-061.
+
+  - id: OOB-TAX-INTERVAL-060
+    title: View posted sales tax for a settlement interval
+    entity: sales tax
+    app: Finance and Operations
+    preconditions:
+      - The Sales tax settlement periods page is open.
+    triggers:
+      - '(?i)^\s*view posted sales tax for (a |the )?settlement period interval\b'
+      - '(?i)^\s*open posted sales tax from (a |the )?settlement period\b'
+      - '(?i)^\s*select (a |the )?sales tax settlement interval\b'
+    required_fields: []
+    steps:
+      - action: Expand the Period intervals section.
+        expected: The Period intervals section should be displayed.
+        fixed: true
+      - action: Select the interval you are interested in.
+        expected: The list of posted sales tax transactions should be displayed.
+        fixed: true
+      - action: Close the page.
+        expected: The page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/view-posted-sales-tax-transactions
+        title: View posted sales tax transactions
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn opens the page from the navigation pane and Modules, which is not a step because the page is already open.
+      - Learn does not print a control label for the period interval row.
+      - Learn says you can further filter the posted sales tax list and does not name that filter control.
+      - Learn does not print the close control label.
+      - Filtering on the Posted sales tax page is OOB-TAX-POSTED-059.
+
+  - id: OOB-TAX-CODEPOST-061
+    title: View posted sales tax from a sales tax code
+    entity: sales tax
+    app: Finance and Operations
+    preconditions:
+      - The Sales tax codes page is open.
+    triggers:
+      - '(?i)^\s*view posted sales tax for (a |the )?sales tax code\b'
+      - '(?i)^\s*open posted sales tax from (a |the )?sales tax code\b'
+      - '(?i)^\s*show posted sales tax on (a |the )?sales tax code\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Sales tax code.
+        expected: The Sales tax code commands should be displayed.
+        fixed: true
+      - action: Select Posted sales tax.
+        expected: The posted sales tax transactions should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/view-posted-sales-tax-transactions
+        title: View posted sales tax transactions
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn opens the page from the navigation pane and Modules, which is not a step because the page is already open.
+      - Learn does not say to select a sales tax code before Sales tax code and Posted sales tax.
+      - Learn does not describe the page that Posted sales tax opens.
+      - Filtering on the Posted sales tax page is OOB-TAX-POSTED-059.
+
+  - id: OOB-TAX-PAYCODE-062
+    title: Run the sales tax payment by code report
+    entity: sales tax
+    app: Finance and Operations
+    preconditions:
+      - The Sales tax payment by code page is open.
+    triggers:
+      - '(?i)^\s*print (the )?sales tax payment by code report\b'
+      - '(?i)^\s*run (the )?sales tax payment by code report\b'
+      - '(?i)^\s*generate (the )?sales tax payment by code report\b'
+    required_fields: []
+    steps:
+      - action: Select the Report currency field.
+        expected: Accounting currency and Sales tax code currency should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/print-sales-tax-payment-by-code-report
+        title: Print the Sales tax payment by code report
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn starts at Tax, Inquiries and reports, Sales tax reports, Sales tax payment by code, which is not a step because the page is already open.
+      - Learn says in the Report currency field, select one of the following values, Accounting currency or Sales tax code currency.
+      - Learn says Accounting currency is the default and prints amounts in the accounting currency, and Sales tax code currency prints amounts in the currencies of sales tax codes.
+      - Learn says to turn on Generate the Sales tax payment by code report in the sales tax code currency in Feature management and does not give those clicks.
+      - Learn does not name a button that prints or runs the report after Report currency is set.
+      - The illustration refers to the Sales tax currency field on the sales tax code, which is not a step on this page.
+
+  - id: OOB-TAX-SPECTRANS-063
+    title: Filter the sales tax specification by ledger transaction report
+    entity: sales tax
+    app: Finance and Operations
+    preconditions:
+      - The Sales tax specification by ledger transaction report is open.
+    triggers:
+      - '(?i)^\s*filter (the )?sales tax specification by ledger transaction report\b'
+      - '(?i)^\s*set filters on (the )?sales tax specification by ledger transaction report\b'
+      - '(?i)^\s*limit (the )?sales tax specification by ledger transaction report\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/sales-tax-specification-by-ledger-transaction-report
+        title: Sales tax specification by ledger transaction report
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Date From and To, Main account From and To, Sales tax code From and To, Grouping, Subtotal by sales tax code, Totals only, and Main accounts only.
+      - Learn says Grouping is by ledger account or sales tax code, and it does not print those option labels beyond those words.
+      - Learn says set Subtotal by sales tax code, Totals only, and Main accounts only to Yes, and those values stay in Test Data rather than in the step.
+      - Learn does not name the button that generates the report.
+      - Learn says a filter condition such as an asterisk shows only non-tax accounts, and it does not name that filter field.
+      - Learn says Origin, Sales tax receivable, and Sales tax payable show 0 for tax accounts.
+
+skipped:
+  - url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/dual-currency-for-tax"
+    reason: The page explains dual currency sales tax calculation and does not give a click path.

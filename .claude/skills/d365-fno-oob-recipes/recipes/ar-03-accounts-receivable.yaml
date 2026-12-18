@@ -1,0 +1,1286 @@
+area: accounts-receivable
+recipes:
+  - id: OOB-AR-REVPARAM-SET-100
+    title: Set revenue recognition parameters
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The General ledger parameters page is open on the Revenue recognition tab.
+    triggers:
+      - '(?i)^\s*set (the )?revenue recognition parameters\b'
+      - '(?i)^\s*configure (the )?revenue recognition settings\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/revenue-recognition-setup
+        title: Revenue recognition setup
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says this functionality was deprecated in January 2024 and that new users should use subscription billing.
+      - Learn names Revenue recognition journal name, Enable discount allocation method, Include header discounts, Disable contract terms, and Post invoice corrections to Accounts receivable when reallocating.
+      - Learn says the journal is set up on the Journal names page and that the journal type must be Revenue recognition, and it does not print a New button for that setup.
+      - Learn says Deferred revenue, Deferred cost of goods sold, and Partial invoice revenue clearing are set on the Sales order tab of the Posting page, and it does not number those clicks.
+      - Learn says project posting accounts are set on the Ledger posting setup page and does not number those clicks.
+      - Learn says Feature management enables the Revenue recognition feature by default and that an organization can turn it off, and it does not number those clicks.
+
+  - id: OOB-AR-REVSCHED-NEW-101
+    title: Create a revenue schedule
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The Revenue schedules page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?revenue schedule\b'
+      - '(?i)^\s*set up (a |the )?revenue schedule\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Revenue schedule details.
+        expected: The general periods and the Recognize percentage values should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/revenue-recognition-setup
+        title: Revenue recognition setup
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Revenue schedule, Description, Occurrences, Automatic hold, Automatic contract terms, Recognition basis, and Recognition convention.
+      - Learn does not print a New button for the revenue schedule.
+      - Learn says the second entry step is Recognize percentage, that it can be changed when Recognition basis is Monthly, and that the total must equal 100 before the page is closed.
+      - Learn says a warning appears when the total does not equal 100 percent, and it does not print a save button.
+      - Learn also says to select the Revenue schedule field on the Item group or Released products Revenue recognition FastTab, and this recipe is the Revenue schedules page.
+      - Learn says this functionality was deprecated in January 2024 and that new users should use subscription billing.
+
+  - id: OOB-AR-REVPRICE-NEW-102
+    title: Enter a revenue price for a released product
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The Released products page is open for the product.
+    triggers:
+      - '(?i)^\s*enter (a |the )?revenue price for (a |the )?released product\b'
+      - '(?i)^\s*define (a |the )?revenue price\b'
+    required_fields: []
+    steps:
+      - action: Select the Sell tab.
+        expected: The Sell tab commands should be displayed.
+        fixed: true
+      - action: In the Revenue recognition group, select Revenue prices.
+        expected: The Revenue prices page should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/revenue-recognition-setup
+        title: Revenue recognition setup
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Item code, Item relation, Account code, Account/Group number, Currency, Amount or percent of list, Revenue allocation price, From date, and To date.
+      - Learn also names Is revenue allocation active, Revenue type, Exclude from carve out, Median price, Maximum tolerance, and Minimum tolerance on the Released products page, and it does not number those clicks.
+      - Learn says this functionality was deprecated in January 2024 and that new users should use subscription billing.
+
+  - id: OOB-AR-REVSETUP-BASIS-103
+    title: Open Setup basis for a post contract support item
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The Released products page is open for the product.
+    triggers:
+      - '(?i)^\s*open Setup basis for (a |the )?post contract support item\b'
+      - '(?i)^\s*add (a |the )?Setup basis record for (a |the )?supported item group\b'
+    required_fields: []
+    steps:
+      - action: Select the Sell tab.
+        expected: The Sell tab commands should be displayed.
+        fixed: true
+      - action: In the Revenue recognition group, select Setup basis.
+        expected: The Setup basis page should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/revenue-recognition-setup
+        title: Revenue recognition setup
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to add a record for each item group that the item is supporting, and it does not print the button that adds the record or the field labels on Setup basis.
+      - Learn says Setup basis is required when Enable discount allocation method is Yes and Revenue type is Post contract support.
+      - Learn says this functionality was deprecated in January 2024 and that new users should use subscription billing.
+
+  - id: OOB-AR-BUNDLE-ITEM-104
+    title: Set up a bundle item
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The released product for the bundle is open.
+    triggers:
+      - '(?i)^\s*set up (a |the )?bundle item\b'
+      - '(?i)^\s*mark (a |the )?released product as (a |the )?bundle\b'
+    required_fields: []
+    steps:
+      - action: On the Engineer FastTab, in the Production type field, set the item as a BOM item.
+        expected: The Production type field should show the BOM item setting.
+        fixed: true
+      - action: On the General FastTab, in the Bundle field, mark the item as a bundle item.
+        expected: The Bundle field should show the bundle item setting.
+        fixed: true
+      - action: Select the Engineer tab.
+        expected: The Engineer tab commands should be displayed.
+        fixed: true
+      - action: In the BOM group, select BOM versions.
+        expected: The BOM versions page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/revenue-recognition-setup
+        title: Revenue recognition setup
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says components are assigned on the BOM versions page and refers to the setup documentation for BOMs without listing those component clicks.
+      - Learn says bundle components must be assigned to an item model group where Stocked product is Yes.
+      - Learn says this functionality was deprecated in January 2024 and that new users should use subscription billing.
+
+  - id: OOB-AR-REVRECOG-JOURNAL-105
+    title: Create a journal to recognize deferred revenue
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The Recognize revenue page is open.
+    triggers:
+      - '(?i)^\s*recognize deferred revenue\b'
+      - '(?i)^\s*create (a |the )?revenue recognition journal\b'
+    required_fields: []
+    steps:
+      - action: Select Create journal.
+        expected: The Create journal dialog box should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: An informational message should show the number of transactions created and the journal where they are created.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/revenue-recognition-recognize-deferred-revenue
+        title: Recognize deferred revenue
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - The entry step is the Processing date options Selected date or Revenue schedule date, Transaction date, and As of date.
+      - Learn says the journal is not automatically posted.
+      - Learn says the schedule can be opened from an invoiced sales order or from Revenue recognition Periodic tasks, and it does not print the sales order control on this page.
+      - Learn says filters can use invoice dates, sales order, customer, project ID, or state, and it does not print the filter control labels.
+      - Learn says this functionality was deprecated in January 2024 and that new users should use subscription billing.
+
+  - id: OOB-AR-REVSCHED-EDIT-106
+    title: Edit a revenue recognition schedule line
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The revenue recognition schedule is open and the line is not processed.
+    triggers:
+      - '(?i)^\s*edit (a |the )?revenue recognition schedule line\b'
+      - '(?i)^\s*change (the )?recognize date on (a |the )?revenue schedule line\b'
+    required_fields: []
+    steps:
+      - action: Select the row.
+        expected: The schedule line should be selected.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/revenue-recognition-recognize-deferred-revenue
+        title: Recognize deferred revenue
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Recognize date, Amount to release, and Quantity to release as fields that can be changed before the line is processed.
+      - Learn says Amount to release can be decreased and cannot be increased.
+      - Learn says new lines cannot be added and existing lines cannot be deleted.
+      - Learn says this functionality was deprecated in January 2024 and that new users should use subscription billing.
+
+  - id: OOB-AR-REVSCHED-HOLD-107
+    title: Remove hold from a revenue schedule line
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The revenue recognition schedule is open and the line is on hold.
+    triggers:
+      - '(?i)^\s*remove hold from (a |the )?revenue schedule line\b'
+      - '(?i)^\s*clear (the )?on hold flag on (a |the )?revenue schedule line\b'
+    required_fields: []
+    steps:
+      - action: Select the row.
+        expected: The schedule line should be selected.
+        fixed: true
+      - action: Select Remove hold.
+        expected: The On hold flag should be cleared.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/revenue-recognition-recognize-deferred-revenue
+        title: Recognize deferred revenue
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the On hold flag can be set or cleared before the line is processed, and it names Remove hold only for clearing the flag.
+      - Learn says revenue cannot be recognized on lines that are on hold.
+      - Learn says this functionality was deprecated in January 2024 and that new users should use subscription billing.
+
+  - id: OOB-AR-REVCONTRACT-UPDATE-108
+    title: Update contract terms on a revenue schedule
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The revenue recognition schedule is open.
+    triggers:
+      - '(?i)^\s*update contract terms on (a |the )?revenue schedule\b'
+      - '(?i)^\s*change (the )?revenue schedule with Update contract terms\b'
+    required_fields: []
+    steps:
+      - action: Select a schedule line for the item.
+        expected: The schedule line should be selected.
+        fixed: true
+      - action: Select Update contract terms.
+        expected: A dialog box should show the contract start and end dates and the revenue schedule.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/revenue-recognition-recognize-deferred-revenue
+        title: Recognize deferred revenue
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the contract start and end dates, Number of occurrences, and the revenue schedule on the dialog.
+      - Learn says the contract cannot be changed if a revenue schedule with a matching number of occurrences does not exist.
+      - Learn says this functionality was deprecated in January 2024 and that new users should use subscription billing.
+
+  - id: OOB-AR-REVVOUCHER-VIEW-109
+    title: View voucher transactions for a recognized schedule line
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The revenue recognition schedule is open and the line shows an asterisk.
+    triggers:
+      - '(?i)^\s*view voucher transactions for (a |the )?recognized schedule line\b'
+      - '(?i)^\s*open voucher transactions on (a |the )?revenue recognition schedule\b'
+    required_fields: []
+    steps:
+      - action: Select Voucher transactions.
+        expected: The vouchers posted for that line should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/revenue-recognition-recognize-deferred-revenue
+        title: Recognize deferred revenue
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says an asterisk appears when more than one voucher was posted for the same schedule line.
+      - Learn also says to open Lines on the Revenue recognition journal page, and it names Account, Offset account, and the default amount without a separate command for those reads.
+      - Learn says this functionality was deprecated in January 2024 and that new users should use subscription billing.
+
+  - id: OOB-AR-REVPRICE-VIEW-110
+    title: View revenue price allocation on a sales order
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The sales order is open and Revenue price allocation is available.
+    triggers:
+      - '(?i)^\s*view revenue price allocation on (a |the )?sales order\b'
+      - '(?i)^\s*open (the )?Revenue price allocation page\b'
+    required_fields: []
+    steps:
+      - action: On the Manage tab, in the Revenue recognition group, select Revenue price allocation.
+        expected: The Revenue price allocation page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/revenue-recognition-so-basics
+        title: Revenue recognition on sales orders
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the button becomes available after the sales order is confirmed or the invoice is posted.
+      - Learn says Reallocate price with new order lines is covered by OOB-AR-REALLOC-RUN-117.
+      - Learn does not print the confirm, packing slip, or invoice button labels on this page.
+      - Learn says this functionality was deprecated in January 2024 and that new users should use subscription billing.
+
+  - id: OOB-AR-REVPRICE-UPDATE-111
+    title: Update revenue price allocation on a sales order
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The confirmed sales order is open and the invoice is not posted.
+    triggers:
+      - '(?i)^\s*update revenue price allocation on (a |the )?sales order\b'
+      - '(?i)^\s*rerun (the )?revenue price allocation\b'
+    required_fields: []
+    steps:
+      - action: On the Manage tab, in the Revenue recognition group, select Update revenue price allocation.
+        expected: The revenue price allocation should be updated.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/revenue-recognition-so-basics
+        title: Revenue recognition on sales orders
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the button is available after the sales order is confirmed and becomes unavailable after the sales order is invoiced.
+      - Learn does not describe a dialog after Update revenue price allocation.
+      - Learn says this functionality was deprecated in January 2024 and that new users should use subscription billing.
+
+  - id: OOB-AR-REVSCHED-EXPECT-112
+    title: View the expected revenue recognition schedule
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The confirmed sales order is open and the invoice is not posted.
+    triggers:
+      - '(?i)^\s*view (the )?expected revenue recognition schedule\b'
+      - '(?i)^\s*open (the )?Expected revenue recognition schedule page\b'
+    required_fields: []
+    steps:
+      - action: On the Manage tab, in the Revenue recognition group, select Expected revenue recognition schedule.
+        expected: The expected revenue schedule page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/revenue-recognition-so-basics
+        title: Revenue recognition on sales orders
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the button is available after the sales order is confirmed and becomes unavailable after the sales order is invoiced.
+      - Learn says this functionality was deprecated in January 2024 and that new users should use subscription billing.
+
+  - id: OOB-AR-REVSCHED-VIEW-113
+    title: View the revenue recognition schedule from a sales order
+    entity: sales order
+    app: Finance and Operations
+    preconditions:
+      - The invoiced sales order is open.
+    triggers:
+      - '(?i)^\s*view (the )?revenue recognition schedule from (a |the )?sales order\b'
+      - '(?i)^\s*open (the )?Revenue recognition schedule from (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: On the Manage tab, in the Revenue recognition group, select Revenue recognition schedule.
+        expected: The revenue recognition schedule should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/revenue-recognition-so-basics
+        title: Revenue recognition on sales orders
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the button becomes available after the sales order is invoiced.
+      - Learn says this functionality was deprecated in January 2024 and that new users should use subscription billing.
+
+  - id: OOB-AR-BUNDLE-CONFIRM-114
+    title: Confirm a sales order that contains a bundle
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The sales order with the bundle parent item is open.
+    triggers:
+      - '(?i)^\s*confirm (a |the )?sales order that contains (a |the )?bundle\b'
+      - '(?i)^\s*explode (a |the )?bundle through sales order confirmation\b'
+    required_fields: []
+    steps:
+      - action: Select the Sell tab.
+        expected: The Sell tab commands should be displayed.
+        fixed: true
+      - action: Select Confirm sales order.
+        expected: The confirmation dialog box should show the components of the bundle.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/rev-rec-bundles
+        title: Revenue recognition bundles
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says bundles must be exploded by selecting Confirm sales order on the Sell tab, and never by selecting BOM line under Explode on the Sales order line menu.
+      - Learn does not print a confirm button on the confirmation dialog.
+      - Learn says the parent item remains on the sales order with status Canceled after confirmation, and that status is not a step here.
+      - Learn says Commerce channels and the Prospect to cash solution do not support revenue recognition, including bundles.
+      - Learn refers to Revenue recognition setup for how to set up a bundle item.
+
+  - id: OOB-AR-BUNDLE-QTY-115
+    title: Adjust bundle component quantities
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The confirmed sales order shows the bundle component lines.
+    triggers:
+      - '(?i)^\s*adjust (the )?bundle component quantities\b'
+      - '(?i)^\s*reduce (the )?quantity on every bundle component\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/rev-rec-bundles
+        title: Revenue recognition bundles
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names quantity on the component lines and says the quantity must be reduced for all components of the bundle.
+      - Learn does not print a save button for the quantity change.
+      - Learn says the packing slip and invoice cannot be posted unless the quantities form a full bundle.
+      - Learn says a credit note can be created from the Sell tab and does not print that button label.
+
+  - id: OOB-AR-REALLOC-ARPOST-116
+    title: Set post invoice corrections to Accounts receivable
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The General ledger parameters page is open on the Revenue recognition tab.
+    triggers:
+      - '(?i)^\s*set post invoice corrections to Accounts receivable\b'
+      - '(?i)^\s*choose where reallocation invoice corrections post\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/rev-rec-reallocation
+        title: Revenue recognition reallocation
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Post invoice corrections to Accounts receivable option on the Revenue recognition tab.
+      - Learn says Yes creates a reversing document and a new invoice in Accounts receivable, and No limits the correction to General ledger.
+      - Learn does not print a save button on this page.
+
+  - id: OOB-AR-REALLOC-RUN-117
+    title: Run revenue price reallocation
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The Reallocate price with new order lines page is open.
+    triggers:
+      - '(?i)^\s*run (the )?revenue price reallocation\b'
+      - '(?i)^\s*reallocate (the )?revenue price with new order lines\b'
+    required_fields: []
+    steps:
+      - action: Select the sales orders in the Sales grid.
+        expected: The selected sales orders should be marked and the Lines grid should show the sales order lines.
+        fixed: true
+      - action: Select the sales order lines in the Lines grid.
+        expected: The selected sales order lines should be marked.
+        fixed: true
+      - action: Select Update reallocation.
+        expected: The Reallocated amount column should show the new revenue price amounts.
+        fixed: true
+      - action: Select Process.
+        expected: The Process command should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/rev-rec-reallocation
+        title: Revenue recognition reallocation
+        retrieved: "2026-12-18"
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/revenue-recognition-so-basics
+        title: Revenue recognition on sales orders
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the page can be opened from Reallocate price with new order lines on a sales order or from Revenue recognition Periodic tasks.
+      - Learn says Process cannot be reversed, and that Process runs the reallocation if Update reallocation was not selected first.
+      - Scenario pages say Process prompts for a posting date, and this page does not name that field.
+      - Learn says sales orders in one reallocation must be for the same customer account and the same transaction currency.
+      - Learn says a removed line does not appear in the Lines grid and still is considered.
+
+  - id: OOB-AR-REALLOC-VOUCHER-118
+    title: Preview the expected voucher for reallocation
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The Reallocate price with new order lines page is open and the sales order lines are selected.
+    triggers:
+      - '(?i)^\s*preview (the )?expected voucher for reallocation\b'
+      - '(?i)^\s*open (the )?Expected voucher page for reallocation\b'
+    required_fields: []
+    steps:
+      - action: Select Expected voucher.
+        expected: The Expected voucher page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/rev-rec-reallocation
+        title: Revenue recognition reallocation
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Expected voucher shows a preview of the accounting entries for invoiced lines, and that nothing is shown if no lines are invoiced.
+      - Learn says Expected voucher runs the reallocation if Update reallocation was not selected first.
+
+  - id: OOB-AR-REALLOC-VIEW-119
+    title: View revenue reallocation amounts
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The Reallocate price with new order lines page is open and the sales order lines are selected.
+    triggers:
+      - '(?i)^\s*view (the )?revenue reallocation amounts\b'
+      - '(?i)^\s*open (the )?Revenue reallocation page\b'
+    required_fields: []
+    steps:
+      - action: Select Revenue reallocation.
+        expected: A page that shows the revenue price allocation for the selected lines should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/rev-rec-reallocation
+        title: Revenue recognition reallocation
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the information on the Revenue reallocation page cannot be changed.
+
+  - id: OOB-AR-REALLOC-RESET-120
+    title: Reset reallocation data for the selected customer
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The Reallocate price with new order lines page is open for the customer.
+    triggers:
+      - '(?i)^\s*reset reallocation data for (the )?selected customer\b'
+      - '(?i)^\s*clear unprocessed reallocation data for (a |the )?customer\b'
+    required_fields: []
+    steps:
+      - action: Select Reset data for selected customer.
+        expected: The unprocessed reallocation data for the selected customer should be cleared.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/rev-rec-reallocation
+        title: Revenue recognition reallocation
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says this button clears unprocessed sales orders so that another user can complete the reallocation.
+      - Learn does not describe a confirmation dialog for Reset data for selected customer.
+
+  - id: OOB-AR-REVADJ-VOUCHER-121
+    title: View revenue adjustment vouchers on a sales order
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The invoiced sales order is open after reallocation.
+    triggers:
+      - '(?i)^\s*view revenue adjustment vouchers on (a |the )?sales order\b'
+      - '(?i)^\s*open (the )?reversing voucher from Revenue adjustments\b'
+    required_fields: []
+    steps:
+      - action: Select Voucher.
+        expected: The invoice journal should show the original accounting entry.
+        fixed: true
+      - action: Select Revenue adjustments.
+        expected: The Revenue adjustments commands should be displayed.
+        fixed: true
+      - action: Select Voucher.
+        expected: The reversing entry and the new accounting entry should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/rev-rec-reallocation-scenario-2
+        title: Revenue recognition reallocation - Scenario 2
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select Voucher on the sales order, then select Revenue adjustments on the Action Pane, and then select Voucher.
+      - Learn says the reversing entry and the new accounting entry cannot be viewed from Accounts receivable when Post invoice corrections to Accounts receivable is No.
+      - The reallocation clicks on this page are covered by OOB-AR-REALLOC-RUN-117 and OOB-AR-REALLOC-VOUCHER-118.
+
+  - id: OOB-AR-SO-MODIFY-YES-122
+    title: Confirm modifying a fully invoiced sales order
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - A prompt asks to confirm modifying the fully invoiced sales order.
+    triggers:
+      - '(?i)^\s*confirm modifying (a |the )?fully invoiced sales order\b'
+      - '(?i)^\s*accept (the )?prompt to modify (a |the )?fully invoiced sales order\b'
+    required_fields: []
+    steps:
+      - action: Select Yes.
+        expected: The Yes selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/rev-rec-reallocation-scenario-3
+        title: Revenue recognition reallocation - Scenario 3
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the customer is prompted to confirm that they want to modify the fully invoiced sales order, and they select Yes.
+      - Learn does not print the prompt title.
+      - Learn says to enter a posting date when Process is selected, and it does not name that field.
+      - The reallocation clicks on this page are covered by OOB-AR-REALLOC-RUN-117, and the revenue adjustment voucher clicks are covered by OOB-AR-REVADJ-VOUCHER-121.
+
+  - id: OOB-AR-DEPOSIT-PAY-123
+    title: Enter customer payments for a deposit slip
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Payment journal page is open.
+    triggers:
+      - '(?i)^\s*enter customer payments for (a |the )?deposit slip\b'
+      - '(?i)^\s*record customer payments to include on (a |the )?deposit slip\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new payment journal should be ready for entry.
+        fixed: true
+      - action: In the Name field, select the journal name.
+        expected: The selected journal name should be shown.
+        fixed: true
+      - action: Select Lines.
+        expected: The journal lines should be displayed.
+        fixed: true
+      - action: In the Account field, select the customer.
+        expected: The selected customer should be shown.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Mark the Use a deposit slip option.
+        expected: The Use a deposit slip option should be marked.
+        fixed: true
+      - action: Select New.
+        expected: A new journal line should be ready for entry.
+        fixed: true
+      - action: In the Account field, select the customer.
+        expected: The selected customer should be shown.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Mark the box Use a deposit slip.
+        expected: The Use a deposit slip box should be marked.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/deposit-customer-payments
+        title: Deposit customer payments
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The entry steps are Credit and Payment reference.
+      - Learn uses the USMF journal name CustPay, and that demo value is not entered here.
+      - Learn says the Credit amount can be left blank and calculated by selecting the paid invoices.
+      - Learn says Payment reference is required to include the payment on a deposit slip.
+      - Learn says Use a deposit slip should be Yes when the payment should be included in the deposit.
+      - Learn states this task uses the USMF demo company.
+      - Learn opens the journal from Accounts receivable, Payments, Payment journal.
+
+  - id: OOB-AR-DEPOSIT-SLIP-124
+    title: Generate a deposit slip for customer payments
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The customer payment journal lines are entered and Use a deposit slip is marked.
+    triggers:
+      - '(?i)^\s*generate (a |the )?deposit slip for customer payments\b'
+      - '(?i)^\s*create (a |the )?deposit slip from (the )?payment journal\b'
+    required_fields: []
+    steps:
+      - action: Select Post.
+        expected: The post command should be accepted.
+        fixed: true
+      - action: Select Functions.
+        expected: The Functions commands should be displayed.
+        fixed: true
+      - action: Select Deposit slip.
+        expected: The deposit slip page should be displayed.
+        fixed: true
+      - action: Select OK.
+        expected: The deposit slip creation page should be displayed.
+        fixed: true
+      - action: Select OK.
+        expected: The print deposit slip step should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/deposit-customer-payments
+        title: Deposit customer payments
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says payments must be posted before the deposit slip can be generated.
+      - Learn says the first OK creates the deposit slip and the second OK prints the deposit slip, and that the print step is not required.
+      - Learn states this task uses the USMF demo company.
+
+  - id: OOB-AR-CUSTBANK-NEW-125
+    title: Create a customer bank account for a direct debit mandate
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The All customers page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?customer bank account for (a |the )?direct debit mandate\b'
+      - '(?i)^\s*add (a |the )?customer bank account for direct debit\b'
+    required_fields: []
+    steps:
+      - action: In the list, select the customer.
+        expected: The customer should be selected.
+        fixed: true
+      - action: On the Action Pane, click Customer.
+        expected: The Customer commands should be displayed.
+        fixed: true
+      - action: Click Bank accounts.
+        expected: The customer bank accounts page should be displayed.
+        fixed: true
+      - action: Click New.
+        expected: A new customer bank account should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Click Save.
+        expected: The save should be accepted.
+        fixed: true
+      - action: Close the page.
+        expected: The page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/create-direct-debit-mandate-customer
+        title: Create a direct debit mandate for a customer
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - The entry step is Bank account, Name, IBAN, and Currency.
+      - Learn uses the USMF customer US-001 as an example, and that demo value is not entered here.
+
+  - id: OOB-AR-BANK-DEBITID-126
+    title: Enter the Direct debit ID on the company bank account
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Bank accounts page is open.
+    triggers:
+      - '(?i)^\s*enter (the )?Direct debit ID on (the )?company bank account\b'
+      - '(?i)^\s*set (the )?Direct debit ID for (a |the )?bank account\b'
+    required_fields: []
+    steps:
+      - action: In the list, find and select the bank account.
+        expected: The bank account should be selected.
+        fixed: true
+      - action: In the list, click the link in the selected row.
+        expected: The bank account record should be displayed.
+        fixed: true
+      - action: Click Edit.
+        expected: The bank account should be ready for edit.
+        fixed: true
+      - action: Expand the Additional identification FastTab.
+        expected: The Additional identification FastTab should be expanded.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Close the page.
+        expected: The page should close.
+        fixed: true
+      - action: Close the page.
+        expected: The page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/create-direct-debit-mandate-customer
+        title: Create a direct debit mandate for a customer
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The entry step is Direct debit ID and IBAN.
+      - Learn does not print the label of the link in the selected row.
+      - Learn opens Bank accounts from Cash and bank management, Bank accounts, Bank accounts.
+
+  - id: OOB-AR-PAYMETHOD-MANDATE-127
+    title: Create an electronic payment method that requires a mandate
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Methods of payment page is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?electronic payment method that requires (a |the )?mandate\b'
+      - '(?i)^\s*set up (a |the )?direct debit method of payment\b'
+    required_fields: []
+    steps:
+      - action: Click New.
+        expected: A new method of payment should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Yes in the Require mandate field.
+        expected: The Require mandate field should show Yes.
+        fixed: true
+      - action: Close the page.
+        expected: The page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/create-direct-debit-mandate-customer
+        title: Create a direct debit mandate for a customer
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The entry step is Method of payment, Description, and Payment type.
+      - Learn says Payment type for a direct debit mandate method of payment must be Electronic payment.
+      - Learn opens Methods of payment from Accounts receivable, Payments setup, Methods of payment.
+
+  - id: OOB-AR-MANDATE-ADD-128
+    title: Add a direct debit mandate to a customer
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The All customers page is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?direct debit mandate to (a |the )?customer\b'
+      - '(?i)^\s*create (a |the )?direct debit mandate for (a |the )?customer\b'
+    required_fields: []
+    steps:
+      - action: In the list, select the customer.
+        expected: The customer should be selected.
+        fixed: true
+      - action: Click Edit.
+        expected: The customer should be ready for edit.
+        fixed: true
+      - action: Expand the Payment defaults FastTab.
+        expected: The Payment defaults FastTab should be expanded.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Direct debit mandates FastTab.
+        expected: The Direct debit mandates FastTab should be expanded.
+        fixed: true
+      - action: Click Add.
+        expected: The mandate entry should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Click OK.
+        expected: The mandate should be added.
+        fixed: true
+      - action: Click Print.
+        expected: The Print commands should be displayed.
+        fixed: true
+      - action: Click Mandate report.
+        expected: The mandate report should be displayed.
+        fixed: true
+      - action: Close the page.
+        expected: The page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/create-direct-debit-mandate-customer
+        title: Create a direct debit mandate for a customer
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The first entry step is Method of payment. Learn says enter or select a value.
+      - The second entry step is Bank account, Creditor bank account, and Payment frequency. Learn says enter or select the bank accounts.
+      - Learn repeats Expand the Payment defaults FastTab after the Method of payment step, and this recipe expands it once.
+      - Learn uses the USMF customer US-001 as an example, and that demo value is not entered here.
+
+  - id: OOB-AR-MANDATE-SIGN-129
+    title: Enter the signature date on a direct debit mandate
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The customer with the printed direct debit mandate is open.
+    triggers:
+      - '(?i)^\s*enter (the )?signature date on (a |the )?direct debit mandate\b'
+      - '(?i)^\s*sign (a |the )?direct debit mandate\b'
+    required_fields: []
+    steps:
+      - action: Click Edit.
+        expected: The customer should be ready for edit.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Click Yes.
+        expected: The Yes selection should be accepted.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Click OK.
+        expected: The OK selection should be accepted.
+        fixed: true
+      - action: Close the page.
+        expected: The page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/create-direct-debit-mandate-customer
+        title: Create a direct debit mandate for a customer
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The first entry step is Signature date.
+      - Learn says to enter the location where the mandate was signed, and it does not print that field label.
+      - Learn does not print the label of the dialog that appears after Click Yes.
+
+  - id: OOB-AR-FTI-MANDATE-130
+    title: Create a free text invoice with a direct debit mandate
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The All free text invoices page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?free text invoice with (a |the )?direct debit mandate\b'
+      - '(?i)^\s*add (a |the )?direct debit mandate to (a |the )?free text invoice\b'
+    required_fields: []
+    steps:
+      - action: Click New.
+        expected: A new free text invoice should be ready for entry.
+        fixed: true
+      - action: Select the customer that has the mandate.
+        expected: The selected customer should be shown.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/create-direct-debit-mandate-customer
+        title: Create a direct debit mandate for a customer
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The entry step is Direct debit mandate ID. Learn says enter or select a value.
+      - Learn does not print a save or post button on this invoice section.
+      - Learn opens All free text invoices from Accounts receivable, Invoices, All free text invoices.
+
+  - id: OOB-AR-PAY-SETTLEMULTI-131
+    title: Settle multiple customer invoices from one payment
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The customer payment is entered on the payment journal.
+    triggers:
+      - '(?i)^\s*settle multiple customer invoices from one payment\b'
+      - '(?i)^\s*mark customer invoices that span multiple discount periods\b'
+    required_fields: []
+    steps:
+      - action: Open the Settle transactions page.
+        expected: The Settle transactions page should be displayed.
+        fixed: true
+      - action: Mark the invoice lines for settlement.
+        expected: The invoice lines should be marked.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/customer-payment-settle-multiple-invoices-multiple-discount-periods
+        title: Use one payment to settle invoices that span multiple discount periods
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The entry step is Amount to settle on each marked line.
+      - Learn says the Settle transactions page is opened after the payment is created, and it does not print the button label that opens the page.
+      - Learn names Cash discount amount and Cash discount taken when a line is selected.
+      - The invoice numbers, customer, dates, and amounts on this page are scenario values and are not entered here.
+      - Learn says settlement parameters are on the Accounts receivable parameters page and does not give those clicks.
+
+  - id: OOB-AR-PAY-SETTLEPARTIAL-132
+    title: Keep the journal amount when marked invoices differ
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The payment amount is entered and the Settle transactions page is open.
+    triggers:
+      - '(?i)^\s*keep (the )?journal amount when marked invoices differ\b'
+      - '(?i)^\s*decline changing (the )?journal amount for marked customer invoices\b'
+    required_fields: []
+    steps:
+      - action: Mark the invoice lines for settlement.
+        expected: The invoice lines should be marked.
+        fixed: true
+      - action: Close the Settle transactions page.
+        expected: A message should ask whether to change the journal amount.
+        fixed: true
+      - action: Click No.
+        expected: The No selection should be accepted.
+        fixed: true
+      - action: Post the journal.
+        expected: The post command should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/customer-payment-settle-multiple-invoices-multiple-discount-periods
+        title: Use one payment to settle invoices that span multiple discount periods
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn quotes the message The total amount of marked transactions is different from the journal amount. Change journal amount.
+      - Learn says to click No when the payment amount should stay unchanged, and it does not print a Post button label on this page.
+      - Learn does not print the close control for the Settle transactions page.
+      - The invoice numbers, customer, dates, and amounts on this page are scenario values and are not entered here.
+
+  - id: OOB-AR-CASHDISC-VIEW-133
+    title: View cash discount dates on Settle transactions
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Customer or Customer transactions page is open for the invoice.
+    triggers:
+      - '(?i)^\s*view cash discount dates on Settle transactions\b'
+      - '(?i)^\s*open (the )?Cash discount tab for (a |the )?customer invoice\b'
+    required_fields: []
+    steps:
+      - action: Open the Settle transactions page.
+        expected: The Settle transactions page should be displayed.
+        fixed: true
+      - action: Click the Cash discount tab.
+        expected: The cash discount dates and amounts should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/settle-partial-customer-payment-or-final-payment-before-discount
+        title: Settle partial and final payments in full before the discount date
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the Settle transactions page can be opened from the Customer or Customer transactions page, and it does not print the button label that opens the page.
+      - Learn names Cash discount date, Cash discount amount, Use cash discount, Cash discount taken, and Cash discount amount to take.
+      - The invoice numbers, customer, dates, and amounts on this page are scenario values and are not entered here.
+
+  - id: OOB-AR-PAY-ENTERCUST-134
+    title: Record a partial customer payment on Enter customer payments
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - A new payment journal is open.
+    triggers:
+      - '(?i)^\s*record (a |the )?partial customer payment on Enter customer payments\b'
+      - '(?i)^\s*enter (a |the )?partial customer payment without journal lines\b'
+    required_fields: []
+    steps:
+      - action: Display the Enter customer payments page.
+        expected: The Enter customer payments page should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Mark the invoice.
+        expected: The invoice should be marked.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/settle-partial-customer-payment-or-final-payment-before-discount
+        title: Settle partial and final payments in full before the discount date
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The entry step is the payment amount and Amount to pay.
+      - Learn says this path does not select Lines, and it does not print the control that opens Enter customer payments.
+      - Learn says a partial cash discount can appear in the grid at the bottom of the page.
+      - The invoice numbers, customer, dates, and amounts on this page are scenario values and are not entered here.
+
+  - id: OOB-AR-PAY-SETTLELINES-135
+    title: Settle a partial customer payment from journal lines
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The payment journal is open.
+    triggers:
+      - '(?i)^\s*settle (a |the )?partial customer payment from journal lines\b'
+      - '(?i)^\s*mark (a |the )?customer invoice from payment journal lines\b'
+    required_fields: []
+    steps:
+      - action: Click Lines.
+        expected: The payment journal lines should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Open the Settle transactions page.
+        expected: The Settle transactions page should be displayed.
+        fixed: true
+      - action: Mark the invoice.
+        expected: The invoice should be marked.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Close the Settle transactions page.
+        expected: A payment line should be created in the journal.
+        fixed: true
+      - action: Post the journal.
+        expected: The post command should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/settle-partial-customer-payment-or-final-payment-before-discount
+        title: Settle partial and final payments in full before the discount date
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The first entry step is the customer on the journal line. Learn does not print that field label on this page.
+      - The second entry step is Amount to settle.
+      - Learn says to open the Settle transactions page and does not print the button label that opens it.
+      - Learn says to post the journal and does not print a Post button label on this page.
+      - The invoice numbers, customer, dates, and amounts on this page are scenario values and are not entered here.
+
+  - id: OOB-AR-CUST-TRANSACTIONS-136
+    title: Open customer transactions from the Customers page
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Customers page is open and the customer is selected.
+    triggers:
+      - '(?i)^\s*open customer transactions from (the )?Customers page\b'
+      - '(?i)^\s*view (the )?customer invoice with (the )?Transactions button\b'
+    required_fields: []
+    steps:
+      - action: Select Transactions.
+        expected: The customer transactions should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/settle-partial-customer-payment-before-discount-or-final-payment-after
+        title: Settle partial payment before discount date with final payment after discount date
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names the Transactions button on the Customers page.
+      - The invoice numbers, customer, dates, and amounts on this page are scenario values and are not entered here.
+
+  - id: OOB-AR-PAY-SETTLEDISC-137
+    title: Settle a customer payment before or after the discount date
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The payment journal is open and the customer payment is recorded.
+    triggers:
+      - '(?i)^\s*settle (a |the )?customer payment before or after (the )?discount date\b'
+      - '(?i)^\s*mark (a |the )?customer invoice for (a |the )?partial payment settlement\b'
+    required_fields: []
+    steps:
+      - action: Open the Settle transactions page.
+        expected: The Settle transactions page should be displayed.
+        fixed: true
+      - action: Mark the invoice for settlement.
+        expected: The invoice should be marked.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Post the payment.
+        expected: The post command should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/settle-partial-customer-payment-before-discount-or-final-payment-after
+        title: Settle partial payment before discount date with final payment after discount date
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The entry step is Amount to settle.
+      - Learn says the payment is recorded by using the Payment journal and then the Settle transactions page is opened, and it does not print the button label that opens Settle transactions.
+      - Learn says settlement can adjust Amount to settle when that value is not changed.
+      - Learn says to post the payment and does not print a Post button label on this page.
+      - The invoice numbers, customer, dates, and amounts on this page are scenario values and are not entered here.
+
+  - id: OOB-AR-CASHDISC-ALWAYS-138
+    title: Set Use cash discount on a marked customer invoice
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Settle transactions page is open and the invoice is marked.
+    triggers:
+      - '(?i)^\s*set Use cash discount on (a |the )?marked customer invoice\b'
+      - '(?i)^\s*override (the )?cash discount on (a |the )?remaining customer payment\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/settle-partial-customer-payment-before-discount-or-final-payment-after
+        title: Settle partial payment before discount date with final payment after discount date
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Use cash discount field and the values Always and Normal.
+      - Learn says Always overrides Calculate cash discounts for partial payments, and Normal leaves the remaining discount untaken.
+      - The invoice numbers, customer, dates, and amounts on this page are scenario values and are not entered here.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/rev-rec-reallocation-scenario-1
+    reason: The page is a worked example of Update reallocation, Expected voucher, and Process already covered by OOB-AR-REALLOC-RUN-117 and OOB-AR-REALLOC-VOUCHER-118, and it does not name the posting date field.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/rev-rec-reallocation-scenario-4
+    reason: The page repeats reallocation clicks covered by OOB-AR-REALLOC-RUN-117 and revenue adjustment voucher clicks covered by OOB-AR-REVADJ-VOUCHER-121, and removing a sales order line has no printed button.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/centralized-payments-accounts-receivable
+    reason: The page shows centralized payment posting examples and does not give a click-by-click user sequence.

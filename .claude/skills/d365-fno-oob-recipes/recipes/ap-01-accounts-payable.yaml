@@ -1,0 +1,1130 @@
+area: accounts-payable
+recipes:
+  - id: OOB-AP-POSTING-DATE-001
+    title: Set automatic vendor invoice posting date adjustment
+    entity: vendor invoice
+    app: Finance and Operations
+    preconditions:
+      - The Account payable parameters page is open.
+    triggers:
+      - '(?i)^\s*adjust (the )?vendor invoice posting date\b'
+      - '(?i)^\s*set (the )?invoice posting date adjustment\b'
+      - '(?i)^\s*change (the )?vendor invoice posting date automatically\b'
+    required_fields: []
+    steps:
+      - action: "On the Ledger and sales tax tab, in the Adjust invoice posting date automatically field, select No change, Always change posting date to system date, Change posting date to system date when posting date period is closed or on hold, or Change posting date to first day of new period when posting date period is closed or on hold."
+        expected: The selected adjustment value should be shown in Adjust invoice posting date automatically.
+        fixed: true
+      - action: "In the Adjust invoice posting date to next year's open period option, select Block with error or Allowed with warning."
+        expected: The selected next year option should be shown.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-invoice-dates"
+        title: Vendor invoice dates
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn says the numbered procedure starts by going to Account payable > Setup > Account payable parameters, and this recipe starts with that page open."
+      - "Learn says Adjust invoice posting date to next year's open period is enabled only when Adjust invoice posting date automatically is not No change."
+      - "Learn says No change is selected by default for Adjust invoice posting date automatically, and Block with error is selected by default for the next year option."
+      - "Learn says the setting affects Vendor invoice, Invoice register journal, and Invoice journal."
+      - "Learn describes Default exchange rate date on the General tab and does not give a click sequence for that field."
+
+  - id: OOB-AP-DISTRIBUTE-002
+    title: Distribute amounts on a vendor invoice
+    entity: vendor invoice
+    app: Finance and Operations
+    preconditions:
+      - The Vendor invoice page is open.
+    triggers:
+      - '(?i)^\s*distribute (the )?amounts on (a |the )?vendor invoice\b'
+      - '(?i)^\s*modify accounting distributions for (a |the )?vendor invoice line\b'
+    required_fields: []
+    steps:
+      - action: Select Distribute amounts.
+        expected: The accounting distributions for the line and any child lines should be displayed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/accounting-distributions-subledger-journal-entries-vendor-invoices"
+        title: Accounting distributions and journal entries for vendor invoices
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn says Distribute amounts views and modifies the accounting distributions for an individual line and any child lines."
+      - "Learn says child-line distributions can be opened from the Sales tax transactions page or the Charges transactions page, and it does not give those clicks."
+      - "Learn says header amounts such as charges or currency rounding, and line amounts, can be modified, and it does not name the modify controls."
+
+  - id: OOB-AP-VIEW-DIST-003
+    title: View distributions on a vendor invoice
+    entity: vendor invoice
+    app: Finance and Operations
+    preconditions:
+      - The Vendor invoice page is open.
+    triggers:
+      - '(?i)^\s*view distributions on (a |the )?vendor invoice\b'
+      - '(?i)^\s*view (the )?accounting distributions for all (vendor invoice )?lines\b'
+    required_fields: []
+    steps:
+      - action: Select View distributions.
+        expected: The accounting distributions for all lines on the document should be displayed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/accounting-distributions-subledger-journal-entries-vendor-invoices"
+        title: Accounting distributions and journal entries for vendor invoices
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn says View distributions shows the accounting distributions for all lines and header and line amounts, and that the distributions cannot be modified from this view."
+
+  - id: OOB-AP-DIST-BATCH-004
+    title: Post a pending vendor invoice with distribution process splitting
+    entity: vendor invoice
+    app: Finance and Operations
+    preconditions:
+      - The Pending vendor invoice list is open.
+    triggers:
+      - '(?i)^\s*post (a |the )?vendor invoice with distribution process splitting\b'
+      - '(?i)^\s*enable batch processing for (a |the )?pending vendor invoice\b'
+    required_fields: []
+    steps:
+      - action: Select Process > Setup > Batch.
+        expected: The batch setup should be displayed.
+        fixed: true
+      - action: Select Post.
+        expected: The Post document with distribution process splitting post job should start.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/accounting-distributions-subledger-journal-entries-vendor-invoices"
+        title: Accounting distributions and journal entries for vendor invoices
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to go to Pending vendor invoice list, and this recipe starts with that list open."
+      - "Learn does not describe the screen after Process, Setup, or Batch."
+      - "Learn says this process is enabled when the Enable vendor invoice posting to split distribution steps feature is activated."
+      - "Learn names Enable the vendor invoice to be posted in two stages and does not give its clicks."
+      - "Learn lists View the invoice total, View the sales tax, View the subledger journal, View accounting distributions, Place the vendor invoice on hold, and Post the vendor invoice as ways to calculate tax, and it does not print those control labels on this page except Post in the batch procedure."
+
+  - id: OOB-AP-VENDOR-COPY-005
+    title: Copy a vendor from the party name search
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The All vendors new record page is open.
+    triggers:
+      - '(?i)^\s*copy (a |the )?vendor from (the )?name search\b'
+      - '(?i)^\s*copy (a |the )?vendor by (the )?party name\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: A search dialog box should show a list of parties.
+        fixed: false
+        fields_from: story
+      - action: Select the party.
+        expected: Additional information should appear on the right side of the dialog box.
+        fixed: true
+      - action: Set the Copy vendor option to Yes.
+        expected: The Legal entity field should appear.
+        fixed: true
+      - action: In the Legal entity field, select the legal entity.
+        expected: The selected legal entity should be shown.
+        fixed: true
+      - action: Select Select.
+        expected: The new vendor should be created.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-copy"
+        title: Copy vendors by using shared number sequences
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn says to select New on the All vendors list page to open the All vendors, new record page, and this recipe starts with that new record page open."
+      - "Learn says to enter one or more characters in the Name field."
+      - "Learn says the General tab, Roles tab, and Tax registration ID tab show party details after a party is selected."
+      - "Learn says Copy vendor defaults to No, and a party can be copied only if it has a vendor role in a legal entity that is not the current legal entity."
+      - "Learn says Legal entity defaults to the one legal entity when the vendor exists in only one legal entity."
+      - "Learn says to change the vendor number sequence on Accounts payable parameters and select the Number sequences tab, and it does not name the vendor number sequence control."
+
+  - id: OOB-AP-VENDOR-TAXCOPY-006
+    title: Copy a vendor by tax exempt number search
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The All vendors page is open.
+    triggers:
+      - '(?i)^\s*copy (a |the )?vendor by tax exempt number\b'
+      - '(?i)^\s*copy (a |the )?vendor (using|with) (the )?tax exempt number search\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select the Vendor tab.
+        expected: The Registration group should be displayed.
+        fixed: true
+      - action: In the Registration group, select Tax exempt number search.
+        expected: The Tax exempt number search dialog box should be displayed.
+        fixed: true
+      - action: Select the vendor.
+        expected: The Copy vendor option should appear.
+        fixed: true
+      - action: Set the Copy vendor option to Yes.
+        expected: The Copy vendor option should be set to Yes.
+        fixed: true
+      - action: Select Select.
+        expected: The new vendor should be created.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-copy"
+        title: Copy vendors by using shared number sequences
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says Tax exempt number search is in the Registration group on the Vendor tab on the Action Pane of the All vendors page."
+      - "Learn says the dialog shows tax exempt numbers, the vendor ID, the vendor name, and the legal entity."
+      - "Learn says a vendor can be copied only if it is in a legal entity that is not the current legal entity."
+      - "Learn says Copy vendor defaults to No."
+      - "Learn does not describe the screen after the Vendor tab is selected beyond naming the Registration group."
+
+  - id: OOB-AP-PAYSCHED-MERGE-007
+    title: Merge a payment schedule
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Settle transactions page is open.
+    triggers:
+      - '(?i)^\s*merge (a |the )?payment schedule\b'
+      - '(?i)^\s*merge open transactions from (a |the )?payment schedule\b'
+    required_fields: []
+    steps:
+      - action: Select Payment schedule.
+        expected: The Payment schedule commands should be displayed.
+        fixed: true
+      - action: Select Merge payment schedule.
+        expected: The open transactions from the payment schedule should be displayed.
+        fixed: true
+      - action: Mark the open transactions that the payment schedule splits.
+        expected: The marked open transactions should be shown.
+        fixed: true
+      - action: Select Mark as primary payment.
+        expected: The main payment should be selected.
+        fixed: true
+      - action: Select Merge payment schedule.
+        expected: The marked transactions should be combined into one payment that has the primary payment due date.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/payment-invoice-journal"
+        title: Apply a payment schedule to the invoice journal
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says some or all of the functionality in the article is available as part of a preview release and is subject to change."
+      - "Learn says the merge starts with Dynamics 365 Finance release 10.0.42 and needs the Merge payment schedule for customer transactions or vendor transactions feature in Feature management."
+      - "Learn says to go to All vendors or All customers > Transactions > Settle transactions, and this recipe starts with Settle transactions open."
+      - "Learn does not describe the screen after Payment schedule or the first Merge payment schedule."
+      - "Learn says the Apply payment schedule to invoice journal feature adds a Payment schedule field on the Invoice journal page, and it does not give the clicks that change that field."
+      - "Learn gives menu paths to review open vendor invoices, payment schedules, terms of payment, and the vendor Payment tab, and it does not give clicks on those pages."
+
+  - id: OOB-AP-MATCH-APPROVE-008
+    title: Approve posting with matching discrepancies
+    entity: vendor invoice
+    app: Finance and Operations
+    preconditions:
+      - The Invoice matching details page is open.
+    triggers:
+      - '(?i)^\s*approve posting with matching discrepancies\b'
+      - '(?i)^\s*allow (an |the )?invoice posting with matching discrepancies\b'
+    required_fields: []
+    steps:
+      - action: Select the Approve posting with matching discrepancies toggle.
+        expected: The Approve posting with matching discrepancies toggle should be selected.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/three-way-matching-policies"
+        title: Three-way matching policies
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn says to select this toggle before the invoice can be posted when approval is required for invoices with matching discrepancies."
+      - "Learn does not describe the screen after the toggle is selected."
+      - "The rest of the page is worked examples and does not give a general click path."
+
+  - id: OOB-AP-MATCH-PARAM-009
+    title: Set up Accounts payable invoice matching validation parameters
+    entity: vendor invoice
+    app: Finance and Operations
+    preconditions:
+      - The Accounts payable parameters page is open.
+    triggers:
+      - '(?i)^\s*set up (accounts payable |ap )?invoice matching validation\b'
+      - '(?i)^\s*enable invoice matching validation\b'
+      - '(?i)^\s*configure (the )?invoice matching parameters\b'
+    required_fields: []
+    steps:
+      - action: Select the Invoice validation tab.
+        expected: The Invoice validation tab should be displayed.
+        fixed: true
+      - action: Select or clear the Enable invoice matching validation checkbox.
+        expected: The Enable invoice matching validation checkbox should show the chosen state.
+        fixed: true
+      - action: In the Post invoice with discrepancies field, select Allow with warning.
+        expected: Allow with warning should be shown in Post invoice with discrepancies.
+        fixed: true
+      - action: In the Automatically update invoice header match status field, select Yes or No.
+        expected: The selected match status should be shown.
+        fixed: true
+      - action: Select or clear the Match invoice totals checkbox.
+        expected: The Match invoice totals checkbox should show the chosen state.
+        fixed: true
+      - action: In the Line matching policy field, select Not required, Two-Way Match, or Three-Way Match.
+        expected: The selected line matching policy should be shown.
+        fixed: true
+      - action: In the Allow matching policy override field, select a value.
+        expected: The selected override value should be shown.
+        fixed: true
+      - action: In the Match price totals field, select None, Percentage, Amount, or Percentage and amount.
+        expected: The selected price total match should be shown.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Display price total match icon field, select If greater than or less than tolerance.
+        expected: If greater than or less than tolerance should be shown.
+        fixed: true
+      - action: Select the Match charges check box.
+        expected: The Match charges check box should be selected.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/tasks/set-up-accounts-payable-invoice-matching-validation"
+        title: Set up Accounts payable invoice matching validation
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to go to Accounts payable > Setup > Accounts payable parameters, and this recipe starts with that page open."
+      - "Learn names Allow with warning so a discrepancy can show a visual indication and still be posted, and so workflows are not approved twice. Other Post invoice with discrepancies option labels are not printed."
+      - "Learn recommends Yes for Automatically update invoice header match status."
+      - "Learn says to select whether an icon is displayed for invoice totals matching and does not print that field label."
+      - "Learn does not print the option labels for Allow matching policy override."
+      - "Learn names Invoice totals tolerance percentage, Purchase price total tolerance percent, and Purchase price total tolerance for the entry step. Purchase price total tolerance percent is available when Match price totals is Percentage or Percentage and amount. Purchase price total tolerance is available when Match price totals is Amount or Percentage and amount."
+      - "Learn says the purchase price total tolerance amount is in the accounting currency and does not print a currency control."
+      - "Learn describes a positive discrepancy only display for Display price total match icon and does not print that option label. The printed option is If greater than or less than tolerance."
+      - "Learn also says to select If greater than or less than tolerance in the Display unit price match icon field when tracking negative price tolerance percentages. That step is omitted here so this procedure stays within twelve steps."
+      - "Learn tells you to open Price tolerances and enter price tolerance percentages, and it does not name those entry controls."
+
+  - id: OOB-AP-MATCH-TOLERANCE-010
+    title: Set invoice totals matching tolerance for a vendor
+    entity: vendor invoice
+    app: Finance and Operations
+    preconditions:
+      - The Invoice totals tolerances page is open.
+    triggers:
+      - '(?i)^\s*set (the )?invoice totals tolerance for (a |the )?vendor\b'
+      - '(?i)^\s*enter (a |the )?vendor invoice totals tolerance\b'
+    required_fields: []
+    steps:
+      - action: Select a Vendor account.
+        expected: The selected vendor account should be shown.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered variance percentage should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/tasks/set-up-accounts-payable-invoice-matching-validation"
+        title: Set up Accounts payable invoice matching validation
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to go to Accounts payable > Setup > Invoice matching setup > Invoice totals tolerances, and this recipe starts with that page open."
+      - "Learn says to enter the variance percentage for this vendor and does not print the field label."
+      - "Learn says the vendor value overrides the legal entity invoice totals tolerance percentage when the vendor is the order account on the vendor invoice."
+
+  - id: OOB-AP-MATCH-POLICY-011
+    title: Select a matching policy level
+    entity: vendor invoice
+    app: Finance and Operations
+    preconditions:
+      - The Matching policy page is open.
+    triggers:
+      - '(?i)^\s*set (the )?matching policy level\b'
+      - '(?i)^\s*set (a |the )?line matching policy for (an |a )?item or vendor\b'
+    required_fields: []
+    steps:
+      - action: Select Item and vendor, Item, or Vendor as the Matching policy level.
+        expected: The selected matching policy level should be shown.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/tasks/set-up-accounts-payable-invoice-matching-validation"
+        title: Set up Accounts payable invoice matching validation
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to go to Accounts payable > Setup > Invoice matching setup > Matching policy, and this recipe starts with that page open."
+      - "Learn says the available levels are Item and vendor, Item, and Vendor."
+      - "Learn does not describe the screen after the level is selected or the clicks that set the line matching policy for that level."
+      - "Learn says the default legal entity price tolerance is 0 percent and that record cannot be deleted."
+
+  - id: OOB-AP-CAPTURE-ENTITY-012
+    title: Onboard legal entities in Invoice capture
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Synced legal entities list is open.
+    triggers:
+      - '(?i)^\s*onboard legal entities in invoice capture\b'
+      - '(?i)^\s*select legal entities to onboard for invoice capture\b'
+    required_fields: []
+    steps:
+      - action: Select the legal entities to onboard.
+        expected: The selected legal entities should be shown.
+        fixed: true
+      - action: In the Document type column, select the document type.
+        expected: The selected document type should be shown.
+        fixed: true
+      - action: In the Invoice journal name column, select the journal name.
+        expected: The selected journal name should be shown.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/install-invoice-capture"
+        title: Install the Invoice capture solution
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says the Sync all vendors option is enabled by default, and that larger data volumes need vendors synchronized for each legal entity. It does not name the manual sync control on this page."
+      - "Learn says the Document type column is enabled when the attachment transfer parameter is enabled, and it does not print that parameter label. It says the File field is assigned and does not name that control."
+      - "Learn says the Invoice journal name column is enabled when the invoice journal is selected."
+      - "Learn names invoice types PO invoice, Header-only invoice, and Cost invoice, and frameworks Vendor invoice and Invoice journal."
+      - "Learn says Document type and Invoice journal name columns are available in Dynamics 365 Finance version 10.0.39 and later."
+      - "Learn's install, upgrade, and delete steps are in Power Platform admin center and Marketplace, and they are not Finance and Operations clicks."
+
+  - id: OOB-AP-CAPTURE-SYNCLE-013
+    title: Sync legal entities in Invoice capture
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Manage legal entities page is open.
+    triggers:
+      - '(?i)^\s*sync legal entities (in|to|for) invoice capture\b'
+      - '(?i)^\s*synchronize legal entities (in|to|for) invoice capture\b'
+    required_fields: []
+    steps:
+      - action: Select Sync.
+        expected: A confirmation message box should be displayed.
+        fixed: true
+      - action: Select OK.
+        expected: A message should show the number of new legal entities and the list should refresh.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/config-invoice-capture"
+        title: Configure the Invoice capture solution
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn says to go to Setup > System setup > Manage legal entities, and this recipe starts with that page open."
+      - "Learn says legal entities cannot be created manually in Manage legal entities."
+
+  - id: OOB-AP-CAPTURE-SYNCVEND-014
+    title: Turn on real-time vendor synchronization for Invoice capture
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Invoice capture page in Accounts payable is open.
+    triggers:
+      - '(?i)^\s*sync all vendors for invoice capture\b'
+      - '(?i)^\s*enable real-time vendor synchronization for invoice capture\b'
+    required_fields: []
+    steps:
+      - action: Select the Sync all vendors checkbox next to the onboarded legal entity.
+        expected: The Sync all vendors checkbox should be selected.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/config-invoice-capture"
+        title: Configure the Invoice capture solution
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn says to go to Accounts payable > Setup > Invoice capture in Dynamics 365 Finance, and this recipe starts with that page open."
+      - "Learn also names Sync all, Sync by legal entity, and Sync by selection in Manage vendors, and it does not give the clicks for those three options."
+
+  - id: OOB-AP-CAPTURE-PREF-015
+    title: Set Invoice capture system preferences
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The System preference page is open.
+    triggers:
+      - '(?i)^\s*set invoice capture system preferences\b'
+      - '(?i)^\s*configure invoice capture system preference\b'
+    required_fields: []
+    steps:
+      - action: Select the file filter.
+        expected: The selected file filter should be shown.
+        fixed: true
+      - action: Select Use continuous learning.
+        expected: Use continuous learning should be selected.
+        fixed: true
+      - action: Select Auto invoice cleanup.
+        expected: Auto invoice cleanup should be selected.
+        fixed: true
+      - action: Select Exclude cost invoice lines.
+        expected: Exclude cost invoice lines should be selected.
+        fixed: true
+      - action: Select Enable asynchronous processing.
+        expected: Enable asynchronous processing should be selected.
+        fixed: true
+      - action: Select Only accept confirmed purchase orders.
+        expected: Only accept confirmed purchase orders should be selected.
+        fixed: true
+      - action: Select Auto-clear invalid lookup values.
+        expected: Auto-clear invalid lookup values should be selected.
+        fixed: true
+      - action: In the Quantity precision field, select the number of decimal places.
+        expected: The selected quantity precision should be shown.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/config-invoice-capture"
+        title: Configure the Invoice capture solution
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says configurations are in System preference, and this recipe starts with that page open."
+      - "Learn says Quantity precision defaults to 2 and can be increased to 3."
+      - "Learn describes AI Builder model upload, tagging, and training, and it does not name those controls."
+      - "Learn names Channel for file upload and Configuration group without a select click on this page."
+      - "Learn says Enable asynchronous processing retries up to 12 times, then sets the received file to Canceled, and the user can select Retry. Retry is not a step in this preference path."
+      - "Learn says Auto invoice cleanup removes transferred and voided invoices older than 180 days."
+
+  - id: OOB-AP-CAPTURE-RULES-016
+    title: Set Invoice capture processing rules
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Manage processing rules parameters are open.
+    triggers:
+      - '(?i)^\s*set invoice capture processing rules\b'
+      - '(?i)^\s*enable invoice capture derivation rules\b'
+    required_fields: []
+    steps:
+      - action: Select Format purchase order.
+        expected: Format purchase order should be selected.
+        fixed: true
+      - action: Select Derive currency code for cost invoice.
+        expected: Derive currency code for cost invoice should be selected.
+        fixed: true
+      - action: Select User confidence score.
+        expected: User confidence score should be selected.
+        fixed: true
+      - action: Select Validate unit of measure for PO invoice.
+        expected: Validate unit of measure for PO invoice should be selected.
+        fixed: true
+      - action: Select Validate total sales tax amount.
+        expected: Validate total sales tax amount should be selected.
+        fixed: true
+      - action: Select Validate total amount.
+        expected: Validate total amount should be selected.
+        fixed: true
+      - action: Select Support credit note.
+        expected: Support credit note should be selected.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered Credit note dictionary value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Remove zero invoice lines.
+        expected: Remove zero invoice lines should be selected.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/config-invoice-capture"
+        title: Configure the Invoice capture solution
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to use the Manage processing rules parameters, and this recipe starts with those parameters open. Learn does not print a page title beyond Manage processing rules."
+      - "Learn says User confidence score skips validation of confidence scores."
+      - "Learn says the Credit note dictionary field can be edited, and the default terms are credit note and credit memo, separated by commas."
+      - "Learn prints purchase order format examples, and those examples are not clicks."
+      - "Learn does not describe the screen after each parameter is selected."
+
+  - id: OOB-AP-CAPTURE-FILTER-017
+    title: Select supported file types on an Invoice capture file filter
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The file filter is open.
+    triggers:
+      - '(?i)^\s*set (the )?invoice capture file filter types\b'
+      - '(?i)^\s*select supported file types for (the )?invoice capture file filter\b'
+    required_fields: []
+    steps:
+      - action: Select PDF, PNG, JPG, JPEG, TIF, or TIFF.
+        expected: The selected file types should be shown.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/config-invoice-capture"
+        title: Configure the Invoice capture solution
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn says to select at least one supported file type."
+      - "Learn says to define Accepted file size with a maximum of 20 megabytes, supported file names, image dimensions, and PDF dimensions, and it does not print those control labels."
+      - "Learn says a default global file filter exists and that a different filter is created and then set as the default, and it does not give the create clicks."
+
+  - id: OOB-AP-CHANNEL-NEW-018
+    title: Create an Invoice capture channel with a managed flow
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Manage channels page is open.
+    triggers:
+      - '(?i)^\s*create (a |an |the )?invoice capture channel\b'
+      - '(?i)^\s*create (a |the )?channel with (a )?managed flow\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new channel should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered name and description should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Set the Use managed flow option to Yes.
+        expected: The flow template selection should be available.
+        fixed: true
+      - action: Select a flow template.
+        expected: The selected flow template should be shown.
+        fixed: true
+      - action: Select Save.
+        expected: The new channel page should appear.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/invoice-capture-channel"
+        title: Manage channels in the Invoice capture solution
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to select Manage channels in the navigation pane, and this recipe starts with Manage channels open."
+      - "Learn says to enter a name and description."
+      - "Learn lists flow templates Outlook.com, Microsoft Outlook 365, Microsoft Outlook 365 shared mailbox, SharePoint, OneDrive, and OneDrive for business, and says the default is Microsoft Outlook 365."
+      - "Learn says flow creation takes some time. If the flow is generated and activated, Manage flow status is On. If the flow is generated and not activated, an administrator can select Edit."
+      - "Learn does not describe the new channel form after New."
+      - "Learn says administrators use Activate/ Deactivate to control whether documents are received from the channel, and it does not describe that command result."
+
+  - id: OOB-AP-CHANNEL-UNMANAGED-019
+    title: Create an Invoice capture channel without a managed flow
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Manage channels page is open.
+    triggers:
+      - '(?i)^\s*create (a |an |the )?invoice capture channel without (a )?managed flow\b'
+      - '(?i)^\s*create (a |an |the )?channel (using|with) an unmanaged flow\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new channel should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered channel name should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Set the Use Manage channel option to No.
+        expected: The Use Manage channel option should be set to No.
+        fixed: true
+      - action: Select Save.
+        expected: The channel should be saved.
+        fixed: true
+      - action: Read the channel id in the browser address bar.
+        expected: The channel id should be shown in the address bar.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/invoice-capture-channel"
+        title: Manage channels in the Invoice capture solution
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to enter a channel name and set the Use Manage channel option to No. The managed-flow procedure on the same page prints Use managed flow."
+      - "Learn says to save the changes and record the channel id value from the URL."
+      - "Learn says only administrators should use this approach."
+      - "Learn does not describe the new channel form after New."
+
+  - id: OOB-AP-CHANNEL-FLOW-020
+    title: Create a shared mailbox flow for an Invoice capture channel
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - Power Apps is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?automated cloud flow for (an |the )?invoice capture channel\b'
+      - '(?i)^\s*create (a |the )?shared mailbox flow for invoice capture\b'
+    required_fields: []
+    steps:
+      - action: Select Flow.
+        expected: The flow list should be displayed.
+        fixed: true
+      - action: Select New flow.
+        expected: The new flow choices should be displayed.
+        fixed: true
+      - action: Select Automated cloud flow.
+        expected: The automated cloud flow setup should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered flow name should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select When a new email arrives in a shared mailbox.
+        expected: The shared mailbox trigger should be shown.
+        fixed: true
+      - action: Select Create.
+        expected: The automated flow should be created.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered mailbox address should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Set the Only with Attachments option to Yes.
+        expected: Only with Attachments should be set to Yes.
+        fixed: true
+      - action: Set the Include Attachments option to Yes.
+        expected: Include Attachments should be set to Yes.
+        fixed: true
+      - action: Select the plus sign.
+        expected: A new step should be ready to add.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/invoice-capture-channel"
+        title: Manage channels in the Invoice capture solution
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to sign in to Power Apps and select Flow, and this recipe starts with Power Apps open."
+      - "Learn says to enter a name for the flow, then names the Original MailBox Address field for the second entry."
+      - "Learn says to add other criteria and does not name those controls."
+      - "Learn says Invoice capture solution version 1.1.0.10 or later can select Microsoft Outlook 365 Shared Mailbox as the flow template."
+      - "Learn does not describe the screens after Flow, New flow, Automated cloud flow, or Create."
+
+  - id: OOB-AP-CHANNEL-ACTION-021
+    title: Add the Document receive action to an Invoice capture flow
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The automated cloud flow is open in Power Apps.
+    triggers:
+      - '(?i)^\s*add (the )?document receive action to (the )?invoice capture flow\b'
+      - '(?i)^\s*call (the )?document receive api from (a |the )?flow\b'
+    required_fields: []
+    steps:
+      - action: Select Add an action.
+        expected: The action choices should be displayed.
+        fixed: true
+      - action: Select Microsoft Dataverse.
+        expected: The Microsoft Dataverse actions should be displayed.
+        fixed: true
+      - action: Select Perform an unbound action.
+        expected: The unbound action step should be displayed.
+        fixed: true
+      - action: Select the ellipsis.
+        expected: The step commands should be displayed.
+        fixed: true
+      - action: Select Rename.
+        expected: The step name should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered step name should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Action name field, select vis_ExternalDocumentReceiver.
+        expected: vis_ExternalDocumentReceiver should be shown.
+        fixed: true
+      - action: In the FileName field, select Attachments name.
+        expected: Attachments name should be shown.
+        fixed: true
+      - action: In the FileContent field, select Attachment content.
+        expected: Attachment content should be shown.
+        fixed: true
+      - action: Select the ellipsis.
+        expected: The step commands should be displayed.
+        fixed: true
+      - action: Select Peek code.
+        expected: The step code should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/invoice-capture-channel"
+        title: Manage channels in the Invoice capture solution
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn prints an ellipsis icon for the step menu."
+      - "Learn says to select Rename to enter a new name for the step."
+      - "The API section names vis_ExternalDocumentReceive. This procedure names vis_ExternalDocumentReceiver."
+      - "Learn says to update channel id to ChannelId and does not name that control."
+      - "Learn says to copy the item FileContent value from Peek code, wrap it, and paste it. The printed expression is not a control label, so the wrapped value stays in Test Data."
+      - "Learn names the AdditionalInfo field for the last entry."
+      - "Learn does not describe the screens after Add an action, Microsoft Dataverse, Perform an unbound action, the ellipsis, Rename, or Peek code."
+
+  - id: OOB-AP-CHANNEL-FILTER-022
+    title: Assign a file filter to an Invoice capture channel
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The channel record is open.
+    triggers:
+      - '(?i)^\s*assign (a |the )?file filter to (a |the )?invoice capture channel\b'
+      - '(?i)^\s*set (the )?file filter on (a |the )?invoice capture channel\b'
+    required_fields: []
+    steps:
+      - action: Set the File filter field to the file filter.
+        expected: The file filter should be shown on the channel.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/invoice-capture-channel"
+        title: Manage channels in the Invoice capture solution
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to open the channel record and set the File filter field to the appropriate filter."
+      - "Learn says to manage file filters at Setup > System setup > Manage file filters and does not give those clicks here."
+      - "Learn does not describe the screen after the File filter field is set."
+      - "Learn's legal entity assignment steps are in the Power Platform admin center and are not a Finance and Operations click path."
+
+  - id: OOB-AP-CONFIG-COPY-023
+    title: Copy an Invoice capture configuration group
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Define configuration groups page is open.
+    triggers:
+      - '(?i)^\s*copy (a |the )?invoice capture configuration group\b'
+      - '(?i)^\s*create (a |the )?invoice capture configuration group\b'
+    required_fields: []
+    steps:
+      - action: Select an existing configuration group.
+        expected: The selected configuration group should be shown.
+        fixed: true
+      - action: Select Copy.
+        expected: The new configuration group should appear in the Configuration group list view.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/invoice-capture-config-group"
+        title: Invoice capture solution configuration groups
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to go to Setup and select System setup > Define configuration groups component, and this recipe starts with that page open."
+      - "Learn says the copy has the same values except Group name and Group description, and it does not give the clicks that change those fields."
+      - "Learn says the default configuration group cannot be changed or deleted."
+
+  - id: OOB-AP-CONFIG-ASSIGN-024
+    title: Assign a configuration group to a vendor
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Manage vendors page is open.
+    triggers:
+      - '(?i)^\s*assign (a |the )?configuration group to (a |the )?vendor\b'
+      - '(?i)^\s*set (the )?invoice capture configuration for (a |the )?vendor\b'
+    required_fields: []
+    steps:
+      - action: Select the vendor account.
+        expected: The vendor details page should be displayed.
+        fixed: true
+      - action: Select the assigned configuration.
+        expected: The selected configuration should be shown.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/invoice-capture-config-group"
+        title: Invoice capture solution configuration groups
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn says to go to Setup system > Manage vendors, and this recipe starts with that page open."
+      - "Learn says to select the assigned configuration in the list."
+      - "Learn says assigned vendors or legal entities can be seen under Related on the Configuration detailed page, and it does not give that click."
+
+  - id: OOB-AP-CONFIG-TYPE-025
+    title: Select supported invoice types on a configuration group
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - A configuration group is open.
+    triggers:
+      - '(?i)^\s*select (the )?supported invoice type for (a |the )?configuration group\b'
+      - '(?i)^\s*set (the )?invoice types on (a |the )?configuration group\b'
+    required_fields: []
+    steps:
+      - action: Select PO invoice, Header-only, or Cost invoice.
+        expected: The selected invoice type should be shown.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/invoice-capture-config-group"
+        title: Invoice capture solution configuration groups
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says admins select the supported invoice type on the configuration group."
+      - "Learn says to select different fields for each invoice type, add or remove default fields, and set fields as mandatory, and it does not name those controls."
+      - "Learn says manual review in the default group is required only when there are errors, and it does not give that click."
+      - "Learn points to the Use confidence score parameter under Setup system > Manage process rules and does not repeat those clicks here."
+
+  - id: OOB-AP-MAPRULE-NEW-026
+    title: Create an Invoice capture mapping rule
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The mapping rule list is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?invoice capture mapping rule\b'
+      - '(?i)^\s*add (a |the )?invoice capture mapping rule\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new mapping rule should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered mapping rule values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/invoice-capture-mapping-rules"
+        title: Invoice capture solution mapping rules
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to select Setup. The Mapping rule setup tab provides Legal entity, Vendor account, Item mapping, and Expense type."
+      - "Learn says to enter the information for the mapping rule, and that the Rule Name value should be unique for each type of mapping rule."
+      - "Learn says to select Active mapping legal entity rules and then Inactive mapping legal entity rules to view inactive rules."
+      - "Learn says to select a field and change the value to edit a mapping rule, and it does not name a save control."
+      - "Learn does not describe the screen after New."
+
+  - id: OOB-AP-MAPRULE-COPY-027
+    title: Copy an Invoice capture mapping rule
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The mapping rule list is open.
+    triggers:
+      - '(?i)^\s*copy (a |the )?invoice capture mapping rule\b'
+      - '(?i)^\s*duplicate (a |the )?invoice capture mapping rule\b'
+    required_fields: []
+    steps:
+      - action: Select an existing mapping rule.
+        expected: The Copy button should be available.
+        fixed: true
+      - action: Select Copy.
+        expected: A dialog box should be displayed.
+        fixed: true
+      - action: Select OK.
+        expected: The duplicated mapping rule should be created.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/invoice-capture-mapping-rules"
+        title: Invoice capture solution mapping rules
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn says to select an existing mapping rule to activate the Copy button, then select Copy, and then select OK in the dialog box."
+      - "Learn says the mapping rule is created by duplicating the selected rule."
+
+  - id: OOB-AP-MAPRULE-OFF-028
+    title: Deactivate Invoice capture mapping rules
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Active mapping rules page is open.
+    triggers:
+      - '(?i)^\s*deactivate (an |a |the )?invoice capture mapping rules?\b'
+      - '(?i)^\s*deactivate (the )?active mapping rules\b'
+    required_fields: []
+    steps:
+      - action: Select the mapping rules.
+        expected: The selected mapping rules should be shown.
+        fixed: true
+      - action: Select Deactivate.
+        expected: The rules should move to the Inactive mapping rules page.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/invoice-capture-mapping-rules"
+        title: Invoice capture solution mapping rules
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - "Learn says to select one or more mapping rules on the Active mapping rules page, and then select Deactivate."
+
+  - id: OOB-AP-MAPRULE-ON-029
+    title: Activate Invoice capture mapping rules
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Inactive mapping rules page is open.
+    triggers:
+      - '(?i)^\s*activate (an |a |the )?invoice capture mapping rules?\b'
+      - '(?i)^\s*activate (the )?inactive mapping rules\b'
+    required_fields: []
+    steps:
+      - action: Select the mapping rules.
+        expected: The selected mapping rules should be shown.
+        fixed: true
+      - action: Select Activate.
+        expected: The selected mapping rules should be active.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/invoice-capture-mapping-rules"
+        title: Invoice capture solution mapping rules
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to select the mapping rules on the Inactive mapping rules page, and then select Activate."
+      - "Learn does not describe the screen after Activate."
+
+  - id: OOB-AP-MAPRULE-IMPORT-030
+    title: Import Invoice capture mapping rules from Excel
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The mapping rule page is open.
+    triggers:
+      - '(?i)^\s*import invoice capture mapping rules from excel\b'
+      - '(?i)^\s*import (the )?mapping rules from (an )?excel file\b'
+    required_fields: []
+    steps:
+      - action: Select Import from Excel.
+        expected: The import file choice should be displayed.
+        fixed: true
+      - action: Select Review Mapping.
+        expected: The attribute mapping should be displayed.
+        fixed: true
+      - action: Select Finish Import.
+        expected: The import should start.
+        fixed: true
+      - action: Select Track Process.
+        expected: The import status should move from Finish to Parsing, then to Transforming, and then to Completed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/invoice-capture-mapping-rules"
+        title: Invoice capture solution mapping rules
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says you can also import from CSV or XML files."
+      - "Learn says to decide whether to allow duplicates and that the mapping relationship can be modified, and it does not name those controls."
+      - "Learn says statistics for successes, partial failures, errors, and total processed are shown when the import completes."
+      - "Learn also names Download template, Open in Excel Online, Download worksheet, and Delete. Those sequences are not separate recipes because this page already has five recipes."
+      - "Learn says a conflict is detected when two mapping rules have the same Legal Entity and Vendor Account values but different Item Name values, and it does not give a click path for that check."
+      - "Learn does not describe the screen after Import from Excel."
+
+  - id: OOB-AP-DIM-SHOW-031
+    title: Show financial dimension fields in Invoice capture
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - A configuration group is open.
+    triggers:
+      - '(?i)^\s*show financial dimension fields in invoice capture\b'
+      - '(?i)^\s*manage visible fields for (a |the )?cost invoice\b'
+    required_fields: []
+    steps:
+      - action: Select the Cost invoice type.
+        expected: The Cost invoice type should be shown.
+        fixed: true
+      - action: Select Manage visible fields.
+        expected: The field list for the side-by-side viewer should be displayed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/invoice-capture-dim"
+        title: Invoice capture financial dimensions
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to select a configuration group, select the Cost invoice type, and then select Manage visible fields. This recipe starts with the configuration group open."
+      - "Learn says this makes Business unit, Department, and Cost center available on the invoice header in the side-by-side viewer."
+      - "Learn does not describe the Manage visible fields screen."
+
+  - id: OOB-AP-DIM-ENTER-032
+    title: Enter financial dimensions on an Invoice capture invoice
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The invoice header is open in the side-by-side viewer.
+    triggers:
+      - '(?i)^\s*enter financial dimensions on (the )?invoice capture header\b'
+      - '(?i)^\s*set (the )?invoice capture financial dimensions\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered financial dimension values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/invoice-capture-dim"
+        title: Invoice capture financial dimensions
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says accounts payable clerks can enter Business unit, Department, and Cost center from the lookup lists during manual review."
+      - "Learn does not print the lookup control label."
+      - "Learn says standard financial dimension field mapping and serialization logic is available as of Dynamics 365 Finance version 10.0.39."
+      - "Learn's extension sample is developer code and is not a click path."
+
+  - id: OOB-AP-DIM-VIEW-033
+    title: View transferred financial dimensions on a pending vendor invoice
+    entity: financial dimension
+    app: Finance and Operations
+    preconditions:
+      - The pending vendor invoice is open.
+    triggers:
+      - '(?i)^\s*view transferred financial dimensions on (a |the )?pending vendor invoice\b'
+      - '(?i)^\s*open financial dimensions on (the )?vendor invoice header\b'
+    required_fields: []
+    steps:
+      - action: Select Financial dimensions on the invoice header.
+        expected: The transferred financial dimension values should be shown.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/invoice-capture-dim"
+        title: Invoice capture financial dimensions
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - "Learn says to view transferred financial dimension values by going to Pending vendor invoice > Invoice header > Financial dimensions. This recipe starts with the pending vendor invoice open."
+      - "Learn does not say whether Financial dimensions is a tab or a fast tab."
+      - "Learn says invoice journal values are viewed in Invoice journal detailed and does not give those clicks."
+
+skipped:
+  - url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-posting-profiles"
+    reason: The page lists posting profile fields and table restrictions and does not give a click-by-click sequence.
+  - url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/default-offset-accounts-vendor-invoice-journals"
+    reason: The page is a decision table of where default offset accounts are assigned and does not give a click path.

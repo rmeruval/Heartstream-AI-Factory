@@ -1,0 +1,1514 @@
+area: accounts-payable
+recipes:
+  - id: OOB-AP-CAPTURE-ASSIGN-050
+    title: Assign a legal entity on a captured invoice
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Captured invoices list is open.
+    triggers:
+      - '(?i)^\s*assign (a |the )?legal entity (on |to )?(a |the )?captured invoice\b'
+      - '(?i)^\s*assign (a |the )?captured invoice legal entity\b'
+    required_fields: []
+    steps:
+      - action: Select the invoice.
+        expected: The invoice should be selected.
+        fixed: true
+      - action: Select Assign legal entity.
+        expected: The legal entity dropdown list should be displayed.
+        fixed: true
+      - action: Select the legal entity in the dropdown list.
+        expected: The selected legal entity should be shown.
+        fixed: true
+      - action: Select Save.
+        expected: The Save selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/invoice-capture-workspace
+        title: Invoice capture solution workspace
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select the invoice and then Assign legal entity, and it does not print a row-selection control label.
+      - Learn says to select the legal entity in the dropdown list and does not print a separate field label for that list.
+      - Learn says the legal entity must be assigned before an invoice can be processed.
+
+  - id: OOB-AP-CAPTURE-CLASSIFY-051
+    title: Classify a captured invoice
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The captured invoice is open in the side-by-side viewer.
+    triggers:
+      - '(?i)^\s*classify (a |the )?captured invoice\b'
+      - '(?i)^\s*classify (a |the )?invoice in invoice capture\b'
+    required_fields: []
+    steps:
+      - action: Select Classify invoice.
+        expected: A side pane should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save and close.
+        expected: The Save and close selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/invoice-capture-workspace
+        title: Invoice capture solution workspace
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the side pane prompts for Legal entity, Vendor account, and Invoice type, and it does not print those as separate entry controls beyond that list.
+      - Learn says derivation and validation run again immediately after Save and close.
+      - Learn also says users can update the legal entity, vendor account, and invoice type by selecting Classify invoice.
+
+  - id: OOB-AP-CAPTURE-REVIEW-052
+    title: Review a captured invoice
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The side-by-side viewer is open and the invoice header has a legal entity, vendor account, and invoice type.
+    triggers:
+      - '(?i)^\s*review (a |the )?captured invoice\b'
+      - '(?i)^\s*start review (of |on )?(a |the )?captured invoice\b'
+      - '(?i)^\s*complete review (of |on )?(a |the )?captured invoice\b'
+    required_fields: []
+    steps:
+      - action: Select Start review.
+        expected: The Status field should show In review and the form should be in edit mode.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Complete review.
+        expected: The validation logic should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/invoice-capture-workspace
+        title: Invoice capture solution workspace
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Start review updates Status to In review and Current version to Modified version, and the invoice form is then in edit mode.
+      - Learn says the clerk can add, edit, or delete lines and can select Remove all to delete all invoice lines, and those line clicks are not separate steps here.
+      - Learn says validation logic is called when the user selects Complete review or Transfer.
+      - Learn says mapping mode uses an icon in the upper right of the document preview pane and does not print that icon label.
+      - Learn also names Derive and check, Retry, View history, Show more, Add, Download, Purchase order, and the Link purchase line with invoice line page, and those sequences are not separate recipes in this batch.
+      - Learn says the key-value pair mapping page button is available only for invoices received after an upgrade to version 1.1.0.32.
+
+  - id: OOB-AP-CAPTURE-TRANSFER-053
+    title: Transfer a captured invoice
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The side-by-side viewer is open on a captured invoice that has no errors.
+    triggers:
+      - '(?i)^\s*transfer (a |the )?captured invoice\b'
+      - '(?i)^\s*transfer (a |the )?invoice from invoice capture\b'
+    required_fields: []
+    steps:
+      - action: Select Transfer.
+        expected: An error message or the Complete status should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/invoice-capture-workspace
+        title: Invoice capture solution workspace
+        retrieved: '2026-12-18'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says that if invoice generation fails, an error message is shown, and if the invoice is successfully generated, the status of the captured invoice is Complete.
+      - Learn says a manual transfer uses synchronous mode, and an automatic transfer is submitted to the awaiting list for the process named Transfer invoices from Invoice capture.
+      - Learn names System administration > Setup > Process automation > Background processes for the repeat interval and does not list those clicks here.
+
+  - id: OOB-AP-CAPTURE-VOID-054
+    title: Void a captured invoice
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - A captured invoice is open in the side-by-side viewer.
+    triggers:
+      - '(?i)^\s*void (a |the )?captured invoice\b'
+      - '(?i)^\s*void (a |the )?invoice in invoice capture\b'
+    required_fields: []
+    steps:
+      - action: Select Void.
+        expected: The invoice should be shown on the Capture invoices (Voided) page.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/invoice-capture-workspace
+        title: Invoice capture solution workspace
+        retrieved: '2026-12-18'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says a voided invoice cannot be reviewed again unless the status is changed from Void to Capture from Dataverse, and it does not give those Dataverse clicks.
+      - Learn also names Delete, which permanently deletes the invoice and the linked Received files entry, and it does not print a confirmation label for Delete.
+      - Learn says that when Obsolete is selected, both captured invoices and received files are permanently deleted from Dataverse.
+
+  - id: OOB-AP-CAPTURE-FILTER-055
+    title: Filter captured invoices by status
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Invoice capture dashboard is open.
+    triggers:
+      - '(?i)^\s*filter (the )?captured invoices by status\b'
+      - '(?i)^\s*filter (a |the )?captured invoice status chart\b'
+    required_fields: []
+    steps:
+      - action: Select a status on the All captured invoice by status chart.
+        expected: The captured invoices in the detailed list should be filtered.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/invoice-capture-dashboard
+        title: Invoice capture solution dashboard
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn lists the chart statuses Captured, Complete, In review, and Obsoleted, and it does not say to pick one status.
+      - Learn says the AP manager can drill down into the detailed captured invoices and does not print that drill-down control label.
+
+  - id: OOB-AP-CAPTURE-PERIOD-056
+    title: Change the captured invoice volume period
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Invoice capture dashboard is open.
+    triggers:
+      - '(?i)^\s*change (the )?captured invoice volume period\b'
+      - '(?i)^\s*change (the )?total captured invoice volume period\b'
+    required_fields: []
+    steps:
+      - action: Change the period in the drop-down list on the Total captured invoice volume chart.
+        expected: The chart should show the selected period.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/invoice-capture-dashboard
+        title: Invoice capture solution dashboard
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to change the period by using the drop-down list and does not print the drop-down label or the period values.
+
+  - id: OOB-AP-CONNECT-NEW-057
+    title: Create a Dataverse connection for invoice capture
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Default solution page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?dataverse connection for invoice capture\b'
+      - '(?i)^\s*create (a |the )?invoice capture dataverse connection\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The new record options should be displayed.
+        fixed: true
+      - action: Select Connection Reference.
+        expected: The connection reference form should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Microsoft Dataverse.
+        expected: Microsoft Dataverse should be selected as the connector.
+        fixed: true
+      - action: Select New connection.
+        expected: A dialog box should be displayed.
+        fixed: true
+      - action: Select Create.
+        expected: The Create selection should be accepted.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Open the connection page.
+        expected: The connection page should be displayed.
+        fixed: true
+      - action: Select Refresh.
+        expected: The account list should be refreshed.
+        fixed: true
+      - action: Select the account.
+        expected: The account should be selected.
+        fixed: true
+      - action: Select Create.
+        expected: The Create selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/invoice-capture-advanced-settings
+        title: Invoice capture solution advanced settings
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Some or all of the functionality noted in this article is available as part of a preview release. The content and the functionality are subject to change.
+      - Learn says to go to Admin system > Default solution, and this recipe starts with that page already open.
+      - Learn names the Display name field for the first entry and says to enter the Dataverse account and password for the dialog. This recipe does not store a secret.
+      - Learn says to create a Dataverse connection in the dialog and does not name a control other than Create.
+      - Learn says that after validation passes, go to the connection page, and it does not print that navigation control label.
+      - Learn says to select the account and does not print an account name.
+      - Learn says creating a channel of a specific connection requires the Administrator security role.
+      - Learn says that to create an email or file storage connection, select Microsoft 365 Outlook in the Connection type field, then select Outlook.com or Microsoft 365 Outlook for email, or OneDrive or SharePoint for file storage, and it does not show the later create clicks for that connection.
+      - Learn says existing connections are reviewed at Default solution > Objects > Connection References.
+
+  - id: OOB-AP-CONFIG-NEW-058
+    title: Create a configuration group
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Configuration group page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?configuration group\b'
+      - '(?i)^\s*add (a |the )?invoice capture configuration group\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new configuration group form should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/invoice-capture-advanced-settings
+        title: Invoice capture solution advanced settings
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Some or all of the functionality noted in this article is available as part of a preview release. The content and the functionality are subject to change.
+      - Learn says to go to Setup > Configuration group, and this recipe starts with that page already open.
+      - Learn says to enter a name and configure the invoice types, confidence score thresholds, and review type, and it does not print the individual entry controls.
+      - Learn names Supported invoice types, Confidence score error threshold, Confidence score warning threshold, and Review type, with default values 60, 90, and Error, and those values are not entered here.
+      - Learn says the invoice types are Purchase order, Non-purchase order, and Cost.
+      - Learn says the field configuration is copied from the default configuration group when a configuration group is created.
+      - Learn says the default configuration group cannot be deleted.
+
+  - id: OOB-AP-CONFIG-COPY-059
+    title: Copy a configuration group
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Configuration group page is open.
+    triggers:
+      - '(?i)^\s*copy (a |the )?configuration group\b'
+      - '(?i)^\s*copy (an |the )?invoice capture configuration group\b'
+    required_fields: []
+    steps:
+      - action: Select the configuration group.
+        expected: The configuration group should be selected.
+        fixed: true
+      - action: Select Copy.
+        expected: A name prompt should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Confirm.
+        expected: The Confirm selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/invoice-capture-advanced-settings
+        title: Invoice capture solution advanced settings
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Some or all of the functionality noted in this article is available as part of a preview release. The content and the functionality are subject to change.
+      - Learn says to select the configuration group to copy and does not print a row-selection control label.
+      - Learn says to enter a name for the new configuration group and then select Confirm.
+      - Learn says the copied group contains the same field configuration as the source group.
+
+  - id: OOB-AP-FILE-UPLOAD-060
+    title: Upload invoice files
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Received file page is open.
+    triggers:
+      - '(?i)^\s*upload (an |the |a )?invoice file\b'
+      - '(?i)^\s*upload invoice files\b'
+      - '(?i)^\s*upload (an |the |a )?invoice image\b'
+    required_fields: []
+    steps:
+      - action: Select Upload file.
+        expected: The upload pane should be displayed.
+        fixed: true
+      - action: Select the plus sign to choose files.
+        expected: The file choice should be displayed.
+        fixed: true
+      - action: Drag and drop the files.
+        expected: The selected files should appear in the list.
+        fixed: true
+      - action: Select Upload.
+        expected: A success message should appear and the uploaded files should leave the list.
+        fixed: true
+      - action: Close the pane.
+        expected: The Received file list should refresh.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/invoice-capture-rec-files
+        title: Invoice capture received files
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn opens this procedure from Manage Invoices > Received file, and this recipe starts with that page already open.
+      - Learn prints the plus sign as +.
+      - Learn does not print the label of the close control and says Close the pane.
+      - Learn says that when the upload finishes, a success message appears and the uploaded files are removed from the list.
+
+  - id: OOB-AP-FILE-RETRY-061
+    title: Retry a received invoice file
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Received file (pending) page is open and a valid invoice is shown.
+    triggers:
+      - '(?i)^\s*retry (a |the )?received invoice file\b'
+      - '(?i)^\s*retry (a |the )?pending received file\b'
+    required_fields: []
+    steps:
+      - action: Select the invoice.
+        expected: The invoice should be selected.
+        fixed: true
+      - action: Select Retry.
+        expected: The Retry selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/invoice-capture-rec-files
+        title: Invoice capture received files
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select the invoice and then Retry, and it does not print a row-selection control label.
+      - Learn says a duplicate file can be processed further by selecting the entry and then the Retry button.
+      - Learn names Reset processing status, Download, and View history, and those sequences are not separate recipes in this batch.
+
+  - id: OOB-AP-FILE-VOID-062
+    title: Void a received invoice file
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Received file (pending) page is open and an invalid invoice is shown.
+    triggers:
+      - '(?i)^\s*void (a |the )?received invoice file\b'
+      - '(?i)^\s*void (an |the |a )?invalid received file\b'
+    required_fields: []
+    steps:
+      - action: Select Void.
+        expected: The invoice status should show Voided.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/invoice-capture-rec-files
+        title: Invoice capture received files
+        retrieved: '2026-12-18'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says that if an invoice is not valid, select Void to mark it as Voided.
+
+  - id: OOB-AP-FILE-VIEW-063
+    title: View the captured invoice from a received file
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Received file (captured) page is open.
+    triggers:
+      - '(?i)^\s*view (the |a )?captured invoice from (a |the )?received file\b'
+      - '(?i)^\s*open (the |a )?captured invoice from (a |the )?received file\b'
+    required_fields: []
+    steps:
+      - action: Select the invoice.
+        expected: The invoice should be selected.
+        fixed: true
+      - action: Select View captured invoice.
+        expected: The side-by-side viewer should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/invoice-capture-rec-files
+        title: Invoice capture received files
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select an invoice and then View captured invoice, and it does not print a row-selection control label.
+      - The invoice capture workspace page says View capture invoices, while this page says View captured invoice.
+      - Learn also says Select Download to download the original invoice file.
+
+  - id: OOB-AP-FILE-DELETE-064
+    title: Delete a voided received file
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Received file (voided) page is open.
+    triggers:
+      - '(?i)^\s*delete (a |the )?voided received file\b'
+      - '(?i)^\s*delete (a |the )?voided invoice file\b'
+    required_fields: []
+    steps:
+      - action: Select the invoice.
+        expected: The invoice should be selected.
+        fixed: true
+      - action: Select Delete.
+        expected: The Delete selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/invoice-capture-rec-files
+        title: Invoice capture received files
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select an invoice and then Delete, and it does not print a row-selection control label.
+      - Learn says Delete permanently deletes the file from Microsoft Dataverse and does not print a confirmation label.
+      - Learn also says a Voided file can be permanently deleted by selecting Obsoleted, and the status table names that action Obsolete.
+
+  - id: OOB-AP-ORDER-MATCH-065
+    title: Create a purchase order for vendor invoice matching
+    entity: vendor invoice
+    app: Finance and Operations
+    preconditions:
+      - The All purchase orders page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?purchase order for (three-way|3-way) matching\b'
+      - '(?i)^\s*create (a |the )?purchase order before (a |the )?vendor invoice match\b'
+    required_fields: []
+    steps:
+      - action: Click New.
+        expected: The Vendor account field should be displayed.
+        fixed: true
+      - action: In the Vendor account field, click the drop-down button to open the lookup.
+        expected: The vendor lookup should be displayed.
+        fixed: true
+      - action: Select a vendor.
+        expected: The vendor should be selected.
+        fixed: true
+      - action: Click OK.
+        expected: The Item number field should be displayed.
+        fixed: true
+      - action: In the Item number field, click the drop-down button to open the lookup.
+        expected: The item lookup should be displayed.
+        fixed: true
+      - action: Select an inventory item.
+        expected: The inventory item should be selected.
+        fixed: true
+      - action: Expand the Line details FastTab.
+        expected: The Line details FastTab should be expanded.
+        fixed: true
+      - action: Click the Setup tab.
+        expected: The Setup tab should be displayed.
+        fixed: true
+      - action: On the Action Pane, click Purchase.
+        expected: The Purchase commands should be displayed.
+        fixed: true
+      - action: Click Confirm.
+        expected: The Confirm selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/tasks/key-invoice-data-ap-system-vendor-invoice
+        title: Key invoice data in accounts payable using a vendor invoice
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn opens this procedure from Accounts payable > Purchase orders > All purchase orders, and this recipe starts with that page already open.
+      - Learn uses the sample vendor US-104 and the sample item 1000, and those values are not entered here.
+      - Learn says the Setup tab can override the Matching policy to No matching, 2-way matching, or 3-way matching, and it does not include that override as a required click.
+
+  - id: OOB-AP-RECEIPT-POST-066
+    title: Post a product receipt for vendor invoice matching
+    entity: vendor invoice
+    app: Finance and Operations
+    preconditions:
+      - The confirmed purchase order is open.
+    triggers:
+      - '(?i)^\s*post (a |the )?product receipt for (a |the )?vendor invoice match\b'
+      - '(?i)^\s*receive (the )?products for (a |the )?vendor invoice match\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, click Receive.
+        expected: The Receive commands should be displayed.
+        fixed: true
+      - action: Click Product receipt.
+        expected: The product receipt page should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Click OK.
+        expected: The OK selection should be accepted.
+        fixed: true
+      - action: Close the page.
+        expected: The page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/tasks/key-invoice-data-ap-system-vendor-invoice
+        title: Key invoice data in accounts payable using a vendor invoice
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Product receipt field and uses the sample product receipt number PR123, and that value is not entered here.
+      - Learn says Click OK to post the product receipt.
+      - Learn says Close the page and does not print the close control label.
+
+  - id: OOB-AP-INVOICE-CREATE-067
+    title: Create a vendor invoice from a received purchase order
+    entity: vendor invoice
+    app: Finance and Operations
+    preconditions:
+      - The Purchase orders received but not invoiced page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?vendor invoice from (a |the )?received purchase order\b'
+      - '(?i)^\s*key (a |the )?vendor invoice from (a |the )?received purchase order\b'
+    required_fields: []
+    steps:
+      - action: Select the purchase order.
+        expected: The purchase order should be selected.
+        fixed: true
+      - action: On the Action Pane, click Invoice.
+        expected: The Invoice commands should be displayed.
+        fixed: true
+      - action: Click Invoice.
+        expected: The vendor invoice page should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Click Add line.
+        expected: A new invoice line should be ready for entry.
+        fixed: true
+      - action: In the Item number field, click the drop-down button to open the lookup.
+        expected: The item lookup should be displayed.
+        fixed: true
+      - action: Select the installation charge item.
+        expected: The installation charge item should be selected.
+        fixed: true
+      - action: Click Update match status.
+        expected: The Update match status selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/tasks/key-invoice-data-ap-system-vendor-invoice
+        title: Key invoice data in accounts payable using a vendor invoice
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn opens this procedure from Accounts payable > Purchase orders > Purchase orders received but not invoiced, and this recipe starts with that page already open.
+      - Learn names the Number, Invoice description, Invoice date, and Unit price fields, and it uses the sample unit price 1200, which is not entered here.
+      - Learn uses the sample installation charge item S0001, and that value is not entered here.
+      - Learn says matching has not been performed since the changes until Update match status is clicked.
+
+  - id: OOB-AP-INVOICE-MATCH-068
+    title: Review matching details and post the vendor invoice
+    entity: vendor invoice
+    app: Finance and Operations
+    preconditions:
+      - The vendor invoice is open and its lines are entered.
+    triggers:
+      - '(?i)^\s*review matching details (and post )?(the |a )?vendor invoice\b'
+      - '(?i)^\s*post (the |a )?vendor invoice after matching details\b'
+    required_fields: []
+    steps:
+      - action: On the action pane, click Review.
+        expected: The Review commands should be displayed.
+        fixed: true
+      - action: Click Matching details.
+        expected: The matching details should be displayed.
+        fixed: true
+      - action: Select the product receipt.
+        expected: The product receipt line should be selected.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Close the page.
+        expected: The page should close.
+        fixed: true
+      - action: Click Post.
+        expected: The Post selection should be accepted.
+        fixed: true
+      - action: Close the page.
+        expected: The page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/tasks/key-invoice-data-ap-system-vendor-invoice
+        title: Key invoice data in accounts payable using a vendor invoice
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the new services line does not need to be matched and the status is Not performed, and that text is not a click.
+      - Learn says the line with the product receipt can fail on quantity or price, and it names the Unit price field for the correction.
+      - Learn says Close the page and does not print the close control label.
+      - Learn says that after posting, the purchase order is not listed as Received but not invoiced, and it does not give a click for that check.
+
+  - id: OOB-AP-REGISTER-POST-069
+    title: Create and post an invoice register
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The Invoice register page is open.
+    triggers:
+      - '(?i)^\s*post (an |the |a )?invoice register\b'
+      - '(?i)^\s*create (and post )?(an |the |a )?invoice register\b'
+      - '(?i)^\s*key invoice data (into |in )?accounts payable using an approval journal\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The invoice register name choices should be displayed.
+        fixed: true
+      - action: Select the invoice register name.
+        expected: The invoice register name should be selected.
+        fixed: true
+      - action: Select Lines.
+        expected: The register lines should be displayed.
+        fixed: true
+      - action: Select a vendor.
+        expected: The vendor should be selected.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select an approver in the Approved by field.
+        expected: The approver should be selected.
+        fixed: true
+      - action: Select Post.
+        expected: The Post selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/tasks/key-invoice-data-into-ap-system-approval-journal
+        title: Key invoice data into accounts payable using an approval journal
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn opens this procedure from Accounts payable > Invoices > Invoice register, and this recipe starts with that page already open.
+      - Learn says to select the name of the invoice register and does not print a sample name.
+      - Learn says to select a vendor and uses the sample vendor US-104, and that value is not entered here.
+      - Learn names the Invoice, Description, and Credit fields.
+      - Learn says to select an approver from the drop-down menu in the Approved by field.
+      - Learn says that when the Vendor invoice register approved feature is enabled, Approved by can be Required or Optional on Accounts payable parameters > Invoice > Invoice register, and it does not include those parameter clicks in this procedure.
+
+  - id: OOB-AP-APPROVAL-POST-070
+    title: Approve an invoice in the invoice approval journal
+    entity: journal
+    app: Finance and Operations
+    preconditions:
+      - The Invoice approval page is open.
+    triggers:
+      - '(?i)^\s*approve (a |the )?vendor invoice in (the |an )?approval journal\b'
+      - '(?i)^\s*post (an |the |a )?invoice approval journal\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The invoice approval journal name choices should be displayed.
+        fixed: true
+      - action: Select the invoice approval journal name.
+        expected: The invoice approval journal name should be selected.
+        fixed: true
+      - action: Select Lines.
+        expected: The lines page should be displayed.
+        fixed: true
+      - action: Select Find Vouchers.
+        expected: The invoices that are ready for approval should be displayed.
+        fixed: true
+      - action: Mark the invoice.
+        expected: The invoice should be marked.
+        fixed: true
+      - action: Click Select.
+        expected: The selected vouchers should move to the list.
+        fixed: true
+      - action: Select OK.
+        expected: The OK selection should be accepted.
+        fixed: true
+      - action: Select the Account number field.
+        expected: The Account number field should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Post.
+        expected: The Post selection should be accepted.
+        fixed: true
+      - action: Select Voucher.
+        expected: The posted voucher entries should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/tasks/key-invoice-data-into-ap-system-approval-journal
+        title: Key invoice data into accounts payable using an approval journal
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn opens this procedure from Accounts payable > Invoices > Invoice approval, and this recipe starts with that page already open.
+      - Learn says to select the name of the invoice approval journal and does not print a sample name.
+      - Learn says to mark the invoice that was created and then click Select.
+      - Learn says to enter an account number and tab off the field, and it does not name that key. The sample account 600120 is not entered here.
+      - Learn says the Invoice pending approval account is reversed and replaced with the actual expense account.
+
+  - id: OOB-AP-ORDER-POOL-071
+    title: Create a purchase order for the invoice pool
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The Purchase orders page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?purchase order for (the |an )?invoice pool\b'
+      - '(?i)^\s*create (a |the )?invoice pool purchase order\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The Vendor account field should be displayed.
+        fixed: true
+      - action: In the Vendor account field, select a vendor.
+        expected: The vendor should be selected.
+        fixed: true
+      - action: Select OK.
+        expected: The Item number field should be displayed.
+        fixed: true
+      - action: In the Item number field, select the services item.
+        expected: The services item should be selected.
+        fixed: true
+      - action: On the action pane, select Purchase.
+        expected: The Purchase commands should be displayed.
+        fixed: true
+      - action: Select Confirm.
+        expected: The Confirm selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/tasks/key-invoice-data-into-ap-system-invoice-pool
+        title: Key invoice data into Accounts payable using invoice pool
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn opens this procedure from Accounts payable > Purchase orders > Purchase orders, and this recipe starts with that page already open.
+      - Learn uses the sample vendor 1001 and the sample services item S0001, and those values are not entered here.
+      - Learn states the net amount is 75 and that figure is not entered here.
+
+  - id: OOB-AP-REGISTER-POOL-072
+    title: Post an invoice register for a purchase order
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The Invoice register page is open.
+    triggers:
+      - '(?i)^\s*post (an |the |a )?invoice register for (a |the )?purchase order\b'
+      - '(?i)^\s*register (an |the |a )?invoice for (the |an )?invoice pool\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The invoice register name choices should be displayed.
+        fixed: true
+      - action: Open the lookup for the invoice register name.
+        expected: The invoice register lookup should be displayed.
+        fixed: true
+      - action: Select the invoice register name.
+        expected: The invoice register name should be selected.
+        fixed: true
+      - action: Select Lines.
+        expected: The register lines should be displayed.
+        fixed: true
+      - action: In the lookup, select a vendor.
+        expected: The vendor should be selected.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Purchase order field, open the drop-down list.
+        expected: The purchase order list should be displayed.
+        fixed: true
+      - action: Select the purchase order.
+        expected: The purchase order should be selected.
+        fixed: true
+      - action: Select an approver in the Approved by field.
+        expected: The approver should be highlighted.
+        fixed: true
+      - action: Select Select.
+        expected: The approver should be chosen.
+        fixed: true
+      - action: Select Post.
+        expected: The Post selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/tasks/key-invoice-data-into-ap-system-invoice-pool
+        title: Key invoice data into Accounts payable using invoice pool
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn opens this procedure from Accounts payable > Invoices > Invoice register, and this recipe starts with that page already open.
+      - Learn names the Invoice, Description, and Credit fields.
+      - Learn uses the sample vendor 1001, and that value is not entered here.
+      - Learn says to highlight an approver in the drop-down list and select Select to choose that approver.
+
+  - id: OOB-AP-POOL-MATCH-073
+    title: Match an invoice pool invoice to a purchase order
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The Invoice pool page is open.
+    triggers:
+      - '(?i)^\s*match (an |the |a )?invoice pool invoice to (a |the )?purchase order\b'
+      - '(?i)^\s*open (an |the |a )?invoice from (the |an )?invoice pool\b'
+    required_fields: []
+    steps:
+      - action: Select Purchase order.
+        expected: The vendor invoice page should be displayed.
+        fixed: true
+      - action: Select the invoice to review.
+        expected: The invoice should be selected.
+        fixed: true
+      - action: Select Update match status.
+        expected: The Update match status selection should be accepted.
+        fixed: true
+      - action: On the action pane, select Options.
+        expected: The Options commands should be displayed.
+        fixed: true
+      - action: Select Change view.
+        expected: The view choices should be displayed.
+        fixed: true
+      - action: Select Grid view.
+        expected: The grid view should be displayed.
+        fixed: true
+      - action: Select Post.
+        expected: The Post selection should be accepted.
+        fixed: true
+      - action: Close the page.
+        expected: The page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/tasks/key-invoice-data-into-ap-system-invoice-pool
+        title: Key invoice data into Accounts payable using invoice pool
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn opens this procedure from Accounts payable > Invoices > Invoice pool, and this recipe starts with that page already open.
+      - Learn says Select Purchase order to create a vendor invoice from the invoice in the pool.
+      - Learn says Close the page and does not print the close control label.
+      - Learn also describes importing the invoice by using the Vendor invoice header and Vendor invoice line entities, and that import has no click path on this page.
+
+  - id: OOB-AP-VENDOR-TRANS-074
+    title: View the vendor invoice transaction
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The Vendors page is open.
+    triggers:
+      - '(?i)^\s*view (the |a )?vendor invoice transaction\b'
+      - '(?i)^\s*open (the |a )?vendor transactions for (the |a )?invoice pool invoice\b'
+    required_fields: []
+    steps:
+      - action: Select the vendor.
+        expected: The vendor should be selected.
+        fixed: true
+      - action: On the action pane, select Vendor.
+        expected: The Vendor commands should be displayed.
+        fixed: true
+      - action: Select Transactions.
+        expected: The vendor transactions should be displayed.
+        fixed: true
+      - action: Select the invoice.
+        expected: The selected invoice should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/tasks/key-invoice-data-into-ap-system-invoice-pool
+        title: Key invoice data into Accounts payable using invoice pool
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn opens this procedure from Accounts payable > Vendors > Vendors, and this recipe starts with that page already open.
+      - Learn uses the sample vendor 1001, and that value is not entered here.
+      - Learn says the invoice register accrual was reversed and posted to the appropriate expense account.
+
+  - id: OOB-AP-JOURNAL-RECORD-075
+    title: Record a vendor invoice in the invoice journal
+    entity: vendor invoice
+    app: Finance and Operations
+    preconditions:
+      - The Vendor invoice entry workspace is open.
+    triggers:
+      - '(?i)^\s*record (a |the )?vendor invoice in (the |an )?invoice journal\b'
+      - '(?i)^\s*create (a |the )?vendor invoice journal\b'
+      - '(?i)^\s*post (a |the )?vendor invoice journal\b'
+    required_fields: []
+    steps:
+      - action: On the Action pane, select New invoice journal.
+        expected: The invoice journal page should be displayed.
+        fixed: true
+      - action: Select New.
+        expected: The journal header fields should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action pane, select Lines.
+        expected: The journal lines should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Post.
+        expected: The Post selection should be accepted.
+        fixed: true
+      - action: Close the page.
+        expected: The page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/tasks/record-vendor-invoice-invoice-journal
+        title: Record a vendor invoice in the invoice journal
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn opens this procedure from Accounts payable > Workspaces > Vendor invoice entry, and this recipe starts with that page already open.
+      - Learn names the Name and Description fields on the header, and it says the Name can be entered or chosen from the drop down button.
+      - Learn names the Date, Account, Invoice, Description, Credit, and Offset account fields on the lines.
+      - Learn says Sales tax group defaults from the vendor account, Item sales tax group defaults from the Offset account, Due date is calculated from Terms of payment, and Cash discount defaults from the Vendor account. Those defaults are not clicks.
+      - Learn says Close the page and does not print the close control label.
+      - Learn uses the USMF demo company and does not make that company a step.
+
+  - id: OOB-AP-JOURNAL-SUBMIT-076
+    title: Submit a vendor invoice journal to workflow
+    entity: vendor invoice
+    app: Finance and Operations
+    preconditions:
+      - The vendor invoice journal is open, the lines are entered, and the Vendor invoice journal workflow is enabled.
+    triggers:
+      - '(?i)^\s*submit (a |the )?vendor invoice journal to workflow\b'
+      - '(?i)^\s*submit (a |the )?invoice journal workflow\b'
+    required_fields: []
+    steps:
+      - action: Select Workflow.
+        expected: The Workflow commands should be displayed.
+        fixed: true
+      - action: Select Submit.
+        expected: The Submit selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/tasks/record-vendor-invoice-invoice-journal
+        title: Record a vendor invoice in the invoice journal
+        retrieved: '2026-12-18'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says that if the Vendor invoice journal workflow is enabled, select Workflow > Submit.
+      - Learn does not describe the submit dialog.
+      - Learn says that when submission is approved and the posting date falls in a period that is On hold or Closed, the date is advanced to the first day of the next open period.
+
+  - id: OOB-AP-JOURNAL-VALIDATE-077
+    title: Validate a vendor invoice journal
+    entity: vendor invoice
+    app: Finance and Operations
+    preconditions:
+      - The Vendor invoice journal is open.
+    triggers:
+      - '(?i)^\s*validate (a |the )?vendor invoice journal\b'
+      - '(?i)^\s*validate (an |the |a )?invoice journal\b'
+    required_fields: []
+    steps:
+      - action: Select Validate.
+        expected: The Validate menu should be displayed.
+        fixed: true
+      - action: Select Validate.
+        expected: A success or error message should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/tasks/record-vendor-invoice-invoice-journal
+        title: Record a vendor invoice in the invoice journal
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Validate and Simulate posting are on the Validate menu, and it does not print a separate label that opens that menu.
+      - Learn says Validate tests the journal for specific error conditions and returns only successful or error messages.
+
+  - id: OOB-AP-JOURNAL-SIMULATE-078
+    title: Simulate posting of a vendor invoice journal
+    entity: vendor invoice
+    app: Finance and Operations
+    preconditions:
+      - The Vendor invoice journal is open.
+    triggers:
+      - '(?i)^\s*simulate posting (of |for )?(a |the )?vendor invoice journal\b'
+      - '(?i)^\s*simulate posting (of |for )?(an |the |a )?invoice journal\b'
+    required_fields: []
+    steps:
+      - action: Select Validate.
+        expected: The Validate menu should be displayed.
+        fixed: true
+      - action: Select Simulate posting.
+        expected: The voucher transaction details should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/tasks/record-vendor-invoice-invoice-journal
+        title: Record a vendor invoice in the invoice journal
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Simulate posting is on the Validate menu.
+      - Learn says Simulate posting runs the posting process without posting the journal and displays the details of voucher transactions.
+
+  - id: OOB-AP-ORDER-QTY-079
+    title: Create a purchase order to match a received quantity
+    entity: vendor invoice
+    app: Finance and Operations
+    preconditions:
+      - The All purchase orders page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?purchase order to match (a |the )?received quantity\b'
+      - '(?i)^\s*create (a |the )?purchase order before matching (the |a )?received quantity\b'
+    required_fields: []
+    steps:
+      - action: Click New.
+        expected: The Vendor account field should be displayed.
+        fixed: true
+      - action: In the Vendor account field, click the drop-down button to open the lookup.
+        expected: The vendor lookup should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Click OK.
+        expected: The purchase order lines should be displayed.
+        fixed: true
+      - action: Click Add line.
+        expected: A new purchase order line should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, click Purchase.
+        expected: The Purchase commands should be displayed.
+        fixed: true
+      - action: Click Confirm.
+        expected: The Confirm selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/tasks/record-vendor-invoice-match-against-received-quantity
+        title: Record vendor invoice and match against received quantity
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn opens this procedure from All purchase orders, and this recipe starts with that page already open.
+      - Learn names the Vendor account field and the Item number field, and it does not print sample values.
+      - Learn says the Invoice matching configuration key must be selected, and it does not give those clicks on this page.
+      - Learn says Accounts payable parameters must have Enable invoice matching validation selected, Post invoice with discrepancies set to Require approval, and Line matching policy set to Three-way matching, and it does not give those parameter clicks here.
+      - Learn uses the USMF demo company and names the accounts payable manager or accounting manager role.
+
+  - id: OOB-AP-RECEIPT-QTY-080
+    title: Post a product receipt before matching a received quantity
+    entity: vendor invoice
+    app: Finance and Operations
+    preconditions:
+      - The confirmed purchase order is open.
+    triggers:
+      - '(?i)^\s*post (a |the )?product receipt before matching (the |a )?received quantity\b'
+      - '(?i)^\s*post (a |the )?product receipt to match (a |the )?received quantity\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, click Receive.
+        expected: The Receive commands should be displayed.
+        fixed: true
+      - action: Click Product receipt.
+        expected: The product receipt page should be displayed.
+        fixed: true
+      - action: In the list, mark the selected row.
+        expected: The row should be marked.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Click OK.
+        expected: The OK selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/tasks/record-vendor-invoice-match-against-received-quantity
+        title: Record vendor invoice and match against received quantity
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Product receipt field and does not print a sample product receipt number.
+
+  - id: OOB-AP-INVOICE-QTY-081
+    title: Record a vendor invoice and match a product receipt
+    entity: vendor invoice
+    app: Finance and Operations
+    preconditions:
+      - The purchase order with a posted product receipt is open.
+    triggers:
+      - '(?i)^\s*record (a |the )?vendor invoice and match (a |the )?product receipt\b'
+      - '(?i)^\s*match (a |the )?vendor invoice against (a |the )?received quantity\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, click Invoice.
+        expected: The Invoice commands should be displayed.
+        fixed: true
+      - action: Click Invoice.
+        expected: The vendor invoice page should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'Click Default from: Ordered quantity.'
+        expected: The drop dialog should be displayed.
+        fixed: true
+      - action: In the Default quantity for lines field, select an option.
+        expected: The selected option should be shown.
+        fixed: true
+      - action: Click OK.
+        expected: The OK selection should be accepted.
+        fixed: true
+      - action: Click Yes.
+        expected: The Yes selection should be accepted.
+        fixed: true
+      - action: Click Match product receipts.
+        expected: The product receipt matching page should be displayed.
+        fixed: true
+      - action: Click OK.
+        expected: The OK selection should be accepted.
+        fixed: true
+      - action: On the Action Pane, click Review.
+        expected: The Review commands should be displayed.
+        fixed: true
+      - action: Click Matching details.
+        expected: The matching details should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/tasks/record-vendor-invoice-match-against-received-quantity
+        title: Record vendor invoice and match against received quantity
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Number field and does not print a sample invoice number.
+      - 'Learn says Click Default from: Ordered quantity to open the drop dialog.'
+      - Learn does not print the question text for Click Yes.
+      - Learn does not print the option values for Default quantity for lines.
+
+  - id: OOB-AP-AUTO-TASK-082
+    title: Open the vendor invoice automation background tasks
+    entity: vendor invoice
+    app: Finance and Operations
+    preconditions:
+      - The Process automations page is open.
+    triggers:
+      - '(?i)^\s*open (the )?vendor invoice automation background tasks?\b'
+      - '(?i)^\s*view (the )?process automation background tasks?\b'
+    required_fields: []
+    steps:
+      - action: Select the Background task tab.
+        expected: The background tasks should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vnd-invoice-set-up-options
+        title: Set up options for vendor invoice automation
+        retrieved: '2026-12-18'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to System administration > Setup > Process automations and select the Background task tab, and this recipe starts with that page already open.
+      - Learn names Hour and Daily as frequencies for Match product receipt to invoice lines and Submit vendor invoices to workflow, and it does not give the clicks that set those frequencies.
+      - Learn describes the automation parameters and does not give a set-and-save click sequence for them on this page.
+      - Learn says to set up a vendor invoice workflow at Accounts payable > Setup > Accounts payable workflows and does not list the workflow designer clicks.
+
+  - id: OOB-AP-LINE-AUTO-083
+    title: Enable automatic invoice line creation
+    entity: vendor invoice
+    app: Finance and Operations
+    preconditions:
+      - The Accounts payable parameters page is open on the Vendor invoice automation tab.
+    triggers:
+      - '(?i)^\s*enable automatic invoice line creation\b'
+      - '(?i)^\s*enable (the )?automatically create invoice lines option\b'
+    required_fields: []
+    steps:
+      - action: Set the Automatically create invoice lines option to Yes.
+        expected: The Automatically create invoice lines option should show Yes.
+        fixed: true
+      - action: In the Choose default quantity for automatic invoice lines creation field, select a quantity.
+        expected: The selected quantity should be shown.
+        fixed: true
+      - action: Set the Allow invoice to be imported with no derived lines parameter.
+        expected: The parameter should show the selected value.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/auto-create-invc-lines-at-import
+        title: Generate invoice lines when you import vendor invoices
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Some or all of the functionality noted in this article is available as part of a preview release. The content and the functionality are subject to change.
+      - Learn says to go to Accounts payable > Setup > Accounts payable parameters, and this recipe starts with that page already open on the Vendor invoice automation tab.
+      - Learn names Ordered quantity and Product receipt quantity as the quantity choices, and it does not say to pick one.
+      - Learn does not state Yes or No for Allow invoice to be imported with no derived lines, and it does not name a Save control.
+      - Learn names the data entity fields HeaderOnlyImport, PurchIdRange, PackingslipRange, VENDORINVOICETYPE, and IMPORTEDAMOUNT, and those fields are not clicks.
+      - 'Learn says a successful generation logs Automatically create invoice lines: Succeeded, and a failure logs Automatically create invoice lines: Failed.'
+
+  - id: OOB-AP-MATCH-VIEW-084
+    title: View the last match status on a vendor invoice
+    entity: vendor invoice
+    app: Finance and Operations
+    preconditions:
+      - The Vendor invoices page is open.
+    triggers:
+      - '(?i)^\s*view (the )?last match status (of |for |on )?(a |the )?vendor invoice\b'
+      - '(?i)^\s*open (a |the )?vendor invoice to view (the )?matching validation\b'
+    required_fields: []
+    steps:
+      - action: Open the invoice.
+        expected: The matching validation information should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/submit-invoice-workflow-automatically
+        title: Submit invoices to the workflow system and match product receipt lines
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to open the invoice from the Vendor invoices page to view the Last match status, and it does not name the open control.
+      - Learn says that when the invoice is viewed, the matching validation information is updated.
+      - Learn says the submit-to-workflow and match-product-receipt processes run in the background and are not clicks.
+      - Learn names the Background processes tab for the Validate invoice matching task and does not list those clicks.
+
+  - id: OOB-AP-AUTO-PAUSE-085
+    title: Pause vendor invoice automation
+    entity: vendor invoice
+    app: Finance and Operations
+    preconditions:
+      - The Vendor invoices page is open and the invoice is not in the workflow system.
+    triggers:
+      - '(?i)^\s*pause (the |a )?vendor invoice automation\b'
+      - '(?i)^\s*pause automated processing (of |for )?(a |the )?vendor invoice\b'
+    required_fields: []
+    steps:
+      - action: Set the Include in Automated processing field to No.
+        expected: The Include in Automated processing field should show No.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/view-automated-vendor-invoice
+        title: View vendor invoice automation results
+        retrieved: '2026-12-18'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to set the Include in Automated processing field to No on the Vendor invoices page before the invoice is edited.
+      - Learn also writes Include in automated processing with different capitalization.
+      - Learn says automation does not run until Include in Automated processing is set to Yes.
+
+  - id: OOB-AP-AUTO-RESUME-086
+    title: Resume vendor invoice automation
+    entity: vendor invoice
+    app: Finance and Operations
+    preconditions:
+      - The Vendor invoices page is open and Include in Automated processing is No.
+    triggers:
+      - '(?i)^\s*resume (the |a )?vendor invoice automation\b'
+      - '(?i)^\s*resume automated processing (of |for )?(a |the )?vendor invoice\b'
+    required_fields: []
+    steps:
+      - action: Set the Include in Automated processing field to Yes.
+        expected: The Include in Automated processing field should show Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/view-automated-vendor-invoice
+        title: View vendor invoice automation results
+        retrieved: '2026-12-18'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says automation does not run until Include in Automated processing is set to Yes.
+      - Learn also writes Include in automated processing with different capitalization.
+
+  - id: OOB-AP-AUTO-RESULT-087
+    title: View the most recent vendor invoice automation results
+    entity: vendor invoice
+    app: Finance and Operations
+    preconditions:
+      - The Vendor invoices page is open and the invoice automation status is Paused.
+    triggers:
+      - '(?i)^\s*view (the )?most recent vendor invoice automation results\b'
+      - '(?i)^\s*view (the )?vendor invoice automation failures\b'
+    required_fields: []
+    steps:
+      - action: Select View most recent results.
+        expected: The automation failures should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/view-automated-vendor-invoice
+        title: View vendor invoice automation results
+        retrieved: '2026-12-18'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select View most recent results to view the failures when the automation status is Paused.
+      - Learn lists the automation statuses Included, Paused, In workflow, and Workflow complete.
+
+  - id: OOB-AP-AUTO-ENABLE-088
+    title: Enable the Vendor invoice automation feature
+    entity: vendor invoice
+    app: Finance and Operations
+    preconditions:
+      - The Feature management workspace is open.
+    triggers:
+      - '(?i)^\s*enable (the )?vendor invoice automation feature\b'
+      - '(?i)^\s*turn on (the )?vendor invoice automation feature\b'
+    required_fields: []
+    steps:
+      - action: Filter the list to find the Vendor invoice automation feature.
+        expected: The Vendor invoice automation feature should be shown.
+        fixed: true
+      - action: Select Enable now.
+        expected: The Enable now selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-invoices-workspace
+        title: Vendor invoice automation workspace
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Some or all of the functionality noted in this article is available as part of a preview release. The content and the functionality are subject to change.
+      - Learn says to filter the list and does not print the filter control label.
+      - Learn then says to set up a vendor invoice workflow, set Automatically submit imported invoices to workflow to Yes, set Automatically match product receipts to invoices lines to Yes, set System currency and System exchange rate, set Accounting currency and Exchange rate type, enter exchange rates, and select Refresh for Vendor invoice automation measure. Those later setup clicks are not separate recipes in this batch.
+      - Learn says the Accounts payable manager or Accounts payable clerk security role is required to view the workspace.
+
+  - id: OOB-AP-WORKSPACE-NEW-089
+    title: Create a vendor invoice from the vendor invoice workspace
+    entity: vendor invoice
+    app: Finance and Operations
+    preconditions:
+      - The Vendor invoice automation workspace is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?vendor invoice from (the |a )?vendor invoice workspace\b'
+      - '(?i)^\s*create (a |the )?vendor invoice from (the |a )?vendor invoice automation workspace\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The record type list should be displayed.
+        fixed: true
+      - action: Select Vendor invoice.
+        expected: The vendor invoice page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-invoices-workspace
+        title: Vendor invoice automation workspace
+        retrieved: '2026-12-18'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Some or all of the functionality noted in this article is available as part of a preview release. The content and the functionality are subject to change.
+      - Learn says the same New list also names Invoice journal, Global invoice journal, Invoice register, and Invoice approval, and those types are not separate recipes.
+      - Learn says the record is created in the company filter company, and it uses the sample companies UMSF and GBSI as an illustration. Those names are not steps.
+      - Learn says the Company field appears when the Vendor invoice automation feature is turned on.
+
+  - id: OOB-AP-INVOICE-NOW-090
+    title: Create a vendor invoice with Invoice now
+    entity: vendor invoice
+    app: Finance and Operations
+    preconditions:
+      - The Vendor invoice automation workspace is open on the Open purchase orders grid.
+    triggers:
+      - '(?i)^\s*create (a |the )?vendor invoice with invoice now\b'
+      - '(?i)^\s*invoice (an |the |a )?open purchase order now\b'
+    required_fields: []
+    steps:
+      - action: Select Invoice now.
+        expected: The vendor invoice for the purchase order should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-invoices-workspace
+        title: Vendor invoice automation workspace
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Some or all of the functionality noted in this article is available as part of a preview release. The content and the functionality are subject to change.
+      - Learn says Use the Invoice now button to create a vendor invoice for a purchase order, and it does not say to select the purchase order row first.
+      - Learn says the Product receipts grid also has an Invoice now button.
+
+  - id: OOB-AP-PREPAY-NOW-091
+    title: Create a prepayment invoice with Prepayment invoice now
+    entity: vendor invoice
+    app: Finance and Operations
+    preconditions:
+      - The Vendor invoice automation workspace is open on the Open purchase orders grid.
+    triggers:
+      - '(?i)^\s*create (a |the )?prepayment invoice with prepayment invoice now\b'
+      - '(?i)^\s*create (a |the )?prepayment invoice now\b'
+    required_fields: []
+    steps:
+      - action: Select Prepayment invoice now.
+        expected: The prepayment invoice should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-invoices-workspace
+        title: Vendor invoice automation workspace
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Some or all of the functionality noted in this article is available as part of a preview release. The content and the functionality are subject to change.
+      - Learn says Use the Prepayment invoice now button to create a prepayment invoice for a purchase order, and it does not say to select the purchase order row first.
+
+  - id: OOB-AP-INVOICE-EDIT-092
+    title: Edit a pending vendor invoice
+    entity: vendor invoice
+    app: Finance and Operations
+    preconditions:
+      - The Vendor invoice automation workspace is open and a pending vendor invoice is shown.
+    triggers:
+      - '(?i)^\s*edit (a |the )?pending vendor invoice\b'
+      - '(?i)^\s*edit (a |the )?vendor invoice from (the |a )?vendor invoice workspace\b'
+    required_fields: []
+    steps:
+      - action: Select Edit.
+        expected: The transaction should be open for edit.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-invoices-workspace
+        title: Vendor invoice automation workspace
+        retrieved: '2026-12-18'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Some or all of the functionality noted in this article is available as part of a preview release. The content and the functionality are subject to change.
+      - Learn says Use the Edit button to edit a transaction that appears in the Pending vendor invoices grid, and it does not say to select the row first.
+      - Learn names the Search field and the company filter, and those are not separate recipes.
+      - Learn names the links Open vendor invoices, Invoice journal, Invoice history and matching details, All vendors, All purchase orders, and Open prepayments, and those links are not separate recipes.

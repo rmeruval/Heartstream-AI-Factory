@@ -1,0 +1,1402 @@
+area: accounts-payable
+recipes:
+  - id: OOB-AP-AGINGSTORE-100
+    title: Run the vendor aging data storage process
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The Vendor aging data storage page is open.
+    triggers:
+      - '(?i)^run (the )?vendor aging data storage process\b'
+      - '(?i)^create (a |the )?vendor aging data storage process\b'
+      - '(?i)^start (the )?vendor aging data storage process\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new vendor aging data storage process should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The OK command should be accepted.
+        fixed: true
+      - action: Refresh the Vendor aging data storage page.
+        expected: The batch name, batch runtime, and processing status should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-aging-data-store
+        title: Vendor aging data storage
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Name field and says to set the remaining parameters as required, without printing those parameter labels on this page.
+      - Learn says transaction details are always included and processing is always done in a batch job.
+      - Learn says to refresh the page and does not name the refresh control.
+      - Learn says that when the batch job is completed, Processing status is Ended and Number of aging lines is set, and that a recurring batch job shows Waiting.
+      - Learn says to record the Execution name, and the export is OOB-AP-AGINGEXPORT-101.
+      - Learn says to enable the Vendor aging data storage feature in Feature management and does not give those clicks.
+      - Learn does not describe the screen after Select New or Select OK.
+
+  - id: OOB-AP-AGINGEXPORT-101
+    title: Export vendor aging data storage records
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - Data management framework is open.
+    triggers:
+      - '(?i)^export (the )?vendor aging data storage records\b'
+      - '(?i)^export (the )?vendor aging data storage\b'
+      - '(?i)^export vendor aging data storage output\b'
+    required_fields: []
+    steps:
+      - action: Select the Vendor aging data storage entity.
+        expected: The Vendor aging data storage entity should be selected.
+        fixed: true
+      - action: Add Filter.
+        expected: The filter should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Export the records.
+        expected: The export should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-aging-data-store
+        title: Vendor aging data storage
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Data management framework and does not print the menu path.
+      - Learn says to export the records after adding Filter and to set Execution name in Vendor aging data storage with the recorded Execution name.
+      - Learn does not print the Filter or Export button labels.
+      - Learn says the Vendor aging data storage page does not include the results, and the data entity can export to any format that Data management supports.
+      - The process that creates the Execution name is OOB-AP-AGINGSTORE-100.
+
+  - id: OOB-AP-PAYPROPNEW-102
+    title: Create a vendor payment proposal automation
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The Process automation page is open.
+    triggers:
+      - '(?i)^create (a |the )?vendor payment proposal automation\b'
+      - '(?i)^automate (a |the )?vendor payment proposal\b'
+      - '(?i)^set up (a |the )?vendor payment proposal automation\b'
+    required_fields: []
+    steps:
+      - action: Select Create new process automation.
+        expected: The process automation choices should be displayed.
+        fixed: true
+      - action: Select Vendor payment proposal.
+        expected: The wizard General page should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/automate-vendor-payment-proposal
+        title: Automate vendor payment proposals
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to enable the Vendor payment proposal automation feature in Feature management and does not give those clicks.
+      - Learn says to access the automation at Accounts payable, Payment setup, Process automation, and this recipe starts after that page is open.
+      - Learn says to enter the name of the vendor payment proposal, define the owner of the payment journal, and set the occurrence pattern, and it does not print those field labels.
+      - Learn gives examples of a weekly Monday occurrence and an early schedule time, and those examples are not step values.
+      - Learn does not name the control that moves the wizard from the General page to the Vendor payment proposal page.
+      - Learn says payment proposal automations do not automatically post the payments.
+      - The criteria page is OOB-AP-PAYPROPCRIT-103.
+
+  - id: OOB-AP-PAYPROPCRIT-103
+    title: Enter vendor payment proposal automation criteria
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The Vendor payment proposal page of the process automation wizard is open.
+    triggers:
+      - '(?i)^set (the )?vendor payment proposal criteria\b'
+      - '(?i)^define (the )?vendor payment proposal criteria\b'
+      - '(?i)^enter (the )?vendor payment proposal criteria\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/automate-vendor-payment-proposal
+        title: Automate vendor payment proposals
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Journal name, Define to date criteria, Number of days adjustment for To date, Define minimum payment date criteria, Number of days adjustment for minimum payment date, Define summarized payment date criteria, and Number of days adjustment for summarized payment date.
+      - Learn says Define to date criteria is No by default, and that dates on this page must be relative dates.
+      - Learn says the wizard page does not show filter criteria and that they can be viewed by reopening the filter, without naming the filter control.
+      - Learn says some country or region fields and some Public sector fields are not yet available.
+      - Learn does not name a Finish or OK control on this wizard page.
+      - The wizard start is OOB-AP-PAYPROPNEW-102.
+
+  - id: OOB-AP-PAYPROPERR-104
+    title: View vendor payment proposal automation errors
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The process automation weekly view is open and an occurrence with status Error is shown.
+    triggers:
+      - '(?i)^view (the )?vendor payment proposal errors\b'
+      - '(?i)^view (the )?vendor payment proposal results\b'
+      - '(?i)^view errors for (a |the )?vendor payment proposal occurrence\b'
+    required_fields: []
+    steps:
+      - action: Select View results.
+        expected: The errors should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/automate-vendor-payment-proposal
+        title: Automate vendor payment proposals
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn calls View results a button and says it is used when the occurrence status is Error.
+      - Learn says the weekly view is on the Vendor payments workspace and the Process automation page.
+      - Learn says that after a payment journal is deleted, View payments is replaced with View results, and viewing the results shows a message that the original journal was deleted.
+
+  - id: OOB-AP-PAYPROPPAY-105
+    title: View payments from a vendor payment proposal automation
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The process automation weekly view is open and an occurrence with status Completed is shown.
+    triggers:
+      - '(?i)^view (the )?vendor payment proposal payments\b'
+      - '(?i)^open (the )?payment journal from (a |the )?vendor payment proposal\b'
+      - '(?i)^view payments for (a |the )?vendor payment proposal occurrence\b'
+    required_fields: []
+    steps:
+      - action: Select View payments.
+        expected: The payment journal that the occurrence created should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/automate-vendor-payment-proposal
+        title: Automate vendor payment proposals
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn calls View payments a link and says it opens the payment journal that the occurrence created.
+      - Learn says payment amounts in the journal are shown in the transaction currencies.
+      - Learn says that if the payment journal is completely deleted, the status remains Completed and View payments is replaced with View results.
+
+  - id: OOB-AP-PAYPROPEDIT-106
+    title: Edit a vendor payment proposal automation series
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The process automation weekly view is open.
+    triggers:
+      - '(?i)^edit (a |the )?vendor payment proposal series\b'
+      - '(?i)^change (the )?vendor payment proposal series\b'
+      - '(?i)^edit (a |the )?vendor payment proposal automation series\b'
+    required_fields: []
+    steps:
+      - action: Select the occurrence.
+        expected: The occurrence should be selected.
+        fixed: true
+      - action: Select View/Edit – Series.
+        expected: A prompt should ask whether the change applies to all existing occurrences or only to new occurrences.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/automate-vendor-payment-proposal
+        title: Automate vendor payment proposals
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to find an occurrence in the weekly view and does not name the occurrence control.
+      - Learn prints the command as View/Edit – Series.
+      - Learn says the system does not change historical occurrences that already have a status of Completed or that ended in an Error status.
+      - Learn also says to select an occurrence and then select Disable to suspend processing, and to disable a series on the Process automation page.
+      - Learn says an occurrence can be added or changed and that a page shows the schedule details and payment proposal criteria, without naming those other controls.
+      - Learn says the series can be edited from the Process automation page or the weekly view.
+
+  - id: OOB-AP-POSPAYUPL-107
+    title: Create a positive pay format and upload the transformation
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Positive pay format page is open.
+    triggers:
+      - '(?i)^upload (the )?positive pay transformation\b'
+      - '(?i)^create (a |the )?positive pay transformation format\b'
+      - '(?i)^set up (a |the )?positive pay file format identifier\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Upload file used for transformation.
+        expected: The transform file location should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/set-up-generate-positive-pay-files
+        title: Set up and generate positive pay files
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says this functionality is deprecated and that new users should use electronic reporting.
+      - Learn says to create a file format identifier and a description, and it does not print those field labels or a New command.
+      - Learn says the transformation input format must be of the XML type.
+      - Learn calls Upload file used for transformation an action and says it specifies the location of the transform file for the format the bank requires.
+      - Learn includes a sample XSLT file as an example, and that sample is not a step.
+      - Learn says to assign the format and a positive pay start date on the Bank accounts page, and the electronic reporting assignment path is OOB-AP-POSPAYBANK-112.
+      - Learn says to create a number sequence on the Number sequences tab of the Cash and bank management parameters page and does not give those clicks.
+      - Learn says to open the Generate a positive pay file dialog box from the Bank accounts page and enter Cut-off date, and it does not name the command that opens the dialog on this page.
+
+  - id: OOB-AP-POSPAYCONF-108
+    title: Confirm a positive pay file
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Positive pay file summary page is open.
+    triggers:
+      - '(?i)^confirm (a |the )?positive pay file\b'
+      - '(?i)^enter (a |the )?positive pay confirmation\b'
+      - '(?i)^confirm (a |the )?bank positive pay file\b'
+    required_fields: []
+    steps:
+      - action: Select a positive pay file that has a status of Created.
+        expected: The positive pay file should be selected.
+        fixed: true
+      - action: Choose Enter confirmation.
+        expected: The Enter confirmation action should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/set-up-generate-positive-pay-files
+        title: Set up and generate positive pay files
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says this functionality is deprecated and that new users should use electronic reporting.
+      - Learn calls Enter confirmation an action and says the confirmation number received from the bank is recorded.
+      - The step says Choose Enter confirmation so the printed label is kept without mixing entry with select.
+      - Learn does not print the confirmation number field label or the screen after Enter confirmation.
+      - Learn says the same confirm path on the electronic reporting positive pay page.
+
+  - id: OOB-AP-POSPAYRECL-109
+    title: Recall a positive pay file
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Positive pay file summary page is open.
+    triggers:
+      - '(?i)^recall (a |the )?positive pay file\b'
+      - '(?i)^recall (a |the )?bank positive pay file\b'
+      - '(?i)^recall (a |the )?positive pay file with Created status\b'
+    required_fields: []
+    steps:
+      - action: Select a positive pay file that has a status of Created.
+        expected: The positive pay file should be selected.
+        fixed: true
+      - action: Select Recall.
+        expected: The Recall action should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/set-up-generate-positive-pay-files
+        title: Set up and generate positive pay files
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says this functionality is deprecated and that new users should use electronic reporting.
+      - Learn calls Recall an action and says the field that indicates whether each check has been included in a positive pay file is reset.
+      - Learn does not name that included field or describe the screen after Recall.
+      - Learn says the same recall path on the electronic reporting positive pay page, and that page also says the XML file is downloaded.
+
+  - id: OOB-AP-POSPAYIMP-110
+    title: Import the positive pay format from the repository
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Electronic reporting workspace is open.
+    triggers:
+      - '(?i)^import (the )?positive pay format\b'
+      - '(?i)^import (the )?positive pay model\b'
+      - '(?i)^import (the )?positive pay format from the repository\b'
+    required_fields: []
+    steps:
+      - action: On the tile for the Microsoft configuration provider, select Repositories.
+        expected: The repositories should be displayed.
+        fixed: true
+      - action: Select Global.
+        expected: Global should be selected.
+        fixed: true
+      - action: Select Open.
+        expected: The selected repository should be displayed.
+        fixed: true
+      - action: Select the blue link in the dialog box.
+        expected: The repository connection should be displayed.
+        fixed: true
+      - action: In the configuration list, find and select Positive pay model > Positive pay format.
+        expected: Positive pay format should be selected.
+        fixed: true
+      - action: On the Versions FastTab, select the latest version.
+        expected: The latest version should be selected.
+        fixed: true
+      - action: Select Import.
+        expected: The Import command should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/set-up-positive-pay-er
+        title: Set up positive pay files by using Electronic reporting
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select the blue link only if you need to connect to the repository, and it does not print that link label.
+      - Learn does not describe the screen after Repositories, Open, or Import.
+      - Learn says that before using Generate bank positive pay file, open Data management, Import / Export, Framework parameters, and on the Entity settings FastTab select Refresh entity list.
+      - Learn says to configure an Electronic reporting destination by going to Organization administration, using Electronic reporting, and selecting Electronic reporting destination, without a longer click path.
+      - Learn says batch generation needs Dynamics 365 Finance version 10.0.50 and the Enhance positive pay file generation through batch processing feature.
+
+  - id: OOB-AP-POSPAYFMT-111
+    title: Set up an electronic positive pay format
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Positive pay formats page is open.
+    triggers:
+      - '(?i)^create (a |the )?electronic positive pay format\b'
+      - '(?i)^set up (a |the )?generic electronic export format\b'
+      - '(?i)^set (the )?positive pay export format configuration\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new positive pay format should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Generic electronic export format checkbox.
+        expected: The Generic electronic export format checkbox should be selected.
+        fixed: true
+      - action: In the Export format configuration field, select Positive pay format.
+        expected: Positive pay format should be shown in Export format configuration.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/set-up-positive-pay-er
+        title: Set up positive pay files by using Electronic reporting
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Payment format and Description fields.
+      - Learn says to set Export format configuration to Positive pay format, which is the configuration imported earlier.
+      - Learn does not print a save command on this procedure.
+      - The repository import is OOB-AP-POSPAYIMP-110.
+
+  - id: OOB-AP-POSPAYBANK-112
+    title: Assign a positive pay format to a bank account
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Bank accounts page is open.
+    triggers:
+      - '(?i)^assign (a |the )?positive pay format to (a |the )?bank account\b'
+      - '(?i)^set (the )?positive pay format on (a |the )?bank account\b'
+      - '(?i)^set (the )?positive pay start date\b'
+    required_fields: []
+    steps:
+      - action: Open the bank account.
+        expected: The bank account should be displayed.
+        fixed: true
+      - action: On the General Fast Tab, set the Positive pay format field.
+        expected: The Positive pay format field should show the chosen format.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/set-up-positive-pay-er
+        title: Set up positive pay files by using Electronic reporting
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Positive pay format field and the Positive pay start date field.
+      - Learn says to set Positive pay start date to the current date, and that a blank date includes all checks created for the bank account.
+      - Learn does not print a save command on this procedure.
+      - Learn says to create a number sequence for positive pay files on the Number sequences tab of the Cash and bank management parameters page and does not give those clicks.
+      - The format setup is OOB-AP-POSPAYFMT-111.
+
+  - id: OOB-AP-POSPAYFILE-113
+    title: Generate a positive pay file for one bank account
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Bank accounts page is open.
+    triggers:
+      - '(?i)^generate (a |the )?positive pay file for one bank account\b'
+      - '(?i)^generate (a |the )?positive pay file for a single bank account\b'
+      - '(?i)^generate (a |the )?positive pay file from (a |the )?bank account\b'
+    required_fields: []
+    steps:
+      - action: Open a bank account that you set up for positive pay.
+        expected: The bank account should be displayed.
+        fixed: true
+      - action: Select Manage payments > Positive pay > Positive pay file.
+        expected: The Generate a positive pay file dialog box should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/set-up-positive-pay-er
+        title: Set up positive pay files by using Electronic reporting
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Cut-off date in the prose and cutoff date in the numbered step.
+      - Learn says the file includes checks that are not included in a positive pay file by the end of that date.
+      - Learn does not name a generate or OK command after the cutoff date is set.
+      - Learn says results are viewed on the Positive pay file summary page and details on the Positive pay file details page, without those navigation clicks.
+      - Confirm is OOB-AP-POSPAYCONF-108 and recall is OOB-AP-POSPAYRECL-109.
+
+  - id: OOB-AP-POSPAYMULTI-114
+    title: Generate a positive pay file for multiple bank accounts
+    entity: payment
+    app: Finance and Operations
+    preconditions:
+      - The Periodic tasks page is open.
+    triggers:
+      - '(?i)^generate (a |the )?positive pay file for multiple bank accounts\b'
+      - '(?i)^generate positive pay for multiple bank accounts\b'
+      - '(?i)^run (the )?positive pay generation for multiple bank accounts\b'
+    required_fields: []
+    steps:
+      - action: Select the Positive Pay generation action.
+        expected: The Positive Pay generation options should be displayed.
+        fixed: true
+      - action: Select the Positive Pay format.
+        expected: The Positive Pay format should be selected.
+        fixed: true
+      - action: Choose whether to process all companies or one company.
+        expected: The company choice should be shown.
+        fixed: true
+      - action: Choose whether to process all applicable bank accounts or one bank account.
+        expected: The bank account choice should be shown.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Run immediately.
+        expected: Run immediately should be selected.
+        fixed: true
+      - action: Confirm the operation.
+        expected: The confirmation should be accepted.
+        fixed: true
+      - action: Review the resulting Positive Pay record.
+        expected: The Positive Pay record should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/set-up-positive-pay-er
+        title: Set up positive pay files by using Electronic reporting
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the bank account choice applies if one company is selected.
+      - Learn names the cutoff date and says to enter or confirm it.
+      - Learn also says to enable background processing and set the batch schedule or recurrence, and it does not print those schedule controls.
+      - Learn says to confirm the operation and does not print the confirm control label.
+      - Learn says to review the Positive Pay record, batch history, and configured output destination as applicable, and it does not print the batch history or destination controls.
+      - Learn also gives a payroll positive pay path that reviews the preselected bank account and positive pay format, enters or confirms the cutoff date, runs immediately or configures background processing, and confirms the operation, without printing the run or confirm control labels.
+      - Learn says that if payroll configuration does not identify a valid bank account and positive pay format, the process cannot start.
+
+  - id: OOB-AP-VENDAPPROVE-115
+    title: Enable vendor approvals
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The Accounts payable parameters page is open.
+    triggers:
+      - '(?i)^enable vendor approvals\b'
+      - '(?i)^turn on vendor approvals\b'
+      - '(?i)^set up vendor approval fields\b'
+    required_fields: []
+    steps:
+      - action: On the General tab, on the Vendor approval FastTab, set the Enable vendor approvals option to Yes.
+        expected: Enable vendor approvals should show Yes.
+        fixed: true
+      - action: In the Data entity behavior field, select the data entity behavior.
+        expected: The selected data entity behavior should be shown.
+        fixed: true
+      - action: Select the Enable checkbox for every vendor field that must be approved.
+        expected: The Enable checkbox should be selected for those fields.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-workflow
+        title: Vendor workflow
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Allow changes without approval, Reject changes, and Create change proposals as the Data entity behavior choices.
+      - Learn says Create change proposals does not automatically start the workflow, and the proposed changes must be submitted as required.
+      - Learn does not print a save command on this procedure.
+      - The workflow creation is OOB-AP-VENDWFNEW-116.
+
+  - id: OOB-AP-VENDWFNEW-116
+    title: Create the proposed vendor changes workflow
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The Accounts payable workflows page is open.
+    triggers:
+      - '(?i)^create (the )?proposed vendor changes workflow\b'
+      - '(?i)^set up (the )?proposed vendor changes workflow\b'
+      - '(?i)^add (the )?proposed vendor changes workflow\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The workflow choices should be displayed.
+        fixed: true
+      - action: Select Proposed vendor changes workflow.
+        expected: The workflow setup should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-workflow
+        title: Vendor workflow
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to set up the workflow so that it matches the approval process and does not give the editor clicks.
+      - Learn names the Workflow approval for proposed vendor change workflow approval element and says it applies the changes to the vendor.
+      - Learn does not describe the screen after New or after the workflow is selected.
+      - Enabling vendor approvals is OOB-AP-VENDAPPROVE-115.
+
+  - id: OOB-AP-VENDSUBMIT-117
+    title: Submit proposed vendor changes to the workflow
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The vendor page is open and at least one proposed change exists.
+    triggers:
+      - '(?i)^submit (the )?proposed vendor changes\b'
+      - '(?i)^submit vendor changes to (the )?workflow\b'
+      - '(?i)^send (the )?proposed vendor changes to (the )?workflow\b'
+    required_fields: []
+    steps:
+      - action: Select Proposed changes.
+        expected: The Proposed changes page should be displayed.
+        fixed: true
+      - action: Select Workflow.
+        expected: The Workflow commands should be displayed.
+        fixed: true
+      - action: Select Submit.
+        expected: The status should show Changes pending approval.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-workflow
+        title: Vendor workflow
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Proposed changes and Workflow appear on the action pane after at least one proposed change exists.
+      - Learn writes the submit path as Workflow, Submit.
+      - Learn says that when a workflow-enabled field is changed, the Proposed changes page appears, the field reverts to its original value, and a status message says the changes are not submitted.
+      - Learn does not name the field that is changed before Proposed changes appears.
+
+  - id: OOB-AP-VENDDISCARD-118
+    title: Discard proposed vendor changes
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The Proposed changes page is open.
+    triggers:
+      - '(?i)^discard (the )?proposed vendor changes\b'
+      - '(?i)^discard all proposed vendor changes\b'
+      - '(?i)^discard all vendor changes\b'
+    required_fields: []
+    steps:
+      - action: Select Discard all changes.
+        expected: The Discard all changes command should be accepted.
+        fixed: true
+      - action: Select OK.
+        expected: The Proposed changes page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-workflow
+        title: Vendor workflow
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn also names the Discard button next to a field and says it discards the proposed value for that field.
+      - Learn says Select OK to close the page.
+      - Learn does not describe the screen after Discard all changes.
+
+  - id: OOB-AP-VENDWFAPPR-119
+    title: Approve proposed vendor changes
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The Vendor page is open for the approver.
+    triggers:
+      - '(?i)^approve (the )?proposed vendor changes\b'
+      - '(?i)^approve (the )?vendor workflow changes\b'
+      - '(?i)^approve (the )?proposed vendor change workflow\b'
+    required_fields: []
+    steps:
+      - action: Select Proposed changes.
+        expected: The Proposed changes page should be displayed.
+        fixed: true
+      - action: Select Workflow.
+        expected: The Workflow commands should be displayed.
+        fixed: true
+      - action: Select Approve.
+        expected: The Approve command should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-workflow
+        title: Vendor workflow
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the approver reviews the changes on the Proposed changes page and then selects Workflow, Approve.
+      - Learn says that after all approvals are completed, the fields are updated with the proposed values.
+      - Learn does not describe the screen after Approve.
+
+  - id: OOB-AP-BANKSETUP-120
+    title: Set vendor bank account approval options
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The Accounts payable parameters page is open.
+    triggers:
+      - '(?i)^set (the )?vendor bank account approval\b'
+      - '(?i)^enable (the )?vendor bank account approval\b'
+      - '(?i)^require approval for (a |the )?vendor bank account\b'
+    required_fields: []
+    steps:
+      - action: On the General tab, on the Vendor bank account approval FastTab, set Bank account approval (create).
+        expected: Bank account approval (create) should show the chosen value.
+        fixed: true
+      - action: On the Vendor bank account approval FastTab, set Bank account approval (update).
+        expected: Bank account approval (update) should show the chosen value.
+        fixed: true
+      - action: In the Data entity behavior (update) field, select the data entity behavior.
+        expected: The selected data entity behavior should be shown.
+        fixed: true
+      - action: Select the IsEnabled checkbox for each vendor bank account field that requires approval.
+        expected: The IsEnabled checkbox should be selected for those fields.
+        fixed: true
+      - action: On the Action Pane, select Save.
+        expected: The Save command should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-bank-account-workflow
+        title: Vendor bank account workflow
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to turn on the Vendor bank account change proposal workflow feature in feature management and does not give those clicks.
+      - Learn says Bank account approval (create) and Bank account approval (update) can be set to Yes or No, and it describes what each value does.
+      - Learn names Allow changes without approval, Reject changes, and Create change proposals as the Data entity behavior (update) choices.
+      - Learn says Data entity behavior (update) does not affect updates made in the web client.
+      - The workflow creation is OOB-AP-BANKWFNEW-121.
+
+  - id: OOB-AP-BANKWFNEW-121
+    title: Create the vendor bank account workflow
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The Accounts payable workflows page is open.
+    triggers:
+      - '(?i)^create (the )?vendor bank account workflow\b'
+      - '(?i)^set up (the )?workflow approval for proposed vendor change\b'
+      - '(?i)^add (the )?vendor bank account workflow\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select New.
+        expected: The Create workflow dialog box should be displayed.
+        fixed: true
+      - action: In the Create workflow dialog box, select Workflow approval for proposed vendor change.
+        expected: The workflow editor app should open on your computer.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-bank-account-workflow
+        title: Vendor bank account workflow
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to design the workflow in the workflow editor app and points to the workflow system overview without those editor clicks.
+      - Learn names this workflow Workflow approval for proposed vendor change.
+      - The parameter setup is OOB-AP-BANKSETUP-120.
+
+  - id: OOB-AP-BANKSUBMIT-122
+    title: Add a vendor bank account and submit it for approval
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The All vendors page is open.
+    triggers:
+      - '(?i)^submit (a |the )?new vendor bank account\b'
+      - '(?i)^add (a |the )?vendor bank account and submit it\b'
+      - '(?i)^create (a |the )?vendor bank account for approval\b'
+    required_fields: []
+    steps:
+      - action: Select the vendor.
+        expected: The vendor should be selected.
+        fixed: true
+      - action: On the Action Pane, on the Vendor tab, in the Set up group, select Bank accounts.
+        expected: The Vendor bank accounts page should be displayed.
+        fixed: true
+      - action: On the Action Pane, select New.
+        expected: A new vendor bank account should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save command should be accepted.
+        fixed: true
+      - action: Select Workflow.
+        expected: The Workflow commands should be displayed.
+        fixed: true
+      - action: Select Submit.
+        expected: The Submit command should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-bank-account-workflow
+        title: Vendor bank account workflow
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to fill in all the required fields and does not name those fields.
+      - Learn writes the submit path as Workflow, Submit.
+      - Learn says the new bank account record is not available for use until an approver approves it.
+      - Learn does not describe the screen after Submit.
+
+  - id: OOB-AP-BANKUPDATE-123
+    title: Update a vendor bank account and submit it for approval
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The Vendor bank accounts page is open.
+    triggers:
+      - '(?i)^submit (a |the )?vendor bank account change\b'
+      - '(?i)^submit (a |the )?vendor bank account update\b'
+      - '(?i)^update (a |the )?vendor bank account and submit it\b'
+    required_fields: []
+    steps:
+      - action: In the list pane, select the account.
+        expected: The bank account should be selected.
+        fixed: true
+      - action: On the Action Pane, select Edit.
+        expected: The bank account should be ready for editing.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save command should be accepted.
+        fixed: true
+      - action: On the Action Pane, select Proposed changes.
+        expected: The Proposed changes dialog box should be displayed.
+        fixed: true
+      - action: Select Workflow.
+        expected: The Workflow commands should be displayed.
+        fixed: true
+      - action: Select Submit.
+        expected: The Submit command should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-bank-account-workflow
+        title: Vendor bank account workflow
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says each field that requires approval when it is updated is marked (requires approval).
+      - Learn says Proposed changes and Workflow appear after at least one field that requires approval is updated.
+      - Learn says to review proposed changes by selecting Proposed changes, and this recipe includes that review before submit.
+      - Learn says Discard next to a field discards that proposed value, Discard all changes discards all changes, and OK closes the Proposed changes dialog box.
+      - Learn says changes to protected fields are not updated until an approver approves them.
+
+  - id: OOB-AP-BANKAPPROVE-124
+    title: Approve a vendor bank account
+    entity: vendor
+    app: Finance and Operations
+    preconditions:
+      - The Vendor bank accounts page is open and a submitted bank account change is waiting for approval.
+    triggers:
+      - '(?i)^approve (a |the )?vendor bank account\b'
+      - '(?i)^approve (a |the )?vendor bank account change\b'
+      - '(?i)^approve (a |the )?submitted vendor bank account\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Proposed changes.
+        expected: The Proposed changes dialog box should be displayed.
+        fixed: true
+      - action: Select Workflow.
+        expected: The Workflow commands should be displayed.
+        fixed: true
+      - action: Select Approve.
+        expected: The Approve command should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-bank-account-workflow
+        title: Vendor bank account workflow
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says this Proposed changes review applies to updates of existing bank account records.
+      - Learn says that for a new bank account record, the approver opens the record, reviews the details, and selects Workflow, Approve, without Proposed changes.
+      - Learn says that after all approvals are completed, the system updates the fields with the proposed values, and a new bank account becomes available for use.
+      - Learn also names Workflow, Reject, Workflow, Delegate, Workflow, Cancel, Workflow, Resubmit, and Workflow, View history.
+      - Learn names Review status values Draft, Approved, Approved, changes not submitted, and Approved, pending changes.
+
+  - id: OOB-AP-INVOICEVAL-125
+    title: Set invoice validation options
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Accounts payable parameters page is open.
+    triggers:
+      - '(?i)^set (the )?invoice validation options\b'
+      - '(?i)^update (the )?invoice header status option\b'
+      - '(?i)^set (the )?post invoice with discrepancies option\b'
+    required_fields: []
+    steps:
+      - action: Click the Invoice validation tab.
+        expected: The Invoice validation tab should be displayed.
+        fixed: true
+      - action: Select or clear the Automatically update invoice header status checkbox.
+        expected: The Automatically update invoice header status checkbox should show the chosen value.
+        fixed: true
+      - action: Click OK.
+        expected: The OK command should be accepted.
+        fixed: true
+      - action: In the Post invoice with discrepancies field, select an option.
+        expected: The selected option should be shown.
+        fixed: true
+      - action: Close the page.
+        expected: The Accounts payable parameters page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/tasks/research-resolve-exceptions
+        title: Research or resolve exceptions
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The Learn page title is Research or resolve exceptions, and the numbered steps set up vendor invoice policies.
+      - Learn does not list the Post invoice with discrepancies options.
+      - Learn does not say what Click OK does before the Post invoice with discrepancies field.
+      - Learn does not print the close control label.
+      - Learn says this recording uses the USMF demo company and that the Invoice matching configuration key must be selected.
+      - Learn says vendor invoice policies do not apply to invoices created in the Invoice register or Invoice journal, and that invoice matching validation is set up on Accounts payable parameters.
+      - The shorter recording of the same actions is the skipped page Set up vendor invoice policies.
+
+  - id: OOB-AP-POLICYRULE-126
+    title: Create a vendor invoice policy rule type
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Vendor invoice policy rule types page is open.
+    triggers:
+      - '(?i)^create (a |the )?vendor invoice policy rule type\b'
+      - '(?i)^add (a |the )?vendor invoice policy rule type\b'
+      - '(?i)^set up (a |the )?vendor invoice policy rule type\b'
+    required_fields: []
+    steps:
+      - action: Click New.
+        expected: A new policy rule type should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Query name field, click the drop-down button.
+        expected: The lookup should be displayed.
+        fixed: true
+      - action: In the list, find and select the desired record.
+        expected: The record should be selected.
+        fixed: true
+      - action: In the list, click the link in the selected row.
+        expected: The selected query should be applied.
+        fixed: true
+      - action: Click Save.
+        expected: The Save command should be accepted.
+        fixed: true
+      - action: Close the page.
+        expected: The Vendor invoice policy rule types page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/tasks/research-resolve-exceptions
+        title: Research or resolve exceptions
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The Learn page title is Research or resolve exceptions, and the numbered steps set up vendor invoice policies.
+      - Learn names the Rule name and Description fields.
+      - Learn does not describe the lookup that the Query name drop-down opens, beyond finding and selecting a record and clicking the link.
+      - Learn does not print the close control label.
+      - Learn says this recording uses the USMF demo company.
+
+  - id: OOB-AP-POLICYNEW-127
+    title: Define a vendor invoice policy
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Vendor invoice policies page is open.
+    triggers:
+      - '(?i)^define (a |the )?vendor invoice policy(?! rule)\b'
+      - '(?i)^create (a |the )?vendor invoice policy(?! rule)\b'
+      - '(?i)^add (a |the )?vendor invoice policy(?! rule)\b'
+    required_fields: []
+    steps:
+      - action: Click New.
+        expected: A new vendor invoice policy should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand or collapse the Policy organizations section.
+        expected: The Policy organizations section should expand or collapse.
+        fixed: true
+      - action: In the tree, select the policy organization.
+        expected: The policy organization should be selected.
+        fixed: true
+      - action: Click Add.
+        expected: The selected organization should be added.
+        fixed: true
+      - action: Expand or collapse the Policy rules section.
+        expected: The Policy rules section should expand or collapse.
+        fixed: true
+      - action: Click Create policy rule.
+        expected: The policy rule should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/tasks/research-resolve-exceptions
+        title: Research or resolve exceptions
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The Learn page title is Research or resolve exceptions, and the numbered steps set up vendor invoice policies.
+      - Learn names the Name and Description fields on the new policy, and the Policy rule description field after Create policy rule.
+      - Learn's recording selects Contoso Entertainment System USA in the tree, and that demo value is not a step value.
+      - Learn says to expand or collapse each section and does not say which of those two actions to take.
+      - Learn also says on Vendor invoice policies to click Parameters, click Add, and close the page, without naming the parameter fields.
+      - Learn says this recording uses the USMF demo company.
+      - The policy rule filter is OOB-AP-POLICYFILT-128.
+
+  - id: OOB-AP-POLICYFILT-128
+    title: Set the vendor invoice policy rule filter
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The vendor invoice policy rule is open.
+    triggers:
+      - '(?i)^filter (a |the )?vendor invoice policy rule\b'
+      - '(?i)^set (the )?vendor invoice policy rule filter\b'
+      - '(?i)^add (a |the )?vendor invoice policy rule filter\b'
+    required_fields: []
+    steps:
+      - action: Click Filter.
+        expected: The filter should be displayed.
+        fixed: true
+      - action: Click Add.
+        expected: A new filter row should be ready.
+        fixed: true
+      - action: In the list, mark the selected row.
+        expected: The selected row should be marked.
+        fixed: true
+      - action: In the Table field, click the drop-down button.
+        expected: The lookup should be displayed.
+        fixed: true
+      - action: In the list, click the link in the selected row.
+        expected: The selected table should be applied.
+        fixed: true
+      - action: In the Derived table field, click the drop-down button.
+        expected: The lookup should be displayed.
+        fixed: true
+      - action: In the list, click the link in the selected row.
+        expected: The selected derived table should be applied.
+        fixed: true
+      - action: In the Field field, click the drop-down button.
+        expected: The lookup should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Close the page.
+        expected: The filter page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/tasks/research-resolve-exceptions
+        title: Research or resolve exceptions
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The Learn page title is Research or resolve exceptions, and the numbered steps set up vendor invoice policies.
+      - Learn says that after the Field drop-down, type a value in the Field field, and this entry step is that value.
+      - Learn does not describe the lookup lists beyond clicking the link in the selected row.
+      - Learn does not print the close control label.
+      - Learn says this recording uses the USMF demo company.
+      - The criteria entry after this filter is OOB-AP-POLICYCRIT-129.
+
+  - id: OOB-AP-POLICYCRIT-129
+    title: Enter vendor invoice policy rule criteria
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The vendor invoice policy rule is open after the filter page is closed.
+    triggers:
+      - '(?i)^enter (the )?vendor invoice policy rule criteria\b'
+      - '(?i)^set (the )?vendor invoice policy rule criteria\b'
+      - '(?i)^confirm (the )?vendor invoice policy rule criteria\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Click OK.
+        expected: The OK command should be accepted.
+        fixed: true
+      - action: Close the page.
+        expected: The vendor invoice policy rule page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/tasks/research-resolve-exceptions
+        title: Research or resolve exceptions
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The Learn page title is Research or resolve exceptions, and the numbered steps set up vendor invoice policies.
+      - Learn names the Criteria field.
+      - Learn does not describe the screen after Click OK.
+      - Learn does not print the close control label.
+      - Learn says this recording uses the USMF demo company.
+      - The filter clicks before this criteria entry are OOB-AP-POLICYFILT-128.
+
+  - id: OOB-AP-CHARGEAP-130
+    title: Create an accounts payable charges code
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Charges code page for Accounts payable is open.
+    triggers:
+      - '(?i)^create (an |a |the )?accounts payable charges code\b'
+      - '(?i)^create (an |a |the )?charges code for accounts payable\b'
+      - '(?i)^set up (an |a |the )?accounts payable charges code\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new charges code should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Item sales tax group field, select a sales tax group.
+        expected: The sales tax group should be selected.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Type field in the Debit section, select the debit type.
+        expected: The debit type should be shown.
+        fixed: true
+      - action: In the Type field in the Credit section, select the credit type.
+        expected: The credit type should be shown.
+        fixed: true
+      - action: Select the Compare purchase order and invoice values checkbox.
+        expected: The Compare purchase order and invoice values checkbox should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/create-charges-codes
+        title: Create charges codes
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Charges code and Description, and the first entry step is those fields.
+      - Learn marks Item sales tax group and Maximum amount as optional, and the second entry step is Maximum amount.
+      - Learn says Maximum amount validates charges for vendor invoices, and that validation also needs Enable invoice matching validation on the Invoice validation tab of Accounts payable parameters.
+      - Learn says charges validation also needs a policy rule type based on charges for the vendor invoice policy.
+      - Learn's numbered posting step says to specify how the charge is debited and credited on the Posting FastTab, and the example names the Type field in the Debit section and the Credit section.
+      - Learn's example selects Customer/Vendor, Ledger account, or Item, and those example values are not step values.
+      - Learn says that if the debit type or credit type is Ledger account, set Debit posting, Credit posting, Debit account, and Credit account.
+      - Learn does not print a save command on this procedure.
+      - Translations is OOB-AP-CHARGETXT-132.
+
+  - id: OOB-AP-CHARGEAR-131
+    title: Create an accounts receivable charges code
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The Charges code page for Accounts receivable is open.
+    triggers:
+      - '(?i)^create (an |a |the )?accounts receivable charges code\b'
+      - '(?i)^create (an |a |the )?charges code for accounts receivable\b'
+      - '(?i)^set up (an |a |the )?accounts receivable charges code\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new charges code should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Item sales tax group field, select a sales tax group.
+        expected: The sales tax group should be selected.
+        fixed: true
+      - action: In the Type field in the Debit section, select the debit type.
+        expected: The debit type should be shown.
+        fixed: true
+      - action: In the Type field in the Credit section, select the credit type.
+        expected: The credit type should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/create-charges-codes
+        title: Create charges codes
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Charges code and Description.
+      - Learn marks Item sales tax group as optional.
+      - Learn's numbered posting step says to specify how the charge is debited and credited on the Posting FastTab, and the example names the Type field in the Debit section and the Credit section.
+      - Learn's example selects Customer/Vendor and Ledger account, and those example values are not step values.
+      - Learn says that if the debit type or credit type is Ledger account, specify a posting type in the Posting fields and the main account in the Account fields.
+      - Learn does not print a save command on this procedure.
+      - Translations is OOB-AP-CHARGETXT-132.
+
+  - id: OOB-AP-CHARGETXT-132
+    title: Open charges code translations
+    entity: accounts payable
+    app: Finance and Operations
+    preconditions:
+      - The charges code is open.
+    triggers:
+      - '(?i)^open (the )?charges code translations\b'
+      - '(?i)^set (the )?charges code translations\b'
+      - '(?i)^specify (the )?charges code text in other languages\b'
+    required_fields: []
+    steps:
+      - action: Select Translations.
+        expected: The charge code translations should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/create-charges-codes
+        title: Create charges codes
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select Translations to specify the text for the charges code in other languages.
+      - Learn does not describe the translations form or name its fields.
+
+  - id: OOB-AP-FXSIM-133
+    title: Simulate a foreign currency revaluation
+    entity: currency
+    app: Finance and Operations
+    preconditions:
+      - The Foreign currency revaluation page is open.
+    triggers:
+      - '(?i)^simulate (a |the )?foreign currency revaluation\b'
+      - '(?i)^run (a |the )?simulation of foreign currency revaluation\b'
+      - '(?i)^simulate foreign currency revaluation for accounts payable\b'
+    required_fields: []
+    steps:
+      - action: Select Simulation.
+        expected: The simulation parameters should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/foreign-currency-revaluation-accounts-payable-accounts-receivable
+        title: Currency revaluation for Accounts payable and Accounts receivable
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to run the simulation for the same date and method as the revaluation, and it does not list the simulation parameter labels separately.
+      - Learn names Method, Considered date, Date of rate, Use posting profile from, Posting profile, and Financial dimensions for the revaluation process.
+      - Learn names Method choices Standard, Minimum, and Invoice date.
+      - Learn names Use posting profile from choices Posting and Select, and Financial dimensions choices None, Table, and Posting.
+      - Learn does not name a run or OK control after the simulation parameters.
+      - Learn says the report provides a preview of the unrealized gain or loss amount.
+      - Learn says process automation is available when the Enable process automation for accounts receivable and accounts payable foreign currency revaluation feature is enabled, and it points to process automation without those clicks.
+
+  - id: OOB-AP-FXRUN-134
+    title: Run a foreign currency revaluation
+    entity: currency
+    app: Finance and Operations
+    preconditions:
+      - The Foreign currency revaluation page is open.
+    triggers:
+      - '(?i)^run (the )?foreign currency revaluation(?! simulation)\b'
+      - '(?i)^process (the )?foreign currency revaluation\b'
+      - '(?i)^revalue (the )?open accounts payable transactions\b'
+    required_fields: []
+    steps:
+      - action: Select Foreign currency revaluation.
+        expected: The revaluation parameters should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/foreign-currency-revaluation-accounts-payable-accounts-receivable
+        title: Currency revaluation for Accounts payable and Accounts receivable
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Method, Considered date, Date of rate, Use posting profile from, Posting profile, and Financial dimensions.
+      - Learn names Method choices Standard, Minimum, and Invoice date.
+      - Learn names Use posting profile from choices Posting and Select.
+      - Learn names Financial dimensions choices None, Table, and Posting, and says a warning appears first when a required financial dimension exists and None is used.
+      - Learn says to verify whether to print a report of the results, and that the revaluation report cannot be reprinted after the process is completed.
+      - Learn does not name a run or OK control after the parameters.
+      - Learn says the process can run in real time or as a batch, without the batch clicks.
+      - Viewing the created transactions is OOB-AP-FXTRANS-135.
+
+  - id: OOB-AP-FXTRANS-135
+    title: View foreign currency revaluation transactions
+    entity: currency
+    app: Finance and Operations
+    preconditions:
+      - A foreign currency revaluation record is open.
+    triggers:
+      - '(?i)^view (the )?foreign currency revaluation transactions\b'
+      - '(?i)^open (the )?foreign currency revaluation transactions\b'
+      - '(?i)^view transactions from (a |the )?foreign currency revaluation\b'
+    required_fields: []
+    steps:
+      - action: Select Transactions.
+        expected: The detailed list of transactions should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/foreign-currency-revaluation-accounts-payable-accounts-receivable
+        title: Currency revaluation for Accounts payable and Accounts receivable
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Transactions from the record on the Foreign currency valuation page to view the detailed list of transactions created because of the revaluation.
+      - Learn uses Foreign currency valuation page for that record and Foreign currency revaluation page for running the process.
+      - Learn says that if an open transaction is revalued more than one time, two records use the same voucher.
+
+  - id: OOB-AP-FXRATEAP-136
+    title: Set the accounts payable exchange rate type source
+    entity: currency
+    app: Finance and Operations
+    preconditions:
+      - The Accounts payable parameters page is open.
+    triggers:
+      - '(?i)^set (the )?accounts payable exchange rate type source\b'
+      - '(?i)^set (the )?exchange rate type source for accounts payable\b'
+      - '(?i)^choose (the )?accounts payable exchange rate type source\b'
+    required_fields: []
+    steps:
+      - action: On the Ledger and sales tax tab, in the Exchange rate type source field, select the exchange rate type source.
+        expected: The selected exchange rate type source should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/foreign-currency-revaluation-accounts-payable-accounts-receivable
+        title: Currency revaluation for Accounts payable and Accounts receivable
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Ledger, Specific, and Group as the Exchange rate type source choices.
+      - Learn says Ledger uses the exchange rate type defined in the ledger setup, Specific uses the types defined in the current legal entity, and Group uses the types defined in the vendor group.
+      - Learn says this feature is available in version 10.0.39 as the Exchange rate type enhancement for accounts payable and accounts receivable foreign currency revaluation.
+      - Learn does not print a save command on this procedure.
+      - The accounts receivable setup is OOB-AP-FXRATEAR-137.
+
+  - id: OOB-AP-FXRATEAR-137
+    title: Set the accounts receivable exchange rate type source
+    entity: currency
+    app: Finance and Operations
+    preconditions:
+      - The Accounts receivable parameters page is open.
+    triggers:
+      - '(?i)^set (the )?accounts receivable exchange rate type source\b'
+      - '(?i)^set (the )?exchange rate type source for accounts receivable\b'
+      - '(?i)^choose (the )?accounts receivable exchange rate type source\b'
+    required_fields: []
+    steps:
+      - action: On the Ledger and sales tax tab, in the Exchange rate type source field, select the exchange rate type source.
+        expected: The selected exchange rate type source should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/foreign-currency-revaluation-accounts-payable-accounts-receivable
+        title: Currency revaluation for Accounts payable and Accounts receivable
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Ledger, Specific, and Group as the Exchange rate type source choices.
+      - Learn says Ledger uses the exchange rate type defined in the ledger setup, Specific uses the types defined in the current legal entity, and Group uses the types defined in the customer group.
+      - Learn says this feature is available in version 10.0.39 as the Exchange rate type enhancement for accounts payable and accounts receivable foreign currency revaluation.
+      - Learn does not print a save command on this procedure.
+      - The accounts payable setup is OOB-AP-FXRATEAP-136.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/recurring-invoice
+    reason: The page explains recurring vendor invoice templates, assignment, generation, and posting, and it names Submit and a recurrence link without a full click-by-click control sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-invoice-workspace
+    reason: The page is an overview of Vendor invoice center tiles and statuses, and it names Include in automation, Accept price discrepancy, Exclude from automation, and Edit all without a click-by-click sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-aging-report
+    reason: The page lists Vendor aging report filter fields and does not give a click-by-click sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/set-up-vendor-invoice-policies
+    reason: The same prepare, policy rule type, and vendor invoice policy actions are covered by OOB-AP-INVOICEVAL-125, OOB-AP-POLICYRULE-126, OOB-AP-POLICYNEW-127, OOB-AP-POLICYFILT-128, and OOB-AP-POLICYCRIT-129.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-ship-from-address
+    reason: The page describes ship-from address behavior and the Require ship from on vendor invoice parameter without a click-by-click sequence.

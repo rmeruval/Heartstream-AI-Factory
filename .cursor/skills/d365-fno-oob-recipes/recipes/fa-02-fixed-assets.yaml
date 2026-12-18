@@ -1,0 +1,514 @@
+area: fixed-assets
+recipes:
+  - id: OOB-FA-SPLIT-RUN-050
+    title: Split a fixed asset book
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Fixed assets list is open.
+      - A destination fixed asset already exists.
+    triggers:
+      - '(?i)^\s*split (a |the |one )?fixed assets?\b'
+      - '(?i)^\s*split (a |the )?percentage of (an |a |the )?asset book\b'
+    required_fields: []
+    steps:
+      - action: In the list, find and select the link of the fixed asset to split.
+        expected: The fixed asset should be open.
+        fixed: true
+      - action: Select Books.
+        expected: The books for the fixed asset should be displayed.
+        fixed: true
+      - action: Select the book to split to the new asset.
+        expected: The book should be selected.
+        fixed: true
+      - action: Select Functions.
+        expected: The Functions commands should be displayed.
+        fixed: true
+      - action: Select Split fixed asset.
+        expected: The split fixed asset fields should be displayed.
+        fixed: true
+      - action: Select the drop-down button in the To book field to open the lookup.
+        expected: The To book lookup should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The OK command should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/split-fixed-asset
+        title: Split a fixed asset
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The entry step is To fixed asset, Transaction date, Percent, and Journal name on the split dialog.
+      - Learn places the To book lookup between To fixed asset and Transaction date, and it does not say to select a row in that lookup.
+      - Learn does not name the control used to select the book after Books.
+      - Before a fully depreciated asset is split, Learn says to change the book status from Closed to Open and to turn on Allow multiple transactions within one voucher on the General tab of General ledger parameters, and this page does not give those clicks.
+      - The Create a new fixed asset section on this page is the create-a-fixed-asset action and is not repeated here.
+
+  - id: OOB-FA-SPLIT-POST-051
+    title: Post the journal from a fixed asset split
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Fixed assets journal page is open.
+    triggers:
+      - '(?i)^\s*post (the |a )?split fixed asset journal\b'
+      - '(?i)^\s*post (the |a )?fixed assets journal created by the split\b'
+    required_fields: []
+    steps:
+      - action: In the list, select the journal created by the split process.
+        expected: The journal should be selected.
+        fixed: true
+      - action: Select Lines.
+        expected: The journal lines should be displayed.
+        fixed: true
+      - action: Select Post.
+        expected: The Post command should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/split-fixed-asset
+        title: Split a fixed asset
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to verify an Acquisition adjustment on the original asset and an Acquisition on the new asset.
+      - Learn does not describe a confirmation dialog after Post.
+
+  - id: OOB-FA-GROUP-NEW-052
+    title: Create a fixed asset group
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Fixed asset groups page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?fixed asset groups?\b'
+      - '(?i)^\s*set up (a |the )?fixed asset groups?\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The Fixed asset group and Name fields should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Books.
+        expected: The Book field should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Close the page.
+        expected: The page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/set-up-fixed-asset-groups
+        title: Set up fixed asset groups
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The first entry step is the Fixed asset group and Name fields.
+      - The second entry step is the Book field, the service life in years, and the Depreciation convention field.
+      - Learn does not print the label of the service life field, and it says Depreciation periods is calculated after the service life is set.
+      - Learn says Calculate depreciation is set to Yes and does not make changing it a numbered step.
+      - Learn mentions Autonumber fixed assets and Number sequence code as overrides of Fixed assets parameters and does not make them numbered steps.
+      - Learn uses the Accountant role and the USMF legal entity only as an example.
+
+  - id: OOB-FA-GROUP-CHANGE-053
+    title: Change a fixed asset group
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Fixed assets list is open.
+    triggers:
+      - '(?i)^\s*change (a |the )?fixed asset groups?\b'
+      - '(?i)^\s*assign (a |the )?new fixed asset group\b'
+    required_fields: []
+    steps:
+      - action: Select the fixed asset you want to change the fixed asset group for.
+        expected: The fixed asset should be selected.
+        fixed: true
+      - action: Select Change fixed asset group.
+        expected: The New group field should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select New fixed asset number.
+        expected: The Fixed asset number field should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: Yes should be available.
+        fixed: true
+      - action: Select Yes.
+        expected: The Yes command should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/change-fixed-asset-group
+        title: Change a fixed asset group
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The first entry step is the New group field.
+      - The second entry step is the Fixed asset number field.
+      - The numbered step says to select this option, and the next sentence names New fixed asset number.
+      - Learn says automatic numbering shows the next fixed asset number and manual numbering leaves Fixed asset number blank.
+      - Learn does not describe the message that Yes answers.
+      - Learn uses the USMF demo company only as an example.
+
+  - id: OOB-FA-FACTOR-SET-054
+    title: Set replacement cost and insured value factors
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Fixed asset groups page is open on the group to update.
+    triggers:
+      - '(?i)^\s*set (the )?(replacement cost|insured value) factors?\b'
+      - '(?i)^\s*enter (a |the )?(replacement cost factor|insured value factor)\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/recalculate-replacement-costs-insured-values-fixed-asset-groups
+        title: Recalculate replacement costs and insured values for fixed asset groups
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The entry step is the Replacement cost factor and Insured value factor fields.
+      - Learn says a zero or blank factor skips that calculation, and that the update changes both values.
+      - Learn does not name a save control on the Fixed asset groups page.
+
+  - id: OOB-FA-FACTOR-DATE-055
+    title: Set the date criteria for a replacement cost update
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Update replacement costs and insured values page is open.
+    triggers:
+      - '(?i)^\s*change (the )?last periodic value update date\b'
+      - '(?i)^\s*set (the )?date criteria for (the )?replacement cost update\b'
+    required_fields: []
+    steps:
+      - action: Select the Select button.
+        expected: The date criteria should be available.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/recalculate-replacement-costs-insured-values-fixed-asset-groups
+        title: Recalculate replacement costs and insured values for fixed asset groups
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The entry step is the Last periodic value/cost update field.
+      - Learn does not name a control that accepts the date criteria.
+      - Learn says the default update uses the current day and that Select changes that date.
+
+  - id: OOB-FA-FACTOR-RUN-056
+    title: Recalculate replacement costs and insured values
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Update replacement costs and insured values page is open.
+    triggers:
+      - '(?i)^\s*recalculate (the )?replacement costs and insured values\b'
+      - '(?i)^\s*update replacement costs and insured values\b'
+    required_fields: []
+    steps:
+      - action: Select OK.
+        expected: The recalculation should be performed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/recalculate-replacement-costs-insured-values-fixed-asset-groups
+        title: Recalculate replacement costs and insured values for fixed asset groups
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says OK performs the recalculation for the selected assets.
+      - Learn says you can limit the update to specific fixed assets in a group and does not name that selection control.
+
+  - id: OOB-FA-FACTOR-EDIT-057
+    title: Change replacement cost and insured value on a fixed asset
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Fixed assets page is open.
+    triggers:
+      - '(?i)^\s*manually change (the )?(replacement cost|insured value)\b'
+      - '(?i)^\s*correct (the )?replacement cost and insured value fields\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/recalculate-replacement-costs-insured-values-fixed-asset-groups
+        title: Recalculate replacement costs and insured values for fixed asset groups
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The entry step is the Insured value and Replacement cost fields.
+      - Learn presents this as a manual correction that does not use the Update replacement costs and insured values page.
+      - Learn does not name a save control on the Fixed assets page.
+
+  - id: OOB-FA-SCRAP-VIEW-058
+    title: Show scrap disposal posting types
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Fixed asset posting profiles page is open.
+    triggers:
+      - '(?i)^\s*show scrap disposal posting types\b'
+      - '(?i)^\s*open scrap on (the )?disposal posting profile\b'
+    required_fields: []
+    steps:
+      - action: On the Disposal FastTab, select Scrap in the field above the grid.
+        expected: The list of fixed asset transaction types should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/dispose-of-a-fixed-asset-as-scrap
+        title: Dispose of a fixed asset as scrap
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not name the field above the grid.
+
+  - id: OOB-FA-SCRAP-LINE-059
+    title: Enter a scrap disposal journal line
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Fixed assets journal page is open.
+    triggers:
+      - '(?i)^\s*dispose of (a |the )?fixed asset as scrap\b'
+      - '(?i)^\s*create (a |the )?scrap disposal journal line\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Lines.
+        expected: The journal lines should be displayed.
+        fixed: true
+      - action: Select Disposal – scrap.
+        expected: Disposal – scrap should be selected.
+        fixed: true
+      - action: Select a fixed asset ID.
+        expected: The fixed asset ID should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/dispose-of-a-fixed-asset-as-scrap
+        title: Dispose of a fixed asset as scrap
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints an en dash in Disposal – scrap.
+      - Learn does not name the field used to select a fixed asset ID.
+      - To fully dispose of the asset, Learn says not to enter a value in the Debit field or the Credit field.
+      - Learn describes a posted voucher, Status Scrapped, and Disposal date, and it does not name a Post step in this procedure.
+
+  - id: OOB-FA-FTI-DISPOSE-060
+    title: Dispose of a fixed asset with a free text invoice
+    entity: free text invoice
+    app: Finance and Operations
+    preconditions:
+      - The All free text invoices page is open.
+    triggers:
+      - '(?i)^\s*dispose of (a |the )?fixed asset (by using|using|with) (a |the )?free text invoice\b'
+      - '(?i)^\s*sell (a |the )?fixed asset on (a |the )?free text invoice\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new free text invoice should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Line details section.
+        expected: The Line details section should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Post.
+        expected: The Post command should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/dispose-fixed-asset-free-text-invoice
+        title: Dispose of a fixed asset by using a free text invoice
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The first entry step is Customer account, Invoice date, remaining header fields such as Currency, Description, Main account, Sales tax group, Item sales tax group, and Unit price or Amount.
+      - Learn bolds only Invoice in the phrase Invoice date, and it does not list every header field.
+      - The second entry step is the Fixed asset field on Line details.
+      - Learn does not describe what appears after Post.
+
+  - id: OOB-FA-PROJ-LINK-061
+    title: Associate a project with a fixed asset
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Projects page is open.
+      - The project type is Internal or Cost project.
+    triggers:
+      - '(?i)^\s*associate (a |the )?project with (a |an |the )?fixed asset\b'
+      - '(?i)^\s*enter (a |the )?fixed asset number on (a |the )?project\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/fixed-asset-integration
+        title: Fixed assets integration
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The entry step is the Fixed asset number field.
+      - Learn bolds Fixed asset and then the word number in the create sentence, and it bolds Fixed asset number in the clear sentence.
+
+  - id: OOB-FA-PROJ-VIEW-062
+    title: Open a project fixed asset and its projects
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Projects page is open and a fixed asset number is entered.
+    triggers:
+      - '(?i)^\s*view (the )?fixed asset from (a |the )?project\b'
+      - '(?i)^\s*view projects associated with (a |the )?fixed asset\b'
+    required_fields: []
+    steps:
+      - action: On the Setup FastTab, select the asset link.
+        expected: The Fixed assets page should be displayed.
+        fixed: true
+      - action: Select Projects.
+        expected: The Projects commands should be displayed.
+        fixed: true
+      - action: Select All projects.
+        expected: The projects associated with the fixed asset should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/fixed-asset-integration
+        title: Fixed assets integration
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not say whether Projects is a menu or an action pane.
+
+  - id: OOB-FA-PROJ-CLEAR-063
+    title: Clear a project fixed asset number
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Projects page is open.
+    triggers:
+      - '(?i)^\s*clear (the )?fixed asset number on (a |the )?project\b'
+      - '(?i)^\s*remove (the )?fixed asset from (a |the )?project\b'
+    required_fields: []
+    steps:
+      - action: Clear the Fixed asset number field.
+        expected: The Fixed asset number field should be empty.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/fixed-asset-integration
+        title: Fixed assets integration
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says clearing the Fixed asset number field deletes the association.
+
+  - id: OOB-FA-INV-LINE-064
+    title: Enter an inventory item on the inventory to fixed asset journal
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Inventory to Fixed Asset journal is open.
+    triggers:
+      - '(?i)^\s*enter (an |the )?inventory item on (a |the )?fixed asset journal line\b'
+      - '(?i)^\s*capitalize (a )?single quantity to (a |the )?fixed asset\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/fixed-asset-integration
+        title: Fixed assets integration
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to enter the inventory item and its tracking dimension on the journal line and does not print those field labels.
+      - Learn gives Serial number and Batch number only as examples of a tracking dimension.
+
+  - id: OOB-FA-INV-RESERVE-065
+    title: Open Reservation for a fixed asset inventory journal
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Inventory to Fixed Asset journal is open.
+    triggers:
+      - '(?i)^\s*assign serial numbers for (a |the )?fixed asset\b'
+      - '(?i)^\s*reserve serial numbers on (the )?fixed asset journal\b'
+    required_fields: []
+    steps:
+      - action: Select the Inventory tab.
+        expected: The Inventory tab should be displayed.
+        fixed: true
+      - action: Select Reservation.
+        expected: The Reservation function should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/fixed-asset-integration
+        title: Fixed assets integration
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn calls Reservation a function on the Inventory tab and does not print the clicks that assign serial or batch numbers.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/split-transfer-fa
+    reason: The page describes a preview wizard and mapping options, and its numbered items say to launch the wizard and follow the screen without naming each control.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/reduce-balance-depreciation-after-split
+    reason: The page explains how reduced balance depreciation is calculated after a split and does not give a click-by-click sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/fixed-asset-disposal-posting-accounts
+    reason: The page explains disposal posting types and offset accounts and does not give a click-by-click sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/fixed-asset-mass-update
+    reason: The page describes the effect of a depreciation convention mass update and does not name a page or control to click.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/acquire-assets-procurement
+    reason: The page describes procurement integration methods and a narrative scenario and does not give a click-by-click sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/set-up-fixed-assets
+    reason: The page is an overview of Fixed assets setup and points to other articles without a click-by-click sequence.

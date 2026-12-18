@@ -1,0 +1,1182 @@
+area: accounts-receivable
+recipes:
+  - id: OOB-AR-CREDITNOTE-SETTLE-150
+    title: Settle a credit note with an invoice
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Settle transactions page is open.
+    triggers:
+      - '(?i)^\s*settle (a |the )?credit note with (an |the )?invoice\b'
+      - '(?i)^\s*settle (a |the )?partial customer payment that has discounts on credit notes\b'
+    required_fields: []
+    steps:
+      - action: Read the cash discount dates and amounts.
+        expected: The cash discount dates and amounts should be shown.
+        fixed: true
+      - action: Mark the documents.
+        expected: The documents should be marked.
+        fixed: true
+      - action: Click Post.
+        expected: The Post selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/settle-partial-customer-payment-discounts-credit-notes
+        title: Settle a partial customer payment that has discounts on credit notes
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to open the Settle transactions page from the Customer transactions page, and this recipe starts with Settle transactions already open.
+      - Learn says to mark the two documents and does not print a Mark checkbox label. The scenario table names a Mark column with the value Selected.
+      - Learn says to click Post to settle the transactions and does not describe a dialog.
+      - Discount information at the bottom of the page names Cash discount date, Cash discount amount, Use cash discount, Cash discount taken, and Cash discount amount to take.
+      - The invoice, credit note, customer, dates, and amounts on this page are scenario values and are not entered here.
+      - Learn says settlement parameters are on the Accounts receivable parameters page and does not give those clicks.
+
+  - id: OOB-AR-PREPAY-TAX-151
+    title: Set sales tax on a prepayment journal voucher
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Accounts receivable parameters page is open.
+    triggers:
+      - '(?i)^\s*set sales tax on (a |the )?prepayment journal voucher\b'
+      - '(?i)^\s*enable sales tax on (a |the )?customer prepayment\b'
+    required_fields: []
+    steps:
+      - action: Select the Ledger and sales tax tab.
+        expected: The Ledger and sales tax tab should be displayed.
+        fixed: true
+      - action: On the Payment FastTab, set the Sales tax on prepayment journal voucher option to Yes.
+        expected: The Sales tax on prepayment journal voucher option should be set to Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/customer-prepayments
+        title: Customer prepayments
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn marks this parameter step optional.
+      - Learn says that when this option is Yes, select a journal name where the Amount includes sales tax parameter is selected, and it does not give those journal-name clicks here.
+
+  - id: OOB-AR-PREPAY-PROFILE-152
+    title: Set the posting profile with prepayment journal voucher
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Accounts receivable parameters page is open.
+    triggers:
+      - '(?i)^\s*set (the |a )?posting profile with prepayment journal voucher\b'
+      - '(?i)^\s*select (the |a )?customer posting profile for prepayments\b'
+    required_fields: []
+    steps:
+      - action: Select the Ledger and sales tax tab.
+        expected: The Ledger and sales tax tab should be displayed.
+        fixed: true
+      - action: In the Posting profile with prepayment journal voucher field, select the customer posting profile.
+        expected: The selected customer posting profile should be shown.
+        fixed: true
+      - action: Close the page.
+        expected: The Accounts receivable parameters page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/customer-prepayments
+        title: Customer prepayments
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not name which customer posting profile to select.
+      - Learn says Close the page and does not print the control label.
+      - Learn says creating a customer posting profile for prepayments follows the same process as other posting profiles, with the main account in the Summary account field, and it refers to Customer posting profiles without giving those clicks on this page.
+
+  - id: OOB-AR-PREPAY-CREATE-153
+    title: Create a customer prepayment journal
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Customer payment journal page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?customer prepayment( journal| voucher)?\b'
+      - '(?i)^\s*enter (a |the )?customer prepayment on (the |a )?customer payment journal\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new customer payment journal should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Lines.
+        expected: The journal lines should be displayed.
+        fixed: true
+      - action: Select New.
+        expected: A new journal line should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Payment tab, set the Prepayment journal voucher option to Yes.
+        expected: The Prepayment journal voucher option should be set to Yes.
+        fixed: true
+      - action: Select Post.
+        expected: The Post selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/customer-prepayments
+        title: Customer prepayments
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The first entry step is Name and Description. Description is optional.
+      - Learn says that when Sales tax on prepayment journal voucher is Yes, select a journal name where Amount includes sales tax is selected.
+      - Learn says to select New on the lines only when a blank line does not exist.
+      - The second entry step is Date, Account, Description, Credit, Offset account, and Method of payment. Description is optional.
+      - Learn says to repeat the line steps for each additional prepayment.
+      - Learn says Select Post to finalize the journal and does not describe a dialog.
+
+  - id: OOB-AR-PREPAY-SETTLE-154
+    title: Settle a customer prepayment with an invoice
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Customer payments workspace is open.
+    triggers:
+      - '(?i)^\s*settle (a |the )?customer prepayment with (an |the )?invoice\b'
+      - '(?i)^\s*settle (a |the )?prepayment on (the )?customer payments workspace\b'
+    required_fields: []
+    steps:
+      - action: Select the Payments not settled tab.
+        expected: The Payments not settled tab should be displayed.
+        fixed: true
+      - action: Search for the payment to settle.
+        expected: The payment should be shown.
+        fixed: true
+      - action: Select the payment to settle.
+        expected: The payment should be selected.
+        fixed: true
+      - action: Select Settle transactions.
+        expected: The Settle transactions page should be displayed.
+        fixed: true
+      - action: Select the Mark checkbox for the invoice and the payment.
+        expected: The invoice and the payment should be marked.
+        fixed: true
+      - action: Select Post.
+        expected: The Post selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/customer-prepayments
+        title: Customer prepayments
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn places the Payments not settled tab in the Customer transactions section and starts this procedure from the Customer payments tile on the Home dashboard.
+      - Learn does not print the search control label.
+      - Learn does not describe what appears after Post.
+      - Learn refers to Settlement overview for more information and does not repeat those clicks here.
+
+  - id: OOB-AR-REIMB-MIN-155
+    title: Set the minimum reimbursement amount
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Accounts receivable parameters page is open.
+    triggers:
+      - '(?i)^\s*set (the |a )?minimum reimbursement( amount)?\b'
+      - '(?i)^\s*enter (the |a )?minimum reimbursement\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/reimburse-customers
+        title: Reimburse customers
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - The entry step is Minimum reimbursement. Learn places the field in the General area and says to enter the minimum amount that can be reimbursed for customer overpayments.
+
+  - id: OOB-AR-REIMB-VENDOR-156
+    title: Add a vendor account to a customer
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The customer record is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?vendor account to (a |the )?customer\b'
+      - '(?i)^\s*set (the |a )?customer vendor account for reimbursement\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/reimburse-customers
+        title: Reimburse customers
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The entry step is Vendor account on the Miscellaneous details FastTab. Learn says to select the vendor account and does not name the vendor.
+      - Learn marks this step optional.
+      - Learn says that if a customer does not have a vendor account, the system creates a one-time vendor account, and that is not a click on this page.
+
+  - id: OOB-AR-REIMB-RUN-157
+    title: Run customer reimbursement
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Reimbursement page is open.
+    triggers:
+      - '(?i)^\s*run (the |a )?customer reimbursement\b'
+      - '(?i)^\s*create (a |the )?customer reimbursement transactions?\b'
+      - '(?i)^\s*reimburse (the )?customers\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Include customers with outstanding debit transactions.
+        expected: The Include customers with outstanding debit transactions option should be selected.
+        fixed: true
+      - action: On the Records to include FastTab, select Filter.
+        expected: The query should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/reimburse-customers
+        title: Reimburse customers
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The first entry step is Summarize customer. Learn says Yes groups all transactions regardless of ledger dimensions and No groups only transactions that have similar ledger dimensions.
+      - The second entry step is the customer accounts in the query. Learn does not print the query field labels.
+      - Learn says to view created reimbursement transactions with the Reimbursement report and gives only the menu path Accounts Receivable, Inquiries and reports, Reimbursement report.
+      - Learn says to create a payment in Accounts payable for the vendor invoices and refers to Vendor payment overview without giving those clicks.
+      - Learn says a refund from the customer payments journal by using the ISO 20022 credit transfer format is a separate article.
+
+  - id: OOB-AR-PARTIAL-DISCOUNT-158
+    title: Calculate cash discounts for partial payments
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Accounts receivable parameters page is open.
+    triggers:
+      - '(?i)^\s*calculate cash discounts for partial payments\b'
+      - '(?i)^\s*enable cash discounts for partial payments\b'
+    required_fields: []
+    steps:
+      - action: Set the Calculate cash discounts for partial payments option to Yes.
+        expected: The Calculate cash discounts for partial payments option should be set to Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/customer-payments-partial-amount
+        title: Customer payments for a partial amount
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not name the tab or FastTab for this option.
+      - Learn says that when a partial payment is settled on the Settle transactions page, the Cash discount amount to take field shows the discount, and those amounts on this page are examples and are not entered here.
+      - Learn says that if the full invoice amount is left in Amount to settle, Cash discount amount to take is recalculated when the transactions are posted.
+
+  - id: OOB-AR-CREDITNOTE-DISCOUNT-159
+    title: Calculate cash discounts for credit notes
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Accounts receivable parameters page is open.
+    triggers:
+      - '(?i)^\s*calculate cash discounts for credit notes\b'
+      - '(?i)^\s*enable cash discounts for credit notes\b'
+    required_fields: []
+    steps:
+      - action: Set the Calculate cash discounts for credit notes option to Yes.
+        expected: The Calculate cash discounts for credit notes option should be set to Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/customer-payments-partial-amount
+        title: Customer payments for a partial amount
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not name the tab or FastTab for this option.
+      - Learn says that when the credit note is viewed on the Settle open transactions page, Amount to settle and Cash discount amount show the calculated values, and those amounts on this page are examples and are not entered here.
+
+  - id: OOB-AR-FULLSETTLE-160
+    title: Select full settlement for a customer invoice
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Settle transactions page is open and the invoice is marked for settlement.
+    triggers:
+      - '(?i)^\s*select full settlement for (a |the )?customer invoice\b'
+      - '(?i)^\s*mark (a |the )?customer invoice as fully settled\b'
+    required_fields: []
+    steps:
+      - action: Select Full settlement.
+        expected: The Full settlement option should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/customer-payments-partial-amount
+        title: Customer payments for a partial amount
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select Full settlement on the Settle transaction page after the invoice is marked for settlement.
+      - Learn says full settlement functionality can be enabled by using a configuration key and does not name the key.
+      - Learn says the remaining amount is posted to a cash discount account, and that outcome is not a step here.
+      - One sentence on this page names the Account payable parameters page for the underpayment amount, while earlier sentences name the Accounts receivable parameters page.
+
+  - id: OOB-AR-REFUND-METHOD-161
+    title: Set up a customer method of payment for refunds
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Methods of payment page is open.
+    triggers:
+      - '(?i)^\s*set up (a |the )?customer method of payment for refunds\b'
+      - '(?i)^\s*create (a |the )?customer refund method of payment\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new method of payment should be displayed.
+        fixed: true
+      - action: In the Payment type field, select Electronic Payment.
+        expected: Electronic Payment should be selected.
+        fixed: true
+      - action: On the File formats FastTab, set the Generic electronic Export format slider to Yes.
+        expected: The Generic electronic Export format slider should be set to Yes.
+        fixed: true
+      - action: Set the Export format for refunds slider to Yes.
+        expected: The Export format for refunds slider should be set to Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/refund-customers
+        title: Refund payment processing in the customer payment journal
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn places the two sliders under FILE FORMATS on the File formats FastTab.
+      - Learn says to import the latest version of the Payment model mapping for refunds to customers configuration from the Microsoft global repository, and it refers to another article without giving those clicks.
+      - Learn says the same format configuration used for vendor payments at FILE FORMATS and Export format configuration is also used for returning payments to customers, and it does not give those clicks.
+      - Learn says to provide the customer bank account details and refers to Set up a customer bank account without giving those clicks.
+      - Learn lists refund or reimburse with a credit note, refund a prepayment by using a payment proposal, and refund manually, and it does not give clicks for those scenarios.
+
+  - id: OOB-AR-REFUND-GENERATE-162
+    title: Generate a customer refund payment
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The customer payment journal is open.
+    triggers:
+      - '(?i)^\s*generate (a |the )?customer refund payment\b'
+      - '(?i)^\s*refund (a |the )?customer from (the |a )?customer payment journal\b'
+    required_fields: []
+    steps:
+      - action: Select the method of payment.
+        expected: The method of payment should be selected.
+        fixed: true
+      - action: On the Action Pane, select Functions.
+        expected: The Functions menu should be displayed.
+        fixed: true
+      - action: Select Generate payments.
+        expected: The Generate payments selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/refund-customers
+        title: Refund payment processing in the customer payment journal
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select the method of payment created earlier and does not name that method of payment.
+      - Learn says on the Action Pane, select Functions then Generate payments, and it does not describe the dialog.
+
+  - id: OOB-AR-INTEREST-PCT-163
+    title: Set a percentage interest rate
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The Interest code page is open on the Earnings tab or the Payments tab.
+    triggers:
+      - '(?i)^\s*set (a |the )?percentage interest rate\b'
+      - '(?i)^\s*set up interest rates based on (a |the )?percentage\b'
+    required_fields: []
+    steps:
+      - action: In the Calculate interest based on field, select Percentage.
+        expected: Percentage should be selected.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/set-up-interest-rates-interest-code
+        title: Set up interest rates for an interest code
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to use the Earnings tab for interest that you earn and the Payments tab for interest that you pay.
+      - The entry step is Calculate interest every, the period unit, and an optional interest amount limit. Learn says the interest amount applies to all currencies.
+      - Learn does not name the field for the period unit. The example enters 2 and selects Month, and those example values are not entered here.
+      - Learn says the new interest note algorithm is added by using Feature management, that the feature is (GBL) Allow to calculate interest per day as yearly percent divided by 365, and that this feature is available in version 10.0.18 or later. This page does not give Feature management clicks.
+      - Learn also describes interest by range, the Ranges button, From value, and Interest value. The numbered range path is the create an interest code with a range article.
+
+  - id: OOB-AR-INTEREST-AMT-164
+    title: Set an amount interest rate
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The Interest code page is open on the Earnings tab or the Payments tab.
+    triggers:
+      - '(?i)^\s*set (an |the )?amount interest rate\b'
+      - '(?i)^\s*set up interest rates based on amounts\b'
+    required_fields: []
+    steps:
+      - action: In the Calculate interest based on field, select Amount.
+        expected: Amount should be selected.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/set-up-interest-rates-interest-code
+        title: Set up interest rates for an interest code
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to specify an interest amount for each currency and that optional interest amount limits can be entered. It does not print the currency amount field labels.
+      - The entry step is Calculate interest every, the period unit, and any interest amount Learn names for the currency. The example enters 20 and selects Day, and those example values are not entered here.
+      - Learn does not name the field for the period unit.
+
+  - id: OOB-AR-INTEREST-VERSION-165
+    title: View interest code versions
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The Interest code page is open.
+    triggers:
+      - '(?i)^\s*view (the )?interest code versions\b'
+      - '(?i)^\s*display all interest codes\b'
+    required_fields: []
+    steps:
+      - action: Select As of Date.
+        expected: The cutoff date selection should be displayed.
+        fixed: true
+      - action: Select the cutoff date.
+        expected: The cutoff date should be selected.
+        fixed: true
+      - action: Select Display all records.
+        expected: All interest codes should be shown on the page.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/set-up-interest-rates-interest-code
+        title: Set up interest rates for an interest code
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to use the As of Date menu choice to select the cutoff date and does not print the date control label.
+      - Learn says interest codes are date effective and that modifying the interest rate means creating a new version effective as of a future date. It does not give those clicks.
+
+  - id: OOB-AR-INTEREST-CREATE-166
+    title: Create an interest code
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The Set up interest codes page is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?interest code\b(?!\s+with)'
+      - '(?i)^\s*add (an |the )?interest code\b(?!\s+with)'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new interest code should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Month.
+        expected: Month should be selected.
+        fixed: true
+      - action: Expand the Earnings section.
+        expected: The Earnings section should be expanded.
+        fixed: true
+      - action: Expand the Earnings by currency section.
+        expected: The Earnings by currency section should be expanded.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Interest by range field, select Months.
+        expected: Months should be selected.
+        fixed: true
+      - action: Select Add.
+        expected: A new line should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/create-interest-code-range
+        title: Create an interest code with a range
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The first entry step is Interest code and Description.
+      - Learn does not name the field for Select Month.
+      - The second entry step is Ledger posting account. Learn says to specify the desired values and does not name them.
+      - Learn does not describe what Add opens.
+      - The third entry step is Description for this currency and range.
+      - Learn says Select Save and does not describe a confirmation.
+      - Adding the range lines is a separate recipe on this page because the full procedure is longer than 12 steps.
+
+  - id: OOB-AR-INTEREST-RANGE-167
+    title: Add a range to an interest code
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The interest code is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?range to (an |the )?interest code\b'
+      - '(?i)^\s*create (an |the )?interest code with (a |the )?range\b'
+      - '(?i)^\s*add (a |the )?interest range\b'
+    required_fields: []
+    steps:
+      - action: Select Ranges.
+        expected: The ranges should be displayed.
+        fixed: true
+      - action: Select New.
+        expected: A new range line should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Close.
+        expected: The ranges should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/create-interest-code-range
+        title: Create an interest code with a range
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not name the page that Ranges opens.
+      - The entry step is From value and Interest percent per month. Learn repeats Select New before each additional range line.
+      - The example values are From value 0 and Interest percent per month 1.5, then From value 4 and 2.0, then From value 7 and 2.5. Those example numbers are not entered here.
+      - Learn says Select Close and does not describe a dialog.
+
+  - id: OOB-AR-INTEREST-NOTE-168
+    title: Adjust interest notes
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The customer page is open.
+    triggers:
+      - '(?i)^\s*(waive|reinstate|reverse) (an |the |a )?interest notes?\b'
+      - '(?i)^\s*adjust (an |the |a )?interest notes?\b'
+    required_fields: []
+    steps:
+      - action: Select the Collect tab.
+        expected: The Collect tab should be displayed.
+        fixed: true
+      - action: Select Interest note.
+        expected: The Interest note selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/waive-reinstate-reverse-interest-fees
+        title: Waive, reinstate, or reverse interest fees
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn also names the Collect tab of the All customers list page.
+      - Learn says to use the Interest note button to waive, reinstate, or reverse interest notes and does not print the labels inside that action.
+      - Learn says you can waive or reinstate all charges on the interest notes you select, and reverse all charges on the interest notes you select.
+      - Learn says you can view adjustment history by using History on the Collect tab and does not give further clicks.
+      - Learn says to select Correct invoice on the Action Pane of the free text invoice to correct an invoice that has associated interest. That action is already covered by OOB-AR-FTI-CORRECT-058.
+
+  - id: OOB-AR-INTEREST-TRANS-169
+    title: Adjust interest transactions
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The customer page is open.
+    triggers:
+      - '(?i)^\s*(waive|reinstate|reverse) (an |the |a )?interest transactions?\b'
+      - '(?i)^\s*adjust (an |the |a )?interest transactions?\b'
+    required_fields: []
+    steps:
+      - action: Select the Collect tab.
+        expected: The Collect tab should be displayed.
+        fixed: true
+      - action: Select Transaction interest.
+        expected: The Transaction interest selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/waive-reinstate-reverse-interest-fees
+        title: Waive, reinstate, or reverse interest fees
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to use Transaction interest to waive or reinstate interest transactions, and the Transaction interest button to reverse interest transactions.
+      - Learn does not print the labels inside that action.
+      - Learn says you can reinstate an interest transaction only if you previously waived it.
+
+  - id: OOB-AR-INTEREST-FEE-170
+    title: Adjust fees on an interest note
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The customer page is open.
+    triggers:
+      - '(?i)^\s*(waive|reinstate) (a |the )?fees?\b'
+      - '(?i)^\s*adjust (a |the )?fees? on (an |the )?interest note\b'
+    required_fields: []
+    steps:
+      - action: Select the Collect tab.
+        expected: The Collect tab should be displayed.
+        fixed: true
+      - action: Select Fee.
+        expected: The Fee selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/waive-reinstate-reverse-interest-fees
+        title: Waive, reinstate, or reverse interest fees
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to use Fee on the Collect tab to waive or reinstate fees and does not print the labels inside that action.
+      - Learn says you cannot reverse a fee, and you can reverse a whole interest note that includes a fee.
+      - Learn says you can reinstate a fee only if you previously waived it.
+
+  - id: OOB-AR-CUSTTRANS-REVERSE-172
+    title: Reverse a customer transaction that has associated interest
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The Customer transactions page is open.
+    triggers:
+      - '(?i)^\s*reverse (a |the )?customer transaction\b'
+      - '(?i)^\s*reverse (a |the )?customer transaction that has associated interest\b'
+    required_fields: []
+    steps:
+      - action: Select Reverse.
+        expected: The Reverse selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/waive-reinstate-reverse-interest-fees
+        title: Waive, reinstate, or reverse interest fees
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to use Reverse on the Customer transactions page and does not describe a dialog.
+      - Learn says that if the reversed customer transaction has posted interest on an interest note, the process also reverses that interest, and that outcome is not a step here.
+
+  - id: OOB-AR-POSTING-INTEREST-173
+    title: Set interest on a customer posting profile
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The Customer posting profiles page is open.
+    triggers:
+      - '(?i)^\s*set interest on (a |the )?customer posting profile\b'
+      - '(?i)^\s*select (an |the |a )?interest code on (a |the )?customer posting profile\b'
+    required_fields: []
+    steps:
+      - action: Click Edit.
+        expected: The posting profile should be editable.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/process-interest
+        title: Process interest
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The entry step is Interest code on the Setup FastTab. Learn says to select an interest code from the drop-down list, or leave the field blank when interest should not be calculated for transactions using this posting profile.
+      - Learn says the Table restriction FastTab allows you to change the way that interest is processed, and that if this field is set to Yes then interest is calculated for this posting profile. Learn does not name that field beyond the Table restriction FastTab.
+      - Learn says this task uses the USMF demo company.
+
+  - id: OOB-AR-INTEREST-CALC-174
+    title: Calculate interest
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The Create interest notes page is open.
+    triggers:
+      - '(?i)^\s*calculate interest( notes)?\b'
+      - '(?i)^\s*create interest notes\b'
+    required_fields: []
+    steps:
+      - action: Select the transaction types for the interest calculation.
+        expected: The selected transaction types should be shown.
+        fixed: true
+      - action: Set Interest to Yes.
+        expected: Interest should be set to Yes.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Use posting profile from field, select an option.
+        expected: The selected option should be shown.
+        fixed: true
+      - action: Expand the Records to include FastTab.
+        expected: The Records to include FastTab should be expanded.
+        fixed: true
+      - action: Click Filter.
+        expected: The filter query should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The filter query should close.
+        fixed: true
+      - action: Click OK.
+        expected: The Click OK selection should be accepted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/process-interest
+        title: Process interest
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the transaction type labels. It says all open transactions for the selected types are included.
+      - Learn says If you set Interest to Yes, you calculate interest on interest, and you may want to check the laws governing the calculation of interest on interest.
+      - The first entry step is From date and To date. Learn says that if you do not specify a From date, all unposted interest notes are canceled and interest is recalculated from the transaction date.
+      - Learn names three Use posting profile from options, Account, Select, and Transaction, and does not say which option to pick. When the option is Select, use the posting profile in the Posting profile field. Learn does not give a separate click for that field.
+      - The second entry step is Criteria. Learn says to enter a Customer ID and uses US-001 only as an example. That example is not entered here.
+      - Learn says Select OK after the criteria and Click OK, and it does not describe what appears after the last OK.
+      - Learn says this task uses the USMF demo company.
+
+  - id: OOB-AR-INTEREST-PRINT-175
+    title: Print interest notes
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The Review and process interest notes page is open.
+    triggers:
+      - '(?i)^\s*print (the |an |a )?interest notes?\b'
+      - '(?i)^\s*print unprinted interest notes\b'
+    required_fields: []
+    steps:
+      - action: In the Status field, select Created.
+        expected: Created should be selected.
+        fixed: true
+      - action: In the Printed field, select Not printed.
+        expected: Not printed should be selected.
+        fixed: true
+      - action: Select Print.
+        expected: The print selection should be displayed.
+        fixed: true
+      - action: Expand the Records to include FastTab.
+        expected: The Records to include FastTab should be expanded.
+        fixed: true
+      - action: Click OK.
+        expected: The Click OK selection should be accepted.
+        fixed: true
+      - action: Close the page.
+        expected: The page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/process-interest
+        title: Process interest
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not describe the print dialog title.
+      - Learn says Close the page and does not print the control label.
+      - Learn says this task uses the USMF demo company.
+
+  - id: OOB-AR-INTEREST-POST-176
+    title: Post an interest note
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The Review and process interest notes page is open.
+    triggers:
+      - '(?i)^\s*post (an |the |a )?interest notes?\b'
+      - '(?i)^\s*post (a |the )?created interest note\b'
+    required_fields: []
+    steps:
+      - action: Select an interest note that has status Created.
+        expected: The interest note should be selected.
+        fixed: true
+      - action: Select Post.
+        expected: The posting details should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Yes.
+        expected: Yes should be selected.
+        fixed: true
+      - action: Expand the Records to include FastTab.
+        expected: The Records to include FastTab should be expanded.
+        fixed: true
+      - action: Select OK.
+        expected: The Select OK selection should be accepted.
+        fixed: true
+      - action: In the Status field, select Posted.
+        expected: Posted should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/tasks/process-interest
+        title: Process interest
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select an interest note that is ready to post and that the status is Created.
+      - Learn does not name the dialog after Post.
+      - The entry step is the posting date.
+      - Learn says to select Yes to create a general ledger transaction for each interest note. If you do not select Yes, the interest on all interest notes to the customer accumulates and posts to the general ledger in one transaction. Learn does not print the control name for Yes.
+      - Learn says the Interest per transaction option defaults to Yes and is disabled when the interest note is created with Use posting profile from set to Transaction. It is enabled for Account or Select.
+      - Learn says this task uses the USMF demo company.
+
+  - id: OOB-AR-CREDITINV-PARAM-177
+    title: Apply the credit invoicing layout
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The Accounts receivable parameters page is open.
+    triggers:
+      - '(?i)^\s*apply (the )?credit invoicing layout\b'
+      - '(?i)^\s*set (the )?credit invoicing layout parameter\b'
+    required_fields: []
+    steps:
+      - action: Select the Updates tab.
+        expected: The Updates tab should be displayed.
+        fixed: true
+      - action: On the Invoice FastTab, set the Apply the credit invoicing layout into sales and project invoice reports option to Yes.
+        expected: The Apply the credit invoicing layout into sales and project invoice reports option should be set to Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/original-invoice-numbers-credit-notes
+        title: References to original invoices in credit notes
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to turn on the Credit invoicing layout for sales and project invoice reports feature in Feature management and to configure printable formats in Print management, and it does not give those clicks.
+      - Learn says to enter references on positive corrections, enable the References to original invoices in debit notes feature in Feature management, and it does not give those clicks.
+      - Learn says printed free text, customer, and project credit notes include the reference to the original invoice and the correction reason, and that is not a click path.
+
+  - id: OOB-AR-FREETEXT-CREDIT-178
+    title: Enter original invoice references on a free text credit note
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The free text invoice is open.
+    triggers:
+      - '(?i)^\s*enter (the )?original invoice (reference|references) on (a |the )?free text credit note\b'
+      - '(?i)^\s*define (the )?original invoice reference on (a |the )?free text credit note\b'
+    required_fields: []
+    steps:
+      - action: On the Invoice tab, select Credit invoicing.
+        expected: The credit invoicing details should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/original-invoice-numbers-credit-notes
+        title: References to original invoices in credit notes
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to create a new credit note or select an existing credit note, then open the invoice, and those list actions are before this page is open.
+      - Learn says on the Action Pane, on the Invoice tab, in the Functions group, select Credit invoicing, and it does not describe the dialog.
+      - The entry step is the reference to the original invoice and the reason for the correction. Learn does not print those field labels.
+
+  - id: OOB-AR-SALES-CREDIT-179
+    title: Enter the correction reason on a customer credit note
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The invoiced sales order is open.
+    triggers:
+      - '(?i)^\s*enter (the )?correction reason on (a |the )?customer credit note\b'
+      - '(?i)^\s*create (a |the )?customer credit note from (an |the )?invoiced sales order\b'
+    required_fields: []
+    steps:
+      - action: On the Sell tab, select Credit note.
+        expected: The credit note details should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/original-invoice-numbers-credit-notes
+        title: References to original invoices in credit notes
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says on the Action Pane, on the Sell tab, in the Credit note group, select Credit note.
+      - The entry step is the reason for the correction. Learn says the system automatically establishes the reference to the original invoice. Learn does not print the reason field label.
+
+  - id: OOB-AR-PROJECT-CREDIT-180
+    title: Enter the correction reason on a project credit note
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The project invoice is open.
+    triggers:
+      - '(?i)^\s*enter (the )?correction reason on (a |the )?project credit note\b'
+      - '(?i)^\s*create (a |the )?project credit note from (a |the )?project invoice\b'
+    required_fields: []
+    steps:
+      - action: On the Project invoice tab, select Select for credit note.
+        expected: The selection should be accepted.
+        fixed: true
+      - action: Select Credit invoicing.
+        expected: The credit invoicing details should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/original-invoice-numbers-credit-notes
+        title: References to original invoices in credit notes
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says on the Action Pane, on the Project invoice tab, in the Functions group, select Select for credit note.
+      - Learn does not describe the dialog after Credit invoicing.
+      - The entry step is the reason for the correction. Learn says the system automatically establishes the reference to the original invoice. Learn does not print the reason field label.
+
+  - id: OOB-AR-NUMSEQ-GROUP-181
+    title: Configure number sequence groups for chronological numbering
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The Accounts receivable parameters page is open.
+    triggers:
+      - '(?i)^\s*configure number sequence groups for chronological numbering\b'
+      - '(?i)^\s*set (a |the )?number sequence group on accounts receivable parameters\b'
+    required_fields: []
+    steps:
+      - action: Select the Number sequences tab.
+        expected: The Number sequences tab should be displayed.
+        fixed: true
+      - action: In the Reference section, select the document reference.
+        expected: The document reference should be selected.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/chrono-numbers
+        title: Number documents and vouchers chronologically
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select one of the supported document references and does not print the reference names on this step. Earlier on the page it lists customer invoice, customer invoice voucher, sales credit note, sales credit note voucher, free text invoice, free text invoice voucher, free text credit note, free text credit note voucher, packing slip, packing slip voucher, packing slip correction voucher, interest note voucher, and collection letter voucher.
+      - The entry step is Number sequence code. Learn says to refer to a number sequence previously created for the related period.
+      - Learn says to define number sequences on the Number sequences page, specify a company, and define the segments, and it does not print those control labels.
+      - Learn says to turn on the Chronological numbering feature in Feature management and does not give those clicks.
+      - Learn says to configure number sequence groups similarly in Accounts payable and Project management and accounting, and it does not give those clicks.
+      - Learn says that when a document is posted, the system assigns the number sequence group from the posting date, and that is not a click.
+
+  - id: OOB-AR-NUMSEQ-CHRONO-182
+    title: Configure number sequence groups chronology
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The Chronological number sequence groups page is open.
+    triggers:
+      - '(?i)^\s*configure number sequence groups chronology\b'
+      - '(?i)^\s*set chronological number sequence group applicability\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/chrono-numbers
+        title: Number documents and vouchers chronologically
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The entry step is Effective, Expiration, Number sequence group, Original number sequence group, and Default.
+      - Learn says that if no end date is applied, select Never for Expiration.
+      - Learn says an empty Original number sequence group is a specific value, and Default ignores a preliminary assigned group. Learn does not give separate clicks for Never or Default.
+      - Learn says Default on uses only the period start and end dates, and Default off uses Effective, Expiration, and Original number sequence group.
+
+  - id: OOB-AR-EINVOICE-ATTACH-183
+    title: Turn on eInvoice attachment for a customer
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The customer record is open.
+    triggers:
+      - '(?i)^\s*turn on eInvoice attachment for (a |the )?customer\b'
+      - '(?i)^\s*set eInvoice attachment to Yes\b'
+    required_fields: []
+    steps:
+      - action: On the Invoice and delivery FastTab, set the eInvoice attachment field to Yes.
+        expected: The eInvoice attachment field should be set to Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/archive-printed-invoices
+        title: Archive printed customer invoices with hash numbers
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn places the field in the E-INVOICE section.
+      - Learn says to turn on the Archive printed customer invoices with hash numbers feature in Feature management and to configure printable formats in Print management, and it does not give those clicks.
+      - Learn says you can post and print a free text, customer, or project invoice or credit note for the configured customer and does not give those clicks.
+
+  - id: OOB-AR-HASH-READ-184
+    title: Read the document hash number
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Attachments page for the printed invoice is open.
+    triggers:
+      - '(?i)^\s*read (the )?document hash number\b'
+      - '(?i)^\s*view (the )?hash number on (a |the )?printed invoice\b'
+    required_fields: []
+    steps:
+      - action: On the Attachment FastTab, read the Document hash number field.
+        expected: The Document hash number field should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/archive-printed-invoices
+        title: Archive printed customer invoices with hash numbers
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn places the field in the Additional details field group.
+      - Learn says the field stores the hash number calculated for the printed invoice.
+
+  - id: OOB-AR-RETENTION-DAYS-185
+    title: Set the customer invoice reporting data retention period
+    entity: accounts receivable
+    app: Finance and Operations
+    preconditions:
+      - The Accounts receivable parameters page is open.
+    triggers:
+      - '(?i)^\s*set (the )?customer invoice reporting data retention period\b'
+      - '(?i)^\s*update (the )?number of days to retain customer invoice reporting data\b'
+    required_fields: []
+    steps:
+      - action: Select the Updates tab.
+        expected: The Updates tab should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/data-main-job
+        title: Data maintenance jobs for cleaning temporary data
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - The entry step is Number of days to retain customer invoice reporting data on the Data maintenance FastTab.
+      - Learn says the jobs retain data for 30 days by default, and that default period is not entered here.
+      - Learn says users must define the retention period separately for each company. The Sales invoice job retention is configured in the default DAT legal entity.
+      - Learn says to schedule the data maintenance job from System administration, Periodic tasks, Data maintenance, and it does not give clicks on that page. The jobs are Free text invoice and Sales invoice and are scheduled daily.
+      - Learn says these jobs are automatically scheduled as of version 10.0.44.
+      - Learn names the tables FreeTextInvoiceTmp, FreeTextInvoiceHeaderFooterTmp, SalesInvoiceTmp, SalesInvoiceTmp_IN, and SalesInvoiceHeaderFooterTmp.
+
+  - id: OOB-AR-OPTENTITY-ENABLE-186
+    title: Enable optimized customer entities
+    entity: customer
+    app: Finance and Operations
+    preconditions:
+      - The Feature management workspace is open.
+    triggers:
+      - '(?i)^\s*enable optimized customer entities\b'
+      - '(?i)^\s*enable optimized entities to support data management of customer\b'
+    required_fields: []
+    steps:
+      - action: Enable the feature Enable this feature to migrate data from timestate table to current table (preview).
+        expected: The feature should show as enabled.
+        fixed: true
+      - action: Enable the feature Enable optimized entities to support data management of customer (preview).
+        expected: The feature should show as enabled.
+        fixed: true
+      - action: Open the Data maintenance job named Migrate active record from date effective tables to current tables.
+        expected: The Data maintenance job should be displayed.
+        fixed: true
+      - action: Read the status of both tasks.
+        expected: Both tasks should show a status of Complete.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/optimized-customer-data-entities
+        title: Optimized customer data entities overview
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the Enable button label.
+      - Learn says Enable optimized entities to support data management of customer (preview) depends on Enable this feature to migrate data from timestate table to current table (preview), and that the directory-related feature is enabled first.
+      - Learn says enabling the directory-related feature automatically starts the first migration job that populates the current-record tables.
+      - Learn does not print the menu path for the Data maintenance job.
+      - Learn says to verify that both tasks have a status of Complete and does not print a control label for the status. It says if either task is not complete, do not use the optimized entities until migration finishes.
+      - Learn says the optimized customer entities are available as a public preview starting in Dynamics 365 Finance version 10.0.50 and are not backported to earlier versions. Prerequisites also name version 10.0.44 or later.
+      - Learn says an OData read can be available because the entity schema exists outside feature control, and other operations return an error until the feature is enabled and migration is complete.
+      - The rest of this page is a reference overview of entity names, integration patterns, and security duties, and it does not give further clicks.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/settle-partial-customer-payment-multiple-discount-periods
+    reason: The page explains how partial payments settle across cash discount periods and does not give a click path.

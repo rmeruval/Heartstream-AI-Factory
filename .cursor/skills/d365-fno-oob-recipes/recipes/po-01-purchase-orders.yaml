@@ -1,0 +1,1548 @@
+area: purchase-orders
+recipes:
+  - id: OOB-PO-CONFIRM-001
+    title: Confirm a purchase order
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The purchase order is open.
+    triggers:
+      - '(?i)^\s*confirm (a |the )?purchase order\b'
+      - '(?i)^\s*confirm (an |the )?approved purchase order\b'
+      - '(?i)^\s*record (a |the )?purchase order as confirmed\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Purchase.
+        expected: The Purchase commands should be displayed.
+        fixed: true
+      - action: Select Confirm.
+        expected: The purchase order should remain displayed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-order-approval-confirmation"
+        title: Approve and confirm purchase orders
+        retrieved: "2026-12-18"
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/record-receipt-goods-purchase-order"
+        title: Record the receipt of goods on the purchase order
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The approval page names the Confirmation action and the Confirm action and does not name the Purchase tab or the dialog that follows.
+      - The receipt task prints On the Action Pane, select Purchase, then Select Confirm. The delivery schedule task repeats that path.
+      - The return task prints Select Actions > Confirm, so the confirm path is not the same on every page.
+      - Learn names the Prepayment action and does not give its clicks.
+      - Learn says a pro-forma confirmation creates a report only and does not give that click path.
+      - Learn says the Confirm accepted purchase orders from vendor collaboration batch job must be scheduled and does not give those clicks on this page.
+
+  - id: OOB-PO-INQUIRY-002
+    title: Send a purchase inquiry for a purchase order
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - An approved purchase order is open.
+    triggers:
+      - '(?i)^\s*send (a |the )?purchase inquiry\b'
+      - '(?i)^\s*set (a |the )?purchase order to in external review\b'
+    required_fields: []
+    steps:
+      - action: Select Purchase inquiry.
+        expected: The Purchase inquiry action should open.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-order-approval-confirmation"
+        title: Approve and confirm purchase orders
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the Purchase inquiry action sets the order to In external review and does not print the dialog or the completing button.
+      - Learn says a vendor rejection leaves the order In external review and does not give those clicks.
+
+  - id: OOB-PO-CHANGE-003
+    title: Request a change on a purchase order
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - An approved or confirmed purchase order is open.
+    triggers:
+      - '(?i)^\s*request (a )?change on (a |the )?purchase order\b'
+      - '(?i)^\s*request (a )?purchase order change\b'
+    required_fields: []
+    steps:
+      - action: Select Request change.
+        expected: The Request change action should open.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-order-approval-confirmation"
+        title: Approve and confirm purchase orders
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Request change is available after the order is approved or confirmed and does not print the dialog or the completing button.
+      - Learn also says the order can be recalled, and it does not print a Recall control label.
+
+  - id: OOB-PO-CANCEL-004
+    title: Cancel a purchase order
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The purchase order is open.
+    triggers:
+      - '(?i)^\s*cancel (a |the )?purchase order\b'
+      - '(?i)^\s*cancel (the )?remaining quantity on (a |the )?purchase order\b'
+    required_fields: []
+    steps:
+      - action: On the header, select Cancel.
+        expected: The Cancel action should open.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-order-approval-confirmation"
+        title: Approve and confirm purchase orders
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to use the Cancel action on the header and does not print the dialog or the completing button.
+      - Learn describes remaining quantity and delivery remainder behavior and does not give further clicks for those cases.
+
+  - id: OOB-PO-FINALIZE-005
+    title: Finalize a purchase order
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - A confirmed purchase order is open.
+    triggers:
+      - '(?i)^\s*finalize (a |the )?purchase order\b'
+      - '(?i)^\s*make (a |the )?purchase order final\b'
+    required_fields: []
+    steps:
+      - action: Select Finalize.
+        expected: The Finalize action should open.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-order-approval-confirmation"
+        title: Approve and confirm purchase orders
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Finalize action and does not print the dialog or the completing button.
+
+  - id: OOB-PO-CONFIRM-OPTIONS-006
+    title: Set purchase order confirmation batch options
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The Confirm purchase order dialog is open.
+    triggers:
+      - '(?i)^\s*set (the )?confirm purchase order batch options\b'
+      - '(?i)^\s*set purchase order confirmation print options\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-order-confirmation"
+        title: Configure purchase order confirmation batch jobs
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Print, Print purchase order, Use print management destination, and Late selection on the Settings FastTab.
+      - Learn says Print can be Current or After, and Use print management destination set to Yes forces After during batch processing.
+      - Learn says other Settings options can be set from tooltips and does not list those labels.
+      - The vendor-hold filter is OOB-PO-CONFIRM-HOLD-007. Scheduling is OOB-PO-CONFIRM-SCHEDULE-008.
+
+  - id: OOB-PO-CONFIRM-HOLD-007
+    title: Exclude vendors on hold from purchase order confirmation
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The Confirm purchase order dialog is open.
+    triggers:
+      - '(?i)^\s*exclude vendors on hold from purchase order confirmation\b'
+      - '(?i)^\s*filter (the )?confirm purchase orders batch by vendor hold\b'
+    required_fields: []
+    steps:
+      - action: On the Settings FastTab toolbar, select Select.
+        expected: The Purchase update dialog should be displayed.
+        fixed: true
+      - action: Select the Joins tab.
+        expected: The Joins tab should be displayed.
+        fixed: true
+      - action: Expand the Tables node.
+        expected: The Tables node should be expanded.
+        fixed: true
+      - action: Select Purchase orders.
+        expected: Purchase orders should be selected in the tree.
+        fixed: true
+      - action: Select Add table join.
+        expected: The table join list should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: "Select the row where Relation is Vendors (Vendor account) and Relation source is VendTable : InvoiceVendor."
+        expected: That vendor join row should be selected.
+        fixed: true
+      - action: On the toolbar, select Select.
+        expected: The Joins tab should remain displayed.
+        fixed: true
+      - action: Select the Range tab.
+        expected: The Range tab should be displayed.
+        fixed: true
+      - action: Select Add.
+        expected: A new range row should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Confirm purchase order dialog should be displayed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-order-confirmation"
+        title: Configure purchase order confirmation batch jobs
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn sets Show details to Yes on the join row. That value is not written in the step.
+      - Learn sets the range Table to Vendors, Field to Vendor hold, and Criteria to No. Those values are not written in the step.
+      - Learn says the batch fails for a vendor on hold, so this filter is part of scheduling the job.
+
+  - id: OOB-PO-CONFIRM-SCHEDULE-008
+    title: Schedule the confirm purchase orders batch
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The Confirm purchase order dialog is open.
+    triggers:
+      - '(?i)^\s*schedule (the )?confirm purchase orders batch\b'
+      - '(?i)^\s*confirm purchase orders in batch\b'
+    required_fields: []
+    steps:
+      - action: Select Batch.
+        expected: The batch job scheduler should be displayed.
+        fixed: true
+      - action: Select Recurrence.
+        expected: The recurrence schedule should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Parameters FastTab should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Confirm purchase order dialog should be displayed.
+        fixed: true
+      - action: Select OK.
+        expected: The Confirm purchase order dialog should remain displayed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-order-confirmation"
+        title: Configure purchase order confirmation batch jobs
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to set Batch processing to Yes and other batch options, and it does not list those other labels.
+      - Learn says not to run this job more often than every 10 minutes in environments that process large volumes or run many batch jobs.
+      - Learn says the Confirmations page on a purchase order shows staging records, and permanent history is on Accounts payable, Purchase orders, Purchase order confirmations.
+      - Learn says Late selection is not the reason prior staging records are cleared.
+
+  - id: OOB-PO-CONFIRM-EMAIL-009
+    title: Email purchase order confirmation journals
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The Confirm purchase order dialog is open.
+    triggers:
+      - '(?i)^\s*email (the )?purchase order confirmation\b'
+      - '(?i)^\s*send (the )?purchase order confirmation by email\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Printer setup.
+        expected: The Printer setup commands should be displayed.
+        fixed: true
+      - action: Select Purchase order.
+        expected: The purchase order destination options should be displayed.
+        fixed: true
+      - action: Select Email.
+        expected: The email options should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-order-confirmation"
+        title: Configure purchase order confirmation batch jobs
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn sets Print purchase order to Yes, Use print management destination to No, Print to Current, and Late selection to Yes for email delivery. Those values are not written in the step.
+      - Learn does not name the email option fields after Email is selected.
+      - Learn says a copy uses Printer setup, then Purchase order (copy), and does not require that path.
+
+  - id: OOB-PO-SHIPDATE-ENABLE-010
+    title: Enable supplier requested and confirmed shipment dates
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The Procurement and sourcing parameters page is open for the legal entity.
+    triggers:
+      - '(?i)^\s*enable supplier requested and confirmed shipment dates\b'
+      - '(?i)^\s*turn on requested shipment dates for purchase orders\b'
+    required_fields: []
+    steps:
+      - action: Open the Delivery tab.
+        expected: The Delivery tab should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/supplier-requested-confirmed-dates"
+        title: Calculate requested ship dates for purchase orders
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the field Supplier requested and confirmed shipment dates and says Yes shows the feature and No hides it for the current legal entity.
+      - Learn says to use the company picker before this page and does not print that control label.
+      - Learn says to repeat the setting for each legal entity.
+      - Learn requires a later Supply Chain Management version and Planning Optimization, and those checks are not clicks on this page.
+      - Learn says each intercompany legal entity must have the option on, and intercompany orders are not a step here.
+
+  - id: OOB-PO-SHIPDATE-PAST-011
+    title: Set requested ship date in the past
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The Procurement and sourcing parameters page is open.
+    triggers:
+      - '(?i)^\s*set (the )?requested ship date in the past\b'
+      - '(?i)^\s*allow (a )?requested ship date in the past\b'
+    required_fields: []
+    steps:
+      - action: Open the Delivery tab.
+        expected: The Delivery tab should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/supplier-requested-confirmed-dates"
+        title: Calculate requested ship dates for purchase orders
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Requested ship date in the past and the values None, Allow with warning, and Disallow with warning.
+      - Learn says Disallow with warning shows a warning and moves the dates, and it does not print a button on that warning.
+
+  - id: OOB-PO-TRANSPORT-NEW-012
+    title: Create a purchase transport days record
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The Purchase transport days page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?purchase transport days record\b'
+      - '(?i)^\s*add (a |the )?purchase transport days record\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The purchase transport days details page should be displayed.
+        fixed: true
+      - action: Select the General tab.
+        expected: The General tab should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Transport days per mode of delivery FastTab.
+        expected: The Transport days per mode of delivery FastTab should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Default checkbox.
+        expected: The Default checkbox should be selected.
+        fixed: true
+      - action: On the Action Pane, select Save.
+        expected: The purchase transport days page should remain displayed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/supplier-requested-confirmed-dates"
+        title: Calculate requested ship dates for purchase orders
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to enter the shipping address, the receiving address, and the transport days, and to enter Shipping ZIP/postal code first.
+      - Learn says to use the toolbar buttons to add and remove mode of delivery rows and does not print those button labels.
+      - Learn says to select a mode of delivery and the transport days for that row.
+      - Learn says to edit a record by selecting the Shipping country/region link, and to delete a selected record with Delete on the Action Pane.
+      - Learn says the most specific address record is used, and the shipping address takes precedence when priority is equal.
+
+  - id: OOB-PO-SHIPCAL-ASSIGN-013
+    title: Assign a vendor ship calendar
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The vendor record is open.
+    triggers:
+      - '(?i)^\s*assign (a |the )?vendor ship calendar\b'
+      - '(?i)^\s*set (the )?ship calendar on (a |the )?vendor\b'
+    required_fields: []
+    steps:
+      - action: Select the Invoice and delivery FastTab.
+        expected: The Invoice and delivery FastTab should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/supplier-requested-confirmed-dates"
+        title: Calculate requested ship dates for purchase orders
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Ship calendar field on the Invoice and delivery FastTab.
+      - Learn says to add addresses on the Addresses FastTab and to set Primary to Yes, and it does not print the add button label.
+      - Learn points to Calendars and master planning for how to define a ship calendar and does not give those clicks here.
+
+  - id: OOB-PO-SHIPDATE-REVIEW-014
+    title: Review requested ship and receipt dates on a purchase order
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - A purchase order line is open.
+    triggers:
+      - '(?i)^\s*review (the )?requested ship dates on (a |the )?purchase order\b'
+      - '(?i)^\s*view (the )?requested receipt date on (a |the )?purchase order\b'
+    required_fields: []
+    steps:
+      - action: Select the Line details FastTab.
+        expected: The Line details FastTab should be displayed.
+        fixed: true
+      - action: Select the Delivery tab.
+        expected: The Requested ship date and Requested receipt date fields should be displayed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/supplier-requested-confirmed-dates"
+        title: Calculate requested ship dates for purchase orders
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the system calculates these dates and does not give a calculate button on the purchase order.
+      - Learn says a change to Requested ship date or Confirmed ship date on the header asks whether line dates should be updated, and it does not print the prompt button labels.
+      - Learn includes sales order, direct delivery, intercompany, purchase agreement, purchase requisition, and request for quotation examples. Those paths are not repeated here.
+
+  - id: OOB-PO-CHANGE-SHOW-015
+    title: Show confirmed purchase order changes
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The Confirmed purchase orders with changes workspace is open.
+    triggers:
+      - '(?i)^\s*show confirmed purchase order changes\b'
+      - '(?i)^\s*filter confirmed purchase order changes\b'
+    required_fields: []
+    steps:
+      - action: Select Show.
+        expected: The filtered purchase order changes should be displayed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-order-changes-after-confirmation"
+        title: Review and accept changes to confirmed purchase orders
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names the tiles Low impact changes, High impact changes, and Impacted downstream orders, and each tile has a Show link.
+      - Learn says the purchase order or vendor link opens the related record, and that click is not this step.
+      - Learn says Copilot features must be enabled separately and does not give those clicks on this page.
+
+  - id: OOB-PO-CHANGE-OPEN-016
+    title: Open a purchase order from the changes workspace
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The Confirmed purchase orders with changes workspace is open.
+    triggers:
+      - '(?i)^\s*open (a |the )?purchase order from (the )?changes workspace\b'
+      - '(?i)^\s*open (the )?changed purchase order\b'
+    required_fields: []
+    steps:
+      - action: Select the purchase order link.
+        expected: The related purchase order should be displayed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-order-changes-after-confirmation"
+        title: Review and accept changes to confirmed purchase orders
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select the purchase order or vendor link in the list and does not print the link text beyond those column names.
+      - Learn says contact by email or Microsoft Teams generates a proposed message and does not print the button label for that contact.
+
+  - id: OOB-PO-CHANGE-RECONFIRM-017
+    title: Reconfirm changed purchase orders
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The Confirmed purchase orders with changes workspace is open.
+    triggers:
+      - '(?i)^\s*reconfirm (changed |the changed )?purchase orders\b'
+      - '(?i)^\s*confirm changed purchase orders\b'
+    required_fields: []
+    steps:
+      - action: Select the purchase orders to confirm.
+        expected: The selected purchase orders should be highlighted.
+        fixed: true
+      - action: Select Confirm purchase orders.
+        expected: The purchase order confirmation should be displayed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-order-changes-after-confirmation"
+        title: Review and accept changes to confirmed purchase orders
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select individual or multiple purchase orders and then select Confirm purchase orders on the toolbar.
+      - Learn says the confirmation procedure is the same as the first confirmation and supports batch processing. Those clicks are OOB-PO-CONFIRM-001 and the confirmation batch recipes.
+      - Learn says a changed confirmed order is moved back to Approved until it is reconfirmed.
+
+  - id: OOB-PO-RECEIPT-018
+    title: Record the receipt of goods on a purchase order
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The purchase order is open.
+    triggers:
+      - '(?i)^\s*record (the )?receipt of goods on (a |the )?purchase order\b'
+      - '(?i)^\s*post (a |the )?product receipt on (a |the )?purchase order\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Receive.
+        expected: The Receive commands should be displayed.
+        fixed: true
+      - action: Select Product receipt.
+        expected: The product receipt page should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Overview section.
+        expected: The Overview section should be expanded.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Lines section.
+        expected: The Lines section should be expanded.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The purchase order should be displayed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/record-receipt-goods-purchase-order"
+        title: Record the receipt of goods on the purchase order
+        retrieved: "2026-12-18"
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchase-order-delivery-schedule"
+        title: Create a purchase order with a delivery schedule
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the header Quantity field offers Ordered quantity and Registered quantity. The example uses Ordered quantity, and that value is not written in the step.
+      - Learn says the Product receipt field is a reference used as the voucher, and the line Quantity is the quantity being received. The example line quantity is not written in the step.
+      - Learn says the Product receipt action reviews the journals. That review is not a step in this recipe.
+      - The prepare section uses demo vendor account US-101, item M0001, and quantity 5, then Purchase and Confirm. Those create and confirm clicks are OOB-PO-CREATE-023 and OOB-PO-CONFIRM-001.
+      - The delivery schedule page also sets Print product receipt to No and receives the delivery lines. Print product receipt is not a step on this receipt task.
+
+  - id: OOB-PO-CHARGES-019
+    title: Maintain charges on a purchase order
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The purchase order is open.
+    triggers:
+      - '(?i)^\s*maintain charges on (a |the )?purchase order\b'
+      - '(?i)^\s*add charges to (a |the )?purchase order header\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Maintain charges.
+        expected: The Maintain charges page should be displayed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-order-creation"
+        title: Create purchase orders
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says header charges are added by selecting Maintain charges on the Action Pane, and line charges use Maintain charges on the Financials menu in the Lines view.
+      - Learn names Registration, Reservation, Add lines, and the Variant number lookup, and it does not give a further click path for those actions.
+      - Budget checking on this page is OOB-PO-BUDGET-CHECK-029. Delivery schedule on this page is OOB-PO-SCHEDULE-030.
+      - Learn says Action search can find a menu item and does not give that click path.
+
+  - id: OOB-PO-DISCOUNT-020
+    title: Apply a total discount on a purchase order
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The purchase order is open.
+    triggers:
+      - '(?i)^\s*calculate (the )?total discount on (a |the )?purchase order\b'
+      - '(?i)^\s*apply (a |the )?total discount to (a |the )?purchase order\b'
+    required_fields: []
+    steps:
+      - action: Select Total discount.
+        expected: The Total discount action should open.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-order-creation"
+        title: Create purchase orders
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Total discount action and does not print the dialog or the completing button.
+      - Learn says this discount is not the cash discount percentage.
+
+  - id: OOB-PO-MULTILINE-021
+    title: Apply a multiline discount on a purchase order
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The purchase order is open.
+    triggers:
+      - '(?i)^\s*calculate (the )?multiline discount on (a |the )?purchase order\b'
+      - '(?i)^\s*apply (a |the )?multiline discount to (a |the )?purchase order\b'
+    required_fields: []
+    steps:
+      - action: Select Multiline discount.
+        expected: The Multiline discount action should open.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-order-creation"
+        title: Create purchase orders
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Multiline discount action and does not print the dialog or the completing button.
+
+  - id: OOB-PO-ALLOCATE-022
+    title: Allocate charges on a purchase order
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The purchase order is open.
+    triggers:
+      - '(?i)^\s*allocate charges on (a |the )?purchase order\b'
+      - '(?i)^\s*allocate header charges to purchase order lines\b'
+    required_fields: []
+    steps:
+      - action: Select Allocate charges.
+        expected: The Allocate charges action should open.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-order-creation"
+        title: Create purchase orders
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Allocate charges action and does not print the dialog or the completing button.
+      - Learn says charges can be split by net amount, quantity, or evenly, and it does not name those controls.
+
+  - id: OOB-PO-SUPPLEMENT-023
+    title: Open supplementary items on a purchase order
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The purchase order is open.
+    triggers:
+      - '(?i)^\s*review supplementary items on (a |the )?purchase order\b'
+      - '(?i)^\s*add supplementary items to (a |the )?purchase order\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Supplementary items.
+        expected: The Supplementary items page should be displayed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-order-creation"
+        title: Create purchase orders
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the Supplementary items page is opened from the Action Pane and does not print the clicks after that page opens.
+      - Learn says supplementary items can also be reviewed after each line is added, and it does not give that click path.
+
+  - id: OOB-PO-CREATE-024
+    title: Create a purchase order header
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The All purchase orders page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?purchase order\b'
+      - '(?i)^\s*create (a |the )?purchase order header\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The purchase order header fields should be displayed.
+        fixed: true
+      - action: Expand the General section.
+        expected: The General section should be expanded.
+        fixed: true
+      - action: Expand the Administration section.
+        expected: The Administration section should be expanded.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The purchase order should be displayed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchase-order"
+        title: Create a purchase order
+        retrieved: "2026-12-18"
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-order-creation"
+        title: Create purchase orders
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn selects Vendor account before expanding General and Administration. The example vendor account is demo data and is not a step value.
+      - Learn names Vendor account, Site, Warehouse, Receipt date, and Orderer on this header.
+      - The overview page names Purchase order type, Invoice account, One-time supplier, Vendor reference, RMA, and Purchase agreement on the create dialog.
+      - The budget task also names Accounting date on the General FastTab of the create dialog.
+      - Learn says default fiscal data comes from the vendor or the invoice account and does not give that setup click path here.
+      - Learn says a header address that is not a delivery address does not update the delivery name.
+
+  - id: OOB-PO-LINE-025
+    title: Add a purchase order line
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The purchase order is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?purchase order line\b'
+      - '(?i)^\s*add (a |an |the )?line to (a |the )?purchase order\b'
+    required_fields: []
+    steps:
+      - action: Select Purchase order line.
+        expected: The Purchase order line commands should be displayed.
+        fixed: true
+      - action: Select Dimensions.
+        expected: The dimensions choices should be displayed.
+        fixed: true
+      - action: Select the Color check box.
+        expected: The Color check box should be selected.
+        fixed: true
+      - action: Select OK.
+        expected: The purchase order line grid should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Line details section.
+        expected: The Line details section should be expanded.
+        fixed: true
+      - action: Select the Delivery tab.
+        expected: The Delivery tab should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchase-order"
+        title: Create a purchase order
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn uses the Color check box as the dimension example and says Save setup makes the selected dimensions the default next time. Save setup is not a required step.
+      - Learn names Item number, Color, Quantity, Site, Warehouse, Unit, Unit price, Discount, discount percent, and Net amount. The example item number is demo data and is not a step value.
+      - Learn says Procurement category is used for a line that is expensed directly.
+      - Learn says the receipt date on the Delivery tab is inherited from the header and can be changed.
+      - The budget task says Add line on the Purchase order lines FastTab toolbar instead of Purchase order line.
+
+  - id: OOB-PO-TOTALS-026
+    title: Review purchase order totals
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The purchase order is open.
+    triggers:
+      - '(?i)^\s*review (the )?purchase order totals\b'
+      - '(?i)^\s*open (the )?purchase order totals\b'
+    required_fields: []
+    steps:
+      - action: Select the Purchase Order tab.
+        expected: The Purchase Order tab commands should be displayed.
+        fixed: true
+      - action: Select Totals.
+        expected: The totals dialog box should be displayed.
+        fixed: true
+      - action: Select OK.
+        expected: The purchase order should be displayed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchase-order"
+        title: Create a purchase order
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select the Purchase Order tab if the Totals action is not visible.
+      - Learn names the Selection field and the choices Product receipt quantity and Ordered quantity. Changing that field is not a required step.
+
+  - id: OOB-PO-HEADER-027
+    title: View the purchase order header
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The purchase order lines are open.
+    triggers:
+      - '(?i)^\s*view (the )?purchase order header\b'
+      - '(?i)^\s*open (the )?purchase order header\b'
+    required_fields: []
+    steps:
+      - action: Select Header.
+        expected: The purchase order header should be displayed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchase-order"
+        title: Create a purchase order
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the lines view shows only a summary of the header, and Header shows the rest of the information.
+
+  - id: OOB-PO-BUDGET-REVIEW-028
+    title: Review budget control configuration
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The Budget control configuration page is open.
+    triggers:
+      - '(?i)^\s*review (the )?budget control configuration\b'
+      - '(?i)^\s*open (the )?budget control configuration tabs\b'
+    required_fields: []
+    steps:
+      - action: Select the Budget funds available tab.
+        expected: The Budget funds available tab should be displayed.
+        fixed: true
+      - action: Select the Documents and journals tab.
+        expected: The Documents and journals tab should be displayed.
+        fixed: true
+      - action: Select the Define budget control rules tab.
+        expected: The Define budget control rules tab should be displayed.
+        fixed: true
+      - action: Select the Define budget groups tab.
+        expected: The Define budget groups tab should be displayed.
+        fixed: true
+      - action: Close the page.
+        expected: The page should close.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchase-order-governed-by-budget"
+        title: Create a purchase order governed by budget
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Close the page and does not print the close control label.
+      - Learn says this review happens before the purchase order is created. The create clicks are OOB-PO-CREATE-024.
+
+  - id: OOB-PO-DISTRIBUTE-029
+    title: Distribute amounts on a purchase order line
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The purchase order is open and a line is entered.
+    triggers:
+      - '(?i)^\s*distribute amounts on (a |the )?purchase order\b'
+      - '(?i)^\s*distribute (the )?ledger account on (a |the )?purchase order line\b'
+    required_fields: []
+    steps:
+      - action: On the Purchase order lines FastTab toolbar, select Financials.
+        expected: The Financials commands should be displayed.
+        fixed: true
+      - action: Select Distribute amounts.
+        expected: The distribute amounts page should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Close the page.
+        expected: The page should close.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchase-order-governed-by-budget"
+        title: Create a purchase order governed by budget
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Ledger account field and does not print the other distribute fields.
+      - Learn says Close the page and does not print the close control label.
+      - Learn also says to add the line with Add line before Distribute amounts.
+
+  - id: OOB-PO-BUDGET-CHECK-030
+    title: Perform budget checking on a purchase order
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The purchase order is open and a line is entered.
+    triggers:
+      - '(?i)^\s*perform budget checking on (a |the )?purchase order\b'
+      - '(?i)^\s*check (the )?budget on (a |the )?purchase order\b'
+    required_fields: []
+    steps:
+      - action: On the Purchase order lines FastTab toolbar, select Financials.
+        expected: The Financials commands should be displayed.
+        fixed: true
+      - action: Select Perform budget checking.
+        expected: The purchase order lines should remain displayed.
+        fixed: true
+      - action: On the Purchase order lines FastTab toolbar, select Financials.
+        expected: The Financials commands should be displayed.
+        fixed: true
+      - action: Select Budget check errors or warnings.
+        expected: The Budget check errors or warnings dialog should be displayed.
+        fixed: true
+      - action: Select Close.
+        expected: The Budget check errors or warnings dialog should close.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchase-order-governed-by-budget"
+        title: Create a purchase order governed by budget
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to check the results in the Budget check errors or warnings dialog and then select Close.
+      - The overview page names a Budget checking action, and this task names Perform budget checking.
+
+  - id: OOB-PO-SCHEDULE-031
+    title: Create a delivery schedule on a purchase order
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - A purchase order line with a quantity is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?delivery schedule on (a |the )?purchase order\b'
+      - '(?i)^\s*create (a |the )?purchase order with (a |the )?delivery schedule\b'
+    required_fields: []
+    steps:
+      - action: Select Purchase order line.
+        expected: The Purchase order line commands should be displayed.
+        fixed: true
+      - action: Select Delivery schedule.
+        expected: The Delivery schedule page should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select New.
+        expected: A new delivery schedule line should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Charges conversion section.
+        expected: The Charges conversion section should be expanded.
+        fixed: true
+      - action: Collapse the Charges conversion section.
+        expected: The Charges conversion section should be collapsed.
+        fixed: true
+      - action: Select OK.
+        expected: The purchase order lines should be displayed.
+        fixed: true
+      - action: Select the second order line.
+        expected: The delivery line should be selected.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchase-order-delivery-schedule"
+        title: Create a purchase order with a delivery schedule
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Quantity and the receipt date on the delivery schedule lines. The example quantities and the one-week date offset are not written in the steps.
+      - Learn names Copy gross amounts and Allocate to delivery lines on the Charges conversion section and does not require selecting either option.
+      - Learn calls the original line the commercial line and the new lines delivery lines.
+      - The opening create steps use demo vendor account US-101, item M0001, and quantity 10. Those clicks are OOB-PO-CREATE-024 and OOB-PO-LINE-025.
+      - Confirm and product receipt after the schedule are OOB-PO-CONFIRM-001 and OOB-PO-RECEIPT-018.
+
+  - id: OOB-PO-SCHEDULE-CHANGE-032
+    title: Change a delivery schedule quantity
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The purchase order delivery lines are open.
+    triggers:
+      - '(?i)^\s*change (a |the )?delivery schedule quantity\b'
+      - '(?i)^\s*update (the )?quantity on (a |the )?delivery line\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the first order line.
+        expected: The first order line should be selected.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchase-order-delivery-schedule"
+        title: Create a purchase order with a delivery schedule
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn changes the Quantity on the first delivery line and then selects the first order line, which it calls the commercial line.
+      - Learn says the commercial line quantity updates to the delivery line total. That update is not a click.
+
+  - id: OOB-PO-ONETIME-033
+    title: Create a purchase order for a one-time supplier
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The All purchase orders page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?purchase order for (a |the )?one-time supplier\b'
+      - '(?i)^\s*create (a |the )?purchase order for (a |the )?one time supplier\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The purchase order header fields should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The purchase order should be displayed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchase-order-one-time-supplier"
+        title: Create a purchase order for a one-time supplier
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select Yes in the One-time supplier field and to type a name in the Name field.
+      - Learn says the vendor account is created from the template on the General tab of Accounts payable parameters, and it does not print that account number.
+      - Learn says a one-time vendor account must already be set up, and it does not give that setup click path here.
+      - The page title uses Account payable parameters, and the step text uses Accounts payable parameters.
+
+  - id: OOB-PO-AGREEMENT-034
+    title: Apply a purchase agreement on a new purchase order
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The Purchase order preparation workspace is open.
+    triggers:
+      - '(?i)^\s*apply (a |the )?purchase agreement (when creating|to) (a |the )?purchase order\b'
+      - '(?i)^\s*create (a |the )?purchase order from (a |the )?purchase agreement\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select New purchase order.
+        expected: The Create purchase order dialog should be displayed.
+        fixed: true
+      - action: Expand the General FastTab.
+        expected: The General FastTab should be expanded.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Yes.
+        expected: The Create purchase order dialog should remain displayed.
+        fixed: true
+      - action: Select OK.
+        expected: The purchase order should be displayed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchase-release-order-purchase-agreement"
+        title: Apply a purchase agreement when creating a purchase order
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Vendor account and Purchase agreement, and it says to inspect the other address fields.
+      - Learn says Select Yes after the agreement is selected and does not say whether Yes is a prompt or a field value.
+      - Learn says an effective purchase agreement must already exist, and it does not give that setup click path here.
+
+  - id: OOB-PO-AGREEMENT-LINE-035
+    title: Add a purchase order line against a purchase agreement
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The purchase order is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?purchase order line against (a |the )?purchase agreement\b'
+      - '(?i)^\s*enter (a |the )?purchase agreement line on (a |the )?purchase order\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Site field, select the drop-down button.
+        expected: The site lookup should be displayed.
+        fixed: true
+      - action: In the list, select the desired record.
+        expected: The site record should be selected.
+        fixed: true
+      - action: In the list, select the link in the selected row.
+        expected: The purchase order line should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchase-release-order-purchase-agreement"
+        title: Apply a purchase agreement when creating a purchase order
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Item number, Site, and Quantity, and it says the same inventory or location dimensions on the commitment must be entered on the line.
+      - Learn says to skip the site lookup when Site is already populated.
+      - Learn says to validate that the price is copied from the commitment. That check is not a click.
+
+  - id: OOB-PO-COMMITMENT-036
+    title: Look up the attached purchase agreement commitment
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The purchase order line is open.
+    triggers:
+      - '(?i)^\s*look up (the )?attached purchase agreement commitment\b'
+      - '(?i)^\s*view (the )?purchase agreement commitment on (a |the )?purchase order line\b'
+    required_fields: []
+    steps:
+      - action: Select Update line.
+        expected: The Update line commands should be displayed.
+        fixed: true
+      - action: Select Attached.
+        expected: The purchase agreement commitment details should be displayed.
+        fixed: true
+      - action: Close the page.
+        expected: The page should close.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchase-release-order-purchase-agreement"
+        title: Apply a purchase agreement when creating a purchase order
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Attached shows the price, whether price and discount are fixed, and whether Max is enforced.
+      - Learn says Close the page and does not print the close control label.
+
+  - id: OOB-PO-AGREEMENT-OPEN-037
+    title: Open the purchase agreement from the purchase order
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The purchase order is open.
+    triggers:
+      - '(?i)^\s*open (the )?purchase agreement from (a |the )?purchase order\b'
+      - '(?i)^\s*view (the )?purchase agreement on (a |the )?purchase order\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select General.
+        expected: The General commands should be displayed.
+        fixed: true
+      - action: Select Purchase agreement.
+        expected: The purchase agreement should be displayed.
+        fixed: true
+      - action: Close the page.
+        expected: The page should close.
+        fixed: true
+      - action: Close the page.
+        expected: The page should close.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchase-release-order-purchase-agreement"
+        title: Apply a purchase agreement when creating a purchase order
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Close the page twice and does not print the close control label.
+
+  - id: OOB-PO-RETURN-NEW-038
+    title: Create a return purchase order
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The All purchase orders page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?purchase return order\b'
+      - '(?i)^\s*create (a |the )?return purchase order\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The purchase order header fields should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The purchase order should be displayed.
+        fixed: true
+      - action: On the Action Pane, select Purchase.
+        expected: The Purchase commands should be displayed.
+        fixed: true
+      - action: Select Credit note.
+        expected: The credit note copy page should be displayed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchase-return-order"
+        title: Create a purchase return order
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Vendor account on the new order. The copy of invoice lines is OOB-PO-RETURN-COPY-039.
+      - The overview page says a returned order uses the Returned order type and the RMA field. This task does not name those controls.
+
+  - id: OOB-PO-RETURN-COPY-039
+    title: Copy vendor invoice lines to a return purchase order
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The credit note copy page is open.
+    triggers:
+      - '(?i)^\s*copy vendor invoice lines to (a |the )?return purchase order\b'
+      - '(?i)^\s*copy (a |the )?vendor invoice to (a |the )?purchase return order\b'
+    required_fields: []
+    steps:
+      - action: Expand the Parameters section.
+        expected: The Parameters section should be expanded.
+        fixed: true
+      - action: Collapse the Parameters section.
+        expected: The Parameters section should be collapsed.
+        fixed: true
+      - action: Expand the Invoices section.
+        expected: The Invoices section should be expanded.
+        fixed: true
+      - action: Select a field on the vendor invoice line.
+        expected: The vendor invoice line should be highlighted.
+        fixed: true
+      - action: Select the check box for the line.
+        expected: The invoice lines should be selected.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Clear the check box for each line that you do not want to return.
+        expected: The unwanted invoice lines should be cleared.
+        fixed: true
+      - action: Collapse the Invoices section.
+        expected: The Invoices section should be collapsed.
+        fixed: true
+      - action: Expand the Selected lines or header to be copied section.
+        expected: The Selected lines or header to be copied section should be expanded.
+        fixed: true
+      - action: Collapse the Selected lines or header to be copied section.
+        expected: The Selected lines or header to be copied section should be collapsed.
+        fixed: true
+      - action: Select OK.
+        expected: The return purchase order should be displayed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchase-return-order"
+        title: Create a purchase return order
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Invert sign, Copy charges, Copy precisely, and Copy order header are selected and cannot be changed. Delete purchase lines is optional and deletes existing lines.
+      - Learn names the Quantity field on the invoice line and does not write a quantity value to copy.
+      - Marking the copied line is OOB-PO-RETURN-MARK-040.
+
+  - id: OOB-PO-RETURN-MARK-040
+    title: Mark a return purchase order line
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The return purchase order line is open.
+    triggers:
+      - '(?i)^\s*mark (a |the )?return purchase order line\b'
+      - '(?i)^\s*mark (the )?purchase return order line\b'
+    required_fields: []
+    steps:
+      - action: In the Purchase order line section, select Inventory.
+        expected: The Inventory commands should be displayed.
+        fixed: true
+      - action: Select Marking.
+        expected: The marking choices should be displayed.
+        fixed: true
+      - action: Select OK.
+        expected: The purchase order line should be displayed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchase-return-order"
+        title: Create a purchase return order
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says marking may not occur when the inventory is already marked as Consumed or the product does not use marking.
+      - The overview page names the Reservation action for a return lot, and this task names Marking.
+
+  - id: OOB-PO-RETURN-SHIP-041
+    title: Confirm and record shipment on a return purchase order
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The return purchase order is open.
+    triggers:
+      - '(?i)^\s*record (the )?shipment on (a |the )?purchase return order\b'
+      - '(?i)^\s*ship goods on (a |the )?purchase return order\b'
+    required_fields: []
+    steps:
+      - action: Select Actions.
+        expected: The Actions commands should be displayed.
+        fixed: true
+      - action: Select Confirm.
+        expected: The return purchase order should remain displayed.
+        fixed: true
+      - action: On the Action Pane, select Receive.
+        expected: The Receive commands should be displayed.
+        fixed: true
+      - action: Select Product receipt.
+        expected: The product receipt page should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The return purchase order should be displayed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchase-return-order"
+        title: Create a purchase return order
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints Select Actions > Confirm. The receipt task prints Purchase, then Confirm.
+      - Learn says to select Ordered quantity in the Quantity field and to type a Product receipt reference. Those values are not written in the step.
+      - Learn says the Product receipt action reviews the journals. That review is not a step in this recipe.
+
+  - id: OOB-PO-PROJECT-042
+    title: Create a project purchase order
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The All projects list is open and a project row is selected.
+    triggers:
+      - '(?i)^\s*create (a |the )?project purchase order\b'
+      - '(?i)^\s*create (a |the )?purchase order for (a |the )?project\b'
+    required_fields: []
+    steps:
+      - action: In the list, click the link in the selected row.
+        expected: The project should be displayed.
+        fixed: true
+      - action: On the Action Pane, click Manage.
+        expected: The Manage commands should be displayed.
+        fixed: true
+      - action: Click Item task.
+        expected: The Item task commands should be displayed.
+        fixed: true
+      - action: Click Purchase order.
+        expected: The vendor account field should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Click OK.
+        expected: The purchase order should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Line details section.
+        expected: The Line details section should be expanded.
+        fixed: true
+      - action: Click the Project tab.
+        expected: The Project tab should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Click Save.
+        expected: The purchase order should remain displayed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-project-purchase-order"
+        title: Create project purchase order
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Vendor account, Site, and Warehouse, and it says Site and Warehouse are not required.
+      - Learn says the line can use an item number or a procurement category.
+      - Learn says to verify sales and cost prices on the Project tab and to enter them if they are not available but needed. It does not print those labels as required.
+      - Learn uses the USSI data set and does not print a project number to copy.
+
+  - id: OOB-PO-REPEAT-043
+    title: Create a repeat purchase order
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The All purchase orders page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?repeat purchase order\b'
+      - '(?i)^\s*copy (a |the )?purchase order to (a |the )?new purchase order\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The purchase order header fields should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The purchase order should be displayed.
+        fixed: true
+      - action: Open the Purchase order tab.
+        expected: The Purchase order tab commands should be displayed.
+        fixed: true
+      - action: Select From all.
+        expected: The Copy from other documents dialog should be displayed.
+        fixed: true
+      - action: Expand the Parameters FastTab.
+        expected: The Parameters FastTab should be expanded.
+        fixed: true
+      - action: In the Purchase orders section, select the lines to copy.
+        expected: The selected lines should be marked.
+        fixed: true
+      - action: Expand the Confirmation section.
+        expected: The Confirmation section should be expanded.
+        fixed: true
+      - action: Expand the Product receipts section.
+        expected: The Product receipts section should be expanded.
+        fixed: true
+      - action: Expand the Invoices section.
+        expected: The Invoices section should be expanded.
+        fixed: true
+      - action: Expand the Selected lines or header to be copied section.
+        expected: The Selected lines or header to be copied section should be expanded.
+        fixed: true
+      - action: Select OK.
+        expected: The purchase order should be displayed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-repeat-purchase-order"
+        title: Create a repeat purchase order
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Vendor account on the new order. The example vendor account is demo data and is not a step value.
+      - Learn says From all is in the Copy group on the Purchase order tab.
+      - Learn names Quantity factor, Invert sign, Copy charges, Recalculate prices, Copy precisely, Delete purchase lines, and Copy order header on the Parameters FastTab, and the numbered steps only expand that FastTab.
+      - Copying lines onto an existing order is OOB-PO-REPEAT-LINE-044.
+
+  - id: OOB-PO-REPEAT-LINE-044
+    title: Copy lines onto an existing purchase order
+    entity: purchase order
+    app: Finance and Operations
+    preconditions:
+      - The purchase order is open.
+    triggers:
+      - '(?i)^\s*copy lines to (an |the )?existing purchase order\b'
+      - '(?i)^\s*copy purchase order lines from another order\b'
+    required_fields: []
+    steps:
+      - action: Select Purchase order line.
+        expected: The Purchase order line commands should be displayed.
+        fixed: true
+      - action: Select From all.
+        expected: The copy page should be displayed.
+        fixed: true
+      - action: Expand the Parameters section.
+        expected: The Parameters section should be expanded.
+        fixed: true
+      - action: Select the line for the desired purchase order.
+        expected: The purchase order line should be selected.
+        fixed: true
+      - action: Select OK.
+        expected: The purchase order should be displayed.
+        fixed: true
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-repeat-purchase-order"
+        title: Create a repeat purchase order
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says From all on the order lines opens the same copy page, with Delete purchase lines and Copy order header not selected.
+      - Learn says the single order line on the selected purchase order is also selected.
+
+skipped:
+  - url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/procurement-sourcing-workflows"
+    reason: "The page lists procurement workflow types and says to select a type, and it does not print a control label or a click path on the open page."

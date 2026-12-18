@@ -1,0 +1,627 @@
+area: fixed-assets
+recipes:
+  - id: OOB-FA-APPARAM-ALLOW-100
+    title: Allow asset acquisition from purchasing
+    entity: fixed assets
+    app: Finance and Operations
+    preconditions:
+      - The Fixed assets parameters page is open.
+    triggers:
+      - '(?i)^\s*allow asset acquisition from purchasing\b'
+      - '(?i)^\s*allow fixed asset acquisition from (a )?purchase order\b'
+      - '(?i)^\s*enable asset creation during product receipt or invoice posting\b'
+    required_fields: []
+    steps:
+      - action: Expand the Purchase orders FastTab.
+        expected: The Purchase orders FastTab should be expanded.
+        fixed: true
+      - action: Select the Allow asset acquisition from Purchasing checkbox.
+        expected: The Allow asset acquisition from Purchasing checkbox should be selected.
+        fixed: true
+      - action: Select the Create asset during product receipt or invoice posting checkbox.
+        expected: The Create asset during product receipt or invoice posting checkbox should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/create-acquire-assets-accounts-payable
+        title: Create and acquire assets from Accounts payable
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not print a Save button on Fixed assets parameters.
+      - Learn says this procedure uses the Accountant and Accounts payable clerks and the USMF demo company.
+
+  - id: OOB-FA-APINVOICE-HEADER-101
+    title: Create a vendor invoice for a fixed asset
+    entity: fixed assets
+    app: Finance and Operations
+    preconditions:
+      - The Vendor invoice entry workspace is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?vendor invoice for (a |the )?fixed asset\b'
+      - '(?i)^\s*create (a |the )?vendor invoice to acquire (a |the )?fixed asset\b'
+    required_fields: []
+    steps:
+      - action: Click New vendor invoice.
+        expected: A new vendor invoice should be displayed.
+        fixed: true
+      - action: In the Invoice account field, click the drop-down button to open the lookup.
+        expected: The Invoice account lookup should be displayed.
+        fixed: true
+      - action: In the list, click the link in the selected row.
+        expected: The selected invoice account should be shown on the vendor invoice.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Click Add line.
+        expected: A new vendor invoice line should be displayed.
+        fixed: true
+      - action: In the Item number field, click the drop-down button to open the lookup.
+        expected: The Item number lookup should be displayed.
+        fixed: true
+      - action: In the list, click the link in the selected row.
+        expected: The selected row should be shown in the Item number field.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/create-acquire-assets-accounts-payable
+        title: Create and acquire assets from Accounts payable
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names the Number field and the Posting date field on the vendor invoice header.
+      - Learn names the Quantity field and the Unit price field on the invoice line.
+      - Learn says either non-stocked items or procurement categories can be used for fixed asset acquisition.
+      - Learn says one invoice line creates one fixed asset regardless of quantity, and that the invoice quantity is transferred to the fixed asset quantity.
+      - Learn does not describe the new invoice, the lookup, or the new line.
+      - The fixed asset checkbox and Post are a separate recipe so this procedure stays within 12 steps.
+
+  - id: OOB-FA-APINVOICE-ASSET-102
+    title: Create a fixed asset from a vendor invoice line
+    entity: fixed assets
+    app: Finance and Operations
+    preconditions:
+      - The vendor invoice line is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?fixed asset from (a |the )?vendor invoice\b'
+      - '(?i)^\s*post (a |the )?vendor invoice to acquire (a |the )?fixed asset\b'
+      - '(?i)^\s*acquire (a |the )?fixed asset from accounts payable\b'
+    required_fields: []
+    steps:
+      - action: Expand the Line details FastTab.
+        expected: The Line details FastTab should be expanded.
+        fixed: true
+      - action: Click the Fixed assets tab.
+        expected: The Fixed assets tab should be displayed.
+        fixed: true
+      - action: Check the Create a new fixed asset checkbox.
+        expected: The Create a new fixed asset checkbox should be checked.
+        fixed: true
+      - action: In the Fixed asset group field, click the drop-down button to open the lookup.
+        expected: The Fixed asset group lookup should be displayed.
+        fixed: true
+      - action: In the list, select the fixed asset group to be used when creating the new fixed asset.
+        expected: The fixed asset group should be selected in the list.
+        fixed: true
+      - action: In the list, click the link in the selected row.
+        expected: The selected fixed asset group should be shown in the Fixed asset group field.
+        fixed: true
+      - action: Click Post.
+        expected: The vendor invoice post should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/create-acquire-assets-accounts-payable
+        title: Create and acquire assets from Accounts payable
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the fixed asset will be created and acquired when the invoice is posted.
+      - Learn does not describe a confirmation dialog after Post.
+      - Learn does not describe the Fixed asset group lookup.
+
+  - id: OOB-FA-DEPRBOOK-NEW-103
+    title: Create a depreciation book
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Depreciation books page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?depreciation book\b'
+      - '(?i)^\s*set up (a |the )?depreciation book\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new depreciation book should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select or clear the Calculate depreciation checkbox.
+        expected: The Calculate depreciation checkbox should show the chosen state.
+        fixed: true
+      - action: Select the drop-down button in the Depreciation profile field to open the lookup.
+        expected: The Depreciation profile lookup should be displayed.
+        fixed: true
+      - action: Find and select the desired depreciation profile in the list.
+        expected: The depreciation profile should be selected in the list.
+        fixed: true
+      - action: In the list, select the link in the selected row.
+        expected: The selected depreciation profile should be shown in the Depreciation profile field.
+        fixed: true
+      - action: Select the drop-down button in the Alternative depreciation profile field to open the lookup.
+        expected: The Alternative depreciation profile lookup should be displayed.
+        fixed: true
+      - action: Select the desired depreciation profile in the list.
+        expected: The depreciation profile should be selected in the list.
+        fixed: true
+      - action: Select the link in the selected row in the list.
+        expected: The selected profile should be shown in the Alternative depreciation profile field.
+        fixed: true
+      - action: Select or clear the Create depreciation adjustments with basis adjustments checkbox.
+        expected: The Create depreciation adjustments with basis adjustments checkbox should show the chosen state.
+        fixed: true
+      - action: Select the drop-down button in the Calendar field to open the lookup.
+        expected: The Calendar lookup should be displayed.
+        fixed: true
+      - action: Select the link in the selected row in the list.
+        expected: The selected calendar should be shown in the Calendar field.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/set-up-depreciation-books-2016-05
+        title: Set up depreciation books
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names the Depreciation book field and the Description field for the first entry step.
+      - Learn does not describe what Select New opens, and it does not print a Save button.
+      - Learn says to use the Extraordinary depreciation profile for extra depreciation in unusual circumstances and does not give a lookup step for that field.
+      - Learn does not describe the drop-down button caption beyond the words drop-down button.
+
+  - id: OOB-FA-DEPRBOOK-GROUP-104
+    title: Associate a depreciation book with a fixed asset group
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The depreciation book is open.
+    triggers:
+      - '(?i)^\s*associate (a |the )?depreciation book with (a |the )?fixed asset group\b'
+      - '(?i)^\s*add (a |the )?depreciation book to (a |the )?fixed asset group\b'
+    required_fields: []
+    steps:
+      - action: Select Fixed asset groups.
+        expected: Fixed asset groups should be displayed.
+        fixed: true
+      - action: Select the drop-down button in the Fixed asset group field to open the lookup.
+        expected: The Fixed asset group lookup should be displayed.
+        fixed: true
+      - action: Find and select the record you want from the list.
+        expected: The record should be selected in the list.
+        fixed: true
+      - action: Select the link in the selected row.
+        expected: The selected fixed asset group should be shown in the Fixed asset group field.
+        fixed: true
+      - action: Select an option in the Depreciation convention field.
+        expected: The selected option should be shown in the Depreciation convention field.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/set-up-depreciation-books-2016-05
+        title: Set up depreciation books
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names the Service life field for the entry step.
+      - Learn says the Depreciation periods field is calculated after Service life is set, and it does not say to enter Depreciation periods.
+      - Learn does not list the Depreciation convention options on this page.
+      - Learn does not describe what Select Fixed asset groups opens.
+
+  - id: OOB-FA-DEPRPROFILE-NEW-105
+    title: Create a depreciation profile
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Depreciation profiles page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?depreciation profile\b'
+      - '(?i)^\s*set up (a |the )?depreciation profile\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new depreciation profile should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select an option in the Method field.
+        expected: The selected option should be shown in the Method field.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select an option in the Depreciation year field.
+        expected: The selected option should be shown in the Depreciation year field.
+        fixed: true
+      - action: Select an option in the Period frequency field.
+        expected: The selected option should be shown in the Period frequency field.
+        fixed: true
+      - action: Close the page.
+        expected: The Depreciation profiles page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/set-up-depreciation-profiles
+        title: Set up and create depreciation profiles
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Depreciation profile field and the Name field for the first entry step.
+      - Learn says that if reducing balance is selected, enter a percentage in the Percentage field, and it does not say to enter Percentage for other methods.
+      - Learn does not list the options in Method, Depreciation year, or Period frequency.
+      - Learn does not print the label of the control that closes the page.
+      - Learn does not print a Save button.
+
+  - id: OOB-FA-BOOK-NEW-106
+    title: Create a fixed asset book
+    entity: fixed assets
+    app: Finance and Operations
+    preconditions:
+      - The Books page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?fixed asset book\b'
+      - '(?i)^\s*set up (a |the )?value model\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new fixed asset book should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Set the Calculate depreciation option to Yes.
+        expected: The Calculate depreciation option should be set to Yes.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Set the Create depreciation adjustments with basis adjustments option to Yes.
+        expected: The Create depreciation adjustments with basis adjustments option should be set to Yes.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/set-up-value-models
+        title: Set up value models
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn states that some or all of the functionality in this article is available as part of a preview release and that the content and the functionality are subject to change.
+      - Learn names the Book field and the Description field for the first entry step.
+      - Learn says to enter or select a value in the Depreciation profile field and does not print a lookup label.
+      - Learn says to enter or select a value in the Calendar field and does not print a lookup label.
+      - Learn describes an alternative depreciation profile and an extraordinary depreciation profile in bullets and does not give entry steps for those fields.
+      - Learn says that if Calculate depreciation is Yes, the asset book is included in depreciation proposals, and that if it is No, the asset book is not automatically depreciated.
+      - Learn places Calculate positive depreciation before Calendar. That action is a separate recipe because the default is No.
+      - Learn says derived book transactions are an exact copy with no recalculation and should not be used for depreciation transactions.
+      - Learn does not print a Save button.
+
+  - id: OOB-FA-BOOK-POSITIVE-107
+    title: Calculate positive depreciation for a fixed asset book
+    entity: fixed assets
+    app: Finance and Operations
+    preconditions:
+      - The fixed asset book is open.
+    triggers:
+      - '(?i)^\s*calculate positive depreciation (for|on) (a |the )?fixed asset book\b'
+      - '(?i)^\s*set positive depreciation on (a |the )?fixed asset book\b'
+    required_fields: []
+    steps:
+      - action: Set the Calculate positive depreciation option to Yes.
+        expected: The Calculate positive depreciation option should be set to Yes, and Allow net book value higher than acquisition price and Allow negative net book value should be set to Yes and locked.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/set-up-value-models
+        title: Set up value models
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - The numbered line is Calculate positive depreciation, and the following bullet names the option and the Yes value.
+      - Learn says the default is No, and that Allow net book value higher than acquisition price and Allow negative net book value can be changed independently while the option is No.
+      - Learn says Yes means depreciation debits the fixed asset book, and that the lock is so positive depreciation applies only to fixed assets acquired with negative book value.
+
+  - id: OOB-FA-BOOK-LEDGER-108
+    title: Stop posting a fixed asset book to the general ledger
+    entity: fixed assets
+    app: Finance and Operations
+    preconditions:
+      - The fixed asset book is open.
+    triggers:
+      - '(?i)^\s*disable posting (a |the )?fixed asset book to (the )?general ledger\b'
+      - '(?i)^\s*stop posting (a |the )?fixed asset book to (the )?general ledger\b'
+    required_fields: []
+    steps:
+      - action: Set the Post to general ledger option to No.
+        expected: The Post to general ledger option should be set to No.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/set-up-value-models
+        title: Set up value models
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says book transactions post to the general ledger by default, and that you can set Post to general ledger to No.
+      - Learn says books that are not posted to the general ledger are typically used for tax reporting.
+      - Learn says this option gives more flexibility to delete historical transactions because they have not been committed to the general ledger.
+      - This action is a bullet under the create procedure, not a separate numbered task.
+
+  - id: OOB-FA-BOOK-LAYER-109
+    title: Update the posting layer for a fixed asset book
+    entity: fixed assets
+    app: Finance and Operations
+    preconditions:
+      - The fixed asset book is open.
+    triggers:
+      - '(?i)^\s*update (the )?posting layer (for|on) (a |the )?fixed asset book\b'
+      - '(?i)^\s*change (the )?posting layer (for|on) (a |the )?fixed asset book\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/set-up-value-models
+        title: Set up value models
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to update the Posting layer field if transactions for the book should be posted to a different layer.
+      - Learn says the default is Current layer when the book is posted to the general ledger and None when it is not.
+      - Learn does not print how the Posting layer field is edited.
+
+  - id: OOB-FA-BOOK-GROUP-110
+    title: Associate a fixed asset book with a fixed asset group
+    entity: fixed assets
+    app: Finance and Operations
+    preconditions:
+      - The fixed asset book is open.
+    triggers:
+      - '(?i)^\s*associate (a |the )?fixed asset book with (a |the )?fixed asset group\b'
+      - '(?i)^\s*assign (a |the )?value model to (a |the )?fixed asset group\b'
+    required_fields: []
+    steps:
+      - action: Select Fixed asset groups.
+        expected: Fixed asset groups should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/set-up-value-models
+        title: Set up value models
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to enter or select a value in the Fixed asset group field and to enter a number in the Service life field.
+      - Learn does not print a lookup label for Fixed asset group.
+      - Learn says depreciation periods are calculated after the service life is entered.
+      - Learn says to set the depreciation convention as required for tax purposes and does not name that control on this page.
+      - Learn says that for assets associated with leases, Service life is overridden by the lesser of the lease term and the useful life, and that if Transfer of ownership is Yes for the lease book, Service life is the useful life.
+      - Learn does not describe what Select Fixed asset groups opens.
+
+  - id: OOB-FA-BONUSALLOW-NEW-111
+    title: Create a special depreciation allowance
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Special depreciation allowance page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?special depreciation allowance\b'
+      - '(?i)^\s*set up bonus depreciation\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new special depreciation allowance should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/set-up-bonus-depreciation
+        title: Set up bonus depreciation
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names the Special depreciation allowance field, the Description field, and the Percentage field.
+      - Learn says that if you do not enter a percentage, set an amount, and it does not print the amount field label.
+      - Learn says this procedure uses the accountant role and demo data for the USMF legal entity.
+      - Learn does not print a Save button.
+
+  - id: OOB-FA-BONUSALLOW-ASSIGN-112
+    title: Assign a special depreciation allowance to a fixed asset group book
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Fixed asset groups page is open.
+    triggers:
+      - '(?i)^\s*assign (a |the )?special depreciation allowance to (a |the )?fixed asset group\b'
+      - '(?i)^\s*associate (a |the )?special depreciation allowance with (a |the )?fixed asset book\b'
+    required_fields: []
+    steps:
+      - action: In the list, select the fixed asset group associated with the special depreciation allowance.
+        expected: The fixed asset group should be selected in the list.
+        fixed: true
+      - action: Select Books.
+        expected: Books for the fixed asset group should be displayed.
+        fixed: true
+      - action: In the list, select the book that's associated with the special depreciation allowance.
+        expected: The book should be selected in the list.
+        fixed: true
+      - action: Select Special depreciation allowance.
+        expected: Special depreciation allowance should be displayed.
+        fixed: true
+      - action: Select New.
+        expected: A new special depreciation allowance row should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/tasks/set-up-bonus-depreciation
+        title: Set up bonus depreciation
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to enter or select a value in the Special depreciation allowance field and to enter a number in the Priority field.
+      - Learn says the default for Percentage or Amount comes from the special depreciation allowance setup.
+      - Learn does not print a lookup label for Special depreciation allowance.
+      - Learn does not describe what Select Books or Select Special depreciation allowance opens.
+      - Learn does not print a Save button.
+
+  - id: OOB-FA-CONSUMPTION-METHOD-113
+    title: Select the consumption method on a depreciation profile
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The depreciation profile is open on the Depreciation profiles page.
+    triggers:
+      - '(?i)^\s*select (the )?consumption method (on|for) (a |the )?depreciation profile\b'
+      - '(?i)^\s*set (a |the )?depreciation profile to (the )?consumption method\b'
+    required_fields: []
+    steps:
+      - action: Select Consumption in the Method field.
+        expected: Consumption should be selected in the Method field.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/consumption-depreciation
+        title: Consumption depreciation
+        retrieved: "2026-12-18"
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the depreciation profile must have an ID and a name, and it does not print those field labels or a New button on this page.
+      - Learn says you do not need to set up percentages and intervals on the Depreciation profiles page for this method.
+      - Creating the profile record is the depreciation profiles task.
+
+  - id: OOB-FA-CONSUMPTION-FACTOR-114
+    title: Set up a consumption factor
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Consumption factors page is open.
+    triggers:
+      - '(?i)^\s*set up (a |the )?consumption factor\b'
+      - '(?i)^\s*create (a |the )?consumption factor\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/consumption-depreciation
+        title: Consumption depreciation
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says each consumption factor must have an ID and a name, and must be specified as either a quantity or a percentage.
+      - Learn does not print a New button, the field labels, or the control used to choose quantity or percentage.
+
+  - id: OOB-FA-CONSUMPTION-UNIT-115
+    title: Set up a consumption unit
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The Consumption units page is open.
+    triggers:
+      - '(?i)^\s*set up (a |the )?consumption unit\b'
+      - '(?i)^\s*create (a |the )?consumption unit\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/consumption-depreciation
+        title: Consumption depreciation
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says each consumption unit must have an ID and a name.
+      - Learn says depreciation units calculate consumption depreciation on the Consumption depreciation page.
+      - Learn gives kilometer, kilogram, and hour as examples of units and does not print a New button or the field labels.
+
+  - id: OOB-FA-CONSUMPTION-ENTER-116
+    title: Enter consumption depreciation on a value model or depreciation book
+    entity: fixed asset
+    app: Finance and Operations
+    preconditions:
+      - The value model or the depreciation book is open.
+    triggers:
+      - '(?i)^\s*enter consumption depreciation (on|for) (a |the )?(value model|depreciation book|fixed asset)\b'
+      - '(?i)^\s*set consumption depreciation (on|for) (a |the )?(value model|depreciation book)\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/consumption-depreciation
+        title: Consumption depreciation
+        retrieved: "2026-12-18"
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to enter Consumption factor, Unit, Unit depreciation, and Estimated consumption in the Consumption depreciation field group on the Value models page or the Depreciation books page.
+      - Learn does not give a click that opens the Consumption depreciation field group.
+      - Learn says the Posted consumption field shows consumption already posted and cannot be updated manually.
+      - Learn also says this setup is done on the Depreciation tab of the Value models page or the General FastTab of the Depreciation profile page, and that depreciation profiles can be modified only on the Depreciation books page.
+      - Learn says you cannot add or modify depreciation profiles directly on the Fixed assets page.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/fixed-asset-depreciation-conventions
+    reason: The page is a reference table of depreciation conventions, and assigning a convention is already covered by OOB-FA-DEPRBOOK-GROUP-104.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/125-percent-reducing-balance-depreciation
+    reason: The page explains the 125 percent reducing balance calculation, and selecting the method is already covered by OOB-FA-DEPRPROFILE-NEW-105.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/150-percent-reducing-balance-depreciation
+    reason: The page explains the 150 percent reducing balance calculation, and selecting the method is already covered by OOB-FA-DEPRPROFILE-NEW-105.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/175-percent-reducing-balance-depreciation
+    reason: The page explains the 175 percent reducing balance calculation, and selecting the method is already covered by OOB-FA-DEPRPROFILE-NEW-105.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/200-percent-reducing-balance-depreciation
+    reason: The page explains the 200 percent reducing balance calculation, and selecting the method is already covered by OOB-FA-DEPRPROFILE-NEW-105.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/half-year-depreciation-methodology
+    reason: The page describes how the half-year convention calculates depreciation and does not give a click-by-click sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/fixed-assets/bonus-depreciation
+    reason: The page explains bonus depreciation calculation and names Delete transactions not posted to general ledger without a click sequence.
