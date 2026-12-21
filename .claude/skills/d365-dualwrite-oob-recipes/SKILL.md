@@ -3,10 +3,10 @@ name: d365-dualwrite-oob-recipes
 description: >-
   Out-of-box Dual-write UI action recipes (Finance and Operations Dual-write workspace and
   its Dataverse and Dynamics 365 Sales touchpoints) distilled from Microsoft Learn. Load
-  during /generate-test-cases-from-user-stories when a story names a Dual-write action, or
-  when a batch is writing recipes from manifest.yaml. Learn-only: recipes are not
-  tenant-verified until a browser capture confirms them. The recipe folder starts empty. Do
-  not start a batch from this file; follow DUAL-WRITE-OOB-INSTRUCTION.md at the repository root.
+  during /generate-test-cases-from-user-stories when --DualWrite is supplied. Learn-only:
+  recipes are not tenant-verified until a browser capture confirms them. recipes/ holds the
+  Dual-write recipe files. Do not start a batch from this file; follow
+  DUAL-WRITE-OOB-INSTRUCTION.md.
 ---
 
 # Dynamics 365 Dual-write out-of-box recipes
@@ -17,9 +17,17 @@ name, an expected business outcome (including "the data synced"), or any HeartSt
 
 ## Who loads this skill, and when
 
-A recipe batch follows `DUAL-WRITE-OOB-INSTRUCTION.md` and writes YAML under `recipes/`.
-`/generate-test-cases-from-user-stories` does not load this skill while `recipes/` has no
-recipe files, and it is not wired in until the operator asks for that.
+`/generate-test-cases-from-user-stories` loads this skill when the operator supplies
+`--DualWrite` or `--dualwrite`. The flag identifies the run. Do not infer Dual-write from
+story text or an extra column. Without that flag, CRM and FNO behavior stays as it is today.
+`recipes/` holds the Dual-write recipe files. A recipe batch follows
+`DUAL-WRITE-OOB-INSTRUCTION.md` and writes YAML under `recipes/`.
+
+A `--DualWrite` run uses all three libraries by case part:
+
+- Source-app create, update, or delete: CRM or FNO recipes for the story's stated source app, plus that app's sitemap.
+- Dual-write action (open map, run, pause, initial sync, read an error): this skill.
+- Target-app read: the other app's recipes.
 
 Source order when loaded:
 
@@ -46,7 +54,7 @@ This skill supplies only the Dual-write action. The source and target actions co
 
 Keep the story's sentence, set Description to `Execution Status: Blocked - Pending Clarification`,
 and open a non-blocking `oob_recipe_missing` question. Unstated fields on a recipe form:
-non-blocking `oob_fields_unconfirmed`.
+non-blocking `oob_fields_unconfirmed`. Write `Enter the required fields using Test Data.`
 
 ## Citation
 
@@ -72,5 +80,5 @@ Coverage is counted by Learn URL.
 | `manifest.yaml` | Every considered Learn page, `include` and `skip_reason`. |
 | `recipes/*.yaml` | One file per batch: `recipes/dw-<batch>-<slug>.yaml`. |
 | `SKILL.md` | This file. |
-| `DUAL-WRITE-OOB-INSTRUCTION.md` (repo root) | Self-contained procedure for any model. |
+| `DUAL-WRITE-OOB-INSTRUCTION.md` | Self-contained procedure for any model. |
 | `scripts/oob_recipes.py` | Shared validator. `--dir` this skill's `recipes/` folder. |

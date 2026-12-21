@@ -2,11 +2,12 @@
 """Dynamics 365 out-of-box UI recipes: loader, trigger matcher, expansion check.
 
 CRM recipes live in `.claude/skills/d365-crm-oob-recipes/recipes/*.yaml`.
-Finance and Operations recipes live in `d365-fno-oob-recipes`. They are
-navigation only. They never carry a business rule. The validator uses this
-module to fail a case whose Step Action still holds the collapsed sentence a
-recipe replaces, and the traceability layer uses it to index `OOB-*` ids
-from either library.
+Finance and Operations recipes live in `d365-fno-oob-recipes`. Dual-write
+recipes live in `d365-dualwrite-oob-recipes`. They are navigation only. They
+never carry a business rule. The validator uses this module to fail a case
+whose Step Action still holds the collapsed sentence a recipe replaces, and
+the traceability layer uses it to index `OOB-*` ids from every library.
+Dual-write is identified by the `--DualWrite` flag, not by story text.
 
 Usage:
     python scripts/oob_recipes.py validate [--dir PATH]
@@ -28,8 +29,10 @@ except ImportError:  # pragma: no cover
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SKILL_NAME = "d365-crm-oob-recipes"
 FNO_SKILL_NAME = "d365-fno-oob-recipes"
-LIBRARIES = {"CRM": SKILL_NAME, "FNO": FNO_SKILL_NAME}
+DUALWRITE_SKILL_NAME = "d365-dualwrite-oob-recipes"
+LIBRARIES = {"CRM": SKILL_NAME, "FNO": FNO_SKILL_NAME, "DualWrite": DUALWRITE_SKILL_NAME}
 # Tokens already registered in config.yaml playwright_execution.applications.
+# Dual-write is not listed here. Identification is the --DualWrite flag, not story text.
 APPLICATION_TOKENS = {
     "CRM": ("CRM", "Sales", "Sales Hub", "Customer Service Hub"),
     "FNO": ("Finance and Operations",),
@@ -104,7 +107,7 @@ def recipe_dir(
 
 
 def library_recipe_dir(library: str) -> Path:
-    """First existing recipes folder for CRM or FNO."""
+    """First existing recipes folder for CRM, FNO, or DualWrite."""
     skill_name = LIBRARIES.get(library) or SKILL_NAME
     return recipe_dir(skill_name=skill_name)
 
@@ -115,10 +118,10 @@ def load_library(library: str) -> list[dict[str, Any]]:
 
 
 def load_all_recipes() -> list[dict[str, Any]]:
-    """CRM recipes, then FNO recipes. Ids are unique across both libraries."""
+    """CRM recipes, then FNO recipes, then Dual-write recipes. Ids are unique across the libraries."""
     seen: set[str] = set()
     recipes: list[dict[str, Any]] = []
-    for library in ("CRM", "FNO"):
+    for library in ("CRM", "FNO", "DualWrite"):
         for item in load_library(library):
             rid = str(item.get("id") or "")
             if rid and rid in seen:

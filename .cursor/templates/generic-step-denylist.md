@@ -16,7 +16,7 @@ Also fail when:
 
 - A Constraint **negative** lists a slash-separated code set instead of the one code owned by that BR.
 - Expected results name no observable UI text, HTTP status, field, or error code, **and** the TC is not Blocked.
-- A Step Action on the MSD workbook path collapses a standard Dynamics 365 action that an OOB recipe defines (for example "Create a call on the opportunity timeline", "Select Close as won"). The recipe's `triggers` in `.cursor/skills/d365-crm-oob-recipes/recipes/*.yaml` and `.cursor/skills/d365-fno-oob-recipes/recipes/*.yaml` are the pattern list, so this file does not keep a copy. `scripts/validate-msd-test-case-xlsx.py` enforces it through `generation.steps.oob_recipes`.
+- A Step Action on the MSD workbook path collapses a standard Dynamics 365 action that an OOB recipe defines (for example "Create a call on the opportunity timeline", "Select Close as won"). The recipe's `triggers` in `.cursor/skills/d365-crm-oob-recipes/recipes/*.yaml`, `.cursor/skills/d365-fno-oob-recipes/recipes/*.yaml`, and `.cursor/skills/d365-dualwrite-oob-recipes/recipes/*.yaml` are the pattern list, so this file does not keep a copy. `scripts/validate-msd-test-case-xlsx.py` enforces it through `generation.steps.oob_recipes`.
 
 There is no step-count floor on the MSD path. `CLAUDE.md` forbids failing a case for one. The earlier "fewer than 2 concrete steps" rule applied to the retired BR/API generators only and is removed.
 

@@ -326,9 +326,19 @@ def _scoped_design_supplements(
             continue
         pairs = []
         if not skip_sdd:
-            pairs.append(("SDD", row.get("sdd")))
+            sdd_paths = row.get("sdds") if isinstance(row.get("sdds"), list) else None
+            if sdd_paths:
+                for raw in sdd_paths:
+                    pairs.append(("SDD", raw))
+            else:
+                pairs.append(("SDD", row.get("sdd")))
         if not skip_fdd:
-            pairs.append(("FDD", row.get("fdd")))
+            fdd_paths = row.get("fdds") if isinstance(row.get("fdds"), list) else None
+            if fdd_paths:
+                for raw in fdd_paths:
+                    pairs.append(("FDD", raw))
+            else:
+                pairs.append(("FDD", row.get("fdd")))
         for role, raw_path in pairs:
             if not raw_path:
                 continue
@@ -1461,6 +1471,7 @@ def _auto_design_index(args: argparse.Namespace, stories_payload: dict[str, Any]
         root,
         skip_sdd=bool(args.sdd),
         skip_fdd=bool(args.fdd),
+        dual_write=bool(getattr(args, "dual_write", False)),
     )
     out = Path(args.corpus).with_name(Path(args.corpus).name.replace("requirement-corpus", "design-document-index"))
     if out == Path(args.corpus):
@@ -1539,6 +1550,11 @@ def main(argv: list[str] | None = None) -> int:
     prep.add_argument("--excel")
     prep.add_argument("--sdd")
     prep.add_argument("--fdd")
+    prep.add_argument(
+        "--dual-write",
+        action="store_true",
+        help="Resolve both CRM and FNO design files when --design-index is omitted.",
+    )
     prep.add_argument("--ado")
     prep.add_argument("--attachment", action="append", default=[])
     prep.add_argument("--consultant-excel")

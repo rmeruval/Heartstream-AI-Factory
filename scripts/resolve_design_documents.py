@@ -4,9 +4,11 @@
 Reads inputs/design/<application>/SDD and FDD. The feature code in
 nearest_feature_title wins. A title with no code matches the filename words.
 Two files for one code exit 2. A missing file is recorded and does not borrow
-another feature's document.
+another feature's document. `--dual-write` attaches both CRM and FNO design
+files when they exist. Dual-write is a run mode, not a third design folder.
 
     python scripts/resolve_design_documents.py --stories <stories.json> --out <index.json>
+    python scripts/resolve_design_documents.py --stories <stories.json> --out <index.json> --dual-write
 """
 from __future__ import annotations
 
@@ -139,6 +141,165 @@ def _stories(payload: dict[str, Any]) -> list[dict[str, Any]]:
     return [row for row in rows if isinstance(row, dict)]
 
 
+def _sdds_for(catalog: list[dict[str, Any]], application: str) -> list[dict[str, Any]]:
+    return [item for item in catalog if item["role"] == "SDD" and item["application"] == application]
+
+
+def _fdds_for(catalog: list[dict[str, Any]], application: str) -> list[dict[str, Any]]:
+    return [item for item in catalog if item["role"] == "FDD" and item["application"] == application]
+
+
+def _attach_application_sdd(
+    *,
+    application: str,
+    catalog: list[dict[str, Any]],
+    skip_sdd: bool,
+    story: dict[str, Any],
+    locator: str,
+    source_path: str,
+    add_scan,
+    findings: list[dict[str, Any]],
+) -> tuple[str | None, bool]:
+    """Return (sdd path or None, blocking). Two SDD files in one application exit blocking."""
+    if skip_sdd or not application:
+        return None, False
+    sdds = _sdds_for(catalog, application)
+    if len(sdds) == 1:
+        add_scan(sdds[0]["path"])
+        return sdds[0]["path"], False
+    if len(sdds) > 1:
+        names = "; ".join(item["path"] for item in sdds)
+        for item in sdds:
+            add_scan(item["path"])
+        findings.append(
+            _finding(
+                kind="design_document_ambiguous",
+                blocking=True,
+                story=story,
+                locator=locator,
+                source_path=source_path,
+                description=f"Application {application} has more than one solution design document.",
+                question=(
+                    f"Application {application} has more than one solution design document: {names}. "
+                    "Which file should this run use?"
+                ),
+            )
+        )
+        return None, True
+    findings.append(
+        _finding(
+            kind="design_document_missing_sdd",
+            blocking=False,
+            story=story,
+            locator=locator,
+            source_path=source_path,
+            description=f"Application {application} has no solution design document.",
+            question=(
+                f"Application {application} has no solution design document in inputs/design. "
+                "This story will use the user story text."
+            ),
+        )
+    )
+    return None, False
+
+
+def _resolve_dual_write_story(
+    story: dict[str, Any],
+    *,
+    locator: str,
+    title: str,
+    source_path: str,
+    catalog: list[dict[str, Any]],
+    skip_sdd: bool,
+    skip_fdd: bool,
+    add_scan,
+    findings: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Attach both CRM and FNO design files. Citing both applications is expected."""
+    row: dict[str, Any] = {
+        "source_locator": locator,
+        "nearest_feature_title": title,
+        "application": "DualWrite",
+        "sdd": None,
+        "fdd": None,
+        "sdds": [],
+        "fdds": [],
+        "status": "unmatched",
+    }
+    blocking = False
+    attached_sdds: list[str] = []
+    attached_fdds: list[str] = []
+    for application in ("CRM", "FNO"):
+        sdd_path, sdd_blocking = _attach_application_sdd(
+            application=application,
+            catalog=catalog,
+            skip_sdd=skip_sdd,
+            story=story,
+            locator=locator,
+            source_path=source_path,
+            add_scan=add_scan,
+            findings=findings,
+        )
+        if sdd_blocking:
+            blocking = True
+        elif sdd_path:
+            attached_sdds.append(sdd_path)
+        if skip_fdd or not title:
+            continue
+        matched = match_fdds(title, _fdds_for(catalog, application))
+        if len(matched) == 1:
+            attached_fdds.append(matched[0]["path"])
+            add_scan(matched[0]["path"])
+        elif len(matched) > 1:
+            blocking = True
+            names = "; ".join(item["path"] for item in matched)
+            for item in matched:
+                add_scan(item["path"])
+            findings.append(
+                _finding(
+                    kind="design_document_ambiguous",
+                    blocking=True,
+                    story=story,
+                    locator=locator,
+                    source_path=source_path,
+                    description="Two functional design documents match this feature.",
+                    question=(
+                        f'Feature "{title}" matches more than one functional design document: {names}. '
+                        "Which file should this run use?"
+                    ),
+                )
+            )
+        else:
+            findings.append(
+                _finding(
+                    kind="design_document_unmatched",
+                    blocking=False,
+                    story=story,
+                    locator=locator,
+                    source_path=source_path,
+                    description="No functional design document matches this feature.",
+                    question=(
+                        f'No functional design document in inputs/design/{application}/FDD matches feature "{title}". '
+                        "This story will use the solution design documents and the user story text."
+                    ),
+                )
+            )
+    if blocking:
+        row["sdd"] = None
+        row["fdd"] = None
+        row["sdds"] = []
+        row["fdds"] = []
+        row["status"] = "ambiguous"
+        return row
+    row["sdds"] = attached_sdds
+    row["fdds"] = attached_fdds
+    row["sdd"] = attached_sdds[0] if len(attached_sdds) == 1 else None
+    row["fdd"] = attached_fdds[0] if len(attached_fdds) == 1 else None
+    if attached_sdds or attached_fdds:
+        row["status"] = "matched"
+    return row
+
+
 def resolve_stories(
     stories: list[dict[str, Any]],
     root: Path,
@@ -146,6 +307,7 @@ def resolve_stories(
     applications: dict[str, list[str]] | None = None,
     skip_sdd: bool = False,
     skip_fdd: bool = False,
+    dual_write: bool = False,
 ) -> dict[str, Any]:
     catalog = scan_design_root(root)
     fdds = [item for item in catalog if item["role"] == "FDD"]
@@ -157,6 +319,35 @@ def resolve_stories(
     def _add_scan(path: str | None) -> None:
         if path and path not in scan:
             scan.append(path)
+
+    if dual_write:
+        for index, story in enumerate(stories, start=1):
+            locator = str(story.get("source_locator") or f"row-{index}")
+            title = str(story.get("nearest_feature_title") or "").strip()
+            source_path = str(story.get("source_path") or "")
+            resolved.append(
+                _resolve_dual_write_story(
+                    story,
+                    locator=locator,
+                    title=title,
+                    source_path=source_path,
+                    catalog=catalog,
+                    skip_sdd=skip_sdd,
+                    skip_fdd=skip_fdd,
+                    add_scan=_add_scan,
+                    findings=findings,
+                )
+            )
+        return {
+            "schema_version": "1.0",
+            "root": str(root),
+            "skip_sdd": skip_sdd,
+            "skip_fdd": skip_fdd,
+            "dual_write": True,
+            "scan_paths": scan,
+            "stories": resolved,
+            "findings": findings,
+        }
 
     for index, story in enumerate(stories, start=1):
         locator = str(story.get("source_locator") or f"row-{index}")
@@ -294,6 +485,7 @@ def resolve_stories(
         "root": str(root),
         "skip_sdd": skip_sdd,
         "skip_fdd": skip_fdd,
+        "dual_write": False,
         "scan_paths": scan,
         "stories": resolved,
         "findings": findings,
@@ -333,6 +525,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--config")
     parser.add_argument("--skip-sdd", action="store_true")
     parser.add_argument("--skip-fdd", action="store_true")
+    parser.add_argument(
+        "--dual-write",
+        action="store_true",
+        help="Attach both CRM and FNO design files. Do not stop because a story cites both applications.",
+    )
     args = parser.parse_args(argv)
 
     stories_path = Path(args.stories)
@@ -346,6 +543,7 @@ def main(argv: list[str] | None = None) -> int:
         applications=applications,
         skip_sdd=args.skip_sdd,
         skip_fdd=args.skip_fdd,
+        dual_write=args.dual_write,
     )
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)

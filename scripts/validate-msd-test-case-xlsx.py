@@ -82,6 +82,11 @@ def main() -> int:
         "--cases-json",
         help="Optional case JSON. Used for source_locator overlap; text checks still use the workbook.",
     )
+    parser.add_argument(
+        "--dual-write",
+        action="store_true",
+        help="Enforce OOB expansion against the CRM, FNO, and Dual-write recipe libraries.",
+    )
     add_register_arguments(parser)
     args = parser.parse_args()
 
@@ -116,7 +121,9 @@ def main() -> int:
             cov_findings, cov_critical = check_acceptance_coverage(cases, rulebook)
             findings.extend(cov_findings)
             critical += cov_critical
-            contract_findings, contract_critical = check_authoring_contract(cases, rulebook, meta)
+            contract_findings, contract_critical = check_authoring_contract(
+                cases, rulebook, meta, dual_write=args.dual_write
+            )
             findings.extend(contract_findings)
             critical += contract_critical
         except Exception as exc:  # noqa: BLE001

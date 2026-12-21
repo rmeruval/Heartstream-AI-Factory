@@ -2,13 +2,14 @@
 """Pull and push the test-suite clone.
 
 Sprints and Business_Sub_Process are written in the local clone, not in the
-factory. pull fast-forwards the crm or fno branch. push commits those
+factory. pull fast-forwards the crm, fno, or dualwrite branch. push commits those
 folders and pushes that branch. main is never pushed. The command asks the
 operator before it runs push. This script does not read ADO_Token and it does
 not change the factory git config.
 
   python scripts/publish_sprint_content.py pull --application CRM
   python scripts/publish_sprint_content.py push --command generate-test-cases-from-user-stories --application FNO
+  python scripts/publish_sprint_content.py pull --application DualWrite
 
 The commit author is read from this machine's Git user name and email. Cursor
 uses those values for the linked GitHub account. They are not stored in the
@@ -37,7 +38,7 @@ AUTHOR_QUESTION = (
     "Set the Git author name and email for the GitHub account in Cursor. "
     "The factory config does not store them."
 )
-APP_KEYS = ("CRM", "FNO")
+APP_KEYS = ("CRM", "FNO", "DualWrite")
 
 
 class PublishError(Exception):
@@ -73,12 +74,12 @@ def load_settings(factory: Path, config_path: Path | None) -> dict:
     if not remote or not clone_raw:
         raise PublishError("content_repo needs remote and local_clone")
     if not isinstance(branches_raw, dict):
-        raise PublishError("content_repo.branches must map CRM and FNO")
+        raise PublishError("content_repo.branches must map CRM, FNO, and DualWrite")
     branches: dict[str, str] = {}
     for key in APP_KEYS:
         name = str(branches_raw.get(key) or "").strip()
         if not name or name == "main":
-            raise PublishError(f"content_repo.branches.{key} must name crm or fno, not main")
+            raise PublishError(f"content_repo.branches.{key} must name crm, fno, or dualwrite, not main")
         branches[key] = name
     if not isinstance(paths, list) or not paths:
         raise PublishError("content_repo.paths must name the folders to publish")
@@ -104,13 +105,21 @@ def load_settings(factory: Path, config_path: Path | None) -> dict:
     }
 
 
+def _application_key(application: str) -> str:
+    raw = application.strip()
+    upper = raw.upper()
+    if upper == "DUALWRITE":
+        return "DualWrite"
+    return upper
+
+
 def branch_for(settings: dict, application: str) -> str:
-    key = application.strip().upper()
+    key = _application_key(application)
     if key == "MAIN" or not key:
         raise PublishError("main is not a test-suite push branch")
     branch = settings["branches"].get(key)
     if not branch or branch == "main":
-        raise PublishError("application must be CRM or FNO")
+        raise PublishError("application must be CRM, FNO, or DualWrite")
     return branch
 
 
@@ -297,7 +306,7 @@ def _payload(settings: dict, command: str, branch: str) -> dict:
 
 
 def pull(factory: Path, application: str, config_path: Path | None, out: Path | None) -> int:
-    """Fast-forward the crm or fno branch. Do not commit and do not push main."""
+    """Fast-forward the crm, fno, or dualwrite branch. Do not commit and do not push main."""
     settings = load_settings(factory, config_path)
     try:
         resolve_author()
@@ -329,7 +338,7 @@ def pull(factory: Path, application: str, config_path: Path | None, out: Path | 
 
 
 def push(factory: Path, command: str, application: str, config_path: Path | None, out: Path | None) -> int:
-    """Commit the clone's sprint and process folders, then push crm or fno. Do not pull. Do not push main."""
+    """Commit the clone's sprint and process folders, then push crm, fno, or dualwrite. Do not pull. Do not push main."""
     settings = load_settings(factory, config_path)
     try:
         author_name, author_email = resolve_author()
@@ -382,7 +391,7 @@ def _add_common(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--factory-root", type=Path, default=ROOT)
     parser.add_argument("--config", type=Path)
     parser.add_argument("--out", type=Path)
-    parser.add_argument("--application", required=True, help="CRM or FNO")
+    parser.add_argument("--application", required=True, help="CRM, FNO, or DualWrite")
 
 
 def main(argv: list[str] | None = None) -> int:

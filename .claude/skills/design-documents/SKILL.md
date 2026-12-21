@@ -17,7 +17,7 @@ inputs/design/<application>/SDD/   one solution design
 inputs/design/<application>/FDD/   one functional design per feature
 ```
 
-`CRM` holds the current files. `FNO` stays empty until those documents are confirmed. An application folder name is `CRM` or `FNO`.
+`CRM` holds the current files. `FNO` holds the confirmed SDD `HeartStream_D365_F&O_SDD.docx`. `FNO` FDD stays empty until those documents are confirmed. An application folder name is `CRM` or `FNO`. Dual-write is a run mode, not a third design folder. An FNO story uses the FNO SDD for every story in that application, same as CRM.
 
 - The SDD filename is the solution design for every story in that application.
 - The FDD filename carries the feature code and the feature name. Examples: `67-Lead_Scoring_Qualification_FDD_V 01.docx`, `OOB_BPM_5-Contact_Account_Management_FDD_v1.1.docx`, `OOB_BPM_14-Opportunity_to_Close_Orchestration_FDD_v1.1.docx`.
@@ -30,6 +30,8 @@ After `extract-stories`, before `scripts/cursor_tc_requirement_layer.py prepare`
 ```
 python scripts/resolve_design_documents.py --stories artifacts/intake/test_cases/<input-stem>/<date>-msd-source-stories.json --out artifacts/intake/test_cases/<input-stem>/<date>-design-document-index.json
 ```
+
+On a `--DualWrite` run, pass `--dual-write`. That run attaches the CRM SDD and the FNO SDD when each folder has exactly one file, and it matches FDDs in each application folder. A missing FNO FDD stays a non-blocking gap. Do not stop because a story cites both CRM and FNO. Operator `--sdd` / `--fdd` overrides still win for that role.
 
 `scripts/cursor_tc_requirement_layer.py prepare` runs this same resolver itself when `--design-index` is omitted, so a run can no longer drop the CRM solution design by skipping this step. The resolver step stays the way to see and intake-scan `scan_paths` first. The SDD is the application knowledge base: for each story the requirement layer reads only the SDD passages that share the story's vocabulary (a short SDD is read whole), uses them as context that settles a story gap, and does not turn the SDD's own sentences into operator questions. The FDD stays scoped to its feature. Pass `--skip-sdd` when the operator supplied `sdd_path`. Pass `--skip-fdd` when the operator supplied `fdd_path`. Then intake-safety each path in `scan_paths`. Pass `--design-index` to `prepare`. Pass `--sdd` or `--fdd` only for the operator override. An override replaces the folder file for that role.
 

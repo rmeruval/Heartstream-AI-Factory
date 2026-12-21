@@ -88,6 +88,7 @@ class PublishSprintContentTest(unittest.TestCase):
                     "  branches:",
                     "    CRM: crm",
                     "    FNO: fno",
+                    "    DualWrite: dualwrite",
                     "  paths:",
                     "    - Sprints",
                     "    - Business_Sub_Process",
@@ -356,6 +357,20 @@ class PublishSprintContentTest(unittest.TestCase):
             stored = config.read_text(encoding="utf-8")
             self.assertIn("Stored Person", stored)
             self.assertIn("stored@example.com", stored)
+
+    def test_dualwrite_maps_to_dualwrite_branch(self) -> None:
+        with tempfile.TemporaryDirectory() as raw:
+            tmp = Path(raw)
+            root = tmp / "factory"
+            clone = tmp / "content"
+            root.mkdir()
+            bare = self._bare(tmp)
+            config = self._config(root, clone, bare)
+            settings = publisher.load_settings(root, config)
+            self.assertEqual(publisher.branch_for(settings, "DualWrite"), "dualwrite")
+            self.assertEqual(publisher.branch_for(settings, "dualwrite"), "dualwrite")
+            self.assertEqual(publisher.branch_for(settings, "CRM"), "crm")
+            self.assertEqual(publisher.branch_for(settings, "FNO"), "fno")
 
 
 if __name__ == "__main__":

@@ -23,6 +23,7 @@ from resolve_design_documents import main, resolve_stories  # noqa: E402
 
 APPS = {"CRM": ["CRM", "Sales", "Sales Hub"], "FNO": ["Finance and Operations"]}
 SDD_NAME = "HeartStream_D365_CRM_SDD.docx"
+FNO_SDD_NAME = "HeartStream_D365_F&O_SDD.docx"
 LEAD = "67-Lead_Scoring_Qualification_FDD_V 01.docx"
 CONTACT = "OOB_BPM_5-Contact_Account_Management_FDD_v1.1.docx"
 OPPORTUNITY = "OOB_BPM_14-Opportunity_to_Close_Orchestration_FDD_v1.1.docx"
@@ -173,6 +174,67 @@ def test_repo_design_folder_matches_the_three_crm_features() -> None:
     assert _by_locator(index, "lead")["sdd"].endswith(SDD_NAME)
 
 
+def test_fno_story_attaches_the_fno_sdd() -> None:
+    index = resolve_stories(
+        [_story("fno", "Warehouse Transfer", area_path="HeartStream\\Finance and Operations")],
+        ROOT / "inputs" / "design",
+        applications=APPS,
+    )
+    row = _by_locator(index, "fno")
+    assert row["application"] == "FNO"
+    assert row["sdd"] and row["sdd"].endswith(FNO_SDD_NAME)
+    assert row["fdd"] is None
+    assert any(item["kind"] == "design_document_unmatched" and item["blocking"] is False for item in index["findings"])
+
+
+def test_dual_write_attaches_both_sdds_and_does_not_ask_which_application() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        _crm_tree(root)
+        _touch(root / "FNO" / "SDD", FNO_SDD_NAME)
+        stories_path = root / "stories.json"
+        out = root / "index.json"
+        stories_path.write_text(
+            json.dumps(
+                {
+                    "stories": [
+                        _story(
+                            "both",
+                            "Warehouse Transfer",
+                            area_path="HeartStream\\Sales\\Finance and Operations",
+                        )
+                    ]
+                }
+            ),
+            encoding="utf-8",
+        )
+        code = main(
+            [
+                "--stories",
+                str(stories_path),
+                "--out",
+                str(out),
+                "--root",
+                str(root),
+                "--dual-write",
+            ]
+        )
+        index = json.loads(out.read_text(encoding="utf-8"))
+    assert code == 0
+    row = _by_locator(index, "both")
+    assert row["application"] == "DualWrite"
+    assert row["status"] == "matched"
+    sdds = row.get("sdds") or []
+    assert any(path.endswith(SDD_NAME) for path in sdds)
+    assert any(path.endswith(FNO_SDD_NAME) for path in sdds)
+    questions = [item["question"] for item in index["findings"] if item["blocking"]]
+    assert not any("Which application's solution design" in question for question in questions)
+    assert any(
+        item["kind"] == "design_document_unmatched" and item["blocking"] is False
+        for item in index["findings"]
+    )
+
+
 def test_scoped_fdd_does_not_attach_to_another_feature() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
@@ -246,6 +308,8 @@ def main_tests() -> None:
     test_cited_application_without_fdd_keeps_the_sdd()
     test_duplicate_fdd_is_blocking_and_not_chosen()
     test_repo_design_folder_matches_the_three_crm_features()
+    test_fno_story_attaches_the_fno_sdd()
+    test_dual_write_attaches_both_sdds_and_does_not_ask_which_application()
     test_scoped_fdd_does_not_attach_to_another_feature()
     print("test_resolve_design_documents: ok")
 

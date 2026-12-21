@@ -1683,9 +1683,17 @@ def _case_recipe_library(case: dict[str, Any] | None) -> str | None:
     return "CRM"
 
 
-def _recipes_for_case(case: dict[str, Any] | None, rulebook: dict[str, Any]) -> tuple[list[dict[str, Any]], str]:
+def _recipes_for_case(
+    case: dict[str, Any] | None,
+    rulebook: dict[str, Any],
+    *,
+    dual_write: bool = False,
+) -> tuple[list[dict[str, Any]], str]:
     import oob_recipes
 
+    if dual_write:
+        recipes = oob_recipes.load_all_recipes()
+        return recipes, "CRM+FNO+DualWrite"
     library = _case_recipe_library(case)
     if library:
         folder = oob_recipes.library_recipe_dir(library)
@@ -1700,23 +1708,28 @@ def check_oob_expansion(
     steps: list[dict[str, Any]],
     rulebook: dict[str, Any],
     case: dict[str, Any] | None = None,
+    *,
+    dual_write: bool = False,
 ) -> list[str]:
     """Fail a Step Action that still holds the collapsed sentence an OOB recipe replaces.
 
     The library is the one for that case's cited application. CRM is used when no
     case is supplied, or when the case cites no application, so the existing CRM
-    fixtures still run. Both applications do not pick a library. The check is off
-    when `oob_recipes` is absent or `enforce` is false. It never counts steps.
+    fixtures still run. Both applications do not pick a library. On a Dual-write
+    run, expansion is enforced against the union of the CRM, FNO, and Dual-write
+    libraries. The check is off when `oob_recipes` is absent or `enforce` is
+    false. It never counts steps.
     """
     cfg = (((rulebook.get("generation") or {}).get("steps") or {}).get("oob_recipes") or {})
     if not cfg or cfg.get("enforce") is False:
         return []
     import oob_recipes
 
-    library = _case_recipe_library(case)
-    if case is not None and library is None:
-        return []
-    recipes, where = _recipes_for_case(case, rulebook)
+    if not dual_write:
+        library = _case_recipe_library(case)
+        if case is not None and library is None:
+            return []
+    recipes, where = _recipes_for_case(case, rulebook, dual_write=dual_write)
     if not recipes:
         # Fail closed. An empty or missing library would switch the check off without a word.
         return [f"case {case_id}: OOB recipe library not found at {where}; enforcement cannot run"]
@@ -1736,6 +1749,8 @@ def check_authoring_contract(
     cases: list[dict[str, Any]],
     rulebook: dict[str, Any],
     meta: dict[str, Any] | None = None,
+    *,
+    dual_write: bool = False,
 ) -> tuple[list[str], int]:
     """Verify title, trace token, stated criteria, Test Data template, session repetition, and gap slots."""
     from msd_story_classification import coverage_slot_findings
@@ -1852,12 +1867,12 @@ def check_authoring_contract(
                         f"case {cid}: Step copies tester value {concrete!r} from Test Data field {label!r}"
                     )
                     critical += 1
-        for finding in check_oob_expansion(cid, steps, rulebook, case):
+        for finding in check_oob_expansion(cid, steps, rulebook, case, dual_write=dual_write):
             findings.append(finding)
             critical += 1
         import oob_recipes
 
-        recipe_rows, _where = _recipes_for_case(case, rulebook)
+        recipe_rows, _where = _recipes_for_case(case, rulebook, dual_write=dual_write)
         if not recipe_rows:
             recipe_rows = oob_recipes.load_all_recipes()
         step_actions = [_step_text(step, "step_action", "detailed_test_step") for step in steps]

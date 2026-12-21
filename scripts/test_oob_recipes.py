@@ -142,6 +142,7 @@ def test_both_tool_trees_load_the_skill() -> None:
             "rules/22-behavior-provenance-and-anti-invention.md",
             "skills/d365-crm-oob-recipes/SKILL.md",
             "skills/d365-fno-oob-recipes/SKILL.md",
+            "skills/d365-dualwrite-oob-recipes/SKILL.md",
         ],
         ".cursor": [
             "commands/generate-test-cases-from-user-stories.md",
@@ -154,6 +155,7 @@ def test_both_tool_trees_load_the_skill() -> None:
             "rules/22-behavior-provenance-and-anti-invention.mdc",
             "skills/d365-crm-oob-recipes/SKILL.md",
             "skills/d365-fno-oob-recipes/SKILL.md",
+            "skills/d365-dualwrite-oob-recipes/SKILL.md",
         ],
     }
     for base, files in tree.items():
@@ -165,12 +167,17 @@ def test_both_tool_trees_load_the_skill() -> None:
             if name.endswith("d365-fno-oob-recipes/SKILL.md"):
                 assert "d365-fno-oob-recipes" in text, f"{base}/{name} does not name the FNO OOB skill"
                 continue
+            if name.endswith("d365-dualwrite-oob-recipes/SKILL.md"):
+                assert "d365-dualwrite-oob-recipes" in text, f"{base}/{name} does not name the Dual-write OOB skill"
+                continue
             assert "d365-crm-oob-recipes" in text, f"{base}/{name} does not name the OOB skill"
             assert "d365-fno-oob-recipes" in text, f"{base}/{name} does not name the FNO OOB skill"
+            assert "d365-dualwrite-oob-recipes" in text, f"{base}/{name} does not name the Dual-write OOB skill"
     for name in (".claude/templates/generic-step-denylist.md", ".cursor/templates/generic-step-denylist.md"):
         text = (ROOT / name).read_text(encoding="utf-8")
         assert "fewer than **2**" not in text, f"{name} still has a step-count floor"
         assert "d365-fno-oob-recipes" in text, f"{name} does not name the FNO recipe folder"
+        assert "d365-dualwrite-oob-recipes" in text, f"{name} does not name the Dual-write recipe folder"
     assert "OOB" in (ROOT / ".cursor/subagents/msd-test-case-extractor.md").read_text(encoding="utf-8")
 
 
@@ -269,10 +276,39 @@ def test_recipe_input_row_with_several_fields_passes() -> None:
     assert any("enters more than one field" in item for item in bare_findings), bare_findings
 
 
+def test_dualwrite_trigger_matches_only_the_dualwrite_library() -> None:
+    sentence = "Run the dual-write health check."
+    dualwrite = oob_recipes.load_library("DualWrite")
+    crm = oob_recipes.load_library("CRM")
+    fno = oob_recipes.load_library("FNO")
+    found = oob_recipes.match_composite(sentence, dualwrite)
+    assert found and str(found["id"]).startswith("OOB-DW-"), found
+    assert oob_recipes.match_composite(sentence, crm) is None
+    assert oob_recipes.match_composite(sentence, fno) is None
+    both_case = {
+        "application_isv": "Sales Hub / Finance and Operations",
+        "steps": _case([sentence]),
+    }
+    assert check_oob_expansion("TC-BOTH", both_case["steps"], RULEBOOK, both_case) == []
+    findings = check_oob_expansion("TC-DW", both_case["steps"], RULEBOOK, both_case, dual_write=True)
+    assert findings and found["id"] in findings[0], findings
+
+
+def test_unflagged_both_app_cases_still_skip_library_pick() -> None:
+    case = {
+        "application_isv": "Sales Hub / Finance and Operations",
+        "description": "Create a call on the opportunity timeline.",
+    }
+    assert oob_recipes.library_for_case(case) is None
+    assert oob_recipes.cited_libraries("Dual-write") == []
+    assert "DualWrite" not in oob_recipes.APPLICATION_TOKENS
+
+
 def test_fno_traceability_id_resolves() -> None:
     ids = oob_recipes.recipe_ids(oob_recipes.load_all_recipes())
     assert "OOB-TIMELINE-CALL-001" in ids
     assert any(item.startswith("OOB-GL-") for item in ids)
+    assert any(item.startswith("OOB-DW-") for item in ids)
     corpus = {"stories": [{"us_ref": "1", "acceptance_items": []}]}
     analysis = {"cited_requirements": [{"id": "1"}]}
     recipe_id = next(item for item in ids if item.startswith("OOB-GL-"))
