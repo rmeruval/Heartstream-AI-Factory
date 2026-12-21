@@ -1,0 +1,584 @@
+area: scm-master-planning-configure-scheduling
+recipes:
+  - id: OOB-SCM-PLAN-PLANGROUP-NEW-001
+    title: Create a plan group
+    entity: plan group
+    app: Supply Chain Management
+    preconditions:
+      - The Plan groups page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?plan group\b'
+      - '(?i)^\s*set up (a |the )?plan group for item substitution\b'
+    required_fields: []
+    steps:
+      - action: Enter Plan group and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save on the Action Pane.
+        expected: The Plan groups page should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/item-substitution
+        title: Item substitution for formulas and bills of materials
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Product information management > Setup > Bills of materials and formulas > Plan groups, and this recipe starts with that page open.
+
+  - id: OOB-SCM-PLAN-SUBST-FORMULA-001
+    title: Set up item substitution on a formula
+    entity: formula
+    app: Supply Chain Management
+    preconditions:
+      - The Formulas page is open.
+    triggers:
+      - '(?i)^\s*set up item substitution (for|on) (a |the )?formula\b'
+      - '(?i)^\s*assign (a |the )?plan group on (a |the )?formula line\b'
+    required_fields: []
+    steps:
+      - action: Open the formula that you want to set up substitution for.
+        expected: The formula should be open.
+        fixed: true
+      - action: Enter Plan group, Priority, and Quantity using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/item-substitution
+        title: Item substitution for formulas and bills of materials
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Product information management > Bills of materials and formulas > Formulas, and this recipe starts with that page open.
+      - Learn says the preferred material has the lowest Priority number and substitute Quantity is 0.
+      - Learn describes the same Plan group, Priority, and Quantity fields on BOM lines.
+
+  - id: OOB-SCM-PLAN-SCRAP-ROUTE-001
+    title: Set scrap on a route operation
+    entity: route
+    app: Supply Chain Management
+    preconditions:
+      - The All routes page is open.
+    triggers:
+      - '(?i)^\s*set scrap on (a |the )?route operation\b'
+      - '(?i)^\s*enter scrap percentage on (a |the )?route details\b'
+    required_fields: []
+    steps:
+      - action: Select the route in the list pane.
+        expected: The route should be selected.
+        fixed: true
+      - action: On the Action Pane, on the Route tab, select Route details.
+        expected: The route details should be displayed.
+        fixed: true
+      - action: Enter Scrap percentage using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/scrap-calculations
+        title: Set up scrap to calculate raw material requirements
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Production control > All routes, and this recipe starts with that page open.
+      - Learn names Accumulated as a read-only field.
+
+  - id: OOB-SCM-PLAN-SCRAP-BOM-001
+    title: Set scrap on a BOM line
+    entity: bill of materials
+    app: Supply Chain Management
+    preconditions:
+      - The Released products page is open.
+    triggers:
+      - '(?i)^\s*set scrap on (a |the )?bom line\b'
+      - '(?i)^\s*enter constant scrap (and|or) variable scrap on (a |the )?(bom|formula) line\b'
+    required_fields: []
+    steps:
+      - action: Select the product.
+        expected: The product should be selected.
+        fixed: true
+      - action: On the Action Pane, on the Engineer tab, select BOM versions.
+        expected: The BOM versions page should open.
+        fixed: true
+      - action: Select the version in the list pane.
+        expected: The version should be selected.
+        fixed: true
+      - action: On the Bill of materials lines FastTab, select the line.
+        expected: The line should be selected.
+        fixed: true
+      - action: Select Edit on the FastTab toolbar.
+        expected: The Edit BOM line dialog should appear.
+        fixed: true
+      - action: Enter Oper No, Constant scrap, and Variable scrap using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Edit BOM line dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/scrap-calculations
+        title: Set up scrap to calculate raw material requirements
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Product information management > Products > Released products, and this recipe starts with that page open.
+      - Learn labels the operation field Oper. No.
+      - Learn says select BOM versions or Formula versions depending on the product type.
+      - Learn names the same scrap fields on Edit Formula line.
+
+  - id: OOB-SCM-PLAN-SHELF-PLAN-001
+    title: Include shelf life dates on a master plan
+    entity: master plan
+    app: Supply Chain Management
+    preconditions:
+      - The Master plans page is open.
+    triggers:
+      - '(?i)^\s*include shelf life dates on (a |the )?master plan\b'
+      - '(?i)^\s*set use shelf life dates on (a |the )?master plan\b'
+    required_fields: []
+    steps:
+      - action: Select an existing plan in the list pane.
+        expected: The master plan should be selected.
+        fixed: true
+      - action: On the General FastTab, set the Use shelf life dates option to Yes.
+        expected: The Use shelf life dates option should be set to Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/shelf-life
+        title: Master planning for products with limited shelf life
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > setup > plans > Master plans, and this recipe starts with that page open.
+
+  - id: OOB-SCM-PLAN-SHELF-PRODUCT-001
+    title: Set shelf life periods on a released product
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The released product is open.
+    triggers:
+      - '(?i)^\s*set shelf life periods on (a |the )?released product\b'
+      - '(?i)^\s*enter shelf advice period, shelf life period, and best before period\b'
+    required_fields: []
+    steps:
+      - action: Enter Tracking dimension group, Shelf advice period in days, Shelf life period in days, and Best before period in days using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/shelf-life
+        title: Master planning for products with limited shelf life
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Tracking dimension group must track the batch dimension.
+      - Learn names Shelf advice period in days, Shelf life period in days, and Best before period in days on the product.
+      - Learn does not print the FastTab label for those shelf-life fields in the numbered list.
+
+  - id: OOB-SCM-PLAN-FINITE-PARAM-001
+    title: Turn on production capacity planning
+    entity: master planning parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Master planning parameters page is open.
+    triggers:
+      - '(?i)^\s*turn on production capacity planning\b'
+      - '(?i)^\s*activate (the )?production option (for|on) capacity planning\b'
+    required_fields: []
+    steps:
+      - action: Select the Planned orders tab.
+        expected: The Planned orders tab should be displayed.
+        fixed: true
+      - action: In the Capacity planning section, set the Production option to Yes.
+        expected: The Production option should be set to Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/finite-capacity
+        title: Finite capacity planning and scheduling
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Setup > Master planning parameters, and this recipe starts with that page open.
+
+  - id: OOB-SCM-PLAN-FINITE-PLAN-001
+    title: Turn on finite capacity on a master plan
+    entity: master plan
+    app: Supply Chain Management
+    preconditions:
+      - The Master plans page is open.
+    triggers:
+      - '(?i)^\s*turn on finite capacity on (a |the )?master plan\b'
+      - '(?i)^\s*set finite capacity (for|on) (a |the )?planned production orders\b'
+    required_fields: []
+    steps:
+      - action: Select a master plan in the list pane.
+        expected: The master plan should be selected.
+        fixed: true
+      - action: On the General FastTab, in the Planned production orders section, set the Finite capacity option to Yes.
+        expected: The Finite capacity option should be set to Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/finite-capacity
+        title: Finite capacity planning and scheduling
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Setup > Plans > Master plans, and this recipe starts with that page open.
+
+  - id: OOB-SCM-PLAN-FINITE-RES-001
+    title: Turn on finite capacity on a resource
+    entity: resource
+    app: Supply Chain Management
+    preconditions:
+      - The Resources page is open.
+    triggers:
+      - '(?i)^\s*turn on finite capacity on (a |the )?resource\b'
+      - '(?i)^\s*set finite capacity (for|on) (a |the )?resource\b'
+    required_fields: []
+    steps:
+      - action: Select a resource in the list pane.
+        expected: The resource should be selected.
+        fixed: true
+      - action: On the Operation FastTab, in the Capacity button section, set the Finite capacity option to Yes.
+        expected: The Finite capacity option should be set to Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/finite-capacity
+        title: Finite capacity planning and scheduling
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Production control > Setup > Resources > Resources, and this recipe starts with that page open.
+      - Learn prints Capacity button section for the Finite capacity option.
+
+  - id: OOB-SCM-PLAN-MARKING-DEFAULT-001
+    title: Set the default Update marking option
+    entity: master planning parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Master planning parameters page is open.
+    triggers:
+      - '(?i)^\s*set (the )?default update marking option\b'
+      - '(?i)^\s*set (the )?default inventory marking (option|policy) for firming\b'
+    required_fields: []
+    steps:
+      - action: Select the Standard update tab.
+        expected: The Standard update tab should be displayed.
+        fixed: true
+      - action: Enter Update marking using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/marking
+        title: Inventory marking
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Setup > Master planning parameters, and this recipe starts with that page open.
+      - Learn names Update marking values No, Standard, Extended, Single level standard, and Single level extended.
+
+  - id: OOB-SCM-PLAN-IC-PLAN-001
+    title: Include planned downstream demand on a master plan
+    entity: master plan
+    app: Supply Chain Management
+    preconditions:
+      - The Master plans page is open.
+    triggers:
+      - '(?i)^\s*include planned downstream demand on (a |the )?master plan\b'
+      - '(?i)^\s*enable intercompany planning (for|on) (a |the )?master plan\b'
+    required_fields: []
+    steps:
+      - action: Select or create a master plan.
+        expected: The master plan should be selected.
+        fixed: true
+      - action: Enter Include planned downstream demand and Downstream plans using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/intercompany-planning
+        title: Intercompany planning
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Setup > Plans > Master plans, and this recipe starts with that page open.
+      - Learn says Downstream plans is used when Include planned downstream demand is Yes.
+
+  - id: OOB-SCM-PLAN-IC-PEGGING-001
+    title: Open multilevel pegging for a planned order
+    entity: planned order
+    app: Supply Chain Management
+    preconditions:
+      - The Planned orders page is open.
+    triggers:
+      - '(?i)^\s*open multilevel pegging for (a |the )?planned order\b'
+      - '(?i)^\s*view multilevel pegging (for|on) (a |the )?planned order\b'
+    required_fields: []
+    steps:
+      - action: Select or open a planned order.
+        expected: The planned order should be selected or open.
+        fixed: true
+      - action: On the Action Pane, on the View tab, in the Requirements group, select Multilevel pegging.
+        expected: The multilevel pegging view should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/intercompany-planning
+        title: Intercompany planning
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Master planning > Planned orders, and this recipe starts with that page open.
+
+  - id: OOB-SCM-PLAN-FENCE-GROUP-001
+    title: Set a coverage time fence on a coverage group
+    entity: coverage group
+    app: Supply Chain Management
+    preconditions:
+      - The Coverage groups page is open.
+    triggers:
+      - '(?i)^\s*set (a |the )?coverage time fence on (a |the )?coverage group\b'
+      - '(?i)^\s*enter coverage time fence \(days\) (for|on) (a |the )?coverage group\b'
+    required_fields: []
+    steps:
+      - action: Select an existing coverage group in the list.
+        expected: The coverage group should be selected.
+        fixed: true
+      - action: Enter Coverage time fence (days) on the General FastTab using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/coverage-time-fence
+        title: Coverage time fences
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Setup > Coverage > Coverage groups, and this recipe starts with that page open.
+
+  - id: OOB-SCM-PLAN-FENCE-ITEM-001
+    title: Override the coverage time fence for an item
+    entity: item coverage
+    app: Supply Chain Management
+    preconditions:
+      - The Released products page is open.
+    triggers:
+      - '(?i)^\s*override (the )?coverage time fence for (an |the )?item\b'
+      - '(?i)^\s*set (a |the )?coverage time fence on item coverage\b'
+    required_fields: []
+    steps:
+      - action: Select a product in the grid.
+        expected: The product should be selected.
+        fixed: true
+      - action: On the Action Pane, on the Plan tab, in the Coverage group, select Item coverage.
+        expected: The Item coverage page should open.
+        fixed: true
+      - action: Select or create a row for the site.
+        expected: The item coverage row should be selected.
+        fixed: true
+      - action: Select the General tab.
+        expected: The General tab should be displayed.
+        fixed: true
+      - action: Select the Override coverage group settings check box.
+        expected: The Override coverage group settings check box should be selected.
+        fixed: true
+      - action: Enter Coverage time fence (days) using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/coverage-time-fence
+        title: Coverage time fences
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Product information management > Products > Released products, and this recipe starts with that page open.
+
+  - id: OOB-SCM-PLAN-NETREQ-OPEN-001
+    title: Open net requirements for a product
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The Released products page is open.
+    triggers:
+      - '(?i)^\s*open net requirements for (a |the )?product\b'
+      - '(?i)^\s*view net requirements and pegging information\b'
+    required_fields: []
+    steps:
+      - action: Select the product.
+        expected: The product should be selected.
+        fixed: true
+      - action: On the Action Pane, on the Plan tab, in the Requirement group, select Net requirements.
+        expected: The Net requirements page should open.
+        fixed: true
+      - action: Enter Plan using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/net-requirements
+        title: Net requirements and pegging information
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Product information management > Products > Released products, and this recipe starts with that page open.
+      - Learn uses a demo item number and DynPlan in the example, and those demo values are not copied here.
+      - Learn names the Pegging FastTab for reviewing requirements that cover or are covered by a selected line.
+
+  - id: OOB-SCM-PLAN-NEGONHAND-GROUP-001
+    title: Set min/max coverage for negative on-hand
+    entity: coverage group
+    app: Supply Chain Management
+    preconditions:
+      - The Coverage groups page is open.
+    triggers:
+      - '(?i)^\s*set min/max coverage for negative on-hand\b'
+      - '(?i)^\s*handle negative on-hand with (a |the )?coverage group\b'
+    required_fields: []
+    steps:
+      - action: Select or create a coverage group.
+        expected: The coverage group should be selected.
+        fixed: true
+      - action: Enter Coverage code using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/negative-on-hand
+        title: Planning with negative on-hand quantities
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Setup > Coverage > Coverage groups and set Coverage code to Min/Max.
+      - Learn then says to set Minimum and Maximum on Item coverage.
+
+  - id: OOB-SCM-PLAN-CTP-PARAM-001
+    title: Set the global default delivery date control
+    entity: accounts receivable parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Accounts receivable parameters page is open.
+    triggers:
+      - '(?i)^\s*set (the )?global default delivery date control for planning optimization\b'
+      - '(?i)^\s*set (the )?default delivery date control to ctp\b'
+    required_fields: []
+    steps:
+      - action: Open the Shipments tab.
+        expected: The Shipments tab should be displayed.
+        fixed: true
+      - action: Expand the Delivery control FastTab.
+        expected: The Delivery control FastTab should be displayed.
+        fixed: true
+      - action: Enter Delivery date control using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/calculate-delivery-dates-using-ctp
+        title: Calculate sales order delivery dates using CTP
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Accounts receivable > Setup > Accounts receivable parameters, and this recipe starts with that page open.
+      - Learn names Delivery date control values None, Sales lead time, ATP, ATP + Issue margin, CTP, and Batch CTP.
+      - The Finance and Operations library already has OOB-SO-DDOVRD-002 for this URL, and this SCM trigger is scoped to Planning Optimization or CTP.
+
+  - id: OOB-SCM-PLAN-CTP-RUN-001
+    title: Schedule a Batch CTP dynamic plan
+    entity: master plan
+    app: Supply Chain Management
+    preconditions:
+      - The Master planning dialog box is open.
+    triggers:
+      - '(?i)^\s*schedule (a |the )?batch ctp dynamic plan\b'
+      - '(?i)^\s*run (a |the )?dynamic plan for batch ctp from master planning\b'
+    required_fields: []
+    steps:
+      - action: On the Parameters FastTab, enter Master plan using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Run in the background FastTab, set the Batch processing option to Yes.
+        expected: The Batch processing option should be set to Yes.
+        fixed: true
+      - action: Select Recurrence.
+        expected: The recurrence schedule should be displayed.
+        fixed: true
+      - action: Enter the recurrence using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Master planning dialog box should be displayed.
+        fixed: true
+      - action: Select OK.
+        expected: The Master planning dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/calculate-delivery-dates-using-ctp
+        title: Calculate sales order delivery dates using CTP
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Master planning > Run > Master planning, and this recipe starts with that dialog open.
+      - The Finance and Operations library already has OOB-SO-BATCHCTP-004 for this URL.
+
+  - id: OOB-SCM-PLAN-KEEP-SUPPLY-001
+    title: Keep supply for confirmed demand on a master plan
+    entity: master plan
+    app: Supply Chain Management
+    preconditions:
+      - The Master plans page is open.
+    triggers:
+      - '(?i)^\s*keep supply for confirmed demand on (a |the )?master plan\b'
+      - '(?i)^\s*set (a |the )?master plan to keep supply for confirmed demand\b'
+    required_fields: []
+    steps:
+      - action: Select or create a master plan.
+        expected: The master plan should be selected.
+        fixed: true
+      - action: Enter Keep supply for confirmed demand using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/keep-supply-for-confirmed-demand
+        title: Keep supply for confirmed demand in Planning Optimization
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Setup > Plans > Master plans, and this recipe starts with that page open.
+      - Learn names Yes and No for Keep supply for confirmed demand.
+      - Learn also names the same option on the Master planning run dialog and on plan History Request FastTab.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/infinite-capacity-planning
+    reason: Concept page about infinite capacity with no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/capability-based-scheduling
+    reason: Concept page about capability-based scheduling with no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/product-lifecycle-state
+    reason: Concept page that points to Product lifecycle states and has no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/production-planning
+    reason: Concept page about production planning sequence with no numbered user action sequence.

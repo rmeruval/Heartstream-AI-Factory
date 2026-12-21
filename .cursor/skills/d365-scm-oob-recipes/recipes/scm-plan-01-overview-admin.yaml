@@ -1,0 +1,505 @@
+area: scm-master-planning-overview-admin
+recipes:
+  - id: OOB-SCM-PLAN-KEY-ENABLE-001
+    title: Enable the Planning Optimization configuration key
+    entity: license configuration
+    app: Supply Chain Management
+    preconditions:
+      - The License configuration page is open and the system is in maintenance mode.
+    triggers:
+      - '(?i)^\s*enable (the )?planning optimization configuration key\b'
+      - '(?i)^\s*turn on (the )?planning optimization (license )?configuration key\b'
+    required_fields: []
+    steps:
+      - action: Select the Configuration keys tab.
+        expected: The Configuration keys tab should be displayed.
+        fixed: true
+      - action: Select the check box for Planning Optimization.
+        expected: The Planning Optimization check box should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/get-started
+        title: Get started with master planning
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to put the system into maintenance mode before these steps and to turn maintenance mode off afterward, and this recipe starts with the License configuration page open in maintenance mode.
+      - Learn says to go to System administration > Setup > License configuration.
+
+  - id: OOB-SCM-PLAN-ADDIN-INSTALL-001
+    title: Install the Planning Optimization Add-in
+    entity: Planning Optimization Add-in
+    app: Supply Chain Management
+    preconditions:
+      - Lifecycle Services is open on the environment details page.
+    triggers:
+      - '(?i)^\s*install (the )?planning optimization add-in\b'
+      - '(?i)^\s*install (the )?planning optimization add-in from lifecycle services\b'
+    required_fields: []
+    steps:
+      - action: Select Full details.
+        expected: The environment details should be displayed.
+        fixed: true
+      - action: Scroll down to the Environment add-ins FastTab.
+        expected: The Environment add-ins FastTab should be displayed.
+        fixed: true
+      - action: Select Install a new add-in.
+        expected: The add-in selection should be displayed.
+        fixed: true
+      - action: Select Planning Optimization.
+        expected: The installation guide should be displayed.
+        fixed: true
+      - action: Follow the installation guide and agree to the terms and conditions.
+        expected: The terms should be accepted.
+        fixed: true
+      - action: Select Install.
+        expected: Planning Optimization should show as installing on the Environment add-ins FastTab.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/get-started
+        title: Get started with master planning
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Sign in to Lifecycle Services and open the desired environment, and this recipe starts with that environment details page open.
+      - Learn says Installing changes to Installed after a few minutes and you might need to refresh the page.
+      - Learn says you must install the add-in separately on each environment.
+
+  - id: OOB-SCM-PLAN-PARAM-CONNECT-001
+    title: Check the Planning Optimization connection
+    entity: Planning Optimization parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Planning Optimization parameters page is open.
+    triggers:
+      - '(?i)^\s*check (the )?planning optimization connection\b'
+      - '(?i)^\s*turn on planning optimization (for your environment )?on planning optimization parameters\b'
+    required_fields: []
+    steps:
+      - action: Open the General tab.
+        expected: The Connection status field should be displayed.
+        fixed: true
+      - action: Read the Connection status value.
+        expected: Connection status should show one of the values listed on the page.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/get-started
+        title: Get started with master planning
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Setup > Planning Optimization parameters, and this recipe starts with that page open.
+      - Learn lists Connection status values Connected, Enabling connection, Disconnected, Disabling connection, and Getting status.
+      - Learn says that when Connection status is Connected, Use Planning Optimization is read-only and set to Yes.
+      - Learn does not print a control label for reading Connection status.
+
+  - id: OOB-SCM-PLAN-TRACE-LOG-001
+    title: Enable scheduling tracing
+    entity: scheduling tracing cockpit
+    app: Supply Chain Management
+    preconditions:
+      - The Scheduling tracing cockpit page is open.
+    triggers:
+      - '(?i)^\s*enable scheduling tracing\b'
+      - '(?i)^\s*turn on (the )?scheduling tracing cockpit\b'
+    required_fields: []
+    steps:
+      - action: Select Enable logging on the Action Pane.
+        expected: Logging should be enabled.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/scheduling-engine-performance
+        title: Improve scheduling engine performance
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Organization administration > Setup > Scheduling > Scheduling tracing cockpit, and this recipe starts with that page open.
+      - Learn says to run scheduling for the production order after Enable logging, then return and select Disable logging, refresh, select the new line, and select Download.
+      - Learn says tracing adds significant performance overhead.
+
+  - id: OOB-SCM-PLAN-TRACE-DOWNLOAD-001
+    title: Download a scheduling tracing log
+    entity: scheduling tracing cockpit
+    app: Supply Chain Management
+    preconditions:
+      - The Scheduling tracing cockpit page is open and logging was enabled for a completed scheduling run.
+    triggers:
+      - '(?i)^\s*download (a |the )?scheduling tracing (log|trace)\b'
+      - '(?i)^\s*disable scheduling tracing and download (the )?log\b'
+    required_fields: []
+    steps:
+      - action: Select Disable logging on the Action Pane.
+        expected: Logging should be disabled.
+        fixed: true
+      - action: Refresh the page.
+        expected: A new line should appear in the grid.
+        fixed: true
+      - action: Select the new line.
+        expected: The selected tracing record should be highlighted.
+        fixed: true
+      - action: Select Download on the Action Pane.
+        expected: A compressed folder should be offered for download.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/scheduling-engine-performance
+        title: Improve scheduling engine performance
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names the downloaded files Log.txt, XmlModel.xml, XmlSlots.xml, and Result.xml.
+      - Learn says use tracing only for specific orders in a controlled manner.
+
+  - id: OOB-SCM-PLAN-BATCH-SPLIT-001
+    title: Split a large planning batch job into smaller jobs
+    entity: batch job
+    app: Supply Chain Management
+    preconditions:
+      - The Batch jobs page is open.
+    triggers:
+      - '(?i)^\s*split (a |the )?large planning (batch )?job\b'
+      - '(?i)^\s*split (a |the )?planning optimization batch job into smaller jobs\b'
+    required_fields: []
+    steps:
+      - action: Select the Job ID value of the recurring planning job.
+        expected: The job details should open.
+        fixed: true
+      - action: Select Change status on the Action Pane.
+        expected: The Select new status dialog box should be displayed.
+        fixed: true
+      - action: Select Withhold.
+        expected: Withhold should be selected.
+        fixed: true
+      - action: Select OK.
+        expected: The Select new status dialog box should close.
+        fixed: true
+      - action: On the Batch tasks FastTab, select the Planning Optimization task.
+        expected: The Planning Optimization task should be selected.
+        fixed: true
+      - action: Select Parameters on the FastTab toolbar.
+        expected: The task settings dialog box should be displayed.
+        fixed: true
+      - action: On the Records to include FastTab, select Filter.
+        expected: The query editor dialog box should be displayed.
+        fixed: true
+      - action: Enter Table, Derived table, Field, and Criteria using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The query editor dialog box should close.
+        fixed: true
+      - action: Select OK.
+        expected: The task settings dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/planning-optimization-trouble-shooting
+        title: Troubleshoot Planning Optimization
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to System administration > Inquiries > Batch jobs, and this recipe starts with that page open.
+      - Learn says the Planning Optimization row has Class name MpsMasterPlanningRunnerRegen.
+      - Learn names Table Items, Derived table Items, Field Item number, and Criteria as a range with three periods.
+      - Learn continues with Add on the Batch tasks FastTab, additional MpsMasterPlanningRunnerRegen tasks, Constraints with Expected status Ended or error, then Change status to Waiting and Save.
+      - This recipe stops after the first task filter so the procedure stays at or under 12 steps.
+
+  - id: OOB-SCM-PLAN-ADDIN-REINSTALL-001
+    title: Reinstall the Planning Optimization Add-in
+    entity: Planning Optimization Add-in
+    app: Supply Chain Management
+    preconditions:
+      - The Power Apps maker portal is open.
+    triggers:
+      - '(?i)^\s*reinstall (the )?planning optimization add-in\b'
+      - '(?i)^\s*delete (the )?masterplanning anchor solution and reinstall planning optimization\b'
+    required_fields: []
+    steps:
+      - action: Select the affected environment in the environment selector.
+        expected: The selected environment should be displayed.
+        fixed: true
+      - action: Select Solutions in the navigation pane.
+        expected: The solutions list should be displayed.
+        fixed: true
+      - action: Find the solution with Display name MasterPlanning Anchor Solution and Name msdyn_MasterPlanningAnchor.
+        expected: The MasterPlanning Anchor Solution row should be displayed.
+        fixed: true
+      - action: Open its menu and select Delete.
+        expected: The delete confirmation should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/planning-optimization-trouble-shooting
+        title: Troubleshoot Planning Optimization
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to verify the environment before deleting the solution.
+      - Learn continues in Power Platform admin center with Manage > Environments, Resources > Dynamics 365 apps, Install app, Planning Optimization Add-in for Dynamics 365 SCM, Next, accept terms, and Install.
+      - Learn says to then open Planning Optimization parameters and verify Connection status shows Connected.
+      - This recipe covers only the maker portal delete so the procedure stays at or under 12 steps.
+
+  - id: OOB-SCM-PLAN-RES-APPLICABLE-001
+    title: Review applicable resources for a production order
+    entity: production order
+    app: Supply Chain Management
+    preconditions:
+      - The All production orders page is open.
+    triggers:
+      - '(?i)^\s*review (the )?applicable resources for (a |the )?production order\b'
+      - '(?i)^\s*open applicable resources (for|on) (a |the )?(production )?route\b'
+    required_fields: []
+    steps:
+      - action: Open or select the production order.
+        expected: The production order should be selected or open.
+        fixed: true
+      - action: On the Action Pane, on the Production order tab, in the Production details group, select Route.
+        expected: The Production route page should open.
+        fixed: true
+      - action: Select the operation.
+        expected: The operation should be selected.
+        fixed: true
+      - action: On the Action Pane, select Applicable resources.
+        expected: The Applicable resources dialog box should be displayed.
+        fixed: true
+      - action: Enter Use requirements for using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/not-enough-capacity-error-resolution
+        title: 'Fix the "Not enough capacity could be found" scheduling engine error'
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Production control > Production orders > All production orders, and this recipe starts with that page open.
+      - Learn names Use requirements for values Operations scheduling and Job scheduling.
+      - Learn says to make sure there are applicable resources at the production order site.
+
+  - id: OOB-SCM-PLAN-CAL-WORKING-001
+    title: Review working times for a resource calendar
+    entity: calendar
+    app: Supply Chain Management
+    preconditions:
+      - The Calendars page is open.
+    triggers:
+      - '(?i)^\s*review working times for (a |the )?(resource )?calendar\b'
+      - '(?i)^\s*open working times (for|on) (a |the )?calendar\b'
+    required_fields: []
+    steps:
+      - action: Select the calendar that is associated with the resource or resource group.
+        expected: The calendar should be selected.
+        fixed: true
+      - action: Select Working times on the Action Pane.
+        expected: The Working times page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/not-enough-capacity-error-resolution
+        title: 'Fix the "Not enough capacity could be found" scheduling engine error'
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Organization administration > Setup > Calendars > Calendars, and this recipe starts with that page open.
+      - Learn says to make sure the page is not blank, Control is not set to Closed, working times exist, and Efficiency is percentage is not set to 0.
+
+  - id: OOB-SCM-PLAN-SCHED-TIMEOUT-001
+    title: Increase scheduling timeout parameters
+    entity: scheduling parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Scheduling parameters page is open.
+    triggers:
+      - '(?i)^\s*increase (the )?scheduling timeout parameters\b'
+      - '(?i)^\s*set (the )?maximum scheduling time per sequence\b'
+    required_fields: []
+    steps:
+      - action: Enter Maximum scheduling time per sequence and Optimization attempts timeout using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/not-enough-capacity-error-resolution
+        title: 'Fix the "Not enough capacity could be found" scheduling engine error'
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Organization administration > Setup > Scheduling parameters, and this recipe starts with that page open.
+      - Learn says if Scheduling timeout enabled is No, skip increasing Maximum scheduling time per sequence.
+      - Learn says if Scheduling optimization timeout enabled is No, skip increasing Optimization attempts timeout.
+      - Learn does not print a Save label on this page.
+
+  - id: OOB-SCM-PLAN-JOB-CANCEL-001
+    title: Cancel a planning job
+    entity: master plan
+    app: Supply Chain Management
+    preconditions:
+      - The Master plans page is open.
+    triggers:
+      - '(?i)^\s*cancel (a |the )?(active )?planning job\b'
+      - '(?i)^\s*cancel (a |the )?planning optimization job\b'
+    required_fields: []
+    steps:
+      - action: Select an appropriate plan for the planning run.
+        expected: The selected plan should be highlighted.
+        fixed: true
+      - action: Select History.
+        expected: The history of planning jobs should be displayed.
+        fixed: true
+      - action: Select the planning job to cancel.
+        expected: The selected job should be highlighted.
+        fixed: true
+      - action: Select Cancel.
+        expected: The job status should show Canceling until the service confirms the cancel.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/cancel-planning-job
+        title: Cancel a planning job
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Setup > Plans, and this recipe starts with that page open.
+      - Learn says only active jobs can be canceled.
+      - Learn says selecting Cancel in the dialog when a job is triggered from the user interface does not cancel the Planning Optimization job.
+      - Learn says to refresh the page by selecting Refresh to see status changes.
+      - Learn says the status changes to Canceled after the service confirms.
+
+  - id: OOB-SCM-PLAN-HIST-VIEW-001
+    title: View plan history
+    entity: master plan
+    app: Supply Chain Management
+    preconditions:
+      - The Master plans page is open.
+    triggers:
+      - '(?i)^\s*view (the )?plan history\b'
+      - '(?i)^\s*open (the )?history (for|of) (a |the )?master plan\b'
+    required_fields: []
+    steps:
+      - action: Select the plan.
+        expected: The selected plan should be highlighted.
+        fixed: true
+      - action: Select History.
+        expected: The history list of jobs for the selected plan should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/plan-history-logs
+        title: View plan history and planning logs
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Setup > Plans > Master plans and select History, and this recipe starts with the Master plans page open.
+      - Learn says the list includes completed and active jobs.
+
+  - id: OOB-SCM-PLAN-HIST-LOG-001
+    title: View a planning job log
+    entity: master plan
+    app: Supply Chain Management
+    preconditions:
+      - The plan history list is open.
+    triggers:
+      - '(?i)^\s*view (a |the )?planning job log\b'
+      - '(?i)^\s*open (the )?log (for|of) (a |the )?planning job\b'
+    required_fields: []
+    steps:
+      - action: Select Log.
+        expected: The log for the selected job should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/plan-history-logs
+        title: View plan history and planning logs
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says not all jobs have a log.
+      - Learn says log entries are stored for 60 days after the job finished and are then automatically deleted.
+
+  - id: OOB-SCM-PLAN-BATCHLOG-VIEW-001
+    title: View auto-firming errors in a batch job log
+    entity: batch job
+    app: Supply Chain Management
+    preconditions:
+      - The Batch jobs page is open.
+    triggers:
+      - '(?i)^\s*view auto-firming errors in (a |the )?batch job log\b'
+      - '(?i)^\s*open (the )?batch job log for (a |the )?master planning run\b'
+    required_fields: []
+    steps:
+      - action: Find and select the record that represents the master planning run.
+        expected: The batch job should be selected.
+        fixed: true
+      - action: On the Action Pane, select Batch job history.
+        expected: The Batch job history page should open.
+        fixed: true
+      - action: On the Action Pane, select Log.
+        expected: The log should be displayed.
+        fixed: true
+      - action: Select Message details.
+        expected: The Message details pane should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/plan-history-logs
+        title: View plan history and planning logs
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to System administration > Inquiries > Batch jobs, and this recipe starts with that page open.
+      - Learn says the Job description field might start with Master planning.
+      - Learn says auto-firming errors are captured only in the batch job log, not on the History page.
+      - Learn names an enhanced form path (Batch job history, then Log) and a legacy form path (Batch job tab, then Log). This recipe follows the enhanced form.
+
+  - id: OOB-SCM-PLAN-EXPLODE-TRACE-001
+    title: Enable tracing for an order explosion
+    entity: explosion
+    app: Supply Chain Management
+    preconditions:
+      - The Explosion page is open.
+    triggers:
+      - '(?i)^\s*enable tracing for (an |the )?order explosion\b'
+      - '(?i)^\s*turn on explosion tracing\b'
+    required_fields: []
+    steps:
+      - action: Select Update.
+        expected: The update options should be displayed.
+        fixed: true
+      - action: Select the Enable trace check box.
+        expected: The Enable trace check box should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/trace-explosion
+        title: Use tracing for explosion
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says tracing information is available on the Explanation tab in the upper pane.
+      - Learn names the Find text field to search the log.
+      - Learn prints click Update and does not print an Action Pane tab for that control.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/master-planning-home-page
+    reason: Overview page, no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/master-planning-architecture
+    reason: Concept page about architecture and data flow with no user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/release-process
+    reason: Release notes page with no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/lean-for-planning-optimization
+    reason: Concept page about lean manufacturing support with no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-dev/planning-optimization-dev
+    reason: Developer preview page for Planning Optimization extensions.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-dev/extensibility
+    reason: Developer page about custom processing methods with no user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/date-time-used
+    reason: Concept page about date and time parameters with no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/delays
+    reason: Concept page about delays with no numbered user action sequence.

@@ -1,0 +1,439 @@
+area: scm-procurement-punchout-clm
+recipes:
+- id: OOB-SCM-PROC-VEND-ITEM-001
+  title: Approve vendors for a released product
+  entity: released product
+  app: Supply Chain Management
+  preconditions:
+  - The released product is open.
+  triggers:
+  - '(?i)^\s*approve vendors for (a |the )?released product\b'
+  - '(?i)^\s*add approved vendors on (a |the )?product\b'
+  required_fields: []
+  steps:
+  - action: Expand the Purchase FastTab.
+    expected: The Purchase FastTab should be displayed.
+    fixed: true
+  - action: 'On the Action Pane, select Purchase.'
+    expected: The Purchase commands should be displayed.
+    fixed: true
+  - action: Select Setup.
+    expected: The approved vendors setup should open.
+    fixed: true
+  - action: Select Add.
+    expected: A vendor row should be displayed.
+    fixed: true
+  - action: Enter Vendor and Expiration using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Save.
+    expected: The approved vendors should remain displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/approve-vendors-specific-products
+    title: Approve vendors for specific products
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Product information management > Products > Released products, and this recipe starts with the product open.'
+  - 'Learn says if a primary vendor is shown in Vendor, that vendor must be one of the approved vendor lines.'
+  - 'Learn names Approved vendors and Effective period on the Action Pane as inquiry pages.'
+  - 'Learn names Approved vendor check method as a policy for what happens if the product is added to a purchase order line where the vendor is not approved.'
+
+- id: OOB-SCM-PROC-VEND-CHECK-001
+  title: Set the approved vendor check method on a product
+  entity: released product
+  app: Supply Chain Management
+  preconditions:
+  - The released product is open.
+  triggers:
+  - '(?i)^\s*set (the )?approved vendor check method\b'
+  required_fields: []
+  steps:
+  - action: Select Edit.
+    expected: The product should be editable.
+    fixed: true
+  - action: Enter Approved vendor check method using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Save.
+    expected: The product should remain displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/approve-vendors-specific-products
+    title: Approve vendors for specific products
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says Approved vendor check method selects the policy for what should happen if the product is added to a purchase order line where the vendor is not an approved vendor.'
+
+- id: OOB-SCM-PROC-VEND-LIST-ITEM-001
+  title: Open the approved vendor list by item
+  entity: approved vendor list
+  app: Supply Chain Management
+  preconditions:
+  - The Approved vendor list by item page is open.
+  triggers:
+  - '(?i)^\s*open (the )?approved vendor list by item\b'
+  required_fields: []
+  steps:
+  - action: Select the product named in Test Data.
+    expected: The approved vendors for the product should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/approve-vendors-specific-products
+    title: Approve vendors for specific products
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Vendors > Vendor/item relations > Approved vendor list by item, and this recipe starts with that page open.'
+
+- id: OOB-SCM-PROC-VEND-LIST-VEND-001
+  title: Open the approved vendor list by vendor
+  entity: approved vendor list
+  app: Supply Chain Management
+  preconditions:
+  - The vendor account is open.
+  triggers:
+  - '(?i)^\s*open (the )?approved vendor list by vendor\b'
+  required_fields: []
+  steps:
+  - action: 'On the Action Pane, select Procurement.'
+    expected: The Procurement commands should be displayed.
+    fixed: true
+  - action: Select Approved vendor list by vendor.
+    expected: The approved products for the vendor should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/approve-vendors-specific-products
+    title: Approve vendors for specific products
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says you can also start from a vendor and then go to the list of approved products for that vendor account.'
+
+- id: OOB-SCM-PROC-VEND-SEARCH-001
+  title: Search for vendors by procurement category
+  entity: vendor
+  app: Supply Chain Management
+  preconditions:
+  - The Vendor search page is open.
+  triggers:
+  - '(?i)^\s*search for vendors by procurement category\b'
+  - '(?i)^\s*search for vendors\b'
+  required_fields: []
+  steps:
+  - action: Select the plus icon.
+    expected: The Procurement category selection page should open.
+    fixed: true
+  - action: Select Add.
+    expected: A category should be selected.
+    fixed: true
+  - action: Select OK.
+    expected: The Vendor search page should be displayed.
+    fixed: true
+  - action: Enter Country/region using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select OK.
+    expected: The search results should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/search-vendors
+    title: Search for vendors
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Vendors > Vendor search, and this recipe starts with that page open.'
+  - 'Learn says if more than one category is selected, the search finds vendors approved for at least one of the categories.'
+
+- id: OOB-SCM-PROC-REQ-PERM-001
+  title: Grant permission to prepare purchase requisitions on behalf of another worker
+  entity: purchase requisition permission
+  app: Supply Chain Management
+  preconditions:
+  - The Purchase requisition permissions page is open.
+  triggers:
+  - '(?i)^\s*grant permission to prepare purchase requisitions on behalf of another worker\b'
+  - '(?i)^\s*set purchase requisition permissions\b'
+  required_fields: []
+  steps:
+  - action: Select the person named in Test Data.
+    expected: The preparer should be selected.
+    fixed: true
+  - action: Select Add.
+    expected: A requester row should be displayed.
+    fixed: true
+  - action: Enter Authorization, Effective, and Expiration using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/set-up-permissions-ordering-products
+    title: Set up permissions for ordering products on behalf of someone else
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Setup > Policies > Purchase requisition permissions, and this recipe starts with that page open.'
+  - 'Learn says Current view should be By preparer.'
+  - 'Learn says Authorization Specific allows creating requisitions on behalf of the selected worker, and Reporting also includes workers who report to that worker.'
+
+- id: OOB-SCM-PROC-REQ-PERM-VIEW-001
+  title: View preparers for a requester
+  entity: purchase requisition permission
+  app: Supply Chain Management
+  preconditions:
+  - The Purchase requisition permissions page is open.
+  triggers:
+  - '(?i)^\s*view preparers for (a |the )?requester\b'
+  - '(?i)^\s*set purchase requisition permissions by requester\b'
+  required_fields: []
+  steps:
+  - action: 'In the Current view field, select By requester.'
+    expected: The By requester view should be displayed.
+    fixed: true
+  - action: Select the requester named in Test Data.
+    expected: The Preparer list should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/set-up-permissions-ordering-products
+    title: Set up permissions for ordering products on behalf of someone else
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says this view also lets you grant the requester permission to create requisitions in legal entities and operating units that are not that person''s primary legal entity or operating unit.'
+
+- id: OOB-SCM-PROC-CLM-VEND-001
+  title: View contracts for a vendor
+  entity: contract
+  app: Supply Chain Management
+  preconditions:
+  - The vendor account is open.
+  triggers:
+  - '(?i)^\s*view contracts for (a |the )?vendor\b'
+  - '(?i)^\s*open (the )?all contracts page from (a |the )?vendor\b'
+  required_fields: []
+  steps:
+  - action: 'On the Action Pane, on the Procurement tab, in the Agreements group, select Contracts.'
+    expected: The All contracts page should open filtered to the vendor.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/contract-lifecycle-management/clm-use
+    title: Work with integrated CLM
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Vendors > All vendors, and this recipe starts with the vendor open.'
+  - 'Learn names View and work with all integrated contracts as a related heading.'
+
+- id: OOB-SCM-PROC-CLM-PARAM-001
+  title: Set CLM connection parameters
+  entity: contract management parameters
+  app: Supply Chain Management
+  preconditions:
+  - The Contract management parameters page is open.
+  triggers:
+  - '(?i)^\s*set clm connection parameters\b'
+  - '(?i)^\s*configure contract management connection parameters\b'
+  required_fields: []
+  steps:
+  - action: Select the Connection tab.
+    expected: The Connection tab should be displayed.
+    fixed: true
+  - action: Enter Connection name, Base URL, and External navigation base URL using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: 'On the Action Pane, select Save.'
+    expected: The parameters should remain displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/contract-lifecycle-management/developer/clm-enable
+    title: Enable and configure CLM integration
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Setup > CLM integration > Contract management parameters, and this recipe starts with that page open.'
+  - 'Learn says External navigation base URL can be left blank unless the CLM provider or Microsoft Support tells you to set it.'
+  - 'Learn says the feature named Integrate with external contract lifecycle management systems must be turned on in feature management.'
+
+- id: OOB-SCM-PROC-CLM-NAV-001
+  title: Add a CLM external navigation link
+  entity: contract management parameters
+  app: Supply Chain Management
+  preconditions:
+  - The Contract management parameters page is open.
+  triggers:
+  - '(?i)^\s*add (a |the )?clm external navigation link\b'
+  - '(?i)^\s*set up clm external navigation links\b'
+  required_fields: []
+  steps:
+  - action: Select the External navigation links tab.
+    expected: The External navigation links tab should be displayed.
+    fixed: true
+  - action: 'On the toolbar, select New.'
+    expected: The New record page should open.
+    fixed: true
+  - action: Enter Navigation type, Navigation name, Relative URL, and Action using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/contract-lifecycle-management/developer/clm-enable
+    title: Enable and configure CLM integration
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn names Navigation type values New contract, New contract from purchase agreement, Edit contract, Amend contract, and View contract.'
+  - 'Learn names Action values Open in new tab and other open targets on the page.'
+  - 'Learn says corresponding buttons appear on the contract page only after the relevant links are configured.'
+
+- id: OOB-SCM-PROC-TAG-REQ-001
+  title: Set financial tags on a purchase requisition
+  entity: purchase requisition
+  app: Supply Chain Management
+  preconditions:
+  - The purchase requisition is open.
+  triggers:
+  - '(?i)^\s*set financial tags on (a |the )?purchase requisition\b'
+  required_fields: []
+  steps:
+  - action: 'Enter {fields} using Test Data.'
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/financial-tags-procurement
+    title: Use financial tags in procurement documents
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Purchase requisitions > All purchase requisitions, and this recipe starts with the requisition open.'
+  - 'Learn does not print the financial tag control labels on this page.'
+
+- id: OOB-SCM-PROC-TAG-PO-001
+  title: Set financial tags on a purchase order
+  entity: purchase order
+  app: Supply Chain Management
+  preconditions:
+  - The purchase order is open.
+  triggers:
+  - '(?i)^\s*set financial tags on (a |the )?purchase order\b'
+  required_fields: []
+  steps:
+  - action: 'Enter {fields} using Test Data.'
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/financial-tags-procurement
+    title: Use financial tags in procurement documents
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Purchase orders > All purchase orders, and this recipe starts with the purchase order open.'
+  - 'Learn does not print the financial tag control labels on this page.'
+
+- id: OOB-SCM-PROC-TAG-PA-001
+  title: Set financial tags on a purchase agreement
+  entity: purchase agreement
+  app: Supply Chain Management
+  preconditions:
+  - The purchase agreement is open.
+  triggers:
+  - '(?i)^\s*set financial tags on (a |the )?purchase agreement\b'
+  required_fields: []
+  steps:
+  - action: 'Enter {fields} using Test Data.'
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/financial-tags-procurement
+    title: Use financial tags in procurement documents
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Purchase agreements > Purchase agreements, and this recipe starts with the agreement open.'
+  - 'Learn does not print the financial tag control labels on this page.'
+
+- id: OOB-SCM-PROC-TAG-RFQ-001
+  title: Set financial tags on a request for quotation
+  entity: request for quotation
+  app: Supply Chain Management
+  preconditions:
+  - The request for quotation is open.
+  triggers:
+  - '(?i)^\s*set financial tags on (a |the )?request for quotation\b'
+  - '(?i)^\s*set financial tags on (an |the )?rfq\b'
+  required_fields: []
+  steps:
+  - action: 'Enter {fields} using Test Data.'
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/financial-tags-procurement
+    title: Use financial tags in procurement documents
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Requests for quotation > All requests for quotation, and this recipe starts with the RFQ open.'
+  - 'Learn does not print the financial tag control labels on this page.'
+
+- id: OOB-SCM-PROC-TAG-OWN-001
+  title: Set financial tags on an inventory ownership change journal
+  entity: inventory ownership change journal
+  app: Supply Chain Management
+  preconditions:
+  - The Inventory ownership change page is open.
+  triggers:
+  - '(?i)^\s*set financial tags on (an |the )?inventory ownership change journal\b'
+  required_fields: []
+  steps:
+  - action: 'Enter {fields} using Test Data.'
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/financial-tags-procurement
+    title: Use financial tags in procurement documents
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Consignment > Inventory ownership change, and this recipe starts with that page open.'
+  - 'Learn does not print the financial tag control labels on this page.'
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/contract-lifecycle-management/clm-overview
+    reason: Overview page of contract lifecycle management integration with no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/contract-lifecycle-management/developer/clm-data-integration-apis
+    reason: Developer page of data integration APIs with no user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/contract-lifecycle-management/developer/clm-establish-connection
+    reason: Developer page for establishing a CLM system connection through data entities with no user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/contract-lifecycle-management/developer/clm-sync-master-data
+    reason: Developer page for synchronizing master data through data entities with no user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/contract-lifecycle-management/developer/clm-sync-contracts
+    reason: Developer page for synchronizing contracts through data entities with no user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/contract-lifecycle-management/clm-icertis
+    reason: Partner setup page that points to Icertis Help for installation and does not print a Supply Chain Management numbered sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/procurement-faq
+    reason: FAQ page with no click-by-click user action sequence.

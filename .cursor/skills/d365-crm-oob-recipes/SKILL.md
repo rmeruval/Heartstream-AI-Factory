@@ -20,9 +20,13 @@ expected business outcome, or any HeartStream-specific behavior.
 ## Who loads this skill, and when
 
 `/generate-test-cases-from-user-stories` loads it in Act, step 4 (`msd-test-case-extractor`),
-after `cursor_tc_requirement_layer.py prepare` and before `step_action` is written. The command
-file lists it under **Use Skills**, and rules 07, 09, and 22 name it. `msd-test-case-user-story-author`
-marks the actions that need a recipe, and `msd-test-case-extractor` writes the steps.
+after `cursor_tc_requirement_layer.py prepare` and before `step_action` is written. On an
+unflagged run, Area Path Node2 `CRM` selects this library. Application / ISV does not override
+that Node2. If Area Path has none of CRM, Finance, or SCM, Application / ISV CRM tokens still
+select this library. A `--DualWrite` run uses this library when Application / ISV is CRM,
+Sales, Sales Hub, or Customer Service Hub. The command file lists it under **Use Skills**, and
+rules 07, 09, and 22 name it. `msd-test-case-user-story-author` marks the actions that need a
+recipe, and `msd-test-case-extractor` writes the steps.
 `scripts/validate-msd-test-case-xlsx.py` fails a case whose Step Action still holds the sentence
 a recipe replaces.
 

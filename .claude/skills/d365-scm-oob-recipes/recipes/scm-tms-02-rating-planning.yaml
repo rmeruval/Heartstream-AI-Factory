@@ -1,0 +1,954 @@
+area: scm-transportation-rating-planning
+recipes:
+  - id: OOB-SCM-TMS-BREAKMASTER-NEW-001
+    title: Set up a break master
+    entity: break master
+    app: Supply Chain Management
+    preconditions:
+      - The Break master page is open.
+    triggers:
+      - '(?i)^\s*set up (a |the )?break master\b'
+      - '(?i)^\s*create (a |the )?break master\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select New.
+        expected: A new break master should be displayed.
+        fixed: true
+      - action: Enter Break master and Name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Enter Data type, Comparison, and Break unit using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Details FastTab, create the breaks needed for the pricing structure.
+        expected: The Details FastTab rows should be displayed.
+        fixed: true
+      - action: Enter Value using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save command should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/set-up-rate-masters
+        title: Set up rate masters, rate bases, and break masters
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Rating > Break master, and this recipe starts with that page open.
+      - Learn names string, integer, and real as Data type choices, and says Comparison is typically the less-than operator.
+      - Learn says Comparison and Break unit do not affect the standard engine behavior and are informational.
+      - Learn does not print the label of the control that adds a Details row.
+
+  - id: OOB-SCM-TMS-RATEMASTER-NEW-001
+    title: Set up a rate master
+    entity: rate master
+    app: Supply Chain Management
+    preconditions:
+      - The Rate master page is open.
+    triggers:
+      - '(?i)^\s*set up (a |the )?rate master\b'
+      - '(?i)^\s*create (a |the )?rate master\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select New.
+        expected: A new rate master should be displayed.
+        fixed: true
+      - action: Enter Rate master and Name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Enter Rating metadata ID using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/set-up-rate-masters
+        title: Set up rate masters, rate bases, and break masters
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Rating > Rate master, and this recipe starts with that page open.
+      - Learn says Rating metadata ID is set on the Overview FastTab.
+      - Learn does not print a Save label on the rate master header procedure.
+
+  - id: OOB-SCM-TMS-RATEBASE-NEW-001
+    title: Set up a rate base
+    entity: rate base
+    app: Supply Chain Management
+    preconditions:
+      - The Rate master page is open and the rate master is selected.
+    triggers:
+      - '(?i)^\s*set up (a |the )?rate base\b'
+      - '(?i)^\s*create (a |the )?rate base\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Rate base.
+        expected: The Rate base page should open.
+        fixed: true
+      - action: On the Action Pane, select New.
+        expected: A new rate base should be displayed.
+        fixed: true
+      - action: Enter Rate base and Name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Enter Break master, Minimum charge, Maximum charge, and Currency using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Details FastTab, select New.
+        expected: A new Details row should be displayed.
+        fixed: true
+      - action: Enter Minimum charge, Maximum charge, Effective start date and time, and Effective end date and time using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Fill out the remaining fields in the new row using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select a line in the Search table.
+        expected: Matching values from the Details FastTab should be displayed.
+        fixed: true
+      - action: On the Action Pane, select Save.
+        expected: The Save command should be available on the Action Pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/set-up-rate-masters
+        title: Set up rate masters, rate bases, and break masters
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Rating > Rate master and select the rate master, and this recipe starts with that rate master selected.
+      - Learn says Rate master on the General FastTab shows the selected rate master and can be changed to move the rate base.
+      - Learn says remaining Details columns depend on the break master and rating metadata.
+      - Learn warns to avoid overlapping effective dates and times for matching detail lines.
+      - The fill-out step is an entry step. Learn does not name those remaining fields.
+
+  - id: OOB-SCM-TMS-RATEASSIGN-NEW-001
+    title: Set up a rate base assignment
+    entity: rate base assignment
+    app: Supply Chain Management
+    preconditions:
+      - The Rate master page is open.
+    triggers:
+      - '(?i)^\s*set up (a |the )?rate base assignment\b'
+      - '(?i)^\s*create (a |the )?rate base assignment\b'
+    required_fields: []
+    steps:
+      - action: On the Rate base assignments FastTab toolbar, select New.
+        expected: A new rate base assignment row should be displayed.
+        fixed: true
+      - action: Enter Name, Rate base, Service, Effective start date and time, and Effective end date and time using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The Save command should be available on the Action Pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/set-up-rate-masters
+        title: Set up rate masters, rate bases, and break masters
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Rating > Rate master, and this recipe starts with that page open.
+      - Learn says remaining columns depend on the rate base assignment metadata selected in Rating metadata ID.
+      - Learn warns to avoid overlapping effective dates and times for matching detail lines.
+
+  - id: OOB-SCM-TMS-HUBMASTER-NEW-001
+    title: Set up a hub accessorial master
+    entity: accessorial master
+    app: Supply Chain Management
+    preconditions:
+      - The Accessorial masters page is open.
+    triggers:
+      - '(?i)^\s*set up (a |the )?hub accessorial master\b'
+      - '(?i)^\s*create (a |the )?hub accessorial master\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new accessorial master row should be displayed.
+        fixed: true
+      - action: Enter Accessorial master, Name, and Accessorial type using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save command should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/set-up-hub-accessorial-charges-accessorial-masters
+        title: Set up hub accessorial charges and accessorial masters
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Rating > Accessorial masters, and this recipe starts with that page open.
+      - Learn says to select Hub in the Accessorial type field.
+
+  - id: OOB-SCM-TMS-HUBACC-NEW-001
+    title: Set up a hub accessorial charge
+    entity: hub accessorial charge
+    app: Supply Chain Management
+    preconditions:
+      - The Hub accessorial charges page is open.
+    triggers:
+      - '(?i)^\s*set up (a |the )?hub accessorial charge\b'
+      - '(?i)^\s*create (a |the )?hub accessorial charge\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new hub accessorial charge row should be displayed.
+        fixed: true
+      - action: Enter Hub accessorial ID using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Hub field, find and select the desired record.
+        expected: The selected hub should be displayed.
+        fixed: true
+      - action: Enter Hub position using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Accessorial master field, select the master.
+        expected: The selected accessorial master should be displayed.
+        fixed: true
+      - action: Select Save.
+        expected: The Save command should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/set-up-hub-accessorial-charges-accessorial-masters
+        title: Set up hub accessorial charges and accessorial masters
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Rating > Hub accessorial charges, and this recipe starts with that page open.
+      - Learn says Hub position can be pickup or drop-off.
+
+  - id: OOB-SCM-TMS-ACCASSIGN-HUB-001
+    title: Set up a hub accessorial assignment
+    entity: accessorial assignment
+    app: Supply Chain Management
+    preconditions:
+      - The Accessorial assignments page is open.
+    triggers:
+      - '(?i)^\s*set up (a |the )?hub accessorial assignment\b'
+      - '(?i)^\s*set up (an |the )?accessorial assignment\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new accessorial assignment should be displayed.
+        fixed: true
+      - action: Enter Name using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Details section.
+        expected: The Details section should be displayed.
+        fixed: true
+      - action: Enter Hub and Hub accessorial ID using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Criteria section.
+        expected: The Criteria section should be displayed.
+        fixed: true
+      - action: Enter Always apply and Accessorial assignment level using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Calculation section.
+        expected: The Calculation section should be displayed.
+        fixed: true
+      - action: Enter Accessorial fee type and Accessorial fee using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save command should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/set-up-accessorial-assignments
+        title: Set up accessorial assignments
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Rating > Accessorial assignments, and this recipe starts with that page open.
+      - Learn says Hub accessorial ID is selected from the link in the selected row.
+      - Learn uses Always apply Yes and Accessorial fee type Flat in the example, and those example values are not copied into this recipe.
+
+  - id: OOB-SCM-TMS-MODE-NEW-001
+    title: Create a transportation mode
+    entity: mode
+    app: Supply Chain Management
+    preconditions:
+      - The Mode page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?transportation mode\b'
+      - '(?i)^\s*create (a |the )?mode\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new mode should be displayed.
+        fixed: true
+      - action: Enter a unique ID and a descriptive name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Close the page.
+        expected: The Mode page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/transportation-management-modes-methods
+        title: Transportation management modes and methods
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Carriers > Mode, and this recipe starts with that page open.
+      - Learn does not print the field labels for the mode ID and name.
+
+  - id: OOB-SCM-TMS-METHOD-NEW-001
+    title: Create a transportation method
+    entity: transportation method
+    app: Supply Chain Management
+    preconditions:
+      - The Transportation methods page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?transportation method\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new transportation method should be displayed.
+        fixed: true
+      - action: Enter a unique ID and a descriptive name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Close the page.
+        expected: The Transportation methods page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/transportation-management-modes-methods
+        title: Transportation management modes and methods
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Carriers > Transportation methods, and this recipe starts with that page open.
+      - Learn does not print the field labels for the transportation method ID and name.
+
+  - id: OOB-SCM-TMS-PARAM-ASSIGNSEG-001
+    title: Enable assign shipment to related route segments
+    entity: transportation management parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Transportation management parameters page is open.
+    triggers:
+      - '(?i)^\s*enable assign shipment to related route segments\b'
+      - '(?i)^\s*assign shipments to related route segments\b'
+    required_fields: []
+    steps:
+      - action: Open the General tab.
+        expected: The General tab should be displayed.
+        fixed: true
+      - action: Enter Assign shipment to related route segments using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The Save command should be available on the Action Pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/assign-shipments-to-segments
+        title: Assign shipments to related route segments
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Transportation management parameters, and this recipe starts with that page open.
+      - Learn says the field is on the Shipment FastTab and the procedure sets it to Yes.
+      - Learn says the feature applies only to shipments managed by Transportation management.
+
+  - id: OOB-SCM-TMS-CONSTRAINT-ITEM-001
+    title: Create an item transportation constraint
+    entity: item constraint
+    app: Supply Chain Management
+    preconditions:
+      - The Constraints page is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?item transportation constraint\b'
+      - '(?i)^\s*set up (a |the )?transportation constraint for (an |the )?item\b'
+    required_fields: []
+    steps:
+      - action: Open the Item tab.
+        expected: The Item tab should be displayed.
+        fixed: true
+      - action: On the toolbar, select New.
+        expected: A new item constraint row should be displayed.
+        fixed: true
+      - action: Enter Item constraint, Name, Site, Warehouse, and Item number using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Enter Shipping carrier, Carrier service, Mode, Transportation method, Hub, Constraint action, Effective start date, and Effective end date using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save command should be available.
+        fixed: true
+      - action: Close the page.
+        expected: The Constraints page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/set-up-transportation-constraints-item
+        title: Set up transportation constraints for an item
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Routing > Constraints, and this recipe starts with that page open.
+      - Learn says the second group of fields is set at the bottom of the page while the new row is selected.
+
+  - id: OOB-SCM-TMS-ROUTE-ASSIGN-001
+    title: Assign a route result to a load
+    entity: load
+    app: Supply Chain Management
+    preconditions:
+      - The Rate route workbench page is open.
+    triggers:
+      - '(?i)^\s*assign (a |the )?route result to (a |the )?load\b'
+      - '(?i)^\s*choose (a |the )?route when (the )?load needs only one segment\b'
+    required_fields: []
+    steps:
+      - action: On the Route results FastTab, select a result row.
+        expected: The selected route result should be displayed.
+        fixed: true
+      - action: On the Route results FastTab toolbar, select Assign.
+        expected: The Assign command should be available on the Route results FastTab toolbar.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/plan-freight-transportation-routes-multiple-stops
+        title: Plan freight transportation routes with multiple stops
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Assign applies the selected row to the load, including all segments in that result.
+      - Learn says selecting a segment to inspect its details does not assign that segment on its own.
+      - Learn says Rate shop on the Action Pane looks for a direct carrier service.
+      - Assigning the route is a navigation step. Any load assignment result is a business outcome.
+
+  - id: OOB-SCM-TMS-ROUTE-ADDSTOP-001
+    title: Add a stop to an assigned nonscheduled route
+    entity: route
+    app: Supply Chain Management
+    preconditions:
+      - The outbound load planning workbench is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?stop to (an |the )?assigned route\b'
+      - '(?i)^\s*add (a |the )?stop to (an |the )?assigned nonscheduled route\b'
+    required_fields: []
+    steps:
+      - action: On the Loads tab at the bottom of the page, select the load.
+        expected: The selected load should be displayed.
+        fixed: true
+      - action: On the Loads toolbar, select Rating and routing, then Routes.
+        expected: The Routes page should open.
+        fixed: true
+      - action: Select the assigned route.
+        expected: The assigned route should be displayed.
+        fixed: true
+      - action: On the Segment tab toolbar, select New.
+        expected: A new segment row should be displayed.
+        fixed: true
+      - action: Enter origin hub, destination hub, carrier, and service using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Save the route.
+        expected: The save command should be available.
+        fixed: true
+      - action: Read the segment sequence.
+        expected: The segment sequence should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/plan-freight-transportation-routes-multiple-stops
+        title: Plan freight transportation routes with multiple stops
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Planning > Outbound load planning workbench, and this recipe starts with that page open.
+      - Learn says to leave the existing segment row in place.
+      - Learn says this procedure is for a nonscheduled route that has not been confirmed.
+      - Learn says a segment cannot be added to a scheduled route after generation.
+      - Learn says Add to an existing route on the Rate route workbench assigns the load to a route and is not a command to add a stop.
+      - Learn prints "save" and does not print a Save label.
+      - Learn does not print the field labels for origin hub, destination hub, carrier, and service.
+
+  - id: OOB-SCM-TMS-LOADSTRAT-NEW-001
+    title: Create a load building strategy
+    entity: load building strategy
+    app: Supply Chain Management
+    preconditions:
+      - The Load building strategies page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?load building strategy\b'
+      - '(?i)^\s*set up (a |the )?load building strategy\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Generate class list.
+        expected: The Generate class list command should be available on the Action Pane.
+        fixed: true
+      - action: On the Action Pane, select New.
+        expected: A new load building strategy should be displayed.
+        fixed: true
+      - action: Enter a unique name, the load building strategy class, and a description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The Save command should be available on the Action Pane.
+        fixed: true
+      - action: On the Action Pane, select Parameters.
+        expected: The Load building strategy parameters page should open.
+        fixed: true
+      - action: Select Volume capacity in the list.
+        expected: Volume capacity should be selected in the list.
+        fixed: true
+      - action: Enter Value using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Weight capacity in the list.
+        expected: Weight capacity should be selected in the list.
+        fixed: true
+      - action: Enter Value using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Close the Load building strategy parameters page.
+        expected: The Load building strategy parameters page should close.
+        fixed: true
+      - action: Close the Load building strategies page.
+        expected: The Load building strategies page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/load-building-workbench
+        title: Load building workbench
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Load building > Load building strategies, and this recipe starts with that page open.
+      - Learn does not print the field labels for the strategy name, class, and description.
+      - Learn names Volume-based load building strategy as the out-of-box strategy.
+
+  - id: OOB-SCM-TMS-LOADWB-PROPOSE-001
+    title: Use a load building strategy in the load building workbench
+    entity: load
+    app: Supply Chain Management
+    preconditions:
+      - The Load building workbench page is open.
+    triggers:
+      - '(?i)^\s*use (a |the )?load building strategy in (the )?load building workbench\b'
+      - '(?i)^\s*propose loads (on |in )?(the )?load building workbench\b'
+    required_fields: []
+    steps:
+      - action: Enter Load building strategy using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Load templates sequence FastTab, select one or more load templates.
+        expected: The selected load templates should be displayed.
+        fixed: true
+      - action: On the Action Pane, select Propose loads.
+        expected: Proposed loads and proposed load lines should be displayed.
+        fixed: true
+      - action: Review the proposed loads and proposed load lines.
+        expected: The proposed loads and proposed load lines should be displayed.
+        fixed: true
+      - action: On the Action Pane, select Create loads.
+        expected: The Create loads command should be available on the Action Pane.
+        fixed: true
+      - action: Close the Load building workbench page.
+        expected: The Load building workbench page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/load-building-workbench
+        title: Load building workbench
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Planning > Load building workbench, and this recipe starts with that page open.
+      - Learn also allows Apply template on the Manage templates tab, then Load building template name in the Apply load building template drop-down dialog.
+      - Learn says Create loads creates loads based on the Proposed load lines FastTab. Creating those loads is a business outcome.
+
+  - id: OOB-SCM-TMS-SUSTAIN-IMPERSONATE-001
+    title: Enable Finance and Operations user impersonation in Dataverse
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The Power Platform admin center is open on the environment that runs Microsoft Sustainability Manager.
+    triggers:
+      - '(?i)^\s*enable finance and operations user impersonation in dataverse\b'
+      - '(?i)^\s*enable impersonation in microsoft power platform\b'
+    required_fields: []
+    steps:
+      - action: On the toolbar, select Settings.
+        expected: The Settings page should open.
+        fixed: true
+      - action: Expand Product, and select Features.
+        expected: The Features settings should be displayed.
+        fixed: true
+      - action: Enter Enable Finance and Operations User Impersonation in Dataverse using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Save the changes.
+        expected: The save command should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/sustainability-manager-integration-setup
+        title: Integrate with Microsoft Sustainability Manager
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to sign in to Power Platform admin center, go to Environment, and open the Microsoft Sustainability Manager environment, and this recipe starts with that environment open.
+      - Learn says the option is under Finance and Operations in Dataverse and is set to On.
+      - Learn prints Save your changes and does not print a Save label.
+      - Learn lists version prerequisites for Supply Chain Management and Microsoft Sustainability Manager.
+
+  - id: OOB-SCM-TMS-SUSTAIN-MAPMODE-001
+    title: Map transportation methods to Microsoft Sustainability Manager modes
+    entity: transportation method
+    app: Supply Chain Management
+    preconditions:
+      - The Transportation methods page is open.
+    triggers:
+      - '(?i)^\s*map transportation methods to microsoft sustainability manager modes\b'
+      - '(?i)^\s*map transportation modes in supply chain management\b'
+    required_fields: []
+    steps:
+      - action: Enter Transportation Mode in Microsoft Sustainability Manager using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The Save command should be available on the Action Pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/sustainability-manager-integration-setup
+        title: Integrate with Microsoft Sustainability Manager
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Carriers > Transportation methods, and this recipe starts with that page open.
+      - Learn says to set Transportation Mode in Microsoft Sustainability Manager for each listed transportation method.
+
+  - id: OOB-SCM-TMS-SUSTAIN-ENABLE-001
+    title: Validate the Sustainability Manager connection and enable the integration
+    entity: transportation management parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Transportation management parameters page is open.
+    triggers:
+      - '(?i)^\s*validate (the )?sustainability manager connection\b'
+      - '(?i)^\s*enable (the )?mcfs integration\b'
+    required_fields: []
+    steps:
+      - action: Select the Microsoft Cloud for Sustainability integration configuration tab.
+        expected: The Microsoft Cloud for Sustainability integration configuration tab should be displayed.
+        fixed: true
+      - action: Select Validate connection.
+        expected: The Validate connection command should be available.
+        fixed: true
+      - action: Enter Model name and Enable McFS integration using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save command should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/sustainability-manager-integration-setup
+        title: Integrate with Microsoft Sustainability Manager
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Transportation management parameters, and this recipe starts with that page open.
+      - Learn names None, Downstream transportation and distribution, and Upstream transportation and distribution as Model name values.
+      - Learn says Model name is selected after validation is completed.
+
+  - id: OOB-SCM-TMS-PARAM-INTRANSIT-001
+    title: Enable in-transit planning for hub consolidation
+    entity: transportation management parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Transportation management parameters page is open.
+    triggers:
+      - '(?i)^\s*enable in-transit planning for hub consolidation\b'
+      - '(?i)^\s*prepare (the )?system to use hub consolidation\b'
+    required_fields: []
+    steps:
+      - action: Open the General tab.
+        expected: The General tab should be displayed.
+        fixed: true
+      - action: Enter In transit planning using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The Save command should be available on the Action Pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/plan-loads-hub-consolidation
+        title: Plan loads using hub consolidation overview
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Transportation management parameters, and this recipe starts with that page open.
+      - Learn says In transit planning is on the In transit planning FastTab and the procedure sets it to Yes.
+      - Learn says the hubs where consolidation occurs must also be created, and does not print that create procedure on this page.
+
+  - id: OOB-SCM-TMS-HUBCONSOL-BUILD-001
+    title: Build loads using hub consolidation
+    entity: load
+    app: Supply Chain Management
+    preconditions:
+      - The Outbound load planning workbench page is open and the original loads exist.
+    triggers:
+      - '(?i)^\s*build loads using hub consolidation\b'
+      - '(?i)^\s*consolidate (the )?loads (at |in )?(a |the )?hub\b'
+    required_fields: []
+    steps:
+      - action: On the Load tab at the bottom of the page, select each original load.
+        expected: The selected original load should be displayed.
+        fixed: true
+      - action: On the toolbar, select Transportation, then Hub consolidation.
+        expected: The hub consolidation command should be available.
+        fixed: true
+      - action: Enter the hub using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Transportation request lines tab, select the new lines.
+        expected: The selected transportation request lines should be displayed.
+        fixed: true
+      - action: On the Action Pane, open the Supply and demand tab and select Add to load.
+        expected: The Add to load command should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/plan-loads-hub-consolidation
+        title: Plan loads using hub consolidation overview
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn describes this work on the Outbound load planning workbench page, and this recipe starts with that page open.
+      - Learn says inbound purchase-order consolidation uses the Inbound load planning workbench page.
+      - Learn says Release to warehouse is used on the original warehouse-to-hub loads, not on the hub-to-customer load.
+      - Learn does not print the dialog labels used to choose the hub.
+      - Adding lines to a load is a navigation step. Creating the hub load is a business outcome.
+
+  - id: OOB-SCM-TMS-LOADPLAN-NEW-001
+    title: Create a load from order lines on the outbound load planning workbench
+    entity: load
+    app: Supply Chain Management
+    preconditions:
+      - The outbound load planning workbench is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?load from order lines\b'
+      - '(?i)^\s*create (a |the )?load from (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: Select the tab for the type of line to build the load from.
+        expected: The selected line tab should be displayed.
+        fixed: true
+      - action: Select the order lines to include in the load.
+        expected: The selected order lines should be displayed.
+        fixed: true
+      - action: On the Action Pane, open the Supply and demand tab and select To new load.
+        expected: The load template dialog should open.
+        fixed: true
+      - action: Enter Load template ID using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The load template dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/use-load-planning-workbench-plan-loads-shipments
+        title: Plan loads and shipments by using the outbound load planning workbench
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the workbench can be opened from Transportation management > Planning > Outbound load planning workbench or Warehouse management > Loads > Outbound load planning workbench, and this recipe starts with that page open.
+      - Learn names Sales lines as an example tab.
+      - Learn says OK is followed by the system creating a load. Creating the load is a business outcome.
+
+  - id: OOB-SCM-TMS-LOADPLAN-RATE-001
+    title: Rate and route a load from the outbound load planning workbench
+    entity: load
+    app: Supply Chain Management
+    preconditions:
+      - The outbound load planning workbench is open.
+    triggers:
+      - '(?i)^\s*rate and route (a |the )?load\b'
+      - '(?i)^\s*rate shop (a |the )?load\b'
+    required_fields: []
+    steps:
+      - action: Select the load in the Loads grid.
+        expected: The selected load should be displayed.
+        fixed: true
+      - action: On the Loads grid toolbar, select Rating and routing, then Rate route workbench.
+        expected: The Rate route workbench page should open.
+        fixed: true
+      - action: On the Action Pane, select Rate shop.
+        expected: The Route results FastTab should list the returned options.
+        fixed: true
+      - action: On the Route results FastTab, select the option to use.
+        expected: The selected route result should be displayed.
+        fixed: true
+      - action: Select Assign from the FastTab toolbar.
+        expected: The Assign command should be available on the FastTab toolbar.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/use-load-planning-workbench-plan-loads-shipments
+        title: Plan loads and shipments by using the outbound load planning workbench
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the workbench is open before these steps.
+      - Learn says Transportation management actions usage must be Used on Warehouse management parameters, and the load Loading strategy must be Full load shipping only.
+      - Learn names Rate, Rate shop, Route, Route with rate, and Scheduled route as Rate route workbench buttons.
+      - Assigning the route is a navigation step. Any assigned carrier, service, or rate is a business outcome.
+
+  - id: OOB-SCM-TMS-LOADPLAN-FILTER-001
+    title: Create a load planning workbench filter
+    entity: load planning filter
+    app: Supply Chain Management
+    preconditions:
+      - The outbound load planning workbench is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?load planning workbench filter\b'
+      - '(?i)^\s*set up (a |the )?load planning filter\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, open the Filters tab and select Load planning filters.
+        expected: The load planning filters page should open.
+        fixed: true
+      - action: On the Action Pane, select New.
+        expected: A new load planning filter row should be displayed.
+        fixed: true
+      - action: Enter Load planning filter code, Description, and Load planning filter type using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The Save command should be available on the Action Pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/use-load-planning-workbench-plan-loads-shipments
+        title: Plan loads and shipments by using the outbound load planning workbench
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the workbench is open before these steps.
+      - Learn names Load, Sales order, Transfer order, and Shipment as example Load planning filter type values.
+      - Query criteria are a separate recipe.
+
+  - id: OOB-SCM-TMS-LOADPLAN-QUERY-001
+    title: Edit the query for a load planning filter
+    entity: load planning filter
+    app: Supply Chain Management
+    preconditions:
+      - The load planning filters page is open and the filter is selected.
+    triggers:
+      - '(?i)^\s*edit (the )?query for (a |the )?load planning filter\b'
+    required_fields: []
+    steps:
+      - action: Select Edit query on the Action Pane.
+        expected: The query editor should open.
+        fixed: true
+      - action: Enter the query joins and range criteria using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The query editor should close.
+        fixed: true
+      - action: Select the Back button.
+        expected: The Outbound load planning workbench page should be displayed.
+        fixed: true
+      - action: Enter Supply and demand filter using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/use-load-planning-workbench-plan-loads-shipments
+        title: Plan loads and shipments by using the outbound load planning workbench
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints a worked transfer-order example for Joins and Range, including specific relation names and the criteria !Reserved physical, and those example values are not copied into this recipe.
+      - Learn says Set as default on the Filters tab applies the filter when the workbench opens.
+      - Learn does not print every query-editor control label outside that example.
+
+  - id: OOB-SCM-TMS-USMCA-PRINT-001
+    title: Print a USMCA certification of origin document
+    entity: shipment
+    app: Supply Chain Management
+    preconditions:
+      - The shipment is selected on All shipments, or the Shipment details page is open.
+    triggers:
+      - '(?i)^\s*print (a |the )?usmca certification of origin\b'
+      - '(?i)^\s*print (a |the )?usmca certificate of origin\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, open the Shipments tab and, from the Print group, select USMCA certificate of origin.
+        expected: The certificate of origin dialog should open.
+        fixed: true
+      - action: Enter Certifying party, Has various producers, Blanket period from, Blanket period to, and Is single shipment using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: A preview of the document should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/usmca-certification-of-origin
+        title: USMCA certification of origin
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Planning > Shipments > All shipments or open Shipment details, and this recipe starts with the shipment selected or the details page open.
+      - Learn prints both Certificate or origin and Certificate of origin for the dialog name.
+      - Learn names Exporter, Exporter and Producer, Producer, and Importer as Certifying party choices.
+      - Learn says the document is accessible only when the country/region on the primary address for the legal entity is the United States.
+      - Learn says Feature management can turn the USMCA certification of origin document feature on or off, and does not print that click path on this procedure.

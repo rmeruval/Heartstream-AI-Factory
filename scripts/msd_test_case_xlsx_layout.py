@@ -1670,14 +1670,20 @@ def _value_in_text(value: str, text: str) -> bool:
     return re.search(rf"(?i)(?<!\w){re.escape(value)}(?!\w)", text) is not None
 
 
-def _case_recipe_library(case: dict[str, Any] | None) -> str | None:
+def _case_recipe_library(case: dict[str, Any] | None, *, dual_write: bool = False) -> str | None:
     import oob_recipes
 
     if case is None:
         return "CRM"
+    library = oob_recipes.library_for_case(case, dual_write=dual_write)
+    if library:
+        return library
+    node2 = oob_recipes.area_path_node2_libraries(oob_recipes.case_area_path(case))
+    if len(node2) > 1:
+        return None
+    if node2 and node2[0] in {"FNO", "SCM"}:
+        return None
     found = oob_recipes.cited_libraries(oob_recipes.case_citation_text(case))
-    if len(found) == 1:
-        return found[0]
     if len(found) > 1:
         return None
     return "CRM"
@@ -1693,8 +1699,8 @@ def _recipes_for_case(
 
     if dual_write:
         recipes = oob_recipes.load_all_recipes()
-        return recipes, "CRM+FNO+DualWrite"
-    library = _case_recipe_library(case)
+        return recipes, "CRM+FNO+SCM+DualWrite"
+    library = _case_recipe_library(case, dual_write=dual_write)
     if library:
         folder = oob_recipes.library_recipe_dir(library)
         return oob_recipes.load_recipes(folder), str(folder)
@@ -1713,12 +1719,14 @@ def check_oob_expansion(
 ) -> list[str]:
     """Fail a Step Action that still holds the collapsed sentence an OOB recipe replaces.
 
-    The library is the one for that case's cited application. CRM is used when no
-    case is supplied, or when the case cites no application, so the existing CRM
-    fixtures still run. Both applications do not pick a library. On a Dual-write
-    run, expansion is enforced against the union of the CRM, FNO, and Dual-write
-    libraries. The check is off when `oob_recipes` is absent or `enforce` is
-    false. It never counts steps.
+    The library is the one selected for that case. Unflagged runs read Area Path
+    Node2, then Application / ISV. CRM is used when no case is supplied, or when
+    the case cites no application and Node2 is not Finance or SCM, so the
+    existing CRM fixtures still run. Node2 Finance or SCM does not fall back to
+    CRM. Both applications, or more than one Node2 library, do not pick a
+    library. On a Dual-write run, expansion is enforced against the union of the
+    CRM, FNO, SCM, and Dual-write libraries. The check is off when `oob_recipes`
+    is absent or `enforce` is false. It never counts steps.
     """
     cfg = (((rulebook.get("generation") or {}).get("steps") or {}).get("oob_recipes") or {})
     if not cfg or cfg.get("enforce") is False:
@@ -1726,7 +1734,7 @@ def check_oob_expansion(
     import oob_recipes
 
     if not dual_write:
-        library = _case_recipe_library(case)
+        library = _case_recipe_library(case, dual_write=dual_write)
         if case is not None and library is None:
             return []
     recipes, where = _recipes_for_case(case, rulebook, dual_write=dual_write)

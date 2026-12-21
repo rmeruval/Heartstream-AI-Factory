@@ -1,0 +1,636 @@
+area: scm-sales-agreements-quotes
+recipes:
+  - id: OOB-SCM-SALES-SAGR-NEW-001
+    title: Create a sales agreement
+    entity: sales agreement
+    app: Supply Chain Management
+    preconditions:
+      - The Sales agreements page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?sales agreement(?!\s+line)\b'
+      - '(?i)^\s*enter (a |the )?sales agreement header\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The Create sales agreement dialog should open.
+        fixed: true
+      - action: Enter Customer account, Sales agreement classification, Default commitment, and Expiration date using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The sales agreement should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/enter-sales-agreements
+        title: Enter sales agreements
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Sales and marketing > Sales agreements > Sales agreements, and this recipe starts with that page open.'
+      - 'Learn names Customer account, Sales agreement classification, Default commitment, and Expiration date.'
+      - 'Learn uses Product value commitment as the Default commitment example.'
+
+  - id: OOB-SCM-SALES-SAGR-LINE-001
+    title: Add a product value commitment line to a sales agreement
+    entity: sales agreement
+    app: Supply Chain Management
+    preconditions:
+      - The sales agreement is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?sales agreement (commitment )?line\b'
+      - '(?i)^\s*set up product value commitment lines on (a |the )?sales agreement\b'
+    required_fields: []
+    steps:
+      - action: Select Add line.
+        expected: A new agreement line should be displayed.
+        fixed: true
+      - action: Enter Item number, Net amount, Discount percent, and Max is enforced using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/enter-sales-agreements
+        title: Enter sales agreements
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn names Item number, Net amount, Discount percent, and Max is enforced on Line details.'
+      - 'Learn says Quantity and Unit are unavailable for a value-based agreement.'
+
+  - id: OOB-SCM-SALES-SAGR-CONFIRM-001
+    title: Confirm a sales agreement
+    entity: sales agreement
+    app: Supply Chain Management
+    preconditions:
+      - The sales agreement is open.
+    triggers:
+      - '(?i)^\s*confirm (a |the )?sales agreement\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Sales agreement.'
+        expected: The Sales agreement commands should be displayed.
+        fixed: true
+      - action: Select Confirmation.
+        expected: The confirmation dialog should open.
+        fixed: true
+      - action: Enter Mark agreement as effective and Print report using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The confirmation dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/enter-sales-agreements
+        title: Enter sales agreements
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn prints On the Action Pane, select Sales agreement, then Select Confirmation.'
+      - 'Learn names Mark agreement as effective and Print report.'
+      - 'Learn says the agreement is now effective, and that status is a business outcome.'
+
+  - id: OOB-SCM-SALES-SAGR-RELEASE-001
+    title: Release a sales order from a sales agreement
+    entity: sales agreement
+    app: Supply Chain Management
+    preconditions:
+      - The sales agreement is open.
+    triggers:
+      - '(?i)^\s*release (a |the )?sales order from (a |the )?sales agreement\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Sales agreement.'
+        expected: The Sales agreement commands should be displayed.
+        fixed: true
+      - action: Select Release order.
+        expected: The Create release order page should open.
+        fixed: true
+      - action: Select Create.
+        expected: The Create release order page should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/fulfill-sales-agreements
+        title: Fulfill sales agreements
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn prints On the Action Pane, click Sales agreement, then Click Release order and Click Create.'
+      - 'Learn says for a Product value commitment the Lines section of the Create release order page is blank.'
+      - 'Learn says a message informs you that a sales order has been created, and that result is a business outcome.'
+
+  - id: OOB-SCM-SALES-SAGR-APPLY-001
+    title: Apply a sales agreement on a sales order
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The Create sales order dialog is open.
+    triggers:
+      - '(?i)^\s*apply (a |the )?sales agreement (on|in) (a |the )?sales order\b'
+      - '(?i)^\s*create (a |the )?sales order from (a |the )?sales agreement id\b'
+    required_fields: []
+    steps:
+      - action: Enter Customer account and Sales agreement ID using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Yes.
+        expected: The confirmation prompt should be accepted.
+        fixed: true
+      - action: Select OK.
+        expected: The sales order should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/fulfill-sales-agreements
+        title: Fulfill sales agreements
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn prints In the Sales agreement ID field, click the drop-down button, then Click Yes and Click OK.'
+      - 'Learn does not print the text of the Yes prompt beyond that click.'
+
+  - id: OOB-SCM-SALES-REBATE-CLAIM-001
+    title: Generate rebate claims from a sales order invoice
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The sales order is open and its lines are entered.
+    triggers:
+      - '(?i)^\s*generate rebate claims from (a |the )?sales order invoice\b'
+      - '(?i)^\s*invoice (a |the )?sales order that qualifies for (a |the )?customer rebate\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Invoice.'
+        expected: The Invoice commands should be displayed.
+        fixed: true
+      - action: Select Invoice.
+        expected: The posting invoice dialog should open.
+        fixed: true
+      - action: Expand the Parameters section.
+        expected: The Parameters section should be displayed.
+        fixed: true
+      - action: Enter Quantity using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The posting invoice dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/process-customer-rebates
+        title: Generate and process customer rebates
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn also names Price details and the Rebates section on the sales order line and does not make those clicks required to invoice.'
+      - 'Learn uses demo agreement USMF-000001, customer US-009, item T0020, and quantities 40 and 60, and those values are not copied here.'
+      - 'Learn rebate claim amounts and states are a business outcome.'
+
+  - id: OOB-SCM-SALES-REBATE-PROC-001
+    title: Process customer rebate claims
+    entity: rebate
+    app: Supply Chain Management
+    preconditions:
+      - The Rebates page is open.
+    triggers:
+      - '(?i)^\s*process customer rebate claims\b'
+      - '(?i)^\s*cumulate and approve (the )?rebate claims\b'
+    required_fields: []
+    steps:
+      - action: Select Cumulate.
+        expected: The Cumulate dialog should open.
+        fixed: true
+      - action: Enter Customer and Start date using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Cumulate dialog should close.
+        fixed: true
+      - action: Select Approve.
+        expected: The Approve action should be available.
+        fixed: true
+      - action: Select Process.
+        expected: The Process dialog should open.
+        fixed: true
+      - action: Enter Customer using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Process dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/process-customer-rebates
+        title: Generate and process customer rebates
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Sales and marketing > Customer rebates > Rebates, and this recipe starts with that page open.'
+      - 'Learn names Cumulate, Approve, and Process.'
+      - 'Learn says claim status changes to Calculated then Mark, and those statuses are a business outcome.'
+
+  - id: OOB-SCM-SALES-REBATE-CREDIT-001
+    title: Convert rebate claims to a credit note
+    entity: customer
+    app: Supply Chain Management
+    preconditions:
+      - The customer record is open.
+    triggers:
+      - '(?i)^\s*convert rebate claims to (a |the )?credit note\b'
+      - '(?i)^\s*create (a |the )?credit note from rebate claims\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Collect.'
+        expected: The Collect commands should be displayed.
+        fixed: true
+      - action: Select Settle transactions.
+        expected: The Settle transactions page should open.
+        fixed: true
+      - action: Select Functions.
+        expected: The Functions commands should be displayed.
+        fixed: true
+      - action: Select Rebate program.
+        expected: The Rebate page should open.
+        fixed: true
+      - action: Select Edit.
+        expected: The rebate claims should be ready for edit.
+        fixed: true
+      - action: Enter Mark using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Functions.
+        expected: The Functions commands should be displayed.
+        fixed: true
+      - action: Select Create credit note.
+        expected: The Create credit note action should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/process-rebates-payment
+        title: Process rebates for payment
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to All customers, and this recipe starts with the customer record open.'
+      - 'Learn names Collect, Settle transactions, Rebate program, Mark, and Create credit note.'
+      - 'Learn says a journal is posted and the customer account is credited, and those results are a business outcome.'
+
+  - id: OOB-SCM-SALES-PRICE-FIND-001
+    title: Find applicable sales prices
+    entity: find prices
+    app: Supply Chain Management
+    preconditions:
+      - The Find prices page is open.
+    triggers:
+      - '(?i)^\s*find (the )?applicable sales prices\b'
+      - '(?i)^\s*look up applicable prices (and discounts )?(for|on) (a |the )?customer\b'
+    required_fields: []
+    steps:
+      - action: Enter Customer account, Item number, Quantity, and Date using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select View sales prices.
+        expected: The Price (sales) page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/look-up-applicable-prices-discounts
+        title: Look up applicable prices and discounts
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Sales and marketing > Prices and discounts > Find prices, and this recipe starts with that page open.'
+      - 'Learn names Customer account, Item number, Quantity, Date, Show related product variants, and View sales prices.'
+      - 'Learn uses customer US-001 and item T0004 only as demo values.'
+      - 'Learn returned prices are a business outcome.'
+
+  - id: OOB-SCM-SALES-DISC-FIND-001
+    title: Find applicable line discounts
+    entity: find prices
+    app: Supply Chain Management
+    preconditions:
+      - The Find prices page is open.
+    triggers:
+      - '(?i)^\s*find (the )?applicable line discounts\b'
+      - '(?i)^\s*view line discount (agreements )?(for|on) (a |the )?item\b'
+    required_fields: []
+    steps:
+      - action: Enter Item number and Quantity using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select View line discount.
+        expected: The line discount agreements should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/look-up-applicable-prices-discounts
+        title: Look up applicable prices and discounts
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn names View line discount.'
+      - 'Learn uses item T0012 and quantities 1 and 20 only as demo values.'
+
+  - id: OOB-SCM-SALES-QTPL-GROUP-001
+    title: Create a quotation template group
+    entity: template group
+    app: Supply Chain Management
+    preconditions:
+      - The Template groups page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?quotation template group\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new template group should be displayed.
+        fixed: true
+      - action: Enter Group ID and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Template groups page should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/mass-sales-quotations
+        title: Mass create sales quotations
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Sales and marketing > Setup > Quotations > Template groups, and this recipe starts with that page open.'
+      - 'Learn names Group ID and Description.'
+
+  - id: OOB-SCM-SALES-QTPL-NEW-001
+    title: Create a sales quotation template
+    entity: sales quotation
+    app: Supply Chain Management
+    preconditions:
+      - The sales quotation is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?sales quotation template\b'
+      - '(?i)^\s*mark (a |the )?sales quotation as (a )?template\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Options.'
+        expected: The Options commands should be displayed.
+        fixed: true
+      - action: Select Change view.
+        expected: The view commands should be displayed.
+        fixed: true
+      - action: Select Header view.
+        expected: The header view should be displayed.
+        fixed: true
+      - action: Expand the Setup section.
+        expected: The Setup section should be displayed.
+        fixed: true
+      - action: Enter Group ID, Template name, and Active using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/mass-sales-quotations
+        title: Mass create sales quotations
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says setup on the quotation header must be done before you add lines.'
+      - 'Learn names Group ID, Template name, and Active.'
+      - 'Learn says only active templates can be used when you apply a template to a new sales quotation.'
+
+  - id: OOB-SCM-SALES-QTPL-APPLY-001
+    title: Apply a quotation template to a new quotation
+    entity: sales quotation
+    app: Supply Chain Management
+    preconditions:
+      - The Create quotation dialog is open.
+    triggers:
+      - '(?i)^\s*apply (a |the )?quotation template to (a |the )?new quotation\b'
+      - '(?i)^\s*create (a |the )?sales quotation from (a |the )?template\b'
+    required_fields: []
+    steps:
+      - action: Enter Account type, Customer account, Group ID, Template name, and Calculation method using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The sales quotation should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/mass-sales-quotations
+        title: Mass create sales quotations
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn names Account type, Customer account, Group ID, Template name, and Calculation method, including Based on template values.'
+
+  - id: OOB-SCM-SALES-QTPL-MASS-001
+    title: Mass create sales quotations from a template
+    entity: sales quotation
+    app: Supply Chain Management
+    preconditions:
+      - The Mass create quotations page is open.
+    triggers:
+      - '(?i)^\s*mass create sales quotations\b'
+      - '(?i)^\s*mass create quotations from (a |the )?template\b'
+    required_fields: []
+    steps:
+      - action: Enter Account type, Group ID, Template name, and Calculation method using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Records to include section.
+        expected: The Records to include section should be displayed.
+        fixed: true
+      - action: Select Filter.
+        expected: The inquiry dialog should open.
+        fixed: true
+      - action: Enter Criteria using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The inquiry dialog should close.
+        fixed: true
+      - action: Select OK.
+        expected: The Mass create quotations page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/mass-sales-quotations
+        title: Mass create sales quotations
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Sales and marketing > Sales quotations > Quotation update > Mass create quotations, and this recipe starts with that page open.'
+      - 'Learn uses filter format Customer1..CustomerN and US-001..US-004 only as a demo example.'
+
+  - id: OOB-SCM-SALES-QUOT-NEW-001
+    title: Create a sales quotation
+    entity: sales quotation
+    app: Supply Chain Management
+    preconditions:
+      - The All quotations page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?sales quotation(?!\s+template)\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The Create quotation dialog should open.
+        fixed: true
+      - action: Enter Account type and Prospect using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The sales quotation should be displayed.
+        fixed: true
+      - action: Enter Item, Site, Quantity, and the remaining line fields using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The sales quotation should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/create-edit-sales-quotations
+        title: Create and edit sales quotations
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Sales and marketing > Sales quotations > All quotations, and this recipe starts with that page open.'
+      - 'Learn uses Account type Prospect on this procedure.'
+      - 'Learn names Price simulation on the Quotation tab and does not include that page as required clicks in this recipe.'
+
+  - id: OOB-SCM-SALES-QUOT-SEND-001
+    title: Send a sales quotation
+    entity: sales quotation
+    app: Supply Chain Management
+    preconditions:
+      - The sales quotation is open.
+    triggers:
+      - '(?i)^\s*send (a |the )?sales quotation\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Quotation.'
+        expected: The Quotation commands should be displayed.
+        fixed: true
+      - action: Select Send quotation.
+        expected: The send quotation dialog should open.
+        fixed: true
+      - action: Enter Print quotation using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The send quotation dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/create-edit-sales-quotations
+        title: Create and edit sales quotations
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn prints On the Action Pane, select Quotation, then Select Send quotation.'
+      - 'Learn names Print quotation.'
+
+  - id: OOB-SCM-SALES-QUOT-CONFIRM-001
+    title: Confirm a sales quotation
+    entity: sales quotation
+    app: Supply Chain Management
+    preconditions:
+      - The sales quotation is open.
+    triggers:
+      - '(?i)^\s*confirm (a |the )?sales quotation\b'
+      - '(?i)^\s*convert (a |the )?prospect on (a |the )?sales quotation to (a |the )?customer\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Follow up.'
+        expected: The Follow up commands should be displayed.
+        fixed: true
+      - action: Select Convert to customer.
+        expected: The Convert to customer dialog should open.
+        fixed: true
+      - action: Enter Customer account using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Check.
+        expected: The Check action should be available.
+        fixed: true
+      - action: Select OK.
+        expected: The Convert to customer dialog should close.
+        fixed: true
+      - action: 'On the Action Pane, select Follow up.'
+        expected: The Follow up commands should be displayed.
+        fixed: true
+      - action: Select Confirm.
+        expected: The confirm dialog should open.
+        fixed: true
+      - action: Enter Reason using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The confirm dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/create-edit-sales-quotations
+        title: Create and edit sales quotations
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn prints On the Action Pane, select Follow up, Select Convert to customer, then Select Confirm.'
+      - 'Learn names Check, Customer account, and Reason.'
+      - 'Learn says the system creates a new customer account, and that result is a business outcome.'
+
+  - id: OOB-SCM-SALES-BUNDLE-FEAT-001
+    title: Enable the Product bundles feature
+    entity: feature
+    app: Supply Chain Management
+    preconditions:
+      - The Feature management workspace is open.
+    triggers:
+      - '(?i)^\s*enable (the )?product bundles feature\b'
+      - '(?i)^\s*turn on (the )?product bundles feature\b'
+    required_fields: []
+    steps:
+      - action: Select the All tab.
+        expected: The All tab should be displayed.
+        fixed: true
+      - action: Search for the Product bundles feature.
+        expected: The named feature should appear in the Feature management list.
+        fixed: true
+      - action: Select the feature.
+        expected: The feature details should be displayed.
+        fixed: true
+      - action: Select Enable now.
+        expected: The Enable now command should be available for the selected feature.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/product-bundles-setup
+        title: Enable and set up product bundles
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to System administration > Workspaces > Feature management, and this recipe starts with that workspace open.'
+      - 'Learn says to disable Revenue recognition before enabling Product bundles if that feature is enabled.'
+      - 'Learn also names the Product bundles in journals feature and Enable now.'

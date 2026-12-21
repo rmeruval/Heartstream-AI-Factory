@@ -1,0 +1,690 @@
+area: scm-procurement-policies-vendors
+recipes:
+- id: OOB-SCM-PROC-POL-PARAM-001
+  title: Set purchasing policy parameters
+  entity: purchasing policy
+  app: Supply Chain Management
+  preconditions:
+  - The Purchasing policies page is open.
+  triggers:
+  - '(?i)^\s*set purchasing policy parameters\b'
+  required_fields: []
+  steps:
+  - action: 'On the Action Pane, select Parameters.'
+    expected: The policy parameters should be displayed.
+    fixed: true
+  - action: Select the Policy rule type parameters tab.
+    expected: The Policy rule type parameters tab should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchasing-policies
+    title: Create purchasing policies
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Setup > Policies > Purchasing policies, and this recipe starts with that page open.'
+
+- id: OOB-SCM-PROC-POL-NEW-001
+  title: Create a purchasing policy
+  entity: purchasing policy
+  app: Supply Chain Management
+  preconditions:
+  - The Purchasing policies page is open.
+  triggers:
+  - '(?i)^\s*create (a |the )?purchasing policy\b'
+  required_fields: []
+  steps:
+  - action: Select New.
+    expected: A new purchasing policy should be displayed.
+    fixed: true
+  - action: Enter Name and Description using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select the organization named in Test Data.
+    expected: The organization should be selected.
+    fixed: true
+  - action: Select the arrow to add the selected organization.
+    expected: The organization should appear as associated.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchasing-policies
+    title: Create purchasing policies
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn prints Select an organization that the policy should apply to, then Select the arrow to add the selected organization.'
+
+- id: OOB-SCM-PROC-POL-RULE-001
+  title: Add a policy rule to a purchasing policy
+  entity: purchasing policy
+  app: Supply Chain Management
+  preconditions:
+  - The purchasing policy is open.
+  triggers:
+  - '(?i)^\s*add (a |the )?policy rule to (a |the )?purchasing policy\b'
+  - '(?i)^\s*create (a |the )?purchasing policy rule\b'
+  required_fields: []
+  steps:
+  - action: Select Create policy rule.
+    expected: The policy rule page should open.
+    fixed: true
+  - action: Select Yes in the Allow manual override field.
+    expected: Allow manual override should show Yes.
+    fixed: true
+  - action: Select Close.
+    expected: The purchasing policy should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchasing-policies
+    title: Create purchasing policies
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn prints Select Create policy rule, then Select Yes in the Allow manual override field, then Select Close.'
+  - 'Learn does not name the policy rule type selected in this task beyond that sequence.'
+
+- id: OOB-SCM-PROC-POL-CATACC-001
+  title: Create a category access policy rule
+  entity: purchasing policy
+  app: Supply Chain Management
+  preconditions:
+  - The purchasing policy is open.
+  triggers:
+  - '(?i)^\s*create (a |the )?category access policy rule\b'
+  required_fields: []
+  steps:
+  - action: Expand the Policy rules FastTab.
+    expected: The Policy rules FastTab should be displayed.
+    fixed: true
+  - action: 'In the Policy rule type list, select Category access policy rule.'
+    expected: Category access policy rule should be selected.
+    fixed: true
+  - action: Select Create policy rule.
+    expected: The category access rule page should open.
+    fixed: true
+  - action: Enter Effective date using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select the category named in Test Data.
+    expected: The category should be selected.
+    fixed: true
+  - action: Select the right arrow to add to the Selected categories list.
+    expected: The category should appear in Selected categories.
+    fixed: true
+  - action: Select OK.
+    expected: The purchasing policy should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/set-up-policies-procurement-category-hierarchies
+    title: Set up policies for procurement category hierarchies
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says if Create policy rule is dimmed, retire the active rule first.'
+  - 'Learn names Include subcategories and Include parent rule.'
+  - 'Learn says parent categories are also added when you select a category.'
+
+- id: OOB-SCM-PROC-POL-CATPOL-001
+  title: Create a category policy rule
+  entity: purchasing policy
+  app: Supply Chain Management
+  preconditions:
+  - The purchasing policy is open.
+  triggers:
+  - '(?i)^\s*create (a |the )?category policy rule\b'
+  required_fields: []
+  steps:
+  - action: Select Create policy rule.
+    expected: The category policy rule page should open.
+    fixed: true
+  - action: Enter Effective date using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Add.
+    expected: A category row should be displayed.
+    fixed: true
+  - action: Enter Category and Vendor selection using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Close.
+    expected: The purchasing policy should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/set-up-policies-procurement-category-hierarchies
+    title: Set up policies for procurement category hierarchies
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says Vendor selection controls which kind of vendors can be selected for the category when requisitions are created.'
+  - 'Learn says these policy rules apply to requisitions of type Consumption, and replenishment uses Replenishment category access policy rule.'
+
+- id: OOB-SCM-PROC-RISK-THRESH-001
+  title: Set supply risk assessment thresholds
+  entity: supply risk assessment parameters
+  app: Supply Chain Management
+  preconditions:
+  - The Supply risk assessment parameters page is open.
+  triggers:
+  - '(?i)^\s*set supply risk assessment thresholds\b'
+  - '(?i)^\s*configure supply risk assessment parameters\b'
+  required_fields: []
+  steps:
+  - action: Select the General tab.
+    expected: The General tab should be displayed.
+    fixed: true
+  - action: Enter Requested receipt date acceptance rate, In-full delivery rate, On-Time delivery rate, and On-time in-full delivery rate using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: 'On the Action Pane, select Save.'
+    expected: The parameters should remain displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/supply-risk-assessment-configuration
+    title: Configure supply risk assessment
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Setup > Supply risk assessment parameters, and this recipe starts with that page open.'
+  - 'Learn says each rate threshold defaults to 96 percent, and that default is not copied into the step.'
+
+- id: OOB-SCM-PROC-RISK-CACHE-001
+  title: Enable the supply risk assessment data cache
+  entity: data set cache configuration
+  app: Supply Chain Management
+  preconditions:
+  - The Data set cache configuration page is open.
+  triggers:
+  - '(?i)^\s*enable (the )?supply risk assessment data cache\b'
+  - '(?i)^\s*configure vendsupplyriskcachedataset\b'
+  required_fields: []
+  steps:
+  - action: 'On the Action Pane, select Edit.'
+    expected: The page should be editable.
+    fixed: true
+  - action: Select the row where Consumer is VendSupplyRiskCacheDataSet.
+    expected: The VendSupplyRiskCacheDataSet row should be selected.
+    fixed: true
+  - action: Enter Enabled, Refresh frequency (seconds), and Manual refresh using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: 'On the Action Pane, select Save.'
+    expected: The configuration should remain displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/supply-risk-assessment-configuration
+    title: Configure supply risk assessment
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to visit the Supply risk assessment workspace at least once after enabling the feature so the cache configuration is available.'
+  - 'Learn says to go to System administration > Setup > Data cache > Data set cache configuration, and this recipe starts with that page open.'
+
+- id: OOB-SCM-PROC-RISK-REFRESH-001
+  title: Refresh supply risk assessment workspace data
+  entity: supply risk assessment
+  app: Supply Chain Management
+  preconditions:
+  - The Supply risk assessment workspace is open.
+  triggers:
+  - '(?i)^\s*refresh supply risk assessment workspace data\b'
+  required_fields: []
+  steps:
+  - action: Select the Overview tab.
+    expected: The Overview tab should be displayed.
+    fixed: true
+  - action: 'On the Data refresh status tile, select Refresh data.'
+    expected: The refresh should start.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/supply-risk-assessment-configuration
+    title: Configure supply risk assessment
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says Refresh data is available when Manual refresh is selected on the cache configuration.'
+
+- id: OOB-SCM-PROC-RISK-CUBE-001
+  title: Refresh the Purchase cube entity store
+  entity: entity store
+  app: Supply Chain Management
+  preconditions:
+  - The Entity store page is open.
+  triggers:
+  - '(?i)^\s*refresh (the )?purchase cube entity store\b'
+  required_fields: []
+  steps:
+  - action: 'In the list pane, select Purchase cube.'
+    expected: Purchase cube should be selected.
+    fixed: true
+  - action: 'On the Action Pane, select Edit.'
+    expected: The record should be editable.
+    fixed: true
+  - action: Select Refresh.
+    expected: The refresh process should start.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/supply-risk-assessment-configuration
+    title: Configure supply risk assessment
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to System administration > Setup > Entity store, and this recipe starts with that page open.'
+  - 'Learn says the refresh takes about 15 minutes, and that duration is not a UI label.'
+
+- id: OOB-SCM-PROC-RISK-REPORT-001
+  title: Open the supply risk assessment report
+  entity: supply risk assessment
+  app: Supply Chain Management
+  preconditions:
+  - The Supply risk assessment inquiry page is open.
+  triggers:
+  - '(?i)^\s*open (the )?supply risk assessment report\b'
+  - '(?i)^\s*open (the )?power bi supply risk assessment report\b'
+  required_fields: []
+  steps:
+  - action: Select the report named in Test Data.
+    expected: The report should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/supply-risk-assessment-reports
+    title: Power BI reports for risks analysis and performance ranking
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Inquiries and reports > Supply risk assessment > Supply risk assessment, and this recipe starts with that page open.'
+  - 'Learn also names the Supply risk assessment link on the Links FastTab of the workspace.'
+  - 'Learn does not print a click sequence inside the Power BI report.'
+
+- id: OOB-SCM-PROC-RECEIPT-AUTO-001
+  title: Open the Product receipt journal page
+  entity: product receipt
+  app: Supply Chain Management
+  preconditions:
+  - The Product receipt journal page is open.
+  triggers:
+  - '(?i)^\s*open (the )?product receipt journal page\b'
+  - '(?i)^\s*auto post product receipts against purchase orders\b'
+  required_fields: []
+  steps:
+  - action: Select the product receipt named in Test Data.
+    expected: The product receipt journal should be selected.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/product-receipt-against-purchase-orders
+    title: Product receipt against purchase orders
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Purchase orders > Receiving Products > Product receipt, and this recipe starts with that page open.'
+  - 'Learn describes preregistration, registration, and auto posting and does not print a full numbered posting sequence on this page beyond opening the journal page.'
+
+- id: OOB-SCM-PROC-VC-ROLE-001
+  title: Set an external role for vendor collaboration
+  entity: external role
+  app: Supply Chain Management
+  preconditions:
+  - The External roles page is open.
+  triggers:
+  - '(?i)^\s*set (an |the )?external role for vendor collaboration\b'
+  - '(?i)^\s*add (a |the )?vendor party role on external roles\b'
+  required_fields: []
+  steps:
+  - action: Select New.
+    expected: A new external role row should be displayed.
+    fixed: true
+  - action: Enter security role and Vendor party role using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/set-up-maintain-vendor-collaboration
+    title: Set up and maintain vendor collaboration
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to select System administration > Security > External roles, and this recipe starts with that page open.'
+  - 'Learn prints Select New, and then select a security role and the Vendor party role.'
+
+- id: OOB-SCM-PROC-VC-PROSP-001
+  title: Set an external role for prospective vendors
+  entity: external role
+  app: Supply Chain Management
+  preconditions:
+  - The External roles page is open.
+  triggers:
+  - '(?i)^\s*set (an |the )?external role for prospective vendors\b'
+  - '(?i)^\s*add (the )?prospective vendor party role\b'
+  required_fields: []
+  steps:
+  - action: Select New.
+    expected: A new external role row should be displayed.
+    fixed: true
+  - action: Enter security role and Prospective vendor party role using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/set-up-maintain-vendor-collaboration
+    title: Set up and maintain vendor collaboration
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn prints Select New, and then select a security role and the Prospective vendor party role.'
+
+- id: OOB-SCM-PROC-VC-CONTACT-001
+  title: Add a vendor collaboration contact
+  entity: vendor
+  app: Supply Chain Management
+  preconditions:
+  - The vendor contacts page is open.
+  triggers:
+  - '(?i)^\s*add (a |the )?vendor collaboration contact\b'
+  - '(?i)^\s*create (a |the )?vendor collaboration contact person\b'
+  required_fields: []
+  steps:
+  - action: Select New.
+    expected: A new contact person should be displayed.
+    fixed: true
+  - action: 'Enter {fields} using Test Data.'
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Create.
+    expected: The contact person should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/manage-vendor-collaboration-users
+    title: Manage vendor collaboration users
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn prints Select New, Enter the contact person details, Select Create.'
+  - 'Learn does not name the contact person detail fields.'
+
+- id: OOB-SCM-PROC-VC-PROVISION-001
+  title: Provision a vendor collaboration user
+  entity: vendor collaboration user request
+  app: Supply Chain Management
+  preconditions:
+  - The vendor collaboration user request is open.
+  triggers:
+  - '(?i)^\s*provision (a |the )?vendor collaboration user\b'
+  - '(?i)^\s*submit (a |the )?vendor collaboration user request\b'
+  required_fields: []
+  steps:
+  - action: Enter email address using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Set the Vendor collaboration access allowed option to Yes for the legal entities named in Test Data.
+    expected: Vendor collaboration access allowed should show Yes.
+    fixed: true
+  - action: Select Submit.
+    expected: The request should remain displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/manage-vendor-collaboration-users
+    title: Manage vendor collaboration users
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says the email address is used to sign in, and that consumer domains cannot be used.'
+  - 'Learn names Inactivate a user and Modify security roles as other requests that use Business justification and Submit.'
+
+- id: OOB-SCM-PROC-VEND-NEW-001
+  title: Create a vendor account
+  entity: vendor
+  app: Supply Chain Management
+  preconditions:
+  - The All vendors page is open.
+  triggers:
+  - '(?i)^\s*create (a |the )?vendor account\b'
+  - '(?i)^\s*add (a |the )?new vendor account\b'
+  required_fields: []
+  steps:
+  - action: 'On the Action Pane, select New.'
+    expected: The new vendor should be displayed.
+    fixed: true
+  - action: Enter Vendor account, Name, Group, Number of employees, and Organization number using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-vendor-account
+    title: Create a vendor account
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Vendors > All vendors, and this recipe starts with that list open.'
+  - 'Learn says if the vendor is already registered, select it in the Name dropdown so address and contact information are inherited.'
+  - 'Learn says Group is used for vendors that share payment terms, settle period, inventory posting ledger accounts, default ledger accounts, product filter codes, or supply forecast configuration.'
+
+- id: OOB-SCM-PROC-VEND-ADDR-001
+  title: Add an address to a vendor account
+  entity: vendor
+  app: Supply Chain Management
+  preconditions:
+  - The vendor account is open.
+  triggers:
+  - '(?i)^\s*add (an |the )?address to (a |the )?vendor account\b'
+  required_fields: []
+  steps:
+  - action: Expand the Addresses section.
+    expected: The Addresses section should be displayed.
+    fixed: true
+  - action: Select Add.
+    expected: The address dialog should open.
+    fixed: true
+  - action: Enter Purpose, Name or description, and Country/region using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select OK.
+    expected: The vendor account should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-vendor-account
+    title: Create a vendor account
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says Country/region determines the address fields that are presented.'
+  - 'Learn says Purpose can be one or more purposes, such as Invoice.'
+
+- id: OOB-SCM-PROC-VEND-CONTACT-001
+  title: Add contact information to a vendor account
+  entity: vendor
+  app: Supply Chain Management
+  preconditions:
+  - The vendor account is open.
+  triggers:
+  - '(?i)^\s*add contact information to (a |the )?vendor account\b'
+  required_fields: []
+  steps:
+  - action: Expand the Contact information section.
+    expected: The Contact information section should be displayed.
+    fixed: true
+  - action: Select Add.
+    expected: A contact row should be displayed.
+    fixed: true
+  - action: Enter Description, Type, and Contact number/address using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Save.
+    expected: The vendor account should remain displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-vendor-account
+    title: Create a vendor account
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says Type can be Phone when the contact details include a phone number.'
+  - 'Learn says you can select the Primary check box if this is the primary contact.'
+
+- id: OOB-SCM-PROC-VEND-BANK-001
+  title: Create a vendor bank account
+  entity: vendor bank account
+  app: Supply Chain Management
+  preconditions:
+  - The vendor account is open.
+  triggers:
+  - '(?i)^\s*create (a |the )?vendor bank account\b'
+  required_fields: []
+  steps:
+  - action: 'On the Action Pane, select Vendor.'
+    expected: The Vendor commands should be displayed.
+    fixed: true
+  - action: Select Bank accounts.
+    expected: The bank accounts page should open.
+    fixed: true
+  - action: 'On the Action Pane, select New.'
+    expected: A new bank account should be displayed.
+    fixed: true
+  - action: Enter Bank account, Name, Bank groups, Routing number type, Bank account number, SWIFT code, and IBAN using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Expand the Setup section.
+    expected: The Setup section should be displayed.
+    fixed: true
+  - action: Enter Text code, Message to bank, Exchange reference, and Currency using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Expand the Contact information section.
+    expected: The Contact information section should be displayed.
+    fixed: true
+  - action: Enter Telephone using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Save.
+    expected: The vendor bank account should remain displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-vendor-bank-account
+    title: Create a vendor bank account
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to select the vendor and then the Vendor account ID link, and this recipe starts with the vendor open.'
+  - 'Learn names Address, Prenotes, and Payment sections and the Payment Bank account field to select the account just created.'
+  - 'This procedure is split so the Payment assignment can be a separate action on the vendor.'
+
+- id: OOB-SCM-PROC-VEND-BANK-PAY-001
+  title: Assign a bank account on a vendor payment
+  entity: vendor
+  app: Supply Chain Management
+  preconditions:
+  - The vendor account is open.
+  triggers:
+  - '(?i)^\s*assign (a |the )?bank account on (a |the )?vendor\b'
+  - '(?i)^\s*set (the )?vendor payment bank account\b'
+  required_fields: []
+  steps:
+  - action: Select Edit.
+    expected: The vendor should be editable.
+    fixed: true
+  - action: Expand the Payment section.
+    expected: The Payment section should be displayed.
+    fixed: true
+  - action: Enter Bank account using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Save.
+    expected: The vendor should remain displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-vendor-bank-account
+    title: Create a vendor bank account
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn prints Expand the Payment section, then In the Bank account field, select the account that you just created, then Select Save.'
+
+- id: OOB-SCM-PROC-VEND-MERGE-001
+  title: Merge vendor records across legal entities
+  entity: vendor
+  app: Supply Chain Management
+  preconditions:
+  - The vendor account is open.
+  triggers:
+  - '(?i)^\s*merge vendor records\b'
+  - '(?i)^\s*merge vendors in different legal entities\b'
+  required_fields: []
+  steps:
+  - action: 'On the Action Pane, select Merge records.'
+    expected: The Merge records action should open.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/set-up-vendor-accounts
+    title: Set up vendor accounts
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - 'Learn names On the Action Pane, select Merge records under Vendors in different legal entities and does not print the completing dialog clicks.'
+
+- id: OOB-SCM-PROC-VEND-INVPARAM-001
+  title: Set default fiscal data from the vendor or invoice account
+  entity: accounts payable parameters
+  app: Supply Chain Management
+  preconditions:
+  - The Accounts payable parameters page is open.
+  triggers:
+  - '(?i)^\s*set default fiscal data from (the )?vendor or invoice account\b'
+  required_fields: []
+  steps:
+  - action: Select the Invoice tab.
+    expected: The Invoice tab should be displayed.
+    fixed: true
+  - action: 'Enter {fields} using Test Data.'
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/set-up-vendor-accounts
+    title: Set up vendor accounts
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Accounts payable > Setup > Accounts payable parameters and open the Invoice tab, and this recipe starts with that page open.'
+  - 'Learn does not name the Invoice tab field that loads default fiscal data.'
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/supply-risk-assessment-overview
+    reason: Overview page of supply risk assessment capabilities with no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/supply-risk-assessment-workspace
+    reason: Concept page describing workspace tiles and FastTabs with no numbered user action sequence beyond opening the workspace.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-invoices-overview
+    reason: Finance vendor invoices overview with no numbered Procurement and sourcing user action sequence.

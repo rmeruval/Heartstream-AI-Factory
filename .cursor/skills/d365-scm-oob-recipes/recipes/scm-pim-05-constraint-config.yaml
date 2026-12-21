@@ -1,0 +1,750 @@
+area: scm-product-information-constraint-config
+recipes:
+  - id: OOB-SCM-PIM-SOLVER-001
+    title: Change the solver strategy for a product configuration model
+    entity: product configuration model
+    app: Supply Chain Management
+    preconditions:
+      - The Product configuration models page is open and a model is selected.
+    triggers:
+      - '(?i)^\s*change (the )?solver strategy for (a |the )?product configuration model\b'
+      - '(?i)^\s*set (the )?solver strategy on (a |the )?product configuration model\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Model properties.'
+        expected: The Edit the model details dialog box should open.
+        fixed: true
+      - action: Enter solver strategy using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/solver-strategy-product-configuration
+        title: Solver strategy for product configuration
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn lists Default, Minimal domains first, Top-down, and Z3.'
+      - Learn recommends Z3 as the default solver strategy and says to try strategies one by one.
+      - Learn does not print an OK control on the Edit the model details dialog box.
+
+  - id: OOB-SCM-PIM-REUSE-001
+    title: Enable reuse of product configurations
+    entity: product configuration model
+    app: Supply Chain Management
+    preconditions:
+      - The Product configuration model details page is open.
+    triggers:
+      - '(?i)^\s*enable reuse of product configurations\b'
+      - '(?i)^\s*set reuse configurations on (a |the )?component\b'
+    required_fields: []
+    steps:
+      - action: Select the General FastTab.
+        expected: The General FastTab should be displayed.
+        fixed: true
+      - action: Enter Reuse configurations using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Attributes FastTab.
+        expected: The Attributes FastTab should be displayed.
+        fixed: true
+      - action: Select the Include in reuse option.
+        expected: Include in reuse should show the selected state.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/reuse-product-configurations
+        title: Reuse product configuration
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Reuse configurations is on the General FastTab for components and subcomponents.
+      - Learn says Include in reuse appears only when the related component is enabled for reuse.
+      - 'Learn says configuration reuse is reset on the General FastTab, and it does not print that reset control label.'
+
+  - id: OOB-SCM-PIM-TABLECON-001
+    title: Add a table constraint to a product configuration model component
+    entity: product configuration model
+    app: Supply Chain Management
+    preconditions:
+      - The product configuration model component is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?table constraint to (a |the )?product configuration model component\b'
+      - '(?i)^\s*include (a |the )?table constraint on (a |the )?configuration model\b'
+    required_fields: []
+    steps:
+      - action: Create a new constraint.
+        expected: A new constraint should be ready.
+        fixed: true
+      - action: Select the table constraint type.
+        expected: The table constraint type should be selected.
+        fixed: true
+      - action: Select the table constraint definition to use.
+        expected: The table constraint definition should be selected.
+        fixed: true
+      - action: Map all fields in the table constraint to attributes in the product configuration model.
+        expected: The table constraint fields should be mapped to attributes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/system-defined-user-defined-table-constraints
+        title: System-defined and user-defined table constraint
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn describes this procedure in prose and does not print the Add or New control labels.
+      - Learn says a system-defined table constraint maps an attribute type to a field in a table.
+
+  - id: OOB-SCM-PIM-COMP-NEW-001
+    title: Create a product model component
+    entity: product configuration model component
+    app: Supply Chain Management
+    preconditions:
+      - The Product configuration models page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?product model component\b'
+      - '(?i)^\s*create product model components\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Model.'
+        expected: The Model tab should be displayed.
+        fixed: true
+      - action: Select Components.
+        expected: The Components page should open.
+        fixed: true
+      - action: Select New.
+        expected: A new component should be ready for entry.
+        fixed: true
+      - action: Enter Name and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/create-product-model-components
+        title: Create product model components
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Products > Product configuration models, and this recipe starts with that page open.'
+      - 'Learn uses demo company USMF, and that value is not copied here.'
+
+  - id: OOB-SCM-PIM-MODEL-NEW-001
+    title: Create a product configuration model
+    entity: product configuration model
+    app: Supply Chain Management
+    preconditions:
+      - The Product configuration models page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?product configuration model\b'
+      - '(?i)^\s*create (a |the )?new product configuration model\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The new product configuration model dialog should open.
+        fixed: true
+      - action: 'Enter Name, Description, Solver strategy, and root component Name using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The product configuration model should open.
+        fixed: true
+      - action: Enter Reuse configurations using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/create-product-configuration-model
+        title: Create a product configuration model
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Products > Product configuration models, and this recipe starts with that page open.'
+      - 'Learn names Name twice, once for the model and once for the root component.'
+      - 'Learn uses demo company USMF, and that value is not copied here.'
+
+  - id: OOB-SCM-PIM-MODEL-ATTR-001
+    title: Add an attribute to a product configuration model
+    entity: product configuration model
+    app: Supply Chain Management
+    preconditions:
+      - The product configuration model is open.
+    triggers:
+      - '(?i)^\s*add (an |the )?attribute to (a |the )?product configuration model\b'
+      - '(?i)^\s*create (an |the )?attribute on (a |the )?product configuration model\b'
+    required_fields: []
+    steps:
+      - action: Expand the Attributes section.
+        expected: The Attributes section should be displayed.
+        fixed: true
+      - action: Select Add.
+        expected: A new attribute row should be added.
+        fixed: true
+      - action: 'In the list, mark the selected row.'
+        expected: The attribute row should be marked.
+        fixed: true
+      - action: 'Enter Name, Solver name, Description, and Attribute type using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Include in reuse check box.
+        expected: Include in reuse should show the selected state.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/create-product-configuration-model
+        title: Create a product configuration model
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Include in reuse is available only when Reuse configurations is selected.
+      - Learn says Solver name must not include spaces or special characters except underscore.
+
+  - id: OOB-SCM-PIM-MODEL-SUB-001
+    title: Add a subcomponent to a product configuration model
+    entity: product configuration model
+    app: Supply Chain Management
+    preconditions:
+      - The product configuration model is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?subcomponent to (a |the )?product configuration model\b'
+      - '(?i)^\s*create (a |the )?subcomponent on (a |the )?product configuration model\b'
+    required_fields: []
+    steps:
+      - action: Expand the Subcomponents section.
+        expected: The Subcomponents section should be displayed.
+        fixed: true
+      - action: Select Add.
+        expected: A new subcomponent row should be added.
+        fixed: true
+      - action: 'In the list, mark the selected row.'
+        expected: The subcomponent row should be marked.
+        fixed: true
+      - action: 'Enter Name, Solver name, Description, and Component using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The subcomponent should remain displayed.
+        fixed: true
+      - action: Select BOM line details.
+        expected: The BOM line details form should open.
+        fixed: true
+      - action: 'Enter Item number, Calculation, and Quantity using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The BOM line details form should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/create-product-configuration-model
+        title: Create a product configuration model
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says each subcomponent must reference a component definition.
+      - Learn says to select the Set check box before Calculation and Quantity.
+      - Learn says to select the Setup tab before Quantity.
+
+  - id: OOB-SCM-PIM-EXPR-ADD-001
+    title: Add an expression constraint to a product configuration model
+    entity: product configuration model
+    app: Supply Chain Management
+    preconditions:
+      - The Product configuration models page is open.
+    triggers:
+      - '(?i)^\s*add (an |the )?expression constraint to (a |the )?product configuration model\b'
+      - '(?i)^\s*create (an |the )?expression constraint on (a |the )?product configuration model\b'
+    required_fields: []
+    steps:
+      - action: 'In the list, find and select the desired record.'
+        expected: The product configuration model should be selected.
+        fixed: true
+      - action: 'In the list, select the link in the selected row.'
+        expected: The product configuration model should open.
+        fixed: true
+      - action: Expand the Constraints section.
+        expected: The Constraints section should be displayed.
+        fixed: true
+      - action: Select Add.
+        expected: A new constraint should be added.
+        fixed: true
+      - action: Select Create.
+        expected: The create constraint dialog should open.
+        fixed: true
+      - action: Enter Name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Edit expression.
+        expected: The expression editor should open.
+        fixed: true
+      - action: Enter ConstraintBody using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Validate.
+        expected: The validate command should run.
+        fixed: true
+      - action: Select Close.
+        expected: The expression editor should close.
+        fixed: true
+      - action: Select OK.
+        expected: The constraint dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/add-expression-constraint-product-configuration-model
+        title: Add an expression constraint to a product configuration model
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Products > Product configuration models, and this recipe starts with that page open.'
+      - 'Learn uses a demo High end speaker model and a demo Implies expression, and those values are not copied here.'
+
+  - id: OOB-SCM-PIM-CALC-TASK-001
+    title: Add a calculation expression to a product configuration model
+    entity: product configuration model
+    app: Supply Chain Management
+    preconditions:
+      - The calculation is open on the product configuration model.
+    triggers:
+      - '(?i)^\s*add (a |the )?calculation expression to (a |the )?product configuration model\b'
+      - '(?i)^\s*edit (the )?calculation expression on (a |the )?product configuration model\b'
+    required_fields: []
+    steps:
+      - action: Select Edit expression.
+        expected: The expression editor should open.
+        fixed: true
+      - action: Enter ConstraintBody using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Validate.
+        expected: The validate command should run.
+        fixed: true
+      - action: Select Close.
+        expected: The expression editor should close.
+        fixed: true
+      - action: Select OK.
+        expected: The calculation dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/add-calculation-product-configuration-model
+        title: Add a calculation to a product configuration model
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn starts this task recording at Edit expression and does not print the earlier navigation steps.
+      - 'Learn uses a demo If expression for cabinet finish, and that value is not copied here.'
+      - 'Learn prints Click Edit expression, Click Validate, Click Close, and Click OK.'
+      - 'Learn prints ConstraintBody as the expression field on this task, while the calculations article prints Enter a calculation.'
+
+  - id: OOB-SCM-PIM-MODELBOM-ADD-001
+    title: Add a BOM line to a product configuration model
+    entity: product configuration model
+    app: Supply Chain Management
+    preconditions:
+      - The Product configuration models page is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?bom line to (a |the )?product configuration model\b'
+      - '(?i)^\s*maintain bom for (a |the )?product configuration model\b'
+    required_fields: []
+    steps:
+      - action: 'In the list, find and select the desired record.'
+        expected: The product configuration model should be selected.
+        fixed: true
+      - action: 'In the list, select the link in the selected row.'
+        expected: The product configuration model should open.
+        fixed: true
+      - action: Expand the BOM lines section.
+        expected: The BOM lines section should be displayed.
+        fixed: true
+      - action: Select Add.
+        expected: A new BOM line should be added.
+        fixed: true
+      - action: Enter Name and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The BOM line should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/maintain-bom-product-configuration-model
+        title: Maintain BOM for a product configuration model
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Products > Product configuration models, and this recipe starts with that page open.'
+      - 'Learn uses demo model High end speaker and item M0055, and those values are not copied here.'
+
+  - id: OOB-SCM-PIM-MODELBOM-DET-001
+    title: Enter BOM line details for a product configuration model
+    entity: product configuration model
+    app: Supply Chain Management
+    preconditions:
+      - The BOM line is selected on the product configuration model.
+    triggers:
+      - '(?i)^\s*enter bom line details for (a |the )?product configuration model\b'
+      - '(?i)^\s*open bom line details on (a |the )?product configuration model\b'
+    required_fields: []
+    steps:
+      - action: Select BOM line details.
+        expected: The BOM line details form should open.
+        fixed: true
+      - action: Enter Item number using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Set check box.
+        expected: The Set check box should be selected.
+        fixed: true
+      - action: Enter Calculation using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Setup tab.
+        expected: The Setup tab should be displayed.
+        fixed: true
+      - action: Select the Set check box.
+        expected: The Set check box should be selected.
+        fixed: true
+      - action: Enter Quantity using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Dimension tab.
+        expected: The Dimension tab should be displayed.
+        fixed: true
+      - action: Select OK.
+        expected: The BOM line details form should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/maintain-bom-product-configuration-model
+        title: Maintain BOM for a product configuration model
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Calculation Yes includes the BOM line in cost calculations.
+      - Learn says each property can take a fixed value or be mapped to an attribute.
+
+  - id: OOB-SCM-PIM-MODELROUTE-ADD-001
+    title: Add a route operation to a product configuration model
+    entity: product configuration model
+    app: Supply Chain Management
+    preconditions:
+      - The Product configuration models page is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?route operation to (a |the )?product configuration model\b'
+      - '(?i)^\s*maintain (a |the )?route for (a |the )?product model\b'
+    required_fields: []
+    steps:
+      - action: 'In the list, find and select the desired record.'
+        expected: The product configuration model should be selected.
+        fixed: true
+      - action: 'In the list, select the link in the selected row.'
+        expected: The product configuration model should open.
+        fixed: true
+      - action: Expand the Route operations section.
+        expected: The Route operations section should be displayed.
+        fixed: true
+      - action: Select Add.
+        expected: A new route operation should be added.
+        fixed: true
+      - action: Enter Name and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The route operation should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/maintain-route-product-model
+        title: Maintain a route for a product model
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Products > Product configuration models, and this recipe starts with that page open.'
+      - 'Learn uses demo model High end speaker, and that value is not copied here.'
+
+  - id: OOB-SCM-PIM-MODELROUTE-DET-001
+    title: Enter route operation details for a product model
+    entity: product configuration model
+    app: Supply Chain Management
+    preconditions:
+      - The route operation is selected on the product configuration model.
+    triggers:
+      - '(?i)^\s*enter route operation details for (a |the )?product model\b'
+      - '(?i)^\s*open route operation details on (a |the )?product configuration model\b'
+    required_fields: []
+    steps:
+      - action: Select Route operation details.
+        expected: The route operation details should open.
+        fixed: true
+      - action: Enter Operation, operation number, and Route group using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Setup tab.
+        expected: The Setup tab should be displayed.
+        fixed: true
+      - action: Select the Times tab.
+        expected: The Times tab should be displayed.
+        fixed: true
+      - action: Enter Process quantity and Hours/time using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Set check box.
+        expected: The Set check box should be selected.
+        fixed: true
+      - action: Enter Run time using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Resource requirements tab.
+        expected: The Resource requirements tab should be displayed.
+        fixed: true
+      - action: Select Add.
+        expected: A resource requirement row should be added.
+        fixed: true
+      - action: 'In the list, mark the selected row.'
+        expected: The resource requirement row should be marked.
+        fixed: true
+      - action: Enter Requirement type and Requirement using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The route operation details should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/maintain-route-product-model
+        title: Maintain a route for a product model
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn prints Oper. No., Process qty., and Hours/time as those labels.'
+
+  - id: OOB-SCM-PIM-PRICE-CURR-001
+    title: Set the default currency for constraint-based price models
+    entity: product information management parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Product information management parameters page is open.
+    triggers:
+      - '(?i)^\s*set (the )?default currency for constraint-based price models\b'
+      - '(?i)^\s*set (the )?product information management default currency\b'
+    required_fields: []
+    steps:
+      - action: Open the Constraint-Based product configuration models tab.
+        expected: The Constraint-Based product configuration models tab should be displayed.
+        fixed: true
+      - action: Enter Default currency and Attach using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/attribute-based-product-configurator
+        title: Attribute-based sales prices for constraint-based product configuration
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Setup > Product information management parameters, and this recipe starts with that page open.'
+      - Learn prints Constraint-Based with that capitalization.
+      - Learn says Attach is in the Price model section.
+
+  - id: OOB-SCM-PIM-PRICE-EDIT-001
+    title: Edit a sales price model for a product configuration model
+    entity: product configuration model
+    app: Supply Chain Management
+    preconditions:
+      - The Product configuration models page is open.
+    triggers:
+      - '(?i)^\s*edit (a |the )?sales price model for (a |the )?product configuration model\b'
+      - '(?i)^\s*build (a |the )?sales price model for constraint-based configuration\b'
+    required_fields: []
+    steps:
+      - action: Select the target product configuration model.
+        expected: The product configuration model should be selected.
+        fixed: true
+      - action: 'On the Action pane, open the Model tab.'
+        expected: The Model tab should be displayed.
+        fixed: true
+      - action: 'From the Set up group, select Price models.'
+        expected: The Price models page should open.
+        fixed: true
+      - action: Select a price model or add a new one to the grid.
+        expected: The price model should be selected.
+        fixed: true
+      - action: Select Edit.
+        expected: The price model edit page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/attribute-based-product-configurator
+        title: Attribute-based sales prices for constraint-based product configuration
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Products > Product configuration models, and this recipe starts with that page open.'
+      - 'Learn uses demo currency amounts in the example, and those values are not copied here.'
+
+  - id: OOB-SCM-PIM-PRICE-TEST-001
+    title: Test a sales price model
+    entity: price model
+    app: Supply Chain Management
+    preconditions:
+      - The price model edit page is open.
+    triggers:
+      - '(?i)^\s*test (a |the )?sales price model\b'
+      - '(?i)^\s*test attribute-based sales prices\b'
+    required_fields: []
+    steps:
+      - action: Select Test on the Action Pane.
+        expected: The Test product model dialog box should open.
+        fixed: true
+      - action: Select View price breakdown.
+        expected: The price breakdown download should start.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/attribute-based-product-configurator
+        title: Attribute-based sales prices for constraint-based product configuration
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says View price breakdown downloads an Excel document.
+
+  - id: OOB-SCM-PIM-PRICE-METHOD-001
+    title: Set attribute-based sales prices for the product model version
+    entity: product configuration model
+    app: Supply Chain Management
+    preconditions:
+      - The Product configuration models page is open.
+    triggers:
+      - '(?i)^\s*set attribute-based sales prices for (the )?product model version\b'
+      - '(?i)^\s*set (the )?pricing method to attribute based\b'
+    required_fields: []
+    steps:
+      - action: Select the target product configuration model.
+        expected: The product configuration model should be selected.
+        fixed: true
+      - action: 'On the Action Pane, open the Model tab.'
+        expected: The Model tab should be displayed.
+        fixed: true
+      - action: 'From the Product model details group, select Versions.'
+        expected: The Versions page should open.
+        fixed: true
+      - action: Enter Pricing method using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/attribute-based-product-configurator
+        title: Attribute-based sales prices for constraint-based product configuration
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Pricing method must be set to Attribute based.
+
+  - id: OOB-SCM-PIM-MODEL-APPROVE-001
+    title: Approve a product configuration model version
+    entity: product configuration model
+    app: Supply Chain Management
+    preconditions:
+      - The Product configuration models page is open.
+    triggers:
+      - '(?i)^\s*approve (a |the )?product configuration model\b'
+      - '(?i)^\s*approve (a |the )?product configuration model version\b'
+    required_fields: []
+    steps:
+      - action: 'In the list, find and select the desired record.'
+        expected: The product configuration model should be selected.
+        fixed: true
+      - action: Select Versions.
+        expected: The Versions page should open.
+        fixed: true
+      - action: Select New.
+        expected: A new version should be ready for entry.
+        fixed: true
+      - action: 'Enter Product number, From date, and To date using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Approve to open the drop dialog.
+        expected: The Approve dialog should open.
+        fixed: true
+      - action: Enter Approved by using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Approve dialog should close.
+        fixed: true
+      - action: Enter Pricing method using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/approve-product-configuration-model
+        title: Approve a product configuration model
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Products > Product configuration models, and this recipe starts with that page open.'
+      - Learn says only product masters with constraint-based configuration technology appear in the Product number list.
+      - 'Learn uses demo model High end speaker and company USMF, and those values are not copied here.'
+      - 'Learn says it is only possible to have one product active for one product model at a time, and this recipe does not state that as an expected business result.'
+
+  - id: OOB-SCM-PIM-MODEL-EXPORT-001
+    title: Export data for a product configuration model
+    entity: product configuration model
+    app: Supply Chain Management
+    preconditions:
+      - The Product configuration models page is open.
+    triggers:
+      - '(?i)^\s*export data for (a |the )?product configuration model\b'
+      - '(?i)^\s*export (a |the )?product model\b'
+    required_fields: []
+    steps:
+      - action: 'In the list, find and select the desired record.'
+        expected: The product configuration model should be selected.
+        fixed: true
+      - action: 'On the Action Pane, select Model.'
+        expected: The Model tab should be displayed.
+        fixed: true
+      - action: Select Export product model.
+        expected: The export should start.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/transfer-data-product-models
+        title: Transfer data for product models
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Products > Product configuration models, and this recipe starts with that page open.'
+      - Learn says download behavior varies by browser security settings.
+      - 'Learn uses demo model High end speaker and company USMF, and those values are not copied here.'
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/configuration-rules
+    reason: Concept page that describes dimension-based configuration rules and has no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/expression-constraints-table-constraints-product-configuration-models
+    reason: Concept page that explains expression and table constraints and has no numbered user action sequence.

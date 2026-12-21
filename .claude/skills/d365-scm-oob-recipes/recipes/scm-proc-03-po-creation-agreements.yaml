@@ -1,0 +1,777 @@
+area: scm-procurement-po-creation-agreements
+recipes:
+- id: OOB-SCM-PROC-PO-BUDGET-001
+  title: Create a purchase order governed by budget
+  entity: purchase order
+  app: Supply Chain Management
+  preconditions:
+  - The All purchase orders page is open.
+  triggers:
+  - '(?i)^\s*create (a |the )?purchase order governed by budget\b'
+  required_fields: []
+  steps:
+  - action: Select New.
+    expected: The Create purchase order dialog should open.
+    fixed: true
+  - action: Enter Vendor account using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Expand the General FastTab.
+    expected: The General FastTab should be displayed.
+    fixed: true
+  - action: Enter Accounting date using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select OK.
+    expected: The purchase order should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchase-order-governed-by-budget
+    title: Create a purchase order governed by budget
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Purchase orders > All purchase orders, and this recipe starts with that list open.'
+  - 'Learn also shows Budget control configuration tabs and does not include those as required clicks in this recipe.'
+
+- id: OOB-SCM-PROC-PO-BUDGET-DIST-001
+  title: Distribute amounts on a budget-governed purchase order line
+  entity: purchase order
+  app: Supply Chain Management
+  preconditions:
+  - The purchase order is open.
+  triggers:
+  - '(?i)^\s*distribute amounts on (a |the )?budget-governed purchase order line\b'
+  - '(?i)^\s*distribute amounts on (a |the )?purchase order line\b'
+  required_fields: []
+  steps:
+  - action: 'On the Purchase order lines FastTab, select Add line.'
+    expected: A new purchase order line should be displayed.
+    fixed: true
+  - action: 'Enter {fields} using Test Data.'
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: 'On the Purchase order lines FastTab toolbar, select Financials.'
+    expected: The Financials commands should be displayed.
+    fixed: true
+  - action: Select Distribute amounts.
+    expected: The distributions should be displayed.
+    fixed: true
+  - action: Enter Ledger account using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchase-order-governed-by-budget
+    title: Create a purchase order governed by budget
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn prints On the Purchase order lines FastTab toolbar, select Financials > Distribute amounts.'
+  - 'Learn does not name the purchase order line item fields.'
+
+- id: OOB-SCM-PROC-PO-BUDGET-CHK-001
+  title: Perform budget checking on a purchase order line
+  entity: purchase order
+  app: Supply Chain Management
+  preconditions:
+  - The purchase order is open and a line is selected.
+  triggers:
+  - '(?i)^\s*perform budget checking on (a |the )?purchase order\b'
+  - '(?i)^\s*view budget check errors or warnings on (a |the )?purchase order\b'
+  required_fields: []
+  steps:
+  - action: 'On the Purchase order lines FastTab toolbar, select Financials.'
+    expected: The Financials commands should be displayed.
+    fixed: true
+  - action: Select Perform budget checking.
+    expected: The budget check should run.
+    fixed: true
+  - action: 'On the Purchase order lines FastTab toolbar, select Financials.'
+    expected: The Financials commands should be displayed.
+    fixed: true
+  - action: Select Budget check errors or warnings.
+    expected: The Budget check errors or warnings dialog should open.
+    fixed: true
+  - action: Select Close.
+    expected: The dialog should close.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchase-order-governed-by-budget
+    title: Create a purchase order governed by budget
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to check the results of the check and then select Close.'
+  - 'Learn does not print the budget check result values, and those results are a business outcome.'
+
+- id: OOB-SCM-PROC-PO-SCHED-001
+  title: Create a purchase order delivery schedule
+  entity: purchase order
+  app: Supply Chain Management
+  preconditions:
+  - The purchase order is open and a line is selected.
+  triggers:
+  - '(?i)^\s*create (a |the )?purchase order delivery schedule\b'
+  - '(?i)^\s*add (a |the )?delivery schedule (on |to )(a |the )?purchase order\b'
+  required_fields: []
+  steps:
+  - action: Select Purchase order line.
+    expected: The Purchase order line commands should be displayed.
+    fixed: true
+  - action: Select Delivery schedule.
+    expected: The Delivery schedule page should open.
+    fixed: true
+  - action: Enter Quantity using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select New.
+    expected: A new delivery schedule line should be displayed.
+    fixed: true
+  - action: Enter Quantity and receipt date using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Expand the Charges conversion section.
+    expected: The Charges conversion section should be displayed.
+    fixed: true
+  - action: Select OK.
+    expected: The purchase order should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchase-order-delivery-schedule
+    title: Create a purchase order with a delivery schedule
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Purchase orders > All purchase orders to create the order, and this recipe starts with the order open.'
+  - 'Learn names Copy gross amounts and Allocate to delivery lines in Charges conversion.'
+  - 'Learn says the original line becomes a Commercial line marked with a distinct icon, and that result is a business outcome.'
+
+- id: OOB-SCM-PROC-PO-ONETIME-001
+  title: Create a purchase order for a one-time supplier
+  entity: purchase order
+  app: Supply Chain Management
+  preconditions:
+  - The All purchase orders page is open.
+  triggers:
+  - '(?i)^\s*create (a |the )?purchase order for (a |the )?one-time supplier\b'
+  - '(?i)^\s*create (a |the )?one-time supplier purchase order\b'
+  required_fields: []
+  steps:
+  - action: Select New.
+    expected: The Create purchase order dialog should open.
+    fixed: true
+  - action: Select Yes in the One-time supplier field.
+    expected: One-time supplier should show Yes.
+    fixed: true
+  - action: Enter Name using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select OK.
+    expected: The purchase order should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchase-order-one-time-supplier
+    title: Create a purchase order for a one-time supplier
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says a vendor account is automatically created based on the template specified on the General tab in the Accounts payable parameters page.'
+  - 'Learn says the invoice will account a due transaction on the vendor account that was created with the order, and that result is a business outcome.'
+
+- id: OOB-SCM-PROC-PO-AGREE-001
+  title: Apply a purchase agreement when creating a purchase order
+  entity: purchase order
+  app: Supply Chain Management
+  preconditions:
+  - The Purchase order preparation workspace is open.
+  triggers:
+  - '(?i)^\s*apply (a |the )?purchase agreement when creating (a |the )?purchase order\b'
+  - '(?i)^\s*create (a |the )?purchase order from (a |the )?purchase agreement\b'
+  required_fields: []
+  steps:
+  - action: 'On the Action Pane, select New purchase order.'
+    expected: The Create purchase order dialog should open.
+    fixed: true
+  - action: Expand the General FastTab.
+    expected: The General FastTab should be displayed.
+    fixed: true
+  - action: Enter Purchase agreement using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Yes.
+    expected: The confirmation should be accepted.
+    fixed: true
+  - action: Select OK.
+    expected: The purchase order should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchase-release-order-purchase-agreement
+    title: Apply a purchase agreement when creating a purchase order
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Workspaces > Purchase order preparation, and this recipe starts with that workspace open.'
+  - 'Learn says all available agreements for the vendor are listed in Purchase agreement.'
+  - 'Learn does not name the dialog that follows selecting the agreement before Yes.'
+
+- id: OOB-SCM-PROC-PO-AGREE-LINE-001
+  title: Add a purchase agreement line to a purchase order
+  entity: purchase order
+  app: Supply Chain Management
+  preconditions:
+  - The purchase order created from a purchase agreement is open.
+  triggers:
+  - '(?i)^\s*add (a |the )?purchase agreement line to (a |the )?purchase order\b'
+  required_fields: []
+  steps:
+  - action: Enter Item number, Site, and Quantity using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Update line.
+    expected: The Update line commands should be displayed.
+    fixed: true
+  - action: Select Attached.
+    expected: The purchase agreement details should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchase-release-order-purchase-agreement
+    title: Apply a purchase agreement when creating a purchase order
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says if there are specific inventory or location dimensions on the commitment, you must enter the same values on the purchase order line.'
+  - 'Learn names Max is enforced and fixed price and discount on the Attached details.'
+  - 'Learn also names On the Action Pane, select General, then Purchase agreement, as a separate lookup path.'
+
+- id: OOB-SCM-PROC-PO-RETURN-001
+  title: Create a purchase return order
+  entity: purchase order
+  app: Supply Chain Management
+  preconditions:
+  - The All purchase orders page is open.
+  triggers:
+  - '(?i)^\s*create (a |the )?purchase return order\b'
+  - '(?i)^\s*create (a |the )?purchase credit note\b'
+  required_fields: []
+  steps:
+  - action: Select New.
+    expected: The Create purchase order dialog should open.
+    fixed: true
+  - action: Enter Vendor account using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select OK.
+    expected: The purchase order should be displayed.
+    fixed: true
+  - action: 'On the Action Pane, select Purchase.'
+    expected: The Purchase commands should be displayed.
+    fixed: true
+  - action: Select Credit note.
+    expected: The copy page should open.
+    fixed: true
+  - action: Expand the Parameters section.
+    expected: The Parameters section should be displayed.
+    fixed: true
+  - action: Expand the Invoices section.
+    expected: The Invoices section should be displayed.
+    fixed: true
+  - action: Select the check box for the line named in Test Data.
+    expected: The invoice line should be marked.
+    fixed: true
+  - action: Expand the Selected lines or header to be copied section.
+    expected: The selected lines should be displayed.
+    fixed: true
+  - action: Select OK.
+    expected: The return purchase order should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchase-return-order
+    title: Create a purchase return order
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says the Credit note page is configured to support creating a return order that offsets vendor invoices.'
+  - 'Learn says Quantity shows a negative value for each item being returned.'
+  - 'Learn names Select Marking after the copy and does not include that as a required click in this recipe.'
+
+- id: OOB-SCM-PROC-PO-RETURN-SHIP-001
+  title: Record the shipment of a purchase return order
+  entity: purchase order
+  app: Supply Chain Management
+  preconditions:
+  - The purchase return order is open.
+  triggers:
+  - '(?i)^\s*record (the )?shipment of (a |the )?purchase return order\b'
+  - '(?i)^\s*confirm and ship (a |the )?purchase return order\b'
+  required_fields: []
+  steps:
+  - action: Select Actions.
+    expected: The Actions commands should be displayed.
+    fixed: true
+  - action: Select Confirm.
+    expected: The purchase return order should remain displayed.
+    fixed: true
+  - action: 'On the Action Pane, select Receive.'
+    expected: The Receive commands should be displayed.
+    fixed: true
+  - action: Select Product receipt.
+    expected: The product receipt dialog should open.
+    fixed: true
+  - action: 'In the Quantity field, select Ordered quantity.'
+    expected: Quantity should show Ordered quantity.
+    fixed: true
+  - action: Enter Product receipt using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select OK.
+    expected: The purchase return order should remain displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchase-return-order
+    title: Create a purchase return order
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn prints Select Actions > Confirm.'
+  - 'Learn says Ordered quantity ensures the shipment processes the full ordered quantity.'
+  - 'Learn says a product receipt journal is created, and that result is a business outcome.'
+
+- id: OOB-SCM-PROC-PO-PROJECT-001
+  title: Create a project purchase order
+  entity: purchase order
+  app: Supply Chain Management
+  preconditions:
+  - The project is open on All projects.
+  triggers:
+  - '(?i)^\s*create (a |the )?project purchase order\b'
+  required_fields: []
+  steps:
+  - action: 'On the Action Pane, select Manage.'
+    expected: The Manage commands should be displayed.
+    fixed: true
+  - action: Select Item task.
+    expected: The Item task commands should be displayed.
+    fixed: true
+  - action: Select Purchase order.
+    expected: The Create purchase order dialog should open.
+    fixed: true
+  - action: Enter Vendor account, Site, and Warehouse using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select OK.
+    expected: The purchase order should be displayed.
+    fixed: true
+  - action: Enter Item number using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Expand the Line details section.
+    expected: The Line details section should be displayed.
+    fixed: true
+  - action: Select the Project tab.
+    expected: The Project tab should be displayed.
+    fixed: true
+  - action: Select Save.
+    expected: The purchase order should remain displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-project-purchase-order
+    title: Create project purchase order
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Project management and accounting > Projects > All projects, and this recipe starts with the project open.'
+  - 'Learn prints Click Item task then Click Purchase order.'
+  - 'Learn says Item number can be the item number or a procurement category.'
+  - 'Learn says to verify that sales and cost prices are available on the Project tab.'
+
+- id: OOB-SCM-PROC-PO-REPEAT-001
+  title: Create a repeat purchase order from another document
+  entity: purchase order
+  app: Supply Chain Management
+  preconditions:
+  - The All purchase orders page is open.
+  triggers:
+  - '(?i)^\s*create (a |the )?repeat purchase order\b'
+  - '(?i)^\s*copy (a |the )?purchase order from all\b'
+  required_fields: []
+  steps:
+  - action: Select New.
+    expected: The Create purchase order dialog should open.
+    fixed: true
+  - action: Enter Vendor account using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select OK.
+    expected: The purchase order should be displayed.
+    fixed: true
+  - action: 'On the Action Pane, open the Purchase order tab and, from the Copy group, select From all.'
+    expected: The Copy from other documents dialog should open.
+    fixed: true
+  - action: Expand the Parameters FastTab.
+    expected: The Parameters FastTab should be displayed.
+    fixed: true
+  - action: 'Enter {fields} using Test Data.'
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: 'In the Purchase orders section, select the lines named in Test Data.'
+    expected: The selected lines should be marked.
+    fixed: true
+  - action: Select OK.
+    expected: The purchase order should show the copied lines.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-repeat-purchase-order
+    title: Create a repeat purchase order
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn names Quantity factor, Invert sign, Copy charges, Recalculate prices, Copy precisely, Delete purchase lines, and Copy order header on the Parameters FastTab.'
+  - 'Learn also names Confirmation, Product receipts, and Invoices sections as other copy sources.'
+
+- id: OOB-SCM-PROC-PO-REPEAT-LINE-001
+  title: Copy lines onto an existing purchase order
+  entity: purchase order
+  app: Supply Chain Management
+  preconditions:
+  - The purchase order is open.
+  triggers:
+  - '(?i)^\s*copy lines onto (an |the )?existing purchase order\b'
+  - '(?i)^\s*copy purchase order lines from all\b'
+  required_fields: []
+  steps:
+  - action: Select Purchase order line.
+    expected: The Purchase order line commands should be displayed.
+    fixed: true
+  - action: Select From all.
+    expected: The copy dialog should open.
+    fixed: true
+  - action: Expand the Parameters section.
+    expected: The Parameters section should be displayed.
+    fixed: true
+  - action: Select the line named in Test Data.
+    expected: The line should be selected.
+    fixed: true
+  - action: Select OK.
+    expected: The extra order line should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-repeat-purchase-order
+    title: Create a repeat purchase order
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says Delete purchase lines and Copy order header are not selected when the page is opened from the order lines view.'
+
+- id: OOB-SCM-PROC-PA-NEW-001
+  title: Create a purchase agreement
+  entity: purchase agreement
+  app: Supply Chain Management
+  preconditions:
+  - The Purchase agreements page is open.
+  triggers:
+  - '(?i)^\s*create (a |the )?purchase agreement\b'
+  required_fields: []
+  steps:
+  - action: Select New.
+    expected: The Create purchase agreement dialog should open.
+    fixed: true
+  - action: Enter Vendor account and Purchase agreement classification using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Expand the General FastTab.
+    expected: The General FastTab should be displayed.
+    fixed: true
+  - action: Enter Expiration date, Document title, and Default commitment using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select OK.
+    expected: The purchase agreement should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchase-agreement
+    title: Create a purchase agreement
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Purchase agreements > Purchase agreements, and this recipe starts with that list open.'
+  - 'Learn names Product quantity commitment, Product value commitment, Product category value commitment, and Value commitment as Default commitment types.'
+  - 'Learn says set up purchase agreement classifications before you start.'
+
+- id: OOB-SCM-PROC-PA-LINE-001
+  title: Add a commitment line to a purchase agreement
+  entity: purchase agreement
+  app: Supply Chain Management
+  preconditions:
+  - The purchase agreement is open.
+  triggers:
+  - '(?i)^\s*add (a |the )?commitment (line )?to (a |the )?purchase agreement\b'
+  - '(?i)^\s*add (a |the )?purchase agreement line\b'
+  required_fields: []
+  steps:
+  - action: Select Add line.
+    expected: A new commitment line should be displayed.
+    fixed: true
+  - action: Enter Item number, Quantity, and Unit price using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Expand the Line details section.
+    expected: The Line details section should be displayed.
+    fixed: true
+  - action: Set the Max is enforced option to Yes.
+    expected: Max is enforced should show Yes.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchase-agreement
+    title: Create a purchase agreement
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says Quantity is the total quantity that you agree to buy from the vendor.'
+  - 'Learn says Max is enforced limits purchases to the quantity specified on the line.'
+
+- id: OOB-SCM-PROC-PA-HEADER-001
+  title: Set header terms on a purchase agreement
+  entity: purchase agreement
+  app: Supply Chain Management
+  preconditions:
+  - The purchase agreement is open.
+  triggers:
+  - '(?i)^\s*set header terms on (a |the )?purchase agreement\b'
+  - '(?i)^\s*change (the )?purchase agreement to header view\b'
+  required_fields: []
+  steps:
+  - action: 'On the Action Pane, select Options.'
+    expected: The Options commands should be displayed.
+    fixed: true
+  - action: Select Change view.
+    expected: The Change view commands should be displayed.
+    fixed: true
+  - action: Select Header view.
+    expected: The header view should be displayed.
+    fixed: true
+  - action: Expand the Terms section.
+    expected: The Terms section should be displayed.
+    fixed: true
+  - action: Enter Method of payment, Mode of delivery, and Delivery terms using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchase-agreement
+    title: Create a purchase agreement
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says payment terms from the vendor account appear in Method of payment by default.'
+
+- id: OOB-SCM-PROC-PA-CONFIRM-001
+  title: Confirm a purchase agreement
+  entity: purchase agreement
+  app: Supply Chain Management
+  preconditions:
+  - The purchase agreement is open.
+  triggers:
+  - '(?i)^\s*confirm (a |the )?purchase agreement\b'
+  - '(?i)^\s*mark (a |the )?purchase agreement as effective\b'
+  required_fields: []
+  steps:
+  - action: 'On the Action Pane, select Purchase agreement.'
+    expected: The Purchase agreement commands should be displayed.
+    fixed: true
+  - action: Select Confirmation.
+    expected: The Confirmation dialog should open.
+    fixed: true
+  - action: Set the Mark agreement as effective option to Yes.
+    expected: Mark agreement as effective should show Yes.
+    fixed: true
+  - action: Select OK.
+    expected: The purchase agreement should remain displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchase-agreement
+    title: Create a purchase agreement
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn also names Purchase agreement confirmations and Preview/Print on the Purchase agreement tab.'
+
+- id: OOB-SCM-PROC-CHG-PARAM-001
+  title: Set purchase auto charges parameters
+  entity: procurement and sourcing parameters
+  app: Supply Chain Management
+  preconditions:
+  - The Procurement and sourcing parameters page is open.
+  triggers:
+  - '(?i)^\s*set purchase auto charges parameters\b'
+  - '(?i)^\s*find auto charges for purchase (order )?header and line\b'
+  required_fields: []
+  steps:
+  - action: Select the Prices tab.
+    expected: The Prices tab should be displayed.
+    fixed: true
+  - action: Enter Find auto charges for header and Find auto charges for line using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/automatic-charges-allocation
+    title: Automatic application of charges
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says Find auto charges for header and Find auto charges for line are on the Prices FastTab of the Prices tab.'
+  - 'Learn also names the same fields on Accounts receivable parameters for sales orders and does not include those clicks here.'
+
+- id: OOB-SCM-PROC-CHG-CODE-001
+  title: Create a purchase charges code
+  entity: charges code
+  app: Supply Chain Management
+  preconditions:
+  - The Charges code page is open.
+  triggers:
+  - '(?i)^\s*create (a |the )?purchase charges code\b'
+  - '(?i)^\s*add (a |the )?charges code for purchase orders\b'
+  required_fields: []
+  steps:
+  - action: 'On the Action Pane, select New.'
+    expected: A new charges code should be displayed.
+    fixed: true
+  - action: Enter Charges code, Description, Item sales tax group, and Maximum amount using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Enter Type, Posting, and Account using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/automatic-charges-allocation
+    title: Automatic application of charges
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Setup > Charges > Charges code for purchase orders, and this recipe starts with that page open.'
+  - 'Learn says Type values are Ledger, Customer, or Item, and that Ledger account requires Posting and Account.'
+  - 'Learn says Maximum amount is used to validate charges for vendor invoices and is available only for purchase orders.'
+  - 'Learn says Prorate is available only for sales orders.'
+
+- id: OOB-SCM-PROC-CHG-AUTO-001
+  title: Define auto charges for a purchase order
+  entity: auto charges
+  app: Supply Chain Management
+  preconditions:
+  - The Auto charges page for purchases is open.
+  triggers:
+  - '(?i)^\s*define auto charges for (a |the )?purchase order\b'
+  - '(?i)^\s*create (a |the )?purchase auto charge\b'
+  required_fields: []
+  steps:
+  - action: Select New.
+    expected: A new auto charges record should be displayed.
+    fixed: true
+  - action: 'Enter {fields} using Test Data.'
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/automatic-charges-allocation
+    title: Automatic application of charges
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - 'Learn names Define auto charges as a heading and does not print every field on the Auto charges page in the extracted procedure list.'
+  - 'Learn says auto charges can be defined for specific vendors, customers, groups, items, or all.'
+
+- id: OOB-SCM-PROC-CHG-ALLOC-001
+  title: Allocate header charges to a purchase order line
+  entity: purchase order
+  app: Supply Chain Management
+  preconditions:
+  - The purchase order is open.
+  triggers:
+  - '(?i)^\s*allocate header charges to (a |the )?purchase order line\b'
+  - '(?i)^\s*allocate charges from (the )?header to (a |the )?line\b'
+  required_fields: []
+  steps:
+  - action: 'Enter {fields} using Test Data.'
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/automatic-charges-allocation
+    title: Automatic application of charges
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - 'Learn names Allocate charges from the header to a line and Reapply header auto charges and does not print the control labels for those actions on this page.'
+
+- id: OOB-SCM-PROC-POL-OPEN-001
+  title: Open purchasing policies
+  entity: purchasing policy
+  app: Supply Chain Management
+  preconditions:
+  - The Purchasing policies page is open.
+  triggers:
+  - '(?i)^\s*open purchasing policies\b'
+  - '(?i)^\s*manage purchasing policies\b'
+  required_fields: []
+  steps:
+  - action: Select the purchasing policy named in Test Data.
+    expected: The purchasing policy should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-policies
+    title: Purchasing policies overview
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - 'Learn says to manage purchasing policies, go to Procurement and sourcing > Setup > Policies > Purchasing policies, and this recipe starts with that page open.'
+  - 'Learn says from there you can create, edit, and delete purchasing policies.'
+  - 'Numbered create clicks are on Create purchasing policies.'
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-agreements
+    reason: Concept page describing purchase agreement commitments and policies; numbered clicks are on Create a purchase agreement.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/line-charges-specific-unit
+    reason: Example scenario for sales-order line-level auto charges that uses demo data and has no procurement user action sequence independent of that demo.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/vendor-rebates
+    reason: Concept page reviewing vendor rebate agreements and claims with no numbered user action sequence.

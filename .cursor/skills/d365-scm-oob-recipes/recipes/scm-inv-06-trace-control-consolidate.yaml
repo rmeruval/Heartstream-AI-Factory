@@ -1,0 +1,580 @@
+area: scm-inventory-trace-control-consolidate
+recipes:
+  - id: OOB-SCM-INV-TRACE-001
+    title: Trace an item or raw material
+    entity: item tracing
+    app: Supply Chain Management
+    preconditions:
+      - The Item tracing page is open.
+    triggers:
+      - '(?i)^\s*trace (an |the )?item or raw material\b'
+      - '(?i)^\s*trace (an |the )?item backwards\b'
+    required_fields: []
+    steps:
+      - action: Enter Item number, Forward or backward, and Batch number using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The trace details should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/tasks/trace-item-or-raw-material
+        title: Trace an item or raw material
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Inquiries and reports > Tracking dimensions > Item tracing, and this recipe starts with that page open.'
+      - Learn names demo company values on this page, and those values are not copied into a step.
+      - Learn prints Backward as the Forward or backward value in the first procedure.
+
+  - id: OOB-SCM-INV-TRACE-NODE-001
+    title: Trace from a node on the item tracing page
+    entity: item tracing
+    app: Supply Chain Management
+    preconditions:
+      - The item tracing details are open.
+    triggers:
+      - '(?i)^\s*trace from (a |the )?node on (the )?item tracing page\b'
+      - '(?i)^\s*trace from node\b'
+    required_fields: []
+    steps:
+      - action: Select the node.
+        expected: The selected node should be highlighted.
+        fixed: true
+      - action: Select Trace from node.
+        expected: The trace from node options should be displayed.
+        fixed: true
+      - action: Select Forward.
+        expected: The forward trace should be displayed.
+        fixed: true
+      - action: On the Action Pane, select Tracing.
+        expected: The Tracing menu should be displayed.
+        fixed: true
+      - action: Select Customers.
+        expected: The customers should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/tasks/trace-item-or-raw-material
+        title: Trace an item or raw material
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to start from that page, and this recipe starts with that page open.
+      - Learn also prints Shipped sales orders on the Tracing menu.
+      - Learn names demo company values on this page, and those values are not copied into a step.
+
+  - id: OOB-SCM-INV-TRACK-CORR-001
+    title: Correct inventory tracking information with a transfer journal
+    entity: inventory transfer journal
+    app: Supply Chain Management
+    preconditions:
+      - The Transfer page is open.
+    triggers:
+      - '(?i)^\s*correct inventory tracking information with (a |the )?transfer journal\b'
+      - '(?i)^\s*correct inventory tracking information\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The journal header dialog should open.
+        fixed: true
+      - action: Enter Name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The journal should be displayed.
+        fixed: true
+      - action: Select New.
+        expected: A new journal line should be available.
+        fixed: true
+      - action: Enter Item number, Quantity, Batch number, Site, and Warehouse using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Post.
+        expected: The Post dialog should open.
+        fixed: true
+      - action: Select OK.
+        expected: The dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/tasks/correct-inventory-tracking-information
+        title: Correct inventory tracking information
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transfer, and this recipe starts with that page open.
+      - Learn does not print the full navigation path on this task page.
+      - Learn names demo company values on this page, and those values are not copied into a step.
+      - Learn prints Batch number twice, once as the from batch and once as the to batch, and does not print distinct from and to labels.
+      - 'Learn names Inventory > Trace and Inventory > Transactions after posting.'
+      - Learn describes a document or inventory result after this action, and that result is not copied into expected.
+
+  - id: OOB-SCM-INV-OUT-UNPICK-001
+    title: Reduce picked quantity on a warehouse load
+    entity: warehouse load
+    app: Supply Chain Management
+    preconditions:
+      - The Active loads page is open.
+    triggers:
+      - '(?i)^\s*reduce picked quantity on (a |the )?warehouse load\b'
+      - '(?i)^\s*unpick (a |the )?warehouse load line\b'
+    required_fields: []
+    steps:
+      - action: Select the load.
+        expected: The selected load should be highlighted.
+        fixed: true
+      - action: On the Load order lines FastTab, select Reduce picked quantity.
+        expected: The Reduce picked quantity page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/outbound-process
+        title: Outbound process overview
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Warehouse management > Loads > Active loads, and this recipe starts with that page open.'
+      - Learn says when you unpick to a license plate-controlled location, specify both the destination location and the destination license plate for the load line.
+      - Learn does not print those destination field labels.
+
+  - id: OOB-SCM-INV-OUT-NOTES-001
+    title: Set picking list report notes on form setup
+    entity: form setup
+    app: Supply Chain Management
+    preconditions:
+      - The Form setup page is open.
+    triggers:
+      - '(?i)^\s*set picking list report notes on form setup\b'
+      - '(?i)^\s*include documents on (the )?picking list report\b'
+    required_fields: []
+    steps:
+      - action: Enter Include document on sheets and Include documents of type using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/outbound-process
+        title: Outbound process overview
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Accounts receivable > Setup > Forms > Form setup, and this recipe starts with that page open.'
+      - Learn prints None, Line, Header, or All for Include document on sheets.
+      - Learn does not print a Save label on this procedure.
+
+  - id: OOB-SCM-INV-DIMLINK-SET-001
+    title: Set a financial dimension link to a site
+    entity: dimension link
+    app: Supply Chain Management
+    preconditions:
+      - The Dimension link page is open.
+    triggers:
+      - '(?i)^\s*set (a |the )?financial dimension link to (a |the )?site\b'
+      - '(?i)^\s*configure (a |the )?financial dimension link to sites\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Edit.
+        expected: The page should be editable.
+        fixed: true
+      - action: Enter the financial dimension to link to Site using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Sites.
+        expected: The Sites page should open.
+        fixed: true
+      - action: Select the site.
+        expected: The selected site should be highlighted.
+        fixed: true
+      - action: Expand the Financial dimensions FastTab.
+        expected: The Financial dimensions FastTab should be displayed.
+        fixed: true
+      - action: Enter the financial dimension value using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The site should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/financial-dimension-links
+        title: Configure and manage financial dimension links to sites
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Posting > Dimension link, and this recipe starts with that page open.'
+      - Learn prints the field label Select the dimension to be linked to the storage dimension, Site.
+      - Learn says repeat the site value for each site.
+
+  - id: OOB-SCM-INV-DIMLINK-ACT-001
+    title: Activate a financial dimension link
+    entity: dimension link
+    app: Supply Chain Management
+    preconditions:
+      - The Dimension link page is open.
+    triggers:
+      - '(?i)^\s*activate (a |the )?financial dimension link\b'
+      - '(?i)^\s*activate (the )?dimension link\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Activate link.
+        expected: The Linked dimension update dialog should open.
+        fixed: true
+      - action: Select OK.
+        expected: The dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/financial-dimension-links
+        title: Configure and manage financial dimension links to sites
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to start from that page, and this recipe starts with that page open.
+      - Learn says Current status shows that the Dimension link is active, and that status is not copied into expected.
+      - Learn also prints Lock link, Unlock link, and Deactivate link on the Action Pane.
+
+  - id: OOB-SCM-INV-DIMLINK-LOCK-001
+    title: Lock a financial dimension link
+    entity: dimension link
+    app: Supply Chain Management
+    preconditions:
+      - The Dimension link page is open.
+    triggers:
+      - '(?i)^\s*lock (a |the )?financial dimension link\b'
+      - '(?i)^\s*lock (the )?dimension link\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Lock link.
+        expected: The Linked dimension update dialog should open.
+        fixed: true
+      - action: Select OK.
+        expected: The dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/financial-dimension-links
+        title: Configure and manage financial dimension links to sites
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to start from that page, and this recipe starts with that page open.
+      - Learn says the system updates all open transactions accordingly, and that result is not copied into expected.
+
+  - id: OOB-SCM-INV-CONSIST-001
+    title: Run an on-hand consistency check
+    entity: consistency check
+    app: Supply Chain Management
+    preconditions:
+      - The Consistency check page is open.
+    triggers:
+      - '(?i)^\s*run (an |the )?on-hand consistency check\b'
+      - '(?i)^\s*run (the )?inventory consistency check\b'
+    required_fields: []
+    steps:
+      - action: Set Module to Inventory management.
+        expected: Inventory management should be selected.
+        fixed: true
+      - action: Expand the Item tree.
+        expected: The Item tree should be displayed.
+        fixed: true
+      - action: Select the On-hand check box.
+        expected: On-hand should be selected.
+        fixed: true
+      - action: Select the Item row.
+        expected: The Item row should be selected.
+        fixed: true
+      - action: Open the More menu.
+        expected: The More menu should be displayed.
+        fixed: true
+      - action: Select Dialog.
+        expected: The filter dialog should open.
+        fixed: true
+      - action: Enter the item filter using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The dialog should close.
+        fixed: true
+      - action: Enter Check/Fix using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/on-hand-consistency-check
+        title: Run an on-hand consistency check
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to System administration > Periodic tasks > Database > Consistency check, and this recipe starts with that page open.'
+      - Learn also names the Inventory transactions checkbox for transaction-level corruption.
+      - Learn prints Check and Fix error for Check/Fix.
+      - Learn names Show messages to review the Action center.
+      - Learn says running on all items is rarely the right choice.
+
+  - id: OOB-SCM-INV-CONSIST-PARAM-001
+    title: Set skip on-hand aggregation on inventory parameters
+    entity: inventory parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Inventory and warehouse management parameters page is open.
+    triggers:
+      - '(?i)^\s*set skip on-hand aggregation on inventory parameters\b'
+      - '(?i)^\s*set skip on-hand aggregation and clean up in on-hand consistency check\b'
+    required_fields: []
+    steps:
+      - action: Select the General tab.
+        expected: The General tab should be displayed.
+        fixed: true
+      - action: Enter Skip on-hand aggregation and clean up in on-hand consistency check using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/on-hand-consistency-check
+        title: Run an on-hand consistency check
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to start from that page, and this recipe starts with that page open.
+      - Learn prints Yes to skip the on-hand cleanup side effect and No to include it.
+      - Learn says No is the default, and that default is not copied into a step.
+      - Learn does not print a Save label on this procedure.
+
+  - id: OOB-SCM-INV-MOBILE-OPEN-001
+    title: Open the Inventory On-hand mobile app
+    entity: Inventory On-hand mobile app
+    app: Supply Chain Management
+    preconditions:
+      - The Power Apps mobile app is open and the user is signed in.
+    triggers:
+      - '(?i)^\s*start (the )?inventory on-hand mobile app\b'
+      - '(?i)^\s*launch (the )?inventory on-hand mobile app\b'
+    required_fields: []
+    steps:
+      - action: Find Inventory on-hand mobile app.
+        expected: The Inventory on-hand mobile app should be listed.
+        fixed: true
+      - action: Open the Inventory On-hand mobile app.
+        expected: The Inventory On-hand mobile app should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/inventory-onhand-mobile-app
+        title: Inventory On-hand mobile app
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to open the Power Apps mobile app and sign in with the same corporate account used for Supply Chain Management, and this recipe starts with that app open.
+      - Learn says the first time you open the app you can select a legal entity and set the default site and warehouse.
+      - Learn does not print the control labels for those first-time settings.
+
+  - id: OOB-SCM-INV-MOBILE-CACHE-001
+    title: Clear the Power Apps cache on a mobile device
+    entity: Power Apps mobile app
+    app: Supply Chain Management
+    preconditions:
+      - The Power Apps mobile app is open.
+    triggers:
+      - '(?i)^\s*clear (the )?power apps cache on (a |the )?mobile device\b'
+      - '(?i)^\s*clear (the )?power apps cache\b'
+    required_fields: []
+    steps:
+      - action: Select the image for your user account.
+        expected: The settings menu should be displayed.
+        fixed: true
+      - action: Select Clear cache.
+        expected: The Clear cache dialog should open.
+        fixed: true
+      - action: Select Confirm.
+        expected: The dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/inventory-onhand-mobile-app
+        title: Inventory On-hand mobile app
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to start from that page, and this recipe starts with that page open.
+      - Learn says this is after an update of the back-end setup.
+
+  - id: OOB-SCM-INV-CONSOLD-001
+    title: Consolidate inventory transactions
+    entity: inventory transaction consolidation
+    app: Supply Chain Management
+    preconditions:
+      - The Inventory transaction consolidation page is open.
+    triggers:
+      - '(?i)^\s*consolidate inventory transactions\b'
+      - '(?i)^\s*run (the )?inventory transaction consolidation\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Inventory transaction consolidation.
+        expected: The consolidation dialog should open.
+        fixed: true
+      - action: Enter To date in closed ledger period using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Run in the background FastTab, enter the batch options using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The confirmation message should be displayed.
+        fixed: true
+      - action: Select Yes.
+        expected: The message should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/inventory-transaction-consolidation
+        title: Consolidate inventory transactions (preview)
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Periodic tasks > Clean up > Inventory transaction consolidation, and this recipe starts with that page open.'
+      - Learn says read the confirmation message carefully.
+      - Learn describes a document or inventory result after this action, and that result is not copied into expected.
+
+  - id: OOB-SCM-INV-CONSOLD-PARAM-001
+    title: Allow inventory transaction consolidation without inventory closing
+    entity: inventory parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Inventory and warehouse management parameters page is open.
+    triggers:
+      - '(?i)^\s*allow inventory transaction consolidation without inventory closing\b'
+      - '(?i)^\s*set inventory transaction consolidation without closing on inventory parameters\b'
+    required_fields: []
+    steps:
+      - action: Select the General tab.
+        expected: The General tab should be displayed.
+        fixed: true
+      - action: Enter the consolidation without closing option using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/inventory-transaction-consolidation
+        title: Consolidate inventory transactions (preview)
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to start from that page, and this recipe starts with that page open.
+      - Learn prints No to consolidate only closed inventory and Yes to also consolidate unclosed inventory for Standard cost or Moving average items.
+      - Learn does not print that field label.
+      - Learn does not print a Save label on this procedure.
+
+  - id: OOB-SCM-INV-CONSOLD-VAL-001
+    title: View inventory transaction consolidation validation results
+    entity: inventory transaction consolidation
+    app: Supply Chain Management
+    preconditions:
+      - The Inventory transaction consolidation page is open.
+    triggers:
+      - '(?i)^\s*view inventory transaction consolidation validation results\b'
+      - '(?i)^\s*resume (a |the )?failed inventory transaction consolidation\b'
+    required_fields: []
+    steps:
+      - action: Select the consolidation that shows Validation failed.
+        expected: The selected consolidation should be highlighted.
+        fixed: true
+      - action: Select View validation results.
+        expected: The validation results should be displayed.
+        fixed: true
+      - action: Select Resume.
+        expected: The Resume action should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/inventory-transaction-consolidation
+        title: Consolidate inventory transactions (preview)
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to start from that page, and this recipe starts with that page open.
+      - Learn names Issue transactions settled, No physically updated transactions, and Settlement consistency as failed checks.
+      - Learn says after correcting issues, Resume reruns validation.
+
+  - id: OOB-SCM-INV-NC-COMPLETE-001
+    title: Mark a nonconformance correction as completed
+    entity: nonconformance correction
+    app: Supply Chain Management
+    preconditions:
+      - The Non conformances page is open.
+    triggers:
+      - '(?i)^\s*mark (a |the )?nonconformance correction as completed\b'
+      - '(?i)^\s*mark (a |the )?correction complete\b'
+    required_fields: []
+    steps:
+      - action: Select the nonconformance.
+        expected: The selected nonconformance should be highlighted.
+        fixed: true
+      - action: On the Action Pane, select Corrections.
+        expected: The Corrections page should open.
+        fixed: true
+      - action: Select the correction.
+        expected: The selected correction should be highlighted.
+        fixed: true
+      - action: On the Action Pane, select Mark complete.
+        expected: The confirmation prompt should be displayed.
+        fixed: true
+      - action: Select OK.
+        expected: The prompt should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/tasks/create-process-non-conformance
+        title: Create and process nonconformances
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to start from that page, and this recipe starts with that page open.
+      - Learn says Completion date and time and Completed are set after OK, and those results are not copied into expected.
+      - Learn also prints Reopen on the Corrections Action Pane.
+
+  - id: OOB-SCM-INV-QO-WF-HIST-001
+    title: View quality order workflow history
+    entity: quality order
+    app: Supply Chain Management
+    preconditions:
+      - The Quality orders page is open.
+    triggers:
+      - '(?i)^\s*view quality order workflow history\b'
+      - '(?i)^\s*open workflow history for (a |the )?quality order\b'
+    required_fields: []
+    steps:
+      - action: Open the quality order.
+        expected: The quality order should be displayed.
+        fixed: true
+      - action: On the Action Pane, select Workflow.
+        expected: The Workflow menu should be displayed.
+        fixed: true
+      - action: Select Workflow history.
+        expected: The workflow history should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-order-approval-workflow
+        title: Quality order approval workflows (preview)
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to start from that page, and this recipe starts with that page open.
+      - 'Learn uses the same Workflow > Workflow history path on CAPA cases and inventory journals.'

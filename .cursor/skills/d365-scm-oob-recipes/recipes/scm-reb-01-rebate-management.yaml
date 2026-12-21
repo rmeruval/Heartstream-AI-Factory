@@ -1,0 +1,3009 @@
+area: scm-rebate-management
+recipes:
+  - id: OOB-SCM-REB-PARAM-SET-001
+    title: Set Rebate management parameters
+    entity: rebate management parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Rebate management parameters page is open.
+    triggers:
+      - '(?i)^\s*set (the )?rebate management parameters\b'
+      - '(?i)^\s*configure (the )?rebate management parameters\b'
+    required_fields: []
+    steps:
+      - action: Select the Rebate management tab.
+        expected: The Rebate management tab should be displayed.
+        fixed: true
+      - action: Enter Default status, Process by dimension, Check if previously posted, Automatically post journals, Automatically post free text invoices, Rebate item order reference, Use claim process, and Include order type journal using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Number sequences tab.
+        expected: The Number sequences tab should be displayed.
+        fixed: true
+      - action: Enter Rebate management deal, Rebate management number, Rebate transaction number, and Tax Invoice using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Feature visibility tab.
+        expected: The Feature visibility tab should be displayed.
+        fixed: true
+      - action: Enter Activate using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/rebate-management-parameters
+        title: Rebate management parameters
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open Rebate management > Setup > Rebate management parameters, and this recipe starts with that page open.
+      - Learn says the setup is shared across legal entities.
+      - Learn names the Rebate management, Number sequences, and Feature visibility tabs and the fields on each tab.
+      - Learn does not print a Save label on this page.
+      - Learn says Default status values come from the Rebate statuses page.
+
+  - id: OOB-SCM-REB-WORKFLOW-SUBMIT-001
+    title: Submit a rebate management deal to workflow
+    entity: rebate management deal
+    app: Supply Chain Management
+    preconditions:
+      - The rebate management deal is open.
+    triggers:
+      - '(?i)^\s*submit (a |the )?rebate management deal (to |for )?workflow\b'
+      - '(?i)^\s*activate (a |the )?rebate management deal (through |via |with )?(a |the )?workflow\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Workflow.
+        expected: The Workflow commands should be displayed.
+        fixed: true
+      - action: Select Submit.
+        expected: The Submit action should be available on the Workflow menu.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/rebate-management-workflows
+        title: Rebate management deal workflows
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open the deal, for example on the All rebate management deals page, and this recipe starts with the deal open.
+      - Learn prints Workflow > Submit and does not name a dialog after Submit.
+      - Learn says users cannot manually approve deals and that the workflow must always be used.
+      - Learn says that after the deal is processed and approved through the workflow it is active, and that result is a business outcome.
+      - Learn says most setup cannot be changed after activation, and lists Reconcile by, Cumulative guarantee, Posting profile, Posting profile for guarantee, Document notes, Currency, From date, and To date as settings that can still be changed, and that rebate lines can be removed.
+
+  - id: OOB-SCM-REB-DEAL-DEACTIVATE-001
+    title: Deactivate an active rebate management deal
+    entity: rebate management deal
+    app: Supply Chain Management
+    preconditions:
+      - The All rebate management deals list page is open.
+      - The deal is already active.
+    triggers:
+      - '(?i)^\s*deactivate (an |the |a )?active rebate management deal\b'
+      - '(?i)^\s*deactivate (a |the )?vendor rebate deal\b'
+    required_fields: []
+    steps:
+      - action: Find and select the deal.
+        expected: The deal row should be selected.
+        fixed: true
+      - action: On the Action Pane, select the Rebate management deals tab.
+        expected: The Rebate management deals commands should be displayed.
+        fixed: true
+      - action: Select Deactivate.
+        expected: The Deactivate action should be available on the Rebate management deals tab.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/rebate-management-workflows
+        title: Rebate management deal workflows
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints the path Rebate management > Rebate management deals > All rebate management deals, and this recipe starts with that list page open.
+      - Learn says the deal must already be active.
+      - Learn says that to resubmit a workflow the user deactivates the deal, edits it as required, and then selects Workflow > Submit.
+      - Learn says resubmission works for both customer rebates and vendor rebates.
+      - Learn says vendor rebate workflow resubmission requires Supply Chain Management version 10.0.43 or later and the feature Enable resubmission of workflows for vendor rebate deals, and that as of version 10.0.45 the feature is turned on by default.
+      - Learn does not print a confirmation dialog after Deactivate.
+
+  - id: OOB-SCM-REB-REDUCTION-NEW-001
+    title: Add a rebate reduction principle
+    entity: rebate reduction principle
+    app: Supply Chain Management
+    preconditions:
+      - The Rebate reduction principles page is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?rebate reduction principle\b'
+      - '(?i)^\s*create (a |the )?rebate reduction principle\b'
+    required_fields: []
+    steps:
+      - action: Use the Action Pane control that adds a reduction principle.
+        expected: A new reduction principle row should be available for entry.
+        fixed: true
+      - action: Enter Rebate reduction principle, Description, Apply reduction, Reduction basis, and Exclude from reduction using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/rebate-reduction-principle
+        title: Rebate reduction principles
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to open Rebate management > Setup > Rebate reduction principles, and this recipe starts with that page open.
+      - Learn says to use the buttons on the Action Pane to add and remove reduction principles and does not print those button labels.
+      - Learn names the fields Rebate reduction principle, Description, Apply reduction, Reduction basis, and Exclude from reduction.
+      - Learn lists Reduction basis values Provision, Rebates, and Both.
+      - Learn does not print a Save label on this page.
+
+  - id: OOB-SCM-REB-STATUS-NEW-001
+    title: Add a rebate status
+    entity: rebate status
+    app: Supply Chain Management
+    preconditions:
+      - The rebate Status page is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?rebate status\b'
+      - '(?i)^\s*create (a |the )?rebate status\b'
+    required_fields: []
+    steps:
+      - action: Use the Action Pane control that adds a status value.
+        expected: A new status row should be available for entry.
+        fixed: true
+      - action: Enter Rebate status and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/rebate-statuses
+        title: Rebate statuses
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to open Rebate management > Setup > Status > Status, and this recipe starts with that page open.
+      - Learn says to use the buttons on the Action Pane to add and remove status values and does not print those button labels.
+      - Learn names the fields Rebate status and Description.
+      - Learn gives example status names that are not copied into this recipe.
+      - Learn does not print a Save label on this page.
+
+  - id: OOB-SCM-REB-CUSTGROUP-NEW-001
+    title: Add a Rebate management customer group
+    entity: rebate management customer group
+    app: Supply Chain Management
+    preconditions:
+      - The Rebate management customer groups page is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?rebate management customer group\b'
+      - '(?i)^\s*create (a |the )?rebate management customer group\b'
+    required_fields: []
+    steps:
+      - action: Use the Action Pane control that adds a group.
+        expected: A new group row should be available for entry.
+        fixed: true
+      - action: Enter Rebate management group and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/rebate-management-groups
+        title: Rebate management groups
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to open Rebate management > Rebate management groups setup > Customer groups, and this recipe starts with that page open.
+      - Learn says to use the buttons on the Action Pane to add and remove groups and does not print those button labels.
+      - Learn names the fields Rebate management group and Description.
+
+  - id: OOB-SCM-REB-CUSTGROUP-ADD-001
+    title: Add a customer to a Rebate management customer group
+    entity: rebate management customer group
+    app: Supply Chain Management
+    preconditions:
+      - The Rebate management customer groups page is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?customer to (a |the )?rebate management customer group\b'
+      - '(?i)^\s*assign (a |the )?customer to (a |the )?rebate management group from the group list\b'
+    required_fields: []
+    steps:
+      - action: Select the group to manage.
+        expected: The group row should be selected.
+        fixed: true
+      - action: On the Action Pane, select Customers.
+        expected: The Rebate management groups page should be displayed.
+        fixed: true
+      - action: On the Action Pane, select New.
+        expected: A new row should be added to the grid.
+        fixed: true
+      - action: Enter Customer account using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/rebate-management-groups
+        title: Rebate management groups
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open Rebate management > Rebate management groups setup > Customer groups, and this recipe starts with that page open.
+      - Learn names Customers, New, and Customer account.
+      - Learn says the Rebate management groups page shows customers that are already members of the selected group.
+
+  - id: OOB-SCM-REB-CUSTGROUP-REMOVE-001
+    title: Remove a customer from a Rebate management customer group
+    entity: rebate management customer group
+    app: Supply Chain Management
+    preconditions:
+      - The Rebate management groups page for the selected customer group is open.
+    triggers:
+      - '(?i)^\s*remove (a |the )?customer from (a |the )?rebate management customer group\b'
+    required_fields: []
+    steps:
+      - action: Select the customer.
+        expected: The customer row should be selected.
+        fixed: true
+      - action: On the Action Pane, select Delete.
+        expected: The Delete action should be available on the Action Pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/rebate-management-groups
+        title: Rebate management groups
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select the customer and then select Delete on the Action Pane.
+      - Learn does not print a confirmation dialog after Delete.
+
+  - id: OOB-SCM-REB-CUST-GROUP-ASSIGN-001
+    title: Add a customer to a Rebate management group from the customer
+    entity: customer
+    app: Supply Chain Management
+    preconditions:
+      - The customer is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?customer to (a |the )?rebate management group from the customer\b'
+      - '(?i)^\s*assign (a |the )?rebate management group (to |on )(a |the )?customer\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select the Customer tab.
+        expected: The Customer commands should be displayed.
+        fixed: true
+      - action: In the Rebate management group, select Rebate management groups.
+        expected: The Rebate management groups page should be displayed.
+        fixed: true
+      - action: On the Action Pane, select New.
+        expected: A new row should be added to the grid.
+        fixed: true
+      - action: Enter Rebate management group using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/rebate-management-groups
+        title: Rebate management groups
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open Accounts receivable > Customers > All customers and select the customer, and this recipe starts with the customer open.
+      - Learn prints On the Action Pane, on the Customer tab, in the Rebate management group, select Rebate management groups.
+      - Learn names New and Rebate management group.
+
+  - id: OOB-SCM-REB-VENDGROUP-NEW-001
+    title: Add a Rebate management vendor group
+    entity: rebate management vendor group
+    app: Supply Chain Management
+    preconditions:
+      - The Rebate management vendor groups page is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?rebate management vendor group\b'
+      - '(?i)^\s*create (a |the )?rebate management vendor group\b'
+    required_fields: []
+    steps:
+      - action: Use the Action Pane control that adds a group.
+        expected: A new group row should be available for entry.
+        fixed: true
+      - action: Enter Rebate management group and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/rebate-management-groups
+        title: Rebate management groups
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to open Rebate management > Rebate management groups setup > Vendor groups, and this recipe starts with that page open.
+      - Learn says to use the buttons on the Action Pane to add and remove groups and does not print those button labels.
+      - Learn names the fields Rebate management group and Description.
+
+  - id: OOB-SCM-REB-VENDGROUP-ADD-001
+    title: Add a vendor to a Rebate management vendor group
+    entity: rebate management vendor group
+    app: Supply Chain Management
+    preconditions:
+      - The Rebate management vendor groups page is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?vendor to (a |the )?rebate management vendor group\b'
+    required_fields: []
+    steps:
+      - action: Select the group to manage.
+        expected: The group row should be selected.
+        fixed: true
+      - action: On the Action Pane, select Vendors.
+        expected: The Rebate management groups page should be displayed.
+        fixed: true
+      - action: On the Action Pane, select New.
+        expected: A new row should be added to the grid.
+        fixed: true
+      - action: Enter Vendor account using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/rebate-management-groups
+        title: Rebate management groups
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open Rebate management > Rebate management groups setup > Vendor groups, and this recipe starts with that page open.
+      - Learn names Vendors, New, and Vendor account.
+
+  - id: OOB-SCM-REB-VENDGROUP-REMOVE-001
+    title: Remove a vendor from a Rebate management vendor group
+    entity: rebate management vendor group
+    app: Supply Chain Management
+    preconditions:
+      - The Rebate management groups page for the selected vendor group is open.
+    triggers:
+      - '(?i)^\s*remove (a |the )?vendor from (a |the )?rebate management vendor group\b'
+    required_fields: []
+    steps:
+      - action: Select the vendor.
+        expected: The vendor row should be selected.
+        fixed: true
+      - action: On the Action Pane, select Delete.
+        expected: The Delete action should be available on the Action Pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/rebate-management-groups
+        title: Rebate management groups
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select the vendor and then select Delete on the Action Pane.
+      - Learn does not print a confirmation dialog after Delete.
+
+  - id: OOB-SCM-REB-VEND-GROUP-ASSIGN-001
+    title: Add a vendor to a Rebate management group from the vendor
+    entity: vendor
+    app: Supply Chain Management
+    preconditions:
+      - The vendor is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?vendor to (a |the )?rebate management group from the vendor\b'
+      - '(?i)^\s*assign (a |the )?rebate management group (to |on )(a |the )?vendor\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select the Vendor tab.
+        expected: The Vendor commands should be displayed.
+        fixed: true
+      - action: In the Rebate management group, select Rebate management groups.
+        expected: The Rebate management groups page should be displayed.
+        fixed: true
+      - action: On the Action Pane, select New.
+        expected: A new row should be added to the grid.
+        fixed: true
+      - action: Enter Rebate management group using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/rebate-management-groups
+        title: Rebate management groups
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open Accounts payable > Vendors > All vendors and select the vendor, and this recipe starts with the vendor open.
+      - Learn prints On the Action Pane, on the Vendor tab, in the Rebate management group, select Rebate management groups.
+
+  - id: OOB-SCM-REB-ITEMGROUP-NEW-001
+    title: Add a Rebate management item group
+    entity: rebate management item group
+    app: Supply Chain Management
+    preconditions:
+      - The Rebate management item groups page is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?rebate management item group\b'
+      - '(?i)^\s*create (a |the )?rebate management item group\b'
+    required_fields: []
+    steps:
+      - action: Use the Action Pane control that adds a group.
+        expected: A new group row should be available for entry.
+        fixed: true
+      - action: Enter Rebate management group and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/rebate-management-groups
+        title: Rebate management groups
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to open Rebate management > Rebate management groups setup > Item groups, and this recipe starts with that page open.
+      - Learn says to use the buttons on the Action Pane to add and remove groups and does not print those button labels.
+      - Learn names the fields Rebate management group and Description.
+
+  - id: OOB-SCM-REB-ITEMGROUP-ADD-001
+    title: Add an item to a Rebate management item group
+    entity: rebate management item group
+    app: Supply Chain Management
+    preconditions:
+      - The Rebate management item groups page is open.
+    triggers:
+      - '(?i)^\s*add (an |the |a )?item to (a |the )?rebate management item group\b'
+    required_fields: []
+    steps:
+      - action: Select the group to manage.
+        expected: The group row should be selected.
+        fixed: true
+      - action: On the Action Pane, select Items.
+        expected: The Rebate management groups page should be displayed.
+        fixed: true
+      - action: On the Action Pane, select New.
+        expected: A new row should be added to the grid.
+        fixed: true
+      - action: Enter Item account using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/rebate-management-groups
+        title: Rebate management groups
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open Rebate management > Rebate management groups setup > Item groups, and this recipe starts with that page open.
+      - Learn names Items, New, and Item account.
+
+  - id: OOB-SCM-REB-ITEMGROUP-REMOVE-001
+    title: Remove an item from a Rebate management item group
+    entity: rebate management item group
+    app: Supply Chain Management
+    preconditions:
+      - The Rebate management groups page for the selected item group is open.
+    triggers:
+      - '(?i)^\s*remove (an |the |a )?item from (a |the )?rebate management item group\b'
+    required_fields: []
+    steps:
+      - action: Select the item.
+        expected: The item row should be selected.
+        fixed: true
+      - action: On the Action Pane, select Delete.
+        expected: The Delete action should be available on the Action Pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/rebate-management-groups
+        title: Rebate management groups
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select the item and then select Delete on the Action Pane.
+      - Learn does not print a confirmation dialog after Delete.
+
+  - id: OOB-SCM-REB-ITEM-GROUP-ASSIGN-001
+    title: Add an item to a Rebate management group from the released product
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The released product is open.
+    triggers:
+      - '(?i)^\s*add (an |the |a )?item to (a |the )?rebate management group from the released product\b'
+      - '(?i)^\s*assign (a |the )?rebate management group (to |on )(an |the |a )?(released product|item)\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select the Product tab.
+        expected: The Product commands should be displayed.
+        fixed: true
+      - action: In the Rebate management group, select Rebate management groups.
+        expected: The Rebate management groups page should be displayed.
+        fixed: true
+      - action: On the Action Pane, select New.
+        expected: A new row should be added to the grid.
+        fixed: true
+      - action: Enter Rebate management group using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/rebate-management-groups
+        title: Rebate management groups
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open Product information management > Products > Released products and select the item, and this recipe starts with the item open.
+      - Learn prints On the Action Pane, on the Product tab, in the Rebate management group, select Rebate management groups.
+
+  - id: OOB-SCM-REB-ITEMGROUP-HIERARCHY-001
+    title: Add items to a Rebate management item group from a category hierarchy
+    entity: rebate management item group
+    app: Supply Chain Management
+    preconditions:
+      - The Rebate management item groups page is open.
+    triggers:
+      - '(?i)^\s*add items to (a |the )?rebate management item group from (a |the )?category hierarchy\b'
+      - '(?i)^\s*add items by category hierarchy to (a |the )?rebate management item group\b'
+    required_fields: []
+    steps:
+      - action: Select the group to manage.
+        expected: The group row should be selected.
+        fixed: true
+      - action: On the Action Pane, select Add items.
+        expected: The Add items dialog box should be displayed.
+        fixed: true
+      - action: Enter Category hierarchy using Test Data.
+        expected: The item hierarchy should be displayed in the left pane.
+        fixed: false
+        fields_from: story
+      - action: Select the hierarchy level.
+        expected: Items from the selected hierarchy and hierarchy level should be listed in the right pane.
+        fixed: true
+      - action: Select the check box for each item to add.
+        expected: The selected item check boxes should be marked.
+        fixed: true
+      - action: Select OK.
+        expected: The Add items dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/rebate-management-groups
+        title: Rebate management groups
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open Rebate management > Rebate management groups setup > Item groups, and this recipe starts with that page open.
+      - Learn names Add items, Category hierarchy, Show selected, and OK.
+      - Learn says the grid header check box selects all listed items, and that Show selected filters the grid and can be selected again to return to the full list.
+      - Learn says to select a top-level category in Category hierarchy.
+
+  - id: OOB-SCM-REB-POSTING-NEW-001
+    title: Add a Rebate management posting profile
+    entity: rebate management posting profile
+    app: Supply Chain Management
+    preconditions:
+      - The Rebate management posting profiles page is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?rebate management posting profile\b'
+      - '(?i)^\s*create (a |the )?rebate management posting profile\b'
+    required_fields: []
+    steps:
+      - action: Use the Action Pane control that adds a profile.
+        expected: A new posting profile should be available for entry.
+        fixed: true
+      - action: Enter Posting profile, Description, Module, Type, Payment type, and Company using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Posting FastTab.
+        expected: The Posting FastTab should be displayed.
+        fixed: true
+      - action: Enter Credit type, Credit account, Name of journal, Type, Use account source, Rebate account, Item sales tax group, and the write-off Name of journal using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Posting by company FastTab.
+        expected: The Posting by company FastTab should be displayed.
+        fixed: true
+      - action: Use the toolbar control that adds a company row.
+        expected: A new company row should be added to the grid.
+        fixed: true
+      - action: Enter Company using Test Data.
+        expected: The Name field should be set from the selected company.
+        fixed: false
+        fields_from: story
+      - action: Enter Debit type, Debit account, and Main account using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/rebate-management-posting
+        title: Rebate management posting setup
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to open Rebate management > Rebate management posting setup > Rebate management posting profiles, and this recipe starts with that page open.
+      - Learn says to use the buttons on the Action Pane to add or remove profiles and does not print those button labels.
+      - Learn says to use the buttons on the toolbar to add companies to the grid and remove them, and does not print those toolbar labels.
+      - Learn names the header fields Posting profile, Description, Module, Type, Payment type, and Company.
+      - Learn names the Posting FastTab fields Credit type, Credit account, Name of journal, Type, Use account source, Rebate account, Item sales tax group, and the Write off Name of journal.
+      - Learn names Posting by company fields Company, Name, Debit type, Debit account, and Main account.
+      - Learn says Name is set automatically after Company is specified.
+      - Learn lists Use account source values Fixed account, Deal line account, Sold-to customer, and Purchase order vendor.
+      - Learn says posting of vendor rebate outputs to purchase order vendors requires Supply Chain Management version 10.0.43 or later and the feature Enable posting of vendor rebate outputs to purchase order vendors.
+      - Learn does not print a Save label on this page.
+
+  - id: OOB-SCM-REB-DEAL-NEW-001
+    title: Create a rebate management deal
+    entity: rebate management deal
+    app: Supply Chain Management
+    preconditions:
+      - The All rebate management deals list page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?rebate management deal\b'
+      - '(?i)^\s*create (a |the )?(customer rebate|customer royalty|vendor rebate) deal\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select New.
+        expected: The Create new deal dialog box should be displayed.
+        fixed: true
+      - action: Enter Rebate management deal, Description, Module, Type, Reconcile by, Posting profile, Posting profile for guarantee, Rebate output, Rebate currency, Document notes, and Cumulative guarantee using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Create new deal dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/rebate-management-deals
+        title: Rebate management deals
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open Rebate management > Rebate management deals > All rebate management deals, and this recipe starts with that list page open.
+      - Learn also names Customer rebate deals, Customer royalty deals, and Vendor rebate deals list pages that show the same settings filtered to one type.
+      - Learn names the Create new deal fields Rebate management deal, Description, Module, Type, Reconcile by, Posting profile, Posting profile for guarantee, Rebate output, Rebate currency, Document notes, and Cumulative guarantee.
+      - Learn says Rebate management deal is set from a number sequence when one is set up, and otherwise a unique ID is entered.
+      - Learn says Module and Type might be read-only depending on the page that was opened.
+      - Learn says Posting profile is available only when Reconcile by is Deal.
+      - Learn says Posting profile for guarantee and Cumulative guarantee apply when Type is Royalty.
+      - Learn lists Reconcile by values Deal and Line, and Rebate output values Financial and Item.
+      - Learn says this procedure creates the header and that lines are added next.
+
+  - id: OOB-SCM-REB-DEAL-LINE-ADD-001
+    title: Add a line to a rebate management deal
+    entity: rebate management deal
+    app: Supply Chain Management
+    preconditions:
+      - The rebate management deal is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?line to (a |the )?rebate management deal\b'
+      - '(?i)^\s*add (a |the )?rebate management deal line\b'
+    required_fields: []
+    steps:
+      - action: On the Rebate management FastTab, select Add line.
+        expected: A new blank deal line should be added to the grid.
+        fixed: true
+      - action: Enter Rebate management number, Description, Company, Account code, Account relation, Item code, Item relation, Unit type, and the inventory management parameters using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The deal should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/rebate-management-deals
+        title: Rebate management deals
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open the deal from the list page, and this recipe starts with the deal open.
+      - Learn names Add line and Copy line on the Rebate management FastTab.
+      - Learn names line fields Rebate management number, Type, Description, Company, Account code, Account relation, Item code, Item relation, and Unit type.
+      - Learn says Type is copied from the header and cannot be changed.
+      - Learn lists Account code and Item code values Table, Group, and All.
+      - Learn lists Unit type values Inventory unit and Catch weight unit.
+      - Learn says Display dimensions on the Action Pane adds or removes dimensions.
+      - Learn says Rebate management number is set from a number sequence when one is set up.
+
+  - id: OOB-SCM-REB-DEAL-LINE-COPY-001
+    title: Copy a rebate management deal line
+    entity: rebate management deal
+    app: Supply Chain Management
+    preconditions:
+      - The rebate management deal is open.
+      - An existing deal line is selected.
+    triggers:
+      - '(?i)^\s*copy (a |the )?rebate management deal line\b'
+    required_fields: []
+    steps:
+      - action: On the Rebate management FastTab, select Copy line.
+        expected: A copy of the selected deal line should be added to the grid.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/rebate-management-deals
+        title: Rebate management deals
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Copy line copies the related Rebate management details and that the new line can then be edited.
+      - Learn does not print a dialog after Copy line.
+
+  - id: OOB-SCM-REB-DEAL-LINE-FILTER-001
+    title: Filter items on a rebate management deal line
+    entity: rebate management deal
+    app: Supply Chain Management
+    preconditions:
+      - The rebate management deal is open.
+      - The deal line is selected.
+    triggers:
+      - '(?i)^\s*filter items on (a |the )?rebate management deal line\b'
+      - '(?i)^\s*open (the )?filter for (a |the )?rebate management deal line\b'
+    required_fields: []
+    steps:
+      - action: On the Rebate management FastTab, select Filter.
+        expected: A standard Inquiry dialog box should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/rebate-management-deals
+        title: Rebate management deals
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select the line and then select Filter on the Rebate management FastTab.
+      - Learn does not print the Inquiry dialog field labels.
+
+  - id: OOB-SCM-REB-DEAL-LINE-GENERAL-001
+    title: Set General details on a rebate management deal line
+    entity: rebate management deal
+    app: Supply Chain Management
+    preconditions:
+      - The rebate management deal is open.
+      - The deal line is selected on the Rebate management FastTab.
+    triggers:
+      - '(?i)^\s*set (the )?general details on (a |the )?rebate management deal line\b'
+      - '(?i)^\s*set (the )?calculation method (and basis )?for (a |the )?rebate management deal line\b'
+    required_fields: []
+    steps:
+      - action: Select the General tab on the Rebate management details FastTab.
+        expected: The General tab should be displayed.
+        fixed: true
+      - action: Enter Calculation method, Basis, Transaction type, Unit, Minimum amount, Rebate reduction principle, Variant number, Vendor rebate basis, Price basis, Number of months, Posting profile, Posting profile for guarantee, Sales tax inclusive, Include credit notes, Discounted amount, Paid invoices only, Include free text, Include settlement discount, and Document notes using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/rebate-management-deals
+        title: Rebate management deals
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select the deal line on the Rebate management FastTab and then use the tabs on the Rebate management details FastTab.
+      - Learn lists Calculation method values Stepped, Cumulative, Rolling, and Total.
+      - Learn lists Basis values quantity and value, and Transaction type values Order, Delivered, and Invoice.
+      - Learn says Vendor rebate basis, Price basis, and Number of months are shown only for vendor rebates.
+      - Learn lists Price basis values FIFO, Latest Purchase Price, Average Purchase Price, and Sales Price.
+      - Learn says Payment type is shown for the posting profile and is not described as an entry field on this tab.
+      - Learn does not print a Save label for this tab.
+
+  - id: OOB-SCM-REB-DEAL-LINE-DATES-001
+    title: Add a date line on a rebate management deal line
+    entity: rebate management deal
+    app: Supply Chain Management
+    preconditions:
+      - The rebate management deal is open.
+      - The deal line is selected on the Rebate management FastTab.
+    triggers:
+      - '(?i)^\s*add (a |the )?date line (on |to )(a |the )?rebate management deal line\b'
+      - '(?i)^\s*set (the )?dates on (a |the )?rebate management deal line\b'
+    required_fields: []
+    steps:
+      - action: Select the Dates tab on the Rebate management details FastTab.
+        expected: The Dates tab should be displayed.
+        fixed: true
+      - action: Use the toolbar control that adds a date line.
+        expected: A new date line should be added to the grid.
+        fixed: true
+      - action: Enter From date, To date, Per, Cumulate by, Period type, First day of the week, Claim per, Claim by, Claim period type, Process at posting, Guarantee per, Guarantee paid, and Guarantee minimum using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/rebate-management-deals
+        title: Rebate management deals
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to use the buttons on the toolbar to add date lines or remove them and does not print those toolbar labels.
+      - Learn names From date, To date, Per, Cumulate by, Period type, First day of the week, Claim per, Claim by, Claim period type, Process at posting, Guarantee per, Guarantee paid, and Guarantee minimum.
+      - Learn says Guarantee per, Guarantee paid, and Guarantee minimum apply only to royalty deals.
+      - Learn says overlapping valid date ranges produce an error when the deal is saved.
+      - Learn does not print a Save label for this tab.
+
+  - id: OOB-SCM-REB-DEAL-LINE-CALC-001
+    title: Add a calculation line on a rebate management deal line
+    entity: rebate management deal
+    app: Supply Chain Management
+    preconditions:
+      - The rebate management deal is open.
+      - The deal line is selected on the Rebate management FastTab.
+    triggers:
+      - '(?i)^\s*add (a |the )?calculation line (on |to )(a |the )?rebate management deal line\b'
+      - '(?i)^\s*set (the )?calculation lines on (a |the )?rebate management deal line\b'
+    required_fields: []
+    steps:
+      - action: Select the Lines tab on the Rebate management details FastTab.
+        expected: The Lines tab should be displayed.
+        fixed: true
+      - action: Use the toolbar control that adds a calculation line.
+        expected: A new calculation line should be added to the grid.
+        fixed: true
+      - action: Enter From qty/value, To qty/value, Rebate management method, and Rebate management amount using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/rebate-management-deals
+        title: Rebate management deals
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to use the buttons on the toolbar to add calculation lines or remove them and does not print those toolbar labels.
+      - Learn names From qty/value, To qty/value, Rebate management method, and Rebate management amount.
+      - Learn lists Rebate management method values Fixed amount off, Percentage off, and Amount off, and says those fields are available only when Rebate output is Financial.
+      - Learn says overlapping from and to ranges must not exist when multiple calculation lines exist.
+      - Learn does not print a Save label for this tab.
+
+  - id: OOB-SCM-REB-DEAL-LINE-ITEMS-001
+    title: Specify items for a rebate management calculation line
+    entity: rebate management deal
+    app: Supply Chain Management
+    preconditions:
+      - The rebate management deal is open.
+      - The calculation line is selected on the Lines tab.
+      - Rebate output on the deal header is Item.
+    triggers:
+      - '(?i)^\s*specify items for (a |the )?rebate management calculation line\b'
+      - '(?i)^\s*add items to (a |the )?rebate management calculation line\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Save.
+        expected: The deal should remain displayed.
+        fixed: true
+      - action: On the Lines tab, select Items.
+        expected: The Items page should be displayed.
+        fixed: true
+      - action: Use the Action Pane control that adds an item to the grid.
+        expected: A new item row should be available for entry.
+        fixed: true
+      - action: Enter Item number, the other dimensions, Quantity, Unit, and Multiple using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/rebate-management-deals
+        title: Rebate management deals
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says that if the deal has not been saved since the calculation line was created, select Save on the Action Pane.
+      - Learn names Items on the Lines tab.
+      - Learn says to use the buttons on the Action Pane to add or remove items and does not print those button labels.
+      - Learn names Item number, Quantity, Unit, and Multiple, and says Display dimensions on the Action Pane adds or removes dimensions.
+
+  - id: OOB-SCM-REB-DEAL-STATUS-001
+    title: Change the status of a rebate management deal
+    entity: rebate management deal
+    app: Supply Chain Management
+    preconditions:
+      - The rebate management deal is selected.
+    triggers:
+      - '(?i)^\s*change (the )?status of (a |the )?rebate management deal\b'
+      - '(?i)^\s*change (a |the )?rebate management deal status\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select the Rebate management deals tab.
+        expected: The Rebate management deals commands should be displayed.
+        fixed: true
+      - action: In the Maintain group, select Change status.
+        expected: The Change status dialog box should be displayed.
+        fixed: true
+      - action: Enter Rebate status using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Change status dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/process-review-post
+        title: Process, review, and post rebates
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select a deal, for example on the All rebate management deals page, and this recipe starts with the deal selected.
+      - Learn prints On the Action Pane, on the Rebate management deals tab, in the Maintain group, select Change status.
+      - Learn names the Rebate status field and OK.
+      - Learn says the status is for informational purposes only.
+
+  - id: OOB-SCM-REB-FIFO-CALC-001
+    title: Calculate FIFO purchase price for vendor rebates
+    entity: FIFO purchase price
+    app: Supply Chain Management
+    preconditions:
+      - The Calculate FIFO purchase price dialog box is open.
+    triggers:
+      - '(?i)^\s*calculate fifo purchase price( for vendor rebates)?\b'
+      - '(?i)^\s*run (the )?calculate fifo purchase price (periodic )?task\b'
+    required_fields: []
+    steps:
+      - action: Select OK.
+        expected: The Calculate FIFO purchase price dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/process-review-post
+        title: Process, review, and post rebates
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints the path Rebates management > Periodic tasks > Calculate FIFO purchase price, and this recipe starts with the dialog box open.
+      - The deals page prints Rebate management > Periodic tasks > Calculate FIFO purchase price for the same task.
+      - Learn does not name fields in the dialog box.
+      - Learn says this task must be run when Price basis is FIFO, and that calculation result is a business outcome.
+
+  - id: OOB-SCM-REB-PRICE-DETAILS-ENABLE-001
+    title: Enable price details for rebate source transactions
+    entity: accounts receivable parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Accounts receivable parameters page is open.
+    triggers:
+      - '(?i)^\s*enable price details for rebate source transactions\b'
+      - '(?i)^\s*enable (the )?enable price details option for rebate management\b'
+    required_fields: []
+    steps:
+      - action: Select the Prices tab.
+        expected: The Prices tab should be displayed.
+        fixed: true
+      - action: Select the Price details FastTab.
+        expected: The Price details FastTab should be displayed.
+        fixed: true
+      - action: Enter Enable price details using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/process-review-post
+        title: Process, review, and post rebates
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open Accounts receivable > Setup > Accounts receivable parameters, and this recipe starts with that page open.
+      - Learn names the Prices tab, the Price details FastTab, and Enable price details.
+      - Learn says Enable price details must be set to Yes before source transactions are created.
+      - Learn does not print a Save label on this page.
+
+  - id: OOB-SCM-REB-SO-PRICE-DETAILS-001
+    title: View Rebate management price details on a sales order line
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The sales order is open.
+      - The sales order line is selected.
+      - Enable price details is turned on.
+    triggers:
+      - '(?i)^\s*view rebate management price details on (a |the )?sales order line\b'
+      - '(?i)^\s*open (the )?rebate management fasttab on (a |the )?sales order line price details\b'
+    required_fields: []
+    steps:
+      - action: On the Sales order lines FastTab, on the toolbar, select Sales order line.
+        expected: The Sales order line menu should be displayed.
+        fixed: true
+      - action: Select Price details.
+        expected: The Price details page should be displayed.
+        fixed: true
+      - action: Select the Rebate management FastTab.
+        expected: The Rebate management FastTab should be displayed.
+        fixed: true
+      - action: Select the Detail FastTab.
+        expected: The Detail FastTab should be displayed.
+        fixed: true
+      - action: Read the Margin estimation section.
+        expected: The Margin estimation fields added by Rebate management should be displayed.
+        fixed: true
+      - action: Close the Price details page.
+        expected: The sales order should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/process-review-post
+        title: Process, review, and post rebates
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints Sales order line > Price details and says the command is available only if price details are enabled.
+      - Learn names the Rebate management FastTab and the Detail FastTab.
+      - Learn names Margin estimation fields Rebate management rebate amount, Rebate management royalty amount, and Rebate management vendor rebate amount.
+      - Learn says the Rebate management FastTab lists deals that apply to the current order line and shows an estimated rebate amount.
+      - Learn does not print a Close label and says to close the Price details page.
+
+  - id: OOB-SCM-REB-SO-EXCLUDE-001
+    title: Exclude a sales order line from rebate management
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The sales order is open.
+      - The sales order line is selected.
+    triggers:
+      - '(?i)^\s*exclude (a |the )?sales order line from rebate management\b'
+      - '(?i)^\s*set exclude from rebate management on (a |the )?sales order line\b'
+    required_fields: []
+    steps:
+      - action: Select the Line details FastTab.
+        expected: The Line details FastTab should be displayed.
+        fixed: true
+      - action: Select the Price and discount tab.
+        expected: The Price and discount tab should be displayed.
+        fixed: true
+      - action: Enter Exclude from rebate management using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/process-review-post
+        title: Process, review, and post rebates
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select the relevant line on the Sales order lines FastTab, and this recipe starts with that line selected.
+      - Learn names Line details, Price and discount, and Exclude from rebate management.
+      - Learn says this option does not apply to purchase orders, and that only customer rebates are excluded when it is set to Yes.
+
+  - id: OOB-SCM-REB-DEAL-PROCESS-001
+    title: Process rebate management deals from the deals list
+    entity: rebate management deal
+    app: Supply Chain Management
+    preconditions:
+      - The rebate deals list page is open.
+      - The deals to process are selected.
+    triggers:
+      - '(?i)^\s*process rebate management deals from the deals list\b'
+      - '(?i)^\s*process (provision|rebate management|write off) for (one or more )?rebate management deals\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select the Rebate management deals tab.
+        expected: The Rebate management deals commands should be displayed.
+        fixed: true
+      - action: In the Generate group, select Process.
+        expected: The Process menu should be displayed.
+        fixed: true
+      - action: Select the Process command named in Test Data.
+        expected: The process dialog box should be displayed.
+        fixed: true
+      - action: Enter From date and To date using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The process dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/process-review-post
+        title: Process, review, and post rebates
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open the rebate deals list page and select the row for each deal, or open the deal, and this recipe starts with the deals selected.
+      - Learn prints Process > Provision, Process > Rebate management, and Process > Write off.
+      - Learn says Provision and Write off are unavailable when Rebate output is Item.
+      - Learn names From date, To date, and OK.
+      - Learn says processing generates transactions that can be reviewed, and that generation is a business outcome.
+      - Learn says only selected deals that have calculation periods ready and a status of Active are processed.
+
+  - id: OOB-SCM-REB-DEAL-LINE-PROCESS-001
+    title: Process specific rebate management deal lines
+    entity: rebate management deal
+    app: Supply Chain Management
+    preconditions:
+      - The rebate management deal is open.
+      - Reconcile by is Line.
+    triggers:
+      - '(?i)^\s*process specific rebate management deal lines\b'
+      - '(?i)^\s*process (provision|rebate management|write off) for (one or more )?rebate management deal lines\b'
+    required_fields: []
+    steps:
+      - action: Select the Lines tab in the upper-right corner.
+        expected: The Lines tab should be displayed.
+        fixed: true
+      - action: On the Rebate management FastTab, select the row for each deal line to process.
+        expected: The deal line rows should be selected.
+        fixed: true
+      - action: On the toolbar of the Rebate management FastTab, select Process.
+        expected: The Process menu should be displayed.
+        fixed: true
+      - action: Select the Process command named in Test Data.
+        expected: The process dialog box should be displayed.
+        fixed: true
+      - action: Enter From date and To date using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The process dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/process-review-post
+        title: Process, review, and post rebates
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says these commands are available only for deals where Reconcile by is Line.
+      - Learn prints Process > Provision, Process > Rebate management, and Process > Write off on the Rebate management FastTab toolbar.
+      - Learn names From date, To date, and OK.
+
+  - id: OOB-SCM-REB-PROCESS-BATCH-001
+    title: Process rebate management deals with a batch job
+    entity: rebate management deal
+    app: Supply Chain Management
+    preconditions:
+      - The process batch dialog box is open.
+    triggers:
+      - '(?i)^\s*process rebate management deals with (a |the )?batch job\b'
+      - '(?i)^\s*run (the )?rebate management process batch( job)?\b'
+    required_fields: []
+    steps:
+      - action: Select the Parameters FastTab.
+        expected: The Parameters FastTab should be displayed.
+        fixed: true
+      - action: Enter From date and To date in the Period section using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Enter From date and To date in the Guarantee Period section using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Records to include FastTab.
+        expected: The Records to include FastTab should be displayed.
+        fixed: true
+      - action: Enter the record filters using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Run in the background FastTab.
+        expected: The Run in the background FastTab should be displayed.
+        fixed: true
+      - action: Enter the batch processing and scheduling options using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The process batch dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/process-review-post
+        title: Process, review, and post rebates
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names three menu paths, Rebate management > Periodic tasks > Process > Provision, Rebate management, and Write off, and this recipe starts with the dialog box for the chosen path open.
+      - Learn names Parameters, Period, From date, To date, Guarantee Period, Records to include, Run in the background, and OK.
+      - Learn says Records to include and Run in the background work as they do for other batch jobs and does not print those field labels.
+
+  - id: OOB-SCM-REB-WORKBENCH-PROCESS-001
+    title: Process rebate management deals from the rebate workbench
+    entity: rebate workbench
+    app: Supply Chain Management
+    preconditions:
+      - The Rebate workbench page is open.
+    triggers:
+      - '(?i)^\s*process rebate management deals from the rebate workbench\b'
+      - '(?i)^\s*process (provision|rebate management|write off) on the rebate workbench\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select the Rebate workbench tab.
+        expected: The Rebate workbench commands should be displayed.
+        fixed: true
+      - action: In the Processing group, select Process.
+        expected: The Process menu should be displayed.
+        fixed: true
+      - action: Select the Process command named in Test Data.
+        expected: The Rebate management dialog box should be displayed.
+        fixed: true
+      - action: Enter From date and To date in the Period section using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Enter From date and To date in the Guarantee period section using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Records to include FastTab.
+        expected: The Records to include FastTab should be displayed.
+        fixed: true
+      - action: Enter the record filters using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Run in the background FastTab.
+        expected: The Run in the background FastTab should be displayed.
+        fixed: true
+      - action: Enter the batch processing and scheduling options using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Rebate management dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/process-review-post
+        title: Process, review, and post rebates
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open Rebate management > Rebate management deals > Rebate workbench, and this recipe starts with that page open.
+      - Learn prints Process > Provision, Process > Rebate management, and Process > Write off.
+      - Learn names the Rebate management dialog box, Period, Guarantee period, Records to include, Run in the background, and OK.
+      - Learn says rows do not have to be selected.
+
+  - id: OOB-SCM-REB-TXN-VIEW-001
+    title: View rebate management transactions from a deal
+    entity: rebate management deal
+    app: Supply Chain Management
+    preconditions:
+      - The rebate management deal is selected or open.
+    triggers:
+      - '(?i)^\s*view rebate management transactions from (a |the )?deal\b'
+      - '(?i)^\s*open rebate management (date |guarantee )?transactions for (a |the )?deal\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select the Rebate management deals tab.
+        expected: The Rebate management deals commands should be displayed.
+        fixed: true
+      - action: In the Transactions group, select the transaction command named in Test Data.
+        expected: The Rebate management date transactions or Rebate management guarantee transactions page should be displayed.
+        fixed: true
+      - action: Select a row in the grid.
+        expected: The transaction collection row should be selected.
+        fixed: true
+      - action: On the Action Pane, select Source transactions.
+        expected: The source transactions for the selected row should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/process-review-post
+        title: Process, review, and post rebates
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Transactions and Guarantee transactions in the Transactions group.
+      - Learn says that when the deal is open, Transactions or Guarantee transactions on the Rebate management FastTab toolbar are available only when Reconcile by is Line.
+      - Learn names Source transactions.
+      - Learn says guarantee transactions can only be viewed.
+
+  - id: OOB-SCM-REB-TXN-CLAIM-001
+    title: Mark rebate management transactions as claimed or unclaimed
+    entity: rebate management transaction
+    app: Supply Chain Management
+    preconditions:
+      - The rebate management source transactions page is open.
+      - Use claim process is enabled.
+    triggers:
+      - '(?i)^\s*mark rebate management transactions as (claimed|unclaimed)\b'
+      - '(?i)^\s*set (claimed|unclaimed) on rebate management transactions\b'
+    required_fields: []
+    steps:
+      - action: Select the relevant rows.
+        expected: The transaction rows should be selected.
+        fixed: true
+      - action: On the Action Pane, select the claim command named in Test Data.
+        expected: The claim menu should be displayed when the command has a submenu.
+        fixed: true
+      - action: Select the claim scope named in Test Data.
+        expected: The claim command should be applied to the chosen scope.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/process-review-post
+        title: Process, review, and post rebates
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints Set claimed > All, Set claimed > Selected, Set unclaimed > All, and Set unclaimed > Selected.
+      - Learn says claims processes are enabled on the Rebate management parameters page.
+      - Learn names Claimed amount on this page.
+
+  - id: OOB-SCM-REB-TXN-POST-001
+    title: Post rebate management claim transactions from the transactions page
+    entity: rebate management transaction
+    app: Supply Chain Management
+    preconditions:
+      - The rebate management source transactions page is open.
+    triggers:
+      - '(?i)^\s*post rebate management claim transactions from the transactions page\b'
+      - '(?i)^\s*post (the )?rebate claim from (the )?rebate management transactions page\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Post.
+        expected: The Post dialog box should be displayed.
+        fixed: true
+      - action: Enter Posting date using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Post dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/process-review-post
+        title: Process, review, and post rebates
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says From date and To date are automatically set in the Post dialog box.
+      - Learn names Posting date and OK.
+      - Learn says Post is available only for rebate transactions and is unavailable for provision and write-off transactions.
+      - Learn says that when Use claim process is enabled, only lines marked Claimed are posted.
+
+  - id: OOB-SCM-REB-TXN-CORRECT-001
+    title: Set a correction on a rebate management transaction
+    entity: rebate management transaction
+    app: Supply Chain Management
+    preconditions:
+      - The rebate management source transactions page is open.
+      - The open or unposted transaction is selected.
+    triggers:
+      - '(?i)^\s*set (a |the )?correction on (a |the )?rebate management transaction\b'
+      - '(?i)^\s*correct (the )?amount on (a |the )?rebate management transaction\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Set correction.
+        expected: The Set correction drop-down dialog box should be displayed.
+        fixed: true
+      - action: Enter Corrected amount using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/process-review-post
+        title: Process, review, and post rebates
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the amount can also be adjusted by editing Corrected amount on the transaction.
+      - Learn names Set correction and Corrected amount.
+      - Learn does not print an OK label on the drop-down dialog box.
+
+  - id: OOB-SCM-REB-WORKBENCH-CLAIM-001
+    title: Mark rebate workbench transactions as claimed or unclaimed
+    entity: rebate workbench
+    app: Supply Chain Management
+    preconditions:
+      - The Rebate workbench page is open.
+      - Use claim process is enabled.
+    triggers:
+      - '(?i)^\s*mark rebate workbench transactions as (claimed|unclaimed)\b'
+      - '(?i)^\s*set (claimed|unclaimed) on the rebate workbench\b'
+    required_fields: []
+    steps:
+      - action: Select the relevant rows.
+        expected: The transaction rows should be selected.
+        fixed: true
+      - action: On the Action Pane, select the Rebate workbench tab.
+        expected: The Rebate workbench commands should be displayed.
+        fixed: true
+      - action: Select the claim command named in Test Data.
+        expected: The claim command should be available on the Rebate workbench tab.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/process-review-post
+        title: Process, review, and post rebates
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Set claimed and Set unclaimed on the Rebate workbench tab.
+      - Learn says to set Show to Not posted when viewing unposted transactions.
+
+  - id: OOB-SCM-REB-WORKBENCH-POST-TXN-001
+    title: Post rebate workbench transactions from the transaction view
+    entity: rebate workbench
+    app: Supply Chain Management
+    preconditions:
+      - The Rebate workbench page is open.
+      - The transaction lines to post are selected.
+    triggers:
+      - '(?i)^\s*post rebate workbench transactions from the transaction view\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select the Rebate workbench tab.
+        expected: The Rebate workbench commands should be displayed.
+        fixed: true
+      - action: Select Post.
+        expected: The Post dialog box should be displayed.
+        fixed: true
+      - action: Enter Posting date using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Post dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/process-review-post
+        title: Process, review, and post rebates
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Post is available for provision, rebate, and write-off transactions on the workbench.
+      - Learn says From date and To date are automatically set.
+      - Learn names Posting date and OK.
+
+  - id: OOB-SCM-REB-WORKBENCH-CORRECT-001
+    title: Set a correction on a rebate workbench transaction
+    entity: rebate workbench
+    app: Supply Chain Management
+    preconditions:
+      - The Rebate workbench page is open.
+      - The open or unposted transaction is selected.
+    triggers:
+      - '(?i)^\s*set (a |the )?correction on (a |the )?rebate workbench transaction\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select the Rebate workbench tab.
+        expected: The Rebate workbench commands should be displayed.
+        fixed: true
+      - action: Select Set correction.
+        expected: The Set correction drop-down dialog box should be displayed.
+        fixed: true
+      - action: Enter Corrected amount using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/process-review-post
+        title: Process, review, and post rebates
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the amount can also be adjusted by editing Corrected amount on the transaction.
+      - Learn names Set correction and Corrected amount.
+
+  - id: OOB-SCM-REB-DIM-PROCESS-001
+    title: Turn on Process by dimension for rebate management
+    entity: rebate management parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Rebate management parameters page is open.
+    triggers:
+      - '(?i)^\s*turn on process by dimension for rebate management\b'
+      - '(?i)^\s*set process by dimension on rebate management parameters\b'
+    required_fields: []
+    steps:
+      - action: Select the Rebate management tab.
+        expected: The Rebate management tab should be displayed.
+        fixed: true
+      - action: Enter Process by dimension using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/process-review-post
+        title: Process, review, and post rebates
+        retrieved: '2026-12-21'
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/rebate-management-parameters
+        title: Rebate management parameters
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open Rebate management > Setup > Rebate management parameters, and this recipe starts with that page open.
+      - Learn names Process by dimension on the Rebate management tab.
+      - Learn says vendor invoice consolidation requires Supply Chain Management version 10.0.43 or later and the feature Consolidate vendor invoices for the same vendor in vendor rebate deals.
+
+  - id: OOB-SCM-REB-DEAL-POST-001
+    title: Post rebate management transactions from the deals list
+    entity: rebate management deal
+    app: Supply Chain Management
+    preconditions:
+      - The rebate deals list page is open.
+      - The deals to post are selected.
+    triggers:
+      - '(?i)^\s*post rebate management transactions from the deals list\b'
+      - '(?i)^\s*post (provision|rebate management|write off) for (one or more )?rebate management deals\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select the Rebate management deals tab.
+        expected: The Rebate management deals commands should be displayed.
+        fixed: true
+      - action: In the Generate group, select Post.
+        expected: The Post menu should be displayed.
+        fixed: true
+      - action: Select the Post command named in Test Data.
+        expected: The post dialog box should be displayed.
+        fixed: true
+      - action: Enter Posting date, From date, and To date using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The post dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/process-review-post
+        title: Process, review, and post rebates
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints Post > Provision, Post > Rebate management, and Post > Write off.
+      - Learn names Posting date, From date, To date, and OK.
+      - Learn says posting marks the transactions and creates the target transaction, and that result is a business outcome.
+      - Learn says Automatically post journals and Automatically post free text invoices on Rebate management parameters can post target transactions automatically.
+
+  - id: OOB-SCM-REB-DEAL-LINE-POST-001
+    title: Post transactions for specific rebate management deal lines
+    entity: rebate management deal
+    app: Supply Chain Management
+    preconditions:
+      - The rebate management deal is open.
+      - Reconcile by is Line.
+    triggers:
+      - '(?i)^\s*post transactions for specific rebate management deal lines\b'
+      - '(?i)^\s*post (provision|rebate management|write off) for (one or more )?rebate management deal lines\b'
+    required_fields: []
+    steps:
+      - action: Select the Lines tab in the upper-right corner.
+        expected: The Lines tab should be displayed.
+        fixed: true
+      - action: On the Rebate management FastTab, select the row for each deal line to post.
+        expected: The deal line rows should be selected.
+        fixed: true
+      - action: On the toolbar of the Rebate management FastTab, select Post.
+        expected: The Post menu should be displayed.
+        fixed: true
+      - action: Select the Post command named in Test Data.
+        expected: The post dialog box should be displayed.
+        fixed: true
+      - action: Enter Posting date, From date, and To date using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The post dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/process-review-post
+        title: Process, review, and post rebates
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says this procedure applies only when Reconcile by is Line.
+      - Learn prints Post > Provision, Post > Rebate management, and Post > Write off.
+
+  - id: OOB-SCM-REB-POST-BATCH-001
+    title: Post rebate management transactions with a batch job
+    entity: rebate management deal
+    app: Supply Chain Management
+    preconditions:
+      - The post batch dialog box is open.
+    triggers:
+      - '(?i)^\s*post rebate management transactions with (a |the )?batch job\b'
+      - '(?i)^\s*run (the )?rebate management post batch( job)?\b'
+    required_fields: []
+    steps:
+      - action: Select the Parameters FastTab.
+        expected: The Parameters FastTab should be displayed.
+        fixed: true
+      - action: Enter Posting date, From date, and To date in the Period section using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Enter From date and To date in the Guarantee Period section using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Records to include FastTab.
+        expected: The Records to include FastTab should be displayed.
+        fixed: true
+      - action: Enter the record filters using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Run in the background FastTab.
+        expected: The Run in the background FastTab should be displayed.
+        fixed: true
+      - action: Enter the batch processing and scheduling options using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The post batch dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/process-review-post
+        title: Process, review, and post rebates
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Rebate management > Periodic tasks > Post > Provision, Rebate management, and Write off, and this recipe starts with the dialog box for the chosen path open.
+      - Learn names Posting date, From date, To date, Guarantee Period, Records to include, Run in the background, and OK.
+
+  - id: OOB-SCM-REB-WORKBENCH-POST-001
+    title: Post rebate management transactions from the rebate workbench
+    entity: rebate workbench
+    app: Supply Chain Management
+    preconditions:
+      - The Rebate workbench page is open.
+      - At least one unposted transaction line is selected.
+    triggers:
+      - '(?i)^\s*post rebate management transactions from the rebate workbench\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select the Rebate workbench tab.
+        expected: The Rebate workbench commands should be displayed.
+        fixed: true
+      - action: In the Processing group, select Post.
+        expected: The Post dialog box should be displayed.
+        fixed: true
+      - action: Enter Posting date using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Post dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/process-review-post
+        title: Process, review, and post rebates
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says From date and To date are set from the earliest From date and the latest To date of the selected rows.
+      - Learn says Post is available only if at least one unposted line is selected.
+      - Learn says lines with the same Rebate transaction number are also posted, and that Rebate transaction lines that are not marked claimed are not posted.
+
+  - id: OOB-SCM-REB-JOURNAL-REVIEW-001
+    title: Review rebate management journals from a deal
+    entity: rebate management deal
+    app: Supply Chain Management
+    preconditions:
+      - The rebate deals list page is open.
+      - The deal is selected.
+    triggers:
+      - '(?i)^\s*review rebate management journals from (a |the )?deal\b'
+      - '(?i)^\s*view target transactions for (a |the )?rebate management deal\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select the Rebate management deals tab.
+        expected: The Rebate management deals commands should be displayed.
+        fixed: true
+      - action: In the Transactions group, select the transaction command named in Test Data.
+        expected: The transactions page should be displayed.
+        fixed: true
+      - action: Enter Show using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the transaction collection.
+        expected: The transaction collection row should be selected.
+        fixed: true
+      - action: On the Action Pane, select the review command named in Test Data.
+        expected: A list of journals, documents, or items should be displayed.
+        fixed: true
+      - action: Select the row to inspect.
+        expected: The row should be selected.
+        fixed: true
+      - action: On the Action Pane, select View details.
+        expected: The details of the selected journal, document, or item should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/process-review-post
+        title: Process, review, and post rebates
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Transactions, Guarantee transactions, Show, Target transactions, Items, and View details.
+      - Learn says Show is set to All or Posted.
+      - Learn says Target transactions and Items are available only when relevant postings exist.
+
+  - id: OOB-SCM-REB-WORKBENCH-JOURNAL-001
+    title: Review rebate management journals from the rebate workbench
+    entity: rebate workbench
+    app: Supply Chain Management
+    preconditions:
+      - The Rebate workbench page is open.
+    triggers:
+      - '(?i)^\s*review rebate management journals from the rebate workbench\b'
+      - '(?i)^\s*view target transactions on the rebate workbench\b'
+    required_fields: []
+    steps:
+      - action: Enter Show using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the line to inspect.
+        expected: The line should be selected.
+        fixed: true
+      - action: On the Action Pane, select the Rebate workbench tab.
+        expected: The Rebate workbench commands should be displayed.
+        fixed: true
+      - action: In the View group, select Target transactions.
+        expected: A list of journals, documents, or items should be displayed.
+        fixed: true
+      - action: Select the row to inspect.
+        expected: The row should be selected.
+        fixed: true
+      - action: On the Action Pane, select View details.
+        expected: The details of the selected journal, document, or item should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/process-review-post
+        title: Process, review, and post rebates
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Show is set to All or Posted.
+      - Learn names Target transactions in the View group and View details.
+      - Learn says Target transactions is available only if relevant postings exist.
+
+  - id: OOB-SCM-REB-WORKBENCH-PURGE-001
+    title: Purge unposted rebate management transactions
+    entity: rebate workbench
+    app: Supply Chain Management
+    preconditions:
+      - The Rebate workbench page is open.
+    triggers:
+      - '(?i)^\s*purge unposted rebate management transactions\b'
+      - '(?i)^\s*purge unposted transactions on the rebate workbench\b'
+    required_fields: []
+    steps:
+      - action: Enter Show using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Find and select the transactions to delete.
+        expected: The transaction rows should be selected.
+        fixed: true
+      - action: On the Action Pane, select the Rebate workbench tab.
+        expected: The Rebate workbench commands should be displayed.
+        fixed: true
+      - action: In the Processing group, select Purge.
+        expected: A confirmation prompt should be displayed.
+        fixed: true
+      - action: Select OK.
+        expected: The confirmation prompt should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/process-review-post
+        title: Process, review, and post rebates
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to set Show to Not posted.
+      - Learn names Purge and OK.
+      - Learn says Select OK to delete the unposted transactions and does not name the confirmation dialog.
+
+  - id: OOB-SCM-REB-PROVISION-CANCEL-001
+    title: Cancel a posted rebate management provision
+    entity: rebate workbench
+    app: Supply Chain Management
+    preconditions:
+      - The Rebate workbench page is open.
+    triggers:
+      - '(?i)^\s*cancel (a |the )?posted rebate management provision\b'
+      - '(?i)^\s*cancel provision on the rebate workbench\b'
+    required_fields: []
+    steps:
+      - action: Enter Show using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Find and select the provision transactions to cancel.
+        expected: The provision rows should be selected.
+        fixed: true
+      - action: On the Action Pane, select the Rebate workbench tab.
+        expected: The Rebate workbench commands should be displayed.
+        fixed: true
+      - action: In the Processing group, select Cancel provision.
+        expected: A confirmation prompt should be displayed.
+        fixed: true
+      - action: Select OK.
+        expected: The confirmation prompt should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/process-review-post
+        title: Process, review, and post rebates
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to set Show to Posted.
+      - Learn names Cancel provision and OK.
+      - Learn says Select OK to reverse the transactions and does not name the confirmation dialog.
+
+  - id: OOB-SCM-REB-CLAIM-JOURNAL-NEW-001
+    title: Create a claim journal name for deductions
+    entity: journal name
+    app: Supply Chain Management
+    preconditions:
+      - The Journal names page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?claim journal name for deductions\b'
+      - '(?i)^\s*set up (a |the )?claim journal for deductions\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new journal name row should be available for entry.
+        fixed: true
+      - action: Enter Name, Description, Journal type, and Voucher series using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/deduction-workbench
+        title: Manage deductions using the deduction workbench
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open General ledger > Journal setup > Journal names, and this recipe starts with that page open.
+      - Learn names Name, Description, Journal type, and Voucher series.
+      - Learn says Journal type is Daily.
+      - Learn does not print a Save label on this page.
+
+  - id: OOB-SCM-REB-AR-DEDUCTION-PARAM-001
+    title: Set accounts receivable deduction parameters
+    entity: accounts receivable parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Accounts receivable parameters page is open.
+    triggers:
+      - '(?i)^\s*set accounts receivable deduction parameters\b'
+      - '(?i)^\s*configure accounts receivable (and )?deductions\b'
+    required_fields: []
+    steps:
+      - action: Select the Deductions tab.
+        expected: The Deductions tab should be displayed.
+        fixed: true
+      - action: Select the General FastTab.
+        expected: The General FastTab should be displayed.
+        fixed: true
+      - action: Enter Claim journal name using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Return order FastTab.
+        expected: The Return order FastTab should be displayed.
+        fixed: true
+      - action: Enter Create return order, Creation without attached invoice, and Create return order prior to deduction approval using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/deduction-workbench
+        title: Manage deductions using the deduction workbench
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open Accounts receivable > Setup > Accounts receivable parameters, and this recipe starts with that page open.
+      - Learn names Claim journal name, Create return order, Creation without attached invoice, and Create return order prior to deduction approval.
+      - Learn does not print a Save label on this page.
+
+  - id: OOB-SCM-REB-GL-MULTI-VOUCHER-001
+    title: Allow multiple transactions within one voucher
+    entity: general ledger parameters
+    app: Supply Chain Management
+    preconditions:
+      - The General ledger parameters page is open.
+    triggers:
+      - '(?i)^\s*allow multiple transactions within one voucher\b'
+      - '(?i)^\s*enable multiple customer lines on (a |one )?voucher for deductions\b'
+    required_fields: []
+    steps:
+      - action: Select the Ledger tab.
+        expected: The Ledger tab should be displayed.
+        fixed: true
+      - action: Select the General FastTab.
+        expected: The General FastTab should be displayed.
+        fixed: true
+      - action: Enter Allow multiple transactions within one voucher using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Close if a warning message is displayed.
+        expected: The warning message should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/deduction-workbench
+        title: Manage deductions using the deduction workbench
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open General ledger > Ledger setup > General ledger parameters, and this recipe starts with that page open.
+      - Learn names Allow multiple transactions within one voucher and Close.
+      - Learn does not print a Save label on this page.
+
+  - id: OOB-SCM-REB-DEDUCTION-REASON-NEW-001
+    title: Create a deduction reason
+    entity: deduction reason
+    app: Supply Chain Management
+    preconditions:
+      - The Deduction reasons page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?deduction reason\b'
+      - '(?i)^\s*add (a |the )?deduction reason\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new row should be added to the grid.
+        fixed: true
+      - action: Enter Claim reason, Description, Claim basis, Return reason code, Type, and Claim posting account using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/deduction-workbench
+        title: Manage deductions using the deduction workbench
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open Sales and marketing > Trade allowances > Deductions > Deduction reasons, and this recipe starts with that page open.
+      - Learn names Claim reason, Description, Claim basis, Return reason code, Type, and Claim posting account.
+      - Learn lists Claim basis values Price based and Quantity based.
+      - Learn says Claim posting account is available only when Claim basis is Price based.
+      - Learn does not print a Save label on this page.
+
+  - id: OOB-SCM-REB-SETTLE-APPROVED-001
+    title: Schedule the settle approved deductions periodic task
+    entity: settle approved deductions
+    app: Supply Chain Management
+    preconditions:
+      - The Settle approved deductions periodic task dialog box is open.
+    triggers:
+      - '(?i)^\s*schedule (the )?settle approved deductions periodic task\b'
+      - '(?i)^\s*set up (the )?settle approved deductions periodic task\b'
+    required_fields: []
+    steps:
+      - action: Enter the options, filters, and schedule using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The periodic task dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/deduction-workbench
+        title: Manage deductions using the deduction workbench
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints Sales marketing > Periodic tasks > Settle approved deductions, and this recipe starts with that dialog box open.
+      - Learn says to set up options, filters, and a schedule as for other periodic tasks and does not print those field labels.
+      - Learn does not print OK on this procedure. The OK step follows the same dialog pattern Learn prints for other periodic tasks on the rebate process page.
+      - Learn says the task does nothing when Automatic settlement is Yes on Accounts receivable parameters.
+
+  - id: OOB-SCM-REB-PAY-DEDUCTION-001
+    title: Enter a customer payment journal line for a deduction
+    entity: customer payment journal
+    app: Supply Chain Management
+    preconditions:
+      - The Customer payment journal page is open.
+    triggers:
+      - '(?i)^\s*enter (a |the )?customer payment journal line for (a |the )?deduction\b'
+      - '(?i)^\s*create (a |the )?deduction journal entry (by using|using) the customer payment journal\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new row should be added to the grid.
+        fixed: true
+      - action: Enter Name using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Lines.
+        expected: The customer payments lines should be displayed.
+        fixed: true
+      - action: Enter the date, company account, and customer account number using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Enter Invoice using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Enter Credit using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The amount confirmation should close.
+        fixed: true
+      - action: Select the offset account type and the offset account.
+        expected: The offset account type and offset account should show the selected values.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/deduction-workbench
+        title: Manage deductions using the deduction workbench
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open Accounts receivable > Payments > Customer payment journal, and this recipe starts with that page open.
+      - Learn names New, Name, Lines, Invoice, Credit, and OK.
+      - Learn says to enter the date, company account, and customer account number and does not print those field labels.
+      - Learn says to select OK to confirm that the amount is less than the total amount of the marked transaction.
+      - Learn says to select the offset account type and the offset account and does not print those field labels.
+
+  - id: OOB-SCM-REB-PAY-DEDUCTION-ADD-001
+    title: Add a deduction on a customer payment
+    entity: customer payment journal
+    app: Supply Chain Management
+    preconditions:
+      - The customer payment line is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?deduction on (a |the )?customer payment\b'
+      - '(?i)^\s*create (a |the )?deduction from (a |the )?customer payment journal\b'
+    required_fields: []
+    steps:
+      - action: On the toolbar above the grid, select Deductions.
+        expected: The Deduction page should be displayed.
+        fixed: true
+      - action: On the Action Pane, select New.
+        expected: A new row should be added to the grid.
+        fixed: true
+      - action: Enter Type and Amount using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Close the Deduction page.
+        expected: The Customer payments page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/deduction-workbench
+        title: Manage deductions using the deduction workbench
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Deductions, New, Type, and Amount.
+      - Learn says Deduction ID is automatically set.
+      - Learn says Amount is the amount shown in the Balance field below the deduction list.
+      - Learn does not print a Close label and says to close the Deduction page.
+
+  - id: OOB-SCM-REB-PAY-DEDUCTION-POST-001
+    title: Validate and post a customer payment journal with a deduction
+    entity: customer payment journal
+    app: Supply Chain Management
+    preconditions:
+      - The Customer payments page is open with the deduction line.
+    triggers:
+      - '(?i)^\s*validate and post (a |the )?customer payment journal with (a |the )?deduction\b'
+      - '(?i)^\s*post (a |the )?customer payment journal that includes (a |the )?deduction\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Validate.
+        expected: The Validate menu should be displayed.
+        fixed: true
+      - action: Select Validate.
+        expected: A validation message should be displayed.
+        fixed: true
+      - action: On the Action Pane, select Post.
+        expected: The Post action should be available on the Action Pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/deduction-workbench
+        title: Manage deductions using the deduction workbench
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints Validate > Validate and says the message Journal is OK should be received.
+      - Learn names Post.
+      - Learn does not print a dialog after Post.
+
+  - id: OOB-SCM-REB-DEDUCTION-NEW-001
+    title: Create a deduction on the deduction workbench
+    entity: deduction
+    app: Supply Chain Management
+    preconditions:
+      - The Deduction workbench page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?deduction on the deduction workbench\b'
+      - '(?i)^\s*create (a |the )?new deduction on the deduction workbench\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Maintain.
+        expected: The Maintain menu should be displayed.
+        fixed: true
+      - action: Select New deduction.
+        expected: The New deduction dialog box should be displayed.
+        fixed: true
+      - action: Enter Customer account, External claim number, Claim amount, Currency, Claim basis, Claim date, Claim reason, Notes, and Create claim journal using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The New deduction dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/deduction-workbench
+        title: Manage deductions using the deduction workbench
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open Sales and marketing > Trade allowances > Deductions > Deduction workbench, and this recipe starts with that page open.
+      - Learn prints Maintain > New deduction.
+      - Learn names Customer account, External claim number, Claim amount, Currency, Claim basis, Claim date, Claim reason, Notes, and Create claim journal.
+      - Learn says Deduction ID is set from the Deduction ID number sequence on Trade allowance management parameters.
+      - Learn lists Claim basis values Price based and Quantity based.
+
+  - id: OOB-SCM-REB-DEDUCTION-SETTLE-NEW-001
+    title: Create a deduction from customer settlement
+    entity: customer
+    app: Supply Chain Management
+    preconditions:
+      - The customer is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?deduction from customer settlement\b'
+      - '(?i)^\s*create (a |the )?new deduction from settle transactions\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select the Collect tab.
+        expected: The Collect commands should be displayed.
+        fixed: true
+      - action: In the Settle group, select Settle transactions.
+        expected: The Settle transactions dialog box should be displayed.
+        fixed: true
+      - action: Select the Overview tab.
+        expected: The Overview tab should be displayed.
+        fixed: true
+      - action: Select the invoice to create the deduction against.
+        expected: The invoice row should be selected.
+        fixed: true
+      - action: On the toolbar, select Deductions.
+        expected: The Deductions menu should be displayed.
+        fixed: true
+      - action: Select New deduction.
+        expected: The New deduction dialog box should be displayed.
+        fixed: true
+      - action: Enter External claim number, Claim amount, Currency, Claim basis, Claim date, Claim reason, Notes, and Create claim journal using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The New deduction dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/deduction-workbench
+        title: Manage deductions using the deduction workbench
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open Accounts receivable > Customers > All customers and select the customer, and this recipe starts with the customer open.
+      - Learn prints Setting transactions as the dialog name in one sentence and Settle transactions in the heading and later sentences.
+      - Learn prints Deductions > New deduction.
+      - Learn says Customer account is set to the customer.
+      - Learn says Post is available only when Create claim journal is Yes.
+
+  - id: OOB-SCM-REB-DEDUCTION-CUST-NEW-001
+    title: Create a deduction from a customer page
+    entity: customer
+    app: Supply Chain Management
+    preconditions:
+      - The customer is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?deduction from (a |the )?customer page\b'
+      - '(?i)^\s*create deductions from (a |the )?customer\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select the Collect tab.
+        expected: The Collect commands should be displayed.
+        fixed: true
+      - action: In the Deductions group, select Create deductions.
+        expected: The New deduction dialog box should be displayed.
+        fixed: true
+      - action: Enter External claim number, Claim amount, Currency, Claim basis, Claim date, Claim reason, Notes, and Create claim journal using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The New deduction dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/deduction-workbench
+        title: Manage deductions using the deduction workbench
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open Accounts receivable > Customers > All customers and select the customer, and this recipe starts with the customer open.
+      - Learn names Create deductions in the Deductions group on the Collect tab.
+      - Learn says Customer account is set to the customer.
+
+  - id: OOB-SCM-REB-CREDIT-NOTE-001
+    title: Create a credit note for a customer rebate
+    entity: customer
+    app: Supply Chain Management
+    preconditions:
+      - The customer is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?credit note for (a |the )?customer rebate\b'
+      - '(?i)^\s*create (a |the )?credit note from settle transactions for (a |the )?rebate\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select the Collect tab.
+        expected: The Collect commands should be displayed.
+        fixed: true
+      - action: In the Settle group, select Settle transactions.
+        expected: The Settle transactions dialog box should be displayed.
+        fixed: true
+      - action: Select the transaction that the rebate was applied to.
+        expected: The transaction row should be selected.
+        fixed: true
+      - action: On the toolbar, select Functions.
+        expected: The Functions menu should be displayed.
+        fixed: true
+      - action: Select the rebate program named in Test Data.
+        expected: The Rebate page should be displayed.
+        fixed: true
+      - action: On the Overview tab, select the Mark checkbox next to the rebate ID.
+        expected: The Mark checkbox should be selected.
+        fixed: true
+      - action: On the Action Pane, select Functions.
+        expected: The Functions menu should be displayed.
+        fixed: true
+      - action: Select Create credit note.
+        expected: The Create credit note action should be available on the Functions menu.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/deduction-workbench
+        title: Manage deductions using the deduction workbench
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open Sales and marketing > Customers > All customers and select the customer, and this recipe starts with the customer open.
+      - Learn says to select the type of rebate program that applies on the Functions menu and does not print those program labels.
+      - Learn names Mark, Functions, and Create credit note.
+      - Learn does not print a dialog after Create credit note.
+
+  - id: OOB-SCM-REB-DEDUCTION-MATCH-001
+    title: Match a deduction to a credit
+    entity: deduction
+    app: Supply Chain Management
+    preconditions:
+      - The Deduction workbench page is open.
+    triggers:
+      - '(?i)^\s*match (a |the )?deduction to (a |the )?credit\b'
+      - '(?i)^\s*match (a |the )?deduction on the deduction workbench\b'
+    required_fields: []
+    steps:
+      - action: Select the Mark checkbox for the deduction to process.
+        expected: The deduction Mark checkbox should be selected.
+        fixed: true
+      - action: In the Open transactions section, select the Mark checkbox for the credit.
+        expected: The credit Mark checkbox should be selected.
+        fixed: true
+      - action: On the Action Pane, select Maintain.
+        expected: The Maintain menu should be displayed.
+        fixed: true
+      - action: Select Match.
+        expected: The Match action should be available on the Maintain menu.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/deduction-workbench
+        title: Manage deductions using the deduction workbench
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Mark, Open transactions, Maintain, and Match.
+      - Learn says more than one credit can be marked, and that Select deduction amount on the toolbar can select credits that match the deduction amount.
+      - Learn says Match is available for New deduction records only when Claim status is Accepted.
+      - Learn names Remaining amount on the Deductions tab.
+
+  - id: OOB-SCM-REB-DEDUCTION-SPLIT-001
+    title: Split a deduction
+    entity: deduction
+    app: Supply Chain Management
+    preconditions:
+      - The Deduction workbench page is open.
+    triggers:
+      - '(?i)^\s*split (a |the )?deduction\b'
+      - '(?i)^\s*split (a |the )?deduction on the deduction workbench\b'
+    required_fields: []
+    steps:
+      - action: Select the Mark checkbox for the deduction to process.
+        expected: The deduction Mark checkbox should be selected.
+        fixed: true
+      - action: On the Action Pane, select Maintain.
+        expected: The Maintain menu should be displayed.
+        fixed: true
+      - action: Select Split.
+        expected: The Split dialog box should be displayed.
+        fixed: true
+      - action: Enter Split amount using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Split dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/deduction-workbench
+        title: Manage deductions using the deduction workbench
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Mark, Maintain, Split, Split amount, and OK.
+      - Learn names Split amount on the References tab after the split.
+
+  - id: OOB-SCM-REB-DEDUCTION-ATTACH-INV-001
+    title: Attach an invoice to a deduction
+    entity: deduction
+    app: Supply Chain Management
+    preconditions:
+      - The Deduction workbench page is open.
+      - The deduction has no invoice attached.
+    triggers:
+      - '(?i)^\s*attach (an |the |a )?invoice to (a |the )?deduction\b'
+    required_fields: []
+    steps:
+      - action: Select the Mark checkbox for the deduction to process.
+        expected: The deduction Mark checkbox should be selected.
+        fixed: true
+      - action: On the Action Pane, select Maintain.
+        expected: The Maintain menu should be displayed.
+        fixed: true
+      - action: Select Attach invoice.
+        expected: The Attach invoice dialog box should be displayed.
+        fixed: true
+      - action: Select an invoice.
+        expected: The invoice should be selected.
+        fixed: true
+      - action: Select OK.
+        expected: The Settle transactions dialog box should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/deduction-workbench
+        title: Manage deductions using the deduction workbench
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Attach invoice and OK.
+      - Learn says that if a claim journal was posted, the invoice and the claim journal customer credit show a check mark in Mark, and then Post is selected.
+      - Learn says that if a claim journal was not posted, Cancel is selected on Settle transactions.
+      - Learn says Attach invoice applies when the deduction was created with New deduction and the Invoice column is blank.
+
+  - id: OOB-SCM-REB-DEDUCTION-DETACH-INV-001
+    title: Detach an invoice from a deduction
+    entity: deduction
+    app: Supply Chain Management
+    preconditions:
+      - The Deduction workbench page is open.
+      - An invoice is attached to the deduction.
+      - Claim status is Open.
+    triggers:
+      - '(?i)^\s*detach (an |the |a )?invoice from (a |the )?deduction\b'
+    required_fields: []
+    steps:
+      - action: Select the Mark checkbox for the deduction to process.
+        expected: The deduction Mark checkbox should be selected.
+        fixed: true
+      - action: On the Action Pane, select Maintain.
+        expected: The Maintain menu should be displayed.
+        fixed: true
+      - action: Select Detach invoice.
+        expected: The Detach invoice action should be available on the Maintain menu.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/deduction-workbench
+        title: Manage deductions using the deduction workbench
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Detach invoice.
+      - Learn does not print a confirmation dialog after Detach invoice.
+
+  - id: OOB-SCM-REB-DEDUCTION-APPROVE-001
+    title: Approve a deduction
+    entity: deduction
+    app: Supply Chain Management
+    preconditions:
+      - The Deduction workbench page is open.
+      - Claim status is Open.
+    triggers:
+      - '(?i)^\s*approve (a |the )?deduction\b'
+      - '(?i)^\s*approve (a |the )?deduction on the deduction workbench\b'
+    required_fields: []
+    steps:
+      - action: Select the Mark checkbox for the deduction to process.
+        expected: The deduction Mark checkbox should be selected.
+        fixed: true
+      - action: On the Action Pane, select Maintain.
+        expected: The Maintain menu should be displayed.
+        fixed: true
+      - action: Select Approve deduction.
+        expected: The Approve deduction dialog box should be displayed.
+        fixed: true
+      - action: Enter Note using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select an item sales tax group if the deduction is price-based and no invoice is attached.
+        expected: The item sales tax group should show the selected value.
+        fixed: true
+      - action: Select OK.
+        expected: The Approve deduction dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/deduction-workbench
+        title: Manage deductions using the deduction workbench
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Approve deduction, Note, and OK.
+      - Learn says an item sales tax group is selected when the deduction is price-based and an invoice has not been attached.
+      - Learn says a quantity-based approval opens the Copy orders page, which is a separate action after OK.
+      - Learn names Open credit in the Open transactions section.
+
+  - id: OOB-SCM-REB-DEDUCTION-COPY-ORDERS-001
+    title: Copy order lines after a quantity-based deduction approval
+    entity: deduction
+    app: Supply Chain Management
+    preconditions:
+      - The Copy orders page is open after deduction approval.
+    triggers:
+      - '(?i)^\s*copy order lines after (a |the )?quantity-based deduction approval\b'
+      - '(?i)^\s*select invoice lines on copy orders for (a |the )?deduction\b'
+    required_fields: []
+    steps:
+      - action: On the Invoices FastTab, in the Headers section, select an applicable sales invoice.
+        expected: The sales invoice should be selected.
+        fixed: true
+      - action: In the Lines section, select the Select checkbox for each line to copy.
+        expected: The selected line check boxes should be marked.
+        fixed: true
+      - action: Enter Quantity using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Copy orders page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/deduction-workbench
+        title: Manage deductions using the deduction workbench
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Invoices, Headers, Lines, Select, Select all, Quantity, Selected lines or header to be copied, and OK.
+      - Learn says the previous two selection steps are repeated until the required lines are listed.
+      - Learn says Create return order on Accounts receivable parameters determines whether a sales order or a return order is created.
+
+  - id: OOB-SCM-REB-DEDUCTION-RETURN-001
+    title: Create a return order from a deduction
+    entity: deduction
+    app: Supply Chain Management
+    preconditions:
+      - The Deduction workbench page is open.
+      - Claim basis is Quantity based.
+      - Claim status is Open.
+    triggers:
+      - '(?i)^\s*create (a |the )?return order from (a |the )?deduction\b'
+      - '(?i)^\s*create (a |the )?return order on the deduction workbench\b'
+    required_fields: []
+    steps:
+      - action: Select the Mark checkbox for the deduction to process.
+        expected: The deduction Mark checkbox should be selected.
+        fixed: true
+      - action: On the Action Pane, select Maintain.
+        expected: The Maintain menu should be displayed.
+        fixed: true
+      - action: Select Create return order.
+        expected: The Approve deduction dialog box should be displayed.
+        fixed: true
+      - action: Enter Notes using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Copy orders dialog box should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/deduction-workbench
+        title: Manage deductions using the deduction workbench
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Create return order and Notes.
+      - Learn says Create return order and Create return order prior to deduction approval on Accounts receivable parameters must both be Yes.
+      - Learn says the Copy orders dialog box follows OK, and those line selections are a separate recipe.
+
+  - id: OOB-SCM-REB-DEDUCTION-DENY-001
+    title: Deny a deduction
+    entity: deduction
+    app: Supply Chain Management
+    preconditions:
+      - The Deduction workbench page is open.
+    triggers:
+      - '(?i)^\s*deny (a |the )?deduction\b'
+      - '(?i)^\s*deny (a |the )?deduction on the deduction workbench\b'
+    required_fields: []
+    steps:
+      - action: Select the Mark checkbox for the deduction to process.
+        expected: The deduction Mark checkbox should be selected.
+        fixed: true
+      - action: On the Action Pane, select Maintain.
+        expected: The Maintain menu should be displayed.
+        fixed: true
+      - action: Select Deny.
+        expected: The Deny dialog box should be displayed.
+        fixed: true
+      - action: Select the reason code for the denial.
+        expected: The reason code should be selected.
+        fixed: true
+      - action: Select OK.
+        expected: The Deny dialog box should close.
+        fixed: true
+      - action: Enter Show using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/deduction-workbench
+        title: Manage deductions using the deduction workbench
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Deny, OK, and Show.
+      - Learn says to select Closed in Show and does not treat that as a tester-invented value beyond the printed Closed label.
+      - Learn says Remaining amount is shown on the Deductions tab after the denial.
+
+  - id: OOB-SCM-REB-DEDUCTION-DENY-REVERSE-001
+    title: Reverse a deduction denial
+    entity: deduction
+    app: Supply Chain Management
+    preconditions:
+      - The Deduction workbench page is open.
+      - The denied deduction is selected on the Deductions tab.
+    triggers:
+      - '(?i)^\s*reverse (a |the )?deduction denial\b'
+      - '(?i)^\s*reverse denial of (a |the )?deduction\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Reverse denial.
+        expected: The Reverse denial action should be available on the Action Pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/deduction-workbench
+        title: Manage deductions using the deduction workbench
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select a denied deduction on the Deductions tab and then select Reverse denial.
+      - Learn does not print a confirmation dialog after Reverse denial.
+
+  - id: OOB-SCM-REB-DEDUCTION-WRITEOFF-001
+    title: Write off a deduction
+    entity: deduction
+    app: Supply Chain Management
+    preconditions:
+      - The Deduction workbench page is open.
+    triggers:
+      - '(?i)^\s*write off (a |the )?deduction\b'
+      - '(?i)^\s*write-off (a |the )?deduction on the deduction workbench\b'
+    required_fields: []
+    steps:
+      - action: Select the Mark checkbox for the deduction to process.
+        expected: The deduction Mark checkbox should be selected.
+        fixed: true
+      - action: On the Action Pane, select Maintain.
+        expected: The Maintain menu should be displayed.
+        fixed: true
+      - action: Select Write-off.
+        expected: The Write-off dialog box should be displayed.
+        fixed: true
+      - action: Select the reason code for the write-off.
+        expected: The reason code should be selected.
+        fixed: true
+      - action: Select OK.
+        expected: The Write-off dialog box should close.
+        fixed: true
+      - action: Enter Show using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/deduction-workbench
+        title: Manage deductions using the deduction workbench
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Write-off, OK, and Show.
+      - Learn says to select Closed in Show.
+
+  - id: OOB-SCM-REB-DEDUCTION-WRITEOFF-REVERSE-001
+    title: Reverse a deduction write-off
+    entity: deduction
+    app: Supply Chain Management
+    preconditions:
+      - The Deduction workbench page is open.
+      - The written-off deduction is selected on the Deductions tab.
+    triggers:
+      - '(?i)^\s*reverse (a |the )?deduction write-off\b'
+      - '(?i)^\s*reverse write-off of (a |the )?deduction\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Reverse write-off.
+        expected: The Reverse write-off action should be available on the Action Pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/deduction-workbench
+        title: Manage deductions using the deduction workbench
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select a denied deduction on the Deductions tab and then select Reverse write-off.
+      - Learn uses denied in that reverse write-off step, while the write-off procedure writes off the deduction.
+      - Learn does not print a confirmation dialog after Reverse write-off.
+
+  - id: OOB-SCM-REB-FTI-ATTACH-DED-001
+    title: Attach a free text invoice credit to a deduction
+    entity: free text invoice
+    app: Supply Chain Management
+    preconditions:
+      - The free text invoice is open.
+      - Deduction ID on the free text invoice is blank.
+    triggers:
+      - '(?i)^\s*attach (a |the )?free text invoice credit to (a |the )?deduction\b'
+      - '(?i)^\s*attach credit to deduction from (a |the )?free text invoice\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select the Invoice tab.
+        expected: The Invoice commands should be displayed.
+        fixed: true
+      - action: Select Attach credit to deduction.
+        expected: The Attach credit to deduction page should be displayed.
+        fixed: true
+      - action: Select one deduction.
+        expected: The deduction should be selected.
+        fixed: true
+      - action: Select OK.
+        expected: The Attach credit to deduction page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/deduction-workbench
+        title: Manage deductions using the deduction workbench
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open Accounts receivable > Invoices > All free text invoices and select the invoice, and this recipe starts with the invoice open.
+      - Learn names Attach credit to deduction and OK.
+      - Learn says only open price-based deductions are available.
+
+  - id: OOB-SCM-REB-RETURN-ATTACH-DED-001
+    title: Attach a return order credit to a deduction
+    entity: return order
+    app: Supply Chain Management
+    preconditions:
+      - The return order is open.
+      - Deduction ID on the return order is blank.
+    triggers:
+      - '(?i)^\s*attach (a |the )?return order credit to (a |the )?deduction\b'
+      - '(?i)^\s*attach credit to deduction from (a |the )?return order\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select the Return order tab.
+        expected: The Return order commands should be displayed.
+        fixed: true
+      - action: Select Attach credit to deduction.
+        expected: The Attach credit to deduction page should be displayed.
+        fixed: true
+      - action: Select one deduction.
+        expected: The deduction should be selected.
+        fixed: true
+      - action: Select OK.
+        expected: The Attach credit to deduction page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/deduction-workbench
+        title: Manage deductions using the deduction workbench
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open Accounts receivable > Orders > All return orders and select the received or open RMA, and this recipe starts with the return order open.
+      - Learn names Attach credit to deduction and OK.
+      - Learn says only open quantity-based deductions are available.
+
+  - id: OOB-SCM-REB-SO-ATTACH-DED-001
+    title: Attach a sales order credit to a deduction
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The sales order is open.
+      - Deduction ID on the sales order is blank.
+    triggers:
+      - '(?i)^\s*attach (a |the )?sales order credit to (a |the )?deduction\b'
+      - '(?i)^\s*attach credit to deduction from (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select the Invoice tab.
+        expected: The Invoice commands should be displayed.
+        fixed: true
+      - action: Select Attach credit to deduction.
+        expected: The Attach deduction page should be displayed.
+        fixed: true
+      - action: Select one deduction.
+        expected: The deduction should be selected.
+        fixed: true
+      - action: Select OK.
+        expected: The Attach deduction page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/deduction-workbench
+        title: Manage deductions using the deduction workbench
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open Accounts receivable > Orders > All sales orders and select the order, and this recipe starts with the sales order open.
+      - Learn names Attach credit to deduction and then names the page Attach deduction.
+      - Learn says only open quantity-based deductions are available.
+
+  - id: OOB-SCM-REB-CREDIT-DETACH-DED-001
+    title: Detach a deduction from a credit
+    entity: credit
+    app: Supply Chain Management
+    preconditions:
+      - The credit record is open.
+    triggers:
+      - '(?i)^\s*detach (a |the )?deduction from (a |the )?credit\b'
+      - '(?i)^\s*detach credit from deduction on (a |the )?(free text invoice|return order|sales order)\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select the tab named in Test Data.
+        expected: The commands for that tab should be displayed.
+        fixed: true
+      - action: Select Detach credit from deduction.
+        expected: The Detach credit from deduction action should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/deduction-workbench
+        title: Manage deductions using the deduction workbench
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says free text invoices and sales orders use the Invoice tab, and return orders use the Return order tab.
+      - Learn names Detach credit from deduction.
+      - Learn says Claim status must be Open.
+
+  - id: OOB-SCM-REB-DEDUCTION-ATTACH-CREDIT-001
+    title: Attach a deduction to a credit
+    entity: deduction
+    app: Supply Chain Management
+    preconditions:
+      - The Deduction workbench page is open.
+      - Claim status is Open.
+    triggers:
+      - '(?i)^\s*attach (a |the )?deduction to (a |the )?credit\b'
+    required_fields: []
+    steps:
+      - action: Select the applicable open deduction.
+        expected: The deduction should be selected.
+        fixed: true
+      - action: On the Action Pane, select Maintain.
+        expected: The Maintain menu should be displayed.
+        fixed: true
+      - action: Select Attach deduction to credit.
+        expected: The Attach credit page should be displayed.
+        fixed: true
+      - action: Select one credit.
+        expected: The credit should be selected.
+        fixed: true
+      - action: Select OK.
+        expected: The Attach credit page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/deduction-workbench
+        title: Manage deductions using the deduction workbench
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Attach deduction to credit, Attach credit, and OK.
+      - Learn says price-based deductions show free text invoices and customer requisitions, and quantity-based deductions show return orders or sales orders depending on Create return order.
+
+  - id: OOB-SCM-REB-DEDUCTION-DETACH-CREDIT-001
+    title: Detach a credit from a deduction
+    entity: deduction
+    app: Supply Chain Management
+    preconditions:
+      - The Deduction workbench page is open.
+      - A credit is attached to the deduction.
+      - Claim status is Open.
+    triggers:
+      - '(?i)^\s*detach (a |the )?credit from (a |the )?deduction\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, in the Maintain group, select Detach deduction from credit.
+        expected: The Detach deduction from credit action should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/deduction-workbench
+        title: Manage deductions using the deduction workbench
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Detach deduction from credit in the Maintain group.
+      - Learn does not print a confirmation dialog after Detach deduction from credit.
+
+  - id: OOB-SCM-REB-PROMO-TEMPLATE-001
+    title: Set the one-time promotion template
+    entity: trade allowance management parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Trade allowance management parameters page is open.
+    triggers:
+      - '(?i)^\s*set (the )?one-time promotion template\b'
+      - '(?i)^\s*select (the )?one-time promotion template\b'
+    required_fields: []
+    steps:
+      - action: Select the Overview tab.
+        expected: The Overview tab should be displayed.
+        fixed: true
+      - action: Enter One-time promotion template using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/deduction-workbench
+        title: Manage deductions using the deduction workbench
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open Sales and marketing > Setup > Trade allowance > Trade allowance management parameters, and this recipe starts with that page open.
+      - Learn names Overview and One-time promotion template.
+      - Learn says a template is created first on Sales and marketing > Trade allowances > Templates and does not print every template field label.
+      - Learn does not print a Save label on this page.
+
+  - id: OOB-SCM-REB-DEDUCTION-PROMO-001
+    title: Settle a deduction as a one-time promotion
+    entity: deduction
+    app: Supply Chain Management
+    preconditions:
+      - The Deduction workbench page is open.
+    triggers:
+      - '(?i)^\s*settle (a |the )?deduction as (a |the )?one-time promotion\b'
+      - '(?i)^\s*create (a |the )?one-time promotion for (a |the )?deduction\b'
+    required_fields: []
+    steps:
+      - action: Select the Mark checkbox next to the deduction to process.
+        expected: The deduction Mark checkbox should be selected.
+        fixed: true
+      - action: On the Action Pane, select Maintain.
+        expected: The Maintain menu should be displayed.
+        fixed: true
+      - action: Select Settle deduction as one-time promotion.
+        expected: The One-time promotion dialog box should be displayed.
+        fixed: true
+      - action: Select New.
+        expected: A new fund row should be available for entry.
+        fixed: true
+      - action: Enter Fund ID and Percent using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The One-time promotion dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/deduction-workbench
+        title: Manage deductions using the deduction workbench
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Settle deduction as one-time promotion, New, Fund ID, Percent, and OK.
+      - Learn says New is repeated to add as many funds as required.
+      - Learn says the Percent fields must total 100 percent.
+
+  - id: OOB-SCM-REB-DEDUCTION-MASS-001
+    title: Mass update deductions
+    entity: deduction
+    app: Supply Chain Management
+    preconditions:
+      - The Deduction workbench page is open.
+    triggers:
+      - '(?i)^\s*mass update deductions\b'
+      - '(?i)^\s*do (a |the )?mass update of deductions\b'
+    required_fields: []
+    steps:
+      - action: Enter Show using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the checkbox next to each deduction to update.
+        expected: The deduction check boxes should be selected.
+        fixed: true
+      - action: On the Action Pane, select Maintain.
+        expected: The Maintain menu should be displayed.
+        fixed: true
+      - action: Select Mass update.
+        expected: The Mass update dialog box should be displayed.
+        fixed: true
+      - action: Enter the fields using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Mass update dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/deduction-workbench
+        title: Manage deductions using the deduction workbench
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Show, Maintain, Mass update, and OK.
+      - Learn says the Mass update dialog box shows the selected deductions and does not print those field labels.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/rebate-management-overview
+    reason: Overview page that describes rebate, deduction, and royalty concepts and has no numbered user action sequence.

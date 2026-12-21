@@ -1,0 +1,437 @@
+area: scm-procurement-vendor-collaboration
+recipes:
+- id: OOB-SCM-PROC-VREQ-CFG-001
+  title: Set a vendor request configuration
+  entity: vendor request configuration
+  app: Supply Chain Management
+  preconditions:
+  - The Vendor request configurations page is open.
+  triggers:
+  - '(?i)^\s*set (a |the )?vendor request configuration\b'
+  - '(?i)^\s*configure vendor request fields and content\b'
+  required_fields: []
+  steps:
+  - action: Select the Fields tab.
+    expected: The Fields tab should be displayed.
+    fixed: true
+  - action: 'Enter {fields} using Test Data.'
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select the Content tab.
+    expected: The Content tab should be displayed.
+    fixed: true
+  - action: 'Enter {fields} using Test Data.'
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/vendor-request-configurations
+    title: Vendor request configurations
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Setup > Vendors and then select Vendor request configurations, and this recipe starts with that page open.'
+  - 'Learn says Fields sets the status of the listed fields, and Content specifies whether text is shown on the wizard and whether an acknowledgment is required.'
+
+- id: OOB-SCM-PROC-VREQ-COUNTRY-001
+  title: Create a vendor request configuration for a country or region
+  entity: vendor request configuration
+  app: Supply Chain Management
+  preconditions:
+  - The Vendor request configurations page is open.
+  triggers:
+  - '(?i)^\s*create (a |the )?vendor request configuration for (a |the )?country\b'
+  required_fields: []
+  steps:
+  - action: Select New.
+    expected: A new configuration should be displayed.
+    fixed: true
+  - action: Enter name using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Save.
+    expected: The configuration should remain displayed.
+    fixed: true
+  - action: Select the Country/regions tab.
+    expected: The Country/regions tab should be displayed.
+    fixed: true
+  - action: 'Enter {fields} using Test Data.'
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/vendor-request-configurations
+    title: Vendor request configurations
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn prints Open the Country/regions tab to select the country/region that the configuration should be used for.'
+
+- id: OOB-SCM-PROC-VC-PO-SEND-001
+  title: Send a purchase order to a vendor collaboration vendor
+  entity: purchase order
+  app: Supply Chain Management
+  preconditions:
+  - The purchase order is open.
+  triggers:
+  - '(?i)^\s*send (a |the )?purchase order to (a |the )?vendor collaboration vendor\b'
+  required_fields: []
+  steps:
+  - action: 'Enter {fields} using Test Data.'
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/vendor-collaboration-work-external-vendors
+    title: Vendor collaboration with external vendors
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - 'Learn names Sending a PO to a vendor as a heading under Working with POs when vendor collaboration is used and does not print the Action Pane label on this page.'
+  - 'Learn describes confirmation, acceptance, changing, canceling, and attachments as related vendor collaboration actions.'
+
+- id: OOB-SCM-PROC-CATREQ-WF-001
+  title: Set up the Vendor category request workflow
+  entity: vendor category request
+  app: Supply Chain Management
+  preconditions:
+  - The Procurement and sourcing workflows page is open.
+  triggers:
+  - '(?i)^\s*set up (the )?vendor category request workflow\b'
+  required_fields: []
+  steps:
+  - action: 'On the Action Pane, select New.'
+    expected: The workflow types should be displayed.
+    fixed: true
+  - action: 'On the Action Pane, select Properties.'
+    expected: The workflow properties should be displayed.
+    fixed: true
+  - action: Select and hold the Step 1 workflow element, and then select Properties.
+    expected: The step properties should open.
+    fixed: true
+  - action: Enter Work item instructions using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select the right arrow button to move the approver to the Selected users list.
+    expected: The approver should appear in Selected users.
+    fixed: true
+  - action: Select Save and close.
+    expected: The version notes dialog should open.
+    fixed: true
+  - action: Enter Version notes using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select OK.
+    expected: The workflow should be saved.
+    fixed: true
+  - action: Select OK.
+    expected: The workflow setup should complete.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/category-requests-from-vendors
+    title: Category requests from vendors
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Setup > Procurement and sourcing workflows, and this recipe starts with that page open.'
+  - 'Learn prints Select and hold (or right-click) the Step 1 workflow element, and then select Properties.'
+  - 'Learn does not name the workflow type selected after New.'
+
+- id: OOB-SCM-PROC-CATREQ-DEL-001
+  title: Delete a draft vendor category request
+  entity: vendor category request
+  app: Supply Chain Management
+  preconditions:
+  - The Category requests page is open.
+  triggers:
+  - '(?i)^\s*delete (a |the )?(draft |recalled )?vendor category request\b'
+  required_fields: []
+  steps:
+  - action: Select the draft or recalled request named in Test Data.
+    expected: The request should be selected.
+    fixed: true
+  - action: 'On the Action Pane, select Delete.'
+    expected: The confirmation dialog should open.
+    fixed: true
+  - action: Select Yes.
+    expected: The Category requests page should remain displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/category-requests-from-vendors
+    title: Category requests from vendors
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to select the draft or recalled request that you want to delete.'
+
+- id: OOB-SCM-PROC-CATREQ-DELEGATE-001
+  title: Delegate a pending vendor category request
+  entity: vendor category request
+  app: Supply Chain Management
+  preconditions:
+  - The Category requests page is open.
+  triggers:
+  - '(?i)^\s*delegate (a |the )?pending vendor category request\b'
+  required_fields: []
+  steps:
+  - action: Select the pending request named in Test Data.
+    expected: The request should be selected.
+    fixed: true
+  - action: 'On the Action Pane, select Workflow.'
+    expected: The Workflow commands should be displayed.
+    fixed: true
+  - action: Enter User and Comment using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Delegate.
+    expected: The Category requests page should remain displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/category-requests-from-vendors
+    title: Category requests from vendors
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Vendors > Vendor collaboration requests > Category requests, and this recipe starts with that page open.'
+  - 'Learn names Approve, Reject, and Delegate as workflow actions on a pending request.'
+
+- id: OOB-SCM-PROC-VC-BID-VIEW-001
+  title: View RFQ invitations in Vendor bidding
+  entity: request for quotation
+  app: Supply Chain Management
+  preconditions:
+  - The Vendor bidding workspace is open.
+  triggers:
+  - '(?i)^\s*view rfq invitations in vendor bidding\b'
+  - '(?i)^\s*open new bid invitations\b'
+  required_fields: []
+  steps:
+  - action: Select New bid invitations.
+    expected: The RFQs that the company has been invited to respond to should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/vendor-collaboration-work-customers-dynamics-365-operations
+    title: Vendor collaboration with customers
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn names Returned bids, Bids in progress, Awarded bids, Lost bids, Request for quotations, and Declined bids as other lists in the workspace.'
+
+- id: OOB-SCM-PROC-VCAT-TMPL-001
+  title: Generate a vendor catalog import template
+  entity: vendor catalog
+  app: Supply Chain Management
+  preconditions:
+  - The vendor catalog is open on the Update catalog page.
+  triggers:
+  - '(?i)^\s*generate (a |the )?vendor catalog (import )?template\b'
+  - '(?i)^\s*generate (a |the )?catalog template\b'
+  required_fields: []
+  steps:
+  - action: 'On the Action Pane, on the Catalogs tab, in the Related information group, select Generate catalog template.'
+    expected: The Generate catalog template commands should be displayed.
+    fixed: true
+  - action: Select Procurement category.
+    expected: The Save as dialog should open.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/vendor-catalogs-import
+    title: Import vendor catalogs
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Catalogs > Vendor catalogs and open the catalog, and this recipe starts with that catalog open.'
+  - 'Learn says the Procurement category option generates a template that includes the procurement categories in which the vendor is authorized to provide products.'
+  - 'Learn names a Save as dialog and does not copy a file path.'
+
+- id: OOB-SCM-PROC-VCAT-CFG-001
+  title: Configure a vendor for catalog import
+  entity: vendor
+  app: Supply Chain Management
+  preconditions:
+  - The vendor account is open.
+  triggers:
+  - '(?i)^\s*configure (a |the )?vendor for catalog import\b'
+  required_fields: []
+  steps:
+  - action: Select Procurement.
+    expected: The Procurement commands should be displayed.
+    fixed: true
+  - action: Select Set up.
+    expected: The Set up commands should be displayed.
+    fixed: true
+  - action: Select Configure vendor for catalog import.
+    expected: The catalog import configuration should open.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/vendor-catalogs-import
+    title: Import vendor catalogs
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - 'Learn prints Select a vendor, and then select Procurement > Set up > Configure vendor for catalog import.'
+  - 'Learn does not print the fields on the configuration page.'
+
+- id: OOB-SCM-PROC-PUNCH-SETUP-001
+  title: Set up an external catalog for PunchOut
+  entity: external catalog
+  app: Supply Chain Management
+  preconditions:
+  - The External catalogs page is open.
+  triggers:
+  - '(?i)^\s*set up (an |the )?external catalog for punchout\b'
+  - '(?i)^\s*configure (an |the )?external vendor catalog\b'
+  required_fields: []
+  steps:
+  - action: 'Enter {fields} using Test Data.'
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/set-up-external-catalog-for-punchout
+    title: Set up an external catalog for PunchOut e-procurement
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - 'Learn names Set up an external catalog and Configure the external vendor catalog, including cXML setup message and Extrinsic elements, and does not print a full numbered field list in the extracted procedure.'
+  - 'Learn names Delete an external catalog as a related heading.'
+
+- id: OOB-SCM-PROC-CXML-PARAM-001
+  title: Set up global cXML parameters
+  entity: cXML parameters
+  app: Supply Chain Management
+  preconditions:
+  - The cXML parameters page is open.
+  triggers:
+  - '(?i)^\s*set up global cxml parameters\b'
+  - '(?i)^\s*configure purchasing cxml parameters\b'
+  required_fields: []
+  steps:
+  - action: 'Enter {fields} using Test Data.'
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchasing-cxml-enhancements
+    title: Purchasing cXML enhancements
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - 'Learn names Set up global cXML parameters, Set up vendor purchase orders to use cXML, and Set up an external catalog to use cXML.'
+  - 'Learn does not print every field on the global cXML parameters page in the extracted procedure.'
+
+- id: OOB-SCM-PROC-CXML-PO-001
+  title: Set up a vendor purchase order to use cXML
+  entity: purchase order
+  app: Supply Chain Management
+  preconditions:
+  - The vendor or purchase order setup page named in Learn is open.
+  triggers:
+  - '(?i)^\s*set up (a |the )?vendor purchase order to use cxml\b'
+  required_fields: []
+  steps:
+  - action: 'Enter {fields} using Test Data.'
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchasing-cxml-enhancements
+    title: Purchasing cXML enhancements
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - 'Learn names Set up vendor purchase orders to use cXML and does not print the page path or field labels in the extracted procedure.'
+
+- id: OOB-SCM-PROC-VEND-CATSTAT-001
+  title: Approve a vendor for a procurement category
+  entity: vendor
+  app: Supply Chain Management
+  preconditions:
+  - The vendor account is open.
+  triggers:
+  - '(?i)^\s*approve (a |the )?vendor for (a |the )?procurement category\b'
+  - '(?i)^\s*set (a |the )?vendor as preferred for (a |the )?category\b'
+  required_fields: []
+  steps:
+  - action: 'On the Action Pane, select General.'
+    expected: The General commands should be displayed.
+    fixed: true
+  - action: Select Categories.
+    expected: The categories page should open.
+    fixed: true
+  - action: Select Add category.
+    expected: A category row should be displayed.
+    fixed: true
+  - action: Enter Category and Vendor category status using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Save.
+    expected: The categories page should remain displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/approve-vendors-specific-procurement-categories
+    title: Approve vendors for specific procurement categories
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Vendors > All vendors, and this recipe starts with the vendor open.'
+  - 'Learn uses demo category OFFICE AND DESK ACCESSORIES and status Preferred, and those values are not copied here.'
+  - 'Learn says more than one preferred vendor can be specified for a category.'
+
+- id: OOB-SCM-PROC-VEND-INHERIT-001
+  title: Set inherit vendors from parent category
+  entity: procurement category hierarchy
+  app: Supply Chain Management
+  preconditions:
+  - The Procurement categories page is open.
+  triggers:
+  - '(?i)^\s*set inherit vendors from parent category\b'
+  required_fields: []
+  steps:
+  - action: Expand the Vendors section.
+    expected: The Vendors section should be displayed.
+    fixed: true
+  - action: Enter Inherit vendors from parent category using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/approve-vendors-specific-procurement-categories
+    title: Approve vendors for specific procurement categories
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn prints Select No then Select Yes in the Inherit vendors from parent category field as the task-guide values, and this recipe treats the field as Test Data.'
+  - 'Learn says preferred and approved vendors can also be added on the Procurement categories page.'
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-posting-profiles
+    reason: Finance vendor posting profiles concept page with no numbered Procurement and sourcing user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/vendor-onboarding
+    reason: Process narrative for vendor onboarding and OData import with no numbered click-by-click sequence on a single page.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/public-sector/manage-vendor-certification
+    reason: Public-sector vendor certification page whose clicks are in the Vendor information workspace and Accounts payable inquiries, with no numbered Procurement sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/maintain-vendor-bank-info
+    reason: Finance concept page about vendor collaboration-generated bank changes with no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/use-external-catalogs-for-punchout
+    reason: Short related-information page with no numbered PunchOut user action sequence.

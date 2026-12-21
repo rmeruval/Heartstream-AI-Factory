@@ -1,0 +1,613 @@
+area: scm-product-information-dimension-config
+recipes:
+  - id: OOB-SCM-PIM-DIM-MASTER-001
+    title: Open product dimensions from a product master
+    entity: product master
+    app: Supply Chain Management
+    preconditions:
+      - The Product masters page is open and a product master is selected.
+    triggers:
+      - '(?i)^\s*open product dimensions from (a |the )?product master\b'
+      - '(?i)^\s*maintain product dimensions on (a |the )?product master\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Product dimensions.'
+        expected: The Product dimensions page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/product-dimensions
+        title: Product dimensions
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Products > Product masters, and this recipe starts with that page open.'
+      - 'Learn also names All products and product masters, and Released products with Product > Product master > Product dimensions.'
+
+  - id: OOB-SCM-PIM-DIM-VERSION-001
+    title: Turn on the Product dimension - Version configuration key
+    entity: license configuration
+    app: Supply Chain Management
+    preconditions:
+      - The License configuration page is open and the system is in maintenance mode.
+    triggers:
+      - '(?i)^\s*turn on (the )?product dimension version configuration key\b'
+      - '(?i)^\s*enable (the )?version product dimension\b'
+    required_fields: []
+    steps:
+      - action: Select the Configuration keys tab.
+        expected: The Configuration keys tab should be displayed.
+        fixed: true
+      - action: Expand Trade.
+        expected: The Trade configuration keys should be displayed.
+        fixed: true
+      - action: Select the check box for Product dimension - Version.
+        expected: The Product dimension - Version check box should show the selected state.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/product-dimensions
+        title: Product dimensions
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to put the system into Maintenance mode first and turn Maintenance mode off afterward.
+      - 'Learn says to go to System administration > Setup > License configuration, and this recipe starts with that page open.'
+      - Learn warns that turning on the version dimension can break solutions that customize inventory dimensions.
+      - 'Engineering change management already records a related configuration-key path, and this recipe cites the Product dimensions page.'
+
+  - id: OOB-SCM-PIM-DIMCFG-MASTER-001
+    title: Create a dimension-based product master
+    entity: product master
+    app: Supply Chain Management
+    preconditions:
+      - The Product masters page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?dimension-based product master\b'
+      - '(?i)^\s*create (a |the )?product master with dimension-based configuration\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The new product master dialog should open.
+        fixed: true
+      - action: 'Enter Product number, Product name, Product dimension group, and Configuration technology using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The new product master should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/create-dimension-based-product-master
+        title: Create a dimension-based product master
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Products > Product masters, and this recipe starts with that page open.'
+      - Learn says to select the configuration dimension and the dimension-based configuration technology.
+      - 'Learn uses demo company USMF, and that value is not copied here.'
+
+  - id: OOB-SCM-PIM-DIMCFG-RELEASE-001
+    title: Release a dimension-based product master
+    entity: product master
+    app: Supply Chain Management
+    preconditions:
+      - The Product masters page is open.
+    triggers:
+      - '(?i)^\s*release (a |the )?dimension-based product master\b'
+      - '(?i)^\s*release products for (a |the )?dimension-based product master\b'
+    required_fields: []
+    steps:
+      - action: 'In the list, mark the selected row.'
+        expected: The product master row should be marked.
+        fixed: true
+      - action: Select Release products.
+        expected: The release products wizard should open.
+        fixed: true
+      - action: Select Next.
+        expected: The next wizard page should be displayed.
+        fixed: true
+      - action: Select Next.
+        expected: The company selection page should be displayed.
+        fixed: true
+      - action: 'In the list, find and select the desired record.'
+        expected: The company should be selected.
+        fixed: true
+      - action: Select Next.
+        expected: The next wizard page should be displayed.
+        fixed: true
+      - action: Select Finish.
+        expected: The release products wizard should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/release-dimension-based-product-master
+        title: Release a dimension-based product master
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Products > Product masters, and this recipe starts with that page open.'
+      - Learn says to filter the Configuration technology column so that only dimension-based configuration is displayed.
+      - 'Learn uses demo company USMF, and that value is not copied here.'
+
+  - id: OOB-SCM-PIM-DIMCFG-SETUP-001
+    title: Complete basic setup of a released product master
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The Released products page is open.
+    triggers:
+      - '(?i)^\s*complete basic setup of (a |the )?released product master\b'
+      - '(?i)^\s*set dimension groups on (a |the )?released product master\b'
+    required_fields: []
+    steps:
+      - action: 'In the list, find and select the desired record.'
+        expected: The released product master should be selected.
+        fixed: true
+      - action: 'On the Action Pane, select Product.'
+        expected: The Product tab should be displayed.
+        fixed: true
+      - action: Select Dimension groups to open the drop dialog.
+        expected: The Dimension groups dialog should open.
+        fixed: true
+      - action: Enter Storage dimension group and Tracking dimension group using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Dimension groups dialog should close.
+        fixed: true
+      - action: Select Edit.
+        expected: The released product should be editable.
+        fixed: true
+      - action: Enter Item model group using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Manage costs section.
+        expected: The Manage costs section should be displayed.
+        fixed: true
+      - action: Enter Item group using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/complete-basic-setup-released-product-master
+        title: Complete basic setup of a released product master
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Products > Released products, and this recipe starts with that page open.'
+      - 'Learn uses demo values Site, None, FIFO, and CarAudio, and those values are not copied here.'
+      - Default order settings on this procedure are the next recipe.
+
+  - id: OOB-SCM-PIM-DIMCFG-ORDER-001
+    title: Set the default order type on a released product master
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The released product master is open.
+    triggers:
+      - '(?i)^\s*set (the )?default order type on (a |the )?released product master\b'
+      - '(?i)^\s*open default order settings for (a |the )?released product master\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Plan.'
+        expected: The Plan tab should be displayed.
+        fixed: true
+      - action: Select Default order settings.
+        expected: The Default order settings page should open.
+        fixed: true
+      - action: Enter Default order type using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The default order settings should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/complete-basic-setup-released-product-master
+        title: Complete basic setup of a released product master
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints Default order type field and says to select Production in the demo procedure.
+      - 'Learn uses Production as a demo value, and that value is not copied here.'
+
+  - id: OOB-SCM-PIM-CFGGROUP-NEW-001
+    title: Define a configuration group
+    entity: configuration group
+    app: Supply Chain Management
+    preconditions:
+      - The Configuration groups page is open.
+    triggers:
+      - '(?i)^\s*define (a |the )?configuration group\b'
+      - '(?i)^\s*create (a |the )?product configuration group\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new configuration group should be ready for entry.
+        fixed: true
+      - action: Enter Configuration group and Name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/define-configuration-groups
+        title: Define configuration groups
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Setup > Bills of materials and formulas > Configuration groups, and this recipe starts with that page open.'
+      - 'Learn repeats New for a second group, and this recipe covers one group.'
+
+  - id: OOB-SCM-PIM-DIMBOM-NEW-001
+    title: Create a BOM and BOM version for a dimension-based product master
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The Released products page is open and the dimension-based product master is selected.
+    triggers:
+      - '(?i)^\s*create (a |the )?bom and bom version for (a |the )?dimension-based product master\b'
+      - '(?i)^\s*create (a |the )?bill of materials for (a |the )?dimension-based product master\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, open the Engineer tab.'
+        expected: The Engineer tab should be displayed.
+        fixed: true
+      - action: Select BOM versions.
+        expected: The BOM versions page should open.
+        fixed: true
+      - action: 'On the Action Pane, select New.'
+        expected: The New menu should be displayed.
+        fixed: true
+      - action: Select BOM and BOM version.
+        expected: The create BOM dialog should open.
+        fixed: true
+      - action: Enter Name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The BOM should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/create-bill-materials-dimension-based-product-master
+        title: Create a bill of materials for a dimension-based product master
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Products > Released products, and this recipe starts with that page open.'
+      - 'Learn prints New > BOM and BOM version.'
+
+  - id: OOB-SCM-PIM-DIMBOM-LINE-001
+    title: Add a BOM line for a dimension-based product master
+    entity: BOM
+    app: Supply Chain Management
+    preconditions:
+      - The BOM is open on the Bill of materials lines FastTab.
+    triggers:
+      - '(?i)^\s*add (a |the )?bom line for (a |the )?dimension-based product master\b'
+      - '(?i)^\s*add (a |the )?bill of materials line with (a |the )?configuration group\b'
+    required_fields: []
+    steps:
+      - action: Select New from the Bill of materials lines FastTab toolbar.
+        expected: A new BOM line should be added.
+        fixed: true
+      - action: Enter Item number and Configuration group using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/create-bill-materials-dimension-based-product-master
+        title: Create a bill of materials for a dimension-based product master
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn repeats New for four demo lines, and this recipe covers one line.'
+      - 'Learn uses demo items A0001, A0002, D0002, and M0007, and those values are not copied here.'
+
+  - id: OOB-SCM-PIM-DIMBOM-APPROVE-001
+    title: Approve and activate a dimension-based BOM version
+    entity: BOM version
+    app: Supply Chain Management
+    preconditions:
+      - The BOM versions page is open.
+    triggers:
+      - '(?i)^\s*approve and activate (a |the )?dimension-based bom version\b'
+      - '(?i)^\s*approve (the )?bill of materials for (a |the )?dimension-based product master\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, open the BOM version tab.'
+        expected: The BOM version tab should be displayed.
+        fixed: true
+      - action: Select Approval.
+        expected: The approval dialog should open.
+        fixed: true
+      - action: Enter Approved by and Do you also want to approve the bill of materials using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The approval dialog should close.
+        fixed: true
+      - action: Select Activate.
+        expected: The activate command should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/create-bill-materials-dimension-based-product-master
+        title: Create a bill of materials for a dimension-based product master
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to set Do you also want to approve the bill of materials to Yes.
+      - Learn prints On The Action Pane with that capitalization.
+
+  - id: OOB-SCM-PIM-CFGROUTE-001
+    title: Define a configuration route
+    entity: BOM
+    app: Supply Chain Management
+    preconditions:
+      - The Bills of materials page is open.
+    triggers:
+      - '(?i)^\s*define (a |the )?configuration route\b'
+      - '(?i)^\s*add (a |the )?configuration group to (a |the )?configuration route\b'
+    required_fields: []
+    steps:
+      - action: 'In the list, find and select the desired record.'
+        expected: The BOM should be selected.
+        fixed: true
+      - action: 'On the Action Pane, select Options.'
+        expected: The Options tab should be displayed.
+        fixed: true
+      - action: Select Change view.
+        expected: The view menu should be displayed.
+        fixed: true
+      - action: Select Header view.
+        expected: Header view should be displayed.
+        fixed: true
+      - action: Expand or collapse the Configuration route section.
+        expected: The Configuration route section should be displayed.
+        fixed: true
+      - action: Select Add.
+        expected: A configuration route row should be added.
+        fixed: true
+      - action: 'In the list, mark the selected row.'
+        expected: The configuration route row should be marked.
+        fixed: true
+      - action: Enter Configuration group using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The configuration route should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/define-configuration-route
+        title: Define configuration routes
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Bills of materials and formulas > Bills of materials, and this recipe starts with that page open.'
+      - 'Learn repeats Add for a second configuration group, and this recipe covers one group.'
+
+  - id: OOB-SCM-PIM-CFGRULE-001
+    title: Create a configuration rule
+    entity: BOM
+    app: Supply Chain Management
+    preconditions:
+      - The Bills of materials page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?configuration rule for dimension-based configuration\b'
+      - '(?i)^\s*add (a |the )?configuration rule to (a |the )?bom\b'
+    required_fields: []
+    steps:
+      - action: 'In the list, find and select the desired record.'
+        expected: The BOM should be selected.
+        fixed: true
+      - action: 'On the Action Pane, select Options.'
+        expected: The Options tab should be displayed.
+        fixed: true
+      - action: Select Change view.
+        expected: The view menu should be displayed.
+        fixed: true
+      - action: Select Header view.
+        expected: Header view should be displayed.
+        fixed: true
+      - action: Expand or collapse the Configuration route section.
+        expected: The Configuration route FastTab should be expanded.
+        fixed: true
+      - action: Select Configuration rules.
+        expected: The configuration rules page should open.
+        fixed: true
+      - action: Select New.
+        expected: A new configuration rule should be added.
+        fixed: true
+      - action: 'In the list, mark the selected row.'
+        expected: The configuration rule row should be marked.
+        fixed: true
+      - action: 'Enter Item number, Method, Derived group, and Derived item number using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/create-configuration-rules
+        title: Create configuration rules
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Bills of materials and formulas > Bills of materials, and this recipe starts with that page open.'
+      - Learn says Method can enforce a selection or a deselection.
+
+  - id: OOB-SCM-PIM-DIMCFG-CREATE-001
+    title: Create a dimension-based configuration
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The Released products page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?dimension-based configuration\b'
+      - '(?i)^\s*define (a |the )?configuration for (a |the )?dimension-based product\b'
+    required_fields: []
+    steps:
+      - action: 'In the list, mark the selected row.'
+        expected: The dimension-based product master should be marked.
+        fixed: true
+      - action: 'On the Engineering Action Pane, select Maintain configurations.'
+        expected: The maintain configurations page should open.
+        fixed: true
+      - action: Select Configure.
+        expected: The configuration page should open.
+        fixed: true
+      - action: 'In the list, mark the selected row.'
+        expected: The first configuration group row should be marked.
+        fixed: true
+      - action: Enter Item number using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The configuration selection should close.
+        fixed: true
+      - action: 'In the list, mark the selected row.'
+        expected: The configuration row should be marked.
+        fixed: true
+      - action: Enter Configuration and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The configuration dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/create-dimension-based-configurations
+        title: Create dimension-based configurations
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Products > Released products, and this recipe starts with that page open.'
+      - 'Learn prints Engineering Action Pane, while other PIM pages print Engineer.'
+      - 'Learn repeats Item number for the second configuration group, and this recipe enters Item number as Test Data.'
+
+  - id: OOB-SCM-PIM-CALC-NEW-001
+    title: Create a calculation for a product configuration model
+    entity: product configuration model
+    app: Supply Chain Management
+    preconditions:
+      - The product configuration model is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?calculation for (a |the )?product configuration model\b'
+      - '(?i)^\s*add (a |the )?calculation to (a |the )?product configuration model\b'
+    required_fields: []
+    steps:
+      - action: Select Edit.
+        expected: The product configuration model should be editable.
+        fixed: true
+      - action: 'On the Calculations FastTab, select Add.'
+        expected: A new calculation should be added.
+        fixed: true
+      - action: 'Enter Name, Description, and Target attribute using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Edit expression.
+        expected: The Enter a calculation dialog box should open.
+        fixed: true
+      - action: Enter calculation expression using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Enter a calculation dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/config-model-calculations
+        title: Product configuration model calculations
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Common > Product configuration models, and this recipe starts with the model open.'
+      - 'Learn uses demo calculation expressions, and those values are not copied here.'
+
+  - id: OOB-SCM-PIM-CALC-HIDE-001
+    title: Set a target attribute as hidden or read-only
+    entity: product configuration model
+    app: Supply Chain Management
+    preconditions:
+      - The Product configuration models page is open.
+    triggers:
+      - '(?i)^\s*set (a |the )?target attribute as hidden or read-only\b'
+      - '(?i)^\s*mark (a |the )?configuration attribute as hidden\b'
+    required_fields: []
+    steps:
+      - action: Select a product configuration model.
+        expected: The product configuration model should be selected.
+        fixed: true
+      - action: 'On the Action Pane, select Edit.'
+        expected: The Constraint-based product configuration model details page should open.
+        fixed: true
+      - action: Select the attribute to use as a target attribute.
+        expected: The attribute should be selected.
+        fixed: true
+      - action: 'On the Attributes FastTab, select Hidden or Read-only.'
+        expected: The selected Hidden or Read-only option should be set.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/calculate-product-configuration-models
+        title: Calculation for product configuration model FAQ
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Products > Product configuration models, and this recipe starts with that page open.'
+      - Learn prints Click Edit.
+
+  - id: OOB-SCM-PIM-CALC-TEST-001
+    title: Test a product configuration model
+    entity: product configuration model
+    app: Supply Chain Management
+    preconditions:
+      - The Product configuration models page is open.
+    triggers:
+      - '(?i)^\s*test (a |the )?product configuration model\b'
+      - '(?i)^\s*run (the )?product configuration model test\b'
+    required_fields: []
+    steps:
+      - action: Select a product configuration model.
+        expected: The product configuration model should be selected.
+        fixed: true
+      - action: 'On the Action Pane, in the Run group, select Test.'
+        expected: The test should start.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/calculate-product-configuration-models
+        title: Calculation for product configuration model FAQ
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says calculations are not included in validation and that the model must be tested to find calculation errors.
+      - Learn prints Click Test.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/bom-calculations
+    reason: Concept page that describes BOM calculations and has no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/build-product-configuration-model
+    reason: Overview page that describes product configuration concepts and has no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/dimension-based-product-configuration
+    reason: Overview page that lists the dimension-based task guides and has no user action sequence of its own.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/product-configuration-models
+    reason: Overview page that defines product configuration model terms and has no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/set-up-maintain-product-configuration-model
+    reason: Task list that names setup pages and has no numbered click sequence.

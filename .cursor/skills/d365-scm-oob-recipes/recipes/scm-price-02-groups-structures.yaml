@@ -1,0 +1,785 @@
+area: scm-unified-pricing-groups-structures
+recipes:
+  - id: OOB-SCM-PRICE-GROUP-TA-ASSIGN-001
+    title: Assign a price group to a trade agreement journal
+    entity: trade agreement journal
+    app: Supply Chain Management
+    preconditions:
+      - The Trade agreements journals page is open.
+    triggers:
+      - '(?i)^\s*assign (a |the )?price group to (a |the )?trade agreement journal\b'
+      - '(?i)^\s*assign price groups to trade agreements\b'
+    required_fields: []
+    steps:
+      - action: Enter Show using Test Data.
+        expected: The journal list should use the selected Show filter.
+        fixed: false
+        fields_from: story
+      - action: Select the trade agreement journal.
+        expected: The selected trade agreement journal should be displayed.
+        fixed: true
+      - action: Enter Price group using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Lines.
+        expected: The Journal lines, trade agreement page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-price-groups-assign
+        title: Assign price groups
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Pricing management > During-sales pricing > Sales trade agreement price > Trade agreements journals, and this recipe starts with that page open.
+      - Learn says price groups can be assigned only to journals that have not yet been posted, and to set Show to Not posted.
+      - Learn says a new line inherits the price group assigned to the journal, and that the price group can be edited on each line.
+      - Learn does not print a Save label on this procedure.
+
+  - id: OOB-SCM-PRICE-GROUP-ADJ-ASSIGN-001
+    title: Assign a price group to a price adjustment or discount
+    entity: price adjustment
+    app: Supply Chain Management
+    preconditions:
+      - The Margin component price adjustments page or the All discounts page is open.
+    triggers:
+      - '(?i)^\s*assign (a |the )?price group to (a |the )?(price adjustment|discount)\b'
+      - '(?i)^\s*assign price groups to (a |the )?(price adjustment|discount)\b'
+    required_fields: []
+    steps:
+      - action: Select the price adjustment or discount in the list pane.
+        expected: The selected record should be displayed.
+        fixed: true
+      - action: On the Action Pane, select Price groups.
+        expected: The Price groups page should open.
+        fixed: true
+      - action: On the Action Pane, select New.
+        expected: A new price group record should be displayed.
+        fixed: true
+      - action: Enter Price group using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The Pricing priority and Price attribute group fields should be displayed.
+        fixed: true
+      - action: On the Action Pane, select Back.
+        expected: The price adjustment or discount should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-price-groups-assign
+        title: Assign price groups
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Pricing management > During-sales pricing > Price adjustments > Margin component price adjustments, or Pricing management > During-sales pricing > Discounts > All discounts, and this recipe starts with the matching page open.
+      - Learn says the selected price adjustment or discount must have a status of Disabled, visible on the General FastTab.
+      - Learn says Pricing priority is updated to the Rank of the selected price group, and Price attribute group is updated from the selected price group.
+      - Learn says Override priority can be set to Yes on the General FastTab.
+      - Learn prints Back as the control that returns to the price adjustment or discount.
+
+  - id: OOB-SCM-PRICE-PRIORITY-REVIEW-001
+    title: Review calculated pricing priorities on a sales order line
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^\s*review calculated pricing priorities\b'
+      - '(?i)^\s*view price details on (a |the )?sales order line\b'
+    required_fields: []
+    steps:
+      - action: On the Sales order lines FastTab, select the line to check.
+        expected: The selected sales order line should be displayed.
+        fixed: true
+      - action: On the toolbar of the Sales order lines FastTab, select Sales order line > View > Price details.
+        expected: The Price details page should open.
+        fixed: true
+      - action: Read the Calculated pricing priority column on the Base price, Margin component, and Discount lines grids.
+        expected: The Calculated pricing priority column should be displayed on those grids.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-price-groups-priorities
+        title: Price group priorities
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Sales and marketing > Sales orders > All sales orders and open the sales order, and this recipe starts with the sales order open.
+      - Learn prints Sales order line > View > Price details.
+      - Learn says Rank on All price groups is calculated as 1,000 plus Rank, and Pricing sequence on Price trees is calculated as 1,000 minus Sequence.
+
+  - id: OOB-SCM-PRICE-COMPCODE-NEW-001
+    title: Create a price component code
+    entity: price component code
+    app: Supply Chain Management
+    preconditions:
+      - The Price component codes page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?price component code\b'
+      - '(?i)^\s*set up (a |the )?price component code\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: A new price component code header should be displayed.
+        fixed: true
+      - action: Enter Price component code and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the General FastTab, enter Price component, Maintenance mode, Use all in header group, Use all in line group, Default auto charge concurrency mode, Default discount concurrency mode, and Price component code group using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-price-component-code
+        title: Price component codes
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Pricing management > Setup > Price component codes > Price component codes, and this recipe starts with that page open.
+      - Learn says Price component code, Price component, and Maintenance mode can be edited only for new records.
+      - Learn names Maintenance mode values Separate and Combined.
+      - Learn says Default auto charge concurrency mode is available only when Price component is Auto charges.
+      - Learn says Default discount concurrency mode is available only when Price component is Margin component or Discount.
+      - Learn says price component code groups are maintained at Pricing management > Setup > Price component codes > Price component groups.
+
+  - id: OOB-SCM-PRICE-COMPCODE-COMBO-001
+    title: Set price attribute group combinations on a price component code
+    entity: price component code
+    app: Supply Chain Management
+    preconditions:
+      - The price component code is open.
+    triggers:
+      - '(?i)^\s*set price attribute group combinations on (a |the )?price component code\b'
+      - '(?i)^\s*configure (the )?price attribute group combination fasttab\b'
+    required_fields: []
+    steps:
+      - action: Select the Header price attribute group FastTab.
+        expected: The Header price attribute group FastTab should be displayed when Maintenance mode is Separate.
+        fixed: true
+      - action: Select the Line price attribute group FastTab.
+        expected: The Line price attribute group FastTab should be displayed when Maintenance mode is Separate.
+        fixed: true
+      - action: Select the Price attribute group combination FastTab.
+        expected: The Price attribute group combination FastTab should be displayed.
+        fixed: true
+      - action: Enter Name, Header type, Header price attribute group, Line type, Line price attribute group, and Combination rank using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The Save command should be available on the Action Pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-price-component-code
+        title: Price component codes
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says that when Maintenance mode is Separate, header and line attribute groups are added on those FastTabs and combinations are generated.
+      - Learn says that when Maintenance mode is Combined, combinations are defined on the Price attribute group combination FastTab.
+      - Learn names Header type and Line type values All and Group.
+      - Learn says that when Price component is Sales trade agreement, the Price attribute group combination toolbar includes Trade agreement journals.
+
+  - id: OOB-SCM-PRICE-POST-PARAM-001
+    title: Set price component posting parameters
+    entity: pricing management parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Pricing management parameters page is open.
+    triggers:
+      - '(?i)^\s*set price component posting parameters\b'
+      - '(?i)^\s*configure price component posting on pricing management parameters\b'
+    required_fields: []
+    steps:
+      - action: Select the Posting tab.
+        expected: The Posting tab should be displayed.
+        fixed: true
+      - action: On the Sales base price FastTab, enter Post sales base price and Sales base price account using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Margin component adjustment FastTab, enter Post margin component adjustments and Margin component price adjustment account using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Periodic discounts FastTab, enter Post periodic discount and Ledger account type using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The Save command should be available on the Action Pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-price-component-posting
+        title: Price component posting
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Pricing management > Setup > Pricing management parameters, and this recipe starts with that page open.
+      - Learn says to set Ledger account type to Periodic to set up fallback ledger accounts on the Periodic discounts FastTab.
+      - Learn says posting a sales invoice uses the posting profile account, and that result is a business outcome.
+
+  - id: OOB-SCM-PRICE-POST-PROFILE-001
+    title: Create a pricing component posting profile
+    entity: pricing component posting profile
+    app: Supply Chain Management
+    preconditions:
+      - The Pricing component posting page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?(pricing|price) component posting profile\b'
+      - '(?i)^\s*set up (a |the )?price component posting profile\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: A new posting profile header should be displayed.
+        fixed: true
+      - action: Enter Posting profile, Description, and Price component using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Lines FastTab, enter Item code, Item relation, Account code, Account relation, and Main account using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The Save command should be available on the Action Pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-price-component-posting
+        title: Price component posting
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Pricing management > Setup > Posting > Pricing component posting, and this recipe starts with that page open.
+      - Learn names Item code values Table, Group, and All.
+      - Learn names Account code values Table, Group, and All.
+      - Learn says that if Account code is Group, select an account group, and also prints If you set the Item code field to Group for that Account relation sentence.
+
+  - id: OOB-SCM-PRICE-POST-TREE-001
+    title: Assign a posting profile on a price tree line
+    entity: price tree
+    app: Supply Chain Management
+    preconditions:
+      - The Price trees page is open.
+    triggers:
+      - '(?i)^\s*assign (a |the )?posting profile on (a |the )?price tree\b'
+      - '(?i)^\s*associate price component posting with (the )?price structure\b'
+    required_fields: []
+    steps:
+      - action: Select the Post to price component code checkbox on the price component code line.
+        expected: The Post to price component code checkbox should show the selected state.
+        fixed: true
+      - action: Enter Posting profile using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The Save command should be available on the Action Pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-price-component-posting
+        title: Price component posting
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Pricing management > Setup > Price component codes > Price trees, and this recipe starts with that page open.
+      - Learn says to repeat until each relevant line has a posting profile, and to repeat for each tree when multiple pricing trees are used.
+
+  - id: OOB-SCM-PRICE-TREE-SINGLE-001
+    title: Configure a company to use a single price structure
+    entity: pricing management parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Pricing management parameters page is open.
+    triggers:
+      - '(?i)^\s*configure (a |the )?company to use (a )?single price structure\b'
+      - '(?i)^\s*set enable multiple price trees to no\b'
+    required_fields: []
+    steps:
+      - action: Select the Price attribute tab.
+        expected: The Price attribute tab should be displayed.
+        fixed: true
+      - action: Enter Enable multiple price trees using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The Save command should be available on the Action Pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-price-structure-single
+        title: Set up a company to use a single price structure
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select the company in the company picker and go to Pricing management > Setup > Pricing management parameters, and this recipe starts with that page open.
+      - Learn says to set Enable multiple price trees to No for a single price structure.
+      - Learn says auto charges can be added to the price tree only when a single price structure is used.
+
+  - id: OOB-SCM-PRICE-TREE-SINGLE-LINES-001
+    title: Configure the single price structure on Price trees
+    entity: price tree
+    app: Supply Chain Management
+    preconditions:
+      - The Price trees page is open.
+    triggers:
+      - '(?i)^\s*configure (the )?single price structure\b'
+      - '(?i)^\s*set up (the )?price structure for (a |the )?single price tree\b'
+    required_fields: []
+    steps:
+      - action: Add and remove lines to define a price sequence.
+        expected: The Price trees page should show the current price structure.
+        fixed: true
+      - action: Enter the price component code line fields using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The Save command should be available on the Action Pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-price-structure-single
+        title: Set up a company to use a single price structure
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Pricing management > Setup > Price component codes > Price trees, and this recipe starts with that page open.
+      - Learn says the line fields work as they do on the Price component code list FastTab and points to Arrange price component codes into a price structure.
+      - Learn does not print the add and remove toolbar button labels on this page.
+
+  - id: OOB-SCM-PRICE-TREE-MULTI-PARAM-001
+    title: Configure a company to use multiple price structures
+    entity: pricing management parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Pricing management parameters page is open.
+    triggers:
+      - '(?i)^\s*configure (a |the )?company to use multiple price structures\b'
+      - '(?i)^\s*set enable multiple price trees to yes\b'
+    required_fields: []
+    steps:
+      - action: Select the Price attribute tab.
+        expected: The Price attribute tab should be displayed.
+        fixed: true
+      - action: Enter Enable multiple price trees and Price tree attribute using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-price-structure-multiple
+        title: Set up a company to use multiple price structures
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select the company in the company picker and go to Pricing management > Setup > Pricing management parameters, and this recipe starts with that page open.
+      - Learn says to set Enable multiple price trees to Yes.
+      - Learn does not print a Save label on this procedure.
+      - Learn says auto charges cannot be added to price tree structures when multiple price structures are used.
+
+  - id: OOB-SCM-PRICE-TREE-MULTI-NEW-001
+    title: Create a price tree for multiple price structures
+    entity: price tree
+    app: Supply Chain Management
+    preconditions:
+      - The Price trees page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?price tree for multiple price structures\b'
+      - '(?i)^\s*add (a |the )?price tree\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: A new price tree header should be displayed.
+        fixed: true
+      - action: Enter Price tree, Description, and Enable mandatory check using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Price component code list FastTab, add each price component code for the price tree.
+        expected: The Price component code list FastTab should be displayed.
+        fixed: true
+      - action: On the Action Pane, select Save.
+        expected: The Save command should be available on the Action Pane.
+        fixed: true
+      - action: On the Action Pane, select Price tree attribute.
+        expected: The Price tree attribute command should be available.
+        fixed: true
+      - action: On the Action Pane, select Enable.
+        expected: The Enable command should be available on the Action Pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-price-structure-multiple
+        title: Set up a company to use multiple price structures
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Pricing management > Setup > Price component codes > Price trees, and this recipe starts with that page open.
+      - Learn says Status is changed with Disable or Enable on the Action Pane, and only Status Enabled affects price calculations.
+      - Learn says Price tree attribute specifies the value that causes the price tree to apply.
+      - Learn does not list the fields on the Price tree attribute dialog.
+
+  - id: OOB-SCM-PRICE-TREE-ARRANGE-001
+    title: Arrange price component codes into a price structure
+    entity: price tree
+    app: Supply Chain Management
+    preconditions:
+      - The Price trees page is open and a price tree is selected.
+    triggers:
+      - '(?i)^\s*arrange price component codes into (a |the )?price structure\b'
+      - '(?i)^\s*configure (a |the )?price structure on (the )?price trees page\b'
+    required_fields: []
+    steps:
+      - action: Expand the Price component code list FastTab.
+        expected: The Price component code list FastTab should be displayed.
+        fixed: true
+      - action: Add each price component code that belongs in the price structure.
+        expected: The Price component code list FastTab should show the added lines.
+        fixed: true
+      - action: Enter Price component code, Description, Pricing sequence, Compound, Post to price component code, Posting profile, Concurrency mode across priority, and Mandatory using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The Save command should be available on the Action Pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-price-structure-details
+        title: Arrange price component codes into a price structure
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Pricing management > Setup > Price component codes > Price trees, create or select a price tree, and expand Price component code list, and this recipe starts with that page open.
+      - Learn says Group by, Price component, and Default concurrency mode cannot be edited directly.
+      - Learn says Compound applies only when Price component is Margin component.
+      - Learn names Concurrency mode across priority values Compounded and Best price.
+      - Learn says Mandatory is used when Enable mandatory check is Yes.
+      - Learn says each price component code can appear only once in the list.
+
+  - id: OOB-SCM-PRICE-TA-PARAM-001
+    title: Configure sales trade agreement concurrence parameters
+    entity: pricing management parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Pricing management parameters page is open.
+    triggers:
+      - '(?i)^\s*configure sales trade agreement concurrence (rules|parameters)\b'
+      - '(?i)^\s*set enable default find next for sales trade agreements\b'
+    required_fields: []
+    steps:
+      - action: Select the Price and discounts tab.
+        expected: The Price and discounts tab should be displayed.
+        fixed: true
+      - action: On the Trade agreements FastTab, enter Enable default find next and Apply existing trade agreement using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the General tab.
+        expected: The General tab should be displayed.
+        fixed: true
+      - action: Enter Date type using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-sales-trade-agreement-prices
+        title: Sales trade agreement prices
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Pricing management > Setup > Pricing management parameters, and this recipe starts with that page open.
+      - Learn says Enable default find next Yes makes the price engine apply the lowest price, and No uses price attribute combination rank.
+      - Learn says Apply existing trade agreement Yes considers posted records whose Default relation is Price (sales) at Sales and Marketing > Prices and discounts > Trade agreement journals.
+      - Learn names Date type values Today, Requested ship date, Requested receipt date, and Created date.
+      - Learn does not print a Save label on this procedure.
+
+  - id: OOB-SCM-PRICE-TA-JRNNAME-001
+    title: Create a trade agreement journal name
+    entity: trade agreement journal name
+    app: Supply Chain Management
+    preconditions:
+      - The Trade agreement journal names page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?trade agreement journal name\b'
+      - '(?i)^\s*manage trade agreement journal names\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: A new trade agreement journal name row should be displayed.
+        fixed: true
+      - action: Enter Name, Description, and Enable price attributes using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The Save command should be available on the Action Pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-sales-trade-agreement-prices
+        title: Sales trade agreement prices
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Pricing management > Setup > Trade agreement prices > Trade agreement journal names, and this recipe starts with that page open.
+      - Learn says Relation is read-only and always shows Price (sales).
+      - Learn says Trade agreement journals on the Action Pane opens the journals that use the selected name.
+
+  - id: OOB-SCM-PRICE-TA-JOURNAL-001
+    title: Create a sales trade agreement journal
+    entity: sales trade agreement journal
+    app: Supply Chain Management
+    preconditions:
+      - The Trade agreement journals page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?sales trade agreement journal\b'
+      - '(?i)^\s*manage sales trade agreement journals\b'
+    required_fields: []
+    steps:
+      - action: Enter Show using Test Data.
+        expected: The journal list should use the selected Show filter.
+        fixed: false
+        fields_from: story
+      - action: Select New on the Action Pane.
+        expected: A new trade agreement journal should be displayed.
+        fixed: true
+      - action: Enter Name and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The Price/discount journal number should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-sales-trade-agreement-prices
+        title: Sales trade agreement prices
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Pricing management > During-sales pricing > Sales trade agreement price > Trade agreement journals, and this recipe starts with that page open.
+      - Learn says Show must be All or Not posted before New.
+      - Learn says Name must have Enable price attributes set to Yes and Relation set to Price (sales) on Trade agreement journal names.
+      - Learn says Posted, Posted on, and Enable price attributes are read-only on the journal.
+
+  - id: OOB-SCM-PRICE-TA-LINE-NEW-001
+    title: Add a pricing rule line to a sales trade agreement journal
+    entity: sales trade agreement journal
+    app: Supply Chain Management
+    preconditions:
+      - The Journal lines, trade agreement page is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?pricing rule line to (a |the )?sales trade agreement journal\b'
+      - '(?i)^\s*create (a |the )?sales trade agreement journal line\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: The Edit price attributes dialog box should open.
+        fixed: true
+      - action: On the General FastTab, enter Price attribute group combination using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Header price attribute group FastTab, enter Condition, Enable multiple selections, and Values using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Preview matching results.
+        expected: A dialog box with matching customers should open.
+        fixed: true
+      - action: On the Line price attribute group FastTab, enter the line attribute conditions using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The new line should appear on the Overview FastTab of the Journal lines, trade agreement page.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-sales-trade-agreement-prices
+        title: Sales trade agreement prices
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Lines on the Action Pane of the trade agreement journal, and this recipe starts with the Journal lines, trade agreement page open.
+      - Learn says Header price attribute group is available when the combination considers header values.
+      - Learn says Line price attribute group is available when the combination considers line values.
+      - Learn names Exclude, Include, and Exclude values in selected lines on the preview.
+
+  - id: OOB-SCM-PRICE-TA-LINE-FIELDS-001
+    title: Set sales trade agreement journal line fields
+    entity: sales trade agreement journal
+    app: Supply Chain Management
+    preconditions:
+      - The Journal lines, trade agreement page is open and a line is selected.
+    triggers:
+      - '(?i)^\s*set sales trade agreement journal line fields\b'
+      - '(?i)^\s*enter sales trade agreement journal line values\b'
+    required_fields: []
+    steps:
+      - action: On the Overview FastTab, enter Allow price adjustment, Prevent Discount, Allow Price Adjustment, Allow unit conversion, From, To, Unit, Amount in currency, Currency, and Include generic currency using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Details tab.
+        expected: The Details tab should be displayed.
+        fixed: true
+      - action: Enter From date and To date using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The Save command should be available on the Action Pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-sales-trade-agreement-prices
+        title: Sales trade agreement prices
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints both Allow price adjustment and Allow Price Adjustment for the same journal line setting.
+      - Learn says a net exclusive price uses Allow Price Adjustment No and Prevent Discount Yes.
+      - Learn says Include generic currency is available only when Currency is the generic currency.
+      - Learn says Inventory > Dimensions on the toolbar selects which inventory dimension columns are shown.
+      - Learn names Select, Edit price attributes, Copy and revise, Copy line, and Clear journal on the toolbar.
+
+  - id: OOB-SCM-PRICE-TA-VALIDATE-001
+    title: Validate a sales trade agreement journal
+    entity: sales trade agreement journal
+    app: Supply Chain Management
+    preconditions:
+      - The Journal lines, trade agreement page is open.
+    triggers:
+      - '(?i)^\s*validate (a |the )?sales trade agreement journal\b'
+      - '(?i)^\s*validate all lines on (a |the )?sales trade agreement journal\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Validate > Validate all lines.
+        expected: The Price/discount Journal posting dialog box should open.
+        fixed: true
+      - action: In the Price/discount Journal posting dialog box, select OK.
+        expected: The Price/discount Journal posting dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-sales-trade-agreement-prices
+        title: Sales trade agreement prices
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also prints Validate > Validate selected lines.
+      - Learn says OK runs the validation.
+
+  - id: OOB-SCM-PRICE-TA-POST-001
+    title: Post a sales trade agreement journal
+    entity: sales trade agreement journal
+    app: Supply Chain Management
+    preconditions:
+      - The Journal lines, trade agreement page is open.
+    triggers:
+      - '(?i)^\s*post (a |the )?sales trade agreement journal\b'
+      - '(?i)^\s*post (the )?trade agreement journal lines\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Post.
+        expected: The Price/discount Journal posting dialog box should open.
+        fixed: true
+      - action: In the Price/discount Journal posting dialog box, select OK.
+        expected: The Price/discount Journal posting dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-sales-trade-agreement-prices
+        title: Sales trade agreement prices
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Pricing management > During-sales pricing > Sales trade agreement price > Trade agreement journals, select the journal, and select Lines, and this recipe starts with the Journal lines, trade agreement page open.
+      - Learn says OK posts the journal, and that posted result is a business outcome.
+
+  - id: OOB-SCM-PRICE-TA-COPY-001
+    title: Copy posted trade agreement journal lines into a new journal
+    entity: sales trade agreement journal
+    app: Supply Chain Management
+    preconditions:
+      - The Journal lines, trade agreement page is open for a new journal.
+    triggers:
+      - '(?i)^\s*copy posted trade agreement journal lines\b'
+      - '(?i)^\s*create (a |the )?new journal based on posted journal lines\b'
+    required_fields: []
+    steps:
+      - action: On the Overview FastTab, select Select on the toolbar.
+        expected: The Select dialog box should open.
+        fixed: true
+      - action: Enter the query fields and Match value only using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Select.
+        expected: The Select dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-sales-trade-agreement-prices
+        title: Sales trade agreement prices
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Trade agreement journals, select New, and select Lines, and this recipe starts with the Journal lines, trade agreement page open.
+      - Learn says Match value only controls how records are filtered.
+      - Learn does not list every query field in the Select dialog box.
+
+  - id: OOB-SCM-PRICE-TA-VIEW-001
+    title: View posted sales trade agreement prices for a product or customer
+    entity: trade agreement
+    app: Supply Chain Management
+    preconditions:
+      - The released product or the customer is open.
+    triggers:
+      - '(?i)^\s*view posted sales trade agreement prices\b'
+      - '(?i)^\s*view trade agreements for (a |the )?(product|customer)\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, on the Price tab, select Trade agreements.
+        expected: The Trade agreements dialog box should open.
+        fixed: true
+      - action: Enter Posted and Match value only using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The trade agreement lines that are found should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-sales-trade-agreement-prices
+        title: Sales trade agreement prices
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Product information management > Products > Released products or Sales and marketing > Customers > All customers and select the product or customer, and this recipe starts with that record open.
+      - Learn says to set Posted to Yes to find only posted lines and Match value only to No.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-price-structure-overview
+    reason: Overview page, no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-vendor-list-price
+    reason: Overview page that describes vendor list prices and has no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-base-price-determination-rules
+    reason: Concept page that describes base price determination rules and has no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-base-price-versions
+    reason: Concept page that describes base price versions and has no numbered user action sequence.

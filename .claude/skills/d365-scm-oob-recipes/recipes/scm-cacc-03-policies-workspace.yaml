@@ -1,0 +1,874 @@
+area: scm-cost-accounting-policies-workspace
+recipes:
+  - id: OOB-SCM-CACC-ALLOC-POLICY-NEW-001
+    title: Create a cost allocation policy
+    entity: cost allocation policy
+    app: Supply Chain Management
+    preconditions:
+      - The Cost allocation policies page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?cost allocation policy\b'
+      - '(?i)^\s*add (a |the )?(new )?cost allocation policy\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new cost allocation policy record should be ready.
+        fixed: true
+      - action: Enter Policy name, Cost object dimension hierarchy, and Statistical dimension using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save command should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cost-accounting/tasks/create-assign-cost-allocation-policy-cost-control-unit?context=/dynamics365/context/supply-chain
+        title: Create and assign a cost allocation policy to a cost control unit
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Cost accounting > Policies > Cost allocation policies, and this recipe starts with that page open.
+      - Learn uses a demo hierarchy name. That value is not a step.
+      - Learn says this recording uses a demo data company. That company is not a step.
+
+  - id: OOB-SCM-CACC-ALLOC-RULE-001
+    title: Create a cost allocation policy rule
+    entity: cost allocation policy
+    app: Supply Chain Management
+    preconditions:
+      - The cost allocation policy is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?cost allocation policy rule\b'
+      - '(?i)^\s*add (a |the )?cost allocation rule\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new rule row should be ready.
+        fixed: true
+      - action: Mark the selected row in the list.
+        expected: The selected row should be marked.
+        fixed: true
+      - action: Enter Cost object dimension hierarchy node, Cost behavior, and Allocation base using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save command should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cost-accounting/tasks/create-assign-cost-allocation-policy-cost-control-unit?context=/dynamics365/context/supply-chain
+        title: Create and assign a cost allocation policy to a cost control unit
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn repeats New and the rule fields until all rules are created. This recipe covers one rule.
+      - Learn says to select Total in the Cost behavior field in the recording. Total is a Test Data choice.
+      - Learn prints Click New and Click Save. This recipe uses Select.
+
+  - id: OOB-SCM-CACC-ALLOC-ASSIGN-001
+    title: Assign a cost allocation policy to a cost control unit
+    entity: cost allocation policy
+    app: Supply Chain Management
+    preconditions:
+      - The cost allocation policy is open.
+    triggers:
+      - '(?i)^\s*assign (a |the )?cost allocation policy to (a |the )?cost control unit\b'
+      - '(?i)^\s*assign (a |the )?cost allocation policy\b'
+    required_fields: []
+    steps:
+      - action: Select Policy assignments for cost control unit.
+        expected: The policy assignments page should be displayed.
+        fixed: true
+      - action: Select New.
+        expected: A new assignment row should be ready.
+        fixed: true
+      - action: Mark the selected row in the list.
+        expected: The selected row should be marked.
+        fixed: true
+      - action: Enter Valid from accounting date and Cost control unit using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save command should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cost-accounting/tasks/create-assign-cost-allocation-policy-cost-control-unit?context=/dynamics365/context/supply-chain
+        title: Create and assign a cost allocation policy to a cost control unit
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the rules are date-effective and that a user or the system can expire the rules if a newer version is created.
+
+  - id: OOB-SCM-CACC-BEH-HIER-001
+    title: Create a cost behavior hierarchy
+    entity: dimension hierarchy
+    app: Supply Chain Management
+    preconditions:
+      - The Dimension hierarchies page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?cost behavior hierarchy\b'
+      - '(?i)^\s*create (a |the )?dimension hierarchy for (a |the )?cost behavior policy\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The hierarchy type dialog should be displayed.
+        fixed: true
+      - action: Select Create.
+        expected: The new dimension hierarchy should be displayed.
+        fixed: true
+      - action: Enter Dimension hierarchy name and Dimension using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save command should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cost-accounting/tasks/create-assign-cost-behavior-policy-cost-control-unit?context=/dynamics365/context/supply-chain
+        title: Create and assign a cost behavior policy to a cost control unit
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Cost accounting > Dimensions > Dimension hierarchies, and this recipe starts with that page open.
+      - Learn does not print the hierarchy type field on this task page. The organization report hierarchy task prints HierarchyTypeComboBox.
+      - Learn uses a demo hierarchy name and a demo dimension. Those values are not steps.
+
+  - id: OOB-SCM-CACC-BEH-NODE-001
+    title: Add cost behavior nodes and member ranges
+    entity: dimension hierarchy
+    app: Supply Chain Management
+    preconditions:
+      - The dimension hierarchy is open.
+    triggers:
+      - '(?i)^\s*add cost behavior nodes to (a |the )?dimension hierarchy\b'
+      - '(?i)^\s*add (a |the )?cost behavior node and member range\b'
+    required_fields: []
+    steps:
+      - action: Select View hierarchy.
+        expected: The hierarchy designer should be displayed.
+        fixed: true
+      - action: Select New.
+        expected: A new node should be ready.
+        fixed: true
+      - action: Enter Node name using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the parent node in the tree.
+        expected: The parent node should be selected.
+        fixed: true
+      - action: Select New.
+        expected: A new node or range row should be ready.
+        fixed: true
+      - action: Mark the selected row in the list.
+        expected: The selected row should be marked.
+        fixed: true
+      - action: Enter From dimension member and To dimension member using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save command should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cost-accounting/tasks/create-assign-cost-behavior-policy-cost-control-unit?context=/dynamics365/context/supply-chain
+        title: Create and assign a cost behavior policy to a cost control unit
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn repeats node and range steps for each cost behavior node. This recipe covers one node and one range.
+      - Learn says the range of dimension members can contain gaps, but the members cannot overlap.
+      - Learn uses demo node names. Those values are not steps.
+
+  - id: OOB-SCM-CACC-BEH-POLICY-NEW-001
+    title: Create a cost behavior policy
+    entity: cost behavior policy
+    app: Supply Chain Management
+    preconditions:
+      - The Cost behavior policies page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?cost behavior policy\b'
+      - '(?i)^\s*add (a |the )?(new )?cost behavior policy\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new cost behavior policy record should be ready.
+        fixed: true
+      - action: Enter Policy name, Cost element dimension hierarchy, and Cost object dimension hierarchy using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save command should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cost-accounting/tasks/create-assign-cost-behavior-policy-cost-control-unit?context=/dynamics365/context/supply-chain
+        title: Create and assign a cost behavior policy to a cost control unit
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Cost accounting > Policies > Cost behavior policies, and this recipe starts with that page open.
+      - Learn uses demo hierarchy names. Those values are not steps.
+
+  - id: OOB-SCM-CACC-BEH-RULE-001
+    title: Create a cost behavior policy rule
+    entity: cost behavior policy
+    app: Supply Chain Management
+    preconditions:
+      - The cost behavior policy is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?cost behavior policy rule\b'
+      - '(?i)^\s*add (a |the )?cost behavior rule\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new rule row should be ready.
+        fixed: true
+      - action: Mark the selected row in the list.
+        expected: The selected row should be marked.
+        fixed: true
+      - action: Enter Cost element dimension hierarchy node and Cost object dimension hierarchy node using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cost-accounting/tasks/create-assign-cost-behavior-policy-cost-control-unit?context=/dynamics365/context/supply-chain
+        title: Create and assign a cost behavior policy to a cost control unit
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to expand the hierarchy to select the cost element node.
+      - Learn says that by default the variable percentage is 100 percent. That default is not entered as a step.
+      - Learn does not print Save after the rule row on this task page. Save is printed after the policy assignment.
+
+  - id: OOB-SCM-CACC-BEH-ASSIGN-001
+    title: Assign a cost behavior policy to a cost control unit
+    entity: cost behavior policy
+    app: Supply Chain Management
+    preconditions:
+      - The cost behavior policy is open.
+    triggers:
+      - '(?i)^\s*assign (a |the )?cost behavior policy to (a |the )?cost control unit\b'
+      - '(?i)^\s*assign (a |the )?cost behavior policy\b'
+    required_fields: []
+    steps:
+      - action: Select Policy assignments for cost control unit.
+        expected: The policy assignments page should be displayed.
+        fixed: true
+      - action: Select New.
+        expected: A new assignment row should be ready.
+        fixed: true
+      - action: Mark the selected row in the list.
+        expected: The selected row should be marked.
+        fixed: true
+      - action: Enter Valid from accounting date and Cost control unit using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save command should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cost-accounting/tasks/create-assign-cost-behavior-policy-cost-control-unit?context=/dynamics365/context/supply-chain
+        title: Create and assign a cost behavior policy to a cost control unit
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the rules are date-effective and that a user or the system can expire a rule if a newer version is created.
+
+  - id: OOB-SCM-CACC-BEH-EXPIRE-001
+    title: Expire a cost behavior rule
+    entity: cost behavior policy
+    app: Supply Chain Management
+    preconditions:
+      - The cost behavior policy rule is selected.
+    triggers:
+      - '(?i)^\s*expire (a |the )?cost behavior rule\b'
+      - '(?i)^\s*select expire rule on (a |the )?cost behavior policy\b'
+    required_fields: []
+    steps:
+      - action: Select Expire rule.
+        expected: The Expire rule command should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cost-accounting/dimension-hierarchy?context=/dynamics365/context/supply-chain
+        title: Dimension hierarchy
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says that if a level of granularity in the rules is no longer required, select Expire rule.
+      - Learn says the Valid from and Valid to fields are date-effective and time-effective.
+
+  - id: OOB-SCM-CACC-DIST-POLICY-NEW-001
+    title: Create a cost distribution policy
+    entity: cost distribution policy
+    app: Supply Chain Management
+    preconditions:
+      - The Cost distribution policies page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?cost distribution policy\b'
+      - '(?i)^\s*add (a |the )?(new )?cost distribution policy\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new cost distribution policy record should be ready.
+        fixed: true
+      - action: Enter Policy name, Description, Cost object dimension hierarchy, Cost element dimension hierarchy, and Statistical dimension using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save command should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cost-accounting/tasks/create-assign-cost-distribution-policy-cost-control-unit?context=/dynamics365/context/supply-chain
+        title: Create and assign a cost distribution policy to a cost control unit
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Cost accounting > Policies > Cost distribution policies, and this recipe starts with that page open.
+      - Learn uses demo hierarchy and statistical dimension names. Those values are not steps.
+
+  - id: OOB-SCM-CACC-DIST-RULE-001
+    title: Create a cost distribution policy rule
+    entity: cost distribution policy
+    app: Supply Chain Management
+    preconditions:
+      - The cost distribution policy is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?cost distribution policy rule\b'
+      - '(?i)^\s*add (a |the )?cost distribution rule\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new rule row should be ready.
+        fixed: true
+      - action: Mark the selected row in the list.
+        expected: The selected row should be marked.
+        fixed: true
+      - action: Enter Cost object dimension hierarchy node, Cost element dimension hierarchy node, Cost behavior, and Allocation base using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save command should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cost-accounting/tasks/create-assign-cost-distribution-policy-cost-control-unit?context=/dynamics365/context/supply-chain
+        title: Create and assign a cost distribution policy to a cost control unit
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn repeats the rule steps for a second rule. This recipe covers one rule.
+      - Learn uses demo node and cost behavior values. Those values are not steps.
+
+  - id: OOB-SCM-CACC-DIST-ASSIGN-001
+    title: Assign a cost distribution policy to a cost control unit
+    entity: cost distribution policy
+    app: Supply Chain Management
+    preconditions:
+      - The cost distribution policy is open.
+    triggers:
+      - '(?i)^\s*assign (a |the )?cost distribution policy to (a |the )?cost control unit\b'
+      - '(?i)^\s*assign (a |the )?cost distribution rules to (a |the )?cost control unit\b'
+    required_fields: []
+    steps:
+      - action: Select Policy assignments for cost control unit.
+        expected: The policy assignments page should be displayed.
+        fixed: true
+      - action: Select New.
+        expected: A new assignment row should be ready.
+        fixed: true
+      - action: Mark the selected row in the list.
+        expected: The selected row should be marked.
+        fixed: true
+      - action: Enter Valid from accounting date and Cost control unit using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save command should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cost-accounting/tasks/create-assign-cost-distribution-policy-cost-control-unit?context=/dynamics365/context/supply-chain
+        title: Create and assign a cost distribution policy to a cost control unit
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn uses a demo date in the Valid from accounting date example. That value is not a step.
+
+  - id: OOB-SCM-CACC-ROLLUP-POLICY-NEW-001
+    title: Create a cost rollup policy
+    entity: cost rollup policy
+    app: Supply Chain Management
+    preconditions:
+      - The Cost rollup policies page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?cost rollup policy\b'
+      - '(?i)^\s*add (a |the )?(new )?cost rollup policy\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new cost rollup policy record should be ready.
+        fixed: true
+      - action: Enter Policy name, Description, Cost object dimension hierarchy, and Cost element dimension hierarchy using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save command should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cost-accounting/tasks/create-cost-rollup-policy?context=/dynamics365/context/supply-chain
+        title: Create a cost rollup policy
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Cost accounting > Policies > Cost rollup policies, and this recipe starts with that page open.
+      - Learn uses demo hierarchy names. Those values are not steps.
+      - Learn says the demo data used to create this procedure is not a step.
+
+  - id: OOB-SCM-CACC-ROLLUP-RULE-001
+    title: Create a cost rollup policy rule
+    entity: cost rollup policy
+    app: Supply Chain Management
+    preconditions:
+      - The cost rollup policy is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?cost rollup policy rule\b'
+      - '(?i)^\s*add (a |the )?cost rollup rule\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new rule row should be ready.
+        fixed: true
+      - action: Mark the selected row in the list.
+        expected: The selected row should be marked.
+        fixed: true
+      - action: Enter Cost object dimension hierarchy node, Cost element dimension hierarchy node, and Secondary cost element using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save command should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cost-accounting/tasks/create-cost-rollup-policy?context=/dynamics365/context/supply-chain
+        title: Create a cost rollup policy
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn repeats the rule steps until all cost centers are mapped to their corresponding secondary cost elements. This recipe covers one rule.
+      - Learn uses demo node and secondary cost element values. Those values are not steps.
+
+  - id: OOB-SCM-CACC-DS-GL-001
+    title: Add a general ledger data source to a cost accounting ledger
+    entity: cost accounting ledger
+    app: Supply Chain Management
+    preconditions:
+      - The Cost accounting ledgers page is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?general ledger data source to (a |the )?cost accounting ledger\b'
+      - '(?i)^\s*manage (the )?data source for (the )?cost accounting ledger\b'
+    required_fields: []
+    steps:
+      - action: In the list, find and select the cost accounting ledger.
+        expected: The cost accounting ledger should be selected.
+        fixed: true
+      - action: Select Actual versions.
+        expected: The Actual versions page should be displayed.
+        fixed: true
+      - action: On the Action Pane, select Manage.
+        expected: The Manage menu should be displayed.
+        fixed: true
+      - action: Select General ledger.
+        expected: The General ledger data source page should be displayed.
+        fixed: true
+      - action: Select New.
+        expected: A new data source record should be ready.
+        fixed: true
+      - action: Enter Name, Data provider, and Cost element dimension using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save command should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cost-accounting/tasks/manage-data-source-cost-accounting-ledger?context=/dynamics365/context/supply-chain
+        title: Manage a data source for the cost accounting ledger
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Cost accounting > Ledger setup > Cost accounting ledgers, and this recipe starts with that page open.
+      - Learn says to complete Create a cost accounting ledger and Define cost control units before this task.
+      - Learn uses demo data provider and cost element dimension values. Those values are not steps.
+      - Learn says this recording uses a demo data company. That company is not a step.
+
+  - id: OOB-SCM-CACC-DS-PROVIDER-001
+    title: Configure the general ledger data provider
+    entity: cost accounting ledger data source
+    app: Supply Chain Management
+    preconditions:
+      - The general ledger data source is open.
+    triggers:
+      - '(?i)^\s*configure (the )?general ledger data provider\b'
+      - '(?i)^\s*configure (the )?data provider for (the )?cost accounting ledger\b'
+    required_fields: []
+    steps:
+      - action: Select Configure data provider.
+        expected: The data provider configuration should be displayed.
+        fixed: true
+      - action: Enter Legal entity using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select New.
+        expected: A new posting layer row should be ready.
+        fixed: true
+      - action: Enter Posting layer using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The OK command should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cost-accounting/tasks/manage-data-source-cost-accounting-ledger?context=/dynamics365/context/supply-chain
+        title: Manage a data source for the cost accounting ledger
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Current in the Posting layer field in the recording. Current is a Test Data choice.
+      - Learn uses a demo legal entity. That value is not a step.
+
+  - id: OOB-SCM-CACC-TRACE-SOURCE-001
+    title: Trace the source entry of a cost entry
+    entity: cost entry
+    app: Supply Chain Management
+    preconditions:
+      - The Cost accounting ledgers page is open.
+    triggers:
+      - '(?i)^\s*trace (the )?source (entry|data) of (a |the )?cost entry\b'
+      - '(?i)^\s*open (the )?source entry for (a |the )?cost entry\b'
+    required_fields: []
+    steps:
+      - action: In the list, find and select the cost accounting ledger.
+        expected: The cost accounting ledger should be selected.
+        fixed: true
+      - action: Select Actual versions.
+        expected: The Actual versions page should be displayed.
+        fixed: true
+      - action: On the Action pane, select Source data processing.
+        expected: The Source data processing menu should be displayed.
+        fixed: true
+      - action: Select General ledger entry transfer journals.
+        expected: The General ledger entry transfer journals page should be displayed.
+        fixed: true
+      - action: In the list, find and select the journal.
+        expected: The journal should be selected.
+        fixed: true
+      - action: Select Journal entries.
+        expected: The journal entries should be displayed.
+        fixed: true
+      - action: In the list, mark the selected row.
+        expected: The selected row should be marked.
+        fixed: true
+      - action: Select Cost entries.
+        expected: The Cost entries page should be displayed.
+        fixed: true
+      - action: Select Source entry.
+        expected: The source entry should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cost-accounting/tasks/process-trace-source-data?context=/dynamics365/context/supply-chain
+        title: Process and trace source data
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Cost accounting > Ledger setup > Cost accounting ledgers, and this recipe starts with that page open.
+      - Learn says to complete Create a cost accounting ledger, Define cost control units, and Manage data source for the cost accounting ledger before this task.
+      - Learn says this article uses a demo data company. That company is not a step.
+
+  - id: OOB-SCM-CACC-PROCESS-GL-001
+    title: Process general ledger source data
+    entity: cost accounting ledger
+    app: Supply Chain Management
+    preconditions:
+      - The Actual versions page for the cost accounting ledger is open.
+    triggers:
+      - '(?i)^\s*process (the )?general ledger source data\b'
+      - '(?i)^\s*run general ledger source data processing\b'
+    required_fields: []
+    steps:
+      - action: On the Action pane, select Source data processing.
+        expected: The Source data processing menu should be displayed.
+        fixed: true
+      - action: Select General ledger.
+        expected: The General ledger processing dialog should be displayed.
+        fixed: true
+      - action: Enter Fiscal calendar period using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The OK command should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cost-accounting/tasks/process-trace-source-data?context=/dynamics365/context/supply-chain
+        title: Process and trace source data
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says all data processing is run by jobs.
+      - Learn uses a demo fiscal calendar period. That value is not a step.
+      - The processing result is a business outcome and is not an expected result of this recipe.
+
+  - id: OOB-SCM-CACC-WS-CONFIG-NEW-001
+    title: Create a cost control workspace configuration
+    entity: cost control workspace configuration
+    app: Supply Chain Management
+    preconditions:
+      - The Cost control workspace configuration page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?cost control workspace configuration\b'
+      - '(?i)^\s*configure (the )?cost control workspace parameters\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new configuration record should be ready.
+        fixed: true
+      - action: Enter Name, Description, and Published using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Data filtering section.
+        expected: The Data filtering section should be displayed.
+        fixed: true
+      - action: Enter Cost control unit, Budget original version, Cost element dimension hierarchy, and Cost object dimension hierarchy using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cost-accounting/tasks/configure-cost-control-workspace-parameters?context=/dynamics365/context/supply-chain
+        title: Configure cost control workspace parameters
+        retrieved: '2026-12-21'
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cost-accounting/cost-control-workspace?context=/dynamics365/context/supply-chain
+        title: Cost control workspace
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Cost accounting > Setup > Cost control workspace configuration, and this recipe starts with that page open.
+      - Learn says that if Published is Yes, a user assigned one of four roles can see the reports, and if Published is No, only three of those roles can see the reports. Those role lists are notes, not expected results.
+      - The Cost control workspace page also names Statistical dimension hierarchy, Budget revised version, and Cost accounting ledger on Data filtering.
+      - Learn says the USP2 demo company was used. That company is not a step.
+
+  - id: OOB-SCM-CACC-WS-CONFIG-CALC-001
+    title: Assign calculation records and columns on a cost control workspace configuration
+    entity: cost control workspace configuration
+    app: Supply Chain Management
+    preconditions:
+      - The cost control workspace configuration is open.
+    triggers:
+      - '(?i)^\s*assign calculation records on (a |the )?cost control workspace configuration\b'
+      - '(?i)^\s*set columns to display for costs on (a |the )?cost control workspace configuration\b'
+    required_fields: []
+    steps:
+      - action: Expand the Assign calculation records section.
+        expected: The Assign calculation records section should be displayed.
+        fixed: true
+      - action: Select New.
+        expected: A new calculation record row should be ready.
+        fixed: true
+      - action: Mark the selected row in the list.
+        expected: The selected row should be marked.
+        fixed: true
+      - action: Enter Fiscal calendar period and Actual version using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Fiscal periods per column section.
+        expected: The Fiscal periods per column section should be displayed.
+        fixed: true
+      - action: Enter Current period using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Columns to display for costs section.
+        expected: The Columns to display for costs section should be displayed.
+        fixed: true
+      - action: Enter Fixed cost, Variable cost, and Total cost using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save command should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cost-accounting/tasks/configure-cost-control-workspace-parameters?context=/dynamics365/context/supply-chain
+        title: Configure cost control workspace parameters
+        retrieved: '2026-12-21'
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cost-accounting/cost-control-workspace?context=/dynamics365/context/supply-chain
+        title: Cost control workspace
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Yes in Current period, Fixed cost, Variable cost, and Total cost. Those Yes values are Test Data choices.
+      - The Cost control workspace page also names Previous period, Year to date, Year to date average, Fixed + variable cost, Unclassified cost, Budget version, and Revised budget version.
+      - Learn does not print Save on the Cost control workspace concept page. The task page prints Save.
+
+  - id: OOB-SCM-CACC-WS-VIEW-001
+    title: View a statement in the Cost control workspace
+    entity: cost control workspace
+    app: Supply Chain Management
+    preconditions:
+      - The Cost control workspace is open.
+    triggers:
+      - '(?i)^\s*view (a |the )?statement in (the )?cost control workspace\b'
+      - '(?i)^\s*open (the )?cost control workspace statement\b'
+    required_fields: []
+    steps:
+      - action: Select a statement.
+        expected: The statement should be displayed.
+        fixed: true
+      - action: Enter Fiscal calendar period and Cost object dimension hierarchy node using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cost-accounting/tasks/configure-cost-control-workspace-parameters?context=/dynamics365/context/supply-chain
+        title: Configure cost control workspace parameters
+        retrieved: '2026-12-21'
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cost-accounting/cost-control-workspace?context=/dynamics365/context/supply-chain
+        title: Cost control workspace
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Cost accounting > Workspaces > Cost control, and this recipe starts with that workspace open.
+      - Learn says to select a statement to see fixed, variable, total, and unclassified costs for the selected fiscal periods. Those balances are business results and are not expected results of this recipe.
+      - Learn says that after you select a Cost object dimension hierarchy, expand the Cost element dimension hierarchy to see the desired cost values.
+
+  - id: OOB-SCM-CACC-WS-DETAILS-001
+    title: View cost element details in the Cost control workspace
+    entity: cost control workspace
+    app: Supply Chain Management
+    preconditions:
+      - A statement is open in the Cost control workspace.
+    triggers:
+      - '(?i)^\s*view cost element details in (the )?cost control workspace\b'
+      - '(?i)^\s*view details for (a |the )?cost element dimension hierarchy node\b'
+    required_fields: []
+    steps:
+      - action: Select a cost element dimension hierarchy node.
+        expected: The node should be selected.
+        fixed: true
+      - action: Select View details.
+        expected: The Cost element details dialog box should be displayed.
+        fixed: true
+      - action: Select Cost entries.
+        expected: The Cost entries page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cost-accounting/cost-control-workspace?context=/dynamics365/context/supply-chain
+        title: Cost control workspace
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Cost element details dialog box shows detailed information for the node.
+      - Learn says that if you select Allocation base on the Cost entries page, a dialog box appears.
+
+  - id: OOB-SCM-CACC-WS-PUBLISH-001
+    title: Publish a cost control workspace configuration
+    entity: cost control workspace configuration
+    app: Supply Chain Management
+    preconditions:
+      - The Cost control workspace configuration page is open.
+    triggers:
+      - '(?i)^\s*publish (a |the )?cost control workspace configuration\b'
+      - '(?i)^\s*set published on (a |the )?cost control workspace configuration\b'
+    required_fields: []
+    steps:
+      - action: Select Edit.
+        expected: The configuration should be editable.
+        fixed: true
+      - action: Enter Published using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save command should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cost-accounting/tasks/configure-access-rights-cost-object-controller?context=/dynamics365/context/supply-chain
+        title: Configure access rights for a cost object controller
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Cost accounting > Setup > Cost control workspace configuration, and this recipe starts with that page open.
+      - Learn says to select Yes in the Published field. Yes is a Test Data choice.
+
+  - id: OOB-SCM-CACC-PBI-SECURITY-001
+    title: Set up row-level security for the Cost accounting analysis Power BI content
+    entity: Power BI content
+    app: Supply Chain Management
+    preconditions:
+      - The Cost accounting analysis Power BI content is published.
+      - PowerBI.com is open.
+    triggers:
+      - '(?i)^\s*set up row-level security for (the )?cost accounting analysis power bi content\b'
+      - '(?i)^\s*add members to (the )?cost object controller role in power bi\b'
+    required_fields: []
+    steps:
+      - action: Find the dataset for the Cost accounting analysis Power BI content.
+        expected: The dataset should be displayed.
+        fixed: true
+      - action: Open the security page.
+        expected: The security page should be displayed.
+        fixed: true
+      - action: Add members to the Cost object controller role.
+        expected: The members should be listed on the Cost object controller role.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/analytics/setup-security-cost-accounting-content-pack?context=/dynamics365/context/supply-chain
+        title: Set up security for the Cost accounting analysis Power BI content
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the owner of the Power BI content must publish the definition file to Power BI and sign in to PowerBI.com. This recipe starts with PowerBI.com open.
+      - Learn says the Cost object controller role is already created.
+      - Learn says only an owner can set up security in Power BI.
+      - Learn says that if access-level security in Cost accounting is updated, the owner must update the entity store and the artifacts on PowerBI.com. Learn does not print those entity store clicks on this page.
+      - The TOC title is Understand access list security and RLS in Microsoft Power BI. The Learn page title is Set up security for the Cost accounting analysis Power BI content.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/cost-accounting/overhead-calculation?context=/dynamics365/context/supply-chain
+    reason: Concept page on overhead calculation steps and examples, with no click path to run the calculation
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/cost-accounting/cost-rollup?context=/dynamics365/context/supply-chain
+    reason: Concept page on cost rollup policy examples, no numbered user action sequence
+  - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/analytics/cost-accounting-analysis-content-pack?context=/dynamics365/context/supply-chain
+    reason: Overview of Power BI content metrics and the data model, with download steps that stay on Lifecycle Services

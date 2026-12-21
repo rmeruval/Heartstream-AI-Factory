@@ -1,0 +1,828 @@
+area: scm-transportation-carriers-setup
+recipes:
+  - id: OOB-SCM-TMS-CARRIER-NEW-001
+    title: Create a shipping carrier
+    entity: shipping carrier
+    app: Supply Chain Management
+    preconditions:
+      - The Shipping carriers page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?shipping carrier\b'
+      - '(?i)^\s*set up (a |the )?shipping carrier record\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select New.
+        expected: A new shipping carrier record should be displayed.
+        fixed: true
+      - action: Enter Shipping carrier, Name, and Mode using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/set-up-shipping-carriers
+        title: Set up shipping carriers
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Carriers > Shipping carriers, and this recipe starts with that page open.
+      - Learn says Shipping carrier is required and cannot be changed after the record is saved.
+      - Learn does not print a Save label on the create procedure.
+      - Learn says a carrier cannot be deleted while sales orders, purchase orders, transfer orders, or loads use it.
+
+  - id: OOB-SCM-TMS-CARRIER-GENERAL-001
+    title: Set general information for a shipping carrier
+    entity: shipping carrier
+    app: Supply Chain Management
+    preconditions:
+      - The Shipping carriers page is open.
+    triggers:
+      - '(?i)^\s*set (the )?general information for (a |the )?shipping carrier\b'
+      - '(?i)^\s*set (the )?shipping carrier overview fields\b'
+    required_fields: []
+    steps:
+      - action: Select the carrier to set up.
+        expected: The selected shipping carrier should be displayed.
+        fixed: true
+      - action: Select the Overview FastTab.
+        expected: The Overview FastTab should be displayed.
+        fixed: true
+      - action: Enter Activate shipping carrier, Website URL, Tracking URL, Vendor account, Transportation tender type, SCAC, Pro number sequence, Activate carrier rating, and Average container weight using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/set-up-shipping-carriers
+        title: Set up shipping carriers
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Manual, EDI, and None as Transportation tender type choices.
+      - Learn says a load without a rating can still be confirmed for shipment.
+      - Learn does not print a Save label on this procedure.
+
+  - id: OOB-SCM-TMS-CARRIER-SERVICE-001
+    title: Create a service for a shipping carrier
+    entity: carrier service
+    app: Supply Chain Management
+    preconditions:
+      - The Shipping carriers page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?service for (a |the )?shipping carrier\b'
+      - '(?i)^\s*add (a |the )?carrier service\b'
+    required_fields: []
+    steps:
+      - action: Select the carrier to set up.
+        expected: The selected shipping carrier should be displayed.
+        fixed: true
+      - action: On the Services FastTab, select New.
+        expected: A new service row should be displayed.
+        fixed: true
+      - action: Enter Carrier service, Name, Load template ID, Transportation method, External code, Billing group ID, Volume factor, and Shipping label request type using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The Save command should be available on the Action Pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/set-up-shipping-carriers
+        title: Set up shipping carriers
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Carrier service and Transportation method are required, and Carrier service cannot be changed after save.
+      - Learn says Mode of delivery is filled when the service is saved and cannot be edited.
+      - Learn says Shipping label request type is available only when Enable shipping label request type is Yes on the Shipping carriers FastTab of Transportation management parameters.
+      - Learn says saving a new service creates a mode of delivery whose ID combines the first five characters of the carrier ID and the first four characters of the service ID, separated by a hyphen.
+
+  - id: OOB-SCM-TMS-CARRIER-ADDRESS-001
+    title: Add an address for a shipping carrier
+    entity: shipping carrier
+    app: Supply Chain Management
+    preconditions:
+      - The Shipping carriers page is open.
+    triggers:
+      - '(?i)^\s*add (an |the )?address for (a |the )?shipping carrier\b'
+      - '(?i)^\s*set up (an |the )?address for (a |the )?shipping carrier\b'
+    required_fields: []
+    steps:
+      - action: Select the carrier to set up.
+        expected: The selected shipping carrier should be displayed.
+        fixed: true
+      - action: On the Addresses FastTab, select New.
+        expected: The address dialog should open.
+        fixed: true
+      - action: Enter Name or description, Country/region, ZIP/postal code, and Street using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The address dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/set-up-shipping-carriers
+        title: Set up shipping carriers
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn marks carrier addresses as optional.
+
+  - id: OOB-SCM-TMS-CARRIER-RATING-001
+    title: Add a rating profile on the Shipping carriers page
+    entity: rating profile
+    app: Supply Chain Management
+    preconditions:
+      - The Shipping carriers page is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?rating profile on (the )?shipping carriers page\b'
+      - '(?i)^\s*set up (a |the )?rating profile for (a |the )?shipping carrier\b'
+    required_fields: []
+    steps:
+      - action: Select the carrier to set up.
+        expected: The selected shipping carrier should be displayed.
+        fixed: true
+      - action: On the Rating profiles FastTab, select New.
+        expected: A new rating profile row should be displayed.
+        fixed: true
+      - action: Enter Rating profile, Name, Site, Warehouse, Rate engine, Rate master, and Transit time engine using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The Save command should be available on the Action Pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/set-up-shipping-carriers
+        title: Set up shipping carriers
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Rate master becomes available only after Rate engine is set, and the lookup shows only rate masters that match the rate engine rate base type.
+      - Learn points to Rating profiles for remaining fields such as carrier fuel index and effective dates.
+
+  - id: OOB-SCM-TMS-ACCMASTER-NEW-001
+    title: Create an accessorial master
+    entity: accessorial master
+    app: Supply Chain Management
+    preconditions:
+      - The Accessorial masters page is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?accessorial master\b'
+      - '(?i)^\s*set up (an |the )?accessorial master\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new accessorial master row should be displayed.
+        fixed: true
+      - action: Enter Accessorial master and Name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save command should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/associate-fuel-index-carrier-accessorial-charge
+        title: Associate a fuel index with a carrier as an accessorial charge
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Rating > Accessorial masters, and this recipe starts with that page open.
+
+  - id: OOB-SCM-TMS-CARRIERACC-NEW-001
+    title: Create a carrier accessorial charge
+    entity: carrier accessorial charge
+    app: Supply Chain Management
+    preconditions:
+      - The Carrier accessorial charges page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?carrier accessorial charge\b'
+      - '(?i)^\s*set up (a |the )?carrier accessorial charge\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new carrier accessorial charge row should be displayed.
+        fixed: true
+      - action: Enter Carrier accessorial ID using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Shipping carrier field, find and select the desired record.
+        expected: The selected shipping carrier should be displayed.
+        fixed: true
+      - action: In the Carrier service field, select the link in the selected row.
+        expected: The selected carrier service should be displayed.
+        fixed: true
+      - action: In the Accessorial master field, select the desired record.
+        expected: The selected accessorial master should be displayed.
+        fixed: true
+      - action: Select Save.
+        expected: The Save command should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/associate-fuel-index-carrier-accessorial-charge
+        title: Associate a fuel index with a carrier as an accessorial charge
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Rating > Carrier accessorial charges, and this recipe starts with that page open.
+
+  - id: OOB-SCM-TMS-ACCASSIGN-FUEL-001
+    title: Create a fuel surcharge accessorial assignment
+    entity: accessorial assignment
+    app: Supply Chain Management
+    preconditions:
+      - The Carrier accessorial charges page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?fuel surcharge accessorial assignment\b'
+      - '(?i)^\s*associate (a |the )?fuel index with (a |the )?carrier as (an |the )?accessorial charge\b'
+    required_fields: []
+    steps:
+      - action: Select Accessorial assignments.
+        expected: The Accessorial assignments page should open.
+        fixed: true
+      - action: Select New.
+        expected: A new accessorial assignment should be displayed.
+        fixed: true
+      - action: Enter Name using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Criteria FastTab.
+        expected: The Criteria FastTab should be displayed.
+        fixed: true
+      - action: Enter ZIP/postal code from and ZIP/postal code to using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Calculation FastTab.
+        expected: The Calculation FastTab should be displayed.
+        fixed: true
+      - action: Enter Accessorial fee type and Accessorial unit using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Region field, select the link in the selected row.
+        expected: The selected region should be displayed.
+        fixed: true
+      - action: Select Save.
+        expected: The Save command should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/associate-fuel-index-carrier-accessorial-charge
+        title: Associate a fuel index with a carrier as an accessorial charge
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn starts this procedure with Select Accessorial assignments after the carrier accessorial charge is saved.
+      - Learn says Criteria can always apply the fuel surcharge or apply it only within a certain region.
+      - Learn names Fuel surcharge as an example Accessorial fee type and Mileage as an example Accessorial unit.
+
+  - id: OOB-SCM-TMS-CARRIER-FUELIDX-001
+    title: Associate a carrier fuel index with a rating profile
+    entity: rating profile
+    app: Supply Chain Management
+    preconditions:
+      - The Shipping carriers page is open.
+    triggers:
+      - '(?i)^\s*associate (a |the )?carrier fuel index with (a |the )?rating profile\b'
+      - '(?i)^\s*update (the )?carrier rating profile with (a |the )?fuel index\b'
+    required_fields: []
+    steps:
+      - action: In the list, find and select the desired record.
+        expected: The selected shipping carrier should be displayed.
+        fixed: true
+      - action: Expand the Rating profiles FastTab.
+        expected: The Rating profiles FastTab should be displayed.
+        fixed: true
+      - action: Select Edit.
+        expected: The rating profile should be available to edit.
+        fixed: true
+      - action: In the Carrier fuel index field, select the link in the selected row.
+        expected: The selected carrier fuel index should be displayed.
+        fixed: true
+      - action: Select Save.
+        expected: The Save command should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/associate-fuel-index-carrier-accessorial-charge
+        title: Associate a fuel index with a carrier as an accessorial charge
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Carriers > Shipping carriers, and this recipe starts with that page open.
+      - Learn says a carrier fuel index must already exist.
+
+  - id: OOB-SCM-TMS-CARRIERGRP-NEW-001
+    title: Create a carrier group
+    entity: carrier group
+    app: Supply Chain Management
+    preconditions:
+      - The Carrier group page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?carrier group\b'
+      - '(?i)^\s*set up (a |the )?carrier group\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new carrier group should be displayed.
+        fixed: true
+      - action: Enter Carrier group and Name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Details FastTab, add a row.
+        expected: A new Details row should be displayed.
+        fixed: true
+      - action: Enter Shipping carrier and Carrier service using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Close the page.
+        expected: The Carrier group page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/carrier-groups
+        title: Carrier groups
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Carriers > Carrier group, and this recipe starts with that page open.
+      - Learn says to repeat the Details row until as many carriers as required are added.
+      - Learn does not print the label of the control that adds a Details row.
+      - Learn does not print a Save label on this page.
+
+  - id: OOB-SCM-TMS-NUMSEQ-PRO-001
+    title: Create a number sequence for a pro number
+    entity: number sequence
+    app: Supply Chain Management
+    preconditions:
+      - The Number sequences page in Transportation management is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?number sequence for (a |the )?pro number\b'
+      - '(?i)^\s*set up (a |the )?transportation pro number sequence\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new number sequence should be displayed.
+        fixed: true
+      - action: Enter a unique ID and a descriptive name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Number sequence type field, select Pro number.
+        expected: Pro number should be displayed in the Number sequence type field.
+        fixed: true
+      - action: In the Check digit field, select Check digit.
+        expected: Check digit should be displayed in the Check digit field.
+        fixed: true
+      - action: Enter the Sequence FastTab values using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Close the page.
+        expected: The Number sequences page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/transportation-management-number-sequence
+        title: Transportation management number sequence
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Carriers > Number sequences, and this recipe starts with that page open.
+      - Learn says Check digit is set up as a generic engine, and the printed wording is "which is up as a generic engine".
+      - Learn does not name the Sequence FastTab fields.
+
+  - id: OOB-SCM-TMS-CARRIER-PRONUM-001
+    title: Link a pro number sequence to a shipping carrier
+    entity: shipping carrier
+    app: Supply Chain Management
+    preconditions:
+      - The Shipping carriers page is open.
+    triggers:
+      - '(?i)^\s*link (a |the )?pro number sequence to (a |the )?shipping carrier\b'
+      - '(?i)^\s*link (a |the )?number sequence to (a |the )?shipping carrier\b'
+    required_fields: []
+    steps:
+      - action: Select a shipping carrier.
+        expected: The selected shipping carrier should be displayed.
+        fixed: true
+      - action: Select Edit.
+        expected: The shipping carrier should be available to edit.
+        fixed: true
+      - action: On the Overview FastTab, select an option in the Pro number sequence field.
+        expected: The selected pro number sequence should be displayed.
+        fixed: true
+      - action: Close the page.
+        expected: The Shipping carriers page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/transportation-management-number-sequence
+        title: Transportation management number sequence
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Carriers > Shipping carriers, and this recipe starts with that page open.
+
+  - id: OOB-SCM-TMS-PARAM-PROMODE-001
+    title: Choose the pro number generation mode
+    entity: transportation management parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Transportation management parameters page is open.
+    triggers:
+      - '(?i)^\s*choose (the )?pro number generation mode\b'
+      - '(?i)^\s*set (the )?pro number generation mode\b'
+    required_fields: []
+    steps:
+      - action: Open the General tab.
+        expected: The General tab should be displayed.
+        fixed: true
+      - action: Enter Pro number generation mode using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/transportation-management-number-sequence
+        title: Transportation management number sequence
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Transportation management parameters, and this recipe starts with that page open.
+      - Learn names Default and Performance optimized as Pro number generation mode values on the Performance settings FastTab.
+      - Learn says Supply Chain Management version 10.0.47 or higher is required for this feature.
+      - Learn does not print a Save label on this procedure.
+
+  - id: OOB-SCM-TMS-STATUS-NEW-001
+    title: Create a transportation status
+    entity: transportation status master
+    app: Supply Chain Management
+    preconditions:
+      - The Transportation status masters page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?transportation status\b'
+      - '(?i)^\s*set up (a |the )?transportation status master\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new transportation status master should be displayed.
+        fixed: true
+      - action: Enter Transportation status master using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Transportation type field, select Shipping carrier or Hub.
+        expected: The selected transportation type should be displayed.
+        fixed: true
+      - action: Enter a name and transportation status using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Close the page.
+        expected: The Transportation status masters page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/transportation-management-status
+        title: Transportation management statuses
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Transportation status masters, and this recipe starts with that page open.
+      - Learn says the transportation status of a load, shipment, or container can be updated only through data integration, not manually through the user interface.
+      - Learn does not print the field labels for name and transportation status.
+
+  - id: OOB-SCM-TMS-STATUS-MAP-001
+    title: Map a transportation status to a carrier status
+    entity: carrier transportation status
+    app: Supply Chain Management
+    preconditions:
+      - The Carrier transportation status page is open.
+    triggers:
+      - '(?i)^\s*map (a |the )?transportation status to (a |the )?carrier status\b'
+      - '(?i)^\s*create (a |the )?carrier transportation status mapping\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new carrier transportation status mapping should be displayed.
+        fixed: true
+      - action: Enter Shipping carrier and Carrier service using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the transportation status code to map.
+        expected: The selected transportation status code should be displayed.
+        fixed: true
+      - action: Enter the external code using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Close the page.
+        expected: The Carrier transportation status page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/transportation-management-status
+        title: Transportation management statuses
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Carriers > Carrier transportation status, and this recipe starts with that page open.
+      - Learn does not print the field labels for shipping carrier, carrier service, transportation status code, or external code.
+
+  - id: OOB-SCM-TMS-LOADTMPL-NEW-001
+    title: Set up a load template
+    entity: load template
+    app: Supply Chain Management
+    preconditions:
+      - The Load template page is open.
+    triggers:
+      - '(?i)^\s*set up (a |the )?load template\b'
+      - '(?i)^\s*create (a |the )?load template\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select New.
+        expected: A new load template row should be displayed.
+        fixed: true
+      - action: Enter Load template ID, Equipment, Load height, Load width, Load depth, Max allowed load volume, Max allowed load weight, Maximum allowed gross weight, Maximum number of freight pieces allowed, and Stack load on floor using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The Save command should be available on the Action Pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/load-template
+        title: Load templates
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Load Building > Load template, and this recipe starts with that page open.
+      - Learn prints Max. allowed load volume and Max. allowed load weight.
+      - Learn says Edit is used to edit an existing template.
+
+  - id: OOB-SCM-TMS-LOADTMPL-ASSIGN-001
+    title: Associate a load template with a new load
+    entity: load
+    app: Supply Chain Management
+    preconditions:
+      - The inbound or outbound load planning workbench is open.
+    triggers:
+      - '(?i)^\s*associate (a |the )?load template with (a |the )?new load\b'
+      - '(?i)^\s*apply (a |the )?load template to (a |the )?new load\b'
+    required_fields: []
+    steps:
+      - action: Select the Shipments, Sales lines, Transfer lines, or Purchase order lines tab.
+        expected: The selected source-document tab should be displayed.
+        fixed: true
+      - action: Select the document to plan the load for.
+        expected: The selected document should be displayed.
+        fixed: true
+      - action: On the Action Pane, on the Supply and demand tab, in the Add group, select To new load.
+        expected: The Load template dialog should open.
+        fixed: true
+      - action: Enter Load template ID using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Load template dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/load-template
+        title: Load templates
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open Transportation management > Planning > Inbound load planning workbench or Outbound load planning workbench, and this recipe starts with that workbench open.
+      - Learn says OK applies the template. Creating the load is a business outcome.
+
+  - id: OOB-SCM-TMS-FUELREGION-NEW-001
+    title: Create a fuel index region
+    entity: fuel index region
+    app: Supply Chain Management
+    preconditions:
+      - The Fuel index regions page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?fuel index region\b'
+      - '(?i)^\s*set up (a |the )?fuel index region\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new fuel index region row should be displayed.
+        fixed: true
+      - action: Enter Region and Name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save command should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/set-up-carrier-fuel-index
+        title: Set up a carrier fuel index
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Fuel indexes > Fuel index regions, and this recipe starts with that page open.
+
+  - id: OOB-SCM-TMS-FUELINDEX-NEW-001
+    title: Create a fuel index
+    entity: fuel index
+    app: Supply Chain Management
+    preconditions:
+      - The Fuel indexes page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?fuel index\b'
+      - '(?i)^\s*set up (a |the )?fuel index price\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new fuel index row should be displayed.
+        fixed: true
+      - action: Enter Region, Price per gallon, and Effective start date and time using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save command should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/set-up-carrier-fuel-index
+        title: Set up a carrier fuel index
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Fuel indexes > Fuel indexes, and this recipe starts with that page open.
+
+  - id: OOB-SCM-TMS-CARRIERFUEL-NEW-001
+    title: Create a carrier fuel index
+    entity: carrier fuel index
+    app: Supply Chain Management
+    preconditions:
+      - The Carrier fuel indexes page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?carrier fuel index\b'
+      - '(?i)^\s*set up (a |the )?carrier fuel index\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new carrier fuel index should be displayed.
+        fixed: true
+      - action: Enter Carrier fuel index and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select New.
+        expected: A new carrier fuel index line should be displayed.
+        fixed: true
+      - action: Enter Effective start date and time, PPG from, PPG to, Percentage, and Currency using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save command should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/set-up-carrier-fuel-index
+        title: Set up a carrier fuel index
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Fuel indexes > Carrier fuel indexes, and this recipe starts with that page open.
+      - Learn prints sample PPG and percentage values for demo data, and those values are not copied into this recipe.
+
+  - id: OOB-SCM-TMS-TENDER-NEW-001
+    title: Set up a transportation tender
+    entity: transportation tender
+    app: Supply Chain Management
+    preconditions:
+      - The inbound or outbound load planning workbench is open.
+    triggers:
+      - '(?i)^\s*set up (a |the )?transportation tender\b'
+      - '(?i)^\s*create (a |the )?transportation tender\b'
+    required_fields: []
+    steps:
+      - action: Clear the Hide shipped and received check box.
+        expected: The Hide shipped and received check box should be cleared.
+        fixed: true
+      - action: In the Loads grid, select a load.
+        expected: The selected load should be displayed.
+        fixed: true
+      - action: On the Loads toolbar, select Rating and routing, then Routes.
+        expected: The Routes page should open.
+        fixed: true
+      - action: On the Action Pane, select Transportation tenders.
+        expected: The Transportation tenders page should open.
+        fixed: true
+      - action: On the Action Pane, select New.
+        expected: A new transportation tender should be displayed.
+        fixed: true
+      - action: Expand the General FastTab.
+        expected: The General FastTab should be displayed.
+        fixed: true
+      - action: Enter Requested rates using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The Save command should be available on the Action Pane.
+        fixed: true
+      - action: On the Action Pane, select Update status, then Submit.
+        expected: The Submit command should be available on the Update status menu.
+        fixed: true
+      - action: Select a route.
+        expected: The selected route should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/set-up-transportation-tender
+        title: Set up a transportation tender
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open Transportation management > Planning > Inbound load planning workbench or Outbound load planning workbench, and this recipe starts with that workbench open.
+      - Learn prints Update status > Submit and does not name a dialog after Submit.
+      - Submitting the tender is a navigation step. Any tender status change is a business outcome.
+
+  - id: OOB-SCM-TMS-RATINGPROF-NEW-001
+    title: Create a rating profile on the Rating profiles page
+    entity: rating profile
+    app: Supply Chain Management
+    preconditions:
+      - The Rating profiles page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?rating profile on (the )?rating profiles page\b'
+      - '(?i)^\s*set up (a |the )?rating profile\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select New.
+        expected: A new rating profile row should be displayed.
+        fixed: true
+      - action: Enter Rating profile, Name, Shipping carrier, Site, Warehouse, Rate engine, Rate master, Transit time engine, Carrier fuel index, Effect start date and time, and Effective end date and time using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The Save command should be available on the Action Pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/setup-a-rating-profile
+        title: Rating profiles
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Rating > Rating profile, and this recipe starts with that page open.
+      - Learn prints Effect start date and time and Effective end date and time.
+      - Learn says Edit is used to edit an existing profile.
+
+  - id: OOB-SCM-TMS-RATINGPROF-CARRIER-001
+    title: Create a rating profile directly on the Shipping carriers page
+    entity: rating profile
+    app: Supply Chain Management
+    preconditions:
+      - The Shipping carriers page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?rating profile directly on (the )?shipping carriers page\b'
+    required_fields: []
+    steps:
+      - action: Select a shipping carrier in the list.
+        expected: The selected shipping carrier should be displayed.
+        fixed: true
+      - action: On the Rating profiles FastTab, select New.
+        expected: A new rating profile row should be displayed.
+        fixed: true
+      - action: Enter the rating profile fields using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/setup-a-rating-profile
+        title: Rating profiles
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Carriers > Shipping carriers, and this recipe starts with that page open.
+      - Learn says the fields correspond to the Rating profiles page and does not reprint each field on this procedure.
+      - Learn says profiles created on the Shipping carriers page are also shown on the Rating profiles page.
+      - Learn does not print a Save label on this procedure.

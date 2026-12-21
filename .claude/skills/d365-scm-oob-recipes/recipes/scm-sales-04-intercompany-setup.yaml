@@ -1,0 +1,277 @@
+area: scm-sales-intercompany-setup
+recipes:
+  - id: OOB-SCM-SALES-IC-CUST-001
+    title: Set intercompany parameters on a customer
+    entity: customer
+    app: Supply Chain Management
+    preconditions:
+      - The customer record is open.
+    triggers:
+      - '(?i)^\s*set intercompany parameters on (a |the )?customer\b'
+      - '(?i)^\s*set up (an |the )?intercompany customer\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select the General tab.'
+        expected: The General commands should be displayed.
+        fixed: true
+      - action: Select Intercompany.
+        expected: The Intercompany page should open.
+        fixed: true
+      - action: Enter the intercompany setup parameters using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/intercompany-trade-set-up
+        title: Set up intercompany trade
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Accounts receivable > Customers > All customers, and this recipe starts with the customer record open.'
+      - 'Learn names the legal entity that contains the corresponding vendor, the vendor account, purchase order policies, sales order policies, value mapping, and policies for sales agreements and purchase agreements.'
+      - 'Learn does not print every field label on the Intercompany page.'
+
+  - id: OOB-SCM-SALES-IC-VEND-001
+    title: Set intercompany parameters on a vendor
+    entity: vendor
+    app: Supply Chain Management
+    preconditions:
+      - The vendor record is open.
+    triggers:
+      - '(?i)^\s*set intercompany parameters on (a |the )?vendor\b'
+      - '(?i)^\s*set up (an |the )?intercompany vendor\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select the General tab.'
+        expected: The General commands should be displayed.
+        fixed: true
+      - action: Select Intercompany.
+        expected: The Intercompany page should open.
+        fixed: true
+      - action: Enter the intercompany setup parameters using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/intercompany-trade-set-up
+        title: Set up intercompany trade
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Accounts payable > Vendors > All vendors, and this recipe starts with the vendor record open.'
+      - 'Learn names the legal entity that contains the corresponding customer, the customer account, sales order policies, purchase order policies, value mapping, and policies for purchase agreements and sales agreements.'
+
+  - id: OOB-SCM-SALES-IC-ITEM-001
+    title: Assign an intercompany vendor on a released product
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The Released product details page is open.
+    triggers:
+      - '(?i)^\s*assign (an |the )?intercompany vendor on (a |the )?released product\b'
+      - '(?i)^\s*set (the )?vendor on (a |the )?released product for intercompany trade\b'
+    required_fields: []
+    steps:
+      - action: Select the Purchase tab.
+        expected: The Purchase tab should be displayed.
+        fixed: true
+      - action: Enter Vendor using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/intercompany-set-up-vendors-customers-items
+        title: Set up vendors, customers, and items for intercompany trade
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Products > Released products, and this recipe starts with the released product open.'
+      - 'Learn prints On the Purchase tab, in the Vendor field, type the vendor number.'
+
+  - id: OOB-SCM-SALES-IC-AUTO-001
+    title: Set create intercompany orders on a customer
+    entity: customer
+    app: Supply Chain Management
+    preconditions:
+      - The customer record is open.
+    triggers:
+      - '(?i)^\s*set create intercompany orders on (a |the )?customer\b'
+      - '(?i)^\s*enable automatic intercompany orders for (a |the )?customer\b'
+    required_fields: []
+    steps:
+      - action: Expand the Miscellaneous details FastTab.
+        expected: The Miscellaneous details FastTab should be displayed.
+        fixed: true
+      - action: Enter Create intercompany orders, Direct delivery, and Create indirect order lines using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/intercompany-set-up-vendors-customers-items
+        title: Set up vendors, customers, and items for intercompany trade
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn names Create intercompany orders, Direct delivery, and Create indirect order lines on the Miscellaneous details FastTab.'
+      - 'Learn says this FastTab is set after closing the Intercompany page to return to the customer details.'
+
+  - id: OOB-SCM-SALES-IC-CHG-GRP-001
+    title: Assign an intercompany charges group to a customer
+    entity: customer
+    app: Supply Chain Management
+    preconditions:
+      - The customer record is open.
+    triggers:
+      - '(?i)^\s*assign (an |the )?intercompany charges group to (a |the )?customer\b'
+      - '(?i)^\s*set up charges on intercompany orders for (a |the )?customer\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Edit.'
+        expected: The customer record should be ready for edit.
+        fixed: true
+      - action: Enter Charges group using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/intercompany-set-up-charges
+        title: Set up charges on intercompany orders
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to create a charges group at Accounts receivable > Setup > Charges > Customer charge groups first.'
+      - 'Learn prints On the Action Pane, select the Customer tab, and then select the Sales order FastTab, then Select Edit and in the Charges group field, select the intercompany charges group.'
+      - 'Learn does not print a unique control label for opening the Sales order FastTab beyond that path.'
+
+  - id: OOB-SCM-SALES-IC-CHG-AUTO-001
+    title: Set auto charges to intercompany percent
+    entity: auto charges
+    app: Supply Chain Management
+    preconditions:
+      - The Auto charges page is open.
+    triggers:
+      - '(?i)^\s*set auto charges to intercompany percent\b'
+      - '(?i)^\s*define intercompany percent charges\b'
+    required_fields: []
+    steps:
+      - action: Enter Customer relation using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'On the Lines FastTab, enter Category using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/intercompany-set-up-charges
+        title: Set up charges on intercompany orders
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Accounts receivable > Setup > Charges > Auto charges, and this recipe starts with that page open.'
+      - 'Learn names Customer relation and Category value Intercompany percent.'
+      - 'Learn says to fill in the relevant fields and does not list every Auto charges header field on this page.'
+
+  - id: OOB-SCM-SALES-IC-POST-SO-001
+    title: Set direct delivery on an intercompany sales order header
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^\s*set direct delivery on (an |the )?intercompany sales order header\b'
+      - '(?i)^\s*enable direct delivery throughout (the )?intercompany chain\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Edit.'
+        expected: The sales order should be ready for edit.
+        fixed: true
+      - action: Open the Header view.
+        expected: The header view should be displayed.
+        fixed: true
+      - action: Expand the Intercompany settings FastTab.
+        expected: The Intercompany settings FastTab should be displayed.
+        fixed: true
+      - action: Enter Direct delivery using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'On the Action Pane, select Save.'
+        expected: The sales order should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/intercompany-set-up-parameters-to-post-order
+        title: Post intercompany orders
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn prints On the Intercompany settings FastTab, set Direct delivery to Yes to enable direct delivery throughout the intercompany chain.'
+
+  - id: OOB-SCM-SALES-IC-POST-POL-001
+    title: Set intercompany purchase order posting policies
+    entity: vendor
+    app: Supply Chain Management
+    preconditions:
+      - The Intercompany page for the vendor is open.
+    triggers:
+      - '(?i)^\s*set intercompany purchase order posting policies\b'
+      - '(?i)^\s*set post invoice automatically (on|for) (an |the )?intercompany purchase order\b'
+    required_fields: []
+    steps:
+      - action: Open the Purchase order policies tab.
+        expected: The Purchase order policies tab should be displayed.
+        fixed: true
+      - action: Enter Post invoice automatically using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/intercompany-set-up-parameters-to-post-order
+        title: Post intercompany orders
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn names the Intercompany purchase order (direct delivery) field group and the Original sales order (direct delivery) field group, and Post invoice automatically and Print invoice automatically.'
+      - 'Learn does not print a unique control label for each checkbox beyond those field group names.'
+
+  - id: OOB-SCM-SALES-IC-SO-INT-001
+    title: Create an intercompany sales order for internal use
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The Create sales order page is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?intercompany sales order for internal use\b'
+      - '(?i)^\s*create (an |the )?intercompany sales order manually\b'
+    required_fields: []
+    steps:
+      - action: Enter Customer account using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The sales order should be displayed.
+        fixed: true
+      - action: Enter the order line fields using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/intercompany-sales-order-for-internal-use
+        title: Create an intercompany sales order for internal use
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Accounts receivable > Sales orders > All sales orders, and this recipe starts with the Create sales order page open.'
+      - 'Learn says to make sure that the Intercompany check box is selected on the General FastTab.'
+      - 'Learn names Intercompany on the order header and on the order lines for viewing the related purchase order and on-hand inventory.'
+      - 'Learn does not print a New label on the All sales orders list beyond Select Sales order to create a sales order.'

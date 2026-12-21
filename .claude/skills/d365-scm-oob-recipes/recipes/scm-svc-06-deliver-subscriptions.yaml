@@ -1,0 +1,711 @@
+area: scm-service-management-deliver-subscriptions
+recipes:
+  - id: OOB-SCM-SVC-ACT-REASSIGN-DRAG-001
+    title: Reassign a service activity on the dispatch board
+    entity: service activity
+    app: Supply Chain Management
+    preconditions:
+      - The Dispatch board page is open.
+    triggers:
+      - '(?i)^\s*reassign (a |the )?service activity on (the )?dispatch board\b'
+      - '(?i)^\s*reassign (a |the )?service activity by dragging\b'
+    required_fields: []
+    steps:
+      - action: Enter From date and To date using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select whether to view closed activities and dispatch information for related teams.
+        expected: The selected options should be shown.
+        fixed: true
+      - action: Select OK.
+        expected: The dispatch board results should be displayed.
+        fixed: true
+      - action: Select Advanced.
+        expected: Only the Gantt chart at the top of the page should be displayed.
+        fixed: true
+      - action: Expand each dispatch team list.
+        expected: The dispatch team lists should be expanded.
+        fixed: true
+      - action: 'Select the color-coded graphic that represents the service activity named in Test Data.'
+        expected: The service activity should be selected.
+        fixed: true
+      - action: 'Press SHIFT and move the color-coded graphic to the row for the employee named in Test Data.'
+        expected: The graphic should follow the pointer to the employee row.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/reassign-activities
+        title: Reassign activities
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Service management > Periodic > Dispatch board, and this recipe starts with that page open.'
+      - Learn prints Select Advanced to display only the Gantt chart, and Select Simple to display the Gantt chart and the tabs.
+      - 'Learn prints Press the SHIFT key, and then move the color-coded graphic to the row for another employee.'
+
+  - id: OOB-SCM-SVC-ACT-REASSIGN-WORKER-001
+    title: Reassign a service activity by worker
+    entity: service activity
+    app: Supply Chain Management
+    preconditions:
+      - The Dispatch board page is open and a service activity is selected.
+    triggers:
+      - '(?i)^\s*reassign (a |the )?service activity by worker\b'
+    required_fields: []
+    steps:
+      - action: Select the All, Team, Undispatched, or Related tab.
+        expected: The selected tab should be displayed.
+        fixed: true
+      - action: Enter Worker using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/reassign-activities
+        title: Reassign activities
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints On the All tab, Team tab, Undispatched tab, or Related tab, in the Worker field, enter the name of the worker who is replacing the current worker for the activity.
+
+  - id: OOB-SCM-SVC-DISPATCH-UNDO-001
+    title: Reverse unsaved changes on the dispatch board
+    entity: dispatch board
+    app: Supply Chain Management
+    preconditions:
+      - The Dispatch board page is open.
+      - Unsaved changes are present on the dispatch board.
+    triggers:
+      - '(?i)^\s*reverse unsaved changes on (the )?dispatch board\b'
+      - '(?i)^\s*undo (a |the )?dispatch board change\b'
+    required_fields: []
+    steps:
+      - action: Select Undo.
+        expected: The Undo action should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/reverse-changes-in-a-dispatch-board
+        title: Reverse changes in a dispatch board
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Service management > Periodic > Dispatch board, enter relevant information in the fields, and select OK, and this recipe starts with the Dispatch board already open.'
+      - Learn says to reverse a series of unsaved changes, continue selecting Undo until each change that you want to discard is reversed.
+
+  - id: OOB-SCM-SVC-SO-UNDISPATCHED-001
+    title: View undispatched service orders
+    entity: dispatch board
+    app: Supply Chain Management
+    preconditions:
+      - The Dispatch board page is open.
+    triggers:
+      - '(?i)^\s*view undispatched service orders\b'
+    required_fields: []
+    steps:
+      - action: Enter the start date and end date using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The dispatch board results should be displayed.
+        fixed: true
+      - action: Select the Undispatched tab.
+        expected: The Undispatched tab should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/view-undispatched-service-orders
+        title: View undispatched service orders
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Service management > Periodic > Dispatch board, and this recipe starts with that page open.'
+      - Learn says selecting whether to include closed activities and related teams is optional.
+      - Learn says the Advanced view is displayed automatically, and Select Simple displays only the Gantt chart.
+      - Learn says the Undispatched tab lists service orders that do not have a dispatch team assigned.
+
+  - id: OOB-SCM-SVC-BOM-LINE-EDIT-001
+    title: Modify a service BOM line
+    entity: service BOM
+    app: Supply Chain Management
+    preconditions:
+      - The Service agreements list page is open.
+    triggers:
+      - '(?i)^\s*modify (a |the )?service bom line\b'
+      - '(?i)^\s*edit (a |the )?service bom line\b'
+    required_fields: []
+    steps:
+      - action: Select Edit.
+        expected: The Service agreements details page should open.
+        fixed: true
+      - action: On the Action Pane, select Service objects.
+        expected: The Service objects page should open.
+        fixed: true
+      - action: Select the object named in Test Data.
+        expected: The service object should be selected.
+        fixed: true
+      - action: Select Designer.
+        expected: The Designer page should open.
+        fixed: true
+      - action: Select the BOM line named in Test Data.
+        expected: The BOM line should be selected.
+        fixed: true
+      - action: Select Edit BOM line.
+        expected: The BOM line should be ready to edit.
+        fixed: true
+      - action: Enter Quantity using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The BOM line page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/modify-service-bom
+        title: Modify a Service BOM
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Service management > Service agreements > Service agreements, and this recipe starts with that list page open.'
+      - Learn says Select Edit to open the Service agreements details page.
+
+  - id: OOB-SCM-SVC-BOM-LINE-DEL-001
+    title: Delete a service BOM line
+    entity: service BOM
+    app: Supply Chain Management
+    preconditions:
+      - The Service agreements list page is open.
+    triggers:
+      - '(?i)^\s*delete (a |the )?service bom line\b'
+    required_fields: []
+    steps:
+      - action: Select Edit.
+        expected: The Service agreements details page should open.
+        fixed: true
+      - action: On the Action Pane, select Service objects.
+        expected: The Service objects page should open.
+        fixed: true
+      - action: Select the object named in Test Data.
+        expected: The service object should be selected.
+        fixed: true
+      - action: Select Designer.
+        expected: The Designer page should open.
+        fixed: true
+      - action: Select the BOM line named in Test Data.
+        expected: The BOM line should be selected.
+        fixed: true
+      - action: Select Delete BOM line.
+        expected: The Delete BOM line action should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/modify-service-bom
+        title: Modify a Service BOM
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Service management > Service agreements > Service agreements, and this recipe starts with that list page open.'
+      - Learn does not print a confirmation after Delete BOM line.
+
+  - id: OOB-SCM-SVC-SUB-CREDIT-001
+    title: Credit a subscription transaction
+    entity: subscription fee transaction
+    app: Supply Chain Management
+    preconditions:
+      - The All service subscriptions list page is open.
+    triggers:
+      - '(?i)^\s*credit (a |the )?subscription transaction\b'
+      - '(?i)^\s*create (a |the )?credit note for (a |the )?subscription (fee )?transaction\b'
+    required_fields: []
+    steps:
+      - action: Select the subscription named in Test Data.
+        expected: The subscription should be selected.
+        fixed: true
+      - action: Select the Analyze tab.
+        expected: The Analyze commands should be displayed.
+        fixed: true
+      - action: On the Action Pane, select Fee transactions.
+        expected: The Fee transactions page should open.
+        fixed: true
+      - action: Select the transaction named in Test Data.
+        expected: The transaction should be selected.
+        fixed: true
+      - action: Select Functions.
+        expected: The Functions menu should be displayed.
+        fixed: true
+      - action: Select Select for credit note.
+        expected: The Select for credit note page should open.
+        fixed: true
+      - action: Select the transaction named in Test Data.
+        expected: The transaction should be selected.
+        fixed: true
+      - action: Select OK.
+        expected: The Select for credit note page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/credit-subscription-transactions
+        title: Credit subscription transactions
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Service management > Service subscriptions > All service subscriptions, and this recipe starts with that list page open.'
+      - 'Learn prints Select Functions > Select for credit note.'
+
+  - id: OOB-SCM-SVC-SUBFEE-NEW-001
+    title: Create subscription fee transactions
+    entity: subscription fee
+    app: Supply Chain Management
+    preconditions:
+      - The All service subscriptions list page is open.
+    triggers:
+      - '(?i)^\s*create subscription fee transactions\b'
+      - '(?i)^\s*create (a |the )?subscription fee transaction\b'
+    required_fields: []
+    steps:
+      - action: Select the subscription named in Test Data.
+        expected: The subscription should be selected.
+        fixed: true
+      - action: On the Action Pane, select the Subscription tab.
+        expected: The Subscription commands should be displayed.
+        fixed: true
+      - action: Select Subscription fees.
+        expected: The Create subscription fee page should open.
+        fixed: true
+      - action: Enter the Create subscription fee fields using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Create subscription fee page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/create-subscription-fee-transactions
+        title: Create subscription fee transactions
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Service management > Service subscriptions > All service subscriptions, and this recipe starts with that list page open.'
+      - Learn says to enter the appropriate information in the fields, and does not list every field.
+      - Creating subscription fees from a subscription group is a different action.
+
+  - id: OOB-SCM-SVC-LEDGER-SUB-ACCT-001
+    title: Set up ledger accounts for subscription accrual
+    entity: ledger posting setup
+    app: Supply Chain Management
+    preconditions:
+      - The Ledger posting setup page is open.
+    triggers:
+      - '(?i)^\s*set up ledger accounts for subscription accrual\b'
+      - '(?i)^\s*set up (the )?(wip - subscription|accrued revenue - subscription) account\b'
+    required_fields: []
+    steps:
+      - action: Select the Revenue accounts tab.
+        expected: The Revenue accounts tab should be displayed.
+        fixed: true
+      - action: 'Select WIP - subscription or Accrued revenue - subscription.'
+        expected: The selected account row should be shown.
+        fixed: true
+      - action: Enter the account using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/accruing-subscriptions
+        title: Accruing subscriptions
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Project management and accounting > Setup > Posting > Ledger posting setup, and this recipe starts with that page open.'
+      - 'Learn names the WIP - subscription and Accrued revenue - subscription accounts.'
+      - 'Learn says that when accrued revenue is posted, the WIP - subscription account is debited and the Accrued revenue - subscription account is credited, and those postings are a business outcome.'
+
+  - id: OOB-SCM-SVC-PARAM-INV-DETAIL-001
+    title: Set invoice posting detail for accrued transactions
+    entity: project management and accounting parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Project management and accounting parameters page is open.
+    triggers:
+      - '(?i)^\s*set invoice posting detail for accrued transactions\b'
+      - '(?i)^\s*specify (the )?level of posting details for accrued transactions\b'
+    required_fields: []
+    steps:
+      - action: Select the Financial tab.
+        expected: The Financial tab should be displayed.
+        fixed: true
+      - action: Select Total or Line in the Invoice field.
+        expected: The selected Invoice value should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/accruing-subscriptions
+        title: Accruing subscriptions
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Project management and accounting > Setup > Project management and accounting parameters, and this recipe starts with that page open.'
+      - Learn prints On the Financial tab, in the Invoice field, select Total or Line.
+
+  - id: OOB-SCM-SVC-SOLINE-MOVE-001
+    title: Move service order lines
+    entity: service order line
+    app: Supply Chain Management
+    preconditions:
+      - The Service orders list page is open.
+    triggers:
+      - '(?i)^\s*move service order lines\b'
+      - '(?i)^\s*move (a |the )?service order line\b'
+    required_fields: []
+    steps:
+      - action: Select the service order named in Test Data.
+        expected: The service order should be selected.
+        fixed: true
+      - action: On the Action Pane, select Move lines.
+        expected: The Move service order lines page should open.
+        fixed: true
+      - action: Select the service order named in Test Data in the Service order field.
+        expected: The selected service order should be shown.
+        fixed: true
+      - action: Select or clear the Delete empty service order check box.
+        expected: The Delete empty service order check box should show the selected state.
+        fixed: true
+      - action: Select OK.
+        expected: The Move service order lines page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/move-service-order-lines
+        title: Move service order lines
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Service management > Service orders > Service orders, and this recipe starts with that list page open.'
+      - Learn prints click the Move lines button.
+      - Learn says the Delete empty service order check box deletes the service order that you moved the lines from, and that delete is a business outcome.
+
+  - id: OOB-SCM-SVC-SO-CANCEL-001
+    title: Cancel a service order
+    entity: service order
+    app: Supply Chain Management
+    preconditions:
+      - The Service orders list page is open.
+    triggers:
+      - '(?i)^\s*cancel (a |the )?service order\b'
+    required_fields: []
+    steps:
+      - action: Select the service order named in Test Data.
+        expected: The service order should be selected.
+        fixed: true
+      - action: On the Action Pane, select the Service order tab.
+        expected: The Service order commands should be displayed.
+        fixed: true
+      - action: Select Cancel order.
+        expected: The Cancel order action should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/cancel-service-orders
+        title: Cancel service orders
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Service management > Service orders > Service orders, and this recipe starts with that list page open.'
+      - Learn does not print a dialog after Cancel order.
+      - The expected text does not state that the service order was canceled, because that result is a business outcome.
+
+  - id: OOB-SCM-SVC-SOLINE-CANCEL-001
+    title: Cancel a service order line
+    entity: service order line
+    app: Supply Chain Management
+    preconditions:
+      - The service order is open.
+    triggers:
+      - '(?i)^\s*cancel (a |the )?service order line\b'
+    required_fields: []
+    steps:
+      - action: On the Lines FastTab, select the service order line named in Test Data.
+        expected: The service order line should be selected.
+        fixed: true
+      - action: On the Lines FastTab toolbar, select Cancel order line.
+        expected: The Cancel order line action should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/cancel-service-orders
+        title: Cancel service orders
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open the service order that contains the line, and this recipe starts with the service order open.
+      - Learn says Cancel order line changes the status of the line to Canceled, and that status change is a business outcome.
+
+  - id: OOB-SCM-SVC-SO-CANCEL-PERIODIC-001
+    title: Cancel service orders from the periodic task
+    entity: service order
+    app: Supply Chain Management
+    preconditions:
+      - The Cancel service orders periodic page is open.
+    triggers:
+      - '(?i)^\s*cancel service orders from (the )?periodic task\b'
+      - '(?i)^\s*uncancel service orders from (the )?periodic task\b'
+    required_fields: []
+    steps:
+      - action: Select Filter.
+        expected: The Inquiry dialog should open.
+        fixed: true
+      - action: Select the Range tab.
+        expected: The Range tab should be displayed.
+        fixed: true
+      - action: Enter the criteria using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Inquiry dialog should close.
+        fixed: true
+      - action: Select OK.
+        expected: The Cancel service orders page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/cancel-service-orders
+        title: Cancel service orders
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Service management > Perform periodic tasks > Service orders > Cancel service orders, and this recipe starts with that page open.'
+      - Learn says the Inquiry dialog Range tab sets the criteria to select the service orders to cancel or uncancel.
+
+  - id: OOB-SCM-SVC-SO-NEW-001
+    title: Create a service order manually
+    entity: service order
+    app: Supply Chain Management
+    preconditions:
+      - The Service orders list page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?service order manually\b'
+      - '(?i)^\s*create (a |the )?service order\s*$'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new service order should be ready for entry.
+        fixed: true
+      - action: Enter the service order fields using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/create-service-orders-manually
+        title: Create service orders manually
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Service management > Service orders > Service orders, and this recipe starts with that list page open.'
+      - Learn says Create service order lines for the service order, and does not list every line field.
+      - Creating planned service orders from a service agreement is a different action.
+
+  - id: OOB-SCM-SVC-SO-NEW-PROJ-001
+    title: Create a service order from a project
+    entity: service order
+    app: Supply Chain Management
+    preconditions:
+      - The All projects list page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?service order from (a |the )?project\b'
+    required_fields: []
+    steps:
+      - action: Select the project named in Test Data.
+        expected: The project should be selected.
+        fixed: true
+      - action: On the Action Pane, select the Manage tab.
+        expected: The Manage commands should be displayed.
+        fixed: true
+      - action: Select Service.
+        expected: The Service commands should be displayed.
+        fixed: true
+      - action: Select Service orders.
+        expected: The Service orders page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/create-service-orders-manually
+        title: Create service orders manually
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Project management and accounting > Projects > All projects, and this recipe starts with that list page open.'
+      - Learn says to follow the procedure to create a service order manually on the Service orders page, and that the Project ID field displays the project reference.
+
+  - id: OOB-SCM-SVC-SO-NEW-SALES-001
+    title: Create a service order from a sales order
+    entity: service order
+    app: Supply Chain Management
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?service order from (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: On the Sales order tab, select Service order.
+        expected: The Create a new service order based on the sales order wizard should open.
+        fixed: true
+      - action: Select Next.
+        expected: The Select agreement for service order page should be displayed.
+        fixed: true
+      - action: Select the service agreement named in Test Data in the Service agreement field.
+        expected: The selected service agreement should be shown.
+        fixed: true
+      - action: Select Next.
+        expected: The Create service order page should be displayed.
+        fixed: true
+      - action: Enter Preferred service time, Responsible, and Contact ID using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Next.
+        expected: The next wizard page should be displayed.
+        fixed: true
+      - action: Select Finish.
+        expected: The wizard should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/create-service-orders-manually
+        title: Create service orders manually
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Sales and marketing > Sales orders > All sales orders and open the sales order, and this recipe starts with the sales order open.'
+      - 'Learn prints Select Next >, and that greater-than character is omitted here because it is not a control label.'
+      - Learn says Preferred service time is the date and time for the service call to begin.
+      - 'Learn says Responsible is the employee who is responsible for the agreement, and that the customer''s preferred technician can be entered if it is known.'
+      - 'Learn says Contact ID is the person in the customer''s company who should be contacted regarding this service order.'
+
+  - id: OOB-SCM-SVC-SUB-ACCRUE-001
+    title: Accrue subscription revenue
+    entity: subscription fee transaction
+    app: Supply Chain Management
+    preconditions:
+      - The Accrue subscription revenue page is open.
+    triggers:
+      - '(?i)^\s*accrue subscription revenue\b'
+    required_fields: []
+    steps:
+      - action: Select the period code named in Test Data in the Period code field.
+        expected: The selected period code should be shown.
+        fixed: true
+      - action: Enter Posting date using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Accrue subscription revenue page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/accrue-subscription-revenue
+        title: Accrue subscription revenue
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Service management > Periodic > Service subscriptions > Accrue subscription revenue, and this recipe starts with that page open.'
+      - Learn says revenue is posted for all subscription fee transactions that have the selected period code, and that posting is a business outcome.
+      - Learn says you cannot post accrued revenue until the fee transactions are invoiced.
+
+  - id: OOB-SCM-SVC-SO-DELETE-001
+    title: Delete service orders
+    entity: service order
+    app: Supply Chain Management
+    preconditions:
+      - The Delete service orders page is open.
+    triggers:
+      - '(?i)^\s*delete service orders\b'
+      - '(?i)^\s*delete (a |the )?service order\b'
+    required_fields: []
+    steps:
+      - action: Select Select.
+        expected: The criteria selection should be displayed.
+        fixed: true
+      - action: Enter the criteria using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The criteria selection should close.
+        fixed: true
+      - action: Set Show Infolog to Yes.
+        expected: Show Infolog should be set to Yes.
+        fixed: true
+      - action: Select OK.
+        expected: The Delete service orders page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/delete-service-orders
+        title: Delete service orders
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Service management > Periodic > Service orders > Delete service orders, and this recipe starts with that page open.'
+      - Learn says that if no criteria are specified, all service orders are deleted, and that when you exit the page you have the option to delete all service orders.
+      - Learn says you can only delete service orders with a stage that lets you delete them.
+      - The expected text does not state that the service orders were deleted, because that result is a business outcome.
+
+  - id: OOB-SCM-SVC-SUB-INVOICE-001
+    title: Invoice subscription transactions
+    entity: subscription fee transaction
+    app: Supply Chain Management
+    preconditions:
+      - The All service subscriptions list page is open.
+    triggers:
+      - '(?i)^\s*invoice subscription transactions\b'
+      - '(?i)^\s*create (an |the |a )?invoice proposal for (a |the )?subscription (fee )?transaction\b'
+    required_fields: []
+    steps:
+      - action: Select the service subscription named in Test Data.
+        expected: The service subscription should be selected.
+        fixed: true
+      - action: Select Analyze.
+        expected: The Analyze commands should be displayed.
+        fixed: true
+      - action: Select Fee transactions.
+        expected: The Fee transactions page should open.
+        fixed: true
+      - action: Select the fee transactions named in Test Data.
+        expected: The fee transactions should be selected.
+        fixed: true
+      - action: Select Functions.
+        expected: The Functions menu should be displayed.
+        fixed: true
+      - action: Select Invoice proposal.
+        expected: The Invoice proposals page should open.
+        fixed: true
+      - action: Select Create invoice.
+        expected: The Create invoice page should open.
+        fixed: true
+      - action: Enter the Create invoice parameters using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Create invoice page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/invoice-subscription-transactions
+        title: Invoice subscription transactions
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Service management > Service subscriptions > All service subscriptions, and this recipe starts with that list page open.'
+      - Learn says Select Edit or select Subscription to create a service subscription if needed.
+      - 'Learn prints Select Functions > Invoice proposal.'
+      - Learn says Select OK to create the invoice proposal on the Invoice proposals page, and the invoice itself is a business outcome.

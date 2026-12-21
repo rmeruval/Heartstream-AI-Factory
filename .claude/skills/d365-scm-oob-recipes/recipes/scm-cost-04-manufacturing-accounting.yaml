@@ -1,0 +1,325 @@
+area: scm-cost-management-manufacturing-accounting
+recipes:
+  - id: OOB-SCM-COST-CAT-PRICE-001
+    title: Enter a cost record for a cost category
+    entity: cost category price
+    app: Supply Chain Management
+    preconditions:
+      - The Cost category price page is open.
+    triggers:
+      - '(?i)^\s*enter (a |the )?cost record for (a |the )?cost category\b'
+      - '(?i)^\s*define cost records on (the )?cost category price page\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new cost category cost record should be available.
+        fixed: true
+      - action: Enter costing version, site, cost category, and cost using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/cost-categories-used-production-routings
+        title: Cost categories used in production routing
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to use the Cost category price page to define cost records for a specified costing version and site.
+      - Learn says a blank site means the cost record applies to all sites.
+      - Learn does not print a Save label on this page.
+
+  - id: OOB-SCM-COST-CAT-PROJECT-001
+    title: Define a cost category used in production and projects
+    entity: cost category
+    app: Supply Chain Management
+    preconditions:
+      - The Cost categories page is open.
+    triggers:
+      - '(?i)^\s*define (a |the )?cost category used in production and projects\b'
+      - '(?i)^\s*create (a |the )?production and project cost category\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new cost category should be available.
+        fixed: true
+      - action: Enter the cost category, category group, line property, and ledger accounts using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/cost-categories-used-production-control-project-management-accounting
+        title: Cost categories used in Production control and Project management accounting
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to use the Cost categories page to define a cost category used in Production control and Project management accounting.
+      - Learn says additional tabs show category group, line property, and ledger accounts.
+      - Learn says Cost accounting has a Project categories page that has no relationship to this functionality.
+      - Learn does not print a Save label on this page.
+
+  - id: OOB-SCM-COST-WIP-STATUS-001
+    title: View current WIP status on a production order
+    entity: production order
+    app: Supply Chain Management
+    preconditions:
+      - The Cost administration workspace is open.
+    triggers:
+      - '(?i)^\s*view current wip status on (a |the )?production order\b'
+      - '(?i)^\s*open (the )?production wip statement\b'
+    required_fields: []
+    steps:
+      - action: Select Production orders on the Action Pane.
+        expected: The Production orders page should open.
+        fixed: true
+      - action: Find and select the production order.
+        expected: The selected production order should be highlighted.
+        fixed: true
+      - action: Open the Manage costs tab on the Action Pane.
+        expected: The Manage costs tab should be displayed.
+        fixed: true
+      - action: Select Production WIP statement.
+        expected: The Production WIP statement should open.
+        fixed: true
+      - action: Enter From date and To date using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/tasks/view-current-wip-status-production-order
+        title: View current WIP status on a production order
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Cost management > Workspaces > Cost administration, and this recipe starts with that workspace open.
+      - Learn says the Filter field can be used to find the production order.
+
+  - id: OOB-SCM-COST-PROD-COMPARE-001
+    title: Compare active, estimated, and realized costs on a production order
+    entity: production order
+    app: Supply Chain Management
+    preconditions:
+      - The Cost administration workspace is open.
+    triggers:
+      - '(?i)^\s*compare active estimated and realized costs on (a |the )?production order\b'
+      - '(?i)^\s*view cost comparison for (a |the )?production order\b'
+    required_fields: []
+    steps:
+      - action: Enter Date using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Open the High production variances tab.
+        expected: The High production variances tab should be displayed.
+        fixed: true
+      - action: Select the link in the Production field.
+        expected: The production order should open.
+        fixed: true
+      - action: Select Manage costs on the Action Pane.
+        expected: The Manage costs menu should be displayed.
+        fixed: true
+      - action: Select View cost comparison.
+        expected: The cost comparison should open.
+        fixed: true
+      - action: Select Close.
+        expected: The cost comparison should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/tasks/compare-active-estimated-realized-costs
+        title: Compare active, estimated, and realized costs on a production order
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the first step is Select Cost administration, and this recipe starts with the Cost administration workspace open.
+      - Learn names Date, High production variances, Production, Manage costs, View cost comparison, and Close.
+      - Learn demo company, production order, and fiscal year values are examples and are not copied into the steps.
+
+  - id: OOB-SCM-COST-STOPEXP-001
+    title: Treat a manufactured item as purchased in BOM calculation
+    entity: BOM calculation group
+    app: Supply Chain Management
+    preconditions:
+      - The Calculation groups page is open on the calculation group assigned to the item.
+    triggers:
+      - '(?i)^\s*treat (a |the )?manufactured item as purchased in bom calculation\b'
+      - '(?i)^\s*select (the )?stop explosion flag\b'
+    required_fields: []
+    steps:
+      - action: Select the Stop explosion check box.
+        expected: The Stop explosion check box should show the selected state.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/manufactured-items-treated-as-purchased-items
+        title: Set up products that can be produced or procured
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select the Stop explosion flag embedded in the BOM calculation group assigned to the item.
+      - Learn says to set the explosion fence to 0 days in item coverage or the coverage group to prevent master scheduling from exploding requirements. That coverage path is a separate recipe.
+      - Learn says the production type should be BOM, or Formula or Co-Product for process manufacturing.
+
+  - id: OOB-SCM-COST-EXPLFENCE-001
+    title: Set the explosion fence so an item is treated as purchased
+    entity: item coverage
+    app: Supply Chain Management
+    preconditions:
+      - The item coverage or coverage group page is open.
+    triggers:
+      - '(?i)^\s*set (the )?explosion fence so (an |the )?item is treated as purchased\b'
+      - '(?i)^\s*set explosion fence to treat (an |the )?item as purchased\b'
+    required_fields: []
+    steps:
+      - action: Enter Explosion fence using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/manufactured-items-treated-as-purchased-items
+        title: Set up products that can be produced or procured
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to set the explosion fence to 0 days in item coverage or in the coverage group.
+      - Learn does not print the page path beyond item coverage or the coverage group.
+
+  - id: OOB-SCM-COST-PBI-INVSTATUS-001
+    title: Open Inventory accounting status in Cost administration
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The Cost administration workspace is open.
+    triggers:
+      - '(?i)^\s*open inventory accounting status in cost administration\b'
+      - '(?i)^\s*view (the )?inventory accounting status tab\b'
+    required_fields: []
+    steps:
+      - action: Select the Inventory accounting status tab.
+        expected: The Inventory accounting status tab should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/analytics/cost-management-content-pack
+        title: Cost management Power BI content
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Cost administration workspace contains Overview, Inventory accounting status, and Manufacturing accounting status.
+      - Learn says Inventory accounting status shows Power BI content.
+
+  - id: OOB-SCM-COST-PBI-MFGSTATUS-001
+    title: Open Manufacturing accounting status in Cost administration
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The Cost administration workspace is open.
+    triggers:
+      - '(?i)^\s*open manufacturing accounting status in cost administration\b'
+      - '(?i)^\s*view (the )?manufacturing accounting status tab\b'
+    required_fields: []
+    steps:
+      - action: Select the Manufacturing accounting status tab.
+        expected: The Manufacturing accounting status tab should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/analytics/cost-management-content-pack
+        title: Cost management Power BI content
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Manufacturing accounting status shows Power BI content.
+
+  - id: OOB-SCM-COST-PBI-INVANALYSIS-001
+    title: Open Inventory accounting analysis in Cost analysis
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The Cost analysis workspace is open.
+    triggers:
+      - '(?i)^\s*open inventory accounting analysis in cost analysis\b'
+      - '(?i)^\s*view (the )?inventory accounting analysis tab\b'
+    required_fields: []
+    steps:
+      - action: Select the Inventory accounting analysis tab.
+        expected: The Inventory accounting analysis tab should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/analytics/cost-management-content-pack
+        title: Cost management Power BI content
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Cost analysis workspace contains Overview, Inventory accounting analysis, Manufacturing accounting analysis, and Std. cost variance analysis.
+      - Learn prints Std. cost variance analysis with a period. That label is recorded here and is not used in a step action.
+
+  - id: OOB-SCM-COST-PBI-MFGANALYSIS-001
+    title: Open Manufacturing accounting analysis in Cost analysis
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The Cost analysis workspace is open.
+    triggers:
+      - '(?i)^\s*open manufacturing accounting analysis in cost analysis\b'
+      - '(?i)^\s*view (the )?manufacturing accounting analysis tab\b'
+    required_fields: []
+    steps:
+      - action: Select the Manufacturing accounting analysis tab.
+        expected: The Manufacturing accounting analysis tab should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/analytics/cost-management-content-pack
+        title: Cost management Power BI content
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Manufacturing accounting analysis shows Power BI content.
+
+  - id: OOB-SCM-COST-PBI-VARIANCE-001
+    title: Open standard cost variance analysis in Cost analysis
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The Cost analysis workspace is open.
+    triggers:
+      - '(?i)^\s*open standard cost variance analysis in cost analysis\b'
+      - '(?i)^\s*view (the )?standard cost variance analysis tab\b'
+    required_fields: []
+    steps:
+      - action: Select the standard cost variance analysis tab.
+        expected: The standard cost variance analysis tab should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/analytics/cost-management-content-pack
+        title: Cost management Power BI content
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints the tab label as Std. cost variance analysis.
+      - The step describes that tab without copying the abbreviated label, because a period inside the action would fail the one-sentence rule.
+      - This is the most important unsettled Learn label in this batch.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/backflush-costing
+    reason: Concept page whose numbered list describes backflush costing calculation, not a user click sequence
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/common-sources-of-production-variances
+    reason: Concept page on production variance sources, no user action sequence
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/charges-manufactured-item
+    reason: Concept page on how manufactured item charges are displayed, no user action sequence
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/production-order-cost-analysis
+    reason: Concept page on production order cost analysis, no numbered click sequence
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/production-order-cost-estimation
+    reason: Concept page on production cost estimation, no numbered click sequence
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/production-posting
+    reason: Concept page on production posting, no user action sequence
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/methodology-total-cost-allocation
+    reason: Concept page on total cost allocation, no user action sequence
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/amortize-constant-costs-manufactured-item
+    reason: Concept page on amortizing constant costs, no user action sequence

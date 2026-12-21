@@ -1,0 +1,790 @@
+area: scm-sales-charges-orders
+recipes:
+  - id: OOB-SCM-SALES-CHG-SEQ-PARAM-001
+    title: Set auto charge compounding and sequencing parameters
+    entity: accounts receivable parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Accounts receivable parameters page is open.
+    triggers:
+      - '(?i)^\s*set auto charge compounding and sequencing parameters\b'
+      - '(?i)^\s*set (the )?value base for header charges\b'
+    required_fields: []
+    steps:
+      - action: Select the Prices tab.
+        expected: The Prices tab should be displayed.
+        fixed: true
+      - action: Expand the Prices FastTab.
+        expected: The Prices FastTab should be displayed.
+        fixed: true
+      - action: Enter Find auto charges for header using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Charges FastTab.
+        expected: The Charges FastTab should be displayed.
+        fixed: true
+      - action: Set Re-search on posting, Combine charges on combined invoices, and Value base for header charges using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/auto-charge-sequence-compound
+        title: Auto charge compounding and sequencing
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Accounts receivable > Setup > Accounts receivable parameters, and this recipe starts with that page open.'
+      - 'Learn names Find auto charges for header on the Prices FastTab and Re-search on posting, Combine charges on combined invoices, and Value base for header charges on the Charges FastTab.'
+      - 'Learn names Value base for header charges values Sum of line net amounts only and Sum including charge amounts.'
+      - 'Learn example scenarios use demo customer US-004 and currency USD and those values are not copied here.'
+
+  - id: OOB-SCM-SALES-CHG-HDR-NEW-001
+    title: Create header auto charges with sequence and compound
+    entity: auto charges
+    app: Supply Chain Management
+    preconditions:
+      - The Auto charges page is open.
+    triggers:
+      - '(?i)^\s*create header auto charges with sequence and compound\b'
+      - '(?i)^\s*set (the )?sequence and compound on (a |the )?header auto charge\b'
+    required_fields: []
+    steps:
+      - action: Enter Level using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'On the Action Pane, select New.'
+        expected: A new auto charges record should be displayed.
+        fixed: true
+      - action: Enter Account code, Item code, Mode of delivery code, and Charge description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'On the Action Pane, select Save.'
+        expected: The auto charges record should remain displayed.
+        fixed: true
+      - action: 'On the Lines FastTab toolbar, select Add.'
+        expected: A charge line should be displayed.
+        fixed: true
+      - action: Enter Sequence, Compound, Currency, Charges code, Category, and Charges value using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'On the Action Pane, select Save.'
+        expected: The auto charges record should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/auto-charge-sequence-compound
+        title: Auto charge compounding and sequencing
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Accounts receivable > Charges setup > Auto charges, and this recipe starts with that page open.'
+      - 'Learn prints In the list pane, set the Level field to Header, then On the Action Pane, select New.'
+      - 'Learn names Sequence and Compound on auto charge lines.'
+      - 'Learn demo lines use Freight, Handling, USD, and fixed amounts and those values are not copied here.'
+
+  - id: OOB-SCM-SALES-CHG-TAXBASE-001
+    title: Include taxes in the auto charge value base
+    entity: auto charges
+    app: Supply Chain Management
+    preconditions:
+      - The Auto charges page is open and a header auto charge line is selected.
+    triggers:
+      - '(?i)^\s*include taxes in (the )?auto charge value base\b'
+    required_fields: []
+    steps:
+      - action: 'On the Lines FastTab toolbar, select Include taxes in value base.'
+        expected: The Sales tax codes in value base for auto charge page should open.
+        fixed: true
+      - action: Enter the sales tax codes using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'On the Action Pane, select Save.'
+        expected: The page should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/auto-charge-sequence-compound
+        title: Auto charge compounding and sequencing
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn prints On the toolbar, select Include taxes in value base.'
+      - 'Learn says this toolbar button is available only when Value base for header charges is Sum including charge amounts.'
+
+  - id: OOB-SCM-SALES-CHG-RESTORE-001
+    title: Restore header auto charges on a sales order
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^\s*restore header auto charges on (a |the )?sales order\b'
+      - '(?i)^\s*reapply header auto charges on (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select the Sell tab.'
+        expected: The Sell commands should be displayed.
+        fixed: true
+      - action: Select Header auto charges.
+        expected: The Header auto charges action should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/auto-charge-sequence-compound
+        title: Auto charge compounding and sequencing
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn prints On the Action Pane, on the Sell tab, in the Calculate group, select Header auto charges.'
+      - 'Learn says this action restores only lines that were automatically added from auto charges.'
+
+  - id: OOB-SCM-SALES-PCHG-PARAM-001
+    title: Set period charges parameters
+    entity: accounts receivable parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Accounts receivable parameters page is open.
+    triggers:
+      - '(?i)^\s*set period charges parameters\b'
+      - '(?i)^\s*configure period charges on accounts receivable parameters\b'
+    required_fields: []
+    steps:
+      - action: Select the Prices tab.
+        expected: The Prices tab should be displayed.
+        fixed: true
+      - action: Expand the Charges FastTab.
+        expected: The Charges FastTab should be displayed.
+        fixed: true
+      - action: Enter Quantity threshold source, Site and warehouse source, Required charge code match, and Extra batch helpers using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/period-charges
+        title: Period charges
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Accounts receivable > Setup > Accounts receivable parameters, and this recipe starts with that page open.'
+      - 'Learn names Quantity threshold source values Invoice lines and Sales order lines, and Site and warehouse source values Invoice line and Sales order.'
+
+  - id: OOB-SCM-SALES-PCHG-RULE-001
+    title: Create a period charge rule
+    entity: period charge rule
+    app: Supply Chain Management
+    preconditions:
+      - The Period charge rule page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?period charge rule\b'
+      - '(?i)^\s*add (a |the )?period charge rule\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select New.'
+        expected: A new period charge rule should be displayed.
+        fixed: true
+      - action: Enter Name, Description, From invoice date, To invoice date, Account code, Account relation, Site, and Warehouse using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'On the Lines FastTab toolbar, select Add.'
+        expected: A rule line should be displayed.
+        fixed: true
+      - action: Enter Type and the remaining period charge rule line fields using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/period-charges
+        title: Period charges
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Accounts receivable > Charges setup > Period charge rule, and this recipe starts with that page open.'
+      - 'Learn names Type values Monetary threshold, Quantity threshold, and Quantity threshold minimum amount.'
+      - 'Learn says to use the Line details FastTab description for the free text invoice line and does not make that FastTab a required click.'
+
+  - id: OOB-SCM-SALES-PCHG-RUN-001
+    title: Calculate period charges
+    entity: period charge
+    app: Supply Chain Management
+    preconditions:
+      - The Calculate period charge dialog is open.
+    triggers:
+      - '(?i)^\s*calculate period charges\b'
+      - '(?i)^\s*run (the )?period charge calculation\b'
+    required_fields: []
+    steps:
+      - action: Enter Customer account, Rule name, From invoice date, To invoice date, Max invoice age, and Days per free text invoice using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Calculate period charge dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/period-charges
+        title: Period charges
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Accounts receivable > Periodic tasks > Calculate period charge, and this recipe starts with that dialog open.'
+      - 'Learn names the Run in the background tab and Recurrence and does not require those clicks for a one-time run.'
+
+  - id: OOB-SCM-SALES-PO-FROM-SO-001
+    title: Create purchase orders from a sales order
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The sales order is open and its lines are entered.
+    triggers:
+      - '(?i)^\s*create purchase orders from (a |the )?sales order\b'
+      - '(?i)^\s*generate purchase orders from (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Sales order.'
+        expected: The Sales order commands should be displayed.
+        fixed: true
+      - action: Select Purchase order.
+        expected: The Create purchase order page should open.
+        fixed: true
+      - action: Enter Include all and Vendor account using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Validate.
+        expected: The validation should run.
+        fixed: true
+      - action: Select OK.
+        expected: The Create purchase order page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/create-purchase-order-sales-order
+        title: Create purchase orders from sales orders
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Sales and marketing > Sales orders > All sales orders, and this recipe starts with the sales order open.'
+      - 'Learn prints On the Action Pane, select Sales order, then Select Purchase order.'
+      - 'Learn names Include all, Vendor account, Validate, and OK.'
+      - 'Learn uses demo items D0001 and T0020 and those values are not copied here.'
+      - 'Learn says a separate purchase order is generated for each vendor, and that result is a business outcome.'
+
+  - id: OOB-SCM-SALES-SO-NEW-001
+    title: Create a sales order
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The Create sales order dialog is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?sales order(?!\s+(line|delivery|from|that|header))\b'
+      - '(?i)^\s*enter (the )?sales order header\b'
+    required_fields: []
+    steps:
+      - action: Enter Customer account using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The sales order should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/create-sales-orders
+        title: Create sales orders
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says the Create sales order dialog can be opened from Sales and marketing > Sales orders > Create sales order or from New on All sales orders, and this recipe starts with that dialog open.'
+      - 'Learn names Customer account and uses US-004 only as a demo value.'
+
+  - id: OOB-SCM-SALES-SO-LINE-001
+    title: Enter sales order line details
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^\s*enter (a |the )?sales order line\b'
+      - '(?i)^\s*add (a |the )?sales order line\b'
+    required_fields: []
+    steps:
+      - action: 'Under the Sales order lines section, select the Sales order line.'
+        expected: The sales order line should be selected.
+        fixed: true
+      - action: Select Dimensions.
+        expected: The dimensions dialog should open.
+        fixed: true
+      - action: Enter the dimensions using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The sales order line grid should be displayed.
+        fixed: true
+      - action: Enter Item number, Quantity, and the remaining line fields using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/create-sales-orders
+        title: Create sales orders
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn names Color, Site, Warehouse, and Save setup on the Dimensions dialog.'
+      - 'Learn names Item number, Color, Quantity, Unit, Site, Unit price, Discount, Discount percent, and Net amount on the line.'
+      - 'Learn uses item T0004 only as a demo value.'
+
+  - id: OOB-SCM-SALES-SO-TOTALS-001
+    title: Open sales order totals
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^\s*open (the )?sales order totals\b'
+      - '(?i)^\s*review (the )?sales order totals\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Sales order.'
+        expected: The Sales order commands should be displayed.
+        fixed: true
+      - action: Select Totals.
+        expected: The Totals dialog box should open.
+        fixed: true
+      - action: Select OK.
+        expected: The sales order should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/create-sales-orders
+        title: Create sales orders
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn prints On the Action Pane, select Sales order, then Select Totals.'
+      - 'Learn says the Totals dialog shows subtotal amount, total invoice amount, charges, sales tax, and the customer credit limit situation, and those amounts are a business outcome.'
+
+  - id: OOB-SCM-SALES-EXTITEM-NEW-001
+    title: Add an external item description for a customer
+    entity: external item description
+    app: Supply Chain Management
+    preconditions:
+      - The External item description page is open.
+    triggers:
+      - '(?i)^\s*add (an |the )?external item description for (a |the )?customer\b'
+      - '(?i)^\s*specify (an |the )?external item identifier for (a |the )?customer\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select New.'
+        expected: A new external item description row should be displayed.
+        fixed: true
+      - action: Enter ABC code, Item number, External item number, Description, External item text, and the remaining dimension fields using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'On the Action Pane, select Save.'
+        expected: The External item description page should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/external-item-product-search-lookup
+        title: Use external item identifiers to add products to orders
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Accounts receivable > All customers, open the customer, and on the Sell tab select Setup > External item description, and this recipe starts with that page open.'
+      - 'Learn names ABC code, Item number, External item number, Description, and External item text.'
+
+  - id: OOB-SCM-SALES-EXTITEM-LINE-001
+    title: Add a sales order line by external item identifier
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?sales order line by external item identifier\b'
+      - '(?i)^\s*add (a |the )?product to (a |the )?sales order using (its |the )?external item identifier\b'
+    required_fields: []
+    steps:
+      - action: 'On the Sales order line FastTab toolbar, select Add line.'
+        expected: A new sales order line should be displayed.
+        fixed: true
+      - action: Enter External using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/external-item-product-search-lookup
+        title: Use external item identifiers to add products to orders
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to make the External column visible using Grid options and Insert columns if it is not shown, and does not make that personalization a required click when the column is already visible.'
+      - 'Learn says selecting a value populates Item number, Product name, and related fields, and that result is a business outcome.'
+
+  - id: OOB-SCM-SALES-COPY-LINES-001
+    title: Copy lines onto a sales order
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The sales order that should receive the copied lines is open.
+    triggers:
+      - '(?i)^\s*copy lines (onto|to|between) (a |the )?sales order\b'
+      - '(?i)^\s*copy sales order lines from all\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select the Sales order tab.'
+        expected: The Sales order commands should be displayed.
+        fixed: true
+      - action: Select From all.
+        expected: The Copy from all dialog should open.
+        fixed: true
+      - action: Enter Quantity factor, Invert sign, Copy charges, Recalculate price, Copy precisely, Delete order lines, and Copy order header using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Enter the sales order and lines to copy using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Copy from all dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/copy-lines-between-sales-orders
+        title: Copy lines between sales orders
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn prints On the Action Pane, on the Sales order tab, in the Copy group, select From all.'
+      - 'Learn names Quantity factor, Invert sign, Copy charges, Recalculate price, Copy precisely, Delete order lines, and Copy order header on the Parameters FastTab.'
+      - 'Learn says you can copy from only one order at a time.'
+
+  - id: OOB-SCM-SALES-TAX-INCLUDE-001
+    title: Set prices include sales tax on a sales order
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^\s*set prices include sales tax on (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: Select Header.
+        expected: The header information should be displayed.
+        fixed: true
+      - action: Expand the Setup FastTab.
+        expected: The Setup FastTab should be displayed.
+        fixed: true
+      - action: Enter Prices include sales tax using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/sales-tax-calculation
+        title: Calculate sales totals when prices include sales tax
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn prints On the Header tab of the new sales order, on the Setup FastTab, set the Prices include sales tax option to Yes.'
+      - 'Learn example totals use demo tax code AV_CAST and customer US-001 and those values are not copied here.'
+      - 'Learn invoice, subtotal, and sales tax amounts are a business outcome.'
+
+  - id: OOB-SCM-SALES-TAX-ADJ-001
+    title: Adjust sales tax on a sales order
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^\s*adjust sales tax on (a |the )?sales order\b'
+      - '(?i)^\s*override calculated sales tax on (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select the Sell tab.'
+        expected: The Sell commands should be displayed.
+        fixed: true
+      - action: Select Sales tax.
+        expected: The Temporary sales tax transactions dialog should open.
+        fixed: true
+      - action: Select the Adjustment tab.
+        expected: The Adjustment tab should be displayed.
+        fixed: true
+      - action: Enter Actual sales tax amount and Override calculated sales tax using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/sales-tax-calculation
+        title: Calculate sales totals when prices include sales tax
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn prints On the Action Pane, on the Sell tab, select Sales tax.'
+      - 'Learn names the Adjustment tab, Actual sales tax amount, and Override calculated sales tax.'
+      - 'Learn demo sets Actual sales tax amount to 400 and that value is not copied here.'
+
+  - id: OOB-SCM-SALES-HOLD-CODE-001
+    title: Set up an order hold code
+    entity: order hold code
+    app: Supply Chain Management
+    preconditions:
+      - The Order hold codes page is open.
+    triggers:
+      - '(?i)^\s*set up (an |the |a )?order hold code\b'
+      - '(?i)^\s*create (an |the |a )?order hold code\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select New.'
+        expected: A new hold code should be displayed.
+        fixed: true
+      - action: Enter Hold code, Description, Role, Default for sales order, and Remove inventory reservations using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Order hold codes page should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/manage-order-holds
+        title: Manage order holds
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Sales and marketing > Setup > Sales orders > Order hold codes, and this recipe starts with that page open.'
+      - 'Learn names Hold code, Description, Role, Default for sales order, and Remove inventory reservations.'
+      - 'Learn uses Call back only as a demo hold code name.'
+
+  - id: OOB-SCM-SALES-HOLD-PLACE-001
+    title: Place a sales order on hold
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^\s*place (a |the )?sales order on hold\b'
+      - '(?i)^\s*add (an |the |a )?order hold to (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select the Sales order tab.'
+        expected: The Sales order commands should be displayed.
+        fixed: true
+      - action: Select Order holds.
+        expected: The Order holds page should open.
+        fixed: true
+      - action: 'On the Action Pane, select New.'
+        expected: A new hold line should be displayed.
+        fixed: true
+      - action: Enter Hold code using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Order holds page should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/manage-order-holds
+        title: Manage order holds
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn prints On the Action Pane, open the Sales order tab and from the Functions group, select Order holds.'
+      - 'Learn says Do not process and Hold appear on the All sales orders list after the hold is saved, and those indicators are a business outcome.'
+
+  - id: OOB-SCM-SALES-HOLD-CLEAR-001
+    title: Clear holds on a sales order
+    entity: order hold
+    app: Supply Chain Management
+    preconditions:
+      - The Order holds page is open and a hold is selected.
+    triggers:
+      - '(?i)^\s*clear holds on (a |the )?sales order\b'
+      - '(?i)^\s*remove (an |the |a )?order hold from (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select the Clear hold tab.'
+        expected: The Clear hold commands should be displayed.
+        fixed: true
+      - action: Select Clear holds.
+        expected: The Clear holds action should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/manage-order-holds
+        title: Manage order holds
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Sales and marketing > Sales orders > Open orders > Order holds, and this recipe starts with that page open.'
+      - 'Learn also names Clear and modify and Clear and submit on the Clear hold tab.'
+      - 'Learn names Check out, Clear checkout, and Override checkout on the Hold checkout tab and does not include those as required clicks in this recipe.'
+
+  - id: OOB-SCM-SALES-CONFIRM-001
+    title: Confirm a sales order
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^\s*confirm (a |the )?sales order(?!\s+delivery)\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Sell.'
+        expected: The Sell commands should be displayed.
+        fixed: true
+      - action: Select Confirm sales order.
+        expected: The confirmation dialog should open.
+        fixed: true
+      - action: Expand the Parameters section.
+        expected: The Parameters section should be displayed.
+        fixed: true
+      - action: Enter Print confirmation and Check credit limit using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The confirmation prompt should be displayed.
+        fixed: true
+      - action: Select Yes.
+        expected: The confirmation dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/confirm-sales-orders
+        title: Confirm sales orders
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Sales and marketing > Sales orders > All sales orders, and this recipe starts with the sales order open.'
+      - 'Learn names Posting, Print confirmation, and Check credit limit.'
+      - 'Learn says Document status is set to Confirmation, and that status is a business outcome.'
+
+  - id: OOB-SCM-SALES-CONFIRM-MULTI-001
+    title: Confirm multiple sales orders at once
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The Confirm sales order page is open.
+    triggers:
+      - '(?i)^\s*confirm multiple sales orders at once\b'
+      - '(?i)^\s*confirm sales orders in a summary update\b'
+    required_fields: []
+    steps:
+      - action: Select Select.
+        expected: The inquiry dialog should open.
+        fixed: true
+      - action: Enter Criteria using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The matching orders should be displayed.
+        fixed: true
+      - action: Enter Summary update for and Sales order using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Arrange.
+        expected: The summary update should be arranged.
+        fixed: true
+      - action: Select OK.
+        expected: The confirmation should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/confirm-sales-orders
+        title: Confirm sales orders
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Sales and marketing > Sales orders > Order confirmation > Confirm sales order, and this recipe starts with that page open.'
+      - 'Learn names Select, Summary update for, Sales order, and Arrange.'
+      - 'Learn says the minimum parameters required to create summary updates are Invoice account and Currency.'
+
+  - id: OOB-SCM-SALES-RESP-CUST-001
+    title: Assign the employee responsible on a customer
+    entity: customer
+    app: Supply Chain Management
+    preconditions:
+      - The customer record is open.
+    triggers:
+      - '(?i)^\s*assign (the )?employee responsible on (a |the )?customer\b'
+      - '(?i)^\s*set (the )?sales responsible worker on (a |the )?customer\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Edit.'
+        expected: The customer record should be ready for edit.
+        fixed: true
+      - action: Expand the Sales demographics FastTab.
+        expected: The Sales demographics FastTab should be displayed.
+        fixed: true
+      - action: Enter Employee responsible using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'On the Action Pane, select Save.'
+        expected: The customer record should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/default-sales-responsible-from-customer
+        title: Default the sales responsible worker from the customer
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Sales and marketing > Customers > All customers, and this recipe starts with the customer record open.'
+      - 'Learn names Employee responsible on the Sales demographics FastTab.'
+
+  - id: OOB-SCM-SALES-PBYLINK-PAY-001
+    title: Check asynchronous pay-by-link payment status on a sales order
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^\s*check (the )?asynchronous pay-by-link payment status on (a |the )?sales order\b'
+      - '(?i)^\s*open asynchronous payments (on|for) (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select the Sales order tab.'
+        expected: The Sales order commands should be displayed.
+        fixed: true
+      - action: Select Asynchronous payments.
+        expected: The payment links page should open.
+        fixed: true
+      - action: 'On the Action Pane, select Check status.'
+        expected: The Check status action should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/pay-by-link-with-adyen-connector
+        title: Pay-by-link payment with the Dynamics 365 Payment Connector for Adyen (preview)
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn marks this page as a preview.'
+      - 'Learn prints On Action Pane, open the Sales order tab, from the Payments group, select Asynchronous payments, then select Check status.'
+      - 'Learn also names Cancel on the Action Pane for a selected payment link.'
+      - 'Learn Azure portal, Microsoft Entra ID, and Adyen portal steps are outside Supply Chain Management and are not clicks in this recipe.'
+      - 'Learn does not print the label of the payment link status values beyond Active.'

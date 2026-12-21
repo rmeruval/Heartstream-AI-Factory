@@ -19,15 +19,16 @@ name, an expected business outcome (including "the data synced"), or any HeartSt
 
 `/generate-test-cases-from-user-stories` loads this skill when the operator supplies
 `--DualWrite` or `--dualwrite`. The flag identifies the run. Do not infer Dual-write from
-story text or an extra column. Without that flag, CRM and FNO behavior stays as it is today.
-`recipes/` holds the Dual-write recipe files. A recipe batch follows
+story text or an extra column. Without that flag, Area Path Node2 selects CRM, Finance, or
+SCM recipes. `recipes/` holds the Dual-write recipe files. A recipe batch follows
 `DUAL-WRITE-OOB-INSTRUCTION.md` and writes YAML under `recipes/`.
 
-A `--DualWrite` run uses all three libraries by case part:
+A `--DualWrite` run uses the Dual-write library plus the app library for that case part.
+Application / ISV chooses the app library. Area Path does not choose Dual-write.
 
-- Source-app create, update, or delete: CRM or FNO recipes for the story's stated source app, plus that app's sitemap.
+- Source-app create, update, or delete: CRM recipes when Application / ISV is CRM, Sales, Sales Hub, or Customer Service Hub. Finance or Finance and Operations uses FNO recipes, except Area Path Node2 SCM uses SCM recipes for that F&O-side action. Use that app's sitemap (`crm-sitemap-map` or `fno-sitemap-map`).
 - Dual-write action (open map, run, pause, initial sync, read an error): this skill.
-- Target-app read: the other app's recipes.
+- Target-app read: the other app's recipes, with the same SCM rule on the F&O side.
 
 Source order when loaded:
 
@@ -41,7 +42,7 @@ A higher source wins. Record the difference. Do not pick a side silently.
 
 A Dual-write case has a source-app action, a Dual-write action, and a read in the target app.
 This skill supplies only the Dual-write action. The source and target actions come from
-`d365-crm-oob-recipes` or `d365-fno-oob-recipes`. Every business expected result is the story's.
+`d365-crm-oob-recipes`, `d365-fno-oob-recipes`, or `d365-scm-oob-recipes`. Every business expected result is the story's.
 
 - One integer `Test Step` row per UI interaction.
 - Inputs on one form or dialog are one row: `Enter {fields} using Test Data.`

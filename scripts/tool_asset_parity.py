@@ -16,6 +16,7 @@ Usage:
     python scripts/tool_asset_parity.py sync-oob            # copy the CRM OOB skill folder, newest file wins
     python scripts/tool_asset_parity.py sync-fno-oob        # copy the F&O OOB skill folder, newest file wins
     python scripts/tool_asset_parity.py sync-dualwrite-oob  # copy the Dual-write OOB skill folder, newest file wins
+    python scripts/tool_asset_parity.py sync-scm-oob       # copy the SCM OOB skill folder, newest file wins
 """
 from __future__ import annotations
 
@@ -32,6 +33,7 @@ CLAUDE, CURSOR = ROOT / ".claude", ROOT / ".cursor"
 OOB_SKILL = "skills/d365-crm-oob-recipes"
 FNO_OOB_SKILL = "skills/d365-fno-oob-recipes"
 DUALWRITE_OOB_SKILL = "skills/d365-dualwrite-oob-recipes"
+SCM_OOB_SKILL = "skills/d365-scm-oob-recipes"
 # `README.md` is each tree's own index of its own layout, so it is not compared.
 TOP_LEVEL = ("AGENTS.md", "EXECUTION-OPTIONS.md", "PIPELINE.md", "config.yaml", "scope.yaml", "mcp.json.example")
 SKIP_NAMES = {".gitkeep"}
@@ -200,6 +202,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("sync-oob")
     sub.add_parser("sync-fno-oob")
     sub.add_parser("sync-dualwrite-oob")
+    sub.add_parser("sync-scm-oob")
     args = parser.parse_args(argv)
     if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
         sys.stdout.reconfigure(encoding="utf-8")  # type: ignore[attr-defined]
@@ -209,6 +212,8 @@ def main(argv: list[str] | None = None) -> int:
         return sync_skill(FNO_OOB_SKILL)
     if args.command == "sync-dualwrite-oob":
         return sync_skill(DUALWRITE_OOB_SKILL)
+    if args.command == "sync-scm-oob":
+        return sync_skill(SCM_OOB_SKILL)
     return sync_oob()
 
 

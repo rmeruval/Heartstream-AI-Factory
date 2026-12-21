@@ -1,0 +1,1015 @@
+area: scm-procurement-rfq-purchase-orders
+recipes:
+- id: OOB-SCM-PROC-RFQ-SOLICIT-001
+  title: Create a solicitation type
+  entity: solicitation type
+  app: Supply Chain Management
+  preconditions:
+  - The Solicitation type page is open.
+  triggers:
+  - '(?i)^\s*create (a |the )?solicitation type\b'
+  - '(?i)^\s*add (a |the )?solicitation type\b'
+  required_fields: []
+  steps:
+  - action: Select New.
+    expected: A new solicitation type should be displayed.
+    fixed: true
+  - action: Enter Name, Description, and Scoring method using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Save.
+    expected: The solicitation type should remain displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-solicitation-types-scoring-criteria-rfqs
+    title: Create solicitation types and scoring criteria for RFQs
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Setup > Request for quotation > Solicitation type, and this recipe starts with that page open.'
+  - 'Learn says a scoring method must be available before you start.'
+
+- id: OOB-SCM-PROC-RFQ-COPYCRIT-001
+  title: Copy scoring criteria onto an RFQ
+  entity: request for quotation
+  app: Supply Chain Management
+  preconditions:
+  - The request for quotation is open.
+  triggers:
+  - '(?i)^\s*copy scoring criteria onto (an |the )?rfq\b'
+  - '(?i)^\s*copy criteria (on |to )(a |the )?request for quotation\b'
+  required_fields: []
+  steps:
+  - action: Select Scoring criteria.
+    expected: The scoring criteria should be displayed.
+    fixed: true
+  - action: Select Copy criteria.
+    expected: The Copy criteria dialog should open.
+    fixed: true
+  - action: Enter Scoring method using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select OK.
+    expected: The scoring criteria should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-solicitation-types-scoring-criteria-rfqs
+    title: Create solicitation types and scoring criteria for RFQs
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says the scoring criteria shown are from the scoring method associated with the solicitation type, and that criteria can be added or deleted on this page.'
+  - 'Learn says new criteria can be added by copying them from other scoring methods.'
+
+- id: OOB-SCM-PROC-RFQ-Q-PARAM-001
+  title: Allow vendor questions on RFQs
+  entity: procurement and sourcing parameters
+  app: Supply Chain Management
+  preconditions:
+  - The Procurement and sourcing parameters page is open.
+  triggers:
+  - '(?i)^\s*allow vendor questions on rfqs\b'
+  - '(?i)^\s*enable vendor questions for rfq cases\b'
+  required_fields: []
+  steps:
+  - action: Select the Request for quotation tab.
+    expected: The Request for quotation tab should be displayed.
+    fixed: true
+  - action: Enter Allow vendor questions and Default direct response using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/rfq-question
+    title: Responding to vendor questions on Request for quotations
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says Allow vendor questions enables or disables vendor questions for RFQ cases and must be Yes to use the features on this page.'
+  - 'Learn says Default direct response controls whether a reply goes to all vendors who received the RFQ or only to the vendor who submitted the question.'
+
+- id: OOB-SCM-PROC-RFQ-Q-ALLOW-001
+  title: Allow vendor questions on an RFQ
+  entity: request for quotation
+  app: Supply Chain Management
+  preconditions:
+  - The New request for quotation page is open in Header view.
+  triggers:
+  - '(?i)^\s*allow vendor questions on (an |the )?rfq\b'
+  - '(?i)^\s*set (the )?allow vendor question option on (an |the )?rfq\b'
+  required_fields: []
+  steps:
+  - action: Set the Allow vendor question option to Yes.
+    expected: Allow vendor question should show Yes.
+    fixed: true
+  - action: 'Enter {fields} using Test Data.'
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Save.
+    expected: The RFQ should remain displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/rfq-question
+    title: Responding to vendor questions on Request for quotations
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - 'Learn prints In the New request for quotation page, Header to set the Vendor question options fields to allow questions before a certain date.'
+  - 'Learn does not name every Vendor question options field on this page.'
+  - 'Learn says users can enter and answer questions and designate commonly asked questions to publish when the RFQ is sent.'
+
+- id: OOB-SCM-PROC-RFQ-Q-REPLY-001
+  title: Reply to a vendor question on an RFQ
+  entity: request for quotation
+  app: Supply Chain Management
+  preconditions:
+  - The RFQ questions and answers page is open.
+  triggers:
+  - '(?i)^\s*reply to (a |the )?vendor question on (an |the )?rfq\b'
+  - '(?i)^\s*send answers to vendor questions\b'
+  required_fields: []
+  steps:
+  - action: Select Edit.
+    expected: The questions should be editable.
+    fixed: true
+  - action: Enter Answer using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Save.
+    expected: The replies should remain displayed.
+    fixed: true
+  - action: Select Send answers.
+    expected: The Send answers action should be available.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/rfq-question
+    title: Responding to vendor questions on Request for quotations
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn prints Click Edit, Enter text in the Answer field, Click Save, and Click Send answers.'
+  - 'Learn describes a reply to a single vendor and a reply to all vendors with the same Send answers action.'
+  - 'Learn does not print the page title for the questions and answers page on this article.'
+
+- id: OOB-SCM-PROC-RFQ-BID-VENDOR-001
+  title: Enter an RFQ bid as a vendor
+  entity: request for quotation
+  app: Supply Chain Management
+  preconditions:
+  - The Vendor bidding workspace is open.
+  triggers:
+  - '(?i)^\s*enter (an |the )?rfq bid as (a |the )?vendor\b'
+  - '(?i)^\s*submit (an |the )?rfq bid from vendor bidding\b'
+  required_fields: []
+  steps:
+  - action: Select Bid.
+    expected: The bid fields should be editable.
+    fixed: true
+  - action: 'Enter {fields} using Test Data.'
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select the Bidding guiding items FastTab.
+    expected: The Bidding guiding items FastTab should be displayed.
+    fixed: true
+  - action: Select the Amendments FastTab.
+    expected: The Amendments FastTab should be displayed.
+    fixed: true
+  - action: Select the Questionnaire FastTab.
+    expected: The Questionnaire FastTab should be displayed.
+    fixed: true
+  - action: Select the Line details FastTab.
+    expected: The Line details FastTab should be displayed.
+    fixed: true
+  - action: Select Submit.
+    expected: The bid should remain displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/enter-compare-rfq-bids-award-contracts
+    title: Enter and compare RFQ bids and award contracts
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Vendor collaboration > Workspaces > Vendor bidding, and this recipe starts with that workspace open.'
+  - 'Learn says Bid progress is set to Vendor is updating when Bid is selected.'
+  - 'Learn names RFQ attachments, Bid attachments, Reset from RFQ, Decline, and Recall and does not include those as required clicks in this recipe.'
+  - 'Learn does not name the bid reply fields on the header and lines.'
+
+- id: OOB-SCM-PROC-RFQ-BID-EDIT-001
+  title: Allow a purchaser to edit vendor bids
+  entity: procurement and sourcing parameters
+  app: Supply Chain Management
+  preconditions:
+  - The Procurement and sourcing parameters page is open.
+  triggers:
+  - '(?i)^\s*allow (a |the )?purchaser to edit vendor bids\b'
+  - '(?i)^\s*set purchaser can edit vendors bid\b'
+  required_fields: []
+  steps:
+  - action: Select the Request for quotations tab.
+    expected: The Request for quotations tab should be displayed.
+    fixed: true
+  - action: Set the Purchaser can edit vendors bid option to Yes.
+    expected: Purchaser can edit vendors bid should show Yes.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/enter-compare-rfq-bids-award-contracts
+    title: Enter and compare RFQ bids and award contracts
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn prints On the Request for quotations tab, set the Purchaser can edit vendors bid option to Yes.'
+
+- id: OOB-SCM-PROC-RFQ-BID-ENTER-001
+  title: Enter an RFQ reply as a procurement professional
+  entity: request for quotation
+  app: Supply Chain Management
+  preconditions:
+  - The All requests for quotations page is open.
+  triggers:
+  - '(?i)^\s*enter (an |the )?rfq reply as (a |the )?procurement professional\b'
+  - '(?i)^\s*edit (an |the )?rfq reply on behalf of (a |the )?vendor\b'
+  required_fields: []
+  steps:
+  - action: Select the RFQ named in Test Data.
+    expected: The RFQ should be selected.
+    fixed: true
+  - action: Select the link in the Request for quotation case field.
+    expected: The RFQ case should open.
+    fixed: true
+  - action: Select Manage replies.
+    expected: The replies should be displayed.
+    fixed: true
+  - action: Select the RFQ that has not been replied to.
+    expected: The unanswered RFQ should be selected.
+    fixed: true
+  - action: Select Edit.
+    expected: The Edit commands should be displayed.
+    fixed: true
+  - action: Select Edit RFQ reply.
+    expected: The RFQ reply page should appear.
+    fixed: true
+  - action: 'Enter {fields} using Test Data.'
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Submit.
+    expected: The RFQ reply should remain displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/enter-compare-rfq-bids-award-contracts
+    title: Enter and compare RFQ bids and award contracts
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to select an RFQ that has a status of Sent.'
+  - 'Learn says Reply progress should be Not started for the unanswered RFQ.'
+  - 'Learn prints Select Edit > Edit RFQ reply.'
+  - 'Learn says Bid progress is set to Purchaser is updating.'
+  - 'Learn does not name the bid data fields.'
+
+- id: OOB-SCM-PROC-RFQ-COMPARE-001
+  title: Compare RFQ replies
+  entity: request for quotation
+  app: Supply Chain Management
+  preconditions:
+  - The RFQ replies page is open.
+  triggers:
+  - '(?i)^\s*compare rfq replies\b'
+  - '(?i)^\s*compare (the )?request for quotation bids\b'
+  required_fields: []
+  steps:
+  - action: 'On the Action Pane, on the General tab, select Compare replies.'
+    expected: The compare replies page should open.
+    fixed: true
+  - action: Enter Rank using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select the header line for the other bid named in Test Data.
+    expected: The other bid should be selected.
+    fixed: true
+  - action: Enter Rank using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Save.
+    expected: The compare replies page should remain displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/enter-compare-rfq-bids-award-contracts
+    title: Enter and compare RFQ bids and award contracts
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn prints On the Action Pane, on the General tab, select Compare replies.'
+
+- id: OOB-SCM-PROC-RFQ-REJECT-001
+  title: Reject an RFQ bid
+  entity: request for quotation
+  app: Supply Chain Management
+  preconditions:
+  - The compare replies page or the RFQ replies page is open.
+  triggers:
+  - '(?i)^\s*reject (an |the )?rfq bid\b'
+  - '(?i)^\s*reject (a |the )?request for quotation reply\b'
+  required_fields: []
+  steps:
+  - action: Select the header line for the bid named in Test Data.
+    expected: The bid should be selected.
+    fixed: true
+  - action: Select the Mark check box.
+    expected: The bid should be marked.
+    fixed: true
+  - action: Select Reject.
+    expected: The Reject dialog should open.
+    fixed: true
+  - action: Select Parameters.
+    expected: The Parameters fields should be displayed.
+    fixed: true
+  - action: Enter Reason reject using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select OK.
+    expected: The dialog should remain displayed.
+    fixed: true
+  - action: Select OK.
+    expected: The replies page should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/enter-compare-rfq-bids-award-contracts
+    title: Enter and compare RFQ bids and award contracts
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says you can accept, reject, or return only one bid or the lines on only one bid at a time.'
+  - 'Learn says the reason is stored in the reply.'
+
+- id: OOB-SCM-PROC-RFQ-ACCEPT-001
+  title: Accept an RFQ bid
+  entity: request for quotation
+  app: Supply Chain Management
+  preconditions:
+  - The request for quotation is open.
+  triggers:
+  - '(?i)^\s*accept (an |the )?rfq bid\b'
+  - '(?i)^\s*award (an |the )?rfq (bid|contract)\b'
+  required_fields: []
+  steps:
+  - action: 'On the Action Pane, select Reply.'
+    expected: The Reply commands should be displayed.
+    fixed: true
+  - action: Select Accept.
+    expected: The Accept dialog should open.
+    fixed: true
+  - action: Select Parameters.
+    expected: The Parameters fields should be displayed.
+    fixed: true
+  - action: Enter Reason accept using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select OK.
+    expected: The dialog should remain displayed.
+    fixed: true
+  - action: Select OK.
+    expected: The RFQ should remain displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/enter-compare-rfq-bids-award-contracts
+    title: Enter and compare RFQ bids and award contracts
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says if you marked only specific lines, Accept includes only those lines, and that you do not have to mark lines to accept all lines.'
+  - 'Learn says when you select OK a purchase order is generated based on the lines included in the RFQ acceptance, and that result is a business outcome.'
+  - 'Learn says if other bids have not been processed the system prompts you to reject them.'
+
+- id: OOB-SCM-PROC-PO-CONFIRM-001
+  title: Confirm a purchase order
+  entity: purchase order
+  app: Supply Chain Management
+  preconditions:
+  - The purchase order is open.
+  triggers:
+  - '(?i)^\s*confirm (a |the )?purchase order\b'
+  - '(?i)^\s*record (a |the )?purchase order as confirmed\b'
+  required_fields: []
+  steps:
+  - action: 'On the Action Pane, select Purchase.'
+    expected: The Purchase commands should be displayed.
+    fixed: true
+  - action: Select Confirm.
+    expected: The purchase order should remain displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-order-approval-confirmation
+    title: Approve and confirm purchase orders
+    retrieved: '2026-12-21'
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/record-receipt-goods-purchase-order
+    title: Record the receipt of goods on the purchase order
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - 'Learn names the Confirmation action and the Confirm action and does not print the Action Pane tab on this page.'
+  - 'The receipt task on Record the receipt of goods on the purchase order prints On the Action Pane, select Purchase, then Select Confirm.'
+  - 'Learn says a document status change is a business outcome and is not written here.'
+  - 'Learn names a pro-forma confirmation and does not give that click path.'
+
+- id: OOB-SCM-PROC-PO-INQUIRY-001
+  title: Send a purchase inquiry
+  entity: purchase order
+  app: Supply Chain Management
+  preconditions:
+  - The approved purchase order is open.
+  triggers:
+  - '(?i)^\s*send (a |the )?purchase inquiry\b'
+  - '(?i)^\s*set (a |the )?purchase order to in external review\b'
+  required_fields: []
+  steps:
+  - action: Select Purchase inquiry.
+    expected: The Purchase inquiry action should open.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-order-approval-confirmation
+    title: Approve and confirm purchase orders
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - 'Learn says the Purchase inquiry action sets the order to In external review and does not print the dialog or the completing button.'
+
+- id: OOB-SCM-PROC-PO-CHANGE-001
+  title: Request a change on a purchase order
+  entity: purchase order
+  app: Supply Chain Management
+  preconditions:
+  - The approved or confirmed purchase order is open.
+  triggers:
+  - '(?i)^\s*request (a )?change on (a |the )?purchase order\b'
+  - '(?i)^\s*request (a )?purchase order change\b'
+  required_fields: []
+  steps:
+  - action: Select Request change.
+    expected: The Request change action should open.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-order-approval-confirmation
+    title: Approve and confirm purchase orders
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - 'Learn says users who want to modify an approved order must use the Request change action.'
+  - 'Learn does not print the dialog after Request change.'
+
+- id: OOB-SCM-PROC-PO-CANCEL-001
+  title: Cancel a purchase order
+  entity: purchase order
+  app: Supply Chain Management
+  preconditions:
+  - The purchase order is open.
+  triggers:
+  - '(?i)^\s*cancel (a |the )?purchase order\b'
+  required_fields: []
+  steps:
+  - action: Select Cancel.
+    expected: The Cancel action should open.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-order-approval-confirmation
+    title: Approve and confirm purchase orders
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - 'Learn prints Use the Cancel action on the header to cancel a purchase order.'
+  - 'Learn does not print the Action Pane tab or the completing button.'
+  - 'Learn says remaining quantity that is not registered, received, or invoiced can be canceled, and that result is a business outcome.'
+
+- id: OOB-SCM-PROC-PO-FINALIZE-001
+  title: Finalize a purchase order
+  entity: purchase order
+  app: Supply Chain Management
+  preconditions:
+  - The purchase order is open.
+  triggers:
+  - '(?i)^\s*finalize (a |the )?purchase order\b'
+  required_fields: []
+  steps:
+  - action: Select Finalize.
+    expected: The Finalize action should open.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-order-approval-confirmation
+    title: Approve and confirm purchase orders
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - 'Learn says you can then use the Finalize action to prevent further processing.'
+  - 'Learn does not print the Action Pane tab or the completing button.'
+
+- id: OOB-SCM-PROC-PO-CHG-MGMT-001
+  title: Activate change management for purchase orders
+  entity: procurement and sourcing parameters
+  app: Supply Chain Management
+  preconditions:
+  - The Procurement and sourcing parameters page is open.
+  triggers:
+  - '(?i)^\s*activate change management for purchase orders\b'
+  - '(?i)^\s*enable change management (for |on )purchase orders\b'
+  required_fields: []
+  steps:
+  - action: Set the Activate change management option.
+    expected: The Activate change management option should show the selected value.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-order-approval-confirmation
+    title: Approve and confirm purchase orders
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - 'Learn says Enable change management for POs by setting the Activate change management option on the Procurement and sourcing parameters page.'
+  - 'Learn does not name the tab that holds Activate change management.'
+
+- id: OOB-SCM-PROC-PO-CONF-BATCH-001
+  title: Schedule the Confirm purchase orders batch job
+  entity: purchase order confirmation
+  app: Supply Chain Management
+  preconditions:
+  - The Confirm purchase order dialog is open.
+  triggers:
+  - '(?i)^\s*schedule (the )?confirm purchase orders batch job\b'
+  - '(?i)^\s*configure (the )?purchase order auto-confirmation batch job\b'
+  required_fields: []
+  steps:
+  - action: 'On the Settings FastTab, set Print to Current or After.'
+    expected: The selected Print value should be shown.
+    fixed: true
+  - action: Enter Print purchase order, Use print management destination, and Late selection using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Batch.
+    expected: The batch job scheduler should open.
+    fixed: true
+  - action: 'On the toolbar, select Recurrence.'
+    expected: The recurrence dialog should open.
+    fixed: true
+  - action: 'Enter {fields} using Test Data.'
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select OK.
+    expected: The batch scheduler should be displayed.
+    fixed: true
+  - action: Set Batch processing to Yes.
+    expected: Batch processing should show Yes.
+    fixed: true
+  - action: Select OK.
+    expected: The Confirm purchase order dialog should be displayed.
+    fixed: true
+  - action: Select OK.
+    expected: The dialog should close.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-order-confirmation
+    title: Configure purchase order confirmation batch jobs
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Purchase orders > Purchase order confirmation > Confirm purchase orders, and this recipe starts with that dialog open.'
+  - 'Learn names Current and After for Print.'
+  - 'Learn says to exclude vendors on hold by using Select on the Settings FastTab toolbar, and that path is a separate recipe.'
+  - 'Learn does not name every Settings FastTab option beyond Print purchase order, Use print management destination, and Late selection.'
+
+- id: OOB-SCM-PROC-PO-CONF-HOLD-001
+  title: Exclude vendors on hold from purchase order confirmation
+  entity: purchase order confirmation
+  app: Supply Chain Management
+  preconditions:
+  - The Confirm purchase order dialog is open.
+  triggers:
+  - '(?i)^\s*exclude vendors on hold from purchase order confirmation\b'
+  - '(?i)^\s*filter vendor hold from (the )?confirm purchase orders batch\b'
+  required_fields: []
+  steps:
+  - action: 'On the Settings FastTab toolbar, select Select.'
+    expected: The Purchase update dialog should open.
+    fixed: true
+  - action: Select the Joins tab.
+    expected: The Joins tab should be displayed.
+    fixed: true
+  - action: Expand the Tables node and select Purchase orders in the tree.
+    expected: Purchase orders should be selected.
+    fixed: true
+  - action: 'On the toolbar, select Add table join.'
+    expected: A join row should be displayed.
+    fixed: true
+  - action: Set Show details to Yes.
+    expected: Show details should show Yes.
+    fixed: true
+  - action: Select the row where Relation is Vendors (Vendor account).
+    expected: The vendor join row should be selected.
+    fixed: true
+  - action: 'On the toolbar, select Select.'
+    expected: The join should be added.
+    fixed: true
+  - action: Select the Range tab.
+    expected: The Range tab should be displayed.
+    fixed: true
+  - action: 'On the toolbar, select Add.'
+    expected: A range row should be displayed.
+    fixed: true
+  - action: Enter Table, Field, and Criteria using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select OK.
+    expected: The Confirm purchase order dialog should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-order-confirmation
+    title: Configure purchase order confirmation batch jobs
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says add a row where Table = Vendors, Field = Vendor hold, and Criteria = No.'
+  - 'Learn says Relation is Vendors (Vendor account) and Relation source is VendTable : InvoiceVendor.'
+
+- id: OOB-SCM-PROC-PO-CONF-EMAIL-001
+  title: Email purchase order confirmation journals
+  entity: purchase order confirmation
+  app: Supply Chain Management
+  preconditions:
+  - The Confirm purchase order dialog is open.
+  triggers:
+  - '(?i)^\s*email purchase order confirmation journals\b'
+  - '(?i)^\s*deliver purchase order confirmations by email\b'
+  required_fields: []
+  steps:
+  - action: Set Print purchase order to Yes.
+    expected: Print purchase order should show Yes.
+    fixed: true
+  - action: Set Use print management destination to No.
+    expected: Use print management destination should show No.
+    fixed: true
+  - action: Set Print to Current.
+    expected: Print should show Current.
+    fixed: true
+  - action: Set Late selection to Yes.
+    expected: Late selection should show Yes.
+    fixed: true
+  - action: 'On the toolbar, select Printer setup.'
+    expected: The Printer setup commands should be displayed.
+    fixed: true
+  - action: Select Purchase order.
+    expected: The printer setup for Purchase order should open.
+    fixed: true
+  - action: Select Email.
+    expected: The email options should be displayed.
+    fixed: true
+  - action: 'Enter {fields} using Test Data.'
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-order-confirmation
+    title: Configure purchase order confirmation batch jobs
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to use Printer setup > Purchase order, select Email, and then set up email options.'
+  - 'Learn names Printer setup > Purchase order (copy) for a copy destination and does not include that as a required click in this recipe.'
+
+- id: OOB-SCM-PROC-PO-SHIPDATE-001
+  title: Enable supplier requested and confirmed shipment dates
+  entity: procurement and sourcing parameters
+  app: Supply Chain Management
+  preconditions:
+  - The Procurement and sourcing parameters page is open.
+  triggers:
+  - '(?i)^\s*enable supplier requested and confirmed shipment dates\b'
+  - '(?i)^\s*set (the )?delivery tab for requested ship dates\b'
+  required_fields: []
+  steps:
+  - action: Select the Delivery tab.
+    expected: The Delivery tab should be displayed.
+    fixed: true
+  - action: 'Enter {fields} using Test Data.'
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/supplier-requested-confirmed-dates
+    title: Calculate requested ship dates for purchase orders
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Setup > Procurement and sourcing parameters and open the Delivery tab, and this recipe starts with that page open.'
+  - 'Learn does not name every Delivery tab field used to enable supplier requested and confirmed shipment dates.'
+
+- id: OOB-SCM-PROC-PO-SHIPCAL-001
+  title: Assign a vendor ship calendar
+  entity: vendor
+  app: Supply Chain Management
+  preconditions:
+  - The vendor record is open.
+  triggers:
+  - '(?i)^\s*assign (a |the )?vendor ship calendar\b'
+  - '(?i)^\s*set (a |the )?ship calendar on (a |the )?vendor\b'
+  required_fields: []
+  steps:
+  - action: 'Enter {fields} using Test Data.'
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/supplier-requested-confirmed-dates
+    title: Calculate requested ship dates for purchase orders
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Vendors > All vendors and open the vendor record, and this recipe starts with that record open.'
+  - 'Learn does not print the ship calendar control label on this page.'
+
+- id: OOB-SCM-PROC-PO-CHGWS-001
+  title: Review low impact changes to confirmed purchase orders
+  entity: purchase order
+  app: Supply Chain Management
+  preconditions:
+  - The Confirmed purchase orders with changes workspace is open.
+  triggers:
+  - '(?i)^\s*review low impact changes to confirmed purchase orders\b'
+  - '(?i)^\s*confirm low impact purchase order changes\b'
+  required_fields: []
+  steps:
+  - action: Select the Show link on the Low impact changes tile.
+    expected: The filtered low impact changes should be displayed.
+    fixed: true
+  - action: Select the purchase orders named in Test Data.
+    expected: The selected purchase orders should be marked.
+    fixed: true
+  - action: Select Confirm purchase orders.
+    expected: The confirmation dialog should open.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-order-changes-after-confirmation
+    title: Review and accept changes to confirmed purchase orders
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Workspaces > Confirmed purchase orders with changes, and this recipe starts with that workspace open.'
+  - 'Learn prints Confirm purchase orders on the toolbar above the list.'
+  - 'Learn says the procedure for confirming the changes is the same as confirming a purchase order for the first time.'
+  - 'Learn names Copilot summaries on the tiles and does not give those setup clicks on this page.'
+
+- id: OOB-SCM-PROC-IC-RECEIPT-001
+  title: Post an intercompany product receipt
+  entity: purchase order
+  app: Supply Chain Management
+  preconditions:
+  - The intercompany purchase order is open.
+  triggers:
+  - '(?i)^\s*post (an |the )?intercompany product receipt\b'
+  - '(?i)^\s*receive (an |the )?intercompany purchase order\b'
+  required_fields: []
+  steps:
+  - action: 'On the Action Pane, select Receive.'
+    expected: The Receive commands should be displayed.
+    fixed: true
+  - action: Select Product receipt.
+    expected: The product receipt dialog should open.
+    fixed: true
+  - action: Select the Posting check box.
+    expected: The Posting check box should be selected.
+    fixed: true
+  - action: Select OK.
+    expected: The purchase order should remain displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/intercompany-purchase-order-for-internal-use
+    title: Create and invoice an intercompany purchase order for internal use
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Accounts payable > Purchase orders > All purchase orders, and this recipe starts with the purchase order open.'
+  - 'Learn says the product receipt number is the same as the intercompany packing slip number, and that result is a business outcome.'
+
+- id: OOB-SCM-PROC-IC-INVOICE-001
+  title: Post an intercompany vendor invoice
+  entity: vendor invoice
+  app: Supply Chain Management
+  preconditions:
+  - The intercompany purchase order is open.
+  triggers:
+  - '(?i)^\s*post (an |the )?intercompany vendor invoice\b'
+  - '(?i)^\s*invoice (an |the )?intercompany purchase order\b'
+  required_fields: []
+  steps:
+  - action: 'On the Action Pane, select Invoice.'
+    expected: The Invoice commands should be displayed.
+    fixed: true
+  - action: Select Invoice.
+    expected: The vendor invoice should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/intercompany-purchase-order-for-internal-use
+    title: Create and invoice an intercompany purchase order for internal use
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says the vendor invoice number is the same as the intercompany customer invoice number, and that result is a business outcome.'
+
+- id: OOB-SCM-PROC-IC-PRICE-001
+  title: Allow intercompany price and discount edits
+  entity: customer
+  app: Supply Chain Management
+  preconditions:
+  - The customer record is open.
+  triggers:
+  - '(?i)^\s*allow intercompany price and discount edits\b'
+  - '(?i)^\s*set allow price edit on (an |the )?intercompany customer\b'
+  required_fields: []
+  steps:
+  - action: 'On the Action Pane, select the General tab.'
+    expected: The General commands should be displayed.
+    fixed: true
+  - action: Select Intercompany.
+    expected: The Intercompany page should open.
+    fixed: true
+  - action: Select Allow price edit.
+    expected: Allow price edit should be selected.
+    fixed: true
+  - action: Select Allow discount edit.
+    expected: Allow discount edit should be selected.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/intercompany-check-price-discrepancies
+    title: Check intercompany order price discrepancies
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Accounts receivable > Customers > All customers, and this recipe starts with the customer open.'
+  - 'Learn prints Select Allow price edit and Allow discount edit in both areas, and does not name those area labels beyond both areas.'
+
+- id: OOB-SCM-PROC-PO-RECEIPT-001
+  title: Record the receipt of goods on a purchase order
+  entity: purchase order
+  app: Supply Chain Management
+  preconditions:
+  - The confirmed purchase order is open.
+  triggers:
+  - '(?i)^\s*record (the )?receipt of goods on (a |the )?purchase order\b'
+  - '(?i)^\s*post (a |the )?product receipt on (a |the )?purchase order\b'
+  required_fields: []
+  steps:
+  - action: 'On the Action Pane, select Receive.'
+    expected: The Receive commands should be displayed.
+    fixed: true
+  - action: Select Product receipt.
+    expected: The product receipt dialog should open.
+    fixed: true
+  - action: Expand the Overview section.
+    expected: The Overview section should be displayed.
+    fixed: true
+  - action: Enter Product receipt using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Expand the Lines section.
+    expected: The Lines section should be displayed.
+    fixed: true
+  - action: Select OK.
+    expected: The purchase order should remain displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/record-receipt-goods-purchase-order
+    title: Record the receipt of goods on the purchase order
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says the Quantity field allows different options for the quantity to receive, and names Ordered quantity for this example.'
+  - 'Learn says Product receipt is a reference used as voucher for the product receipt journal.'
+  - 'Learn says a product receipt journal is created, and that result is a business outcome.'
+
+- id: OOB-SCM-PROC-PO-NEW-001
+  title: Create a purchase order
+  entity: purchase order
+  app: Supply Chain Management
+  preconditions:
+  - The All purchase orders page is open.
+  triggers:
+  - '(?i)^\s*create (a |the )?purchase order\b'
+  - '(?i)^\s*create (a |the )?purchase order header\b'
+  required_fields: []
+  steps:
+  - action: Select New.
+    expected: The Create purchase order dialog should open.
+    fixed: true
+  - action: Enter Vendor account using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Expand the General section.
+    expected: The General section should be displayed.
+    fixed: true
+  - action: Enter Site, Warehouse, and Receipt date using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Expand the Administration section.
+    expected: The Administration section should be displayed.
+    fixed: true
+  - action: Enter Orderer using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select OK.
+    expected: The purchase order should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchase-order
+    title: Create a purchase order
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Purchase orders > All purchase orders, and this recipe starts with that list open.'
+  - 'Learn uses demo vendor US-101 and that value is not copied here.'
+  - 'Learn says selecting a vendor copies address, invoice account, delivery terms, and delivery mode as defaults.'
+  - 'Learn says if you need to view the rest of the header, select Header.'
+
+- id: OOB-SCM-PROC-PO-LINE-001
+  title: Add a line to a purchase order
+  entity: purchase order
+  app: Supply Chain Management
+  preconditions:
+  - The purchase order is open.
+  triggers:
+  - '(?i)^\s*add (a |the )?line to (a |the )?purchase order\b'
+  - '(?i)^\s*add (a |the )?purchase order line\b'
+  required_fields: []
+  steps:
+  - action: Select Purchase order line.
+    expected: The Purchase order line commands should be displayed.
+    fixed: true
+  - action: Select Dimensions.
+    expected: The dimension selection dialog should open.
+    fixed: true
+  - action: Select the Color check box.
+    expected: The Color check box should be selected.
+    fixed: true
+  - action: Select OK.
+    expected: The purchase order lines should be displayed.
+    fixed: true
+  - action: Enter Item number, Color, and Quantity using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchase-order
+    title: Create a purchase order
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says products can use color, size, or style variants and storage dimensions such as site and warehouse.'
+  - 'Learn says if you select Save setup, the selected dimensions appear by default the next time you open the purchase order page.'
+  - 'Learn uses demo item T0004 and that value is not copied here.'
+  - 'Learn says Procurement category is used for lines that are expensed directly rather than going into inventory.'
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-order-overview
+    reason: Overview page of purchase order types and statuses with no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-order-creation
+    reason: Concept page describing manual purchase order creation; numbered clicks are on Create a purchase order.

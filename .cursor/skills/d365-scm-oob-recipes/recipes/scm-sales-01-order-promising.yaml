@@ -1,0 +1,355 @@
+area: scm-sales-order-promising
+recipes:
+  - id: OOB-SCM-SALES-ATP-EXCL-001
+    title: Exclude supply types from ATP calculations
+    entity: accounts receivable parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Accounts receivable parameters page is open.
+    triggers:
+      - '(?i)^\s*exclude (purchase|production|inbound transfer) supply from atp\b'
+      - '(?i)^\s*set atp supply exclusions on accounts receivable parameters\b'
+    required_fields: []
+    steps:
+      - action: Open the Shipments tab.
+        expected: The Shipments tab should be displayed.
+        fixed: true
+      - action: Expand the Delivery control FastTab.
+        expected: The Delivery control FastTab should be displayed.
+        fixed: true
+      - action: Enter ATP excl purchase orders, ATP excl production orders, and ATP excl inbound transfer orders using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/available-to-promise-supply-exclusions
+        title: Exclude purchase, production, or inbound transfer supply from ATP calculations (preview)
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Accounts receivable > Setup > Accounts receivable parameters, and this recipe starts with that page open.'
+      - 'Learn prints the ATP field group and the three ATP excl. fields.'
+      - 'Learn marks this page as a preview.'
+      - 'Learn does not print a Save label on this procedure.'
+
+  - id: OOB-SCM-SALES-DELIV-ALT-001
+    title: Open delivery alternatives on a sales order line
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The sales order is open and a line is selected.
+    triggers:
+      - '(?i)^\s*open delivery alternatives (on|for) (a |the )?sales order\b'
+      - '(?i)^\s*view delivery alternatives (on|for) (a |the )?sales order line\b'
+    required_fields: []
+    steps:
+      - action: Select Products and supply.
+        expected: The Products and supply commands should be displayed.
+        fixed: true
+      - action: Select Delivery alternatives.
+        expected: The Delivery alternatives page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/delivery-alternatives
+        title: Delivery alternatives
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn prints Select Products and supply > Delivery alternatives and Select Line details > Delivery > Delivery alternatives as two ways to open the page.'
+      - This recipe uses the Products and supply path and starts with the sales order open.
+      - 'Learn names the Product, Delivery alternatives, Availability information, and Impact of selected alternative FastTabs and does not print a required click on those FastTabs.'
+
+  - id: OOB-SCM-SALES-DELIV-ALT-LINE-001
+    title: Open delivery alternatives from line details
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The sales order is open and a line is selected.
+    triggers:
+      - '(?i)^\s*open delivery alternatives from line details\b'
+    required_fields: []
+    steps:
+      - action: Select Line details.
+        expected: The Line details FastTab should be displayed.
+        fixed: true
+      - action: Select the Delivery tab.
+        expected: The Delivery tab should be displayed.
+        fixed: true
+      - action: Select Delivery alternatives.
+        expected: The Delivery alternatives page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/delivery-alternatives
+        title: Delivery alternatives
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn prints Select Line details > Delivery > Delivery alternatives.'
+      - 'Learn does not print a separate control label for the Delivery tab beyond that path.'
+
+  - id: OOB-SCM-SALES-DSCHED-NEW-001
+    title: Create a sales order delivery schedule
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The sales order is open and a line is selected.
+    triggers:
+      - '(?i)^\s*create (a |the )?sales order delivery schedule\b'
+      - '(?i)^\s*add (a |the )?delivery schedule (on|to) (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: Select Sales order line.
+        expected: The Sales order line commands should be displayed.
+        fixed: true
+      - action: Select Delivery schedule.
+        expected: The Delivery schedule page should open.
+        fixed: true
+      - action: Enter Quantity using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select New.
+        expected: A new delivery schedule line should be displayed.
+        fixed: true
+      - action: Enter Quantity and Requested ship date using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The sales order should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/create-delivery-schedule
+        title: Create delivery schedule
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to All sales orders and create an order first, and this recipe starts with the sales order open and a line selected.'
+      - 'Learn prints Select Sales order line and Select Delivery schedule.'
+      - 'Learn names Quantity, Requested ship date, Total, Remaining, and the Charges conversion FastTab options Copy gross amounts and Allocate to delivery lines.'
+      - 'Learn uses demo quantity and date offsets and those values are not copied here.'
+
+  - id: OOB-SCM-SALES-DSCHED-PACK-001
+    title: Post a packing slip for a sales order delivery schedule
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The sales order with a delivery schedule is open.
+    triggers:
+      - '(?i)^\s*post (a |the )?packing slip for (a |the )?sales order delivery schedule\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Pick and pack.'
+        expected: The Pick and pack commands should be displayed.
+        fixed: true
+      - action: Select Post packing slip.
+        expected: The packing slip posting dialog should open.
+        fixed: true
+      - action: Expand the Parameters section.
+        expected: The Parameters section should be displayed.
+        fixed: true
+      - action: Enter Quantity and Print packing slip using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The confirmation prompt should be displayed.
+        fixed: true
+      - action: Select Yes.
+        expected: The packing slip posting dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/create-delivery-schedule
+        title: Create delivery schedule
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn prints On the Action Pane, select Pick and pack and Select Post packing slip.'
+      - 'Learn says to set Quantity to All and Print packing slip to Yes, and those values are tester-supplied.'
+      - 'Learn says the packing slip is created for the delivery schedule lines and not the original commercial line, and that result is a business outcome.'
+
+  - id: OOB-SCM-SALES-DD-CREATE-001
+    title: Create a direct delivery from a sales order
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The sales order is open and its lines are entered.
+    triggers:
+      - '(?i)^\s*create (a |the )?direct delivery from (a |the )?sales order\b'
+      - '(?i)^\s*set (an |the )?individual (sales )?order for direct delivery\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Sales order.'
+        expected: The Sales order commands should be displayed.
+        fixed: true
+      - action: Select Direct delivery.
+        expected: The Create delivery page should open.
+        fixed: true
+      - action: Enter Include all and Vendor account using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Create delivery page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/ship-orders-direct-deliveries
+        title: Ship orders as direct deliveries
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Accounts receivable > Orders > All sales orders, and this recipe starts with the sales order open.'
+      - 'Learn prints On the Action Pane, select Sales order, then select Direct delivery.'
+      - 'Learn names Include all and Vendor account on the Create delivery page.'
+      - 'Learn says a message informs you that the purchase order has now been created, and that result is a business outcome.'
+
+  - id: OOB-SCM-SALES-DD-CONFIRM-001
+    title: Confirm and receive a direct delivery purchase order
+    entity: purchase order
+    app: Supply Chain Management
+    preconditions:
+      - The related direct delivery purchase order is open.
+    triggers:
+      - '(?i)^\s*confirm and receive (a |the )?direct delivery purchase order\b'
+      - '(?i)^\s*post (a |the )?product receipt (on|for) (a |the )?direct delivery purchase order\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Purchase.'
+        expected: The Purchase commands should be displayed.
+        fixed: true
+      - action: Select Confirmation.
+        expected: The confirmation dialog should open.
+        fixed: true
+      - action: Select OK.
+        expected: The confirmation dialog should close.
+        fixed: true
+      - action: 'On the Action Pane, select Receive.'
+        expected: The Receive commands should be displayed.
+        fixed: true
+      - action: Select Product receipt.
+        expected: The product receipt dialog should open.
+        fixed: true
+      - action: Enter Product receipt using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The product receipt dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/ship-orders-direct-deliveries
+        title: Ship orders as direct deliveries
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn prints On the Action Pane, select Purchase, Select Confirmation, then Receive and Product receipt.'
+      - 'Learn says the originating sales order status is automatically updated to Delivered after the product receipt, and that status is a business outcome.'
+
+  - id: OOB-SCM-SALES-DD-MARK-001
+    title: Mark a sales order line for direct delivery
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The sales order is open and a line is selected.
+    triggers:
+      - '(?i)^\s*mark (a |the )?sales order line for direct delivery\b'
+      - '(?i)^\s*set (the )?direct delivery field on (a |the )?sales order line\b'
+    required_fields: []
+    steps:
+      - action: Expand the Line details section.
+        expected: The Line details section should be displayed.
+        fixed: true
+      - action: Select the Delivery tab.
+        expected: The Delivery tab should be displayed.
+        fixed: true
+      - action: Enter Direct delivery using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The sales order should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/ship-orders-direct-deliveries
+        title: Ship orders as direct deliveries
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn prints Expand the Line details section, then select the Delivery tab, and Select Yes in the Direct delivery field.'
+      - 'Learn names the Direct delivery workbench reached by searching Direct delivery and does not make that search a required click in this recipe.'
+
+  - id: OOB-SCM-SALES-PACK-POST-001
+    title: Post a packing slip for a sales order without warehousing
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^\s*post (a |the )?packing slip for (a |the )?sales order without warehousing\b'
+      - '(?i)^\s*ship (a |the )?sales order without warehousing\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Pick and pack.'
+        expected: The Pick and pack commands should be displayed.
+        fixed: true
+      - action: Select Post packing slip.
+        expected: The packing slip posting dialog should open.
+        fixed: true
+      - action: Expand the Parameters section.
+        expected: The Parameters section should be displayed.
+        fixed: true
+      - action: Enter Quantity and Print packing slip using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The confirmation prompt should be displayed.
+        fixed: true
+      - action: Select Yes.
+        expected: The packing slip posting dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/ship-sales-orders-without-warehousing
+        title: Ship sales orders without warehousing
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Sales and marketing > Sales orders > All sales orders, and this recipe starts with the sales order open.'
+      - 'Learn names Quantity values All, Deliver now, and Picked, and Print packing slip.'
+      - 'Learn says posting can split by site or delivery address, and that split is a business outcome.'
+
+  - id: OOB-SCM-SALES-PACK-JRN-001
+    title: Open the packing slip journal for a sales order
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^\s*open (the )?packing slip journal for (a |the )?sales order\b'
+      - '(?i)^\s*view (the )?packing slip (journal )?documents for (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Pick and pack.'
+        expected: The Pick and pack commands should be displayed.
+        fixed: true
+      - action: Select Packing slip.
+        expected: The Packing slip journal page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/ship-sales-orders-without-warehousing
+        title: Ship sales orders without warehousing
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn prints On the Action Pane, select Pick and pack, then Select Packing slip.'
+      - 'Learn says the Packing slip journal page contains all packing slip documents generated for the order.'

@@ -1,0 +1,706 @@
+area: scm-cost-accounting-setup-dimensions
+recipes:
+  - id: OOB-SCM-CACC-ACCTSTRUCT-NEW-001
+    title: Create an account structure
+    entity: account structure
+    app: Supply Chain Management
+    preconditions:
+      - The Configure account structures page is open.
+    triggers:
+      - '(?i)^\s*create (an |a |the )?account structure\b'
+      - '(?i)^\s*add (an |a |the )?(new )?account structure\b'
+    required_fields: []
+    steps:
+      - action: On the Action pane, select New.
+        expected: The drop dialog should be displayed.
+        fixed: true
+      - action: Enter Account structure and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Create.
+        expected: The new account structure should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/create-account-structures?context=/dynamics365/context/supply-chain
+        title: Creating, modifying, and deleting account structures
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to General ledger > Chart of accounts > Structures > Configure account structures, and this recipe starts with that page open.
+      - Learn says the steps use a demo data company. That company is not a step.
+      - Learn does not say that Account structure or Description is required.
+      - Learn prints click New and click Create. This recipe uses Select for those controls.
+
+  - id: OOB-SCM-CACC-ACCTSTRUCT-SEGMENT-001
+    title: Add a segment to an account structure
+    entity: account structure
+    app: Supply Chain Management
+    preconditions:
+      - The account structure is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?segment to (an |a |the )?account structure\b'
+      - '(?i)^\s*add (a |the )?dimension segment on (an |a |the )?account structure\b'
+    required_fields: []
+    steps:
+      - action: In the Segments and allowed values, select Add segment.
+        expected: The dimensions list should be displayed.
+        fixed: true
+      - action: In the dimensions list, select the dimension to add to the account structure.
+        expected: The dimension should be selected.
+        fixed: true
+      - action: At the end of the list, select Add segment.
+        expected: The dimension should be added as a segment.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/create-account-structures?context=/dynamics365/context/supply-chain
+        title: Creating, modifying, and deleting account structures
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to repeat adding segments as needed and does not name which dimension to select.
+      - Learn prints click Add segment. This recipe uses Select.
+
+  - id: OOB-SCM-CACC-ACCTSTRUCT-CRITERIA-001
+    title: Set allowed values on an account structure
+    entity: account structure
+    app: Supply Chain Management
+    preconditions:
+      - The account structure is open with its segments added.
+    triggers:
+      - '(?i)^\s*set allowed values on (an |a |the )?account structure\b'
+      - '(?i)^\s*add criteria to (an |a |the )?account structure\b'
+    required_fields: []
+    steps:
+      - action: In the Allowed value details section, select the segment to edit the allowed values.
+        expected: The allowed value fields for that segment should be displayed.
+        fixed: true
+      - action: Enter Operator, Value, and through using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the Allowed value details section, select Apply.
+        expected: The Apply command should run for the allowed value details.
+        fixed: true
+      - action: In the Allowed value details section, select Add new criteria.
+        expected: A new criteria row should be ready.
+        fixed: true
+      - action: Enter Operator, Value, and through using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Apply.
+        expected: The Apply command should run for the new criteria.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/create-account-structures?context=/dynamics365/context/supply-chain
+        title: Creating, modifying, and deleting account structures
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select an option in the Operator field, such as is between and includes, and then type Value and through. This recipe does not enter the example values.
+      - Learn says to repeat the allowed-value steps as needed.
+      - Learn also prints grid steps that type CostCenter, MainAccount, and Department. Those field labels follow the walkthrough examples and are not entered here.
+      - Learn does not say that Operator, Value, or through is required.
+
+  - id: OOB-SCM-CACC-ACCTSTRUCT-ACTIVATE-001
+    title: Activate an account structure
+    entity: account structure
+    app: Supply Chain Management
+    preconditions:
+      - The draft account structure is open.
+    triggers:
+      - '(?i)^\s*activate (an |a |the )?(draft |new )?account structure\b'
+      - '(?i)^\s*validate and activate (an |a |the )?account structure\b'
+    required_fields: []
+    steps:
+      - action: On the Action pane, select Validate.
+        expected: The Validate command should run.
+        fixed: true
+      - action: On the Action pane, select Activate.
+        expected: The page should be ready for the next Activate selection.
+        fixed: true
+      - action: Select Activate.
+        expected: The Activate command should run.
+        fixed: true
+      - action: Select View activation status.
+        expected: A dialog box should appear showing the individual tasks, each task status, and completion time.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/create-account-structures?context=/dynamics365/context/supply-chain
+        title: Creating, modifying, and deleting account structures
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not describe what is displayed after Validate, and it does not name the dialog that the second Activate selection confirms.
+      - Learn also says you can select View on the Action Pane and then Activation status.
+      - Learn says not to cancel a running activation. Canceling resets the process, and resubmitting starts the work over from the beginning.
+      - Learn says account structure activation is not the same as dimension activation, it cannot be performed in maintenance mode, and posted transactions are not affected.
+      - Learn says if activation fails, the structure reverts to Draft status and the error is typically not displayed on the account structure form.
+
+  - id: OOB-SCM-CACC-ACCTSTRUCT-EDIT-001
+    title: Modify an existing account structure
+    entity: account structure
+    app: Supply Chain Management
+    preconditions:
+      - The account structure is selected on the Configure account structures page.
+    triggers:
+      - '(?i)^\s*modify (an |a |the )?(existing )?account structure\b'
+      - '(?i)^\s*edit (an |a |the )?(existing )?account structure\b'
+    required_fields: []
+    steps:
+      - action: Select Edit on the Action Pane.
+        expected: A draft copy of the account structure should be created.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Validate.
+        expected: The Validate command should run.
+        fixed: true
+      - action: Select Activate.
+        expected: The Activate command should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/create-account-structures?context=/dynamics365/context/supply-chain
+        title: Creating, modifying, and deleting account structures
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to update criteria, add or remove segments, or adjust ranges, and it does not name those fields in the modify section.
+      - Learn says Edit creates a draft copy while keeping the original active for ongoing transactions.
+      - The modify section says Select Activate once. The create walkthrough on this page selects Activate twice.
+
+  - id: OOB-SCM-CACC-ACCTSTRUCT-DELETE-001
+    title: Delete an account structure
+    entity: account structure
+    app: Supply Chain Management
+    preconditions:
+      - The Configure account structures page is open.
+      - Blocking unposted transactions that reference the account structure are already resolved.
+    triggers:
+      - '(?i)^\s*delete (an |a |the )?account structure\b'
+    required_fields: []
+    steps:
+      - action: Select the account structure to delete.
+        expected: The account structure should be selected.
+        fixed: true
+      - action: Select Delete on the Action Pane.
+        expected: The Delete command should run for the selected account structure.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/tasks/create-account-structures?context=/dynamics365/context/supply-chain
+        title: Creating, modifying, and deleting account structures
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not name a confirmation dialog after Delete.
+      - Learn says you cannot delete an account structure if unposted transactions reference it.
+
+  - id: OOB-SCM-CACC-BUD-PARAM-001
+    title: Set Budgeting parameters
+    entity: budgeting parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Budgeting parameters page is open.
+    triggers:
+      - '(?i)^\s*set (the )?budgeting parameters\b'
+      - '(?i)^\s*configure (the )?budgeting parameters\b'
+    required_fields: []
+    steps:
+      - action: Enter Allocation key, Use rules for budget transfers, Display legacy budget analysis inquiry, Default account structure, and Budget journal using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/basic-budgeting-overview-configuration?context=/dynamics365/context/supply-chain
+        title: Budgeting overview
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to start on the Budgeting parameters page, and this recipe starts with that page open.
+      - Learn says Default account structure is available if the Default the account structure in the budget register entry feature is enabled in Feature management.
+      - Learn says Budget journal is available if the Enable budget appropriation field is selected on the General Ledger parameters page.
+      - Learn also names Budget parameters page when describing Use rules for budget transfers. This recipe uses the Budgeting parameters page name from the configuration section.
+      - Learn does not print a Save label on this page.
+
+  - id: OOB-SCM-CACC-BUD-UPDATE-001
+    title: Update budget balances for a budget register entry
+    entity: budget register entry
+    app: Supply Chain Management
+    preconditions:
+      - The Budget register entries page is open.
+      - A budget register entry is selected.
+    triggers:
+      - '(?i)^\s*update budget balances for (a |the )?budget register entr(y|ies)\b'
+      - '(?i)^\s*update (the )?budget balances on (a |the )?budget register entr(y|ies)\b'
+    required_fields: []
+    steps:
+      - action: Select Update budget balances.
+        expected: The Update budget balances command should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/basic-budgeting-overview-configuration?context=/dynamics365/context/supply-chain
+        title: Budgeting overview
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Update budget balances for a selected budget register entry or multiple entries.
+      - Learn says that after budget balances are updated, the status of the budget register entry changes to Completed. That status change is a business outcome and is not an expected result of this recipe.
+      - Learn does not describe a dialog after Update budget balances on this page.
+
+  - id: OOB-SCM-CACC-BUD-EXCEL-001
+    title: Open the budget register entries Excel template
+    entity: budget register entry
+    app: Supply Chain Management
+    preconditions:
+      - The Budget register entries page is open.
+    triggers:
+      - '(?i)^\s*open (the )?budget register entries excel template\b'
+      - '(?i)^\s*open budget register entries in excel\b'
+    required_fields: []
+    steps:
+      - action: Select Open in Excel.
+        expected: The Excel template should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/basic-budgeting-overview-configuration?context=/dynamics365/context/supply-chain
+        title: Budgeting overview
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says you can open the Microsoft Excel template by selecting the Open in Excel button on the Budget register entries page.
+
+  - id: OOB-SCM-CACC-BUD-WORKSPACE-001
+    title: Configure the Ledger budgets and forecasts workspace
+    entity: ledger budgets and forecasts workspace
+    app: Supply Chain Management
+    preconditions:
+      - The Ledger budgets and forecasts workspace is open.
+    triggers:
+      - '(?i)^\s*configure (the )?ledger budgets and forecasts workspace\b'
+      - '(?i)^\s*configure my workspace on ledger budgets and forecasts\b'
+    required_fields: []
+    steps:
+      - action: Select Configure my workspace.
+        expected: The workspace configuration should be displayed.
+        fixed: true
+      - action: Enter the budget threshold percentage and financial dimension sets using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/basic-budgeting-overview-configuration?context=/dynamics365/context/supply-chain
+        title: Budgeting overview
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says you can personalize the budget threshold percentage and financial dimension sets by clicking Configure my workspace.
+      - Learn does not print the field labels inside the Configure my workspace dialog.
+      - Learn names the Expense over budget and Revenue under budget tabs.
+
+  - id: OOB-SCM-CACC-BUD-PERIOD-001
+    title: View period balances on the Actual vs budget inquiry
+    entity: budget inquiry
+    app: Supply Chain Management
+    preconditions:
+      - The Actual vs budget inquiry page is open.
+    triggers:
+      - '(?i)^\s*view period balances on (the )?actual vs budget inquiry\b'
+      - '(?i)^\s*open period balances for (a |the )?budget inquiry line\b'
+    required_fields: []
+    steps:
+      - action: Select a line on the inquiry page.
+        expected: The line should be selected.
+        fixed: true
+      - action: Select Period balances.
+        expected: Budget and actual amounts spread across fiscal periods should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/basic-budgeting-overview-configuration?context=/dynamics365/context/supply-chain
+        title: Budgeting overview
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also names the Budget account entries page and the General journal entries page as drill-through pages and does not print those open commands on this page.
+
+  - id: OOB-SCM-CACC-CE-NEW-001
+    title: Create a cost element dimension
+    entity: cost element dimension
+    app: Supply Chain Management
+    preconditions:
+      - The Cost element dimensions page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?cost element dimension\b'
+      - '(?i)^\s*create (new )?cost elements\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new cost element dimension record should be ready.
+        fixed: true
+      - action: Enter Name, Data connector for dimension members, and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save command should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cost-accounting/tasks/create-cost-elements?context=/dynamics365/context/supply-chain
+        title: Create cost elements
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Cost accounting > Dimensions > Cost element dimensions, and this recipe starts with that page open.
+      - Learn says this procedure uses a demo company. That company is not a step.
+      - Learn does not say that Name, Data connector for dimension members, or Description is required.
+
+  - id: OOB-SCM-CACC-CE-CONNECTOR-001
+    title: Configure the cost element dimension member provider
+    entity: cost element dimension
+    app: Supply Chain Management
+    preconditions:
+      - The cost element dimension is open.
+    triggers:
+      - '(?i)^\s*configure (the )?cost element dimension member provider\b'
+      - '(?i)^\s*configure (the )?data connector for (a |the )?cost element dimension\b'
+    required_fields: []
+    steps:
+      - action: Select Configure dimension member provider.
+        expected: The dimension member provider page should be displayed.
+        fixed: true
+      - action: Enter Chart of accounts using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select New.
+        expected: A new filter row should be ready.
+        fixed: true
+      - action: Mark the selected row in the list.
+        expected: The selected row should be marked.
+        fixed: true
+      - action: Enter From main account and To main account using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The OK command should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cost-accounting/tasks/create-cost-elements?context=/dynamics365/context/supply-chain
+        title: Create cost elements
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Shared to use the shared chart of accounts. Shared is a demo choice and is not a step in this recipe.
+      - Learn says to apply filters to accounts to meet the criteria and does not print every filter control.
+      - Learn does not say that Chart of accounts, From main account, or To main account is required.
+
+  - id: OOB-SCM-CACC-CE-IMPORT-001
+    title: Import cost element dimension members
+    entity: cost element dimension
+    app: Supply Chain Management
+    preconditions:
+      - The cost element dimension is open.
+    triggers:
+      - '(?i)^\s*import (the )?cost element dimension members\b'
+      - '(?i)^\s*import main accounts as cost elements\b'
+    required_fields: []
+    steps:
+      - action: Select Import dimension members.
+        expected: The import dialog should be displayed.
+        fixed: true
+      - action: Select OK.
+        expected: The OK command should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cost-accounting/tasks/create-cost-elements?context=/dynamics365/context/supply-chain
+        title: Create cost elements
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Import dimension members imports main accounts into Cost accounting and uses them as cost elements. That import result is a business outcome and is not an expected result of this recipe.
+
+  - id: OOB-SCM-CACC-CE-VIEW-001
+    title: View cost element dimension members
+    entity: cost element dimension
+    app: Supply Chain Management
+    preconditions:
+      - The cost element dimension is open.
+    triggers:
+      - '(?i)^\s*view (the )?cost element dimension members\b'
+      - '(?i)^\s*view imported accounts as cost elements\b'
+    required_fields: []
+    steps:
+      - action: Select View dimension members.
+        expected: The dimension members should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/cost-accounting/tasks/create-cost-elements?context=/dynamics365/context/supply-chain
+        title: Create cost elements
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says View dimension members shows the imported ledger accounts as cost elements.
+
+  - id: OOB-SCM-CACC-CFO-MEASURE-001
+    title: Update the CFO workspace Entity Store measures
+    entity: CFO workspace
+    app: Supply Chain Management
+    preconditions:
+      - The Entity Store page is open.
+    triggers:
+      - '(?i)^\s*update (the )?(ledgeractivitymeasure and budgetactivitymeasure|cfo workspace entity store) measures\b'
+      - '(?i)^\s*refresh (the )?cfo workspace measures on (the )?entity store page\b'
+    required_fields: []
+    steps:
+      - action: Select LedgerActivityMeasure.
+        expected: The LedgerActivityMeasure measure should be selected.
+        fixed: true
+      - action: Update the LedgerActivityMeasure measure.
+        expected: The LedgerActivityMeasure update command should run.
+        fixed: true
+      - action: Select BudgetActivityMeasure.
+        expected: The BudgetActivityMeasure measure should be selected.
+        fixed: true
+      - action: Update the BudgetActivityMeasure measure.
+        expected: The BudgetActivityMeasure update command should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/cfo-workspace?context=/dynamics365/context/supply-chain
+        title: Add financial dimensions to the CFO workspace
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says that in Microsoft Dynamics 365 Finance, on the Entity Store page, update the LedgerActivityMeasure and the BudgetActivityMeasure measures.
+      - Learn does not print the update command label on the Entity Store page.
+      - Learn says the CFO workspace Overview tab and Financial tab reports are backed by LedgerActivityMeasure and BudgetActivityMeasure.
+
+  - id: OOB-SCM-CACC-CFO-RESOURCE-001
+    title: Open the LedgerCFO workspace Power BI resource
+    entity: CFO workspace
+    app: Supply Chain Management
+    preconditions:
+      - Application Explorer is open in Microsoft Visual Studio.
+    triggers:
+      - '(?i)^\s*open (the )?ledgercfo workspace (power bi )?resource\b'
+      - '(?i)^\s*open ledgercfoworkspacepbix from application explorer\b'
+    required_fields: []
+    steps:
+      - action: Search for LedgerCFO.
+        expected: LedgerCFO should be displayed in Application Explorer.
+        fixed: true
+      - action: Under Resources, open LedgerCFOWorkspacePBIX.
+        expected: The resource should open in Microsoft Power BI Desktop.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/cfo-workspace?context=/dynamics365/context/supply-chain
+        title: Add financial dimensions to the CFO workspace
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open Application Explorer in Microsoft Visual Studio and search for LedgerCFO. This recipe starts with Application Explorer open.
+      - Learn says that when the resource opens in Microsoft Power BI Desktop, the next steps continue there.
+
+  - id: OOB-SCM-CACC-CFO-GETDATA-001
+    title: Load LedgerActivityMeasure_DimensionCombination in Power BI Desktop
+    entity: CFO workspace
+    app: Supply Chain Management
+    preconditions:
+      - LedgerCFOWorkspacePBIX is open in Microsoft Power BI Desktop.
+    triggers:
+      - '(?i)^\s*load ledgeractivitymeasure_dimensioncombination (in|into) power bi desktop\b'
+      - '(?i)^\s*connect (the )?cfo workspace report to ledgeractivitymeasure_dimensioncombination\b'
+    required_fields: []
+    steps:
+      - action: Select Get Data.
+        expected: The Get Data options should be displayed.
+        fixed: true
+      - action: Select SQL Server database.
+        expected: The SQL Server database connection dialog should be displayed.
+        fixed: true
+      - action: Select Connect.
+        expected: The SQL Server database dialog should be displayed.
+        fixed: true
+      - action: Enter the server name and database using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select DirectQuery.
+        expected: DirectQuery should be selected.
+        fixed: true
+      - action: Select OK.
+        expected: The Navigator should be displayed.
+        fixed: true
+      - action: Search for LedgerActivityMeasure_DimensionCombination.
+        expected: LedgerActivityMeasure_DimensionCombination should be displayed.
+        fixed: true
+      - action: Select LedgerActivityMeasure_DimensionCombination.
+        expected: LedgerActivityMeasure_DimensionCombination should be selected.
+        fixed: true
+      - action: Select Load.
+        expected: The table should be loaded in the Fields list.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/cfo-workspace?context=/dynamics365/context/supply-chain
+        title: Add financial dimensions to the CFO workspace
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to enter the server name and enter AxDW as the database. Those values are Test Data and are not typed in this recipe.
+      - Learn says that in the Fields list, rename the table Financial dimensions so that it is easy to identify. That rename is a tip, not a required step.
+      - Learn does not print the Navigator title.
+
+  - id: OOB-SCM-CACC-CFO-REL-001
+    title: Create the CFO workspace financial dimension relationship
+    entity: CFO workspace
+    app: Supply Chain Management
+    preconditions:
+      - LedgerCFOWorkspacePBIX is open in Microsoft Power BI Desktop with LedgerActivityMeasure_DimensionCombination loaded.
+    triggers:
+      - '(?i)^\s*create (the )?cfo workspace financial dimension relationship\b'
+      - '(?i)^\s*relate general ledger activities to ledgeractivitymeasure_dimensioncombination\b'
+    required_fields: []
+    steps:
+      - action: Select Manage Relationships.
+        expected: The Manage Relationships dialog should be displayed.
+        fixed: true
+      - action: Select New.
+        expected: The relationship dialog should be displayed.
+        fixed: true
+      - action: In the first field, select General Ledger Activities.
+        expected: General Ledger Activities should be selected.
+        fixed: true
+      - action: Select LedgerDimension.
+        expected: LedgerDimension should be selected.
+        fixed: true
+      - action: In the second field, select LedgerActivityMeasure_DimensionCombination.
+        expected: LedgerActivityMeasure_DimensionCombination should be selected.
+        fixed: true
+      - action: Select the DimensionCombinationRECID header.
+        expected: DimensionCombinationRECID should be selected.
+        fixed: true
+      - action: In the Cardinality field, select Many to One.
+        expected: Many to One should be selected.
+        fixed: true
+      - action: Change the Cross filter direction value to Single.
+        expected: Cross filter direction should show Single.
+        fixed: true
+      - action: Select Make this relationship active.
+        expected: Make this relationship active should be selected.
+        fixed: true
+      - action: Select Assume referential integrity.
+        expected: Assume referential integrity should be selected.
+        fixed: true
+      - action: Select OK.
+        expected: The relationship dialog should close.
+        fixed: true
+      - action: Select Close.
+        expected: The Manage Relationships dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/cfo-workspace?context=/dynamics365/context/supply-chain
+        title: Add financial dimensions to the CFO workspace
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says that if the table was renamed, select Financial dimensions in the second field instead of LedgerActivityMeasure_DimensionCombination.
+      - Learn says to select both Make this relationship active and Assume referential integrity, then select OK, and then select Close.
+
+  - id: OOB-SCM-CACC-CFO-FILTER-001
+    title: Add financial dimensions to the CFO workspace report filters
+    entity: CFO workspace
+    app: Supply Chain Management
+    preconditions:
+      - LedgerCFOWorkspacePBIX is open in Microsoft Power BI Desktop with the financial dimension relationship created.
+    triggers:
+      - '(?i)^\s*add financial dimensions to (the )?cfo workspace report filters\b'
+      - '(?i)^\s*drag financial dimensions to (the )?cfo workspace report-level filters\b'
+    required_fields: []
+    steps:
+      - action: Drag the financial dimensions that you want to the report-level filters.
+        expected: The selected financial dimensions should appear in the report-level filters.
+        fixed: true
+      - action: Save the Power BI report.
+        expected: The Power BI report should be saved.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/cfo-workspace?context=/dynamics365/context/supply-chain
+        title: Add financial dimensions to the CFO workspace
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says that in the Fields list you see the table and the available financial dimensions.
+      - Learn says Save your changes and does not print a Save control label.
+
+  - id: OOB-SCM-CACC-CFO-SYNC-001
+    title: Synchronize and build the CFO workspace project
+    entity: CFO workspace
+    app: Supply Chain Management
+    preconditions:
+      - The Visual Studio project for the CFO workspace is open.
+    triggers:
+      - '(?i)^\s*synchronize and build (the )?cfo workspace project\b'
+      - '(?i)^\s*synchronize (the )?cfo workspace project in (the )?aot\b'
+    required_fields: []
+    steps:
+      - action: In the Application Object Tree, right-click the project.
+        expected: The project shortcut menu should be displayed.
+        fixed: true
+      - action: Select Synchronize.
+        expected: The Synchronize command should run.
+        fixed: true
+      - action: Build the project.
+        expected: The project build should run.
+        fixed: true
+      - action: Open the application.
+        expected: The application should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/cfo-workspace?context=/dynamics365/context/supply-chain
+        title: Add financial dimensions to the CFO workspace
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to build the project and then open the application to view the results. Viewing the results is not an expected business outcome of this recipe.
+      - Learn does not print the Build command path beyond Build your project.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/cost-accounting/cost-accounting-home-page?context=/dynamics365/context/supply-chain
+    reason: Overview page with a learning map and quick links, no numbered user action sequence
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/cost-accounting/terms-cost-accounting?context=/dynamics365/context/supply-chain
+    reason: Terminology glossary with no user action sequence
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/fiscal-calendars-fiscal-years-periods?context=/dynamics365/context/supply-chain
+    reason: Concept page on fiscal calendars that does not print the create, delete, or divide commands
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/ledger-subledger?context=/dynamics365/context/supply-chain
+    reason: Overview page on ledger and subledger accounting, no numbered user action sequence
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-dimensions?context=/dynamics365/context/supply-chain
+    reason: Concept page on financial dimension types that points to Define financial dimensions for the click path
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/default-dimensions?context=/dynamics365/context/supply-chain
+    reason: Concept page on how financial dimensions post, no numbered user action sequence
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/cost-accounting/cost-dimension?context=/dynamics365/context/supply-chain
+    reason: Hub page that links to other Cost accounting dimension articles and has no user action sequence of its own
+  - url: https://learn.microsoft.com/en-us/dynamics365/finance/cost-accounting/cost-elements?context=/dynamics365/context/supply-chain
+    reason: Concept page on cost element dimensions, no numbered user action sequence

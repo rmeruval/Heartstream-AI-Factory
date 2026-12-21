@@ -1,0 +1,872 @@
+area: scm-whmob-signin-menus
+recipes:
+- id: OOB-SCM-WHMOB-QRCODE-ENABLE-001
+  title: Enable QR code sign-in on a Warehouse Management mobile app connection
+  entity: Warehouse Management mobile app connection
+  app: Supply Chain Management
+  preconditions:
+  - The Warehouse Management mobile app is open on an Android or iOS/iPadOS device.
+  triggers:
+  - (?i)^\s*enable qr code sign-in (on |for )?(a |the )?warehouse management mobile app connection\b
+  - (?i)^\s*set qrcode to yes on (a |the )?warehouse management mobile app connection\b
+  required_fields: []
+  steps:
+  - action: Select Tap to change.
+    expected: The connection choices should be displayed.
+    fixed: true
+  - action: Choose the connection.
+    expected: The chosen connection should be selected.
+    fixed: true
+  - action: Select Edit connection settings.
+    expected: The Edit connection screen should open.
+    fixed: true
+  - action: Enter Authentication method and QRCode using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Save.
+    expected: The Edit connection screen should remain available.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/authenticate-qr-code
+    title: QR code and PIN sign-in for the Warehouse Management mobile app
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to open the Warehouse Management mobile app, and this recipe starts with the app open.
+  - Learn says Authentication method is Username and password and QRCode is Yes.
+  - Learn says remaining connection fields follow Manually configure the application.
+  - Learn says QR code and PIN sign-in is not supported on Windows.
+  - Learn says the app handles broker selection automatically when QRCode is enabled.
+- id: OOB-SCM-WHMOB-QRCODE-SIGNIN-001
+  title: Sign in to the Warehouse Management mobile app with a sign-in QR code and PIN
+  entity: Warehouse Management mobile app
+  app: Supply Chain Management
+  preconditions:
+  - The Warehouse Management mobile app is open on an Android or iOS/iPadOS device.
+  triggers:
+  - (?i)^\s*sign in to (the )?warehouse management mobile app (with |using )?(a |the )?(sign-in )?qr code\b
+  - (?i)^\s*scan (a |the )?sign-in qr code (and enter (a |the )?pin )?for (the )?warehouse management mobile app\b
+  required_fields: []
+  steps:
+  - action: Allow camera access if prompted and scan the sign-in QR code issued to you.
+    expected: The Microsoft Entra ID PIN prompt should appear.
+    fixed: true
+  - action: Enter PIN using Test Data.
+    expected: The entered value should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/authenticate-qr-code
+    title: QR code and PIN sign-in for the Warehouse Management mobile app
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to open the Warehouse Management mobile app, and this recipe starts with the app open.
+  - Learn says if the worker is using a temporary PIN, follow the prompts to change it.
+  - Learn says after Microsoft Entra ID authenticates the worker, complete the Supply Chain Management worker sign-in if required,
+    and that result is a business outcome.
+  - Learn says a connection setup QR code is not interchangeable with a sign-in QR code.
+- id: OOB-SCM-WHMOB-USER-CREATE-001
+  title: Create a Supply Chain Management user record for a warehouse mobile device worker
+  entity: user
+  app: Supply Chain Management
+  preconditions:
+  - The Users page is open.
+  triggers:
+  - (?i)^\s*create (a |the )?supply chain management user record for (a |the )?warehouse (mobile device )?worker\b
+  - (?i)^\s*set up (a |the )?user record for (a |the )?warehouse mobile device worker\b
+  required_fields: []
+  steps:
+  - action: On the Action Pane, select New.
+    expected: A new user record should appear.
+    fixed: true
+  - action: Enter User ID, User name, Provider, Email, Telemetry ID, Company, Person, and Enabled using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: On the User's roles FastTab, assign the Warehouse mobile device user role to the user account.
+    expected: The Warehouse mobile device user role should appear on the User's roles FastTab.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/mobile-device-work-users
+    title: Mobile device user accounts
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to System administration > Users > Users, and this recipe starts with that page open.
+  - Learn says Email is the User principal name of the Microsoft Entra ID account.
+  - Learn says the user must have the Warehouse mobile device user role to sign in to the warehouse app.
+  - Learn says Provider and Telemetry ID stay at their default values.
+- id: OOB-SCM-WHMOB-WORKER-CREATE-001
+  title: Create a warehouse worker record and mobile device user account
+  entity: warehouse worker
+  app: Supply Chain Management
+  preconditions:
+  - The Worker page is open.
+  triggers:
+  - (?i)^\s*create (a |the )?warehouse worker record (and mobile device user account)?\b
+  - (?i)^\s*set up (a |the )?mobile device user account on (a |the )?warehouse worker\b
+  required_fields: []
+  steps:
+  - action: On the Action Pane, select New.
+    expected: A new worker record should appear.
+    fixed: true
+  - action: Enter Worker using Test Data.
+    expected: The entered value should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Select.
+    expected: The Worker field should show the selected employee record.
+    fixed: true
+  - action: On the Action Pane, select Save.
+    expected: The worker record should remain open.
+    fixed: true
+  - action: Enter Container packing policy and Packing profile ID using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Enter Site, Warehouse, and Location using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Enter User ID, User name, Default warehouse, Menu name, Inactive, and Default user using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Enter Allow pick location override, Allow put location override, Allow sales over picking, Allow transfer order
+      over picking, Allow movement of inventory with associated work, Allow manual item reallocation, Is a cycle count supervisor,
+      Maximum percentage limit, Maximum quantity limit, and Maximum value limit using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: On the Action Pane, select Save.
+    expected: The Set password dialog box should appear if a new mobile device user account was added.
+    fixed: true
+  - action: Enter the simple password two times using Test Data.
+    expected: The entered value should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Save password.
+    expected: The Set password dialog box should close.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/mobile-device-work-users
+    title: Mobile device user accounts
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Warehouse management > Setup > Worker, and this recipe starts with that page open.
+  - Learn names the Profile, Default packing station, Users, and Work FastTabs.
+  - Learn says the Worker value must match the Person value on the related Supply Chain Management user record.
+  - Learn says a mobile device user account is automatically deactivated if a worker enters the wrong password five times
+    in a row.
+  - The password value is tester-supplied and is not copied from Learn.
+- id: OOB-SCM-WHMOB-WORKER-LOCALE-001
+  title: Set language, number formats, and time zone for a warehouse app user
+  entity: user
+  app: Supply Chain Management
+  preconditions:
+  - The Users page is open and the user record for the warehouse worker is open.
+  triggers:
+  - (?i)^\s*set (the )?(language|number formats|time zone) for (a |the )?warehouse app user\b
+  - (?i)^\s*set user options for (a |the )?warehouse app user\b
+  required_fields: []
+  steps:
+  - action: On the Action Pane, select User options.
+    expected: The user options page should open.
+    fixed: true
+  - action: Enter Language, Date, time, and number format, and Time zone using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/mobile-device-work-users
+    title: Mobile device user accounts
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Warehouse management > Setup > Worker, note the Worker value, then go to System administration > Users
+    > Users and open the user whose Person column shows that Worker value.
+  - Learn says Language also controls the number format shown in the warehouse app.
+  - Learn says User ID values on the Users page are not related to the User ID values on the Users FastTab of the Worker page.
+- id: OOB-SCM-WHMOB-CAMERA-MARKER-001
+  title: Customize the bar code scan marker in the Warehouse Management mobile app
+  entity: Warehouse Management mobile app camera settings
+  app: Supply Chain Management
+  preconditions:
+  - The Settings page of the Warehouse Management mobile app is open.
+  triggers:
+  - (?i)^\s*customize (the )?bar code scan marker\b
+  - (?i)^\s*set (the )?scan marker (color|thickness) in (the )?warehouse management mobile app\b
+  required_fields: []
+  steps:
+  - action: Select Camera.
+    expected: The Camera settings should open.
+    fixed: true
+  - action: Select Scan marker color.
+    expected: The scan marker color choices should be displayed.
+    fixed: true
+  - action: Select Scan marker thickness.
+    expected: The scan marker thickness choices should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/scan-bar-codes-using-a-camera
+    title: Scan bar codes using a camera in the Warehouse Management mobile app
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Settings > Camera, and this recipe starts with the Settings page open.
+  - Learn prints Peach (default) for Scan marker color on this page.
+  - The user settings page prints Yellow (default) for Scan marker color.
+  - Learn prints Thin, Normal (default), Medium, Thick, and Extra thick for Scan marker thickness.
+- id: OOB-SCM-WHMOB-SCANNER-INTENT-001
+  title: Configure mobile device intent output for Warehouse Management mobile app bar code scanning
+  entity: mobile device scanner settings
+  app: Supply Chain Management
+  preconditions:
+  - The mobile device native scanner settings page is open.
+  triggers:
+  - (?i)^\s*configure (the )?mobile device (to use )?intent output for (warehouse management mobile app )?bar code scanning\b
+  - (?i)^\s*set up (the )?mobile device intent output for (the )?warehouse management mobile app\b
+  required_fields: []
+  steps:
+  - action: Enter Intent output, Intent action, Intent type, Intent category, and Extra key using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/adv-scanner-config
+    title: Advanced bar code scanner configuration
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - Learn says the names and locations of these settings vary by device and to see the device documentation.
+  - Learn names Intent output, Intent action, Intent type, Intent category, and Extra key.
+  - Learn says Intent action is com.microsoft.warehousemanagement.BARCODE and Intent type is Broadcast intent.
+  - Learn says bar code data must arrive as a string value for the com.symbol.datawedge.data_string key.
+  - Learn says intent output often replaces keystroke output and the device should not use both at the same time.
+  - Learn says to verify by scanning a known barcode on a field in the Warehouse Management mobile app.
+- id: OOB-SCM-WHMOB-FIELD-NAMES-001
+  title: Create default warehouse app field names and set input mode
+  entity: warehouse app field names
+  app: Supply Chain Management
+  preconditions:
+  - The Warehouse app field names page is open.
+  triggers:
+  - (?i)^\s*create default (setup for )?warehouse app field names\b
+  - (?i)^\s*configure warehouse app field names\b
+  required_fields: []
+  steps:
+  - action: Select Create default setup.
+    expected: The field names that the warehouse mobile device workflows use should appear.
+    fixed: true
+  - action: Enter Preferred input mode and Input type using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/configure-field-names-priorities
+    title: Configure fields for the Warehouse Management mobile app
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - Learn says that in a new company, select Create default setup on the Warehouse app field names page.
+  - Learn does not print a navigation path on this page.
+  - Learn names Preferred input mode and Input type, and lists Selection, Date, Alpha, and Numeric as Input type options.
+  - Learn says mobile app fields cannot be renamed.
+- id: OOB-SCM-WHMOB-FIELD-PRIORITY-001
+  title: Create default warehouse app field priority groups
+  entity: warehouse app field priority
+  app: Supply Chain Management
+  preconditions:
+  - The Warehouse app field priority page is open.
+  triggers:
+  - (?i)^\s*create default (setup for )?warehouse app field priority\b
+  - (?i)^\s*configure warehouse app field priority\b
+  required_fields: []
+  steps:
+  - action: Select Create default setup.
+    expected: A default set of priority groups should appear.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/configure-field-names-priorities
+    title: Configure fields for the Warehouse Management mobile app
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - Learn says that if you select Create default setup, a default set of priority groups is generated.
+  - Learn says the task page shows only three priority groups.
+  - Learn does not print a navigation path on this page.
+- id: OOB-SCM-WHMOB-MENU-SETUP-001
+  title: Create or edit a mobile device menu
+  entity: mobile device menu
+  app: Supply Chain Management
+  preconditions:
+  - The Mobile device menu page is open.
+  triggers:
+  - (?i)^\s*(create|set up|edit) (a |the )?mobile device menu\b
+  - (?i)^\s*add (a |the )?menu item to (a |the )?mobile device menu\b
+  required_fields: []
+  steps:
+  - action: On the Action Pane, select New, or select the menu in the list pane and select Edit.
+    expected: The menu header should be available.
+    fixed: true
+  - action: Enter Name and Description using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: In the Available menus and menu items column, select a menu item or submenu.
+    expected: The menu item or submenu should be selected.
+    fixed: true
+  - action: Select the right arrow button to move the selected item to the Menu structure column.
+    expected: The selected item should appear in the Menu structure column.
+    fixed: true
+  - action: Use the up arrow and down arrow buttons next to the Menu structure column to arrange the items.
+    expected: The menu structure order should change.
+    fixed: true
+  - action: On the Action Pane, select Save.
+    expected: The Action Pane should remain available.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/mobile-device-menu-items
+    title: Create and configure mobile device menu items
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Warehouse management > Setup > Mobile device > Mobile device menu, and this recipe starts with that
+    page open.
+  - Learn says Name is internal, must be unique, and cannot be edited after the record is saved.
+  - Learn says to hide a detour item, right-click it in the Menu structure column and select Hide.
+- id: OOB-SCM-WHMOB-LP-BUILD-001
+  title: Create a License plate build mobile device menu item
+  entity: mobile device menu item
+  app: Supply Chain Management
+  preconditions:
+  - The Mobile device menu items page is open.
+  triggers:
+  - (?i)^\s*create (a |the )?license plate build (mobile device )?menu item\b
+  required_fields: []
+  steps:
+  - action: On the Action Pane, select New.
+    expected: A new mobile device menu item record should appear.
+    fixed: true
+  - action: Enter Menu item name, Title, and Mode using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Enter Use process guide and Barcode data policy using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: On the Action Pane, select Save.
+    expected: The Action Pane should remain available.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/license-plate-build
+    title: License plate build on the warehouse app
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Warehouse management > Setup > Mobile device > Mobile device menu items, and this recipe starts with
+    that page open.
+  - Learn says Mode is Indirect, Use process guide is No, and Barcode data policy is left blank.
+  - Learn prints example Menu item name License plate building, and that demo value is not copied here.
+  - Learn also prints Inventory and management > Inquiries and reports > On-hand list for the example verification.
+- id: OOB-SCM-WHMOB-LP-BUILD-MENU-001
+  title: Add the License plate build menu item to a mobile device menu
+  entity: mobile device menu
+  app: Supply Chain Management
+  preconditions:
+  - The Mobile device menu page is open.
+  triggers:
+  - (?i)^\s*add (the )?license plate build menu item to (a |the )?mobile device menu\b
+  required_fields: []
+  steps:
+  - action: In the list pane, select the menu that should include the new menu item.
+    expected: The selected menu should be highlighted.
+    fixed: true
+  - action: On the Action Pane, select Edit.
+    expected: The menu should open for editing.
+    fixed: true
+  - action: In the Available menus and menu items column, select the menu item that you created.
+    expected: The menu item should be selected.
+    fixed: true
+  - action: Select the right arrow button to move it to the Menu structure column.
+    expected: The menu item should appear in the Menu structure column.
+    fixed: true
+  - action: Use the up arrow and down arrow buttons to position the menu item in the structure.
+    expected: The menu item position in the Menu structure column should change.
+    fixed: true
+  - action: On the Action Pane, select Save.
+    expected: The Action Pane should remain available.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/license-plate-build
+    title: License plate build on the warehouse app
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Warehouse management > Setup > Mobile device > Mobile device menu, and this recipe starts with that
+    page open.
+  - Learn says to add the new menu item to an appropriate place in the mobile device menu structure.
+- id: OOB-SCM-WHMOB-MOVE-MENU-001
+  title: Create a mobile device menu item for moving items in the warehouse
+  entity: mobile device menu item
+  app: Supply Chain Management
+  preconditions:
+  - The Mobile device menu items page is open.
+  triggers:
+  - (?i)^\s*create (a |the )?mobile device menu item for moving items( in the warehouse)?\b
+  required_fields: []
+  steps:
+  - action: On the Action Pane, select New.
+    expected: A new mobile device menu item record should appear.
+    fixed: true
+  - action: Enter Menu item name, Title, Mode, and Use existing work using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Enter Work creation process, Display inventory status, Use default data, Use process guide, Barcode data policy,
+      Generate license plate, Confirm cancel, Display container type, Deferred operation processing policy, and Full LP movement
+      policy using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: On the Action Pane, select Save.
+    expected: The Action Pane should remain available.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/mobile-device-movement-menu
+    title: Set up a mobile device menu item for moving items in the warehouse
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Warehouse management > Setup > Mobile device > Mobile device menu items, and this recipe starts with
+    that page open.
+  - Learn says Mode is Work, Use existing work is No, and Work creation process is Movement.
+  - Learn says Use process guide is No because process guide is not currently supported for movements of items.
+- id: OOB-SCM-WHMOB-MOVE-TEMPLATE-001
+  title: Create a mobile device menu item for moving items by template
+  entity: mobile device menu item
+  app: Supply Chain Management
+  preconditions:
+  - The Mobile device menu items page is open.
+  triggers:
+  - (?i)^\s*create (a |the )?mobile device menu item for moving items by template\b
+  required_fields: []
+  steps:
+  - action: On the Action Pane, select New.
+    expected: A new mobile device menu item record should appear.
+    fixed: true
+  - action: Enter Menu item name, Title, Mode, and Use existing work using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Enter Work creation process, Display inventory status, Use default data, Use process guide, Barcode data policy,
+      Generate license plate, Create movement, Work template, Directive code, Override license plate during put, Group put
+      away, Audit template ID, and Full LP movement policy using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: On the Action Pane, select Save.
+    expected: The Action Pane should remain available.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/mobile-device-move-by-template-menu
+    title: Set up a mobile device menu item for moving items by template
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Warehouse management > Setup > Mobile device > Mobile device menu items, and this recipe starts with
+    that page open.
+  - Learn says Mode is Work, Use existing work is No, and Work creation process is Movement by template.
+  - Learn says Use process guide is No because process guide is not currently supported for movements of items.
+- id: OOB-SCM-WHMOB-MOVE-TEMPLATE-PRINT-001
+  title: Add a Print work type to an Inventory movement work template
+  entity: work template
+  app: Supply Chain Management
+  preconditions:
+  - The Work templates page is open.
+  triggers:
+  - (?i)^\s*add (a |the )?print (work type|line) to (an |the )?inventory movement work template\b
+  - (?i)^\s*print (a |the )?license plate label before putaway\b
+  required_fields: []
+  steps:
+  - action: For the Inventory movement work order type, select the template that the mobile device menu item uses.
+    expected: The selected work template should open.
+    fixed: true
+  - action: Enter Work type using Test Data.
+    expected: The entered value should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Place the Print line after Pick and before Put.
+    expected: The Print line should sit after Pick and before Put.
+    fixed: true
+  - action: Save the template.
+    expected: The work template should remain open.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/mobile-device-move-by-template-menu
+    title: Set up a mobile device menu item for moving items by template
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Warehouse management > Setup > Work > Work templates, and this recipe starts with that page open.
+  - Learn says to set up license plate label routing for the Inventory movement work order type first.
+  - Learn says the Movement process does not use a work template, so adding a Print line has no effect on that process.
+  - Learn says the worker does not select a Print button in the Warehouse Management mobile app.
+- id: OOB-SCM-WHMOB-PO-PUTAWAY-001
+  title: Create a mobile device menu item to complete purchase order putaway work
+  entity: mobile device menu item
+  app: Supply Chain Management
+  preconditions:
+  - The Mobile device menu items page is open.
+  triggers:
+  - (?i)^\s*create (a |the )?mobile device menu item to complete purchase order putaway work\b
+  required_fields: []
+  steps:
+  - action: On the Action Pane, select New.
+    expected: A new mobile device menu item record should appear.
+    fixed: true
+  - action: Enter Menu item name, Title, Mode, and Use existing work using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Enter Directed by using Test Data.
+    expected: The entered value should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Enter System grouping field and System grouping label using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Enter Override license plate during put and Group put away using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: On the Work classes FastTab, select New.
+    expected: A new Work classes row should appear.
+    fixed: true
+  - action: Enter Work class ID using Test Data.
+    expected: The entered value should be accepted.
+    fixed: false
+    fields_from: story
+  - action: On the Action Pane, select Save.
+    expected: The Action Pane should remain available.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/set-up-mobile-device-menu-item-purchase-order-putaway
+    title: Set up a mobile device menu item to complete purchase order putaway work
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Warehouse management > Setup > Mobile device > Mobile device menu items, and this recipe starts with
+    that page open.
+  - Learn says Mode is Work, Use existing work is Yes, Directed by is System grouping, System grouping field is WorkPoolId,
+    and Work class ID is Purchase.
+  - Learn prints example Menu item name POMove and Title PO Move, and those demo values are not copied here.
+- id: OOB-SCM-WHMOB-PO-PUTAWAY-CONFIRM-001
+  title: Set up work confirmation for a purchase order putaway menu item
+  entity: work confirmation setup
+  app: Supply Chain Management
+  preconditions:
+  - The Mobile device menu items page is open and the purchase order putaway menu item is selected.
+  triggers:
+  - (?i)^\s*set up work confirmation for (a |the )?purchase order putaway menu item\b
+  required_fields: []
+  steps:
+  - action: On the Action Pane, select Work confirmation setup.
+    expected: The work confirmation setup page should open.
+    fixed: true
+  - action: Select New.
+    expected: A new work confirmation row should appear.
+    fixed: true
+  - action: Enter Work type using Test Data.
+    expected: The entered value should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select the Auto confirm check box.
+    expected: The Auto confirm check box should be selected.
+    fixed: true
+  - action: Select New again.
+    expected: A second work confirmation row should appear.
+    fixed: true
+  - action: Enter Work type using Test Data.
+    expected: The entered value should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select the Location confirmation check box.
+    expected: The Location confirmation check box should be selected.
+    fixed: true
+  - action: On the Action Pane, select Save.
+    expected: The Action Pane should remain available.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/set-up-mobile-device-menu-item-purchase-order-putaway
+    title: Set up a mobile device menu item to complete purchase order putaway work
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says the first Work type is Pick and the second Work type is Put.
+  - Learn says automatic confirmation cannot be combined with location or quantity confirmation for the same work type.
+- id: OOB-SCM-WHMOB-PO-PUTAWAY-MENU-001
+  title: Add the purchase order putaway menu item to a mobile device menu
+  entity: mobile device menu
+  app: Supply Chain Management
+  preconditions:
+  - The Mobile device menu page is open.
+  triggers:
+  - (?i)^\s*add (the )?purchase order putaway menu item to (a |the )?mobile device menu\b
+  required_fields: []
+  steps:
+  - action: In the list pane, select the menu that should include the new menu item.
+    expected: The selected menu should be highlighted.
+    fixed: true
+  - action: On the Action Pane, select Edit.
+    expected: The menu should open for editing.
+    fixed: true
+  - action: In the Available menus and menu items column, select the menu item that you created.
+    expected: The menu item should be selected.
+    fixed: true
+  - action: Select the right arrow button to move it to the Menu structure column.
+    expected: The menu item should appear in the Menu structure column.
+    fixed: true
+  - action: Use the up arrow and down arrow buttons to position the menu item in the structure.
+    expected: The menu item position in the Menu structure column should change.
+    fixed: true
+  - action: On the Action Pane, select Save.
+    expected: The Action Pane should remain available.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/set-up-mobile-device-menu-item-purchase-order-putaway
+    title: Set up a mobile device menu item to complete purchase order putaway work
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Warehouse management > Setup > Mobile device > Mobile device menu, and this recipe starts with that
+    page open.
+  - Learn says the inbound menu is an example of the menu that should include the new menu item.
+- id: OOB-SCM-WHMOB-PO-RECEIVE-001
+  title: Create a mobile device menu item to register received purchase order items
+  entity: mobile device menu item
+  app: Supply Chain Management
+  preconditions:
+  - The Mobile device menu items page is open.
+  triggers:
+  - (?i)^\s*create (a |the )?mobile device menu item to register received (purchase order )?items\b
+  required_fields: []
+  steps:
+  - action: On the Action Pane, select New.
+    expected: A new mobile device menu item record should appear.
+    fixed: true
+  - action: Enter Menu item name, Title, Mode, and Use existing work using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Enter Work creation process using Test Data.
+    expected: The entered value should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Enter Use default data, Use process guide, Barcode data policy, License plate grouping policy, Generate license
+      plate, Work template, Display disposition code, Display batch disposition code, Print label, Block receiving with ASN
+      item information, Display container type, Generate catch weight tag, Assign putaway cluster, and Deferred receiving
+      policy ID using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: On the Action Pane, select Save.
+    expected: The Action Pane should remain available.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/set-up-mobile-device-menu-item-register-received-items
+    title: Set up a mobile device menu item to register received items
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Warehouse management > Setup > Mobile device > Mobile device menu items, and this recipe starts with
+    that page open.
+  - Learn says Mode is Work, Use existing work is No, and Work creation process is Purchase order item receiving.
+  - Learn prints example Menu item name My PO registration and Title PO registration, and those demo values are not copied
+    here.
+- id: OOB-SCM-WHMOB-PO-RECEIVE-MENU-001
+  title: Add the purchase order receiving menu item to a mobile device menu
+  entity: mobile device menu
+  app: Supply Chain Management
+  preconditions:
+  - The Mobile device menu page is open.
+  triggers:
+  - (?i)^\s*add (the )?purchase order receiving menu item to (a |the )?mobile device menu\b
+  required_fields: []
+  steps:
+  - action: In the list pane, select the menu that should include the new menu item.
+    expected: The selected menu should be highlighted.
+    fixed: true
+  - action: On the Action Pane, select Edit.
+    expected: The menu should open for editing.
+    fixed: true
+  - action: In the Available menus and menu items column, select the menu item that you created.
+    expected: The menu item should be selected.
+    fixed: true
+  - action: Select the right arrow button to move it to the Menu structure column.
+    expected: The menu item should appear in the Menu structure column.
+    fixed: true
+  - action: Use the up arrow and down arrow buttons to position the menu item in the structure.
+    expected: The menu item position in the Menu structure column should change.
+    fixed: true
+  - action: On the Action Pane, select Save.
+    expected: The Action Pane should remain available.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/set-up-mobile-device-menu-item-register-received-items
+    title: Set up a mobile device menu item to register received items
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Warehouse management > Setup > Mobile device > Mobile device menu, and this recipe starts with that
+    page open.
+  - Learn says the inbound menu is an example of the menu that should include the new menu item.
+- id: OOB-SCM-WHMOB-PICK-LINE-001
+  title: Configure a mobile device menu item to show a pick line overview
+  entity: mobile device menu item
+  app: Supply Chain Management
+  preconditions:
+  - The Mobile device menu items page is open.
+  triggers:
+  - (?i)^\s*configure (a |the )?mobile device menu item to (show a pick line overview|provide a pick line overview)\b
+  - (?i)^\s*set show work line list on (a |the )?picking menu item\b
+  required_fields: []
+  steps:
+  - action: Select or create a menu item that is related to picking work.
+    expected: The menu item record should open.
+    fixed: true
+  - action: Enter Mode, Use existing work, and Directed by using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Enter Show work line list using Test Data.
+    expected: The entered value should be accepted.
+    fixed: false
+    fields_from: story
+  - action: On the Action Pane, select Save.
+    expected: The Field list button should become available if Show work line list is any value except Never show.
+    fixed: true
+  - action: On the Action Pane, select Field list.
+    expected: The Field list page should open.
+    fixed: true
+  - action: Enter Display field using Test Data.
+    expected: The entered value should be accepted.
+    fixed: false
+    fields_from: story
+  - action: On the Action Pane, select Save.
+    expected: The Field list page should remain open.
+    fixed: true
+  - action: Close the Field list page.
+    expected: The Mobile device menu items page should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/pick-line-overview
+    title: Set up a mobile device menu item to provide a pick line overview
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Warehouse management > Setup > Mobile device > Mobile device menu items, and this recipe starts with
+    that page open.
+  - Learn says Mode is Work, Use existing work is Yes, and Directed by is User directed or System directed.
+  - Learn lists Show only upon request, Show at the start of every pick, Show at the start of the first pick only, and Never
+    show.
+  - Learn says Primary control is always LineNum.
+- id: OOB-SCM-WHMOB-LP-CONSOLIDATE-001
+  title: Create a mobile device menu item for license plate consolidation
+  entity: mobile device menu item
+  app: Supply Chain Management
+  preconditions:
+  - The Mobile device menu items page is open.
+  triggers:
+  - (?i)^\s*create (a |the )?mobile device menu item for license plate consolidation\b
+  required_fields: []
+  steps:
+  - action: On the Action Pane, select New.
+    expected: A new mobile device menu item record should appear.
+    fixed: true
+  - action: Enter Menu item name, Title, Mode, and Activity code using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Enter Cancel remaining origin work lines using Test Data.
+    expected: The entered value should be accepted.
+    fixed: false
+    fields_from: story
+  - action: On the Action Pane, select Save.
+    expected: The Action Pane should remain available.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/create-mobile-device-license-plate-consolidation
+    title: Create a mobile device menu item for license plate consolidation
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Warehouse management > Setup > Mobile device > Mobile device menu items, and this recipe starts with
+    that page open.
+  - Learn says Mode is Indirect and Activity code is Consolidate license plates.
+  - Learn prints example Menu item name Consolidate LP, and that demo value is not copied here.
+- id: OOB-SCM-WHMOB-LP-CONSOLIDATE-MENU-001
+  title: Add the license plate consolidation menu item to a mobile device menu
+  entity: mobile device menu
+  app: Supply Chain Management
+  preconditions:
+  - The Mobile device menu page is open.
+  triggers:
+  - (?i)^\s*add (the )?license plate consolidation menu item to (a |the )?mobile device menu\b
+  required_fields: []
+  steps:
+  - action: Select the menu that the relevant workers use.
+    expected: The selected menu should be highlighted.
+    fixed: true
+  - action: Select Edit.
+    expected: The menu should open for editing.
+    fixed: true
+  - action: Select the new menu item in the list of available menu items.
+    expected: The menu item should be selected.
+    fixed: true
+  - action: Select the arrow to move it into the menu structure.
+    expected: The menu item should appear in the menu structure.
+    fixed: true
+  - action: On the Action Pane, select Save.
+    expected: The Action Pane should remain available.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/create-mobile-device-license-plate-consolidation
+    title: Create a mobile device menu item for license plate consolidation
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Warehouse management > Setup > Mobile device > Mobile device menu, and this recipe starts with that
+    page open.
+  - Learn prints Select Edit and does not print Action Pane on this add-to-menu procedure.
+skipped:
+- url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/mobile-barcode-support
+  reason: Concept page that lists supported bar code scenarios and has no numbered user action sequence.

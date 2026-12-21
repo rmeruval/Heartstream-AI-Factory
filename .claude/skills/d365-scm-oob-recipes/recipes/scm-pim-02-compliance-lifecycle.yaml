@@ -1,0 +1,849 @@
+area: scm-product-information-compliance
+recipes:
+  - id: OOB-SCM-PIM-LIFE-REFRESH-001
+    title: Refresh processes for product lifecycle states
+    entity: product lifecycle state
+    app: Supply Chain Management
+    preconditions:
+      - The Product lifecycle state page is open.
+    triggers:
+      - '(?i)^\s*refresh processes for product lifecycle states\b'
+      - '(?i)^\s*select refresh processes on (the )?product lifecycle state page\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Refresh processes.'
+        expected: The latest business processes should be available for use with product lifecycle states.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/product-lifecycle
+        title: Product lifecycle states
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Setup > Product lifecycle state, and this recipe starts with that page open.'
+      - 'Creating a product lifecycle state is already covered by OOB-SCM-ECM-LIFECYCLE-NEW-001, so this page does not add a second create recipe.'
+
+  - id: OOB-SCM-PIM-LIFE-EDIT-001
+    title: Edit a product lifecycle state
+    entity: product lifecycle state
+    app: Supply Chain Management
+    preconditions:
+      - The Product lifecycle state page is open.
+    triggers:
+      - '(?i)^\s*edit (a |the )?product lifecycle state\b'
+      - '(?i)^\s*configure (a |the )?product lifecycle state\b'
+    required_fields: []
+    steps:
+      - action: Select the lifecycle state in the list pane.
+        expected: The lifecycle state should be selected.
+        fixed: true
+      - action: Select Edit on the Action Pane.
+        expected: The lifecycle state should be editable.
+        fixed: true
+      - action: 'Enter State, Description, Default when released to a legal entity, and Is active for planning using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'On the Enabled business processes FastTab, set Policy for each listed process.'
+        expected: Each process Policy should show the selected value.
+        fixed: true
+      - action: 'On the Action Pane, select Save.'
+        expected: The product lifecycle state should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/product-lifecycle
+        title: Product lifecycle states
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says Policy can be Enabled, Blocked, or Enabled with warning.'
+      - Learn says Process area is editable and warns not to change it.
+      - Learn says Default when released to a legal entity does not apply to engineering products.
+
+  - id: OOB-SCM-PIM-LIFE-ASSIGN-001
+    title: Change the product lifecycle state of a released product
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The Released products page is open.
+    triggers:
+      - '(?i)^\s*change (the )?product lifecycle state of (a |the )?released product\b'
+      - '(?i)^\s*update (the )?product lifecycle state of (a |the )?released product\b'
+    required_fields: []
+    steps:
+      - action: Find the product or product master that you want to update.
+        expected: The product should be listed.
+        fixed: true
+      - action: Select Edit on the Action Pane.
+        expected: The released product should be editable.
+        fixed: true
+      - action: Enter Product lifecycle state using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'On the Action Pane, select Save.'
+        expected: The released product should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/product-lifecycle
+        title: Product lifecycle states
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Products > Released products, and this recipe starts with that page open.'
+      - 'Learn says that for a standard product master, the system asks whether to update variants that have the same original status.'
+      - Learn says engineering products use Change lifecycle state on the Engineer tab instead of this standard edit.
+
+  - id: OOB-SCM-PIM-LIFE-VARIANT-001
+    title: Change the lifecycle state of a released product variant
+    entity: released product variant
+    app: Supply Chain Management
+    preconditions:
+      - The Released product variants page is open.
+    triggers:
+      - '(?i)^\s*change (the )?lifecycle state of (a |the )?released product variant\b'
+      - '(?i)^\s*update (the )?product lifecycle state of (a |the )?released product variant\b'
+    required_fields: []
+    steps:
+      - action: Find the product variant that you want to update.
+        expected: The product variant should be listed.
+        fixed: true
+      - action: Select or open the record.
+        expected: The product variant should be selected.
+        fixed: true
+      - action: 'On the Action Pane, open the Product variant tab.'
+        expected: The Product variant tab should be displayed.
+        fixed: true
+      - action: Select Change lifecycle state.
+        expected: The lifecycle state drop-down dialog should open.
+        fixed: true
+      - action: Enter lifecycle state using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The lifecycle state drop-down dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/product-lifecycle
+        title: Product lifecycle states
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Products > Released product variants, and this recipe starts with that page open.'
+
+  - id: OOB-SCM-PIM-OBSOLETE-SIM-001
+    title: Simulate a lifecycle state change for obsolete products
+    entity: obsolete product analysis
+    app: Supply Chain Management
+    preconditions:
+      - The Change lifecycle state for obsolete products dialog is open.
+    triggers:
+      - '(?i)^\s*simulate (a |the )?lifecycle state change for obsolete products\b'
+      - '(?i)^\s*find obsolete released products or variants\b'
+    required_fields: []
+    steps:
+      - action: 'Enter New product lifecycle state, Run simulation without updating product data, Exclude products created within this number of days, and Exclude products used in transactions using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Records to include FastTab.
+        expected: The Records to include FastTab should be displayed.
+        fixed: true
+      - action: Select Filter.
+        expected: The standard query dialog should open.
+        fixed: true
+      - action: 'On the Run in the background FastTab, specify how, when, and how often the job runs.'
+        expected: The background settings should be displayed.
+        fixed: true
+      - action: Select OK.
+        expected: The dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/obsolete-product-variants
+        title: Find obsolete released products or variants
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Periodic tasks > Change lifecycle state for obsolete products, and this recipe starts with that dialog open.'
+      - Learn says to set Run simulation without updating product data to Yes for the simulation.
+      - Learn says to review Product lifecycle state maintenance history after the simulation.
+
+  - id: OOB-SCM-PIM-OBSOLETE-APPLY-001
+    title: Apply a lifecycle state change for obsolete products
+    entity: obsolete product analysis
+    app: Supply Chain Management
+    preconditions:
+      - The Change lifecycle state for obsolete products dialog is open after a simulation.
+    triggers:
+      - '(?i)^\s*apply (a |the )?lifecycle state change for obsolete products\b'
+      - '(?i)^\s*assign (a |the )?new product lifecycle state to obsolete products\b'
+    required_fields: []
+    steps:
+      - action: Enter Run simulation without updating product data using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Records to include FastTab.
+        expected: The Records to include FastTab should show the filter criteria.
+        fixed: true
+      - action: Select OK.
+        expected: The dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/obsolete-product-variants
+        title: Find obsolete released products or variants
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to set Run simulation without updating product data to No when applying the change.
+      - Learn says to confirm the filter criteria still match the simulation.
+      - Learn says to review Product lifecycle state maintenance history after the update.
+
+  - id: OOB-SCM-PIM-BARCODE-NEW-001
+    title: Create a bar code for a product
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The Released products page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?bar code for (a |the )?product\b'
+      - '(?i)^\s*add (a |the )?bar code to (a |the )?released product\b'
+    required_fields: []
+    steps:
+      - action: 'In the list, find and select the desired record.'
+        expected: The released product should be selected.
+        fixed: true
+      - action: 'On the Action Pane, select Manage inventory.'
+        expected: The Manage inventory tab should be displayed.
+        fixed: true
+      - action: Select Bar codes.
+        expected: The bar codes page should open.
+        fixed: true
+      - action: Select New.
+        expected: A new bar code row should be added.
+        fixed: true
+      - action: Select the new row in the list.
+        expected: The new bar code row should be selected.
+        fixed: true
+      - action: 'Enter Bar code setup, Bar code, and Quantity using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The bar code row should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/create-bar-code-product
+        title: Create a bar code for a product
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Products > Released products, and this recipe starts with that page open.'
+      - 'Learn names the Bar code field twice, once as enter or select and once as type a value.'
+      - 'Learn uses demo item M0001 and company USMF, and those values are not copied here.'
+
+  - id: OOB-SCM-PIM-GTIN-ENTER-001
+    title: Enter the GTIN code for a product
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The Released products page is open.
+    triggers:
+      - '(?i)^\s*enter (the )?gtin code for (a |the )?product\b'
+      - '(?i)^\s*assign (a |the )?gtin code to (a |the )?product\b'
+    required_fields: []
+    steps:
+      - action: Select a product in the grid.
+        expected: The product should be selected.
+        fixed: true
+      - action: 'On the Action Pane, open the Manage inventory tab.'
+        expected: The Manage inventory tab should be displayed.
+        fixed: true
+      - action: Select GTIN codes.
+        expected: The Item - GTIN page should open.
+        fixed: true
+      - action: Use the Action Pane buttons to add or remove rows as needed.
+        expected: The GTIN rows should show the added or removed state.
+        fixed: true
+      - action: 'Enter Unit, GTIN code, GTIN, and other dimensions using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'On the Action Pane, select Save.'
+        expected: The GTIN row should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/enter-gtin-code-product
+        title: Enter the GTIN code for a product
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Products > Released products, and this recipe starts with that page open.'
+      - Learn says Display dimensions on the Action Pane controls which dimension columns are shown.
+
+  - id: OOB-SCM-PIM-BATCHATTR-NEW-001
+    title: Create a batch attribute
+    entity: batch attribute
+    app: Supply Chain Management
+    preconditions:
+      - The Batch attributes page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?batch attribute\b'
+      - '(?i)^\s*create batch attributes for (a |the )?product\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new batch attribute should be ready for entry.
+        fixed: true
+      - action: 'Enter Attribute, Description, Attribute type, Minimum, Maximum, Increment, and Target using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The batch attribute should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/create-batch-attributes-product
+        title: Create batch attributes for a product
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Batch > Batch attributes, and this recipe starts with that page open.'
+      - Learn uses Fraction as the attribute type in the recording and says other types can be selected.
+      - Learn says Enumeration requires values in the enumeration list before Target can be entered.
+      - 'Learn uses demo company USP2, and that value is not copied here.'
+      - Learn prints Click New and Click Save on this recording.
+
+  - id: OOB-SCM-PIM-BATCHGRP-NEW-001
+    title: Create a batch attribute group and add an attribute
+    entity: batch attribute group
+    app: Supply Chain Management
+    preconditions:
+      - The Batch attribute groups page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?batch attribute group\b'
+      - '(?i)^\s*include (a |the )?batch attribute in (a |the )?group\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new batch attribute group should be ready for entry.
+        fixed: true
+      - action: Enter Attribute group and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The batch attribute group should remain displayed.
+        fixed: true
+      - action: Select Group attributes.
+        expected: The group attributes page should open.
+        fixed: true
+      - action: Select New.
+        expected: A new group attribute row should be added.
+        fixed: true
+      - action: Enter Attribute using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The group attribute row should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/create-batch-attributes-product
+        title: Create batch attributes for a product
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Batch > Batch attribute groups, and this recipe starts with that page open.'
+      - Learn says an attribute can be included in any of the groups.
+
+  - id: OOB-SCM-PIM-IMAGE-ADD-001
+    title: Add an image to a product
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The Released products page is open.
+    triggers:
+      - '(?i)^\s*add (an |the )?image to (a |the )?product\b'
+      - '(?i)^\s*change (the )?product image\b'
+    required_fields: []
+    steps:
+      - action: 'In the grid, find and select the product you want to add an image for.'
+        expected: The product should be selected.
+        fixed: true
+      - action: 'On the far-right pane, select the Related information button.'
+        expected: The Related information pane should open.
+        fixed: true
+      - action: 'On the Related information pane, expand the Product image FastTab.'
+        expected: The Product image FastTab should be displayed.
+        fixed: true
+      - action: Select Change image.
+        expected: The Product images dialog should open.
+        fixed: true
+      - action: Select OK.
+        expected: The Product images dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/add-image-product
+        title: Add an image to a product
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Products > Released products, and this recipe starts with that page open.'
+      - 'Learn says the Product images dialog is where you upload an image or select an existing one from the gallery, and it does not print those upload control labels.'
+      - Learn also calls the Related information pane the FactBox pane.
+
+  - id: OOB-SCM-PIM-COO-RULE-001
+    title: Create a country of origin rule
+    entity: country of origin rule
+    app: Supply Chain Management
+    preconditions:
+      - The Country of origin rules page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?country of origin rule\b'
+      - '(?i)^\s*configure source and destination countries for (a |the )?product\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: A new country/region setup should be ready for entry.
+        fixed: true
+      - action: 'Enter Item number, Destination country, and Origin country using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/country-of-origin
+        title: Country/region of origin
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Setup > Product compliance > Country of origin > Country of origin rules, and this recipe starts with that page open.'
+      - Learn also allows selecting an existing setup to edit.
+
+  - id: OOB-SCM-PIM-COO-CERT-001
+    title: Create a country of origin vendor certificate
+    entity: country of origin vendor certificate
+    app: Supply Chain Management
+    preconditions:
+      - The Country of origin vendor certificates page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?country of origin vendor certificate\b'
+      - '(?i)^\s*set up (a |the )?vendor certificate for country of origin\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: A new certificate setup should be ready for entry.
+        fixed: true
+      - action: 'Enter Vendor account, Item number, Country/region, Certificate number, Effective, Expiration, Print on invoice, Print on packing slip, and Print on sales order using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/country-of-origin
+        title: Country/region of origin
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Setup > Product compliance > Country of origin > Country of origin vendor certificates, and this recipe starts with that page open.'
+      - 'Learn says the out-of-box invoice, packing slip, and sales order reports do not print certificate numbers unless those reports are extended.'
+
+  - id: OOB-SCM-PIM-COO-BOM-001
+    title: Print a BOM report with country of origin
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The Released product details page is open.
+    triggers:
+      - '(?i)^\s*print (a |the )?bom report with country of origin\b'
+      - '(?i)^\s*include (the )?country of origin on (a |the )?bom report\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, on the Engineer tab, in the BOM group, select Designer.'
+        expected: The BOM designer should open.
+        fixed: true
+      - action: 'On the Action Pane, select BOM.'
+        expected: The BOM menu should be displayed.
+        fixed: true
+      - action: Select Print.
+        expected: The Bill of materials lines dialog box should open.
+        fixed: true
+      - action: Enter Destination country using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Bill of materials lines dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/country-of-origin
+        title: Country/region of origin
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to start from Released products and open Released product details, and this recipe starts with that details page open.'
+      - 'Learn prints BOM > Print as the Action Pane path.'
+
+  - id: OOB-SCM-PIM-DUAL-COUNTRY-001
+    title: Set up dual-use country requirements
+    entity: dual use country setup
+    app: Supply Chain Management
+    preconditions:
+      - The Dual use country setup page is open.
+    triggers:
+      - '(?i)^\s*set up dual-use country requirements\b'
+      - '(?i)^\s*define dual-use requirements for (a |the )?country\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: A new country/region setup should be ready for entry.
+        fixed: true
+      - action: Enter Country/region and Certificate Required using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/dual-use
+        title: Dual-use goods
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Setup > Product compliance > Dual use products > Dual use country setup, and this recipe starts with that page open.'
+      - Learn also allows selecting an existing setup to edit.
+
+  - id: OOB-SCM-PIM-DUAL-CAT-001
+    title: Create a dual-use category
+    entity: dual use category
+    app: Supply Chain Management
+    preconditions:
+      - The Dual use categories page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?dual-use category\b'
+      - '(?i)^\s*set up (a |the )?dual use category\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: A new category should be ready for entry.
+        fixed: true
+      - action: 'Enter Dual use code, Dual use category, Dual use group, and Dual use regime using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/dual-use
+        title: Dual-use goods
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Setup > Product compliance > Dual use products > Dual use categories, and this recipe starts with that page open.'
+      - 'Learn uses a demo ECCN in the field descriptions, and that value is not copied here.'
+
+  - id: OOB-SCM-PIM-DUAL-PROD-001
+    title: Apply a dual-use category to a released product
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The Released product details page is open.
+    triggers:
+      - '(?i)^\s*apply (a |the )?dual-use category to (a |the )?released product\b'
+      - '(?i)^\s*identify (a |the )?product as (a |the )?dual-use good\b'
+    required_fields: []
+    steps:
+      - action: Select the Foreign trade FastTab.
+        expected: The Foreign trade FastTab should be displayed.
+        fixed: true
+      - action: Enter Dual use products and Dual use code using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/dual-use
+        title: Dual-use goods
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Products > Released products and open Released product details, and this recipe starts with that details page open.'
+      - Learn says to set Dual use products to Yes.
+
+  - id: OOB-SCM-PIM-DUAL-CERT-001
+    title: Create a dual-use certificate
+    entity: dual use certificate
+    app: Supply Chain Management
+    preconditions:
+      - The Dual use certificates page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?dual-use certificate\b'
+      - '(?i)^\s*set up (a |the )?dual use certificate\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: A new certificate should be ready for entry.
+        fixed: true
+      - action: 'Enter Item number, Country/region, Certificate number, Effective, Expiration, Print on invoice, Print on packing slip, and Print on sales order using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/dual-use
+        title: Dual-use goods
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Setup > Product compliance > Dual use products > Dual use certificates, and this recipe starts with that page open.'
+
+  - id: OOB-SCM-PIM-EXPORT-INSTALL-001
+    title: Install the Dynamics 365 Export Management app
+    entity: export control app
+    app: Supply Chain Management
+    preconditions:
+      - Power Platform admin center is open.
+    triggers:
+      - '(?i)^\s*install (the )?dynamics 365 export management app\b'
+      - '(?i)^\s*install (the )?export control app\b'
+    required_fields: []
+    steps:
+      - action: Go to Environments.
+        expected: The environments list should be displayed.
+        fixed: true
+      - action: Select your environment.
+        expected: The environment page should open.
+        fixed: true
+      - action: 'In the Resources section, select Dynamics 365 apps.'
+        expected: The Dynamics 365 apps list should be displayed.
+        fixed: true
+      - action: 'In the list of apps, select Dynamics 365 Export Management.'
+        expected: Dynamics 365 Export Management should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/export-control-configure
+        title: Enable and configure advanced export management
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to follow the on-screen instructions to install the app and does not print those remaining install controls.
+      - Learn requires a linked Dataverse environment and the Advanced export management configuration feature.
+
+  - id: OOB-SCM-PIM-EXPORT-CONFIG-001
+    title: Configure advanced export management in Supply Chain Management
+    entity: advanced export management configuration
+    app: Supply Chain Management
+    preconditions:
+      - The Advanced export management configuration page is open.
+    triggers:
+      - '(?i)^\s*configure advanced export management\b'
+      - '(?i)^\s*enable (the )?advanced export management functionality\b'
+    required_fields: []
+    steps:
+      - action: Select the General tab.
+        expected: The General tab should be displayed.
+        fixed: true
+      - action: 'Enter Application ID, Application secret, Advanced export management functionality enabled, Validate data in Dataverse, and Track sales order check history using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Synchronize country/region list.
+        expected: The synchronize command should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/export-control-configure
+        title: Enable and configure advanced export management
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Setup > Product compliance > Country of Origin > Advanced export management configuration, and this recipe starts with that page open.'
+      - Learn says Linked Dataverse environment URL is read-only.
+      - 'Learn says Application ID and Application secret come from the Microsoft Entra app registration, and those values come from Test Data.'
+      - Learn says the remaining settings appear after the Status checks pass.
+
+  - id: OOB-SCM-PIM-EXPORT-JURIS-CO-001
+    title: Configure export control jurisdictions for a legal entity
+    entity: advanced export management configuration
+    app: Supply Chain Management
+    preconditions:
+      - The Advanced export management configuration page is open for the legal entity.
+    triggers:
+      - '(?i)^\s*configure export control jurisdictions for (a |the )?legal entity\b'
+      - '(?i)^\s*enable (a |the )?jurisdiction for (a |the )?company\b'
+    required_fields: []
+    steps:
+      - action: Select the Jurisdictions in use in this company tab.
+        expected: The jurisdictions grid should be displayed.
+        fixed: true
+      - action: Use the buttons on the toolbar to add or remove jurisdictions as you require.
+        expected: The jurisdictions grid should show the added or removed rows.
+        fixed: true
+      - action: Enter jurisdiction active and skip sales order or sales quotation checks using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'On the Action Pane, select Save.'
+        expected: The jurisdictions should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/export-control-configure
+        title: Enable and configure advanced export management
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to use the company picker to select the legal entity, and this recipe starts with that company already selected.'
+      - Learn does not print the toolbar button labels used to add or remove jurisdictions.
+      - Learn does not print the field labels for active and skip checks.
+
+  - id: OOB-SCM-PIM-EXPORT-JURIS-DV-001
+    title: Open export control jurisdictions in Dataverse
+    entity: export control jurisdiction
+    app: Supply Chain Management
+    preconditions:
+      - The Dataverse environment is open.
+    triggers:
+      - '(?i)^\s*open export control jurisdictions in dataverse\b'
+      - '(?i)^\s*set up jurisdictions, codes, restrictions, exceptions, and licenses\b'
+    required_fields: []
+    steps:
+      - action: 'On the left navigation pane, select Export control jurisdictions.'
+        expected: The list of existing export control jurisdictions should be shown.
+        fixed: true
+      - action: Use the buttons on the toolbar to add or remove jurisdictions as you require.
+        expected: The jurisdiction list should show the added or removed rows.
+        fixed: true
+      - action: Select a jurisdiction to open its details page.
+        expected: The jurisdiction details page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/export-control-use
+        title: 'Work with advanced export management for products, sales orders, and quotations'
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn starts from Power Platform admin center and the environment URL, and this recipe starts with the Dataverse environment open.'
+      - 'Learn says to add or remove codes, restrictions, exceptions, and licenses on the jurisdiction details page, and it does not print those control labels.'
+
+  - id: OOB-SCM-PIM-EXPORT-PROD-001
+    title: Assign export control classifications for a global product
+    entity: product
+    app: Supply Chain Management
+    preconditions:
+      - The Product details page is open.
+    triggers:
+      - '(?i)^\s*assign export control classifications for (a |the )?global product\b'
+      - '(?i)^\s*set (the )?export control classification on (a |the )?product master\b'
+    required_fields: []
+    steps:
+      - action: Select the Advanced export management configuration FastTab.
+        expected: The Advanced export management configuration FastTab should be displayed.
+        fixed: true
+      - action: Use the buttons on the toolbar to add and remove rows as you require.
+        expected: The export control grid should show the added or removed rows.
+        fixed: true
+      - action: Enter Export control jurisdiction and Export control classification using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'On the Action Pane, select Save.'
+        expected: The product should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/export-control-use
+        title: 'Work with advanced export management for products, sales orders, and quotations'
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Products > All products and product masters and open the product, and this recipe starts with Product details open.'
+      - Learn does not print the toolbar button labels used to add and remove rows.
+
+  - id: OOB-SCM-PIM-EXPORT-REL-001
+    title: Assign export control classifications for a released product
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The Released product details page is open.
+    triggers:
+      - '(?i)^\s*assign export control classifications for (a |the )?released product\b'
+      - '(?i)^\s*set (the )?export control codes on (a |the )?released product\b'
+    required_fields: []
+    steps:
+      - action: Select the Foreign trade FastTab.
+        expected: The Foreign trade FastTab should be displayed.
+        fixed: true
+      - action: Use the buttons on the toolbar to add and remove rows as you require.
+        expected: The Export control codes grid should show the added or removed rows.
+        fixed: true
+      - action: Enter Export control jurisdiction and Export control classification using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'On the Action Pane, select Save.'
+        expected: The released product should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/export-control-use
+        title: 'Work with advanced export management for products, sales orders, and quotations'
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the Export control codes section appears only when at least one jurisdiction is enabled for the legal entity.
+      - Learn says otherwise simpler dual-use goods functionality is shown instead.
+
+  - id: OOB-SCM-PIM-EXPORT-CHECK-001
+    title: Check export control on a sales order
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^\s*check export control on (a |the )?sales order\b'
+      - '(?i)^\s*run (the )?export control check for (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, open the Sell tab.'
+        expected: The Sell tab should be displayed.
+        fixed: true
+      - action: Select Check export control.
+        expected: The export control check should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/export-control-use
+        title: 'Work with advanced export management for products, sales orders, and quotations'
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says the same check is performed during confirmation, picking, packing, shipping, and invoicing.'
+      - Learn says a manual check does not change license consumption and is not tracked in history.
+      - Learn says Result on the sales order header shows the check history.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/export-control-overview
+    reason: Overview page that describes advanced export management concepts and has no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/export-control-extend-sales-orders
+    reason: Developer page for extending export control sales order functionality.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/export-control-extend-rules
+    reason: Developer page for extending export control rules functionality.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/export-control-extend-licenses
+    reason: Developer page for extending export control license functionality.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/hazmat-overview
+    reason: Overview page that describes hazardous materials concepts and has no numbered user action sequence.

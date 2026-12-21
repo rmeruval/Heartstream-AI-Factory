@@ -1,0 +1,1085 @@
+area: scm-engineering-change-management-setup
+recipes:
+  - id: OOB-SCM-ECM-CONFIG-KEYS-001
+    title: Turn Engineering change management configuration keys on or off
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The License configuration page is open.
+    triggers:
+      - '(?i)^\s*turn (the )?engineering change management configuration keys? (on|off)\b'
+      - '(?i)^\s*enable (the )?engineering change management configuration keys?\b'
+    required_fields: []
+    steps:
+      - action: Expand the Trade node.
+        expected: The Engineering Change Management checkbox should be displayed.
+        fixed: true
+      - action: Select or clear the Engineering Change Management checkbox.
+        expected: The Engineering Change Management checkbox should show the selected state.
+        fixed: true
+      - action: Expand the Engineering Change Management node.
+        expected: The Attribute search and Change management for process manufacturing checkboxes should be displayed.
+        fixed: true
+      - action: Select or clear the Attribute search checkbox and the Change management for process manufacturing checkbox.
+        expected: Those checkboxes should show the selected state.
+        fixed: true
+      - action: Select or clear the Product dimension - Version checkbox.
+        expected: The Product dimension - Version checkbox should show the selected state.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/product-engineering-overview
+        title: Engineering change management overview
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to put the system into maintenance mode before these steps and to turn maintenance mode off afterward, and this recipe starts with the License configuration page open.
+      - Learn says Product dimension - Version is further down the list and is not nested under the Engineering Change Management node.
+      - Learn says that on a Tier 1 environment the database is synchronized from Visual Studio, and that a Tier 2 or higher environment syncs after maintenance mode.
+      - Learn warns that turning on Product dimension - Version on an existing system can break solutions that customize inventory dimensions.
+
+  - id: OOB-SCM-ECM-DIMGROUP-VERSION-001
+    title: Set up a version product dimension group
+    entity: product dimension group
+    app: Supply Chain Management
+    preconditions:
+      - The Product dimension groups page is open.
+    triggers:
+      - '(?i)^\s*set up (a |the )?version product dimension group\b'
+      - '(?i)^\s*create (a |the )?product dimension group with version\b'
+    required_fields: []
+    steps:
+      - action: Select New to create a product dimension group.
+        expected: A new product dimension group should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: Values should load onto the Product dimensions FastTab.
+        fixed: true
+      - action: On the Product dimensions FastTab, set Version as an active product dimension.
+        expected: Version should be shown as an active product dimension.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/engineering-scenarios
+        title: Engineering change management feature walkthrough
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Product information management > Setup > Dimensions and variant groups > Product dimension groups, and this recipe starts with that page open.
+      - Learn names the Name field on this walkthrough and uses a demo value that is not copied here.
+      - Learn does not print the control used to set Version as an active product dimension.
+
+  - id: OOB-SCM-ECM-LIFECYCLE-NEW-001
+    title: Create a product lifecycle state
+    entity: product lifecycle state
+    app: Supply Chain Management
+    preconditions:
+      - The Product lifecycle state page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?product lifecycle state\b'
+      - '(?i)^\s*add (a |the )?product lifecycle state\b'
+    required_fields: []
+    steps:
+      - action: Select New to add a lifecycle state.
+        expected: A new lifecycle state should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: Values should load onto the Enabled business processes FastTab.
+        fixed: true
+      - action: On the Enabled business processes FastTab, select the business processes that should be available.
+        expected: The selected business processes should be shown on the Enabled business processes FastTab.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/engineering-scenarios
+        title: Engineering change management feature walkthrough
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Engineering change management > Setup > Product lifecycle state, and this recipe starts with that page open.
+      - Learn names State and Description, and it uses demo state names that are not copied here.
+      - Learn says the Policy field can stay Enabled or be set to Enabled with warning, and it does not print the control used to select each business process.
+
+  - id: OOB-SCM-ECM-VERSION-RULE-NEW-001
+    title: Set up a version number rule
+    entity: product version number rule
+    app: Supply Chain Management
+    preconditions:
+      - The Product version number rule page is open.
+    triggers:
+      - '(?i)^\s*set up (a |the )?version number rule\b'
+      - '(?i)^\s*create (a |the )?product version number rule\b'
+    required_fields: []
+    steps:
+      - action: Select New to add a rule.
+        expected: A new version number rule should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/engineering-scenarios
+        title: Engineering change management feature walkthrough
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Engineering change management > Setup > Product version number rule, and this recipe starts with that page open.
+      - Learn names Name, Number rule, and Format, and it uses demo values that are not copied here.
+
+  - id: OOB-SCM-ECM-VERSION-BOM-CREATE-001
+    title: Create a BOM on an engineering version
+    entity: engineering version
+    app: Supply Chain Management
+    preconditions:
+      - The Engineering version page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?bom on (an |the )?engineering version\b'
+      - '(?i)^\s*create (a |the )?bill of materials for (an |the )?engineering version\b'
+    required_fields: []
+    steps:
+      - action: On the Bill of material FastTab, select Create BOM.
+        expected: The Create BOM dialog box should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Create BOM dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/engineering-scenarios
+        title: Engineering change management feature walkthrough
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names BOM number, Name, and Site on the Create BOM dialog box, and it uses demo values that are not copied here.
+      - Learn then says to open Bill of material and add BOM lines, and those line values come from Test Data.
+
+  - id: OOB-SCM-ECM-VERSION-BOM-APPROVE-001
+    title: Approve a BOM on an engineering version
+    entity: engineering version
+    app: Supply Chain Management
+    preconditions:
+      - The Engineering version page is open.
+    triggers:
+      - '(?i)^\s*approve (a |the )?bom on (an |the )?engineering version\b'
+      - '(?i)^\s*approve (the )?engineering version bom\b'
+    required_fields: []
+    steps:
+      - action: On the Bill of material FastTab, select Approve.
+        expected: A dialog box should be displayed.
+        fixed: true
+      - action: Select OK.
+        expected: The dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/engineering-scenarios
+        title: Engineering change management feature walkthrough
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says a dialog box appears and does not name that dialog box.
+      - Learn says the Approved check box is selected after Approve and Activate, and that result is a business outcome that this recipe does not state.
+
+  - id: OOB-SCM-ECM-VERSION-BOM-ACTIVATE-001
+    title: Activate a BOM on an engineering version
+    entity: engineering version
+    app: Supply Chain Management
+    preconditions:
+      - The Engineering version page is open.
+    triggers:
+      - '(?i)^\s*activate (a |the )?bom on (an |the )?engineering version\b'
+      - '(?i)^\s*activate (the )?engineering version bom\b'
+    required_fields: []
+    steps:
+      - action: On the Bill of material FastTab, select Activate.
+        expected: The Bill of material FastTab should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/engineering-scenarios
+        title: Engineering change management feature walkthrough
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Active and Approved check boxes are selected after Activate, and that result is a business outcome that this recipe does not state.
+
+  - id: OOB-SCM-ECM-RELEASE-WIZARD-001
+    title: Release an engineering product structure
+    entity: engineering product
+    app: Supply Chain Management
+    preconditions:
+      - The Released products page is open and the engineering product is selected.
+    triggers:
+      - '(?i)^\s*release (an |the )?engineering product structure\b'
+      - '(?i)^\s*release (an |the )?engineering product to (a |the )?local company\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, on the Product tab, in the Maintain group, select Release product structure.
+        expected: The Release products wizard should open.
+        fixed: true
+      - action: On the Select engineering products to release page, select the Select check box for the product.
+        expected: The product should be selected for release.
+        fixed: true
+      - action: Select Release details.
+        expected: The Product release details page should appear.
+        fixed: true
+      - action: Close the page.
+        expected: The Release products wizard should be displayed.
+        fixed: true
+      - action: Select Next.
+        expected: The Select products to release page should open.
+        fixed: true
+      - action: Select Next.
+        expected: The Select product variants to release page should open.
+        fixed: true
+      - action: Select Next.
+        expected: The Select companies page should open.
+        fixed: true
+      - action: Select the companies that the product should be released to.
+        expected: The selected companies should be marked.
+        fixed: true
+      - action: Select Next.
+        expected: The Confirm selection page should open.
+        fixed: true
+      - action: Select Finish.
+        expected: The Release products wizard should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/engineering-scenarios
+        title: Engineering change management feature walkthrough
+        retrieved: '2026-12-21'
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/release-product-structure
+        title: Release product structures
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to keep the engineering legal entity selected, and this recipe starts with Released products open.
+      - Learn says Product release details shows Send BOM and child items, and it does not print every control on that page.
+      - Learn uses demo company and product values that are not copied here.
+      - Learn says Finish completes the wizard, and a later accept step is used when Product acceptance is Manual.
+
+  - id: OOB-SCM-ECM-RELEASE-ACCEPT-001
+    title: Accept a product release in the local company
+    entity: product release
+    app: Supply Chain Management
+    preconditions:
+      - The Open product releases page is open.
+    triggers:
+      - '(?i)^\s*accept (a |the )?product release\b'
+      - '(?i)^\s*review and accept (a |the )?released engineering product\b'
+    required_fields: []
+    steps:
+      - action: Select the value in the Product number column.
+        expected: The Product release details page should open.
+        fixed: true
+      - action: On the Action Pane, select Actions > Accept.
+        expected: The Product release details page should remain available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/engineering-scenarios
+        title: Engineering change management feature walkthrough
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Engineering change management > Common > Product releases > Open product releases, and this recipe starts with that page open.
+      - Learn says Product release details shows General, Release details, and Route FastTabs, and that effectivity dates can be modified.
+      - Learn says the product is then released in the local company, and that result is a business outcome that this recipe does not state.
+
+  - id: OOB-SCM-ECM-VERSION-LIFECYCLE-001
+    title: Change the lifecycle state of an engineering version
+    entity: engineering version
+    app: Supply Chain Management
+    preconditions:
+      - The released product details page is open.
+    triggers:
+      - '(?i)^\s*change (the )?lifecycle state of (an |the )?engineering version\b'
+      - '(?i)^\s*change (the )?engineering version lifecycle state\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, on the Engineer tab, in the Engineering change management group, select Engineering versions.
+        expected: The Engineering versions page should open.
+        fixed: true
+      - action: Select the version number to open its details page.
+        expected: The engineering version details page should open.
+        fixed: true
+      - action: On the Action Pane, on the Product tab, in the Lifecycle state group, select Change lifecycle state.
+        expected: The Change lifecycle state drop-down dialog box should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Change lifecycle state drop-down dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/engineering-scenarios
+        title: Engineering change management feature walkthrough
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names the State field on the Change lifecycle state drop-down dialog box.
+      - Learn uses a demo version number and a demo lifecycle state that are not copied here.
+
+  - id: OOB-SCM-ECM-ECR-FROM-SO-001
+    title: Create an engineering change request from a sales order
+    entity: engineering change request
+    app: Supply Chain Management
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?engineering change request from (a |the )?sales order\b'
+      - '(?i)^\s*request (a |the )?change to (an |the )?engineering product from (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: On the Sales order lines FastTab, select Engineering change management > New engineering change request.
+        expected: A new engineering change request should open.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Information FastTab, select New > Note.
+        expected: A new note row should be added to the grid.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The engineering change request should remain open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/engineering-scenarios
+        title: Engineering change management feature walkthrough
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Change request, Title, Priority, Category, and Severity, and it uses demo values that are not copied here.
+      - Learn names Description and Notes on the note row.
+      - Learn says the item is added on the Products FastTab and the sales order is added on the Source FastTab after save, and that result is a business outcome that this recipe does not state.
+
+  - id: OOB-SCM-ECM-ECR-APPROVE-001
+    title: Approve an engineering change request
+    entity: engineering change request
+    app: Supply Chain Management
+    preconditions:
+      - The engineering change request is open.
+    triggers:
+      - '(?i)^\s*approve (an |the )?engineering change request\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, on the Change request tab, in the Change status group, select Approve.
+        expected: The engineering change request should remain open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/engineering-scenarios
+        title: Engineering change management feature walkthrough
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Engineering change management > Common > Engineering change requests and open the request, and this recipe starts with the request open.
+      - Learn says approval changes the request status, and that result is a business outcome that this recipe does not state.
+
+  - id: OOB-SCM-ECM-ECO-NEW-001
+    title: Create an engineering change order
+    entity: engineering change order
+    app: Supply Chain Management
+    preconditions:
+      - The Engineering change orders page is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?engineering change order\b'
+      - '(?i)^\s*add (an |the )?existing product to (an |the )?engineering change order\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select New.
+        expected: A new engineering change order should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Impacted products FastTab, select New > Add existing product.
+        expected: A new impacted product row should be added.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The engineering change order should remain open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/engineering-scenarios
+        title: Engineering change management feature walkthrough
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Engineering change management > Common > Engineering change orders, and this recipe starts with that page open.
+      - Learn names Change order, Title, Category, Priority, Severity, Product, and Impact, and it uses demo values that are not copied here.
+      - Learn says that when Impact is New version, the New version field on the Details tab shows the new version number.
+
+  - id: OOB-SCM-ECM-ECO-BOM-LINE-DELETE-001
+    title: Mark a BOM line deleted on an engineering change order
+    entity: engineering change order
+    app: Supply Chain Management
+    preconditions:
+      - The engineering change order is open.
+    triggers:
+      - '(?i)^\s*delete (a |the )?bom line on (an |the )?engineering change order\b'
+      - '(?i)^\s*mark (a |the )?bom line deleted on (an |the )?engineering change order\b'
+    required_fields: []
+    steps:
+      - action: On the Product details FastTab, on the Bill of material tab, select Lines.
+        expected: The BOM line page should open.
+        fixed: true
+      - action: Select the BOM line.
+        expected: The BOM line should be selected.
+        fixed: true
+      - action: On the Action Pane, select Delete.
+        expected: The Change type field for the line should be displayed.
+        fixed: true
+      - action: On the Action Pane, select Save.
+        expected: The BOM line page should remain open.
+        fixed: true
+      - action: Close the BOM line page.
+        expected: The Engineering change order page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/engineering-scenarios
+        title: Engineering change management feature walkthrough
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Change type changes to Deleted, and that result is a business outcome that this recipe does not state as expected.
+      - Learn uses a demo item number that is not copied here.
+
+  - id: OOB-SCM-ECM-ECO-APPROVE-001
+    title: Approve an engineering change order
+    entity: engineering change order
+    app: Supply Chain Management
+    preconditions:
+      - The engineering change order is open.
+    triggers:
+      - '(?i)^\s*approve (an |the )?engineering change order\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, on the Change order tab, in the Change status group, select Approve.
+        expected: The engineering change order should remain open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/engineering-scenarios
+        title: Engineering change management feature walkthrough
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the change order must be approved before the changes can be processed.
+
+  - id: OOB-SCM-ECM-ECO-PROCESS-001
+    title: Process an engineering change order
+    entity: engineering change order
+    app: Supply Chain Management
+    preconditions:
+      - The engineering change order is open.
+    triggers:
+      - '(?i)^\s*process (an |the )?engineering change order\b'
+    required_fields: []
+    steps:
+      - action: Select Process.
+        expected: The engineering change order should remain open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/engineering-scenarios
+        title: Engineering change management feature walkthrough
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Process updates the product information, and that result is a business outcome that this recipe does not state.
+      - Learn does not print the Action Pane tab for Process on this walkthrough step.
+
+  - id: OOB-SCM-ECM-ECO-COMPLETE-001
+    title: Complete an engineering change order
+    entity: engineering change order
+    app: Supply Chain Management
+    preconditions:
+      - The engineering change order is open.
+    triggers:
+      - '(?i)^\s*complete (an |the )?engineering change order\b'
+      - '(?i)^\s*mark (an |the )?engineering change order as completed\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Complete.
+        expected: The engineering change order should remain open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/engineering-scenarios
+        title: Engineering change management feature walkthrough
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Complete marks the change order as completed, and that result is a business outcome that this recipe does not state.
+
+  - id: OOB-SCM-ECM-PARAMS-SET-001
+    title: Set engineering change management parameters
+    entity: engineering change management parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Engineering change management parameters page is open.
+    triggers:
+      - '(?i)^\s*set (the )?engineering change management parameters\b'
+      - '(?i)^\s*change (the )?engineering change management parameters\b'
+    required_fields: []
+    steps:
+      - action: Select the Release control tab.
+        expected: The Release control fields should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Engineering change management tab.
+        expected: The Engineering change management fields should be displayed.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/engineering-parameters
+        title: Engineering change management parameters
+        retrieved: '2026-12-21'
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/engineering-scenarios
+        title: Engineering change management feature walkthrough
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Engineering change management > Setup > Engineering change management parameters, and this recipe starts with that page open.
+      - Learn names Item number rule, BOM name rule, Route name rule, Run BOM check, Release behavior of inactive BOM, Release behavior of inactive route, and Product acceptance on the Release control tab.
+      - Learn names Category, Priority, Severity rule, Re-release impacted products, and BOM levels to release on the Engineering change management tab.
+      - Learn says Product acceptance Manual shows products on the Open product releases page, and Automatic shows the product on Released products after release.
+
+  - id: OOB-SCM-ECM-LOOKUP-CATEGORY-001
+    title: Add an engineering change category
+    entity: engineering change category
+    app: Supply Chain Management
+    preconditions:
+      - The Engineering change categories page is open.
+    triggers:
+      - '(?i)^\s*add (an |the )?engineering change category\b'
+      - '(?i)^\s*create (an |the )?engineering change category value\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, add a value.
+        expected: A new engineering change category row should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/engineering-change-management-setup
+        title: Establish common values for engineering change management
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Engineering change management > Setup > Engineering change management > Engineering change categories, and this recipe starts with that page open.
+      - Learn says to use the buttons on the Action Pane to add, remove, and edit values, and to arrange them, and it does not print those button labels.
+
+  - id: OOB-SCM-ECM-LOOKUP-PRIORITY-001
+    title: Add an engineering change priority
+    entity: engineering change priority
+    app: Supply Chain Management
+    preconditions:
+      - The Engineering change priorities page is open.
+    triggers:
+      - '(?i)^\s*add (an |the )?engineering change priority\b'
+      - '(?i)^\s*create (an |the )?engineering change priority value\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, add a value.
+        expected: A new engineering change priority row should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/engineering-change-management-setup
+        title: Establish common values for engineering change management
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Engineering change management > Setup > Engineering change management > Engineering change priorities, and this recipe starts with that page open.
+      - Learn says to use the buttons on the Action Pane to add, remove, and edit values, and it does not print those button labels.
+
+  - id: OOB-SCM-ECM-LOOKUP-REASON-001
+    title: Add an engineering change reason
+    entity: engineering change reason
+    app: Supply Chain Management
+    preconditions:
+      - The Engineering change reasons page is open.
+    triggers:
+      - '(?i)^\s*add (an |the )?engineering change reason\b'
+      - '(?i)^\s*create (an |the )?engineering change reason value\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, add a value.
+        expected: A new engineering change reason row should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/engineering-change-management-setup
+        title: Establish common values for engineering change management
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Engineering change management > Setup > Engineering change management > Engineering change reasons, and this recipe starts with that page open.
+      - Learn says to use the buttons on the Action Pane to add, remove, and edit values, and it does not print those button labels.
+
+  - id: OOB-SCM-ECM-LOOKUP-DISPOSAL-001
+    title: Add a material disposal code
+    entity: material disposal code
+    app: Supply Chain Management
+    preconditions:
+      - The Material disposal codes page is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?material disposal code\b'
+      - '(?i)^\s*create (a |the )?material disposal code\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, add a value.
+        expected: A new material disposal code row should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/engineering-change-management-setup
+        title: Establish common values for engineering change management
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Engineering change management > Setup > Engineering change management > Material disposal codes, and this recipe starts with that page open.
+      - Learn says to use the buttons on the Action Pane to add, remove, and edit values, and it does not print those button labels.
+
+  - id: OOB-SCM-ECM-LOOKUP-APPROVAL-001
+    title: Add a received customer approval value
+    entity: received customer approval
+    app: Supply Chain Management
+    preconditions:
+      - The Received customer approval page is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?received customer approval value\b'
+      - '(?i)^\s*create (a |the )?received customer approval value\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, add a value.
+        expected: A new received customer approval row should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/engineering-change-management-setup
+        title: Establish common values for engineering change management
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Engineering change management > Setup > Engineering change management > Received customer approval, and this recipe starts with that page open.
+      - Learn says to use the buttons on the Action Pane to add, remove, and edit values, and it does not print those button labels.
+
+  - id: OOB-SCM-ECM-LOOKUP-EHS-001
+    title: Add an environmental health and safety code
+    entity: environmental health and safety code
+    app: Supply Chain Management
+    preconditions:
+      - The Engineering change - Environmental health and safety codes page is open.
+    triggers:
+      - '(?i)^\s*add (an |the )?environmental health and safety code\b'
+      - '(?i)^\s*create (an |the )?engineering change environmental health and safety code\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, add a value.
+        expected: A new environmental health and safety code row should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/engineering-change-management-setup
+        title: Establish common values for engineering change management
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Engineering change management > Setup > Engineering change management > Engineering change - Environmental health and safety codes, and this recipe starts with that page open.
+      - Learn says to use the buttons on the Action Pane to add, remove, and edit values, and it does not print those button labels.
+
+  - id: OOB-SCM-ECM-LOOKUP-SEVERITY-001
+    title: Add an engineering change severity
+    entity: engineering change severity
+    app: Supply Chain Management
+    preconditions:
+      - The Engineering change severities page is open.
+    triggers:
+      - '(?i)^\s*add (an |the )?engineering change severity\b'
+      - '(?i)^\s*create (an |the )?engineering change severity value\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, add a value.
+        expected: A new engineering change severity row should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/engineering-change-management-setup
+        title: Establish common values for engineering change management
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Engineering change management > Setup > Engineering change management > Engineering change severities, and this recipe starts with that page open.
+      - Learn says to use the buttons on the Action Pane to add, remove, and edit values, and it does not print those button labels.
+
+  - id: OOB-SCM-ECM-SEVERITY-RULE-NEW-001
+    title: Create an engineering change severity rule set
+    entity: engineering change severity rule set
+    app: Supply Chain Management
+    preconditions:
+      - The Engineering change severity rule sets page is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?engineering change severity rule set\b'
+      - '(?i)^\s*add (an |the )?engineering change severity rule set\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: A new severity rule set should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Rules FastTab, add a rule.
+        expected: A new rule row should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/engineering-change-management-setup
+        title: Establish common values for engineering change management
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Engineering change management > Setup > Engineering change management > Engineering change severity rule sets, and this recipe starts with that page open.
+      - Learn names Severity on the rule set, and Rule and Name on each rule.
+      - Learn says to use the buttons on the Rules FastTab to add or remove a rule, and it does not print those button labels.
+      - Learn says Severity rule on Engineering change management parameters must be Calculate or Calculate automatically before the rules are used.
+
+  - id: OOB-SCM-ECM-ORG-NEW-001
+    title: Create an engineering organization
+    entity: engineering organization
+    app: Supply Chain Management
+    preconditions:
+      - The Engineering organizations page is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?engineering organization\b'
+      - '(?i)^\s*create (an |the )?engineering company\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new engineering organization row should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/engineering-org-data-ownership-rules
+        title: Engineering companies and data ownership rules
+        retrieved: '2026-12-21'
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/engineering-scenarios
+        title: Engineering change management feature walkthrough
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Engineering change management > Setup > Engineering organizations, and this recipe starts with that page open.
+      - Learn says to enter a name for the engineering company and select the existing company that it is based on.
+      - The walkthrough names Engineering organization and Organization name, and it uses demo values that are not copied here.
+      - Learn says an external PLM integration needs a business unit that will become an external company, and it does not give those clicks on this page.
+
+  - id: OOB-SCM-ECM-OWNER-NEW-001
+    title: Create a product owner group
+    entity: product owner
+    app: Supply Chain Management
+    preconditions:
+      - The Product owners page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?product owner group\b'
+      - '(?i)^\s*add (a |the )?product owner group\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select New.
+        expected: A new product owner group should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Members FastTab, add the workers who should be members of the group.
+        expected: The members should be listed on the Members FastTab.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/product-owner
+        title: Product owners
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Engineering change management > Setup > Product owners, and this recipe starts with that page open.
+      - Learn names Product owner and Name.
+      - Learn says to add workers on the Members FastTab and does not print the add control label.
+
+  - id: OOB-SCM-ECM-OWNER-ASSIGN-001
+    title: Assign a product owner to a product
+    entity: product
+    app: Supply Chain Management
+    preconditions:
+      - The Product details page for the product or product master is open.
+    triggers:
+      - '(?i)^\s*assign (a |the )?product owner to (a |the )?product\b'
+      - '(?i)^\s*set (the )?product owner on (a |the )?product\b'
+    required_fields: []
+    steps:
+      - action: On the General FastTab, select the product owner group in the Product owner field.
+        expected: The Product owner field should show the selected group.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/product-owner
+        title: Product owners
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says only members of the product owner group can edit the Product owner setting while a product owner is assigned.
+      - Learn says the product owner is also visible on the Released products page.
+
+  - id: OOB-SCM-ECM-ATTRTYPE-NEW-001
+    title: Create an engineering attribute type
+    entity: engineering attribute type
+    app: Supply Chain Management
+    preconditions:
+      - The Attribute types page is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?engineering attribute type\b'
+      - '(?i)^\s*set up (an |the )?engineering attribute type\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: A new attribute type should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/engineering-attributes-and-search
+        title: Engineering attributes and engineering attribute search
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Engineering change management > Setup > Attributes > Attribute types, and this recipe starts with that page open.
+      - Learn names Attribute type name, Type, Fixed list, Value range, and Unit of measure.
+      - Learn says Fixed list is available only when Type is Text, and that the Value FastTab then holds the list values.
+      - Learn says Value range is available only when Type is Integer, Decimal, or Currency, and that the Range FastTab then holds the limits.
+
+  - id: OOB-SCM-ECM-ATTR-NEW-001
+    title: Create an engineering attribute
+    entity: engineering attribute
+    app: Supply Chain Management
+    preconditions:
+      - The Engineering attributes page is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?engineering attribute\b'
+      - '(?i)^\s*set up (an |the )?engineering attribute\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: A new engineering attribute should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/engineering-attributes-and-search
+        title: Engineering attributes and engineering attribute search
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Engineering change management > Setup > Attributes > Engineering attributes, and this recipe starts with that page open.
+      - Learn names Name, Attribute type, Friendly name, Description, Help text, Default value, and Currency.
+      - Learn says the Range FastTab appears for an integer or decimal attribute and names Tolerance action, Minimum, and Maximum.
+
+  - id: OOB-SCM-ECM-PRODUCT-NEW-001
+    title: Create an engineering product
+    entity: engineering product
+    app: Supply Chain Management
+    preconditions:
+      - The Released products page is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?engineering product\b'
+      - '(?i)^\s*add (an |the )?new engineering product\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, on the Product tab, in the New group, select Engineering product.
+        expected: The New product dialog box should open.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The New product dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/engineering-attributes-and-search
+        title: Engineering attributes and engineering attribute search
+        retrieved: '2026-12-21'
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/engineering-scenarios
+        title: Engineering change management feature walkthrough
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open the Released products page, and this recipe starts with that page open.
+      - Learn says the engineering category must be specified, and the walkthrough names Engineering Product Category, Product number, and Product name.
+      - Learn says Version is set from the product version number rule.
+      - The walkthrough uses demo product values that are not copied here.
+
+  - id: OOB-SCM-ECM-ATTR-SEARCH-001
+    title: Add a product from engineering attribute search
+    entity: engineering product
+    app: Supply Chain Management
+    preconditions:
+      - The Engineering attribute search page is open on a transactional item.
+    triggers:
+      - '(?i)^\s*search for (a |the )?product by engineering attribute\b'
+      - '(?i)^\s*add (a |the )?product from engineering attribute search\b'
+    required_fields: []
+    steps:
+      - action: Enter {fields} using Test Data.
+        expected: The search results should be displayed.
+        fixed: false
+        fields_from: story
+      - action: Select Add as new line.
+        expected: The selected product should be added to the order lines.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/engineering-attributes-and-search
+        title: Engineering attributes and engineering attribute search
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says engineering attribute search is available on product master data pages and from transactional items such as sales orders.
+      - Learn names Add as new line and does not print the search field labels.
+      - Learn says products in the search results can also be added directly to the order, and it does not print that control label.
+
+  - id: OOB-SCM-ECM-PRODCAT-NEW-001
+    title: Create an engineering product category
+    entity: engineering product category
+    app: Supply Chain Management
+    preconditions:
+      - The Engineering product category details page is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?engineering product category\b'
+      - '(?i)^\s*set up (an |the )?engineering product category\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: A new engineering product category should be ready for entry.
+        fixed: true
+      - action: Enter {fields} using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/engineering-versions-product-category
+        title: Engineering versions and engineering product categories
+        retrieved: '2026-12-21'
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/engineering-scenarios
+        title: Engineering change management feature walkthrough
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Engineering change management > Setup > Engineering product category details, and this recipe starts with that page open.
+      - The walkthrough path is Engineering change management > Engineering product category details.
+      - Learn names Name, Engineering company, Product type, Production type, Catch weight, Track versions in transactions, Product subtype, Product dimension group, Product lifecycle state at creation, Version number rule, Enforce effectivity, and the number, name, and description nomenclature options.
+      - Learn names the Attributes FastTab, Product readiness policy, and Product release policy.
+      - Learn says Engineering company, Product type, Product subtype, Product dimension group, Configuration technology, and Version number rule cannot be changed after the category is created.
+      - The walkthrough uses demo category values that are not copied here.
+
+  - id: OOB-SCM-ECM-PRODCAT-ATTR-UPDATE-001
+    title: Update existing products after an engineering category attribute change
+    entity: engineering product category
+    app: Supply Chain Management
+    preconditions:
+      - The engineering product category is open.
+    triggers:
+      - '(?i)^\s*update existing products after (an |the )?engineering category attribute change\b'
+      - '(?i)^\s*apply engineering category attribute changes to existing products\b'
+    required_fields: []
+    steps:
+      - action: On the Attributes FastTab, select Update existing products.
+        expected: The Attributes FastTab should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/engineering-change-management/engineering-versions-product-category
+        title: Engineering versions and engineering product categories
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says this button is used when attributes for a category change and products already exist from that category.
+      - Learn says the Attributes FastTab buttons add, remove, and arrange attributes, and it does not print those button labels.

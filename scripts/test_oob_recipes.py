@@ -142,6 +142,7 @@ def test_both_tool_trees_load_the_skill() -> None:
             "rules/22-behavior-provenance-and-anti-invention.md",
             "skills/d365-crm-oob-recipes/SKILL.md",
             "skills/d365-fno-oob-recipes/SKILL.md",
+            "skills/d365-scm-oob-recipes/SKILL.md",
             "skills/d365-dualwrite-oob-recipes/SKILL.md",
         ],
         ".cursor": [
@@ -155,6 +156,7 @@ def test_both_tool_trees_load_the_skill() -> None:
             "rules/22-behavior-provenance-and-anti-invention.mdc",
             "skills/d365-crm-oob-recipes/SKILL.md",
             "skills/d365-fno-oob-recipes/SKILL.md",
+            "skills/d365-scm-oob-recipes/SKILL.md",
             "skills/d365-dualwrite-oob-recipes/SKILL.md",
         ],
     }
@@ -167,11 +169,16 @@ def test_both_tool_trees_load_the_skill() -> None:
             if name.endswith("d365-fno-oob-recipes/SKILL.md"):
                 assert "d365-fno-oob-recipes" in text, f"{base}/{name} does not name the FNO OOB skill"
                 continue
+            if name.endswith("d365-scm-oob-recipes/SKILL.md"):
+                assert "d365-scm-oob-recipes" in text, f"{base}/{name} does not name the SCM OOB skill"
+                assert "not wired" not in text.lower(), f"{base}/{name} still says the SCM library is not wired"
+                continue
             if name.endswith("d365-dualwrite-oob-recipes/SKILL.md"):
                 assert "d365-dualwrite-oob-recipes" in text, f"{base}/{name} does not name the Dual-write OOB skill"
                 continue
             assert "d365-crm-oob-recipes" in text, f"{base}/{name} does not name the OOB skill"
             assert "d365-fno-oob-recipes" in text, f"{base}/{name} does not name the FNO OOB skill"
+            assert "d365-scm-oob-recipes" in text, f"{base}/{name} does not name the SCM OOB skill"
             assert "d365-dualwrite-oob-recipes" in text, f"{base}/{name} does not name the Dual-write OOB skill"
     for name in (".claude/templates/generic-step-denylist.md", ".cursor/templates/generic-step-denylist.md"):
         text = (ROOT / name).read_text(encoding="utf-8")
@@ -302,16 +309,117 @@ def test_unflagged_both_app_cases_still_skip_library_pick() -> None:
     assert oob_recipes.library_for_case(case) is None
     assert oob_recipes.cited_libraries("Dual-write") == []
     assert "DualWrite" not in oob_recipes.APPLICATION_TOKENS
+    assert "SCM" not in oob_recipes.APPLICATION_TOKENS
+
+
+def test_unflagged_area_path_node2_selects_the_library() -> None:
+    crm = {"area_path": r"Day2\CRM\Sales\Lead to Opportunity"}
+    finance = {"area_path": r"Day2\Finance\Record to Report\General Ledger"}
+    scm = {
+        "area_path": r"Day2\SCM\Inventory\Inventory Management",
+        "application_isv": "Finance and Operations",
+    }
+    assert oob_recipes.library_for_case(crm) == "CRM"
+    assert oob_recipes.library_for_case(finance) == "FNO"
+    assert oob_recipes.library_for_case(scm) == "SCM"
+    slash = {"area_path": "Day 2 / Finance / Record to Report / General Ledger"}
+    assert oob_recipes.library_for_case(slash) == "FNO"
+    spaced = {"area_path": r"Day2 \ SCM \ Inventory \ Inventory Management"}
+    assert oob_recipes.library_for_case(spaced) == "SCM"
+    finance_ar = {"area_path": r"Day2\Finance\Order to Cash\Accounts Receivable"}
+    scm_ar = {"area_path": r"Day2\SCM\Order to Cash\Accounts Receivable"}
+    assert oob_recipes.library_for_case(finance_ar) == "FNO"
+    assert oob_recipes.library_for_case(scm_ar) == "SCM"
+    leaf_only = {"area_path": r"Day2\Accounts Receivable"}
+    assert oob_recipes.library_for_case(leaf_only) is None
+    for node2 in ("PLM", "ISV", "Power Platform", "Data Migration", "Infrastructure", "E2E Business Model"):
+        case = {"area_path": rf"Day2\{node2}\Something"}
+        assert oob_recipes.library_for_case(case) is None, node2
+    both = {"area_path": r"Day2\CRM\Sales; Day2\Finance\Record to Report"}
+    assert oob_recipes.library_for_case(both) is None
+    fallback = {"application_isv": "Finance and Operations"}
+    assert oob_recipes.library_for_case(fallback) == "FNO"
+    crm_fallback = {"application_isv": "Sales Hub"}
+    assert oob_recipes.library_for_case(crm_fallback) == "CRM"
+
+
+def test_area_path_expansion_uses_the_selected_library() -> None:
+    fno_sentence = "Create a main account category."
+    scm_sentence = "Create an item arrival journal."
+    finance_case = {
+        "area_path": r"Day2\Finance\Record to Report\General Ledger",
+        "application_isv": "Finance and Operations",
+        "steps": _case([fno_sentence]),
+    }
+    findings = check_oob_expansion("TC-FIN", finance_case["steps"], RULEBOOK, finance_case)
+    assert findings and "OOB-GL-CATEGORY-NEW-001" in findings[0], findings
+    scm_on_finance = {**finance_case, "steps": _case([scm_sentence])}
+    assert check_oob_expansion("TC-FIN-SCM", scm_on_finance["steps"], RULEBOOK, scm_on_finance) == []
+    scm_case = {
+        "area_path": r"Day2\SCM\Inventory\Inventory Management",
+        "application_isv": "Finance and Operations",
+        "steps": _case([scm_sentence]),
+    }
+    scm_findings = check_oob_expansion("TC-SCM", scm_case["steps"], RULEBOOK, scm_case)
+    assert scm_findings and "OOB-SCM-INV-ARRIVAL-JRN-NEW-001" in scm_findings[0], scm_findings
+    fno_on_scm = {**scm_case, "steps": _case([fno_sentence])}
+    assert check_oob_expansion("TC-SCM-FNO", fno_on_scm["steps"], RULEBOOK, fno_on_scm) == []
+    crm_on_scm = {**scm_case, "steps": _case(["Create a call on the opportunity timeline."])}
+    assert check_oob_expansion("TC-SCM-CRM", crm_on_scm["steps"], RULEBOOK, crm_on_scm) == []
+
+
+def test_dualwrite_uses_application_isv_and_scm_area_path() -> None:
+    crm_case = {
+        "application_isv": "Sales Hub",
+        "area_path": r"Day2\CRM\Sales\Lead to Opportunity",
+    }
+    finance_case = {
+        "application_isv": "Finance and Operations",
+        "area_path": r"Day2\Finance\Record to Report\General Ledger",
+    }
+    finance_token = {
+        "application_isv": "Finance",
+        "area_path": r"Day2\Finance\Record to Report\General Ledger",
+    }
+    scm_case = {
+        "application_isv": "Finance and Operations",
+        "area_path": r"Day2\SCM\Inventory\Inventory Management",
+    }
+    assert oob_recipes.library_for_case(crm_case, dual_write=True) == "CRM"
+    assert oob_recipes.library_for_case(finance_case, dual_write=True) == "FNO"
+    assert oob_recipes.library_for_case(finance_token, dual_write=True) == "FNO"
+    assert oob_recipes.library_for_case(scm_case, dual_write=True) == "SCM"
+    text_only = {"description": "Run Dual-write for the customer.", "area_path": r"Day2\CRM\Sales"}
+    assert oob_recipes.library_for_case(text_only) == "CRM"
+    assert oob_recipes.library_for_case(text_only, dual_write=True) is None
+    assert oob_recipes.cited_libraries("Dual-write") == []
+    dw_sentence = "Run the dual-write health check."
+    both_case = {
+        "application_isv": "Sales Hub / Finance and Operations",
+        "area_path": r"Day2\SCM\Inventory\Inventory Management",
+        "steps": _case([dw_sentence]),
+    }
+    assert check_oob_expansion("TC-BOTH", both_case["steps"], RULEBOOK, both_case) == []
+    findings = check_oob_expansion("TC-DW", both_case["steps"], RULEBOOK, both_case, dual_write=True)
+    dualwrite = oob_recipes.load_library("DualWrite")
+    found = oob_recipes.match_composite(dw_sentence, dualwrite)
+    assert found and findings and found["id"] in findings[0], findings
+    scm_sentence = "Create an item arrival journal."
+    scm_dw = {**scm_case, "steps": _case([scm_sentence])}
+    scm_findings = check_oob_expansion("TC-DW-SCM", scm_dw["steps"], RULEBOOK, scm_dw, dual_write=True)
+    assert scm_findings and "OOB-SCM-INV-ARRIVAL-JRN-NEW-001" in scm_findings[0], scm_findings
 
 
 def test_fno_traceability_id_resolves() -> None:
     ids = oob_recipes.recipe_ids(oob_recipes.load_all_recipes())
     assert "OOB-TIMELINE-CALL-001" in ids
     assert any(item.startswith("OOB-GL-") for item in ids)
+    assert any(item.startswith("OOB-SCM-") for item in ids)
     assert any(item.startswith("OOB-DW-") for item in ids)
     corpus = {"stories": [{"us_ref": "1", "acceptance_items": []}]}
     analysis = {"cited_requirements": [{"id": "1"}]}
     recipe_id = next(item for item in ids if item.startswith("OOB-GL-"))
+    scm_id = next(item for item in ids if item.startswith("OOB-SCM-"))
     case = {
         "test_case_id": "TC1",
         "steps": _case(["Select Save."]),
@@ -321,6 +429,16 @@ def test_fno_traceability_id_resolves() -> None:
         ],
     }
     assert layer.validate_traceability(corpus, analysis, [], [], [case]) == []
+    scm_case = {
+        "test_case_id": "TC-SCM",
+        "steps": _case(["Select Save."]),
+        "traceability": [
+            {"source_type": "US", "source_reference": "1"},
+            {"source_type": "OOB", "source_reference": scm_id},
+        ],
+    }
+    assert layer.validate_traceability(corpus, analysis, [], [], [scm_case]) == []
+    assert oob_recipes.expanded_recipes(["Select Save."], oob_recipes.load_all_recipes()) == []
 
 
 def test_tool_paths_find_the_surviving_tree() -> None:

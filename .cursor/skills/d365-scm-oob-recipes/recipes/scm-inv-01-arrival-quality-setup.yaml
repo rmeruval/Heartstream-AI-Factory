@@ -1,0 +1,730 @@
+area: scm-inventory-arrival-quality-setup
+recipes:
+  - id: OOB-SCM-INV-QINST-SKIP-001
+    title: Set skip check for test instrument on a test instrument tag
+    entity: test instrument tag
+    app: Supply Chain Management
+    preconditions:
+      - The Test instrument tags page is open.
+    triggers:
+      - '(?i)^\s*set skip check for test instrument on (a |the )?test instrument tag\b'
+      - '(?i)^\s*skip test instrument tags validation on (a |the )?tag\b'
+    required_fields: []
+    steps:
+      - action: Enter the skip-check option using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/advanced-quality-management-overview
+        title: Advanced quality management overview
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Quality Control > Test instrument tags, and this recipe starts with that page open.'
+      - Learn prints Yes to skip the validation that a tag is already assigned to an open quality order, and No to run that validation.
+      - Learn does not print a Save label on this procedure.
+
+  - id: OOB-SCM-INV-QINST-SKIP-002
+    title: Set skip check for test instrument on inventory parameters
+    entity: inventory parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Inventory and warehouse management parameters page is open.
+    triggers:
+      - '(?i)^\s*set skip check for test instrument on inventory parameters\b'
+      - '(?i)^\s*set skip check for test instrument on open quality order on (the )?parameters\b'
+    required_fields: []
+    steps:
+      - action: Select the Quality management tab.
+        expected: The Quality management tab should be displayed.
+        fixed: true
+      - action: Enter the skip-check option using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/advanced-quality-management-overview
+        title: Advanced quality management overview
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Inventory and Warehouse Management parameters, and this recipe starts with that page open.'
+      - Learn says the parameter is the default for new test instrument tags, and the setting can be changed for individual tags.
+      - Learn does not print a Save label on this procedure.
+
+  - id: OOB-SCM-INV-ARRIVAL-PROFILE-OPT-001
+    title: Set arrival options on the Arrival overview page
+    entity: arrival overview
+    app: Supply Chain Management
+    preconditions:
+      - The Arrival overview page is open.
+    triggers:
+      - '(?i)^\s*set arrival options on (the )?arrival overview\b'
+      - '(?i)^\s*enter arrival overview range and journal fields\b'
+    required_fields: []
+    steps:
+      - action: Enter Range, Journal, Restrict to site, Production orders, Update on startup, and Update on range change using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/arrival-overview
+        title: Arrival overview
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to start from that page, and this recipe starts with that page open.
+      - Learn names day interval and warehouses in the Range field group on the Arrival options FastTab.
+      - Learn names a receiving warehouse, a location, and a journal name in the Journal field group.
+      - Learn names Restrict to site on the Arrival query details FastTab.
+      - Learn names Production orders in Transaction types shown, and Update on startup and Update on range change in Miscellaneous.
+
+  - id: OOB-SCM-INV-ARRIVAL-PRECEIPT-001
+    title: Process a product receipt from arrival overview
+    entity: arrival overview
+    app: Supply Chain Management
+    preconditions:
+      - The Arrival overview page is open.
+    triggers:
+      - '(?i)^\s*process (a |the )?product receipt from arrival overview\b'
+      - '(?i)^\s*update product receipt ready journals from arrival overview\b'
+    required_fields: []
+    steps:
+      - action: Select Journals.
+        expected: The Journals menu should be displayed.
+        fixed: true
+      - action: Select Product receipt ready journals.
+        expected: The journals that are ready for product receipt update should be listed.
+        fixed: true
+      - action: Select the journals to update.
+        expected: The selected journals should be highlighted.
+        fixed: true
+      - action: Select Functions.
+        expected: The Functions menu should be displayed.
+        fixed: true
+      - action: Select Product receipt.
+        expected: The Posting page should open.
+        fixed: true
+      - action: Enter the product receipt number using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Posting page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/arrival-overview
+        title: Arrival overview
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to start from that page, and this recipe starts with that page open.
+      - 'Learn says to select Journals > Product receipt ready journals, then Functions > Product receipt.'
+      - Learn says enter the product receipt number if it is not already available on the journal.
+      - Learn describes a document or inventory result after this action, and that result is not copied into expected.
+
+  - id: OOB-SCM-INV-ARRIVAL-JRN-NEW-001
+    title: Create an item arrival journal header
+    entity: item arrival journal
+    app: Supply Chain Management
+    preconditions:
+      - The Item arrival page is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?item arrival journal header\b'
+      - '(?i)^\s*create (an |the )?item arrival journal\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select New.
+        expected: The journal header dialog should open.
+        fixed: true
+      - action: Enter Name, Packing slip, and Number using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The journal header should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/register-items-item-arrival-journal
+        title: Register items by using an item arrival journal
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Journal entries > Item arrival > Item arrival, and this recipe starts with that page open.'
+      - Learn prints Name as the item arrival journal name, Packing slip as the packing slip ID from the vendor, and Number as the purchase order.
+      - Learn names demo company values on this page, and those values are not copied into a step.
+      - Learn says Packing slip must be unique.
+
+  - id: OOB-SCM-INV-ARRIVAL-JRN-LINES-001
+    title: Generate item arrival journal lines
+    entity: item arrival journal
+    app: Supply Chain Management
+    preconditions:
+      - The item arrival journal is open.
+    triggers:
+      - '(?i)^\s*generate (the )?item arrival journal lines\b'
+      - '(?i)^\s*create lines on (an |the )?item arrival journal\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Functions.
+        expected: The Functions menu should be displayed.
+        fixed: true
+      - action: Select Create lines.
+        expected: The Create lines dialog should open.
+        fixed: true
+      - action: Enter the quantity option using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The dialog should close.
+        fixed: true
+      - action: Enter the journal line quantities using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/register-items-item-arrival-journal
+        title: Register items by using an item arrival journal
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints Yes to set each line quantity to the remaining quantity to register, and No to create lines without quantities.
+      - Learn does not print the field label for that Yes or No option.
+      - Learn says review the lines and adjust quantities if the delivery does not match what was ordered.
+
+  - id: OOB-SCM-INV-ARRIVAL-JRN-POST-001
+    title: Post an item arrival journal
+    entity: item arrival journal
+    app: Supply Chain Management
+    preconditions:
+      - The item arrival journal is open.
+    triggers:
+      - '(?i)^\s*post (an |the )?item arrival journal\b'
+      - '(?i)^\s*register items by posting (an |the )?item arrival journal\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Post.
+        expected: The Post dialog should open.
+        fixed: true
+      - action: Select OK.
+        expected: The dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/register-items-item-arrival-journal
+        title: Register items by using an item arrival journal
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the items are registered after OK, and that result is not copied into expected.
+
+  - id: OOB-SCM-INV-ARRIVAL-JRN-PRECEIPT-001
+    title: Update a product receipt from an item arrival journal
+    entity: item arrival journal
+    app: Supply Chain Management
+    preconditions:
+      - The item arrival journal is open.
+    triggers:
+      - '(?i)^\s*update (a |the )?product receipt from (an |the )?item arrival journal\b'
+      - '(?i)^\s*post (a |the )?product receipt from (an |the )?item arrival journal\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Functions.
+        expected: The Functions menu should be displayed.
+        fixed: true
+      - action: Select Product receipt.
+        expected: The Product receipt dialog should open.
+        fixed: true
+      - action: Select OK.
+        expected: The dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/register-items-item-arrival-journal
+        title: Register items by using an item arrival journal
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says Functions > Product receipt updates the purchase order and posts a product receipt for the registered items, and that result is not copied into expected.'
+
+  - id: OOB-SCM-INV-ARRIVAL-PROFILE-NEW-001
+    title: Create an item arrival overview profile
+    entity: arrival overview profile
+    app: Supply Chain Management
+    preconditions:
+      - The Arrival overview profiles page is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?item arrival overview profile\b'
+      - '(?i)^\s*set up (an |the )?arrival overview profile\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new profile row should be available.
+        fixed: true
+      - action: Enter Arrival overview profile name, Days forward, Days back, Warehouses, Mode of delivery, Name, Warehouse, Location, Restrict to site, Purchase orders, and Transfer orders using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The arrival overview profile should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/tasks/set-up-item-arrival-overview-profile
+        title: Set up an item arrival overview profile
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Distribution > Arrival overview profiles, and this recipe starts with that page open.'
+      - Learn names All, In progress, and Not complete as progress filter values, and does not print the field label for that filter.
+      - Learn names Expand or collapse the Arrival options section and the Arrival query details section.
+      - Learn names demo company values on this page, and those values are not copied into a step.
+
+  - id: OOB-SCM-INV-QMGMT-ENABLE-001
+    title: Enable quality management on inventory parameters
+    entity: inventory parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Inventory and warehouse management parameters page is open.
+    triggers:
+      - '(?i)^\s*enable quality management on inventory parameters\b'
+      - '(?i)^\s*set use quality management to yes\b'
+    required_fields: []
+    steps:
+      - action: Select the Quality management tab.
+        expected: The Quality management tab should be displayed.
+        fixed: true
+      - action: Set the Use quality management option to Yes.
+        expected: Use quality management should show Yes.
+        fixed: true
+      - action: Enter Hourly rate using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Report setup.
+        expected: The report setup page should open.
+        fixed: true
+      - action: Enter the report types and document types using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/enable-quality-management
+        title: Enable quality and nonconformance management
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Inventory and warehouse management parameters, and this recipe starts with that page open.'
+      - Learn says Hourly rate is used to calculate costs for operations related to a nonconformance, and that those costs do not interact with other functionality.
+      - Learn says add new lines for the various report types and select the type of document to use for each report.
+      - Learn does not print a Save label on this procedure.
+
+  - id: OOB-SCM-INV-QTEST-INST-001
+    title: Create a quality management test instrument
+    entity: test instrument
+    app: Supply Chain Management
+    preconditions:
+      - The Test instruments page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?quality management test instrument\b'
+      - '(?i)^\s*create (a |the )?test instrument\b'
+    required_fields: []
+    steps:
+      - action: Enter Test instrument, Description, Unit, Tag number required, Used for calibration, Calibration label layout, Asset type, Test quantity counter type, Fixed increment counter type, Usage increment, Calibration state, Out of service state, and Auto-create test instrument tag from asset using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-test-instruments
+        title: Quality management test instruments
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Quality control > Test instruments, and this recipe starts with that page open.'
+      - Learn says Precision is set from the selected Unit.
+      - Learn says Test instrument tags on the Action Pane opens the tags when Tag number required is selected.
+      - Learn says Test quantity counter type and Fixed increment counter type cannot both be selected.
+      - Learn does not print New or Save on this procedure.
+
+  - id: OOB-SCM-INV-QTEST-NEW-001
+    title: Create a quality management test
+    entity: quality test
+    app: Supply Chain Management
+    preconditions:
+      - The Tests page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?quality management test\b'
+      - '(?i)^\s*create (a |the )?quality test\b'
+    required_fields: []
+    steps:
+      - action: Enter Test, Description, Type, Test instrument, Unit, and Defect type using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-tests
+        title: Quality management tests
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Quality control > Tests, and this recipe starts with that page open.'
+      - Learn prints Fraction or Integer for quantitative Type, and Option for qualitative Type.
+      - Learn says Unit is used when Type is Fraction or Integer.
+      - Learn says Defect type applies when using acceptance sampling.
+      - Learn does not print New or Save on this procedure.
+
+  - id: OOB-SCM-INV-QVAR-NEW-001
+    title: Create a quality management test variable
+    entity: test variable
+    app: Supply Chain Management
+    preconditions:
+      - The Test variables page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?quality management test variable\b'
+      - '(?i)^\s*create (a |the )?test variable\b'
+    required_fields: []
+    steps:
+      - action: Enter Variable and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Outcomes.
+        expected: The Outcomes page should open.
+        fixed: true
+      - action: Enter Outcome, Description, and Outcome status using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-test-variables
+        title: Quality management test variables
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Quality control > Test variables, and this recipe starts with that page open.'
+      - Learn prints Pass or Fail for Outcome status.
+      - Learn says at least one outcome must have Pass and at least one must have Fail.
+      - Learn does not print New or Save on this procedure.
+
+  - id: OOB-SCM-INV-QTGRP-NEW-001
+    title: Create a quality management test group
+    entity: test group
+    app: Supply Chain Management
+    preconditions:
+      - The Test groups page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?quality management test group\b'
+      - '(?i)^\s*create (a |the )?test group\b'
+    required_fields: []
+    steps:
+      - action: Enter Test group, Description, Acceptable quality level, Item sampling, Destructive, Update inventory batch attribute, Update batch disposition, Failed quality order batch disposition, Passed quality order batch disposition, Update inventory status, Failed quality order status, and Passed quality order status using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-test-groups
+        title: Quality management test groups
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Quality control > Test groups, and this recipe starts with that page open.'
+      - Learn says Update inventory batch attribute on the group sets the same option on every new test added to the group.
+      - Learn does not print New or Save on this procedure.
+
+  - id: OOB-SCM-INV-QTGRP-QUAL-001
+    title: Add a qualitative test to a test group
+    entity: test group
+    app: Supply Chain Management
+    preconditions:
+      - The Test groups page is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?qualitative test to (a |the )?test group\b'
+      - '(?i)^\s*add (an |the )?option test to (a |the )?test group\b'
+    required_fields: []
+    steps:
+      - action: On the Overview tab in the upper part of the page, select the test group.
+        expected: The selected test group should be highlighted.
+        fixed: true
+      - action: Enter Sequence number, Test, Effective, Expiration, Test value determination, Attribute, Update inventory batch attribute, Certificate of analysis report, Action on failure, Acceptable quality level, Variable, Default outcome, and Test instrument using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-test-groups
+        title: Quality management test groups
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to start from that page, and this recipe starts with that page open.
+      - Learn says for a qualitative test, select a test where Type is Option.
+      - Learn says Test value determination for a qualitative test can only be Manual.
+      - Learn prints Accept or Fail for Action on failure.
+
+  - id: OOB-SCM-INV-QTGRP-QUANT-001
+    title: Add a quantitative test to a test group
+    entity: test group
+    app: Supply Chain Management
+    preconditions:
+      - The Test groups page is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?quantitative test to (a |the )?test group\b'
+      - '(?i)^\s*add (a |the )?(fraction|integer) test to (a |the )?test group\b'
+    required_fields: []
+    steps:
+      - action: On the Overview tab in the upper part of the page, select the test group.
+        expected: The selected test group should be highlighted.
+        fixed: true
+      - action: Enter Sequence number, Test, Effective, Expiration, Test value determination, Attribute, Update inventory batch attribute, Certificate of analysis report, Action on failure, Acceptable quality level, Standard, Min, Max, and Test instrument using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-test-groups
+        title: Quality management test groups
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to start from that page, and this recipe starts with that page open.
+      - Learn says for a quantitative test, select a test where Type is Fraction or Integer.
+      - Learn prints Average, Minimum, Maximum, and Manual for Test value determination.
+      - Learn says Standard enters as the default in the test results and in Min and Max.
+
+  - id: OOB-SCM-INV-QGRP-NEW-001
+    title: Create a quality group
+    entity: quality group
+    app: Supply Chain Management
+    preconditions:
+      - The Quality groups page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?quality group\b'
+      - '(?i)^\s*create (a |the )?item quality group\b'
+    required_fields: []
+    steps:
+      - action: Enter Quality group and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-groups
+        title: Item quality groups
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Quality control > Quality groups, and this recipe starts with that page open.'
+      - Learn does not print New or Save on this procedure.
+
+  - id: OOB-SCM-INV-QGRP-ITEMS-001
+    title: Add items to a quality group
+    entity: quality group
+    app: Supply Chain Management
+    preconditions:
+      - The Quality groups page is open.
+    triggers:
+      - '(?i)^\s*add items to (a |the )?quality group\b'
+      - '(?i)^\s*manually add items to (a |the )?quality group\b'
+    required_fields: []
+    steps:
+      - action: Select the quality group.
+        expected: The selected quality group should be highlighted.
+        fixed: true
+      - action: On the Action Pane, select Items.
+        expected: The Items in quality groups page should open.
+        fixed: true
+      - action: On the Action Pane, select New.
+        expected: A new row should be available.
+        fixed: true
+      - action: Enter Item number using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-groups
+        title: Item quality groups
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to start from that page, and this recipe starts with that page open.
+
+  - id: OOB-SCM-INV-QGRP-ADDITEMS-001
+    title: Add multiple items to a quality group
+    entity: quality group
+    app: Supply Chain Management
+    preconditions:
+      - The Quality groups page is open.
+    triggers:
+      - '(?i)^\s*add multiple items to (a |the )?quality group\b'
+      - '(?i)^\s*add items to (a |the )?quality group by inquiry\b'
+    required_fields: []
+    steps:
+      - action: Select the quality group.
+        expected: The selected quality group should be highlighted.
+        fixed: true
+      - action: On the Action Pane, select Add items.
+        expected: The Inquiry dialog should open.
+        fixed: true
+      - action: Enter the filter criteria using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Add items dialog should show matching items.
+        fixed: true
+      - action: Select OK.
+        expected: The dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-groups
+        title: Item quality groups
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to start from that page, and this recipe starts with that page open.
+      - Learn says if changes are required, select Select to return to the Inquiry dialog.
+      - Learn prints two OK actions, one to run the inquiry and one to add the items.
+
+  - id: OOB-SCM-INV-QGRP-ITEM-001
+    title: Associate an item with a quality group
+    entity: item quality group
+    app: Supply Chain Management
+    preconditions:
+      - The Item quality groups page is open.
+    triggers:
+      - '(?i)^\s*associate (an |the )?item with (a |the )?quality group\b'
+      - '(?i)^\s*assign (a |the )?quality group on (the )?item quality groups page\b'
+    required_fields: []
+    steps:
+      - action: Enter Item number and Quality group using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-groups
+        title: Item quality groups
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Quality control > Item quality groups, and this recipe starts with that page open.'
+      - Learn does not print New or Save on this procedure.
+
+  - id: OOB-SCM-INV-QGRP-RELPROD-001
+    title: Add a quality group from a released product
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The Released products page is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?quality group from (a |the )?released product\b'
+      - '(?i)^\s*assign (a |the )?quality group on (a |the )?released product\b'
+    required_fields: []
+    steps:
+      - action: Select the product.
+        expected: The selected product should be highlighted.
+        fixed: true
+      - action: On the Action Pane, open the Manage inventory tab.
+        expected: The Quality group should be displayed.
+        fixed: true
+      - action: In the Quality group, select Item quality groups.
+        expected: The Items in quality groups page should open.
+        fixed: true
+      - action: On the Action Pane, select New.
+        expected: A new row should be available.
+        fixed: true
+      - action: Enter Quality group using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-groups
+        title: Item quality groups
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Products > Released products, and this recipe starts with that page open.'
+
+  - id: OOB-SCM-INV-QSAMP-NEW-001
+    title: Create an item sampling
+    entity: item sampling
+    app: Supply Chain Management
+    preconditions:
+      - The Item sampling page is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?item sampling\b'
+      - '(?i)^\s*set up (an |the )?item sampling\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new item sampling record should be available.
+        fixed: true
+      - action: Enter Item sampling, Description, Sampling scope, Use acceptance sampling charts, Acceptance sampling, Sample management, Value, Full blocking, and dimension options using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The item sampling should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-item-sampling
+        title: Quality management item sampling
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Quality control > Item sampling, and this recipe starts with that page open.'
+      - Learn says Sampling scope uses Shipment or Load when available, otherwise Order.
+      - Learn names the Acceptance sampling FastTab and the Sample management FastTab, and does not print those field labels on this page.
+      - Learn names Value on the Sampling quantity FastTab.
+      - Learn says Full blocking Yes blocks the entire lot or order line quantity when a test fails.
+      - Learn says set each inventory dimension option to Yes for dimensions that should be populated on the Inventory dimensions tab of a quality order.
+
+  - id: OOB-SCM-INV-QASSOC-NEW-001
+    title: Create a quality association
+    entity: quality association
+    app: Supply Chain Management
+    preconditions:
+      - The Quality associations page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?quality association\b'
+      - '(?i)^\s*set up (a |the )?quality association\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select New.
+        expected: A new quality association should be available.
+        fixed: true
+      - action: Enter Reference type, Item code, Item, Site, Applicable warehouse type, Account code, Account selection, Resource code, Resource, Event type, Execution, Show info, Blocking, Quarantine upon validation failure, Certificate of analysis, Quality processing, Test group, Item sampling, Acceptable quality level, Flexible sampling, Flexible sampling plan code, Effective, Expiration, Worker, and Quality order priority using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-associations
+        title: Quality associations
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Quality control > Quality associations, and this recipe starts with that page open.'
+      - Learn prints Table, Group, and All for Item code, and the same values for Resource code.
+      - Learn prints All and Quality order for warehouse processes only for Applicable warehouse type.
+      - Learn prints Before and After for when the quality order is created relative to the business event.
+      - Learn prints End and None for document blocking.
+      - Learn prints Create quality order and Create item sampling work only for quality processing.
+      - Learn does not print Save on this procedure.

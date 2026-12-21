@@ -1,0 +1,935 @@
+area: scm-unified-pricing-discounts-simulate
+recipes:
+  - id: OOB-SCM-PRICE-MM-GROUPSETUP-001
+    title: Set up mix-and-match line groups
+    entity: mix and match line group
+    app: Supply Chain Management
+    preconditions:
+      - The Mix and match line group setup page is open.
+    triggers:
+      - '(?i)^\s*set up mix-and-match line groups\b'
+      - '(?i)^\s*create (a |the )?mix and match line group\b'
+    required_fields: []
+    steps:
+      - action: Enter Line group and Number of products needed using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-discounts
+        title: Discount types
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Pricing management > During-sales pricing > Discounts > Mix and match line group setup, and this recipe starts with that page open.
+      - Learn says to use the buttons on the Action Pane to add or remove line groups and does not print those button labels.
+      - Learn does not print a Save label on this page.
+
+  - id: OOB-SCM-PRICE-MM-GROUPASSIGN-001
+    title: Assign a mix-and-match line group to a discount
+    entity: mix and match line group
+    app: Supply Chain Management
+    preconditions:
+      - The Mix and match line groups page is open.
+    triggers:
+      - '(?i)^\s*assign (a |the )?mix-and-match line group to (a |the )?discount\b'
+      - '(?i)^\s*assign mix and match line groups\b'
+    required_fields: []
+    steps:
+      - action: Enter Discount, Line group, Number of products needed, and Line color using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-discounts
+        title: Discount types
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Pricing management > During-sales pricing > Discounts > Mix and match line groups, and this recipe starts with that page open.
+      - Learn says Number of products needed initially shows the default from Mix and match line group setup.
+      - Learn says Line color appears as the background color on the Lines FastTab of the mix-and-match discount pricing rule.
+
+  - id: OOB-SCM-PRICE-RULE-NEW-001
+    title: Create a discount or margin price adjustment pricing rule
+    entity: pricing rule
+    app: Supply Chain Management
+    preconditions:
+      - The Margin component price adjustments page or a discounts page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?(discount|margin price adjustment) pricing rule\b'
+      - '(?i)^\s*create (a |the )?margin component price adjustment\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: The New menu should be displayed.
+        fixed: true
+      - action: Select the type of record to create.
+        expected: A new pricing rule header should be displayed.
+        fixed: true
+      - action: Enter Discount or Margin component adjustment, and Name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-margin-discount-pricing-rules
+        title: Pricing rules for discounts and margin price adjustments
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn lists Margin component price adjustments, All discounts, Discounts, Quantity discounts, Mix and match discounts, Threshold discounts, and Free item as the pages used to create each rule type.
+      - Learn says Publish status is initially Draft.
+      - Learn says Discount type is read-only for a discount rule and is not shown for margin price components.
+      - Learn says to edit an existing record the Status field on the General FastTab must be set to Disabled.
+
+  - id: OOB-SCM-PRICE-RULE-GENERAL-001
+    title: Set General FastTab fields on a pricing rule
+    entity: pricing rule
+    app: Supply Chain Management
+    preconditions:
+      - The pricing rule is open and Status is Disabled.
+    triggers:
+      - '(?i)^\s*set general fasttab fields on (a |the )?pricing rule\b'
+      - '(?i)^\s*configure (the )?general settings of (a |the )?(discount|margin price adjustment) rule\b'
+    required_fields: []
+    steps:
+      - action: Select the General FastTab.
+        expected: The General FastTab should be displayed.
+        fixed: true
+      - action: Enter Status, Currency, Include generic currency, Price component code, Discount account, Discount concurrency mode, Coupon code required, Claimable, Discount claim group, Claim offset posting, Max criteria type, Max, Max quantity unit, and Quantity tiers using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-margin-discount-pricing-rules
+        title: Pricing rules for discounts and margin price adjustments
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says only enabled records are available for calculations and that new records are set to Disabled.
+      - Learn says all fields are read-only for enabled rules.
+      - Learn names Discount concurrency mode values Exclusive, Best price, Compounded, Always apply, and Price attribute combination rank.
+      - Learn says Quantity tiers applies to margin price adjustments.
+      - Learn says Header price attribute group type and Price attribute group are read-only and are set with Header price attribute group on the Action Pane.
+      - Learn says coupons are set up at Pricing management > During-sales pricing > Coupons.
+
+  - id: OOB-SCM-PRICE-RULE-DETAILS-001
+    title: Set Details FastTab fields on a pricing rule
+    entity: pricing rule
+    app: Supply Chain Management
+    preconditions:
+      - The pricing rule is open.
+    triggers:
+      - '(?i)^\s*set details fasttab fields on (a |the )?pricing rule\b'
+      - '(?i)^\s*enter (the )?description of (a |the )?pricing rule\b'
+    required_fields: []
+    steps:
+      - action: Select the Details FastTab.
+        expected: The Details FastTab should be displayed.
+        fixed: true
+      - action: Enter Description, Disclaimer, and Text for fiscal receipt using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-margin-discount-pricing-rules
+        title: Pricing rules for discounts and margin price adjustments
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Header price attribute details is read-only.
+
+  - id: OOB-SCM-PRICE-RULE-PRICEDISC-001
+    title: Set Price/discount FastTab fields on a discount rule
+    entity: discount
+    app: Supply Chain Management
+    preconditions:
+      - The discount pricing rule is open.
+    triggers:
+      - '(?i)^\s*set price discount fasttab fields on (a |the )?discount rule\b'
+      - '(?i)^\s*configure (the )?price discount settings of (a |the )?discount\b'
+    required_fields: []
+    steps:
+      - action: Select the Price/discount FastTab.
+        expected: The Price/discount FastTab should be displayed.
+        fixed: true
+      - action: Enter Percentage off, Quantity limit, Calculation type, Deal price, Amount off, Number of least expensive lines, Multiple occurrences mode, Count non-discountable products, and Count non-discountable items toward threshold using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-margin-discount-pricing-rules
+        title: Pricing rules for discounts and margin price adjustments
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Price/discount FastTab is available only for simple, threshold, and mix-and-match discounts.
+      - Learn names mix-and-match Calculation type values Deal price, Percentage off, Amount off, Least expensive, and Line spec.
+      - Learn names Multiple occurrences mode values Favor customer and Favor retailer.
+      - Learn says Quantity limit can be edited only on the Price/discount FastTab.
+
+  - id: OOB-SCM-PRICE-RULE-QTY-001
+    title: Set quantity discount configuration
+    entity: quantity discount
+    app: Supply Chain Management
+    preconditions:
+      - The quantity discount pricing rule is open.
+    triggers:
+      - '(?i)^\s*set quantity discount configuration\b'
+      - '(?i)^\s*configure quantity discount tiers\b'
+    required_fields: []
+    steps:
+      - action: Select the Quantity discount configuration FastTab.
+        expected: The Quantity discount configuration FastTab should be displayed.
+        fixed: true
+      - action: Enter Calculation type, Interval, Minimum quantity, and Value using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-margin-discount-pricing-rules
+        title: Pricing rules for discounts and margin price adjustments
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Calculation type values Percentage off, Amount off, and Unit price.
+      - Learn says Interval applies only when Calculation type is Amount off.
+      - Learn also refers to the Quantity discount FastTab for Calculation type and Interval.
+
+  - id: OOB-SCM-PRICE-RULE-DATES-001
+    title: Set the validation period on a pricing rule
+    entity: pricing rule
+    app: Supply Chain Management
+    preconditions:
+      - The pricing rule is open.
+    triggers:
+      - '(?i)^\s*set (the )?validation period on (a |the )?pricing rule\b'
+      - '(?i)^\s*set standard date validation on (a |the )?pricing rule\b'
+    required_fields: []
+    steps:
+      - action: Select the Validation period FastTab.
+        expected: The Validation period FastTab should be displayed.
+        fixed: true
+      - action: Enter Date validation type, Effective date, Expiration date, and Discount period number using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-margin-discount-pricing-rules
+        title: Pricing rules for discounts and margin price adjustments
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Date validation type values Standard and Advanced.
+      - Learn says Advanced uses Discount period number and that Description, Start date, and End date are read-only from the discount period.
+      - Learn says discount periods are set up at Retail and Commerce > Pricing and discounts > Discount periods.
+
+  - id: OOB-SCM-PRICE-RULE-LINE-001
+    title: Add a line to a discount or margin price adjustment rule
+    entity: pricing rule
+    app: Supply Chain Management
+    preconditions:
+      - The pricing rule is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?line to (a |the )?(discount|margin price adjustment) rule\b'
+      - '(?i)^\s*add (a |the )?pricing rule line for items\b'
+    required_fields: []
+    steps:
+      - action: On the Lines FastTab, select New on the toolbar.
+        expected: The Edit price attributes dialog box should open.
+        fixed: true
+      - action: Enter Price attribute group combination using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Line price attribute group FastTab, enter Value, Enable multiple selections, and Value list using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The new line should appear on the Lines FastTab.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-margin-discount-pricing-rules
+        title: Pricing rules for discounts and margin price adjustments
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Header price attribute group values are read-only in this dialog box.
+      - Learn names Preview matching results (Products), Exclude, Include, All variants, and Product master.
+      - Learn says Edit line price attribute reopens the dialog box.
+
+  - id: OOB-SCM-PRICE-RULE-LINEVAL-001
+    title: Set calculation values on a pricing rule line
+    entity: pricing rule
+    app: Supply Chain Management
+    preconditions:
+      - The pricing rule is open and a line is selected on the Lines FastTab.
+    triggers:
+      - '(?i)^\s*set calculation values on (a |the )?pricing rule line\b'
+      - '(?i)^\s*enter line values on (a |the )?(discount|margin price adjustment) rule\b'
+    required_fields: []
+    steps:
+      - action: Enter Required line quantity, Required line amount, Allow unit conversion, Line type, Calculation type, Percent, Percentage off, Amount, Amount off, Unit price, and Line group using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Display dimensions on the toolbar.
+        expected: The dimension selection should be displayed.
+        fixed: true
+      - action: On the Line details FastTab, enter Description using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-margin-discount-pricing-rules
+        title: Pricing rules for discounts and margin price adjustments
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Line type values Include and Exclude.
+      - Learn names Calculation type values Percentage off or Percent, Amount off or Amount, and Unit price.
+      - Learn says Number of products needed is read-only for mix-and-match discounts and is taken from Line group.
+      - Learn says Quantity limit cannot be edited separately for each line.
+
+  - id: OOB-SCM-PRICE-RULE-HEADER-001
+    title: Set header price attribute values on a pricing rule
+    entity: pricing rule
+    app: Supply Chain Management
+    preconditions:
+      - The pricing rule is open and a price component code is assigned.
+    triggers:
+      - '(?i)^\s*set header price attribute values on (a |the )?pricing rule\b'
+      - '(?i)^\s*configure header price attributes for (a |the )?pricing rule\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Header price attribute group.
+        expected: The Edit price attributes dialog box should open.
+        fixed: true
+      - action: Enter Group type and Price attribute group using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Header price attribute group FastTab, enter Value, Enable multiple selections, and Value list using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Edit price attributes dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-margin-discount-pricing-rules
+        title: Pricing rules for discounts and margin price adjustments
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says a price component code must be assigned on the General FastTab before header price attributes can be set.
+      - Learn names Group type values Group and All.
+      - Learn says Scope of price attributes always shows Header.
+      - Learn names Preview matching results (Customers), Exclude, and Include.
+
+  - id: OOB-SCM-PRICE-POS-PARAM-001
+    title: Configure margin check parameters
+    entity: pricing management parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Pricing management parameters page is open.
+    triggers:
+      - '(?i)^\s*configure margin check parameters\b'
+      - '(?i)^\s*set up margin check on pricing management parameters\b'
+    required_fields: []
+    steps:
+      - action: Select the General tab.
+        expected: The General tab should be displayed.
+        fixed: true
+      - action: Expand the Margin check FastTab.
+        expected: The Margin check FastTab should be displayed.
+        fixed: true
+      - action: Enter Enable margin check on POS, When margin is unavailable, Show margin to the requester, Enable margin alert, Acceptable margin percentage, and Questionable margin percentage using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The Save command should be available on the Action Pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-pos-margin-check
+        title: Margin checks at point of sale (preview)
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says this is a preview feature and that preview features are not meant for production use.
+      - Learn says to go to Pricing management > Setup > Pricing management parameters, and this recipe starts with that page open.
+      - Learn names When margin is unavailable values Allow override and Don't allow override.
+      - Learn says the Margin thresholds fields are shared with the Margin alerts tab of Accounts receivable parameters.
+      - Learn says Unified pricing management and Unified pricing margin check on POS must be turned on in feature management.
+
+  - id: OOB-SCM-PRICE-POS-OPS-001
+    title: Add margin check POS operations
+    entity: POS operation
+    app: Supply Chain Management
+    preconditions:
+      - The POS operations page is open.
+    triggers:
+      - '(?i)^\s*add margin check pos operations\b'
+      - '(?i)^\s*create (the )?check margin and approve margin override operations\b'
+    required_fields: []
+    steps:
+      - action: Clear the filter so that all operations are shown.
+        expected: Operations where User operation is not Yes should be displayed.
+        fixed: true
+      - action: On the Action Pane, select New.
+        expected: A new POS operation row should be displayed.
+        fixed: true
+      - action: Enter Operation ID, Operation name, Permission ID, Check user access, and User operation using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The Save command should be available on the Action Pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-pos-margin-check
+        title: Margin checks at point of sale (preview)
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Retail and Commerce > Channel setup > POS setup > POS > POS operations, and this recipe starts with that page open.
+      - Learn says to use Show filters on the far-right pane.
+      - Learn names operation 145 Check margin and operation 146 Approve margin override.
+      - Learn says not to add operation 146 to a button grid.
+
+  - id: OOB-SCM-PRICE-POS-BUTTON-001
+    title: Add the Check margin button to a POS button grid
+    entity: POS button grid
+    app: Supply Chain Management
+    preconditions:
+      - The Button grids page is open.
+    triggers:
+      - '(?i)^\s*add (the )?check margin button to (a |the )?pos button grid\b'
+      - '(?i)^\s*add check margin to (a |the )?button grid\b'
+    required_fields: []
+    steps:
+      - action: Select the button grid that the intended role uses.
+        expected: The selected button grid should be displayed.
+        fixed: true
+      - action: On the Action Pane, select Designer.
+        expected: The button grid designer should open.
+        fixed: true
+      - action: Add a button and set its action to operation 145 Check margin.
+        expected: The new button should be displayed on the button grid.
+        fixed: true
+      - action: Save the button grid.
+        expected: The button grid designer should remain available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-pos-margin-check
+        title: Margin checks at point of sale (preview)
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Retail and Commerce > Channel setup > POS setup > POS > Button grids, and this recipe starts with that page open.
+      - Learn says Save the button grid and does not print the save control label.
+      - Learn recommends adding the button only to the manager button grid.
+
+  - id: OOB-SCM-PRICE-POS-PERM-001
+    title: Configure POS permission group discount limits
+    entity: POS permission group
+    app: Supply Chain Management
+    preconditions:
+      - The Permission groups page is open.
+    triggers:
+      - '(?i)^\s*configure pos permission group discount limits\b'
+      - '(?i)^\s*set pos permission group discount limits for margin check\b'
+    required_fields: []
+    steps:
+      - action: Select the sales associate permission group.
+        expected: The selected permission group should be displayed.
+        fixed: true
+      - action: Enter Maximum line discount percentage, Maximum line discount amount, Maximum total discount percentage, and Maximum total discount amount using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the manager permission group.
+        expected: The selected manager permission group should be displayed.
+        fixed: true
+      - action: Enter Maximum line discount percentage, Maximum line discount amount, Maximum total discount percentage, and Maximum total discount amount using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The Save command should be available on the Action Pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-pos-margin-check
+        title: Margin checks at point of sale (preview)
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Retail and Commerce > Employees > Permission groups, and this recipe starts with that page open.
+      - Learn says sales associate limits should be lower than manager limits when requests are expected to be escalated.
+
+  - id: OOB-SCM-PRICE-POS-WORKER-001
+    title: Review worker-specific POS permission overrides
+    entity: worker
+    app: Supply Chain Management
+    preconditions:
+      - The Workers page is open.
+    triggers:
+      - '(?i)^\s*review worker-specific pos permission overrides\b'
+      - '(?i)^\s*review pos permissions on (a |the )?worker\b'
+    required_fields: []
+    steps:
+      - action: Select the worker.
+        expected: The selected worker should be displayed.
+        fixed: true
+      - action: On the Action Pane, open the Commerce tab and select POS permissions.
+        expected: The POS permissions for the worker should be displayed.
+        fixed: true
+      - action: Read any values that override the permission group.
+        expected: The worker POS permission values should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-pos-margin-check
+        title: Margin checks at point of sale (preview)
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Retail and Commerce > Employees > Workers, and this recipe starts with that page open.
+      - Learn says worker-specific values take precedence over permission group values for the fields that are set.
+
+  - id: OOB-SCM-PRICE-POS-SYNC-001
+    title: Synchronize margin check configuration to the channel
+    entity: distribution schedule
+    app: Supply Chain Management
+    preconditions:
+      - The Distribution schedule page is open.
+    triggers:
+      - '(?i)^\s*synchronize margin check configuration to the channel\b'
+      - '(?i)^\s*run distribution schedules for margin check\b'
+    required_fields: []
+    steps:
+      - action: Select each distribution schedule that applies to the changes.
+        expected: The selected distribution schedule should be displayed.
+        fixed: true
+      - action: On the Action Pane, select Run now.
+        expected: The Run now command should be available on the Action Pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-pos-margin-check
+        title: Margin checks at point of sale (preview)
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Retail and Commerce > Retail and Commerce IT > Distribution schedule, and this recipe starts with that page open.
+      - Learn names distribution schedules 1210 Unified pricing service, 1100 Product and price parameters, 1090 Registers, and 1060 Staff.
+      - Learn says to verify that the jobs complete successfully before testing in POS.
+
+  - id: OOB-SCM-PRICE-POS-CHECK-001
+    title: Check margin in Store Commerce
+    entity: POS transaction
+    app: Supply Chain Management
+    preconditions:
+      - Store Commerce is signed in and a transaction is open.
+    triggers:
+      - '(?i)^\s*check margin in store commerce\b'
+      - '(?i)^\s*run (a |the )?margin check in pos\b'
+    required_fields: []
+    steps:
+      - action: Select Check margin in the transaction options.
+        expected: The Check margin operation should be available when the button is on the button grid.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-pos-margin-check
+        title: Margin checks at point of sale (preview)
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says a manager signs in and selects Check margin when the button is on the manager button grid.
+      - Learn says POS evaluates a price override or manual discount after it is entered, and the approval, block, or continue result is a business outcome.
+      - Learn does not print the Store Commerce sign-in control labels on this page.
+
+  - id: OOB-SCM-PRICE-CONCUR-WITHIN-001
+    title: Set discount concurrency parameters within a price component code
+    entity: pricing management parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Pricing management parameters page is open.
+    triggers:
+      - '(?i)^\s*set discount concurrency parameters within (a |the )?price component code\b'
+      - '(?i)^\s*configure within-price-component-code concurrency\b'
+    required_fields: []
+    steps:
+      - action: Select the Prices and discounts tab.
+        expected: The Prices and discounts tab should be displayed.
+        fixed: true
+      - action: On the Discount concurrency control FastTab, enter Best price and compound concurrency control model, Discount compound behavior, and Enable competition between exclusive threshold and other periodic discounts using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-concurrence-within-codes
+        title: Resolve concurrency within price component codes
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Pricing management > Setup > Pricing management parameters, and this recipe starts with that page open.
+      - Learn names Best price and compound concurrency control model values Best price and compound within priority, never compound across priorities; Best price only within priority, always compound across priorities; and Best price and compound within priority, best price and compound across priority.
+      - Learn names Discount compound behavior values Compound and Compound on the original price.
+      - Learn does not print a Save label on this procedure.
+
+  - id: OOB-SCM-PRICE-CONCUR-CROSS-001
+    title: Set discount concurrency parameters across price component codes
+    entity: pricing management parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Pricing management parameters page is open.
+    triggers:
+      - '(?i)^\s*set discount concurrency parameters across price component codes\b'
+      - '(?i)^\s*configure across-price-component-code concurrency\b'
+    required_fields: []
+    steps:
+      - action: Select the Prices and discounts tab.
+        expected: The Prices and discounts tab should be displayed.
+        fixed: true
+      - action: On the Discount concurrency control FastTab, enter Best price and compound concurrency control model using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-concurrence-cross-codes
+        title: Resolve concurrency across price component codes
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Pricing management > Setup > Pricing management parameters, and this recipe starts with that page open.
+      - Learn says Concurrency mode across priority is set on the Price trees page and affects discount calculations only when Best price and compound within priority, best price and compound across priority is selected.
+      - Learn does not print a Save label on this procedure.
+
+  - id: OOB-SCM-PRICE-GENCUR-PARAM-001
+    title: Choose the generic currency and conversion options
+    entity: pricing management parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Pricing management parameters page is open.
+    triggers:
+      - '(?i)^\s*choose (the )?generic currency and conversion options\b'
+      - '(?i)^\s*enable generic currency on pricing management parameters\b'
+    required_fields: []
+    steps:
+      - action: Select the General tab.
+        expected: The General tab should be displayed.
+        fixed: true
+      - action: Expand the Generic currency and smart rounding FastTab.
+        expected: The Generic currency and smart rounding FastTab should be displayed.
+        fixed: true
+      - action: Enter Enable generic currency, Generic currency, Exchange rate type, and Apply smart rounding after currency conversion using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save command should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-generic-base-currency
+        title: Manage pricing rules using a generic base currency
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Pricing management > Setup > Pricing management parameters, and this recipe starts with that page open.
+      - Learn says Generic currency and Exchange rate type must be set together, and that the message is You must select both Generic currency and Exchange rate type, or none of them.
+      - Learn says those two fields are shared with Accounts receivable parameters.
+      - Learn says Include generic currency is hidden on pricing rule pages until generic currency is turned on.
+
+  - id: OOB-SCM-PRICE-GENCUR-RATES-001
+    title: Set up exchange rates for the generic currency
+    entity: currency exchange rate
+    app: Supply Chain Management
+    preconditions:
+      - The Currency exchange rates page is open.
+    triggers:
+      - '(?i)^\s*set up exchange rates for (the )?generic currency\b'
+      - '(?i)^\s*add (a |the )?generic currency exchange rate pair\b'
+    required_fields: []
+    steps:
+      - action: Select the exchange rate type chosen on Pricing management parameters.
+        expected: The selected exchange rate type should be displayed.
+        fixed: true
+      - action: Enter the currency pair and rates using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-generic-base-currency
+        title: Manage pricing rules using a generic base currency
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to General ledger > Currencies > Currency exchange rates, and this recipe starts with that page open.
+      - Learn says to add a currency pair that converts from the generic currency for each transaction currency and does not print the add control label.
+
+  - id: OOB-SCM-PRICE-GENCUR-TA-001
+    title: Define a sales trade agreement price in the generic currency
+    entity: sales trade agreement journal
+    app: Supply Chain Management
+    preconditions:
+      - The Journal lines, trade agreement page is open and a line is selected.
+    triggers:
+      - '(?i)^\s*define (a |the )?sales trade agreement price in (the )?generic currency\b'
+      - '(?i)^\s*set include generic currency on (a |the )?trade agreement journal line\b'
+    required_fields: []
+    steps:
+      - action: Enter Currency using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Include generic currency checkbox.
+        expected: The Include generic currency checkbox should show the selected state.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-generic-base-currency
+        title: Manage pricing rules using a generic base currency
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Pricing management > During-sales pricing > Sales trade agreement price > Trade agreement journals, create or select a journal, and select Lines, and this recipe starts with the journal lines open.
+      - Learn says Include generic currency becomes available only when the line currency matches the generic currency.
+      - Learn says Currency becomes read-only after Include generic currency is selected.
+
+  - id: OOB-SCM-PRICE-GENCUR-RULE-001
+    title: Define a discount or margin price adjustment in the generic currency
+    entity: pricing rule
+    app: Supply Chain Management
+    preconditions:
+      - The disabled discount or margin price adjustment rule is open.
+    triggers:
+      - '(?i)^\s*define (a |the )?(discount|margin price adjustment) in (the )?generic currency\b'
+      - '(?i)^\s*set include generic currency on (a |the )?pricing rule\b'
+    required_fields: []
+    steps:
+      - action: On the General FastTab, enter Currency using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Include generic currency checkbox.
+        expected: The Include generic currency checkbox should show the selected state.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-generic-base-currency
+        title: Manage pricing rules using a generic base currency
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open the page for the pricing rule type, create the rule or select an existing disabled rule, and this recipe starts with that rule open.
+      - Learn says Include generic currency appears directly below Currency.
+      - Learn says to set Status to Enabled after the rule is finished, and that enabled result is a business outcome.
+
+  - id: OOB-SCM-PRICE-SIM-ATTR-001
+    title: Add sales order line price attributes to a line-scope price attribute group
+    entity: price attribute group
+    app: Supply Chain Management
+    preconditions:
+      - The Price attribute groups page is open and a Line scope group is selected.
+    triggers:
+      - '(?i)^\s*add sales order line price attributes to (a |the )?line-scope price attribute group\b'
+      - '(?i)^\s*make line attributes available to pricing rules\b'
+    required_fields: []
+    steps:
+      - action: On the Attributes FastTab, select Add on the toolbar.
+        expected: The Add price attribute dialog box should open.
+        fixed: true
+      - action: Enter Price attribute source using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the checkbox for each attribute that pricing rules should match on.
+        expected: The selected attribute checkboxes should show the selected state.
+        fixed: true
+      - action: Select Update.
+        expected: The Add price attribute dialog box should close.
+        fixed: true
+      - action: On the Action Pane, select Validation.
+        expected: The Validation command should be available on the Action Pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-simulate-prices-line-attributes
+        title: Simulate prices based on sales order line attributes
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Pricing management > Setup > Price attribute groups > Price attribute groups, and this recipe starts with that page open.
+      - Learn says to set Price attribute source to SalesLine.
+      - Learn says Table can be left blank unless the list should be narrowed.
+      - Learn names Move up and Move down for ranking.
+      - Learn says the group can be used only after Validated is Yes, and that result is a business outcome.
+
+  - id: OOB-SCM-PRICE-SIM-NEW-001
+    title: Simulate a price calculation
+    entity: price simulator
+    app: Supply Chain Management
+    preconditions:
+      - The Price simulator page is open.
+    triggers:
+      - '(?i)^\s*simulate (a |the )?price calculation\b'
+      - '(?i)^\s*create (a |the )?price simulator transaction\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select New.
+        expected: A new price simulator record should be displayed.
+        fixed: true
+      - action: Enter Name and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the General FastTab, enter the customer, currency, site, and other scenario details using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Sales line FastTab, enter the product, quantity, and unit using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-simulate-prices-line-attributes
+        title: Simulate prices based on sales order line attributes
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Pricing management > During-sales pricing > Price simulator > Price simulator, and this recipe starts with that page open.
+      - Learn says the price simulator never saves the transaction as a sales order.
+      - Learn does not print every General FastTab field label.
+      - Learn says prices on the Sales line FastTab are recalculated from pricing rules, and that calculated price is a business outcome.
+
+  - id: OOB-SCM-PRICE-SIM-LINEATTR-001
+    title: Set retail attributes on a price simulator line
+    entity: price simulator
+    app: Supply Chain Management
+    preconditions:
+      - The price simulator record is open and a sales line is selected.
+    triggers:
+      - '(?i)^\s*set retail attributes on (a |the )?price simulator line\b'
+      - '(?i)^\s*assign line attributes on (the )?price simulator\b'
+    required_fields: []
+    steps:
+      - action: On the Sales line FastTab toolbar, select Retail attributes.
+        expected: The retail attributes list should be displayed.
+        fixed: true
+      - action: Enter Value using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select the back button.
+        expected: The price simulator should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-simulate-prices-line-attributes
+        title: Simulate prices based on sales order line attributes
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select a line, then select Retail attributes, and this recipe starts with the simulator line selected.
+      - Learn prints the back button and does not print a longer label.
+      - Learn says Order header price attributes on the Action Pane sets header attributes.
+      - Learn names Transaction summary, Applicable price groups, Applied periodic discounts, Applied trade agreements, Applied base prices, Applied margin component price adjustments, Applied flex margin price adjustments, Applied sales agreements, and Pricing diagnostics.
+
+  - id: OOB-SCM-PRICE-SIM-QUOTE-001
+    title: Assign line attributes on a sales quotation and recalculate
+    entity: sales quotation
+    app: Supply Chain Management
+    preconditions:
+      - The sales quotation is open and a line is selected.
+    triggers:
+      - '(?i)^\s*assign line attributes on (a |the )?sales quotation\b'
+      - '(?i)^\s*recalculate (a |the )?sales quotation after line attributes\b'
+    required_fields: []
+    steps:
+      - action: On the Lines FastTab toolbar, select Retail attributes.
+        expected: The retail attributes list should be displayed.
+        fixed: true
+      - action: Enter Value using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select the back button.
+        expected: The sales quotation should be displayed.
+        fixed: true
+      - action: On the Action Pane, open the Quotation tab and, from the Calculate group, select Recalculate.
+        expected: The Recalculate command should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-simulate-prices-line-attributes
+        title: Simulate prices based on sales order line attributes
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Sales and marketing > Sales quotations > All quotations and select or create a quotation, and this recipe starts with the quotation open.
+      - Learn says Recalculate calculates new prices from attribute values and pricing rules, and that calculated price is a business outcome.
+
+  - id: OOB-SCM-PRICE-API-APP-001
+    title: Register a Microsoft Entra ID application for the pricing calculation API
+    entity: Microsoft Entra ID application
+    app: Supply Chain Management
+    preconditions:
+      - The Microsoft Entra ID applications page is open.
+    triggers:
+      - '(?i)^\s*register (a |the )?microsoft entra id application for (the )?pricing calculation api\b'
+      - '(?i)^\s*add (a |the )?microsoft entra id application for pricing\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new grid row should be displayed.
+        fixed: true
+      - action: Enter Client ID, Name, and User ID using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save command should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-pricing-calculation-api
+        title: Calculate prices for external systems through the pricing calculation API
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to System administration > Setup > Microsoft Entra ID applications, and this recipe starts with that page open.
+      - Learn also describes Azure portal app registration and client secret creation before this page.
+      - Learn says the API uses OAuth 2.0 with Microsoft Entra ID and is intended for low- to moderate-frequency pricing queries.
+      - The remaining sections of this page describe the API endpoint, request structure, and sample payloads rather than Supply Chain Management navigation.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-margin-price-adjustments
+    reason: Concept page that points to pricing rules for discounts and margin price adjustments and has no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-calculate-prices-without-sales-orders
+    reason: Developer page that provides X++ sample code for pricing without a sales order and has no user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-pricing-data-entities
+    reason: Concept page that lists data entities and has no numbered user action sequence.

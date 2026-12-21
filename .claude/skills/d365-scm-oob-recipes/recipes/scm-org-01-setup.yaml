@@ -1,0 +1,544 @@
+area: scm-organization-administration-setup
+recipes:
+  - id: OOB-SCM-ORG-NUMSEQ-NEW-001
+    title: Set up a number sequence on an individual basis
+    entity: number sequence
+    app: Supply Chain Management
+    preconditions:
+      - The Number sequences page is open.
+    triggers:
+      - '(?i)^\s*set up (a |the )?number sequence on an individual basis\b'
+      - '(?i)^\s*create (a |the )?number sequence individually\b'
+    required_fields: []
+    steps:
+      - action: Select Number sequence.
+        expected: A new number sequence should be ready for entry.
+        fixed: true
+      - action: Enter Number sequence code and Name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'On the Scope parameters FastTab, select a scope and the scope values named in Test Data.'
+        expected: The selected scope should be shown.
+        fixed: true
+      - action: 'Define the format by adding, removing, and rearranging segments named in Test Data.'
+        expected: The number sequence format should show the arranged segments.
+        fixed: true
+      - action: Expand the References section.
+        expected: The References section should be expanded.
+        fixed: true
+      - action: Select the document type or record named in Test Data.
+        expected: The selected reference should be shown.
+        fixed: true
+      - action: Expand the General section.
+        expected: The General FastTab should be displayed.
+        fixed: true
+      - action: Enter the General FastTab fields using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Number sequences page should remain open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/tasks/set-up-number-sequences-individual-basis
+        title: Set up number sequences on an individual basis
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Organization administration > Number sequences > Number sequences, and this recipe starts with the Number sequences page open.'
+      - Learn says assigning a reference is optional for special application usage patterns.
+      - Learn says not to change a non-continuous number sequence to a continuous number sequence.
+      - Learn uses a sample format with a year value. That sample is not copied into this recipe.
+
+  - id: OOB-SCM-ORG-NUMSEQ-WIZARD-001
+    title: Set up number sequences by using a wizard
+    entity: number sequence
+    app: Supply Chain Management
+    preconditions:
+      - The Number sequences page is open.
+    triggers:
+      - '(?i)^\s*set up number sequences (by using |using |with )?(a |the )?wizard\b'
+      - '(?i)^\s*generate number sequences with (the )?wizard\b'
+    required_fields: []
+    steps:
+      - action: Select Generate.
+        expected: The number sequence wizard should open.
+        fixed: true
+      - action: Select Next.
+        expected: 'The wizard page for identification code, lowest value, highest value, and continuous should be displayed.'
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Next.
+        expected: The next wizard page should be displayed.
+        fixed: true
+      - action: Select Finish.
+        expected: The wizard should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/tasks/set-up-number-sequences-wizard
+        title: Set up number sequences by using a wizard
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Organization administration > Number sequences > Number sequences, and this recipe starts with the Number sequences page open.'
+      - 'Learn says you can modify the identification code, the lowest value, and the highest value, and specify whether the number sequence must be continuous.'
+      - Learn says not to select Continuous if you need to preallocate numbers.
+      - 'Learn says Include scope in format, Remove scope from format, and Delete are available on the format list.'
+      - The demo data company named on the page is not copied into this recipe.
+
+  - id: OOB-SCM-ORG-WHSEQ-SETUP-001
+    title: Set up number sequence extensions for warehouse flows
+    entity: warehouse management parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Warehouse management parameters page is open.
+    triggers:
+      - '(?i)^\s*set up number sequence extensions for warehouse flows\b'
+      - '(?i)^\s*configure (the )?gs1 company prefix for warehouse number sequences\b'
+    required_fields: []
+    steps:
+      - action: Select the General tab.
+        expected: The General tab should be displayed.
+        fixed: true
+      - action: Enter GS1 company prefix using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Reports tab.
+        expected: The Reports tab should be displayed.
+        fixed: true
+      - action: Select or clear the Generate BOL number when printing wave labels checkbox named in Test Data.
+        expected: The checkbox should show the selected state.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/warehousing/configure-number-sequence-extensions
+        title: Configure number sequences for warehouse flows
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Warehouse management > Setup > Warehouse management parameters, and this recipe starts with that page open.'
+      - Learn prints and enter after the GS1 company prefix field name.
+      - Learn says Generate BOL number when printing wave labels is available only if wave label printing is turned on.
+
+  - id: OOB-SCM-ORG-WHSEQ-DEFAULT-001
+    title: Create default number sequence extensions
+    entity: number sequence extension
+    app: Supply Chain Management
+    preconditions:
+      - The Number sequence extensions page is open.
+    triggers:
+      - '(?i)^\s*create default (setup for )?number sequence extensions\b'
+      - '(?i)^\s*create default setup on (the )?number sequence extensions page\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Create default setup.'
+        expected: A GS1-compliant BOL number sequence and SSCC number sequences should be listed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/warehousing/configure-number-sequence-extensions
+        title: Configure number sequences for warehouse flows
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Warehouse management > Setup > Number sequence extensions, and this recipe starts with that page open.'
+      - 'Learn says you can remove sequences that you do not need, and it does not print that remove control.'
+
+  - id: OOB-SCM-ORG-WHSEQ-ASSIGN-001
+    title: Assign number sequence extensions on warehouse management parameters
+    entity: warehouse management parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Warehouse management parameters page is open.
+    triggers:
+      - '(?i)^\s*assign number sequence extensions on warehouse management parameters\b'
+      - '(?i)^\s*select number sequence extensions for license plate ids\b'
+    required_fields: []
+    steps:
+      - action: Select the Number sequences tab.
+        expected: The Number sequences tab should be displayed.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/warehousing/configure-number-sequence-extensions
+        title: Configure number sequences for warehouse flows
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to select a relevant number sequence extension for license plate IDs, wave label IDs, container IDs, and BOL IDs.'
+      - Learn says number sequence extensions are supported only for those four types of IDs by default.
+
+  - id: OOB-SCM-ORG-WHSEQ-NEW-001
+    title: Create a number sequence extension
+    entity: number sequence extension
+    app: Supply Chain Management
+    preconditions:
+      - The Number sequence extensions page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?number sequence extension\b'
+      - '(?i)^\s*add (a |the )?custom number sequence extension\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select New.'
+        expected: A new number sequence extension should be ready for entry.
+        fixed: true
+      - action: Enter Number sequence extension and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'On the Segments FastTab, add, delete, and arrange the segments named in Test Data.'
+        expected: The Format field should show the assembled numbering format.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/warehousing/configure-number-sequence-extensions
+        title: Configure number sequences for warehouse flows
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to use the buttons on the Segments FastTab toolbar and does not print each toolbar button label.
+      - Learn says to assign a segment type in the Segment field for each row.
+
+  - id: OOB-SCM-ORG-HIER-FEATURE-001
+    title: Enable the Multi-company purpose feature
+    entity: feature
+    app: Supply Chain Management
+    preconditions:
+      - The Feature management workspace is open.
+    triggers:
+      - '(?i)^\s*enable (the )?multi-company purpose feature in feature management\b'
+      - '(?i)^\s*turn on (the )?multi-company purpose feature in feature management\b'
+    required_fields: []
+    steps:
+      - action: Select the Multi-company purpose feature.
+        expected: The Multi-company purpose feature should be selected.
+        fixed: true
+      - action: Enable the Multi-company purpose feature.
+        expected: The Multi-company purpose feature should show as enabled.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/plan-organizational-hierarchy
+        title: Plan your organizational hierarchy
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Feature management, and this recipe starts with that workspace open.'
+      - Learn prints Enable the Multi-company purpose feature and does not print Enable now on this page.
+      - Learn says starting with Dynamics 365 Finance version 10.0.47 the feature is enabled by default.
+
+  - id: OOB-SCM-ORG-HIER-NEW-001
+    title: Create an organization hierarchy
+    entity: organization hierarchy
+    app: Supply Chain Management
+    preconditions:
+      - The Organization hierarchies page is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?organization hierarchy\b'
+      - '(?i)^\s*create (an |the )?organizational hierarchy\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action pane, select New.'
+        expected: A new organization hierarchy should be ready for entry.
+        fixed: true
+      - action: Enter Name using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'In the Purpose section, select Assign purpose.'
+        expected: The purpose list should be displayed.
+        fixed: true
+      - action: Select the purpose named in Test Data.
+        expected: The selected purpose should be shown.
+        fixed: true
+      - action: 'In the Assigned hierarchies section, select Add.'
+        expected: The hierarchy list should be displayed.
+        fixed: true
+      - action: Select the row for the hierarchy named in Test Data.
+        expected: The selected hierarchy row should be highlighted.
+        fixed: true
+      - action: Select OK.
+        expected: The assigned hierarchy should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/tasks/create-organization-hierarchy
+        title: Create an organization hierarchy
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Organization administration > Organizations > Organization hierarchies, and this recipe starts with that page open.'
+      - Learn says organizations must exist before the hierarchy is created.
+      - The demo data company named on the page is not copied into this recipe.
+
+  - id: OOB-SCM-ORG-HIER-ADDORG-001
+    title: Add organizations to an organization hierarchy
+    entity: organization hierarchy
+    app: Supply Chain Management
+    preconditions:
+      - The Organization hierarchies page is open.
+    triggers:
+      - '(?i)^\s*add organizations to (an |the )?organization hierarchy\b'
+      - '(?i)^\s*insert (an |the )?organization into (an |the )?organization hierarchy\b'
+    required_fields: []
+    steps:
+      - action: Select the hierarchy named in Test Data.
+        expected: The selected hierarchy should be highlighted.
+        fixed: true
+      - action: Select Edit.
+        expected: The hierarchy should be open for editing.
+        fixed: true
+      - action: Select Insert.
+        expected: The insert organization controls should be displayed.
+        fixed: true
+      - action: Select the organization named in Test Data.
+        expected: The selected organization should be shown in the hierarchy.
+        fixed: true
+      - action: Select Save a draft.
+        expected: The hierarchy draft should remain open.
+        fixed: true
+      - action: Select Publish if the changes should be published.
+        expected: The published hierarchy should remain open when Publish is selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/tasks/create-organization-hierarchy
+        title: Create an organization hierarchy
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to add organizations as necessary and then select Edit and Insert.
+      - 'Learn says you can Save a draft and/or Publish the changes, and it does not print those labels as a single required choice.'
+
+  - id: OOB-SCM-ORG-LEGAL-NEW-001
+    title: Create a legal entity
+    entity: legal entity
+    app: Supply Chain Management
+    preconditions:
+      - The Legal entities page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?legal entity in organization administration\b'
+      - '(?i)^\s*add (a |the )?new legal entity from (the )?legal entities page\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The new legal entity fields should be shown.
+        fixed: true
+      - action: 'Enter Name, Company, and Country/region using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The legal entity should open on the General section.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/tasks/create-legal-entity
+        title: Create a legal entity
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Organization administration > Organizations > Legal entities, and this recipe starts with that page open.'
+      - 'Learn says to enter a search name if a search name is required, and to select whether the legal entity is a consolidation company or an elimination company.'
+      - Learn does not print the field label for the consolidation or elimination choice.
+      - The remaining FastTabs are a separate recipe because the procedure is longer than 12 steps.
+      - The demo data company named on the page is not copied into this recipe.
+
+  - id: OOB-SCM-ORG-LEGAL-SECTIONS-001
+    title: 'Enter legal entity address, contact, and registration sections'
+    entity: legal entity
+    app: Supply Chain Management
+    preconditions:
+      - The Legal entities page is open on the legal entity.
+    triggers:
+      - '(?i)^\s*enter (the )?legal entity address and registration sections\b'
+      - '(?i)^\s*fill (the )?legal entity addresses and registration numbers\b'
+    required_fields: []
+    steps:
+      - action: Expand the Addresses section.
+        expected: The Addresses section should be expanded.
+        fixed: true
+      - action: Select Edit.
+        expected: The address fields should be ready for entry.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Contact information section.
+        expected: The Contact information section should be expanded.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Statutory reporting section.
+        expected: The Statutory reporting section should be expanded.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Registration numbers section.
+        expected: The Registration numbers section should be expanded.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Bank account information section.
+        expected: The Bank account information section should be expanded.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/tasks/create-legal-entity
+        title: Create a legal entity
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to enter street name and number, postal code, and city, and does not list every address field caption.'
+      - 'Learn says to enter email addresses, URLs, and telephone numbers.'
+
+  - id: OOB-SCM-ORG-LEGAL-SAVE-001
+    title: Enter remaining legal entity sections and save
+    entity: legal entity
+    app: Supply Chain Management
+    preconditions:
+      - The Legal entities page is open on the legal entity.
+    triggers:
+      - '(?i)^\s*save (a |the )?legal entity after entering tax sections\b'
+      - '(?i)^\s*enter (the )?legal entity tax registration and save\b'
+    required_fields: []
+    steps:
+      - action: Expand the Foreign trade and logistics section.
+        expected: The Foreign trade and logistics section should be expanded.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Number sequences section.
+        expected: The number sequences associated with the legal entity should be shown.
+        fixed: true
+      - action: Expand the Images section.
+        expected: The logo and dashboard image should be shown.
+        fixed: true
+      - action: Expand the Tax registration section.
+        expected: The Tax registration section should be expanded.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Tax 1099 section.
+        expected: The Tax 1099 section should be expanded.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The legal entity page should remain open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/tasks/create-legal-entity
+        title: Create a legal entity
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to view the number sequences and to view or change the logo and dashboard image. It does not print the control for changing the image.
+      - 'Learn says to enter shipping information, tax registration numbers, and 1099 information, and does not list those field captions.'
+
+  - id: OOB-SCM-ORG-OU-NEW-001
+    title: Create an operating unit
+    entity: operating unit
+    app: Supply Chain Management
+    preconditions:
+      - The Operating units page is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?operating unit\b'
+      - '(?i)^\s*add (a |the )?new operating unit\b'
+    required_fields: []
+    steps:
+      - action: Select New to open the dialog.
+        expected: The operating unit type dialog should open.
+        fixed: true
+      - action: Select the operating unit type named in Test Data.
+        expected: The selected type should be highlighted.
+        fixed: true
+      - action: Select the link in the selected row.
+        expected: The operating unit page should open.
+        fixed: true
+      - action: Expand the General section.
+        expected: The General section should be expanded.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Addresses section.
+        expected: The Addresses section should be expanded.
+        fixed: true
+      - action: Select Add or Edit as named in Test Data.
+        expected: The address fields should be ready for entry.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Contact information section.
+        expected: The Contact information section should be expanded.
+        fixed: true
+      - action: 'Select New or More options > Advanced as named in Test Data.'
+        expected: The communication fields should be ready for entry.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The operating unit page should remain open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/tasks/create-operating-unit
+        title: Create an operating unit
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Organization administration > Organizations > Operating units, and this recipe starts with that page open.'
+      - 'Learn says general information includes an identification number, DUNS number, and manager, and does not list every field caption.'
+      - Learn says Operating unit number is a unique identifier for the corresponding Party record.
+      - The demo data company named on the page is not copied into this recipe.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/organization-administration-home-page
+    reason: Overview page that lists Organization administration articles and has no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/number-sequence-overview
+    reason: Overview page that describes number sequence concepts and has no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/organizations-organizational-hierarchies
+    reason: Overview page that describes organizations and hierarchies and has no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/overview-global-address-book
+    reason: Overview page that describes the global address book and has no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/plan-configuration-global-address-book-additional-address-books
+    reason: Planning page that lists configuration decisions and has no numbered user action sequence.

@@ -2,12 +2,14 @@
 """Dynamics 365 out-of-box UI recipes: loader, trigger matcher, expansion check.
 
 CRM recipes live in `.claude/skills/d365-crm-oob-recipes/recipes/*.yaml`.
-Finance and Operations recipes live in `d365-fno-oob-recipes`. Dual-write
-recipes live in `d365-dualwrite-oob-recipes`. They are navigation only. They
-never carry a business rule. The validator uses this module to fail a case
-whose Step Action still holds the collapsed sentence a recipe replaces, and
-the traceability layer uses it to index `OOB-*` ids from every library.
-Dual-write is identified by the `--DualWrite` flag, not by story text.
+Finance recipes live in `d365-fno-oob-recipes`. Supply Chain Management
+recipes live in `d365-scm-oob-recipes`. Dual-write recipes live in
+`d365-dualwrite-oob-recipes`. They are navigation only. They never carry a
+business rule. The validator uses this module to fail a case whose Step
+Action still holds the collapsed sentence a recipe replaces, and the
+traceability layer uses it to index `OOB-*` ids from every library.
+On an unflagged run, Area Path Node2 selects CRM, FNO, or SCM. Dual-write
+is identified by the `--DualWrite` flag, not by story text.
 
 Usage:
     python scripts/oob_recipes.py validate [--dir PATH]
@@ -29,14 +31,26 @@ except ImportError:  # pragma: no cover
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SKILL_NAME = "d365-crm-oob-recipes"
 FNO_SKILL_NAME = "d365-fno-oob-recipes"
+SCM_SKILL_NAME = "d365-scm-oob-recipes"
 DUALWRITE_SKILL_NAME = "d365-dualwrite-oob-recipes"
-LIBRARIES = {"CRM": SKILL_NAME, "FNO": FNO_SKILL_NAME, "DualWrite": DUALWRITE_SKILL_NAME}
+LIBRARIES = {
+    "CRM": SKILL_NAME,
+    "FNO": FNO_SKILL_NAME,
+    "SCM": SCM_SKILL_NAME,
+    "DualWrite": DUALWRITE_SKILL_NAME,
+}
 # Tokens already registered in config.yaml playwright_execution.applications.
 # Dual-write is not listed here. Identification is the --DualWrite flag, not story text.
 APPLICATION_TOKENS = {
     "CRM": ("CRM", "Sales", "Sales Hub", "Customer Service Hub"),
     "FNO": ("Finance and Operations",),
 }
+# Dual-write Application / ISV may say Finance for the F&O client. Unflagged
+# fallback keeps APPLICATION_TOKENS and does not treat Finance as that token.
+DUALWRITE_FNO_TOKENS = ("Finance and Operations", "Finance")
+# Area Path Node2 values that select a recipe library. Match the whole segment.
+NODE2_LIBRARIES = {"CRM": "CRM", "Finance": "FNO", "SCM": "SCM"}
+LIBRARY_LOAD_ORDER = ("CRM", "FNO", "SCM", "DualWrite")
 # The skill is kept identically in both tool trees. Either tree alone must work, so the
 # loader takes the first one that exists. `scripts/tool_asset_parity.py check` keeps them equal.
 TOOL_TREES = (".claude", ".cursor")
@@ -107,7 +121,7 @@ def recipe_dir(
 
 
 def library_recipe_dir(library: str) -> Path:
-    """First existing recipes folder for CRM, FNO, or DualWrite."""
+    """First existing recipes folder for CRM, FNO, SCM, or DualWrite."""
     skill_name = LIBRARIES.get(library) or SKILL_NAME
     return recipe_dir(skill_name=skill_name)
 
@@ -118,10 +132,10 @@ def load_library(library: str) -> list[dict[str, Any]]:
 
 
 def load_all_recipes() -> list[dict[str, Any]]:
-    """CRM recipes, then FNO recipes, then Dual-write recipes. Ids are unique across the libraries."""
+    """CRM, then FNO, then SCM, then Dual-write recipes. Ids are unique across the libraries."""
     seen: set[str] = set()
     recipes: list[dict[str, Any]] = []
-    for library in ("CRM", "FNO", "DualWrite"):
+    for library in LIBRARY_LOAD_ORDER:
         for item in load_library(library):
             rid = str(item.get("id") or "")
             if rid and rid in seen:
@@ -144,8 +158,42 @@ def cited_libraries(text: str) -> list[str]:
     return found
 
 
-def case_citation_text(case: dict[str, Any] | None) -> str:
-    """Application citation on a case. Application / ISV wins over story prose."""
+def _token_in(text: str, token: str) -> bool:
+    return re.search(rf"(?<!\w){re.escape(token)}(?!\w)", str(text or ""), re.I) is not None
+
+
+def area_path_segments(path: Any) -> list[str]:
+    """Split an Area Path on \\ or / and trim each segment. Day2 and Day 2 stay Node1."""
+    return [part.strip() for part in re.split(r"[\\/]", str(path or "")) if part.strip()]
+
+
+def area_path_node2_libraries(path: Any) -> list[str]:
+    """Recipe libraries named by Area Path segments CRM, Finance, or SCM.
+
+    Match the whole segment after trim. Leaf names such as Accounts Receivable
+    do not select a library. More than one of those Node2 values stays a list
+    so the caller can refuse to pick.
+    """
+    found: list[str] = []
+    lookup = {key.lower(): library for key, library in NODE2_LIBRARIES.items()}
+    for segment in area_path_segments(path):
+        library = lookup.get(segment.lower())
+        if library and library not in found:
+            found.append(library)
+    return found
+
+
+def case_area_path(case: dict[str, Any] | None) -> str:
+    if not case:
+        return ""
+    for key in ("area_path", "Area Path"):
+        if case.get(key):
+            return str(case.get(key))
+    return ""
+
+
+def case_application_text(case: dict[str, Any] | None) -> str:
+    """Application / ISV on a case or its steps. Area Path is not included."""
     if not case:
         return ""
     explicit: list[str] = []
@@ -157,21 +205,71 @@ def case_citation_text(case: dict[str, Any] | None) -> str:
             for key in ("application_isv", "Application / ISV"):
                 if step.get(key):
                     explicit.append(str(step.get(key)))
+    return " ".join(explicit)
+
+
+def case_citation_text(case: dict[str, Any] | None) -> str:
+    """Application citation on a case. Application / ISV wins over story prose."""
+    if not case:
+        return ""
+    explicit = case_application_text(case)
     if explicit:
-        return " ".join(explicit)
+        return explicit
     parts = [
         case.get("pretest_setup"),
         case.get("preconditions"),
         case.get("description"),
         case.get("test_case_description"),
         case.get("area_path"),
+        case.get("Area Path"),
         case.get("nearest_feature_title"),
     ]
     return " ".join(str(part) for part in parts if part)
 
 
-def library_for_case(case: dict[str, Any] | None) -> str | None:
-    """CRM or FNO when the case cites exactly one application. None when both or neither."""
+def _dualwrite_app_libraries(text: str) -> list[str]:
+    """CRM and/or FNO from Dual-write Application / ISV. Finance names the F&O client."""
+    blob = str(text or "")
+    found: list[str] = []
+    for token in sorted(APPLICATION_TOKENS["CRM"], key=len, reverse=True):
+        if _token_in(blob, token):
+            found.append("CRM")
+            break
+    for token in sorted(DUALWRITE_FNO_TOKENS, key=len, reverse=True):
+        if _token_in(blob, token):
+            found.append("FNO")
+            break
+    return found
+
+
+def library_for_case(case: dict[str, Any] | None, *, dual_write: bool = False) -> str | None:
+    """Recipe library for one case.
+
+    Unflagged: Area Path Node2 CRM, Finance, or SCM wins over Application / ISV.
+    More than one of those Node2 values does not pick a library. When Area Path
+    has none of them, Application / ISV tokens stay the fallback.
+    Dual-write: Application / ISV chooses CRM vs F&O. Area Path Node2 SCM
+    chooses SCM recipes for that F&O-side action. Dual-write actions stay on
+    the Dual-write library at expansion time. Dual-write is not inferred from
+    story text.
+    """
+    if dual_write:
+        found = _dualwrite_app_libraries(case_application_text(case))
+        if len(found) != 1:
+            return None
+        if found[0] == "CRM":
+            return "CRM"
+        node2 = area_path_node2_libraries(case_area_path(case))
+        if node2 == ["SCM"]:
+            return "SCM"
+        if len(node2) > 1:
+            return None
+        return "FNO"
+    node2 = area_path_node2_libraries(case_area_path(case))
+    if len(node2) > 1:
+        return None
+    if len(node2) == 1:
+        return node2[0]
     found = cited_libraries(case_citation_text(case))
     if len(found) == 1:
         return found[0]
@@ -311,12 +409,17 @@ def expanded_recipes(step_actions: Iterable[str], recipes: Iterable[dict[str, An
 
     A recipe with one fixed step needs that step. A recipe with more needs at
     least two, so a shared step such as "Select Save." does not claim a recipe.
+    A recipe whose only fixed step is an ordinary step such as Select Save,
+    Select New, or Click OK does not claim that ordinary step.
     """
     actions = [_norm(item) for item in step_actions]
+    ordinary = {_norm(item) for item in ORDINARY_STEPS}
     found: list[dict[str, Any]] = []
     for recipe in recipes:
         fixed = fixed_actions(recipe)
         if not fixed:
+            continue
+        if len(fixed) == 1 and fixed[0] in ordinary:
             continue
         need = 1 if len(fixed) == 1 else 2
         cursor = 0

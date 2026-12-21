@@ -1,0 +1,1024 @@
+area: scm-office-integration
+recipes:
+  - id: OOB-SCM-OFFICE-EXCEL-OPEN-001
+    title: Open entity data in Excel from a finance and operations page
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The finance and operations page is open.
+    triggers:
+      - '(?i)^\s*open entity data in excel from (a |the )?(finance and operations )?page\b'
+      - '(?i)^\s*open (the )?page data in excel\b'
+    required_fields: []
+    steps:
+      - action: On the page, select Open in Microsoft Office.
+        expected: The Open in Microsoft Office menu should be displayed.
+        fixed: true
+      - action: Select the Open in Excel option named in Test Data.
+        expected: A workbook should be generated for that option.
+        fixed: true
+      - action: Open the workbook that is generated.
+        expected: The workbook should open in Excel.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/mobile-apps/use-excel-add-in
+        title: View and update entity data with Excel
+        retrieved: '2026-12-21'
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/office-integration/office-integration-tutorial
+        title: Office integration tutorial
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says default Open in Excel options are generated when the page root data source matches an entity, and it does not print each option label.
+      - The tutorial names Fleet Management Customers as a demo option. That demo label is not copied into this recipe.
+
+  - id: OOB-SCM-OFFICE-EXCEL-ENABLE-001
+    title: Enable the Excel add-in in a generated workbook
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The generated workbook is open in Excel.
+    triggers:
+      - '(?i)^\s*enable (the )?excel add-in\b'
+      - '(?i)^\s*enable editing (for |in )?(the )?excel add-in\b'
+    required_fields: []
+    steps:
+      - action: In Excel, select Enable editing.
+        expected: The Excel add-in should run in a pane on the right side of the Excel window.
+        fixed: true
+      - action: If Trust this Add-in is shown, select Trust this Add-in.
+        expected: The Excel add-in pane should remain available.
+        fixed: true
+      - action: If a sign-in prompt is shown, select Sign in.
+        expected: The sign-in prompt for the Excel add-in should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/mobile-apps/use-excel-add-in
+        title: View and update entity data with Excel
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to sign in with the same credentials used for the finance and operations app, and it does not print the credential field labels.
+      - Learn says the workbook contains no data until the Excel add-in reads it.
+
+  - id: OOB-SCM-OFFICE-EXCEL-STORE-001
+    title: Add the Microsoft Dynamics Office Add-in from Excel
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - Excel is open.
+    triggers:
+      - '(?i)^\s*add (the )?microsoft dynamics office add-in\b'
+      - '(?i)^\s*install (the )?excel add-in from (the )?office store\b'
+    required_fields: []
+    steps:
+      - action: On the Insert tab, in the Add-ins group, select Store.
+        expected: The Office Store should open.
+        fixed: true
+      - action: In the Office Store, search on the keyword Dynamics.
+        expected: Microsoft Dynamics Office Add-in should appear in the results.
+        fixed: true
+      - action: Select Add next to Microsoft Dynamics Office Add-in.
+        expected: The Excel add-in should be added.
+        fixed: true
+      - action: If Trust this Add-in is shown, select Trust this Add-in.
+        expected: The Excel add-in should run in a pane on the right side of the Excel window.
+        fixed: true
+      - action: Select Add server information.
+        expected: The Options pane should open.
+        fixed: true
+      - action: Enter the Server URL using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: A confirmation prompt should be displayed.
+        fixed: true
+      - action: Select Yes.
+        expected: The Excel add-in should restart.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/mobile-apps/use-excel-add-in
+        title: View and update entity data with Excel
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to paste the finance and operations URL and delete everything after the host name. The host value comes from Test Data.
+      - Learn says the Design button is available after the add-in loads metadata.
+
+  - id: OOB-SCM-OFFICE-EXCEL-ADDTABLE-001
+    title: Add a table data source in the Excel add-in designer
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The Excel add-in is open and Design is available.
+    triggers:
+      - '(?i)^\s*add (a |the )?table data source in (the )?excel add-in\b'
+      - '(?i)^\s*design (an |the )?excel add-in table\b'
+    required_fields: []
+    steps:
+      - action: Select Design.
+        expected: The Excel add-in should retrieve entity metadata.
+        fixed: true
+      - action: Select Add table.
+        expected: A list of entities should appear.
+        fixed: true
+      - action: Select the entity named in Test Data.
+        expected: The selected entity should be shown.
+        fixed: true
+      - action: Select Next.
+        expected: The field selection page should be displayed.
+        fixed: true
+      - action: Select the field named in Test Data in the Available fields list.
+        expected: The field should be selected.
+        fixed: true
+      - action: Select Add.
+        expected: The field should appear in the Selected fields list.
+        fixed: true
+      - action: Select Done.
+        expected: The designer should return from field selection.
+        fixed: true
+      - action: Select Done to exit the designer.
+        expected: The designer should close.
+        fixed: true
+      - action: Select Refresh.
+        expected: The Excel add-in should read entity data into the workbook.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/mobile-apps/use-excel-add-in
+        title: View and update entity data with Excel
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says entities are listed in Name - Label format and uses Customer - Customers as an example. That demo label is not copied into this recipe.
+      - Learn says to place the cursor in the worksheet before selecting Done.
+
+  - id: OOB-SCM-OFFICE-EXCEL-REFRESH-001
+    title: Refresh entity data in the Excel add-in
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The workbook is open and the Excel add-in has read entity data.
+    triggers:
+      - '(?i)^\s*refresh entity data in (the )?excel add-in\b'
+      - '(?i)^\s*refresh (the )?excel add-in data\b'
+    required_fields: []
+    steps:
+      - action: In the Excel add-in, select Refresh.
+        expected: The Excel add-in should read the entity data again.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/mobile-apps/use-excel-add-in
+        title: View and update entity data with Excel
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Refresh can be used at any time after the add-in has read entity data.
+
+  - id: OOB-SCM-OFFICE-EXCEL-PUBLISH-001
+    title: Publish Excel add-in changes
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The workbook is open, the Excel add-in is running, and the worksheet cells to publish are edited.
+    triggers:
+      - '(?i)^\s*publish (the )?excel add-in changes\b'
+      - '(?i)^\s*publish entity data from excel\b'
+    required_fields: []
+    steps:
+      - action: In the Excel add-in, select Publish.
+        expected: The Messages dialog should show the publish result.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/mobile-apps/use-excel-add-in
+        title: View and update entity data with Excel
+        retrieved: '2026-12-21'
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/office-integration/office-integration
+        title: Office integration overview
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - The overview says filters must be removed before data changes are published.
+      - The overview says the Messages dialog box shows how many records were added, edited, and deleted. That count is an add-in message, not a story outcome.
+
+  - id: OOB-SCM-OFFICE-EXCEL-NEW-001
+    title: Add a new record in the Excel add-in
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The workbook is open and the Excel add-in has read the data sources table.
+    triggers:
+      - '(?i)^\s*add (a |the )?new record in (the )?excel add-in\b'
+      - '(?i)^\s*create (a |the )?new record in (the )?excel add-in\b'
+    required_fields: []
+    steps:
+      - action: Click anywhere in the data sources table.
+        expected: The data sources table should have focus.
+        fixed: true
+      - action: In the Excel add-in, select New.
+        expected: A new record row should be available for entry.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/mobile-apps/use-excel-add-in
+        title: View and update entity data with Excel
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also describes adding a row with Tab from the last cell, or by typing in the row below the table.
+      - Learn says a new record can be created only if the worksheet binds all key and mandatory fields, or if default values are filled in by the filter condition.
+
+  - id: OOB-SCM-OFFICE-EXCEL-DELETE-001
+    title: Delete a record in the Excel worksheet
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The workbook is open and the worksheet row to delete is present.
+    triggers:
+      - '(?i)^\s*delete (a |the )?record in (the )?excel (add-in|worksheet)\b'
+    required_fields: []
+    steps:
+      - action: Right-click the row number next to the worksheet row named in Test Data.
+        expected: The row shortcut menu should be displayed.
+        fixed: true
+      - action: Select Delete.
+        expected: The worksheet row should be removed from the table.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/mobile-apps/use-excel-add-in
+        title: View and update entity data with Excel
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also says a record can be deleted by right-clicking the worksheet row and selecting Delete, then Table Rows.
+      - Learn says Publish is used after the change. Publish is a separate recipe.
+
+  - id: OOB-SCM-OFFICE-EXCEL-COLUMNS-001
+    title: Add or remove columns in the Excel add-in designer
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The workbook is open and the Excel add-in is running.
+    triggers:
+      - '(?i)^\s*add or remove columns in (the )?excel add-in\b'
+      - '(?i)^\s*edit (the )?excel add-in data source fields\b'
+    required_fields: []
+    steps:
+      - action: In the Excel add-in, select Design.
+        expected: All the data sources should be listed.
+        fixed: true
+      - action: Next to the data source, select the Edit button.
+        expected: The data source details should be shown.
+        fixed: true
+      - action: Select the field named in Test Data.
+        expected: The field should be selected.
+        fixed: true
+      - action: Select Add or Remove as named in Test Data.
+        expected: The Selected fields list should change.
+        fixed: true
+      - action: Select Update.
+        expected: The data source list should be displayed.
+        fixed: true
+      - action: Select Done.
+        expected: The designer should close.
+        fixed: true
+      - action: Select Refresh.
+        expected: The Excel add-in should read the updated set of data.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/mobile-apps/use-excel-add-in
+        title: View and update entity data with Excel
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says that if Design does not appear below Filter, select the Options button and then the Enable design check box.
+      - Learn prints the Edit button as the pencil symbol and does not print a text label on the button.
+      - Learn says field order can be changed with Up or Down.
+
+  - id: OOB-SCM-OFFICE-EXCEL-BATCH-001
+    title: Change the publish batch size in the Excel add-in
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The workbook is open in Excel and the Excel add-in is running.
+    triggers:
+      - '(?i)^\s*change (the )?publish batch size in (the )?excel add-in\b'
+    required_fields: []
+    steps:
+      - action: Select the Option button in the upper right of the Excel add-in.
+        expected: The Options dialog should open.
+        fixed: true
+      - action: Enter the Publish batch size using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Options dialog should close.
+        fixed: true
+      - action: Save the workbook.
+        expected: The workbook save prompt or saved state should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/mobile-apps/use-excel-add-in
+        title: View and update entity data with Excel
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints Option (gear) button in this procedure and Options button (the gear symbol) elsewhere.
+      - Learn says the value must be less than the system-wide publish batch limit, and that unsaved add-in settings do not persist when the workbook is reopened.
+
+  - id: OOB-SCM-OFFICE-EXCEL-COPYENV-001
+    title: Copy environment data with the Excel add-in
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The workbook is open and the Excel add-in is running.
+    triggers:
+      - '(?i)^\s*copy environment data (with |in )?(the )?excel add-in\b'
+    required_fields: []
+    steps:
+      - action: Select the Options button.
+        expected: The Options dialog should open.
+        fixed: true
+      - action: On the Data Connector FastTab, select Copy Environment Data.
+        expected: The server URL prompt should be displayed.
+        fixed: true
+      - action: Enter the server URL using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: A confirmation prompt should be displayed.
+        fixed: true
+      - action: Select Yes.
+        expected: The Excel add-in should restart.
+        fixed: true
+      - action: Read the message box after the Excel add-in restarts.
+        expected: The message box should state that the workbook is in Environment copy mode.
+        fixed: true
+      - action: Select Publish.
+        expected: The Excel add-in should start the publish operation.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/mobile-apps/use-excel-add-in
+        title: View and update entity data with Excel
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Refresh cancels the environment copy operation and reviews the existing data in the new environment.
+      - Learn says the connection URL alone must not be changed because the data cache continues to treat the data as existing data.
+
+  - id: OOB-SCM-OFFICE-EXPORT-EXCEL-001
+    title: Export grid data with Export to Excel
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The finance and operations page is open.
+    triggers:
+      - '(?i)^\s*export (the )?grid data to excel\b'
+      - '(?i)^\s*export to excel from (the )?open in microsoft office menu\b'
+    required_fields: []
+    steps:
+      - action: Select Open in Microsoft Office.
+        expected: The Open in Microsoft Office menu should be displayed.
+        fixed: true
+      - action: Select Export to Excel.
+        expected: The Export to Excel options should be displayed.
+        fixed: true
+      - action: Select the Export to Excel option named in Test Data.
+        expected: A workbook should be generated.
+        fixed: true
+      - action: Download and open the workbook that is generated.
+        expected: The workbook should open in Excel.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/office-integration/office-integration-tutorial
+        title: Office integration tutorial
+        retrieved: '2026-12-21'
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/office-integration/customize-open-office-menu
+        title: Customize the Open in Microsoft Office menu
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - The tutorial uses Customers as the demo Export to Excel option. That demo label is not copied into this recipe.
+      - Learn says Static Export to Excel is also available from a shortcut menu on the grid.
+
+  - id: OOB-SCM-OFFICE-EXPORT-MARKED-001
+    title: Export marked grid rows to Excel
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The finance and operations page with the grid is open.
+    triggers:
+      - '(?i)^\s*export marked (grid )?rows to excel\b'
+    required_fields: []
+    steps:
+      - action: Select the grid rows named in Test Data.
+        expected: The selected rows should be marked.
+        fixed: true
+      - action: Right-click the grid header.
+        expected: The shortcut menu should be displayed.
+        fixed: true
+      - action: Select Export marked rows.
+        expected: A workbook should be generated.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/office-integration/office-integration-tutorial
+        title: Office integration tutorial
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says both Export all rows and Export marked rows are available on the shortcut menu.
+      - Learn says to mark rows by clicking the left edge of the row, below the Select all check mark.
+
+  - id: OOB-SCM-OFFICE-EXCEL-ONLINE-001
+    title: Open a generated workbook in Excel Online
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The finance and operations page is open.
+    triggers:
+      - '(?i)^\s*open (the )?generated workbook in excel online\b'
+      - '(?i)^\s*save (the )?open in excel workbook to sharepoint\b'
+    required_fields: []
+    steps:
+      - action: Select Open in Microsoft Office.
+        expected: The Open in Microsoft Office menu should be displayed.
+        fixed: true
+      - action: Select Open in Excel.
+        expected: The Open in Excel options should be displayed.
+        fixed: true
+      - action: Select the Open in Excel option named in Test Data.
+        expected: A save location choice should be displayed.
+        fixed: true
+      - action: Select SharePoint.
+        expected: The SharePoint folder browser should be displayed.
+        fixed: true
+      - action: Browse to the SharePoint folder named in Test Data.
+        expected: The selected folder should be shown.
+        fixed: true
+      - action: Select Save.
+        expected: The workbook should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/office-integration/office-integration-tutorial
+        title: Office integration tutorial
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the default behavior is to open the file after it is saved, and that the workbook opens in Excel Online.
+      - The tutorial uses Fleet Management Customers as the demo option. That demo label is not copied into this recipe.
+
+  - id: OOB-SCM-OFFICE-WB-CREATE-001
+    title: Create a workbook from Excel workbook designer
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The Excel workbook designer page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?workbook from excel workbook designer\b'
+      - '(?i)^\s*design (an |the )?excel workbook in excel workbook designer\b'
+    required_fields: []
+    steps:
+      - action: Select the entity named in Test Data.
+        expected: The available fields for that entity should be listed.
+        fixed: true
+      - action: Add the fields named in Test Data to the list of selected fields.
+        expected: The selected fields list should show those fields.
+        fixed: true
+      - action: Select Create workbook.
+        expected: A workbook should be generated.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/office-integration/office-integration-tutorial
+        title: Office integration tutorial
+        retrieved: '2026-12-21'
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/office-integration/office-integration
+        title: Office integration overview
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the control used to move fields from available to selected on Excel workbook designer.
+      - The tutorial uses FleetCustomer as the demo entity. That demo label is not copied into this recipe.
+      - The overview says Create workbook is on the app bar.
+
+  - id: OOB-SCM-OFFICE-TEMPLATE-NEW-001
+    title: Upload a document template
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The Document templates page is open.
+    triggers:
+      - '(?i)^\s*upload (a |the )?document template\b'
+      - '(?i)^\s*add (a |the )?document template\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The template upload dialog should be displayed.
+        fixed: true
+      - action: Browse to the file named in Test Data.
+        expected: The selected file should be shown.
+        fixed: true
+      - action: Select OK.
+        expected: The template should appear as a line in the templates table.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/office-integration/office-integration-tutorial
+        title: Office integration tutorial
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Apply current record filter and Template display name can be changed on the template row after upload.
+      - The tutorial uses FleetCustomersBasic.xlsx as a demo file name. That demo value is not copied into this recipe.
+
+  - id: OOB-SCM-OFFICE-EXPORT-WORD-001
+    title: Export a document with Export to Word
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The finance and operations page is open.
+    triggers:
+      - '(?i)^\s*export (a |the )?document to word\b'
+      - '(?i)^\s*export to word from (the )?open in microsoft office menu\b'
+    required_fields: []
+    steps:
+      - action: Select Open in Microsoft Office.
+        expected: The Open in Microsoft Office menu should be displayed.
+        fixed: true
+      - action: Select Export to Word.
+        expected: The Export to Word options should be displayed.
+        fixed: true
+      - action: Select the Export to Word option named in Test Data.
+        expected: A document should be generated.
+        fixed: true
+      - action: Download and open the document that is generated.
+        expected: The document should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/office-integration/office-integration-tutorial
+        title: Office integration tutorial
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - The tutorial uses Customer information Fleet Management Customers as a demo option. That demo label is not copied into this recipe.
+
+  - id: OOB-SCM-OFFICE-WORD-BLANK-001
+    title: Create a blank document from Excel workbook designer
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The Excel workbook designer page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?blank (word )?document from excel workbook designer\b'
+    required_fields: []
+    steps:
+      - action: Select Create blank document.
+        expected: A document should be generated.
+        fixed: true
+      - action: Download and open the document that is generated.
+        expected: The document should open in Word.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/office-integration/office-integration-tutorial
+        title: Office integration tutorial
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn then describes Sign In in the Microsoft Dynamics App for Office. Sign-in field labels are not printed.
+
+  - id: OOB-SCM-OFFICE-ATTACH-NEW-001
+    title: Attach a file to a record
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The record page is open.
+    triggers:
+      - '(?i)^\s*attach (a |the )?file to (a |the )?record\b'
+      - '(?i)^\s*add (a |the )?record attachment\b'
+    required_fields: []
+    steps:
+      - action: Select the Attach button in the upper-right corner of the page.
+        expected: The Attachments page should be displayed.
+        fixed: true
+      - action: Select New.
+        expected: The document type list should be displayed.
+        fixed: true
+      - action: Select the document type named in Test Data.
+        expected: The file prompt should be displayed.
+        fixed: true
+      - action: Select Browse.
+        expected: The file chooser should be displayed.
+        fixed: true
+      - action: Select the file named in Test Data.
+        expected: The selected file should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/office-integration/office-integration-tutorial
+        title: Office integration tutorial
+        retrieved: '2026-12-21'
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/office-integration/office-integration
+        title: Office integration overview
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - The overview prints New button (+) in the app bar. The tutorial prints New, then the document type.
+      - The tutorial uses SharePointDoc as a demo document type. That demo label is not copied into this recipe.
+      - Learn says Preview FastTab and Attachment FastTab can be expanded after the file is attached.
+
+  - id: OOB-SCM-OFFICE-EMAIL-EML-001
+    title: Send mail through a local mail client
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The page that starts the email workflow is open.
+    triggers:
+      - '(?i)^\s*send mail (via|through) (a |the )?local mail client\b'
+      - '(?i)^\s*generate (an |the )?eml (file|message)\b'
+    required_fields: []
+    steps:
+      - action: Select the email command named in Test Data.
+        expected: The email dialog should be displayed.
+        fixed: true
+      - action: Select OK.
+        expected: The How would you like to send email dialog should be displayed when that prompt is enabled.
+        fixed: true
+      - action: Select Use an email app, such as Outlook.
+        expected: That mail option should be selected.
+        fixed: true
+      - action: Select OK.
+        expected: An email file should be generated.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/office-integration/office-integration-tutorial
+        title: Office integration tutorial
+        retrieved: '2026-12-21'
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/configure-email
+        title: Configure and send email
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - The tutorial starts from Accounts receivable, All customers, Collections, and Communicate, Email, Statements to contact. Those demo path labels are not copied as the only path.
+      - Configure and send email prints Use an email app, such as Outlook on the How would you like to send email dialog.
+      - Learn says to clear Do not ask again when the mail option prompt is shown.
+
+  - id: OOB-SCM-OFFICE-TEMPLATE-RELOAD-001
+    title: Reload system templates
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The Document templates page is open.
+    triggers:
+      - '(?i)^\s*reload system templates\b'
+    required_fields: []
+    steps:
+      - action: Select Reload system templates.
+        expected: A confirmation prompt should be displayed.
+        fixed: true
+      - action: Select Yes.
+        expected: The templates table should refresh.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/office-integration/office-integration-tutorial
+        title: Office integration tutorial
+        retrieved: '2026-12-21'
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/office-integration/office-integration-edit-excel
+        title: Open in Excel experiences FAQ
+        retrieved: '2026-12-21'
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/user-interface/add-templates-open-lines-excel-menu
+        title: Add templates to the Open lines in Excel menu
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - The tutorial Visual Studio steps that register a system-defined template are developer steps and are not in this recipe.
+      - Add templates to the Open lines in Excel menu says that after the model is built, the client path is Common, Common, Office integration, Document templates, Reload system templates. The recipe starts after Document templates is open.
+
+  - id: OOB-SCM-OFFICE-EXCEL-HEADER-001
+    title: Create a new header record from a header and lines workbook
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The header and lines workbook is open and the Excel Add-in is running.
+    triggers:
+      - '(?i)^\s*create (a |the )?new header record from (a |the )?header and lines workbook\b'
+    required_fields: []
+    steps:
+      - action: In the workbook, move the focus to a cell with a header value.
+        expected: The header cell should have focus.
+        fixed: true
+      - action: In the Excel Add-in, select New.
+        expected: A new header record should be available for entry.
+        fixed: true
+      - action: Enter the header values and lines using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Publish.
+        expected: The Excel Add-in should start the publish operation.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/office-integration/office-integration-edit-excel
+        title: Open in Excel experiences FAQ
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says all key fields must be included or the New button is not enabled.
+      - Learn prints click New in this procedure and select in other Excel add-in procedures.
+
+  - id: OOB-SCM-OFFICE-TEMPLATE-EDIT-001
+    title: Edit fields in an existing template workbook
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The Document Templates form is open.
+    triggers:
+      - '(?i)^\s*edit fields in (an |the )?existing template workbook\b'
+      - '(?i)^\s*download (the )?document template workbook\b'
+    required_fields: []
+    steps:
+      - action: Find the existing template workbook named in Test Data.
+        expected: The template row should be shown.
+        fixed: true
+      - action: Download the workbook.
+        expected: The workbook file should be downloaded.
+        fixed: true
+      - action: Open the workbook and enable editing.
+        expected: The Excel Add-in should run.
+        fixed: true
+      - action: In the Excel Add-in, select Design.
+        expected: The Designer should open.
+        fixed: true
+      - action: Select the Edit button next to the data source named in Test Data.
+        expected: The field lists should be displayed.
+        fixed: true
+      - action: Add or remove the fields named in Test Data.
+        expected: The Selected fields list should change.
+        fixed: true
+      - action: Select Update.
+        expected: A confirmation prompt should be displayed.
+        fixed: true
+      - action: Select Yes.
+        expected: The field changes should be applied.
+        fixed: true
+      - action: Select Done.
+        expected: The Designer should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/office-integration/office-integration-edit-excel
+        title: Open in Excel experiences FAQ
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn then says to clear binding data from Options, Data Connector, Clear binding data, and to upload the changed template from Document Templates.
+      - Learn does not print the Document Templates control used to download the workbook.
+      - This procedure continues past nine steps on Learn. Upload of the changed template is a separate action on Document templates.
+
+  - id: OOB-SCM-OFFICE-SMTP-SAVE-001
+    title: Save SMTP settings on Email parameters
+    entity: email parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Email parameters page is open.
+    triggers:
+      - '(?i)^\s*save smtp settings on email parameters\b'
+      - '(?i)^\s*configure smtp (on |for )?email parameters\b'
+    required_fields: []
+    steps:
+      - action: Select SMTP settings.
+        expected: The SMTP settings tab should be displayed.
+        fixed: true
+      - action: Enter the SMTP settings using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Email parameters page should remain open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/configure-email
+        title: Configure and send email
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Outgoing mail server, SMTP port number, SSL required, Authentication required, User name, and Password. Required fields are not stated as a required set.
+      - Learn prints example host names for Microsoft 365 and Outlook. Those example values are not copied into this recipe.
+
+  - id: OOB-SCM-OFFICE-GRAPH-SAVE-001
+    title: Save Microsoft Graph settings on Email parameters
+    entity: email parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Email parameters page is open.
+    triggers:
+      - '(?i)^\s*save microsoft graph settings on email parameters\b'
+      - '(?i)^\s*configure microsoft graph (on |for )?email parameters\b'
+    required_fields: []
+    steps:
+      - action: Select Microsoft Graph settings.
+        expected: The Microsoft Graph settings tab should be displayed.
+        fixed: true
+      - action: Enter the Application ID and Application secret using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Email parameters page should remain open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/configure-email
+        title: Configure and send email
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Application ID and Application secret come from the Azure app registration. The Azure portal steps are not in this recipe.
+      - Learn prints Secret value on the Azure page and Application secret on Email parameters.
+
+  - id: OOB-SCM-OFFICE-EMAIL-BATCH-001
+    title: Start the Email distributor batch process
+    entity: email distributor batch
+    app: Supply Chain Management
+    preconditions:
+      - The Email distributor batch pane is open.
+    triggers:
+      - '(?i)^\s*start (the )?email distributor batch\b'
+      - '(?i)^\s*turn on batch processing for (the )?email distributor\b'
+    required_fields: []
+    steps:
+      - action: Turn on Batch processing.
+        expected: The Batch processing control should show that it is on.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/configure-email
+        title: Configure and send email
+        retrieved: '2026-12-21'
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/office-integration/office-integration-tutorial
+        title: Office integration tutorial
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says this batch process must be started to process the email queue for mail sent from the server without user interaction.
+      - Configure and send email names the pane System administration, Periodic tasks, Email processing, Batch. The recipe starts after that pane is open.
+
+  - id: OOB-SCM-OFFICE-EMAIL-PROVIDER-001
+    title: Set the email provider on User options
+    entity: user options
+    app: Supply Chain Management
+    preconditions:
+      - The Options page is open on the Account tab.
+    triggers:
+      - '(?i)^\s*set (the )?email provider on user options\b'
+      - '(?i)^\s*select (the )?email provider id\b'
+    required_fields: []
+    steps:
+      - action: Enter the Email provider ID using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/configure-email
+        title: Configure and send email
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Options page is opened through Settings, User options, and that Email provider selection is on the Account tab.
+      - Learn says the blank option Prompt for which email provider to use causes the How would you like to send email dialog to display.
+      - Learn does not name the Save control on this page.
+
+  - id: OOB-SCM-OFFICE-EMAIL-SEND-001
+    title: Send email from the Send email dialog
+    entity: email
+    app: Supply Chain Management
+    preconditions:
+      - The Send email dialog is open.
+    triggers:
+      - '(?i)^\s*send email from (the )?send email dialog\b'
+    required_fields: []
+    steps:
+      - action: Enter the To, Cc, Bcc, Subject, and Body using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Send.
+        expected: The Send email dialog should close or show a send result.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/configure-email
+        title: Configure and send email
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says From is populated from the Options page and that To, Cc, Bcc, Subject, Body, and Attachments list can be edited.
+      - Learn does not describe the screen after Send.
+
+  - id: OOB-SCM-OFFICE-EMAIL-TEST-001
+    title: Send a test email from Email parameters
+    entity: email parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Email parameters page is open.
+    triggers:
+      - '(?i)^\s*send (a |the )?test email from email parameters\b'
+    required_fields: []
+    steps:
+      - action: Select Test email.
+        expected: The test email dialog should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/configure-email
+        title: Configure and send email
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn lists Test email in the troubleshooting table and does not describe the dialog fields or the control that sends the test.
+
+  - id: OOB-SCM-OFFICE-APP-INIT-001
+    title: Initialize Office app parameters
+    entity: Office app parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Office app parameters page is open.
+    triggers:
+      - '(?i)^\s*initialize office app parameters\b'
+      - '(?i)^\s*initialize (the )?office add-in registration data\b'
+    required_fields: []
+    steps:
+      - action: Select the App parameters tab.
+        expected: The App parameters grid should be displayed.
+        fixed: true
+      - action: If the grid is empty, select the Initialize button on that tab.
+        expected: The App parameters grid should show data.
+        fixed: true
+      - action: Select the Registered applets tab.
+        expected: The Registered applets grid should be displayed.
+        fixed: true
+      - action: If the grid is empty, select the Initialize button on that tab.
+        expected: The Registered applets grid should show data.
+        fixed: true
+      - action: Select the Registered resources tab.
+        expected: The Registered resources grid should be displayed.
+        fixed: true
+      - action: If the grid is empty, select the Initialize button on that tab.
+        expected: The Registered resources grid should show data.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/office-integration/office-integration-troubleshooting
+        title: Office integration FAQ
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says an admin verifies that each of the App parameters, Registered applets, and Registered resources tabs has data, and selects the appropriate Initialize button if a tab has an empty grid.
+      - Learn does not print a different Initialize label for each tab.
+
+  - id: OOB-SCM-OFFICE-ADDIN-SIGNOUT-001
+    title: Sign out of the Excel add-in
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The Excel add-in is open in the task pane.
+    triggers:
+      - '(?i)^\s*sign out of (the )?excel add-in\b'
+    required_fields: []
+    steps:
+      - action: Select the user menu in the upper-right corner of the Excel add-in.
+        expected: The user menu should be displayed.
+        fixed: true
+      - action: Sign out of the add-in.
+        expected: The Excel add-in should show that the user is signed out.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/office-integration/office-integration-troubleshooting
+        title: Office integration FAQ
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to sign out using the user menu in the upper-right corner and then sign back in. It does not print the Sign out command label.
+      - Learn also names a sign-out link in the Office integration tutorial.

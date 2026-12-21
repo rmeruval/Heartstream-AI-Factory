@@ -1,0 +1,708 @@
+area: scm-demand-planning-forecasts
+recipes:
+  - id: OOB-SCM-DEM-CALC-RUN-001
+    title: Run an existing Demand planning calculation profile
+    entity: calculation profile
+    app: Supply Chain Management
+    preconditions:
+      - The calculation profile details page is open.
+    triggers:
+      - '(?i)^\s*run (an |the )?existing demand planning calculation profile\b'
+      - '(?i)^\s*run (a |the )?demand planning calculation profile\b'
+    required_fields: []
+    steps:
+      - action: Select Run on the Action Pane.
+        expected: The calculation output dialog box should appear.
+        fixed: true
+      - action: Enter Output option and the related time series fields using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save and close.
+        expected: A new job should appear on the Jobs tab.
+        fixed: true
+      - action: Select Refresh on the grid toolbar.
+        expected: The Jobs tab status information should update.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/calculation-profiles
+        title: Work with calculation profiles
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Operations > Calculations and then the profile link in the Name column, and this recipe starts with the profile details page open.
+      - Learn names Create a new time series and Use an existing time series as Output option values.
+      - Learn names Time series name when Create a new time series is selected.
+
+  - id: OOB-SCM-DEM-CALC-NEW-001
+    title: Create a Demand planning calculation profile
+    entity: calculation profile
+    app: Supply Chain Management
+    preconditions:
+      - The Calculations page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?demand planning calculation profile\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: The setup wizard should open on Get started.
+        fixed: true
+      - action: Enter Name, Description, Owner, Precision, and Category using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Next.
+        expected: The Select and configure calculation model page should open.
+        fixed: true
+      - action: Select the calculation model preset named in Test Data.
+        expected: The selected preset should be marked.
+        fixed: true
+      - action: Select Next.
+        expected: The Set run schedule page should open.
+        fixed: true
+      - action: Select Next.
+        expected: The Review and finish page should open.
+        fixed: true
+      - action: Select Review and finish.
+        expected: The setup wizard should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/calculation-profiles
+        title: Work with calculation profiles
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Operations > Calculations, and this recipe starts with that page open.
+      - Learn names Forecast, Demand, Financials, and Miscellaneous as Category values.
+      - Learn says presets are listed under Available model presets.
+      - Learn says the profile is saved and has not yet run.
+
+  - id: OOB-SCM-DEM-CALC-MODEL-VALIDATE-001
+    title: Validate a Demand planning calculation model
+    entity: calculation model
+    app: Supply Chain Management
+    preconditions:
+      - The calculation profile is open on the Calculation Model tab.
+    triggers:
+      - '(?i)^\s*validate (a |the )?demand planning calculation model\b'
+    required_fields: []
+    steps:
+      - action: Select the Validate button in the upper-right corner.
+        expected: The validation feedback should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/design-calculation-models
+        title: Design calculation models
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Operations > Calculations and then the calculation profile, and this recipe starts with the Calculation Model tab open.
+      - Learn says the last step must be a step of the Save type.
+
+  - id: OOB-SCM-DEM-CALC-MODEL-SAVE-001
+    title: Save a Demand planning calculation model
+    entity: calculation model
+    app: Supply Chain Management
+    preconditions:
+      - The calculation profile is open on the Calculation Model tab.
+    triggers:
+      - '(?i)^\s*save (a |the )?demand planning calculation model\b'
+    required_fields: []
+    steps:
+      - action: Select Save on the Action Pane.
+        expected: The calculation profile should remain open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/design-calculation-models
+        title: Design calculation models
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to save after the model is ready.
+
+  - id: OOB-SCM-DEM-CALC-MODEL-TEMPLATE-001
+    title: Save a calculation model as a preset
+    entity: calculation model
+    app: Supply Chain Management
+    preconditions:
+      - The calculation profile is open on the Calculation Model tab.
+    triggers:
+      - '(?i)^\s*save (a |the )?calculation model as a preset\b'
+      - '(?i)^\s*save (a |the )?calculation model as a model template\b'
+    required_fields: []
+    steps:
+      - action: Select the Save as model template button in the upper-right corner.
+        expected: The calculation model should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/design-calculation-models
+        title: Design calculation models
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says this makes the model available when a new calculation profile is created.
+      - Learn does not describe a dialog after Save as model template.
+
+  - id: OOB-SCM-DEM-CALC-STEP-SETTINGS-001
+    title: Open settings for a calculation model step
+    entity: calculation model step
+    app: Supply Chain Management
+    preconditions:
+      - The calculation profile is open on the Calculation Model tab.
+    triggers:
+      - '(?i)^\s*open settings for (a |the )?calculation model step\b'
+      - '(?i)^\s*configure (a |the )?calculation model step\b'
+    required_fields: []
+    steps:
+      - action: Open the step actions menu for the step named in Test Data.
+        expected: The step actions menu should be displayed.
+        fixed: true
+      - action: Select Settings.
+        expected: The step settings dialog box should open.
+        fixed: true
+      - action: Enter the step settings using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/design-calculation-models
+        title: Design calculation models
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Step actions opens a menu and Settings opens a dialog box, and it does not print the Step actions control label.
+      - Learn names Settings, Remove, Move Up, Move Down, Set to Pass Through, Unset Pass Through, Connect with, and Add a step.
+      - Learn does not name a Save or OK control on the step settings dialog.
+
+  - id: OOB-SCM-DEM-FCST-RUN-001
+    title: Run an existing Demand planning forecast profile
+    entity: forecast profile
+    app: Supply Chain Management
+    preconditions:
+      - The forecast profile details page is open.
+    triggers:
+      - '(?i)^\s*run (an |the )?existing demand planning forecast profile\b'
+      - '(?i)^\s*run (a |the )?demand planning forecast profile\b'
+    required_fields: []
+    steps:
+      - action: Select Run on the Action Pane.
+        expected: The forecast output dialog box should appear.
+        fixed: true
+      - action: Enter Output option and the related time series fields using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save and close.
+        expected: A new job should appear on the Jobs tab.
+        fixed: true
+      - action: Select Refresh on the grid toolbar.
+        expected: The Jobs tab status information should update.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/forecast-profiles
+        title: Work with forecast profiles
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Operations > Forecast profiles and then the profile link in the Name column, and this recipe starts with the profile details page open.
+      - Learn names Create a new time series and Use an existing time series as Output option values.
+      - Learn says a planned order or forecast result is a business outcome that this recipe does not state.
+
+  - id: OOB-SCM-DEM-FCST-JOB-VIEW-001
+    title: Review a Demand planning forecast job run
+    entity: forecast job run
+    app: Supply Chain Management
+    preconditions:
+      - The forecast profile details page is open.
+    triggers:
+      - '(?i)^\s*review (a |the )?demand planning forecast job run\b'
+      - '(?i)^\s*open (the )?forecast job run history\b'
+    required_fields: []
+    steps:
+      - action: Open the Jobs tab.
+        expected: The Jobs grid should be displayed.
+        fixed: true
+      - action: Select the link in the Job run name column for the run named in Test Data.
+        expected: The Forecast job run page should open.
+        fixed: true
+      - action: Select the Summary tab.
+        expected: The Summary tab should be displayed.
+        fixed: true
+      - action: Select the Forecast model tab.
+        expected: The Forecast model tab should be displayed.
+        fixed: true
+      - action: Select the Explainability tab.
+        expected: The Explainability tab should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/forecast-profiles
+        title: Work with forecast profiles
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Summary, Forecast model, and Explainability on the Forecast job run page.
+      - Learn says Explainability lists dimension combinations, the demand forecasting algorithm, and MAPE.
+
+  - id: OOB-SCM-DEM-FCST-NEW-001
+    title: Create a Demand planning forecast profile
+    entity: forecast profile
+    app: Supply Chain Management
+    preconditions:
+      - The Forecast profiles page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?demand planning forecast profile\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: The setup wizard should open on Get started.
+        fixed: true
+      - action: Enter Name, Description, Owner, Precision, and Category using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Next.
+        expected: The Set horizon and time buckets page should open.
+        fixed: true
+      - action: Enter Time bucket and Horizon in time buckets using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Next.
+        expected: The Select a forecasting model preset page should open.
+        fixed: true
+      - action: Select the forecast model preset named in Test Data.
+        expected: The selected preset should be marked.
+        fixed: true
+      - action: Select Next.
+        expected: The Set run schedule page should open.
+        fixed: true
+      - action: Select Next.
+        expected: The Review and finish page should open.
+        fixed: true
+      - action: Select Review and finish.
+        expected: The setup wizard should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/forecast-profiles
+        title: Work with forecast profiles
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Operations > Forecast profiles, and this recipe starts with that page open.
+      - Learn names Forecast, Demand, Financials, and Miscellaneous as Category values.
+      - Learn says Time bucket can be daily, weekly, or monthly.
+      - Learn says presets are listed under Available model presets.
+      - Learn says the profile is saved and has not yet run.
+
+  - id: OOB-SCM-DEM-FCST-MODEL-VALIDATE-001
+    title: Validate a Demand planning forecast model
+    entity: forecast model
+    app: Supply Chain Management
+    preconditions:
+      - The forecast profile is open on the Forecast model tab.
+    triggers:
+      - '(?i)^\s*validate (a |the )?demand planning forecast model\b'
+    required_fields: []
+    steps:
+      - action: Select the Validate button in the upper-right corner.
+        expected: The validation feedback should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/design-forecast-models
+        title: Design forecast models
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Operations > Forecast profiles and then the forecast profile, and this recipe starts with the Forecast model tab open.
+      - Learn says the last step must be a step of the Save type.
+
+  - id: OOB-SCM-DEM-FCST-MODEL-SAVE-001
+    title: Save a Demand planning forecast model
+    entity: forecast model
+    app: Supply Chain Management
+    preconditions:
+      - The forecast profile is open on the Forecast model tab.
+    triggers:
+      - '(?i)^\s*save (a |the )?demand planning forecast model\b'
+    required_fields: []
+    steps:
+      - action: Select Save on the Action Pane.
+        expected: The forecast profile should remain open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/design-forecast-models
+        title: Design forecast models
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to save after the model is ready.
+
+  - id: OOB-SCM-DEM-FCST-MODEL-TEMPLATE-001
+    title: Save a forecast model as a preset
+    entity: forecast model
+    app: Supply Chain Management
+    preconditions:
+      - The forecast profile is open on the Forecast model tab.
+    triggers:
+      - '(?i)^\s*save (a |the )?forecast model as a preset\b'
+      - '(?i)^\s*save (a |the )?forecast model as a model template\b'
+    required_fields: []
+    steps:
+      - action: Select the Save as model template button in the upper-right corner.
+        expected: The forecast model should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/design-forecast-models
+        title: Design forecast models
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says this makes the model available when a new forecast profile is created.
+      - Learn does not describe a dialog after Save as model template.
+
+  - id: OOB-SCM-DEM-FCST-STEP-SETTINGS-001
+    title: Open settings for a forecast model step
+    entity: forecast model step
+    app: Supply Chain Management
+    preconditions:
+      - The forecast profile is open on the Forecast model tab.
+    triggers:
+      - '(?i)^\s*open settings for (a |the )?forecast model step\b'
+      - '(?i)^\s*configure (a |the )?forecast model step\b'
+    required_fields: []
+    steps:
+      - action: Open the step actions menu for the step named in Test Data.
+        expected: The step actions menu should be displayed.
+        fixed: true
+      - action: Select Settings.
+        expected: The step settings dialog box should open.
+        fixed: true
+      - action: Enter the step settings using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/design-forecast-models
+        title: Design forecast models
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Step actions opens a menu and Settings opens a dialog box, and it does not print the Step actions control label.
+      - Learn names Settings, Remove, Move Up, Move Down, Set to Pass Through, Unset Pass Through, Connect with, and Add a step.
+      - Learn does not name a Save or OK control on the step settings dialog.
+
+  - id: OOB-SCM-DEM-FCST-SIGNALS-001
+    title: Set up a forecast model that includes signals
+    entity: forecast model
+    app: Supply Chain Management
+    preconditions:
+      - The forecast profile is open on the Forecast model tab.
+    triggers:
+      - '(?i)^\s*set up (a |the )?forecast model that includes signals\b'
+      - '(?i)^\s*add signals to (a |the )?demand planning forecast model\b'
+    required_fields: []
+    steps:
+      - action: Add an Input step for the primary time series.
+        expected: The Input step should appear on the flowchart.
+        fixed: true
+      - action: Add a Continuous signal or Sporadic signal step named in Test Data.
+        expected: A parallel signal branch should appear on the flowchart.
+        fixed: true
+      - action: Add a Forecast with signals step.
+        expected: The Forecast with signals step should appear on the flowchart.
+        fixed: true
+      - action: Open the Action menu for the Forecast with signals step.
+        expected: The Action menu should be displayed.
+        fixed: true
+      - action: Select Connect with.
+        expected: The connect list should be displayed.
+        fixed: true
+      - action: Select the signal step to connect to.
+        expected: The flowchart should show the branches combining at the Forecast with signals step.
+        fixed: true
+      - action: Add a Save step.
+        expected: The Save step should appear on the flowchart.
+        fixed: true
+      - action: Select Save on the Action Pane.
+        expected: The forecast profile should remain open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/forecasts-with-signals
+        title: Forecast with signals
+        retrieved: '2026-12-21'
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/design-forecast-models
+        title: Design forecast models
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to create the forecast profile first and select None on Select a forecasting model preset. This recipe starts with the Forecast model tab open.
+      - Learn says up to five signal branches can be connected.
+      - Learn says Sporadic signal is a preview step.
+      - Learn does not print the Add a step control label.
+      - Learn says Forecast with signals uses the XGBoost algorithm.
+
+  - id: OOB-SCM-DEM-AZURE-APP-001
+    title: Register a Microsoft Entra application for custom Azure Machine Learning
+    entity: Microsoft Entra application
+    app: Supply Chain Management
+    preconditions:
+      - The Azure portal is open.
+    triggers:
+      - '(?i)^\s*register (a |the )?microsoft entra application for demand planning azure machine learning\b'
+    required_fields: []
+    steps:
+      - action: Register a new Microsoft Entra application.
+        expected: The Microsoft Entra application wizard should be displayed.
+        fixed: true
+      - action: Complete the wizard using the default settings.
+        expected: The Microsoft Entra application wizard should close.
+        fixed: true
+      - action: Open the Certificates and secrets section of the new Microsoft Entra application.
+        expected: The Certificates and secrets section should be displayed.
+        fixed: true
+      - action: Create a secret for the application.
+        expected: The application secret should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/custom-azure-machine-learning-algorithms
+        title: Use your own custom Azure Machine Learning algorithms in Demand planning
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to sign in to the Azure portal with an account that has at least Cloud Application Administrator privileges, and this recipe starts with the Azure portal open.
+      - Learn points to Register an application and Add a client secret for the portal clicks and does not print every Azure control label.
+      - Learn says to note the application ID and its secret. Those values come from Test Data and are not copied here.
+
+  - id: OOB-SCM-DEM-AZURE-ROLE-WS-001
+    title: Grant the Entra application access to the Azure Machine Learning workspace
+    entity: Azure Machine Learning workspace
+    app: Supply Chain Management
+    preconditions:
+      - The Azure portal is open on the resource group that contains the Azure Machine Learning workspace.
+    triggers:
+      - '(?i)^\s*grant (the )?entra application access to (the )?azure machine learning workspace\b'
+    required_fields: []
+    steps:
+      - action: Select Access control on the left navigation pane.
+        expected: The Access control page should open.
+        fixed: true
+      - action: Select Add on the Role assignments tab.
+        expected: The add role assignment pane should open.
+        fixed: true
+      - action: Select Contributor on the Privileged administrator roles tab.
+        expected: Contributor should be selected.
+        fixed: true
+      - action: Select Next.
+        expected: The Members page should open.
+        fixed: true
+      - action: Select the User, group, or service principal option.
+        expected: The User, group, or service principal option should be selected.
+        fixed: true
+      - action: Select Select members.
+        expected: The member picker should open.
+        fixed: true
+      - action: Find and select the Microsoft Entra application named in Test Data.
+        expected: The application should appear in the Members list.
+        fixed: true
+      - action: Select Next.
+        expected: The Review + assign tab should open.
+        fixed: true
+      - action: Select Next.
+        expected: The role assignment should be submitted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/custom-azure-machine-learning-algorithms
+        title: Use your own custom Azure Machine Learning algorithms in Demand planning
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to the resource group that contains the Azure Machine Learning workspace, and this recipe starts with that resource group open.
+      - Learn repeats a similar role assignment for the storage account with Storage account contributor and Storage blob data contributor.
+
+  - id: OOB-SCM-DEM-AZURE-ROLE-STOR-001
+    title: Grant the Entra application access to the Azure Machine Learning storage account
+    entity: Azure storage account
+    app: Supply Chain Management
+    preconditions:
+      - The Azure portal is open on the resource group that contains the Azure Machine Learning storage account.
+    triggers:
+      - '(?i)^\s*grant (the )?entra application access to (the )?azure machine learning storage account\b'
+    required_fields: []
+    steps:
+      - action: Select Access control on the left navigation pane.
+        expected: The Access control page should open.
+        fixed: true
+      - action: Select Add on the Role assignments tab.
+        expected: The add role assignment pane should open.
+        fixed: true
+      - action: Select Storage account contributor and Storage blob data contributor on the Job function roles tab.
+        expected: Those roles should be selected.
+        fixed: true
+      - action: Select Next.
+        expected: The Members page should open.
+        fixed: true
+      - action: Select the User, group, or service principal option.
+        expected: The User, group, or service principal option should be selected.
+        fixed: true
+      - action: Select Select members.
+        expected: The member picker should open.
+        fixed: true
+      - action: Find and select the Microsoft Entra application named in Test Data.
+        expected: The application should appear in the Members list.
+        fixed: true
+      - action: Select Next.
+        expected: The Review + assign tab should open.
+        fixed: true
+      - action: Select Next.
+        expected: The role assignment should be submitted.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/custom-azure-machine-learning-algorithms
+        title: Use your own custom Azure Machine Learning algorithms in Demand planning
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to enter storage contributor into the Search field to find the roles quickly.
+
+  - id: OOB-SCM-DEM-AZURE-CONN-001
+    title: Create a Custom Azure ML connection in Demand planning
+    entity: Custom Azure ML connection
+    app: Supply Chain Management
+    preconditions:
+      - The Custom Azure ML page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?custom azure ml connection in demand planning\b'
+      - '(?i)^\s*connect demand planning to azure machine learning\b'
+    required_fields: []
+    steps:
+      - action: Select New on the toolbar.
+        expected: A new connection should be ready for entry.
+        fixed: true
+      - action: Enter Name, Subscription ID, Resource group name, Workspace name, Storage Account Name, Application ID, and Application secret using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save on the Action Pane.
+        expected: The connection should remain open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/custom-azure-machine-learning-algorithms
+        title: Use your own custom Azure Machine Learning algorithms in Demand planning
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Custom Azure ML on the left navigation pane, and this recipe starts with that page open.
+      - Learn names Name, Subscription ID, Resource group name, Workspace name, Storage Account Name, Application ID, and Application secret.
+      - Application secret values come from Test Data and are not copied here.
+
+  - id: OOB-SCM-DEM-AZURE-ENDPOINT-001
+    title: Add an ML workspace pipeline URL
+    entity: Custom Azure ML connection
+    app: Supply Chain Management
+    preconditions:
+      - The Custom Azure ML connection is open.
+    triggers:
+      - '(?i)^\s*add (an |the )?ml workspace pipeline url\b'
+      - '(?i)^\s*add (an |the )?azure machine learning endpoint to (a |the )?custom azure ml connection\b'
+    required_fields: []
+    steps:
+      - action: On the ML workspace pipelines URLs FastTab, add a row.
+        expected: A new endpoint row should be ready for entry.
+        fixed: true
+      - action: Enter Name and Pipeline URL using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/custom-azure-machine-learning-algorithms
+        title: Use your own custom Azure Machine Learning algorithms in Demand planning
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says each endpoint requires a unique Name and a Pipeline URL, and it does not print the add-row control label.
+      - Learn says Finance and operations steps use pipeline endpoints and Custom steps use batch endpoints.
+
+  - id: OOB-SCM-DEM-AZURE-STEP-001
+    title: Configure a custom Azure Machine Learning forecast step
+    entity: forecast model step
+    app: Supply Chain Management
+    preconditions:
+      - The forecast profile is open on the Forecast model tab and a Custom or Finance and operations step is present.
+    triggers:
+      - '(?i)^\s*configure (a |the )?custom azure machine learning forecast step\b'
+      - '(?i)^\s*configure (a |the )?finance and operations forecast step\b'
+    required_fields: []
+    steps:
+      - action: Open the Actions menu for the Finance and operations or Custom step.
+        expected: The Actions menu should be displayed.
+        fixed: true
+      - action: Select Settings.
+        expected: The Configure step dialog should open.
+        fixed: true
+      - action: Enter Step name, Description, Custom action configuration, Azure ML endpoint, and Custom parameters using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save to close the dialog.
+        expected: The Configure step dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/custom-azure-machine-learning-algorithms
+        title: Use your own custom Azure Machine Learning algorithms in Demand planning
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to use a Custom step for a new Azure Machine Learning algorithm and a Finance and operations step for an algorithm previously used with Supply Chain Management forecasting.
+      - Learn says Custom steps have no default parameters and Finance and operations steps provide default parameter names.
+      - Learn says only parameters the algorithm accepts must be included.
+
+  - id: OOB-SCM-DEM-SCHEDULE-SET-001
+    title: Set a run schedule on a Demand planning profile
+    entity: import, export, forecast, calculation, or transformation profile
+    app: Supply Chain Management
+    preconditions:
+      - The profile details page is open.
+    triggers:
+      - '(?i)^\s*set (a |the )?run schedule on (a |the )?demand planning profile\b'
+      - '(?i)^\s*schedule (a |the )?rolling forecast process\b'
+    required_fields: []
+    steps:
+      - action: Select the Run Schedule tab.
+        expected: The Run Schedule tab should be displayed.
+        fixed: true
+      - action: Enter Run schedule, recurrence, and output settings using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/rolling-forecasts
+        title: Rolling forecasts
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open Import, Export, Forecast profile, Calculations, or Transformations, and this recipe starts with the profile details page open.
+      - Learn names None and Recurring for Run schedule.
+      - Learn names Create new time series and New version of the same time series for Save output as.
+      - Learn names Time series name, Append to name, Use existing time series, and Save current as a version before overwriting.
+      - Learn does not name a Save control on the Run Schedule tab.

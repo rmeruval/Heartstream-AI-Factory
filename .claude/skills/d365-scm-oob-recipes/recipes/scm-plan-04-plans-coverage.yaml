@@ -1,0 +1,336 @@
+area: scm-master-planning-plans-coverage
+recipes:
+  - id: OOB-SCM-PLAN-EXCLUDE-TYPES-001
+    title: Ignore transaction types on a master plan
+    entity: master plan
+    app: Supply Chain Management
+    preconditions:
+      - The Master plans page is open.
+    triggers:
+      - '(?i)^\s*ignore (specific )?transaction types on (a |the )?master plan\b'
+      - '(?i)^\s*exclude sales orders, transfer orders, or purchase returns from (a |the )?master plan\b'
+    required_fields: []
+    steps:
+      - action: Select an existing master plan.
+        expected: The master plan should be selected.
+        fixed: true
+      - action: Enter Include sales orders, Include transfer orders, Include purchase returns, and Include retail sales orders using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/ignore-transaction-types
+        title: Exclude specific transactions or transaction types from master planning
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Setup > Plans, and this recipe starts with that page open.
+
+  - id: OOB-SCM-PLAN-EXCLUDE-SO-001
+    title: Exclude a sales order from master planning
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^\s*exclude (a |the )?sales order from master planning\b'
+      - '(?i)^\s*set exclude from master planning on (a |the )?sales order header\b'
+    required_fields: []
+    steps:
+      - action: Select the Header tab.
+        expected: The header should be displayed.
+        fixed: true
+      - action: On the Master planning FastTab, set the Exclude from master planning option to Yes.
+        expected: The Exclude from master planning option should be set to Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/ignore-transaction-types
+        title: Exclude specific transactions or transaction types from master planning
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the master plan must have Exclude specific transactions set to Yes or the line and header settings have no effect.
+      - Learn also names Exclude from master planning on the Line details Sourcing tab.
+
+  - id: OOB-SCM-PLAN-CONSTRAINED-SETUP-001
+    title: Set up a constrained plan
+    entity: master plan
+    app: Supply Chain Management
+    preconditions:
+      - The Master plans page is open.
+    triggers:
+      - '(?i)^\s*set up (a |the )?constrained plan\b'
+      - '(?i)^\s*configure finite capacity (and|with) calculated delays on (a |the )?master plan\b'
+    required_fields: []
+    steps:
+      - action: Select the plan.
+        expected: The master plan should be selected.
+        fixed: true
+      - action: Enter Finite capacity and Finite capacity time fence using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Time fences in days section.
+        expected: The Time fences in days section should be displayed.
+        fixed: true
+      - action: Enter Capacity, Capacity scheduling time fence (days), Calculated delays, and Calculate delays time fence (days) using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Calculated delays section.
+        expected: The Calculated delays section should be displayed.
+        fixed: true
+      - action: Set Add the calculated delay to the requirement date to Yes for the listed order types.
+        expected: Those options should be set to Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/tasks/constrained-plan
+        title: Generate a constrained plan
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn opens Master plans from the Master planning workspace, and this recipe starts with the Master plans page open.
+      - Learn uses demo values StaticPlan, 30, and 60, and those demo values are not copied here.
+      - Learn then selects Run, enters the master plan, selects OK, and selects Planned orders.
+
+  - id: OOB-SCM-PLAN-CONSTRAINED-RUN-001
+    title: Run a constrained plan
+    entity: master plan
+    app: Supply Chain Management
+    preconditions:
+      - The Master planning workspace is open.
+    triggers:
+      - '(?i)^\s*run (a |the )?constrained plan\b'
+      - '(?i)^\s*generate (a |the )?constrained plan\b'
+    required_fields: []
+    steps:
+      - action: Select Run.
+        expected: The Master planning dialog box should be displayed.
+        fixed: true
+      - action: Enter Master plan using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Master planning dialog box should close.
+        fixed: true
+      - action: Select Planned orders.
+        expected: The Planned orders page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/tasks/constrained-plan
+        title: Generate a constrained plan
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Select Run from the Master planning workspace after the constrained plan is set up.
+
+  - id: OOB-SCM-PLAN-COVGROUP-BOMROUTE-001
+    title: Use demand-specified BOM and route versions on a coverage group
+    entity: coverage group
+    app: Supply Chain Management
+    preconditions:
+      - The Coverage groups page is open.
+    triggers:
+      - '(?i)^\s*use demand-specified bom and route versions on (a |the )?coverage group\b'
+      - '(?i)^\s*set use the specified bom or formula version on (a |the )?coverage group\b'
+    required_fields: []
+    steps:
+      - action: Select the group in the list pane.
+        expected: The coverage group should be selected.
+        fixed: true
+      - action: Enter Use the specified BOM or formula version, Use the specified route version, and Prioritize existing supply over required BOM or formula version or route version using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/coverage-settings
+        title: Coverage settings
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Setup > Coverage > Coverage groups, and this recipe starts with that page open.
+
+  - id: OOB-SCM-PLAN-COVGROUP-NEW-001
+    title: Create a coverage group
+    entity: coverage group
+    app: Supply Chain Management
+    preconditions:
+      - The Coverage groups page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?coverage group\b'
+      - '(?i)^\s*add (a |the )?new coverage group\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new coverage group should be ready for entry.
+        fixed: true
+      - action: Enter Coverage group, Name, Calendar, Coverage code, Coverage time fence (days), Negative days, and Positive days using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The coverage group should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/tasks/define-coverage-rules-items
+        title: Define coverage rules for items
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Setup > Coverage groups, and this recipe starts with that page open.
+      - Learn uses demo values 90 and 1, and those demo values are not copied here.
+      - Learn also names receipt, issue, and reorder margins under Safety margins in days.
+
+  - id: OOB-SCM-PLAN-ITEMCOV-NEW-001
+    title: Create item coverage rules
+    entity: item coverage
+    app: Supply Chain Management
+    preconditions:
+      - The Released products page is open.
+    triggers:
+      - '(?i)^\s*create item coverage rules\b'
+      - '(?i)^\s*add (an |the )?item coverage (row|line) for (a |the )?product\b'
+    required_fields: []
+    steps:
+      - action: Select the product.
+        expected: The product should be selected.
+        fixed: true
+      - action: On the Action Pane, on the Plan tab, select Item coverage.
+        expected: The Item coverage page should open.
+        fixed: true
+      - action: Select New.
+        expected: A new item coverage row should be ready for entry.
+        fixed: true
+      - action: Enter the coverage fields using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/tasks/define-coverage-rules-items
+        title: Define coverage rules for items
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Product information management > Products > Released products, and this recipe starts with that page open.
+      - Learn also describes creating a product and default order settings before item coverage.
+
+  - id: OOB-SCM-PLAN-MULTI-POLICY-001
+    title: Create a multisource policy
+    entity: multisource policy
+    app: Supply Chain Management
+    preconditions:
+      - The Multisource policies page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?multisource policy\b'
+      - '(?i)^\s*define (a |the )?multisource policy\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: A new policy should be ready for entry.
+        fixed: true
+      - action: Enter Name, Description, Active, Balance period (days), Vendor account, and Target allocation (%) using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save on the Action Pane.
+        expected: The policy should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/source-from-multiple-vendors
+        title: Source products and materials from multiple vendors
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Procurement and sourcing > Setup > Policies > Multisource policies, and this recipe starts with that page open.
+      - Learn says Name cannot be edited after save and only inactive policies last saved as inactive can be edited or deleted.
+
+  - id: OOB-SCM-PLAN-MULTI-MINQTY-001
+    title: Define a minimum order quantity per vendor
+    entity: multisource policy
+    app: Supply Chain Management
+    preconditions:
+      - The Multisource policies page is open.
+    triggers:
+      - '(?i)^\s*define (a |the )?minimum order quantity per vendor\b'
+      - '(?i)^\s*set order quantity per vendor (for|on) (a |the )?multisource policy\b'
+    required_fields: []
+    steps:
+      - action: Select Order quantity per vendor on the Action Pane.
+        expected: The Order quantity per vendor page should open.
+        fixed: true
+      - action: Select New on the Action Pane.
+        expected: A new rule should be ready for entry.
+        fixed: true
+      - action: Enter Vendor account, Item number, and Minimum using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save on the Action Pane.
+        expected: The rule should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/source-from-multiple-vendors
+        title: Source products and materials from multiple vendors
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Unit as a read-only purchase unit of measure.
+
+  - id: OOB-SCM-PLAN-PRIORITY-MODEL-001
+    title: Create a planning priority model
+    entity: planning priority model
+    app: Supply Chain Management
+    preconditions:
+      - The Planning priority models page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?planning priority model\b'
+      - '(?i)^\s*set up (a |the )?planning priority model\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: A new model should be ready for entry.
+        fixed: true
+      - action: Enter Name, Description, Priority ranges, Percent of Maximum inventory quantity, and the Planning priority defaults using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/priority-based-planning
+        title: Priority-based planning
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Setup > Planning priority models, and this recipe starts with that page open.
+      - Learn names Priority ranges grid fields Planning priority, Description, From quantity, To quantity, and Percent of to quantity.
+      - Learn names To quantity values Zero, Minimum inventory quantity, Reorder point, Maximum inventory quantity, and Infinite.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/optimize-confirmed-dates-for-ctp-line-changes
+    reason: Concept and example page about CTP line changes with no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/master-plans
+    reason: Overview page about master plan parameters with no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/master-planning-setup-wizard
+    reason: Overview of wizard questions and formulas with no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/replenishment-methods-quantity-modification
+    reason: Concept page about replenishment methods with no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/master-plan-multisite-functionality
+    reason: Overview page with no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/master-plan-site-coverage-warehouse-mandatory
+    reason: Concept page about site coverage with no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/master-plan-site-coverage-warehouse-not-mandatory
+    reason: Concept page about site coverage with no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/master-plan-site-warehouse-coverage-warehouse-mandatory
+    reason: Concept page about site and warehouse coverage with no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/master-plan-site-warehouse-coverage-warehouse-not-mandatory
+    reason: Concept page about site and warehouse coverage with no numbered user action sequence.

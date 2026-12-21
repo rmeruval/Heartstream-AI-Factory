@@ -1,0 +1,2357 @@
+area: scm-landed-cost-operations
+recipes:
+- id: OOB-SCM-LC-VOYAGE-NEW-001
+  title: Create a voyage from All voyages
+  entity: voyage
+  app: Supply Chain Management
+  preconditions:
+  - The All voyages page is open.
+  triggers:
+  - '(?i)^\s*create (a |the )?voyage from all voyages\b'
+  - '(?i)^\s*create (a |the )?new voyage\b'
+  required_fields: []
+  steps:
+  - action: On the Action Pane, select New.
+    expected: The Create voyage dialog box should open.
+    fixed: true
+  - action: Enter the Create voyage dialog fields using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select OK.
+    expected: The Voyage editor page should open.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-voyages
+    title: Manage voyages
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Landed cost > Voyages > All voyages, and this recipe starts with that page open.
+  - Learn says to fill in the Create voyage dialog box as needed and then select OK, and it does not name the dialog fields on this page.
+- id: OOB-SCM-LC-VOYAGE-EDITOR-001
+  title: Open the Voyage editor for a voyage
+  entity: voyage
+  app: Supply Chain Management
+  preconditions:
+  - The All voyages page is open and a voyage is selected.
+  triggers:
+  - '(?i)^\s*open (the )?voyage editor\b'
+  - '(?i)^\s*edit (a |the )?voyage in (the )?voyage editor\b'
+  required_fields: []
+  steps:
+  - action: On the Action Pane, select Voyage editor.
+    expected: The Voyage editor page should open.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-voyages
+    title: Manage voyages
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Voyage editor on the Action Pane.
+- id: OOB-SCM-LC-VOYAGE-COSTS-001
+  title: Open voyage costs for a voyage
+  entity: voyage
+  app: Supply Chain Management
+  preconditions:
+  - The voyage is open.
+  triggers:
+  - '(?i)^\s*open (the )?voyage costs\b'
+  - '(?i)^\s*view (the )?voyage costs\b'
+  required_fields: []
+  steps:
+  - action: On the Action Pane, select Voyage costs.
+    expected: The Voyage costs page should open.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-voyages
+    title: Manage voyages
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Voyage costs on the Action Pane.
+  - Learn says costs entered here are apportioned to attached purchase lines, and that result is a business outcome.
+- id: OOB-SCM-LC-VOYAGE-DOCS-001
+  title: Set Documents received on a voyage
+  entity: voyage
+  app: Supply Chain Management
+  preconditions:
+  - The voyage is open.
+  triggers:
+  - '(?i)^\s*set documents received on (a |the )?voyage\b'
+  - '(?i)^\s*mark (a |the )?voyage documents received\b'
+  required_fields: []
+  steps:
+  - action: Select the Manage tab.
+    expected: The Manage tab should be displayed.
+    fixed: true
+  - action: Select Documents received.
+    expected: The Documents received action should be available on the Manage tab.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-voyages
+    title: Manage voyages
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Documents received on the Manage tab.
+  - Learn says Documents received can lock the item or purchase line, and that lock is a business outcome.
+  - Learn does not print a dialog after this action unless a later note on this recipe names one.
+- id: OOB-SCM-LC-VOYAGE-INTRANSIT-001
+  title: Set a voyage to the in-transit status
+  entity: voyage
+  app: Supply Chain Management
+  preconditions:
+  - The voyage is open.
+  triggers:
+  - '(?i)^\s*set (a |the )?voyage to (the )?in[- ]transit status\b'
+  - '(?i)^\s*mark (a |the )?voyage in transit\b'
+  required_fields: []
+  steps:
+  - action: Select the Manage tab.
+    expected: The Manage tab should be displayed.
+    fixed: true
+  - action: Select In transit.
+    expected: The In transit action should be available on the Manage tab.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-voyages
+    title: Manage voyages
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names In transit on the Manage tab.
+  - Learn says In transit updates Voyage status to the in-transit status on Landed cost parameters, and that status change is a business outcome.
+  - Learn does not print a dialog after this action unless a later note on this recipe names one.
+- id: OOB-SCM-LC-VOYAGE-READYCOST-001
+  title: Set a voyage to the ready for costing status
+  entity: voyage
+  app: Supply Chain Management
+  preconditions:
+  - The voyage is open.
+  triggers:
+  - '(?i)^\s*set (a |the )?voyage to (the )?ready for costing status\b'
+  - '(?i)^\s*mark (a |the )?voyage ready for costing\b'
+  required_fields: []
+  steps:
+  - action: Select the Manage tab.
+    expected: The Manage tab should be displayed.
+    fixed: true
+  - action: Select Ready for costing.
+    expected: The Ready for costing action should be available on the Manage tab.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-voyages
+    title: Manage voyages
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Ready for costing on the Manage tab.
+  - Learn says Ready for costing updates Voyage status, and that status change is a business outcome.
+  - Learn does not print a dialog after this action unless a later note on this recipe names one.
+- id: OOB-SCM-LC-VOYAGE-RECEIPTS-001
+  title: Post a receipts list for a voyage
+  entity: voyage
+  app: Supply Chain Management
+  preconditions:
+  - The voyage is open.
+  triggers:
+  - '(?i)^\s*post (a |the )?receipts list for (a |the )?voyage\b'
+  - '(?i)^\s*post (a |the )?voyage receipts list\b'
+  required_fields: []
+  steps:
+  - action: Select the Manage tab.
+    expected: The Manage tab should be displayed.
+    fixed: true
+  - action: Select Post receipts list.
+    expected: The Post receipts list action should be available on the Manage tab.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-voyages
+    title: Manage voyages
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Post receipts list on the Manage tab.
+  - Learn says Post receipts list posts a receipt list for purchase order lines in the voyage, and that posting is a business outcome.
+  - Learn does not print a dialog after this action unless a later note on this recipe names one.
+- id: OOB-SCM-LC-VOYAGE-PRODREC-001
+  title: Post a product receipt for a voyage
+  entity: voyage
+  app: Supply Chain Management
+  preconditions:
+  - The voyage is open.
+  triggers:
+  - '(?i)^\s*post (a |the )?product receipt for (a |the )?voyage\b'
+  - '(?i)^\s*post (a |the )?voyage product receipt\b'
+  required_fields: []
+  steps:
+  - action: Select the Manage tab.
+    expected: The Manage tab should be displayed.
+    fixed: true
+  - action: Select Post product receipt.
+    expected: The Post product receipt action should be available on the Manage tab.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-voyages
+    title: Manage voyages
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Post product receipt on the Manage tab.
+  - Learn says Post product receipt is used only if the goods do not go through goods-in-transit processing.
+  - Learn says an error occurs if goods-in-transit processing is used.
+  - Learn does not print a dialog after this action unless a later note on this recipe names one.
+- id: OOB-SCM-LC-VOYAGE-INVOICE-001
+  title: Post an invoice for a voyage
+  entity: voyage
+  app: Supply Chain Management
+  preconditions:
+  - The voyage is open.
+  triggers:
+  - '(?i)^\s*post (an |a |the )?invoice for (a |the )?voyage\b'
+  - '(?i)^\s*post (a |the )?voyage invoice\b'
+  required_fields: []
+  steps:
+  - action: Select the Manage tab.
+    expected: The Manage tab should be displayed.
+    fixed: true
+  - action: Select Post invoice.
+    expected: The Post invoice action should be available on the Manage tab.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-voyages
+    title: Manage voyages
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Post invoice on the Manage tab.
+  - Learn says Post invoice posts an invoice for purchase order lines in the voyage, and that posting is a business outcome.
+  - Learn does not print a dialog after this action unless a later note on this recipe names one.
+- id: OOB-SCM-LC-VOYAGE-SHIPTO-001
+  title: Ship transfer orders on a voyage
+  entity: voyage
+  app: Supply Chain Management
+  preconditions:
+  - The voyage is open.
+  triggers:
+  - '(?i)^\s*ship (the )?transfer orders? on (a |the )?voyage\b'
+  - '(?i)^\s*ship (a |the )?voyage transfer order\b'
+  required_fields: []
+  steps:
+  - action: Select the Manage tab.
+    expected: The Manage tab should be displayed.
+    fixed: true
+  - action: Select Ship transfer order.
+    expected: The Ship transfer order action should be available on the Manage tab.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-voyages
+    title: Manage voyages
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Ship transfer order on the Manage tab.
+  - Learn says only transfer orders are available for update when Ship transfer order is selected.
+  - Learn does not print a dialog after this action unless a later note on this recipe names one.
+- id: OOB-SCM-LC-VOYAGE-RECVTO-001
+  title: Receive transfer orders on a voyage
+  entity: voyage
+  app: Supply Chain Management
+  preconditions:
+  - The voyage is open.
+  triggers:
+  - '(?i)^\s*receive (the )?transfer orders? on (a |the )?voyage\b'
+  - '(?i)^\s*receive (a |the )?voyage transfer order\b'
+  required_fields: []
+  steps:
+  - action: Select the Manage tab.
+    expected: The Manage tab should be displayed.
+    fixed: true
+  - action: Select Receive transfer order.
+    expected: The Receive transfer order action should be available on the Manage tab.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-voyages
+    title: Manage voyages
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Receive transfer order on the Manage tab.
+  - Learn says Receive transfer order posts a transfer order receipt for transfer order lines in the voyage, and that receipt is a business outcome.
+  - Learn does not print a dialog after this action unless a later note on this recipe names one.
+- id: OOB-SCM-LC-VOYAGE-RECVGIT-001
+  title: Receive goods in transit for a voyage
+  entity: voyage
+  app: Supply Chain Management
+  preconditions:
+  - The voyage is open.
+  triggers:
+  - '(?i)^\s*receive goods in transit for (a |the )?voyage\b'
+  - '(?i)^\s*receive (a |the )?voyage goods in transit\b'
+  required_fields: []
+  steps:
+  - action: Select the Manage tab.
+    expected: The Manage tab should be displayed.
+    fixed: true
+  - action: Select Receive goods in transit.
+    expected: The Receive goods in transit action should be available on the Manage tab.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-voyages
+    title: Manage voyages
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Receive goods in transit on the Manage tab.
+  - Learn says Receive goods in transit is one of three receiving options, with Create arrival journal and the Warehouse Management mobile app.
+  - Learn does not print a dialog after this action unless a later note on this recipe names one.
+- id: OOB-SCM-LC-VOYAGE-AUTOCOST-001
+  title: Find auto costs for a voyage
+  entity: voyage
+  app: Supply Chain Management
+  preconditions:
+  - The voyage is open.
+  triggers:
+  - '(?i)^\s*find auto costs for (a |the )?voyage\b'
+  - '(?i)^\s*find (the )?voyage auto costs\b'
+  required_fields: []
+  steps:
+  - action: Select the Manage tab.
+    expected: The Manage tab should be displayed.
+    fixed: true
+  - action: Select Find auto costs.
+    expected: The Find auto costs action should be available on the Manage tab.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-voyages
+    title: Manage voyages
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Find auto costs on the Manage tab.
+  - Learn says that if costs have already been found or updated, the message Un-invoiced cost lines exist. Do you want to overwrite them? is shown.
+  - Learn does not print a dialog after this action unless a later note on this recipe names one.
+- id: OOB-SCM-LC-VOYAGE-ACCRUE-001
+  title: Accrue costs on a voyage
+  entity: voyage
+  app: Supply Chain Management
+  preconditions:
+  - The voyage is open.
+  triggers:
+  - '(?i)^\s*accrue costs on (a |the )?voyage\b'
+  - '(?i)^\s*accrue (the )?voyage costs\b'
+  required_fields: []
+  steps:
+  - action: Select the Manage tab.
+    expected: The Manage tab should be displayed.
+    fixed: true
+  - action: Select Accrue costs.
+    expected: The Accrue costs action should be available on the Manage tab.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-voyages
+    title: Manage voyages
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Accrue costs on the Manage tab.
+  - Learn says Accrue costs is used where a cost type has a ledger account specified for the debit, and the accrual posting is a business outcome.
+  - Learn does not print a dialog after this action unless a later note on this recipe names one.
+- id: OOB-SCM-LC-VOYAGE-AGGREGATE-001
+  title: Aggregate costs on a voyage
+  entity: voyage
+  app: Supply Chain Management
+  preconditions:
+  - The voyage is open.
+  triggers:
+  - '(?i)^\s*aggregate costs on (a |the )?voyage\b'
+  - '(?i)^\s*aggregate (the )?voyage costs\b'
+  required_fields: []
+  steps:
+  - action: Select the Manage tab.
+    expected: The Manage tab should be displayed.
+    fixed: true
+  - action: Select Aggregate costs.
+    expected: The Aggregate costs action should be available on the Manage tab.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-voyages
+    title: Manage voyages
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Aggregate costs on the Manage tab.
+  - Learn says Aggregate costs moves costs from the shipping container level to the voyage level, and that move is a business outcome.
+  - Learn does not print a dialog after this action unless a later note on this recipe names one.
+- id: OOB-SCM-LC-VOYAGE-COSTED-001
+  title: Run the Costed voyage update
+  entity: voyage
+  app: Supply Chain Management
+  preconditions:
+  - The voyage is open.
+  triggers:
+  - '(?i)^\s*run (the )?costed voyage update\b'
+  - '(?i)^\s*set (a |the )?voyage to (the )?costed status\b'
+  required_fields: []
+  steps:
+  - action: Select the Manage tab.
+    expected: The Manage tab should be displayed.
+    fixed: true
+  - action: Select Costed.
+    expected: The Voyage update - Costed dialog box should appear.
+    fixed: true
+  - action: Enter the posting date option using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-voyages
+    title: Manage voyages
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Costed on the Manage tab.
+  - Learn names the Voyage update - Costed dialog box and says a standard financial date or a specified posting date can be selected.
+  - Learn does not print the control labels on that dialog or the button that runs the action.
+  - Learn says the action can be scheduled as a batch job, and that schedule is a separate periodic task.
+- id: OOB-SCM-LC-VOYAGE-ARRIVAL-001
+  title: Create an arrival journal from a voyage
+  entity: voyage
+  app: Supply Chain Management
+  preconditions:
+  - The voyage is open.
+  triggers:
+  - '(?i)^\s*create (an |a |the )?arrival journal from (a |the )?voyage\b'
+  - '(?i)^\s*create (a |the )?voyage arrival journal\b'
+  required_fields: []
+  steps:
+  - action: Select the Manage tab.
+    expected: The Manage tab should be displayed.
+    fixed: true
+  - action: Select Create arrival journal.
+    expected: The Create arrival journal dialog box should open.
+    fixed: true
+  - action: Enter Create from goods in transit, Create from transfer order, Initialize quantity, and Create from order lines using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-voyages
+    title: Manage voyages
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Create arrival journal on the Manage tab.
+  - Learn says the Create from goods in transit or Create from transfer order label changes depending on whether goods-in-transit processing is used.
+  - Learn does not print an OK label on the Create arrival journal dialog box.
+- id: OOB-SCM-LC-VOYAGE-JOURNEY-001
+  title: Change the journey template on a voyage
+  entity: voyage
+  app: Supply Chain Management
+  preconditions:
+  - The voyage is open.
+  triggers:
+  - '(?i)^\s*change (the )?journey template on (a |the )?voyage\b'
+  - '(?i)^\s*change (a |the )?voyage journey template\b'
+  required_fields: []
+  steps:
+  - action: Select the Manage tab.
+    expected: The Manage tab should be displayed.
+    fixed: true
+  - action: Select Change journey template.
+    expected: A dialog box for the journey template should open.
+    fixed: true
+  - action: Enter the journey template using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-voyages
+    title: Manage voyages
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Change journey template on the Manage tab.
+  - Learn says that after the template is changed, the voyage costs are deleted, and that deletion is a business outcome.
+  - Learn does not print the dialog field labels or an OK label.
+- id: OOB-SCM-LC-VOYAGE-TRACK-001
+  title: Open inbound tracking from a voyage
+  entity: voyage
+  app: Supply Chain Management
+  preconditions:
+  - The voyage is open.
+  triggers:
+  - '(?i)^\s*open inbound tracking from (a |the )?voyage\b'
+  - '(?i)^\s*open (the )?voyage tracking page\b'
+  required_fields: []
+  steps:
+  - action: Select the General tab.
+    expected: The General tab should be displayed.
+    fixed: true
+  - action: Select Tracking.
+    expected: The Inbound tracking page should open.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-voyages
+    title: Manage voyages
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Tracking on the General tab and says it opens the Inbound tracking page.
+- id: OOB-SCM-LC-VOYAGE-COSTINQ-001
+  title: Open the costs inquiry from a voyage
+  entity: voyage
+  app: Supply Chain Management
+  preconditions:
+  - The voyage is open.
+  triggers:
+  - '(?i)^\s*open (the )?costs inquiry from (a |the )?voyage\b'
+  - '(?i)^\s*view (the )?voyage costs inquiry\b'
+  required_fields: []
+  steps:
+  - action: Select the General tab.
+    expected: The General tab should be displayed.
+    fixed: true
+  - action: Select Costs inquiry.
+    expected: The Costs inquiry page should open.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-voyages
+    title: Manage voyages
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Costs inquiry on the General tab.
+  - Learn says View on the Action Pane of the Costs inquiry page adjusts the view.
+- id: OOB-SCM-LC-VOYAGE-GITORD-001
+  title: Open goods in transit orders from a voyage
+  entity: voyage
+  app: Supply Chain Management
+  preconditions:
+  - The voyage is open.
+  triggers:
+  - '(?i)^\s*open goods in transit orders from (a |the )?voyage\b'
+  - '(?i)^\s*view (the )?voyage goods in transit orders\b'
+  required_fields: []
+  steps:
+  - action: Select the General tab.
+    expected: The General tab should be displayed.
+    fixed: true
+  - action: Select Goods in transit orders.
+    expected: The Goods in Transit orders page should open.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-voyages
+    title: Manage voyages
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Goods in transit orders on the General tab.
+- id: OOB-SCM-LC-VOYAGE-HEADER-001
+  title: Enter voyage header fields
+  entity: voyage
+  app: Supply Chain Management
+  preconditions:
+  - The voyage details page is open in Header view.
+  triggers:
+  - '(?i)^\s*enter (the )?voyage header fields\b'
+  - '(?i)^\s*update (the )?voyage header\b'
+  required_fields: []
+  steps:
+  - action: Select the Header tab.
+    expected: The Header view should be displayed.
+    fixed: true
+  - action: Enter Voyage, Booking reference, Vessel, External voyage ID, Master air waybill/Bill of lading, House air waybill/Bill of lading, Rental, Description, Shipping company, Measurement, Measurement unit, Number of pallets, Ship date, Departure date, ETA at shipping port, Original documents received, Broker advised, Original bill of lading sent, Goods released, Customer appointment, Delivered at warehouse, Verification date, Delivery instructions, Mode of delivery, From port, To port, Local forwarder, Local transport date, Local transport time, Journey template, Remarks, Valuation date, and Pending voyage using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-voyages
+    title: Manage voyages
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to select the Header tab in the upper left of the voyage heading.
+  - Learn names the General, Delivery, and Other FastTab fields.
+  - Learn says Voyage status is updated only via the posting action.
+  - Learn does not print a Save label on this page.
+- id: OOB-SCM-LC-VOYEDIT-GENERATE-001
+  title: Generate inbound orders on the Voyage editor
+  entity: voyage
+  app: Supply Chain Management
+  preconditions:
+  - The Voyage editor page is open.
+  triggers:
+  - '(?i)^\s*generate inbound orders on (the )?voyage editor\b'
+  - '(?i)^\s*generate data on (the )?voyage editor\b'
+  required_fields: []
+  steps:
+  - action: Enter the Filters FastTab criteria using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: On the Action Pane, select Generate data.
+    expected: The Inbound orders FastTab should update.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-voyages
+    title: Manage voyages
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Generate data on the Action Pane of the Voyage editor page.
+  - Learn says Generate data must be selected each time Filters or Setup settings change.
+  - Learn does not print each Filters FastTab field name.
+- id: OOB-SCM-LC-VOYEDIT-SETUP-001
+  title: Set Voyage editor Setup criteria
+  entity: voyage
+  app: Supply Chain Management
+  preconditions:
+  - The Voyage editor page is open.
+  triggers:
+  - '(?i)^\s*set (the )?voyage editor setup criteria\b'
+  - '(?i)^\s*open voyage editor setup\b'
+  required_fields: []
+  steps:
+  - action: On the Action Pane, select Setup.
+    expected: A drop-down dialog box for transaction types and sites should open.
+    fixed: true
+  - action: Enter the transaction types and sites using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-voyages
+    title: Manage voyages
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Setup on the Action Pane of the Voyage editor page.
+  - Learn does not print each Setup dialog field label.
+- id: OOB-SCM-LC-VOYAGE-PERIODIC-001
+  title: Run a voyage update periodic task
+  entity: voyage
+  app: Supply Chain Management
+  preconditions:
+  - The Voyage updates periodic task page is open.
+  triggers:
+  - '(?i)^\s*run (a |the )?voyage update periodic task\b'
+  - '(?i)^\s*schedule (a |the )?voyage update periodic task\b'
+  required_fields: []
+  steps:
+  - action: Select the voyage update task type named in Test Data.
+    expected: The selected voyage update task should be ready to run or schedule.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-voyages
+    title: Manage voyages
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - Learn says to go to Landed cost > Periodic tasks > Voyage updates, and this recipe starts with that page open.
+  - Learn names Documents received, In transit, Ready for costing, and Costed as task types.
+  - Learn says Filter settings define the set of voyages, and it does not print the Filter control labels on this page.
+- id: OOB-SCM-LC-VOYAGE-POCLEAN-001
+  title: Run the purchase order clean up periodic task
+  entity: purchase order
+  app: Supply Chain Management
+  preconditions:
+  - The Purchase order clean up periodic task dialog is open.
+  triggers:
+  - '(?i)^\s*run (the )?purchase order clean up periodic task\b'
+  - '(?i)^\s*run landed cost purchase order clean up\b'
+  required_fields: []
+  steps:
+  - action: Enter the Purchase order clean up dialog fields using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-voyages
+    title: Manage voyages
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - Learn says to go to Landed cost > Periodic tasks > Clean up /> Purchase order clean up, and this recipe starts with that dialog open.
+  - Learn prints Clean up /> Purchase order clean up on this path.
+  - Learn does not print the dialog field labels or an OK label.
+  - Learn says the task deletes purchase orders that have not been added to a voyage, and that deletion is a business outcome.
+- id: OOB-SCM-LC-CONT-CREATE-001
+  title: Create a shipping container for a voyage
+  entity: shipping container
+  app: Supply Chain Management
+  preconditions:
+  - The Voyage editor page is open for the voyage.
+  triggers:
+  - '(?i)^\s*create (a |the )?shipping container for (a |the )?voyage\b'
+  - '(?i)^\s*add (a |the )?new shipping container to (a |the )?voyage\b'
+  required_fields: []
+  steps:
+  - action: Enter the Voyage editor filters using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: On the Action Pane, select Generate data.
+    expected: The Inbound orders FastTab should update.
+    fixed: true
+  - action: On the Inbound orders FastTab, select an inbound order.
+    expected: The lines for that order should appear on the Lines to select FastTab.
+    fixed: true
+  - action: On the Lines to select FastTab, select the checkbox for each purchase order line to include.
+    expected: The selected purchase order lines should be marked.
+    fixed: true
+  - action: On the Lines to select FastTab toolbar, select Add to staging list.
+    expected: The selected lines should be added to the staging list.
+    fixed: true
+  - action: On the toolbar, select View staging list.
+    expected: The Add staging list or shipping container page should open.
+    fixed: true
+  - action: On the Lines in staging list FastTab toolbar, select Add to new shipping container.
+    expected: The Create shipping container dialog box should open.
+    fixed: true
+  - action: Enter the Create shipping container General tab fields using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select OK.
+    expected: The Create shipping container dialog box should close.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-shipping-containers
+    title: Manage shipping containers
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says the Voyage editor page is already open for a new or selected voyage, and this recipe starts with that page open.
+  - Learn names Generate data, Add to staging list, View staging list, Add to new shipping container, and OK.
+  - Learn says the Run in the background tab is available only if Enable shipping container creation and update in batch mode is turned on, and that tab is a separate recipe.
+  - Learn does not name the Create shipping container General tab fields.
+- id: OOB-SCM-LC-CONT-BATCH-001
+  title: Create a shipping container in batch mode
+  entity: shipping container
+  app: Supply Chain Management
+  preconditions:
+  - The Create shipping container dialog box is open.
+  triggers:
+  - '(?i)^\s*create (a |the )?shipping container in batch mode\b'
+  - '(?i)^\s*run shipping container creation in the background\b'
+  required_fields: []
+  steps:
+  - action: Select the Run in the background tab.
+    expected: The Run in the background tab should be displayed.
+    fixed: true
+  - action: Enter Batch processing using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select OK.
+    expected: The Create shipping container dialog box should close.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-shipping-containers
+    title: Manage shipping containers
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names the Run in the background tab and Batch processing.
+  - Learn says this tab is available only if Enable shipping container creation and update in batch mode is turned on.
+- id: OOB-SCM-LC-CONT-EXISTING-001
+  title: Add purchase order lines to an existing shipping container
+  entity: shipping container
+  app: Supply Chain Management
+  preconditions:
+  - The Add staging list or shipping container page is open.
+  triggers:
+  - '(?i)^\s*add purchase order lines to (an |a |the )?existing shipping container\b'
+  - '(?i)^\s*add lines to (an |a |the )?existing shipping container\b'
+  required_fields: []
+  steps:
+  - action: Select Add to new existing shipping container.
+    expected: The existing shipping container selection should be available.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-shipping-containers
+    title: Manage shipping containers
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn prints Add to new existing shipping container.
+  - Learn does not print the dialog that follows that selection.
+- id: OOB-SCM-LC-CONT-REMOVE-001
+  title: Remove a line from the shipping container staging list
+  entity: shipping container
+  app: Supply Chain Management
+  preconditions:
+  - The Add staging list or shipping container page is open and a staging line is selected.
+  triggers:
+  - '(?i)^\s*remove (a |the )?line from (the )?shipping container staging list\b'
+  - '(?i)^\s*remove (a |the )?staging list line\b'
+  required_fields: []
+  steps:
+  - action: On the Lines in staging list FastTab toolbar, select Remove line.
+    expected: The selected line should leave the staging list.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-shipping-containers
+    title: Manage shipping containers
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Remove line on the toolbar of the Lines in staging list FastTab.
+- id: OOB-SCM-LC-CONT-RECEIPTS-001
+  title: Post a receipts list for a shipping container
+  entity: shipping container
+  app: Supply Chain Management
+  preconditions:
+  - The shipping container is open.
+  triggers:
+  - '(?i)^\s*post (a |the )?receipts list for (a |the )?shipping container\b'
+  required_fields: []
+  steps:
+  - action: Select the Manage tab.
+    expected: The Manage tab should be displayed.
+    fixed: true
+  - action: Select Post receipts list.
+    expected: The Post receipts list action should be available on the Manage tab.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-shipping-containers
+    title: Manage shipping containers
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Post receipts list on the Manage tab of the shipping container.
+  - Learn does not print a dialog after this action unless a later page names one.
+- id: OOB-SCM-LC-CONT-PRODREC-001
+  title: Post a product receipt for a shipping container
+  entity: shipping container
+  app: Supply Chain Management
+  preconditions:
+  - The shipping container is open.
+  triggers:
+  - '(?i)^\s*post (a |the )?product receipt for (a |the )?shipping container\b'
+  required_fields: []
+  steps:
+  - action: Select the Manage tab.
+    expected: The Manage tab should be displayed.
+    fixed: true
+  - action: Select Post product receipt.
+    expected: The Post product receipt action should be available on the Manage tab.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-shipping-containers
+    title: Manage shipping containers
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Post product receipt on the Manage tab of the shipping container.
+  - Learn does not print a dialog after this action unless a later page names one.
+- id: OOB-SCM-LC-CONT-INVOICE-001
+  title: Post an invoice for a shipping container
+  entity: shipping container
+  app: Supply Chain Management
+  preconditions:
+  - The shipping container is open.
+  triggers:
+  - '(?i)^\s*post (an |a |the )?invoice for (a |the )?shipping container\b'
+  required_fields: []
+  steps:
+  - action: Select the Manage tab.
+    expected: The Manage tab should be displayed.
+    fixed: true
+  - action: Select Post invoice.
+    expected: The Post invoice action should be available on the Manage tab.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-shipping-containers
+    title: Manage shipping containers
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Post invoice on the Manage tab of the shipping container.
+  - Learn does not print a dialog after this action unless a later page names one.
+- id: OOB-SCM-LC-CONT-SHIPTO-001
+  title: Ship transfer orders on a shipping container
+  entity: shipping container
+  app: Supply Chain Management
+  preconditions:
+  - The shipping container is open.
+  triggers:
+  - '(?i)^\s*ship (the )?transfer orders? on (a |the )?shipping container\b'
+  required_fields: []
+  steps:
+  - action: Select the Manage tab.
+    expected: The Manage tab should be displayed.
+    fixed: true
+  - action: Select Ship transfer order.
+    expected: The Ship transfer order action should be available on the Manage tab.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-shipping-containers
+    title: Manage shipping containers
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Ship transfer order on the Manage tab of the shipping container.
+  - Learn does not print a dialog after this action unless a later page names one.
+- id: OOB-SCM-LC-CONT-RECVTO-001
+  title: Receive transfer orders on a shipping container
+  entity: shipping container
+  app: Supply Chain Management
+  preconditions:
+  - The shipping container is open.
+  triggers:
+  - '(?i)^\s*receive (the )?transfer orders? on (a |the )?shipping container\b'
+  required_fields: []
+  steps:
+  - action: Select the Manage tab.
+    expected: The Manage tab should be displayed.
+    fixed: true
+  - action: Select Receive transfer order.
+    expected: The Receive transfer order action should be available on the Manage tab.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-shipping-containers
+    title: Manage shipping containers
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Receive transfer order on the Manage tab of the shipping container.
+  - Learn does not print a dialog after this action unless a later page names one.
+- id: OOB-SCM-LC-CONT-RENTAL-001
+  title: Convert a shipping container to rental
+  entity: shipping container
+  app: Supply Chain Management
+  preconditions:
+  - The shipping container is open.
+  triggers:
+  - '(?i)^\s*convert (a |the )?shipping container to rental\b'
+  required_fields: []
+  steps:
+  - action: Select the Manage tab.
+    expected: The Manage tab should be displayed.
+    fixed: true
+  - action: Select Convert to rental.
+    expected: The Convert to rental action should be available on the Manage tab.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-shipping-containers
+    title: Manage shipping containers
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Convert to rental on the Manage tab of the shipping container.
+  - Learn does not print a dialog after this action unless a later page names one.
+- id: OOB-SCM-LC-CONT-RENAME-001
+  title: Rename a shipping container
+  entity: shipping container
+  app: Supply Chain Management
+  preconditions:
+  - The shipping container is open.
+  triggers:
+  - '(?i)^\s*rename (a |the )?shipping container\b'
+  required_fields: []
+  steps:
+  - action: Select the Manage tab.
+    expected: The Manage tab should be displayed.
+    fixed: true
+  - action: Select Rename.
+    expected: A dialog box for renaming the shipping container should open.
+    fixed: true
+  - action: Enter the shipping container name using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-shipping-containers
+    title: Manage shipping containers
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Rename on the Manage tab and says a dialog box opens.
+  - Learn does not print the dialog field labels or an OK label.
+- id: OOB-SCM-LC-CONT-JOURNEY-001
+  title: Change the journey template on a shipping container
+  entity: shipping container
+  app: Supply Chain Management
+  preconditions:
+  - The shipping container is open.
+  triggers:
+  - '(?i)^\s*change (the )?journey template on (a |the )?shipping container\b'
+  required_fields: []
+  steps:
+  - action: Select the Manage tab.
+    expected: The Manage tab should be displayed.
+    fixed: true
+  - action: Select Change journey template.
+    expected: The journey template change should be available.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-shipping-containers
+    title: Manage shipping containers
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Change journey template on the Manage tab.
+  - Learn says shipment costs will be deleted after the journey template is changed, and that deletion is a business outcome.
+  - Learn does not print a dialog on this shipping container path.
+- id: OOB-SCM-LC-CONT-ARRIVAL-001
+  title: Create an arrival journal from a shipping container
+  entity: shipping container
+  app: Supply Chain Management
+  preconditions:
+  - The shipping container is open.
+  triggers:
+  - '(?i)^\s*create (an |a |the )?arrival journal from (a |the )?shipping container\b'
+  required_fields: []
+  steps:
+  - action: Select the Manage tab.
+    expected: The Manage tab should be displayed.
+    fixed: true
+  - action: Select Create arrival journal.
+    expected: The arrival journal options should be available.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-shipping-containers
+    title: Manage shipping containers
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Create arrival journal on the Manage tab.
+  - Learn names Initialize quantity, Create from goods in transit, and Create from purchase orders.
+  - Learn does not print the dialog field labels on this shipping container path.
+- id: OOB-SCM-LC-CONT-LINE-REMOVE-001
+  title: Remove a purchase order line from a shipping container
+  entity: shipping container
+  app: Supply Chain Management
+  preconditions:
+  - The shipping container is open in Lines view and a purchase order line is selected.
+  triggers:
+  - '(?i)^\s*remove (a |the )?purchase order line from (a |the )?shipping container\b'
+  required_fields: []
+  steps:
+  - action: On the Lines FastTab, select Remove.
+    expected: The Remove action should be available on the Lines FastTab.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-shipping-containers
+    title: Manage shipping containers
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Remove on the Lines FastTab in the Lines view.
+  - Learn says Remove removes the selected purchase order line from the voyage, and that removal is a business outcome.
+- id: OOB-SCM-LC-FOLIO-NEW-001
+  title: Create a folio
+  entity: folio
+  app: Supply Chain Management
+  preconditions:
+  - The All folios page is open.
+  triggers:
+  - '(?i)^\s*create (a |the )?folio\b'
+  - '(?i)^\s*add (a |the )?new folio\b'
+  required_fields: []
+  steps:
+  - action: On the Action Pane, select New.
+    expected: A new folio should be ready for entry.
+    fixed: true
+  - action: Enter the folio fields using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-folios
+    title: Manage folios
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Landed cost > Folios > All folios, and this recipe starts with that page open.
+  - Learn names New on the Action Pane.
+  - Learn says a new folio is automatically created when new lines are added to a container.
+  - Learn does not name the fields on the New folio form.
+  - Learn does not print a Save label on this page.
+- id: OOB-SCM-LC-FOLIO-COSTS-001
+  title: Open voyage costs for a folio
+  entity: folio
+  app: Supply Chain Management
+  preconditions:
+  - The folio is open.
+  triggers:
+  - '(?i)^\s*open (the )?voyage costs for (a |the )?folio\b'
+  - '(?i)^\s*view folio voyage costs\b'
+  required_fields: []
+  steps:
+  - action: On the Action Pane, select Voyage costs.
+    expected: The Voyage costs page should open.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-folios
+    title: Manage folios
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Voyage costs on the Action Pane of the folio.
+- id: OOB-SCM-LC-FOLIO-RECEIPTS-001
+  title: Post a receipts list for a folio
+  entity: folio
+  app: Supply Chain Management
+  preconditions:
+  - The folio is open.
+  triggers:
+  - '(?i)^\s*post (a |the )?receipts list for (a |the )?folio\b'
+  required_fields: []
+  steps:
+  - action: Select the Manage tab.
+    expected: The Manage tab should be displayed.
+    fixed: true
+  - action: Select Post receipts list.
+    expected: The Post receipts list action should be available on the Manage tab.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-folios
+    title: Manage folios
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Post receipts list on the Manage tab of the folio.
+  - Learn does not print a dialog after this action unless a later note names one.
+- id: OOB-SCM-LC-FOLIO-PRODREC-001
+  title: Post a product receipt for a folio
+  entity: folio
+  app: Supply Chain Management
+  preconditions:
+  - The folio is open.
+  triggers:
+  - '(?i)^\s*post (a |the )?product receipt for (a |the )?folio\b'
+  required_fields: []
+  steps:
+  - action: Select the Manage tab.
+    expected: The Manage tab should be displayed.
+    fixed: true
+  - action: Select Post product receipt.
+    expected: The Post product receipt action should be available on the Manage tab.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-folios
+    title: Manage folios
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Post product receipt on the Manage tab of the folio.
+  - Learn does not print a dialog after this action unless a later note names one.
+- id: OOB-SCM-LC-FOLIO-INVOICE-001
+  title: Post an invoice for a folio
+  entity: folio
+  app: Supply Chain Management
+  preconditions:
+  - The folio is open.
+  triggers:
+  - '(?i)^\s*post (an |a |the )?invoice for (a |the )?folio\b'
+  required_fields: []
+  steps:
+  - action: Select the Manage tab.
+    expected: The Manage tab should be displayed.
+    fixed: true
+  - action: Select Post invoice.
+    expected: The Post invoice action should be available on the Manage tab.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-folios
+    title: Manage folios
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Post invoice on the Manage tab of the folio.
+  - Learn does not print a dialog after this action unless a later note names one.
+- id: OOB-SCM-LC-FOLIO-SHIPTO-001
+  title: Ship transfer orders on a folio
+  entity: folio
+  app: Supply Chain Management
+  preconditions:
+  - The folio is open.
+  triggers:
+  - '(?i)^\s*ship (the )?transfer orders? on (a |the )?folio\b'
+  required_fields: []
+  steps:
+  - action: Select the Manage tab.
+    expected: The Manage tab should be displayed.
+    fixed: true
+  - action: Select Ship transfer order.
+    expected: The Ship transfer order action should be available on the Manage tab.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-folios
+    title: Manage folios
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Ship transfer order on the Manage tab of the folio.
+  - Learn does not print a dialog after this action unless a later note names one.
+- id: OOB-SCM-LC-FOLIO-RECVTO-001
+  title: Receive transfer orders on a folio
+  entity: folio
+  app: Supply Chain Management
+  preconditions:
+  - The folio is open.
+  triggers:
+  - '(?i)^\s*receive (the )?transfer orders? on (a |the )?folio\b'
+  required_fields: []
+  steps:
+  - action: Select the Manage tab.
+    expected: The Manage tab should be displayed.
+    fixed: true
+  - action: Select Receive transfer order.
+    expected: The Receive transfer order action should be available on the Manage tab.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-folios
+    title: Manage folios
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Receive transfer order on the Manage tab of the folio.
+  - Learn does not print a dialog after this action unless a later note names one.
+- id: OOB-SCM-LC-FOLIO-RECVGIT-001
+  title: Receive goods in transit for a folio
+  entity: folio
+  app: Supply Chain Management
+  preconditions:
+  - The folio is open.
+  triggers:
+  - '(?i)^\s*receive goods in transit for (a |the )?folio\b'
+  required_fields: []
+  steps:
+  - action: Select the Manage tab.
+    expected: The Manage tab should be displayed.
+    fixed: true
+  - action: Select Receive goods in transit.
+    expected: The Receive goods in transit action should be available on the Manage tab.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-folios
+    title: Manage folios
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Receive goods in transit on the Manage tab of the folio.
+  - Learn does not print a dialog after this action unless a later note names one.
+- id: OOB-SCM-LC-FOLIO-DOCS-001
+  title: Set Documents received on a folio
+  entity: folio
+  app: Supply Chain Management
+  preconditions:
+  - The folio is open.
+  triggers:
+  - '(?i)^\s*set documents received on (a |the )?folio\b'
+  required_fields: []
+  steps:
+  - action: Select the Manage tab.
+    expected: The Manage tab should be displayed.
+    fixed: true
+  - action: Select Documents received.
+    expected: The Documents received action should be available on the Manage tab.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-folios
+    title: Manage folios
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Documents received on the Manage tab of the folio.
+  - Learn does not print a dialog after this action unless a later note names one.
+- id: OOB-SCM-LC-FOLIO-AUTOCOST-001
+  title: Find auto costs for a folio
+  entity: folio
+  app: Supply Chain Management
+  preconditions:
+  - The folio is open.
+  triggers:
+  - '(?i)^\s*find auto costs for (a |the )?folio\b'
+  required_fields: []
+  steps:
+  - action: Select the Manage tab.
+    expected: The Manage tab should be displayed.
+    fixed: true
+  - action: Select Find auto costs.
+    expected: The Find auto costs action should be available on the Manage tab.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-folios
+    title: Manage folios
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Find auto costs on the Manage tab of the folio.
+  - Learn does not print a dialog after this action unless a later note names one.
+- id: OOB-SCM-LC-FOLIO-ACCRUE-001
+  title: Accrue costs on a folio
+  entity: folio
+  app: Supply Chain Management
+  preconditions:
+  - The folio is open.
+  triggers:
+  - '(?i)^\s*accrue costs on (a |the )?folio\b'
+  required_fields: []
+  steps:
+  - action: Select the Manage tab.
+    expected: The Manage tab should be displayed.
+    fixed: true
+  - action: Select Accrue costs.
+    expected: The Accrue costs action should be available on the Manage tab.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-folios
+    title: Manage folios
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Accrue costs on the Manage tab of the folio.
+  - Learn does not print a dialog after this action unless a later note names one.
+- id: OOB-SCM-LC-FOLIO-ARRIVAL-001
+  title: Create an arrival journal from a folio
+  entity: folio
+  app: Supply Chain Management
+  preconditions:
+  - The folio is open.
+  triggers:
+  - '(?i)^\s*create (an |a |the )?arrival journal from (a |the )?folio\b'
+  required_fields: []
+  steps:
+  - action: Select the Manage tab.
+    expected: The Manage tab should be displayed.
+    fixed: true
+  - action: Select Create arrival journal.
+    expected: The arrival journal options should be available.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-folios
+    title: Manage folios
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Create arrival journal on the Manage tab.
+  - Learn names Initialize quantity, Create from goods in transit, and Create from purchase orders.
+  - Learn does not print the dialog field labels on this folio path.
+- id: OOB-SCM-LC-FOLIO-HEADER-001
+  title: Enter folio header fields
+  entity: folio
+  app: Supply Chain Management
+  preconditions:
+  - The folio is open.
+  triggers:
+  - '(?i)^\s*enter (the )?folio header fields\b'
+  - '(?i)^\s*update (the )?folio header\b'
+  required_fields: []
+  steps:
+  - action: Select the Header tab.
+    expected: The Header view should be displayed.
+    fixed: true
+  - action: Enter Customs broker, House air waybill/Bill of lading, Cargo control number, Measurement, Measurement unit, Number of cartons, Vendor account, Remarks, Description of goods, Valuation date, Customs ID, Tariff code, Folio date, ETA at shipping port, Estimated delivery date, Original documents received, Broker advised, Original bill of landing sent, Goods released, Customer appointment, Delivered at warehouse, Verification date, Delivery instructions, From port, To port, and Exporter using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/manage-folios
+    title: Manage folios
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to select the Header tab in the upper right of the folio heading.
+  - Learn prints Original bill of landing sent on the Delivery FastTab.
+  - Learn does not print a Save label on this page.
+- id: OOB-SCM-LC-TRACK-FILTER-001
+  title: Filter inbound tracking activities
+  entity: inbound tracking
+  app: Supply Chain Management
+  preconditions:
+  - The Inbound tracking page is open.
+  triggers:
+  - '(?i)^\s*filter (the )?inbound tracking activities\b'
+  - '(?i)^\s*filter inbound tracking by voyage\b'
+  required_fields: []
+  steps:
+  - action: Enter Voyage and Shipping container using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/inbound-tracking
+    title: Track inbound voyages and shipping container journeys
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Landed cost > Tracking > Inbound tracking, and this recipe starts with that page open.
+  - Learn names Voyage and Shipping container at the top of the page.
+- id: OOB-SCM-LC-TRACK-DATES-001
+  title: Enter activity dates on inbound tracking
+  entity: inbound tracking
+  app: Supply Chain Management
+  preconditions:
+  - The Inbound tracking page is open and an activity row is selected.
+  triggers:
+  - '(?i)^\s*enter (the )?activity dates on inbound tracking\b'
+  - '(?i)^\s*update (the )?inbound tracking activity dates\b'
+  required_fields: []
+  steps:
+  - action: Enter Start date, Actual end date, and Note using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/inbound-tracking
+    title: Track inbound voyages and shipping container journeys
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Start date, Estimated end date, Actual end date, and Note.
+  - Learn says Estimated end date is calculated and is usually not edited directly.
+- id: OOB-SCM-LC-TRACK-START-001
+  title: Update the start date for all containers on inbound tracking
+  entity: inbound tracking
+  app: Supply Chain Management
+  preconditions:
+  - The Inbound tracking page is open.
+  triggers:
+  - '(?i)^\s*update (the )?start date for all containers\b'
+  - '(?i)^\s*update inbound tracking start date\b'
+  required_fields: []
+  steps:
+  - action: On the Action Pane, select Update start date.
+    expected: The Update start date action should be available.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/inbound-tracking
+    title: Track inbound voyages and shipping container journeys
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Update start date on the Action Pane.
+  - Learn does not print the dialog that follows Update start date.
+- id: OOB-SCM-LC-TRACK-END-001
+  title: Update the actual end date for all containers on inbound tracking
+  entity: inbound tracking
+  app: Supply Chain Management
+  preconditions:
+  - The Inbound tracking page is open.
+  triggers:
+  - '(?i)^\s*update (the )?actual end date for all containers\b'
+  - '(?i)^\s*update inbound tracking actual end date\b'
+  required_fields: []
+  steps:
+  - action: On the Action Pane, select Update actual end date.
+    expected: The Update actual end date action should be available.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/inbound-tracking
+    title: Track inbound voyages and shipping container journeys
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Update actual end date on the Action Pane.
+  - Learn does not print the dialog that follows Update actual end date.
+- id: OOB-SCM-LC-TRACK-ADD-001
+  title: Add an activity on inbound tracking
+  entity: inbound tracking
+  app: Supply Chain Management
+  preconditions:
+  - The Inbound tracking page is open.
+  triggers:
+  - '(?i)^\s*add (an |a |the )?activity on inbound tracking\b'
+  - '(?i)^\s*add (an |a |the )?inbound tracking activity\b'
+  required_fields: []
+  steps:
+  - action: On the Action Pane, select Add activities.
+    expected: The Add activities action should be available.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/inbound-tracking
+    title: Track inbound voyages and shipping container journeys
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Add activities on the Action Pane.
+  - Learn does not print the dialog fields for Add activities.
+- id: OOB-SCM-LC-ESTIMATE-NEW-001
+  title: Create a landed cost estimate
+  entity: cost estimate
+  app: Supply Chain Management
+  preconditions:
+  - The Cost estimate dialog box is open.
+  triggers:
+  - '(?i)^\s*create (a |the )?landed cost estimate\b'
+  - '(?i)^\s*generate (a |the )?cost estimate\b'
+  required_fields: []
+  steps:
+  - action: Select the Parameters tab.
+    expected: The Parameters tab should be displayed.
+    fixed: true
+  - action: Enter Cost template, Estimate date, Measurement, Journey template, From port, To port, Currency, Containers, Folios, and Site using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select the Items tab.
+    expected: The Items tab should be displayed.
+    fixed: true
+  - action: Enter Item number, Vendor account, Quantity, Cost price, Sales price, Measurement, and Update item weight/volume using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select OK.
+    expected: The Cost estimate page should appear.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/estimate-manage-landed-costs
+    title: Estimate and manage landed costs
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Landed cost > Periodic tasks > Cost estimate, and this recipe starts with the Cost estimate dialog box open.
+  - Learn names the Parameters tab and Items tab fields.
+  - Learn says Inventory > Display dimensions on the Items tab toolbar opens a dialog box for dimension columns.
+  - Learn says the Cost estimate page then appears at Landed cost > Inquiries > Cost estimates.
+- id: OOB-SCM-LC-ESTIMATE-RECALC-001
+  title: Recalculate a cost estimate
+  entity: cost estimate
+  app: Supply Chain Management
+  preconditions:
+  - The Cost estimates page is open and a cost estimate is selected.
+  triggers:
+  - '(?i)^\s*recalculate (a |the )?cost estimate\b'
+  - '(?i)^\s*recalculate landed cost estimates\b'
+  required_fields: []
+  steps:
+  - action: On the Action Pane, select Recalculate.
+    expected: The Recalculate action should be available.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/estimate-manage-landed-costs
+    title: Estimate and manage landed costs
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Landed cost > Inquiries > Cost estimates, and this recipe starts with that page open.
+  - Learn names Recalculate on the Action Pane.
+  - Learn says Recalculate updates estimated landed costs after voyage costs are updated, added, or removed, and that update is a business outcome.
+- id: OOB-SCM-LC-ESTIMATE-LOCK-001
+  title: Lock a cost estimate
+  entity: cost estimate
+  app: Supply Chain Management
+  preconditions:
+  - The Cost estimates page is open and a cost estimate is selected.
+  triggers:
+  - '(?i)^\s*lock (a |the )?cost estimate\b'
+  required_fields: []
+  steps:
+  - action: On the Action Pane, select Lock.
+    expected: The Lock action should be available.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/estimate-manage-landed-costs
+    title: Estimate and manage landed costs
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Lock on the Action Pane.
+  - Learn says Lock prevents further changes, and that lock is a business outcome.
+- id: OOB-SCM-LC-ESTIMATE-STDCOST-001
+  title: Update standard cost from a cost estimate
+  entity: cost estimate
+  app: Supply Chain Management
+  preconditions:
+  - The Cost estimates page is open and a cost estimate is selected.
+  triggers:
+  - '(?i)^\s*update standard cost from (a |the )?cost estimate\b'
+  - '(?i)^\s*update (the )?item standard cost from (a |the )?cost estimate\b'
+  required_fields: []
+  steps:
+  - action: On the Action Pane, select Update standard cost.
+    expected: The Update standard cost action should be available.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/estimate-manage-landed-costs
+    title: Estimate and manage landed costs
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Update standard cost on the Action Pane.
+  - Learn says the default costing version comes from Landed cost parameters and can be overridden, and it does not print that override dialog.
+  - Learn says the standard cost update is a business outcome.
+- id: OOB-SCM-LC-ESTIMATE-COSTS-001
+  title: Open voyage costs from a cost estimate
+  entity: cost estimate
+  app: Supply Chain Management
+  preconditions:
+  - The Cost estimates page is open and a cost estimate is selected.
+  triggers:
+  - '(?i)^\s*open voyage costs from (a |the )?cost estimate\b'
+  required_fields: []
+  steps:
+  - action: On the Action Pane, select Voyage costs.
+    expected: The voyage costs page should open.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/estimate-manage-landed-costs
+    title: Estimate and manage landed costs
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn names Voyage costs on the Action Pane of the Cost estimates page.
+- id: OOB-SCM-LC-ESTIMATE-INQUIRY-001
+  title: Open cost inquiry from a cost estimate
+  entity: cost estimate
+  app: Supply Chain Management
+  preconditions:
+  - The Cost estimates page is open and a cost estimate is selected.
+  triggers:
+  - '(?i)^\s*open cost inquiry from (a |the )?cost estimate\b'
+  required_fields: []
+  steps:
+  - action: On the Action Pane, select Cost Inquiry.
+    expected: The cost inquiry should open.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/estimate-manage-landed-costs
+    title: Estimate and manage landed costs
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn prints Cost Inquiry on the Action Pane of the Cost estimates page.
+- id: OOB-SCM-LC-ESTIMATE-PRICEUPD-001
+  title: Run the item cost price update periodic task
+  entity: cost estimate
+  app: Supply Chain Management
+  preconditions:
+  - The Update cost price from estimate dialog box is open.
+  triggers:
+  - '(?i)^\s*run (the )?item cost price update\b'
+  - '(?i)^\s*update cost price from estimate\b'
+  required_fields: []
+  steps:
+  - action: Enter Version, Site, Cost template, To port, and Estimate date using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select OK.
+    expected: The item cost price update should start.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/estimate-manage-landed-costs
+    title: Estimate and manage landed costs
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Landed cost > Periodic tasks > Item cost price update, and this recipe starts with the Update cost price from estimate dialog box open.
+  - Learn names Version, Site, Cost template, To port, and Estimate date.
+  - Learn says Records to include and Run in the background are set as usual for periodic tasks.
+  - Learn says the task updates cost estimates, and that update is a business outcome.
+- id: OOB-SCM-LC-GIT-TERMS-001
+  title: Set goods in transit fields on terms of delivery
+  entity: terms of delivery
+  app: Supply Chain Management
+  preconditions:
+  - The Terms of delivery page is open and a terms of delivery record is selected.
+  triggers:
+  - '(?i)^\s*set goods in transit fields on terms of delivery\b'
+  - '(?i)^\s*enable goods in transit management on terms of delivery\b'
+  required_fields: []
+  steps:
+  - action: Enter Shipping port mandatory and Goods in transit management using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/in-transit-processing
+    title: Goods-in-transit processing and receiving
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Procurement and Sourcing > Setup > Distribution > Terms of delivery, and this recipe starts with that page open.
+  - Learn names Shipping port mandatory and Goods in transit management on the General FastTab.
+  - Learn does not print a Save label on this page.
+- id: OOB-SCM-LC-GIT-WH-001
+  title: Set goods in transit warehouses on a warehouse
+  entity: warehouse
+  app: Supply Chain Management
+  preconditions:
+  - The Warehouses page is open and a warehouse is selected.
+  triggers:
+  - '(?i)^\s*set goods in transit warehouses on (a |the )?warehouse\b'
+  - '(?i)^\s*assign (a |the )?goods in transit warehouse\b'
+  required_fields: []
+  steps:
+  - action: Enter Goods in transit warehouse, Under delivery warehouse, and Default receipt location using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/in-transit-processing
+    title: Goods-in-transit processing and receiving
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Inventory management > Setup > Inventory breakdown > Warehouses, and this recipe starts with that page open.
+  - Learn names Goods in transit warehouse and Under delivery warehouse on the General FastTab.
+  - Learn names Default receipt location for the under-delivery and goods-in-transit warehouses.
+  - Learn says warehouses of type Goods in transit or Under cannot use warehouse management processes.
+  - Learn does not print a Save label on this page.
+- id: OOB-SCM-LC-GIT-RECEIVE-001
+  title: Receive a goods in transit order
+  entity: goods in transit order
+  app: Supply Chain Management
+  preconditions:
+  - The Goods in transit orders page is open and a line is selected.
+  triggers:
+  - '(?i)^\s*receive (a |the )?goods in transit order\b'
+  - '(?i)^\s*receive (a |the )?selected goods in transit line\b'
+  required_fields: []
+  steps:
+  - action: On the Action Pane, select Receive.
+    expected: The Receive action should be available.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/in-transit-processing
+    title: Goods-in-transit processing and receiving
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Landed cost > Periodic tasks > Goods in transit orders, and this recipe starts with that page open.
+  - Learn names Receive on the Action Pane.
+  - Learn says the same Receive goods in transit action is available from a voyage, shipping container, or folio.
+  - Learn does not print a dialog after Receive.
+- id: OOB-SCM-LC-GIT-ARRIVAL-001
+  title: Create an arrival journal for goods in transit
+  entity: goods in transit order
+  app: Supply Chain Management
+  preconditions:
+  - The voyage, container, or folio is open.
+  triggers:
+  - '(?i)^\s*create (an |a |the )?arrival journal for goods in transit\b'
+  required_fields: []
+  steps:
+  - action: Select the Manage tab.
+    expected: The Manage tab should be displayed.
+    fixed: true
+  - action: In the Functions group, select Create arrival journal.
+    expected: The Create arrival journal dialog box should open.
+    fixed: true
+  - action: Enter Initialize quantity, Create from goods in transit, and Create from order lines using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/in-transit-processing
+    title: Goods-in-transit processing and receiving
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to open the voyage, container, or folio, and this recipe starts with that record open.
+  - Learn names Create arrival journal in the Functions group on the Manage tab.
+  - Learn names Initialize quantity, Create from goods in transit, and Create from order lines.
+  - Learn does not print an OK label on this dialog.
+- id: OOB-SCM-LC-GIT-MOBILE-001
+  title: Set a mobile device menu item for goods in transit receiving
+  entity: mobile device menu item
+  app: Supply Chain Management
+  preconditions:
+  - The Mobile device menu items page is open.
+  triggers:
+  - '(?i)^\s*set (a |the )?mobile device menu item for goods in transit receiving\b'
+  - '(?i)^\s*configure goods in transit item receiving on (a |the )?mobile device\b'
+  required_fields: []
+  steps:
+  - action: Enter the work creation process using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/in-transit-processing
+    title: Goods-in-transit processing and receiving
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - Learn says to go to Warehouse management > Setup > Mobile device > Mobile device menu items, and this recipe starts with that page open.
+  - Learn names Goods in transit item receiving and Goods in transit item receiving and putaway.
+  - Learn names Enable shipping container complete on Goods in transit item receiving and putaway.
+  - Learn does not print the other menu item field labels on this page.
+- id: OOB-SCM-LC-GIT-POSTING-001
+  title: Set landed cost posting rules
+  entity: inventory posting
+  app: Supply Chain Management
+  preconditions:
+  - The Posting page is open.
+  triggers:
+  - '(?i)^\s*set (the )?landed cost posting rules\b'
+  - '(?i)^\s*configure landed cost goods[- ]in[- ]transit posting\b'
+  required_fields: []
+  steps:
+  - action: Select the Purchase Order tab.
+    expected: The Purchase Order tab should be displayed.
+    fixed: true
+  - action: Enter Landed cost, goods-in-transit and Landed cost, cost charge accrual using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/in-transit-processing
+    title: Goods-in-transit processing and receiving
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Inventory management > Setup > Posting > Posting, and this recipe starts with that page open.
+  - Learn names Landed cost, goods-in-transit and Landed cost, cost charge accrual on the Purchase Order tab.
+  - Learn does not print a Save label on this page.
+- id: OOB-SCM-LC-OU-TOL-NEW-001
+  title: Add an over/under tolerance
+  entity: over/under tolerance
+  app: Supply Chain Management
+  preconditions:
+  - The Over/under tolerances page is open.
+  triggers:
+  - '(?i)^\s*add (an |a |the )?over/?under tolerance\b'
+  - '(?i)^\s*create (an |a |the )?over/?under tolerance\b'
+  required_fields: []
+  steps:
+  - action: On the Over/under tolerances page, add an over/under tolerance record.
+    expected: A new over/under tolerance should be ready for entry.
+    fixed: true
+  - action: Enter Account code, Account relation, Item code, Item relation, Amount tolerance, and Percentage tolerance using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/over-under-transactions
+    title: Process over/under transactions
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - Learn says to go to Landed cost > Over/under setup > Over/under tolerances, and this recipe starts with that page open.
+  - Learn says records can be viewed, edited, added, and removed, and it does not print the add button label.
+  - Learn does not print a Save label on this page.
+- id: OOB-SCM-LC-OU-REASON-NEW-001
+  title: Add an over/under reason
+  entity: over/under reason
+  app: Supply Chain Management
+  preconditions:
+  - The Over/under reasons page is open.
+  triggers:
+  - '(?i)^\s*add (an |a |the )?over/?under reason\b'
+  - '(?i)^\s*create (an |a |the )?over/?under reason\b'
+  required_fields: []
+  steps:
+  - action: On the Over/under reasons page, add an over/under reason record.
+    expected: A new over/under reason should be ready for entry.
+    fixed: true
+  - action: Enter Over/under reason, Description, and Movement using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/over-under-transactions
+    title: Process over/under transactions
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - Learn says to go to Landed cost > Over/under setup > Over/under reasons, and this recipe starts with that page open.
+  - Learn does not print the add button label or a Save label on this page.
+- id: OOB-SCM-LC-OU-ITEMGRP-NEW-001
+  title: Add an item over/under tolerance group
+  entity: item over/under tolerance group
+  app: Supply Chain Management
+  preconditions:
+  - The Item over/under tolerance groups page is open.
+  triggers:
+  - '(?i)^\s*add (an |a |the )?item over/?under tolerance group\b'
+  required_fields: []
+  steps:
+  - action: On the Item over/under tolerance groups page, add an item over/under tolerance group record.
+    expected: A new item over/under tolerance group should be ready for entry.
+    fixed: true
+  - action: Enter Over/under tolerance group and Description using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/over-under-transactions
+    title: Process over/under transactions
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - Learn says to go to Landed cost > Over/under setup > Item over/under tolerance groups, and this recipe starts with that page open.
+  - Learn does not print the add button label or a Save label on this page.
+- id: OOB-SCM-LC-OU-VENDGRP-NEW-001
+  title: Add a vendor over/under tolerance group
+  entity: vendor over/under tolerance group
+  app: Supply Chain Management
+  preconditions:
+  - The Vendor over/under tolerance groups page is open.
+  triggers:
+  - '(?i)^\s*add (a |the )?vendor over/?under tolerance group\b'
+  required_fields: []
+  steps:
+  - action: On the Vendor over/under tolerance groups page, add a vendor over/under tolerance group record.
+    expected: A new vendor over/under tolerance group should be ready for entry.
+    fixed: true
+  - action: Enter Over/under groups and Description using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/over-under-transactions
+    title: Process over/under transactions
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - Learn says to go to Landed cost > Over/under setup > Vendor over/under tolerance groups, and this recipe starts with that page open.
+  - Learn names Over/under groups and Description.
+  - Learn does not print the add button label or a Save label on this page.
+- id: OOB-SCM-LC-OU-MOVE-001
+  title: Create a movement journal for an over/under transaction
+  entity: over/under transaction
+  app: Supply Chain Management
+  preconditions:
+  - The Over/under transactions page is open and a transaction is selected.
+  triggers:
+  - '(?i)^\s*create (a |the )?movement journal for (an |a |the )?over/?under transaction\b'
+  required_fields: []
+  steps:
+  - action: On the Action Pane, select Create.
+    expected: The Create commands should be displayed.
+    fixed: true
+  - action: Select Movement.
+    expected: The Movement command should be available.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/over-under-transactions
+    title: Process over/under transactions
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Landed cost > Inquiries > Over/under transactions, and this recipe starts with that page open.
+  - Learn prints Create > Movement.
+  - Learn says a movement journal is created and posted, and that posting is a business outcome.
+- id: OOB-SCM-LC-OU-PO-001
+  title: Create a purchase order for an over/under transaction
+  entity: over/under transaction
+  app: Supply Chain Management
+  preconditions:
+  - The Over/under transactions page is open and a transaction is selected.
+  triggers:
+  - '(?i)^\s*create (a |the )?purchase order for (an |a |the )?over/?under transaction\b'
+  required_fields: []
+  steps:
+  - action: On the Action Pane, select Create.
+    expected: The Create commands should be displayed.
+    fixed: true
+  - action: Select Purchase order.
+    expected: The Purchase order command should be available.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/over-under-transactions
+    title: Process over/under transactions
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn prints Create > Purchase order.
+  - Learn says a purchase order is created for the difference, and that creation is a business outcome.
+- id: OOB-SCM-LC-OU-XFERDEST-001
+  title: Transfer an over/under quantity to the destination warehouse
+  entity: over/under transaction
+  app: Supply Chain Management
+  preconditions:
+  - The Over/under transactions page is open and a transfer-order transaction is selected.
+  triggers:
+  - '(?i)^\s*transfer (an |a |the )?over/?under quantity to (the )?destination warehouse\b'
+  required_fields: []
+  steps:
+  - action: On the Action Pane, select Create.
+    expected: The Create commands should be displayed.
+    fixed: true
+  - action: Select Transfer to destination.
+    expected: The Transfer to destination command should be available.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/over-under-transactions
+    title: Process over/under transactions
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn prints Create > Transfer to destination and says this command applies only to transfer orders.
+- id: OOB-SCM-LC-OU-XFERORIG-001
+  title: Transfer an over/under quantity to the origin warehouse
+  entity: over/under transaction
+  app: Supply Chain Management
+  preconditions:
+  - The Over/under transactions page is open and a transfer-order transaction is selected.
+  triggers:
+  - '(?i)^\s*transfer (an |a |the )?over/?under quantity to (the )?origin warehouse\b'
+  required_fields: []
+  steps:
+  - action: On the Action Pane, select Create.
+    expected: The Create commands should be displayed.
+    fixed: true
+  - action: Select Transfer to origin.
+    expected: The Transfer to origin command should be available.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/over-under-transactions
+    title: Process over/under transactions
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn prints Create > Transfer to origin and says this command applies only to transfer orders.
+- id: OOB-SCM-LC-PUTAWAY-UPDATE-001
+  title: Run the Update tracking for put away periodic task
+  entity: container activity
+  app: Supply Chain Management
+  preconditions:
+  - The Update tracking for put away dialog box is open.
+  triggers:
+  - '(?i)^\s*run (the )?update tracking for put away\b'
+  - '(?i)^\s*update tracking for put away\b'
+  required_fields: []
+  steps:
+  - action: Enter Leg and Activity using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: On the Records to include FastTab, select Filter.
+    expected: A standard query dialog box should appear.
+    fixed: true
+  - action: Enter the query selection criteria using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select OK.
+    expected: The Update tracking for put away dialog box should close.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/update-tracking-putaway
+    title: Update tracking for put away
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Landed Cost > Periodic tasks > Update tracking for put away, and this recipe starts with that dialog box open.
+  - Learn names Leg and Activity in the Parameters section.
+  - Learn names Filter on the Records to include FastTab and OK.
+  - Learn says Run in the background is set as for other jobs.
+  - Learn says the task sets the actual end date, and that date update is a business outcome.
+- id: OOB-SCM-LC-INQ-VOYAGELINES-001
+  title: Display dimensions on the Voyage lines inquiry
+  entity: voyage line
+  app: Supply Chain Management
+  preconditions:
+  - The Voyage lines inquiry page is open.
+  triggers:
+  - '(?i)^\s*display dimensions on (the )?voyage lines inquiry\b'
+  - '(?i)^\s*open (the )?voyage lines inquiry dimensions\b'
+  required_fields: []
+  steps:
+  - action: On the Action Pane, select Inventory.
+    expected: The Inventory commands should be displayed.
+    fixed: true
+  - action: Select Display dimensions.
+    expected: A dialog box for inventory dimensions should open.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/landed-cost-inquiries
+    title: Landed cost inquiries
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Landed cost > Inquiries > Voyage lines, and this recipe starts with that page open.
+  - Learn prints Inventory > Display dimensions on the Action Pane.
+  - Learn does not print the dialog field labels.
+- id: OOB-SCM-LC-INQ-ITEMTRACK-001
+  title: Update the Item tracking inquiry
+  entity: item tracking
+  app: Supply Chain Management
+  preconditions:
+  - The Item tracking page is open.
+  triggers:
+  - '(?i)^\s*update (the )?item tracking inquiry\b'
+  - '(?i)^\s*filter (the )?landed cost item tracking\b'
+  required_fields: []
+  steps:
+  - action: Enter the filter fields using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: On the Action Pane, select Update.
+    expected: The Item tracking list should be generated.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/landed-cost-inquiries
+    title: Landed cost inquiries
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Landed cost > Inquiries > Tracking > Item tracking, and this recipe starts with that page open.
+  - Learn says the page initially shows no records and that Update generates the list.
+  - Learn names Type and Field value as filter fields and says an asterisk can be used as a wildcard.
+  - Learn does not print every filter field name.
+- id: OOB-SCM-LC-INQ-CONT-SINGLE-001
+  title: Filter the Individual shipping container tracking inquiry
+  entity: shipping container
+  app: Supply Chain Management
+  preconditions:
+  - The Individual shipping container tracking inquiry is open.
+  triggers:
+  - '(?i)^\s*filter (the )?individual shipping container tracking inquiry\b'
+  required_fields: []
+  steps:
+  - action: Enter the inquiry filter using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/landed-cost-inquiries
+    title: Landed cost inquiries
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - Learn says to go to Landed cost > Inquiries > Tracking > Individual shipping container tracking, and this recipe starts with that page open.
+  - Learn says the inquiry provides a filter and does not print the filter field labels.
+- id: OOB-SCM-LC-INQ-CONT-MULTI-001
+  title: Filter the Multiple shipping container tracking inquiry
+  entity: shipping container
+  app: Supply Chain Management
+  preconditions:
+  - The Multiple shipping container tracking inquiry is open.
+  triggers:
+  - '(?i)^\s*filter (the )?multiple shipping container tracking inquiry\b'
+  required_fields: []
+  steps:
+  - action: Enter the inquiry filter using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/landed-cost-inquiries
+    title: Landed cost inquiries
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - Learn says to go to Landed cost > Inquiries > Tracking > Multiple shipping container tracking, and this recipe starts with that page open.
+  - Learn says the inquiry provides a filter and does not print the filter field labels.
+- id: OOB-SCM-LC-RPT-OUTSTANDING-001
+  title: Generate the outstanding invoices report
+  entity: voyage
+  app: Supply Chain Management
+  preconditions:
+  - The Outstanding invoices dialog box is open.
+  triggers:
+  - '(?i)^\s*generate (the )?outstanding invoices report\b'
+  - '(?i)^\s*run (the )?landed cost outstanding invoices report\b'
+  required_fields: []
+  steps:
+  - action: Enter As at date, Show, and Include new costs using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Enter the View, Destination, and Records to include settings using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select OK.
+    expected: The outstanding invoices report should be generated.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/landed-cost-reports
+    title: Landed cost reports
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Landed cost > Reports > Tracking > Outstanding invoices, and this recipe starts with that dialog box open.
+  - Learn names As at date, Show, Cost not invoiced, Stock not invoiced, All not invoiced, Include new costs, View, Destination, and Records to include.
+- id: OOB-SCM-LC-RPT-ACTIVITY-001
+  title: Generate an activity/provider analysis report
+  entity: activity
+  app: Supply Chain Management
+  preconditions:
+  - The Analysis of activity/provider dialog box is open.
+  triggers:
+  - '(?i)^\s*generate (an |a |the )?activity/?provider analysis report\b'
+  required_fields: []
+  steps:
+  - action: Enter the Destination and Records to include settings using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select OK.
+    expected: The activity/provider analysis report should be generated.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/landed-cost-reports
+    title: Landed cost reports
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Landed cost > Reports > Analysis of activity/provider by activity or Analysis of activity/provider by provider, and this recipe starts with that dialog box open.
+  - Learn names Destination and Records to include.
+- id: OOB-SCM-LC-RPT-COSTING-001
+  title: Generate a voyage costing report
+  entity: voyage
+  app: Supply Chain Management
+  preconditions:
+  - The Voyage costing dialog box is open.
+  triggers:
+  - '(?i)^\s*generate (a |the )?voyage costing report\b'
+  required_fields: []
+  steps:
+  - action: Enter Cost, Per item, View, Dimensions, Destination, and Records to include using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select OK.
+    expected: The voyage costing report should be generated.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/landed-cost-reports
+    title: Landed cost reports
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Landed cost > Reports > Costing > Voyage costing by individual cost or Voyage costing by reporting category, and this recipe starts with that dialog box open.
+  - Learn names Cost on the Voyage costing by reporting category dialog box, with Cost value, Estimated, Actual, and Best.
+  - Learn names Per item, View, Dimensions, Destination, and Records to include.
+- id: OOB-SCM-LC-RPT-CONTREC-001
+  title: Generate the shipping container receipts list
+  entity: shipping container
+  app: Supply Chain Management
+  preconditions:
+  - The Shipping container receipts list dialog box is open.
+  triggers:
+  - '(?i)^\s*generate (the )?shipping container receipts list\b'
+  required_fields: []
+  steps:
+  - action: Enter Expected date, Dimensions, Destination, and Records to include using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select OK.
+    expected: The shipping container receipts list should be generated.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/landed-cost-reports
+    title: Landed cost reports
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Landed cost > Reports > Tracking > Shipping container receipts list, and this recipe starts with that dialog box open.
+  - Learn names Expected date, Dimensions, Destination, and Records to include.
+- id: OOB-SCM-LC-RPT-EXPDEL-001
+  title: Generate the expected delivery report
+  entity: voyage
+  app: Supply Chain Management
+  preconditions:
+  - The Expected delivery dialog box is open.
+  triggers:
+  - '(?i)^\s*generate (the )?expected delivery report\b'
+  required_fields: []
+  steps:
+  - action: Enter Expected date, Vendor account, Dimensions, Destination, and Records to include using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select OK.
+    expected: The expected delivery report should be generated.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/landed-cost/landed-cost-reports
+    title: Landed cost reports
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Landed cost > Reports > Tracking > Expected Delivery, and this recipe starts with that dialog box open.
+  - Learn names Expected date, Vendor account, Dimensions, Destination, and Records to include.

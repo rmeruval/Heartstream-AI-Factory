@@ -1,0 +1,798 @@
+area: scm-inventory-capa-journals-status
+recipes:
+  - id: OOB-SCM-INV-CAPA-PARAM-001
+    title: Set CAPA parameters
+    entity: inventory parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Inventory and warehouse management parameters page is open.
+    triggers:
+      - '(?i)^\s*set capa parameters\b'
+      - '(?i)^\s*configure capa management parameters\b'
+    required_fields: []
+    steps:
+      - action: Enter CAPA administrator, Use case management workflow, Require CAPA type, Empty case category, Require root cause, and Copy documents using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/capa-admin
+        title: CAPA management administration
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to start from that page, and this recipe starts with that page open.
+      - Learn does not print the tab name for these CAPA fields.
+      - Learn says Use case management workflow has no effect when CAPA case approval workflow is turned on.
+
+  - id: OOB-SCM-INV-CAPA-TEMPLATE-001
+    title: Load standard CAPA process templates
+    entity: CAPA process template
+    app: Supply Chain Management
+    preconditions:
+      - The Create standard CAPA process templates page is open.
+    triggers:
+      - '(?i)^\s*load standard capa process templates\b'
+      - '(?i)^\s*create standard capa process templates\b'
+    required_fields: []
+    steps:
+      - action: Enter Load and Name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/capa-admin
+        title: CAPA management administration
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > CAPA management > Create standard CAPA process templates, and this recipe starts with that page open.'
+      - Learn names CAPAProcessTemplate as the provided default Name, and that value is not copied into a step.
+
+  - id: OOB-SCM-INV-CAPA-ESIG-001
+    title: Set the electronic signature requirement for CAPA cases
+    entity: electronic signature requirement
+    app: Supply Chain Management
+    preconditions:
+      - The Electronic signature requirements page is open.
+    triggers:
+      - '(?i)^\s*set (the )?electronic signature requirement for capa cases\b'
+      - '(?i)^\s*require (an )?electronic signature to close or cancel (a |the )?capa case\b'
+    required_fields: []
+    steps:
+      - action: In the left pane, select the row where Name is Close/Cancel CAPA case.
+        expected: The Close/Cancel CAPA case row should be selected.
+        fixed: true
+      - action: Enter Signature required using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/capa-admin
+        title: CAPA management administration
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Organization administration > Setup > Electronic signature > Electronic signature requirements, and this recipe starts with that page open.'
+      - Learn prints Yes to turn the requirement on and No to turn it off.
+
+  - id: OOB-SCM-INV-CAPA-WGRP-001
+    title: Create a CAPA worker group
+    entity: CAPA worker group
+    app: Supply Chain Management
+    preconditions:
+      - The CAPA worker groups page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?capa worker group\b'
+      - '(?i)^\s*set up (a |the )?capa worker group\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select New.
+        expected: A new worker group should be available.
+        fixed: true
+      - action: Enter CAPA worker group, Name, Allow any member to change stage, Implied member of this worker group, and Default worker using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Overview tab, select New.
+        expected: A worker row should be available.
+        fixed: true
+      - action: Enter the worker, Allowed, and Default worker using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/capa-set-up-case-components
+        title: Set up CAPA case components
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > CAPA management > CAPA worker groups, and this recipe starts with that page open.'
+      - Learn also names the Assign tab with right and left arrow buttons to move workers.
+      - Learn names Investigator, Implementer, Approver, and Verifier as example group names, and those values are not copied into a step.
+
+  - id: OOB-SCM-INV-CAPA-CAT-001
+    title: Create a CAPA category
+    entity: CAPA category
+    app: Supply Chain Management
+    preconditions:
+      - The CAPA categories page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?capa category\b'
+      - '(?i)^\s*set up (a |the )?capa category\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select New.
+        expected: A new CAPA category should be available.
+        fixed: true
+      - action: Enter CAPA category, Description, and CAPA subcategory type using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/capa-set-up-case-components
+        title: Set up CAPA case components
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > CAPA management > CAPA categories, and this recipe starts with that page open.'
+      - Learn prints None, Customer, Vendor, Product, and User defined for CAPA subcategory type.
+
+  - id: OOB-SCM-INV-CAPA-PROCESS-001
+    title: Create a CAPA process stage
+    entity: CAPA process
+    app: Supply Chain Management
+    preconditions:
+      - The CAPA processes page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?capa process stage\b'
+      - '(?i)^\s*configure (a |the )?capa process\b'
+    required_fields: []
+    steps:
+      - action: Select the CAPA process.
+        expected: The selected process should be highlighted.
+        fixed: true
+      - action: On the Action Pane, select New.
+        expected: The New menu should be displayed.
+        fixed: true
+      - action: Select Create level.
+        expected: A new stage should be available.
+        fixed: true
+      - action: Enter Purpose, CAPA worker group, Responsible, Notify group, Email status updates, Print on report, and Check for required activities using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The CAPA process should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/capa-set-up-case-components
+        title: Set up CAPA case components
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > CAPA management > CAPA processes, and this recipe starts with that page open.'
+      - Learn also prints Create action, Create appointment, Create event, and Create task for activities.
+      - Learn says Name comes from Purpose for a new stage and cannot be changed later.
+
+  - id: OOB-SCM-INV-CAPA-TYPE-001
+    title: Create a CAPA type
+    entity: CAPA type
+    app: Supply Chain Management
+    preconditions:
+      - The CAPA types page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?capa type\b'
+      - '(?i)^\s*set up (a |the )?capa type\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select New.
+        expected: A new CAPA type should be available.
+        fixed: true
+      - action: Enter name and description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/capa-set-up-case-components
+        title: Set up CAPA case components
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > CAPA management > CAPA types, and this recipe starts with that page open.'
+      - Learn does not print the field labels for name and description.
+      - Learn uses the same create pattern for CAPA resolution types, CAPA sources, major/minor classification codes, and CAPA root causes.
+
+  - id: OOB-SCM-INV-CAPA-CASE-001
+    title: Create a CAPA case from the CAPA management workspace
+    entity: CAPA case
+    app: Supply Chain Management
+    preconditions:
+      - The CAPA management workspace is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?capa case from (the )?capa management workspace\b'
+      - '(?i)^\s*create (a |the )?capa case\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Create new.
+        expected: The Create new menu should be displayed.
+        fixed: true
+      - action: Select CAPA case.
+        expected: The create CAPA case dialog should open.
+        fixed: true
+      - action: Enter Name, Status, Description, Priority, Parent case, CAPA category, CAPA subcategory, and CAPA process using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The CAPA case details should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/capa-manage-cases
+        title: Manage CAPA cases
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Workspaces > CAPA management, and this recipe starts with that workspace open.'
+      - Learn also prints create paths from customers, vendors, sales orders, purchase orders, return orders, released products, and nonconformances.
+      - Learn prints Opened as the default Status.
+      - 'Learn names New > CAPA case and New > Dependent CAPA case on All CAPA cases.'
+
+  - id: OOB-SCM-INV-CAPA-STAGE-001
+    title: Change the stage of a CAPA case
+    entity: CAPA case
+    app: Supply Chain Management
+    preconditions:
+      - The CAPA case details page is open.
+    triggers:
+      - '(?i)^\s*change (the )?stage of (a |the )?capa case\b'
+      - '(?i)^\s*move (a |the )?capa case to (the )?next stage\b'
+    required_fields: []
+    steps:
+      - action: On the CAPA case FastTab, select Change stage.
+        expected: The stage list should be displayed.
+        fixed: true
+      - action: Select the stage.
+        expected: The selected stage should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/capa-manage-cases
+        title: Manage CAPA cases
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to start from that page, and this recipe starts with that page open.
+      - Learn also prints Change stage on the CAPA management workspace toolbar.
+      - 'Learn says Change status > In process must be selected before the case can move through stages.'
+      - Learn describes a document or inventory result after this action, and that result is not copied into expected.
+
+  - id: OOB-SCM-INV-CAPA-WF-NEW-001
+    title: Create a CAPA case approval workflow
+    entity: CAPA case approval workflow
+    app: Supply Chain Management
+    preconditions:
+      - The Inventory management workflows page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?capa case approval workflow\b'
+      - '(?i)^\s*enable (the )?capa case approval workflow feature\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select New.
+        expected: The Create workflow dialog should open.
+        fixed: true
+      - action: Select the CAPA case approval workflow template.
+        expected: The CAPA case approval workflow template should be selected.
+        fixed: true
+      - action: Select Create workflow.
+        expected: The workflow editor should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/capa-approval-workflow
+        title: CAPA case approval workflows (preview)
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Inventory management workflows, and this recipe starts with that page open.'
+      - Learn says turn on the feature in Feature management first, with Advanced quality management already on.
+      - Learn names Approve CAPA case approval and Review CAPA case as editor elements.
+      - Learn says save the workflow and then select Activate.
+
+  - id: OOB-SCM-INV-JRN-WF-NEW-001
+    title: Create an inventory journal approval workflow
+    entity: inventory journal workflow
+    app: Supply Chain Management
+    preconditions:
+      - The Inventory management workflows page is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?inventory journal approval workflow\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The Create workflow dialog should open.
+        fixed: true
+      - action: Select the inventory journal workflow type using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/inventory-journal-workflow
+        title: Inventory journal approval workflows
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory Management > Setup > Inventory management workflows, and this recipe starts with that page open.'
+      - Learn prints Inventory tag counting journal, Inventory ownership change journal, Inventory movement journal, Inventory transfer journal, Inventory counting journal, Inventory BOM journal, and Inventory adjustment journal as workflow types.
+      - Learn says the workflow editor app launches, and does not print the editor clicks.
+      - Learn mixes Enter with Select in the type choice, and this recipe keeps the type as Test Data.
+
+  - id: OOB-SCM-INV-JRN-WF-ASSIGN-001
+    title: Assign an approval workflow to an inventory journal name
+    entity: inventory journal name
+    app: Supply Chain Management
+    preconditions:
+      - The Inventory journal names page is open.
+    triggers:
+      - '(?i)^\s*assign (an |the )?approval workflow to (an |the )?inventory journal name\b'
+      - '(?i)^\s*enable approval workflow on (an |the )?inventory journal name\b'
+    required_fields: []
+    steps:
+      - action: Select the journal name.
+        expected: The journal name settings should be displayed.
+        fixed: true
+      - action: On the General FastTab, set Approval workflow to Yes.
+        expected: Approval workflow should show Yes.
+        fixed: true
+      - action: Enter Workflow using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/inventory-journal-workflow
+        title: Inventory journal approval workflows
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Journal names > Inventory, and this recipe starts with that page open.'
+      - Learn says if prompted to approve the action, select Yes.
+      - Learn says the Workflow list shows each active workflow created in the workflow editor.
+
+  - id: OOB-SCM-INV-JRN-WF-SUBMIT-001
+    title: Submit an inventory journal for approval
+    entity: inventory journal
+    app: Supply Chain Management
+    preconditions:
+      - The inventory journal is open.
+    triggers:
+      - '(?i)^\s*submit (an |the )?inventory journal for approval\b'
+      - '(?i)^\s*submit (an |the )?inventory journal workflow\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Workflow.
+        expected: The Workflow menu should be displayed.
+        fixed: true
+      - action: Select Submit.
+        expected: The Submit dialog should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/inventory-journal-workflow
+        title: Inventory journal approval workflows
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to start from that page, and this recipe starts with that page open.
+      - Learn says the Workflow button is active when an approval workflow is associated with the journal.
+      - Learn names Approve, Reject, Request change, Delegate, Recall, and Workflow history as later workflow actions.
+
+  - id: OOB-SCM-INV-STATUS-LOC-001
+    title: Change inventory status from on-hand by location
+    entity: inventory status
+    app: Supply Chain Management
+    preconditions:
+      - The On-hand by location page is open.
+    triggers:
+      - '(?i)^\s*change inventory status from on-hand by location\b'
+      - '(?i)^\s*change inventory statuses from on-hand by location\b'
+    required_fields: []
+    steps:
+      - action: Enter Site, Warehouse, and Location using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Locations tab, select the location.
+        expected: The selected location should be highlighted.
+        fixed: true
+      - action: On the On-hand tab, select the records.
+        expected: The selected records should be highlighted.
+        fixed: true
+      - action: Select Inventory status change.
+        expected: The inventory status change should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/inventory-statuses
+        title: Inventory statuses
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Warehouse management > Inquiries and reports > On-hand by location, and this recipe starts with that page open.'
+      - Learn does not print the dialog fields after Inventory status change.
+
+  - id: OOB-SCM-INV-STATUS-JOB-001
+    title: Run the warehouse management inventory status change job
+    entity: inventory status
+    app: Supply Chain Management
+    preconditions:
+      - The Warehouse management inventory status change page is open.
+    triggers:
+      - '(?i)^\s*run (the )?warehouse management inventory status change job\b'
+      - '(?i)^\s*change inventory statuses by batch job\b'
+    required_fields: []
+    steps:
+      - action: On the Parameters FastTab, enter To inventory status using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Records to include FastTab, select Filter.
+        expected: The query editor dialog should open.
+        fixed: true
+      - action: Enter the selection criteria using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Run in background FastTab, set Batch processing to Yes.
+        expected: Batch processing should show Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/inventory-statuses
+        title: Inventory statuses
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Warehouse management > Periodic tasks > Warehouse management inventory status change, and this recipe starts with that page open.'
+      - Learn names Recurrence for a regular interval.
+      - Learn does not print OK on this procedure.
+
+  - id: OOB-SCM-INV-BATCH-DISP-001
+    title: Create a batch disposition code
+    entity: batch disposition code
+    app: Supply Chain Management
+    preconditions:
+      - The Batch disposition master page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?batch disposition code\b'
+      - '(?i)^\s*set up (a |the )?batch disposition code\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select New.
+        expected: A new batch disposition code should be available.
+        fixed: true
+      - action: Enter Batch disposition code, Description, and Batch disposition status using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/batch-disposition-codes
+        title: Use batch disposition codes to mark batches as available or unavailable
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Batch > Batch disposition master, and this recipe starts with that page open.'
+      - Learn prints Unavailable and Available for Batch disposition status.
+      - Learn says the Setup FastTab Block and Nettable options can be customized when status is Unavailable.
+
+  - id: OOB-SCM-INV-BATCH-RESET-001
+    title: Reset the batch disposition code on batches
+    entity: batch
+    app: Supply Chain Management
+    preconditions:
+      - The Batches page is open.
+    triggers:
+      - '(?i)^\s*reset (the )?batch disposition code on batches\b'
+      - '(?i)^\s*assign (a |the )?batch disposition code to batches\b'
+    required_fields: []
+    steps:
+      - action: Select the batches.
+        expected: The selected batches should be highlighted.
+        fixed: true
+      - action: On the Action Pane, open the Reset tab.
+        expected: The Reset tab should be displayed.
+        fixed: true
+      - action: Select Reset batch disposition code.
+        expected: The Change the restrictions on the inventory batch dialog should open.
+        fixed: true
+      - action: Enter New batch disposition code using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/batch-disposition-codes
+        title: Use batch disposition codes to mark batches as available or unavailable
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Warehouse management > Setup > Inventory > Batches, and this recipe starts with that page open.'
+      - Learn says Batch disposition code and Batch disposition status columns update after OK, and those results are not copied into expected.
+
+  - id: OOB-SCM-INV-WH-NEW-001
+    title: Create a warehouse for a basic layout
+    entity: warehouse
+    app: Supply Chain Management
+    preconditions:
+      - The Warehouses page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?warehouse for (a |the )?basic layout\b'
+      - '(?i)^\s*define (the )?location name format on (a |the )?warehouse\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new warehouse record should be available.
+        fixed: true
+      - action: Enter Warehouse, Name, and Site using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Enter Include aisle, Include rack, rack Format, Include shelf, and shelf Format using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/tasks/create-new-warehouse-layout
+        title: Create a new warehouse layout
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Inventory breakdown > Warehouses, and this recipe starts with that page open.'
+      - Learn names the Location names section.
+      - Learn says Warehouse cannot be changed after you create the warehouse.
+      - Learn names demo company values on this page, and those values are not copied into a step.
+
+  - id: OOB-SCM-INV-WH-WIZARD-001
+    title: Run the location wizard
+    entity: warehouse
+    app: Supply Chain Management
+    preconditions:
+      - The warehouse is open.
+    triggers:
+      - '(?i)^\s*run (the )?location wizard\b'
+      - '(?i)^\s*define warehouse locations with (the )?location wizard\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Warehouse.
+        expected: The Warehouse menu should be displayed.
+        fixed: true
+      - action: Select Location Wizard.
+        expected: The Location Wizard should open.
+        fixed: true
+      - action: Select Next.
+        expected: The next wizard page should be displayed.
+        fixed: true
+      - action: Deselect the Outbound docks option.
+        expected: Outbound docks should be cleared.
+        fixed: true
+      - action: Deselect the Bulk locations option.
+        expected: Bulk locations should be cleared.
+        fixed: true
+      - action: Select Finish.
+        expected: The wizard should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/tasks/create-new-warehouse-layout
+        title: Create a new warehouse layout
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to start from that page, and this recipe starts with that page open.
+      - Learn says select Next until you come to the option to select Finish.
+      - Learn says close the page and refresh the page after Finish.
+
+  - id: OOB-SCM-INV-BARCODE-NEW-001
+    title: Create a bar code setup
+    entity: bar code setup
+    app: Supply Chain Management
+    preconditions:
+      - The Bar codes page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?bar code setup\b'
+      - '(?i)^\s*maintain (a |the )?bar code type\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new bar code setup should be available.
+        fixed: true
+      - action: Enter Bar code setup, Description, Bar code type, Mask ID, Size, and Maximum length using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The bar code setup should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/tasks/maintain-barcode-types
+        title: Maintain bar code types
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Bar codes, and this recipe starts with that page open.
+      - Learn does not print the full navigation path for Bar codes.
+      - Learn names demo company values on this page, and those values are not copied into a step.
+
+  - id: OOB-SCM-INV-BARCODE-PARAM-001
+    title: Set the default bar code setup on inventory parameters
+    entity: inventory parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Inventory and warehouse management parameters page is open.
+    triggers:
+      - '(?i)^\s*set (the )?default bar code setup on inventory parameters\b'
+      - '(?i)^\s*assign (the )?bar code setup on inventory parameters\b'
+    required_fields: []
+    steps:
+      - action: Enter Bar code setup using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The parameters should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/tasks/maintain-barcode-types
+        title: Maintain bar code types
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Inventory and warehouse management parameters, and this recipe starts with that page open.
+      - Learn does not print the tab name for Bar code setup.
+
+  - id: OOB-SCM-INV-BST-ASSOC-001
+    title: Set a quality association for batch stability testing
+    entity: quality association
+    app: Supply Chain Management
+    preconditions:
+      - The Quality associations page is open.
+    triggers:
+      - '(?i)^\s*set (a |the )?quality association for batch stability testing\b'
+      - '(?i)^\s*create (a |the )?time-based quality association\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new quality association should be available.
+        fixed: true
+      - action: Enter Reference type, Generation type, Item code, Site, Interval (days), Generate order timing, Early test window (days), and Late test window (days) using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The quality association should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-batch-stability-testing
+        title: Batch stability testing (preview)
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to start from that page, and this recipe starts with that page open.
+      - Learn prints Inventory for Reference type and Time-based for Generation type on this procedure.
+      - Learn says Item code Table or Group, and that All is not supported for time-based associations.
+      - Learn prints Start of test window and End of interval for Generate order timing.
+      - Creating the remaining association fields is already covered by OOB-SCM-INV-QASSOC-NEW-001.
+
+  - id: OOB-SCM-INV-BST-JOB-001
+    title: Run the create stability testing schedule job
+    entity: batch stability testing
+    app: Supply Chain Management
+    preconditions:
+      - The Create stability testing schedule page is open.
+    triggers:
+      - '(?i)^\s*run (the )?create stability testing schedule job\b'
+      - '(?i)^\s*run (the )?stability testing batch job\b'
+    required_fields: []
+    steps:
+      - action: Select Filter.
+        expected: The query editor dialog should open.
+        fixed: true
+      - action: Enter the selection criteria using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-batch-stability-testing
+        title: Batch stability testing (preview)
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Periodic tasks > Batch stability management > Create stability testing schedule, and this recipe starts with that page open.'
+      - Learn says Filter is optional.
+      - Learn names the Run in the background FastTab for a recurring batch job.
+
+  - id: OOB-SCM-INV-COA-GROUP-001
+    title: Create a certificate of analysis customer group
+    entity: COA customer group
+    app: Supply Chain Management
+    preconditions:
+      - The Certificate of analysis customer groups page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?certificate of analysis customer group\b'
+      - '(?i)^\s*create (a |the )?coa customer group\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select New.
+        expected: A new COA customer group should be available.
+        fixed: true
+      - action: Enter COA customer group and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-customer-specific-coa
+        title: Customer-specific certificate of analysis (COA)
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Certificate of analysis > Certificate of analysis customer groups, and this recipe starts with that page open.'
+
+  - id: OOB-SCM-INV-COA-REQ-001
+    title: Add a customer COA requirement to a test group
+    entity: test group
+    app: Supply Chain Management
+    preconditions:
+      - The Test groups page is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?customer coa requirement to (a |the )?test group\b'
+      - '(?i)^\s*set customer-specific certificate of analysis requirements on (a |the )?test group\b'
+    required_fields: []
+    steps:
+      - action: In the lower section of the page, select a test.
+        expected: The selected test should be highlighted.
+        fixed: true
+      - action: On the toolbar, select Customer COA requirements.
+        expected: The Customer COA requirements page should open.
+        fixed: true
+      - action: On the Action Pane, select New.
+        expected: A new requirement should be available.
+        fixed: true
+      - action: Enter Customer code, Customer relation, Exclude, Use customer specific ranges, Suppress Min/Max values, Replace pass results, and Replace fail results using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-customer-specific-coa
+        title: Customer-specific certificate of analysis (COA)
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to start from that page, and this recipe starts with that page open.
+      - Learn prints All, Group, or Table for Customer code.
+      - Learn also prints Customer COA requirements on a quality order line Action Pane.

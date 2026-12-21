@@ -1,0 +1,631 @@
+area: scm-unified-pricing-enable-attributes
+recipes:
+  - id: OOB-SCM-PRICE-MIGRATE-FEATURE-001
+    title: Enable the Unified pricing management pricing rule performance and enhancement feature
+    entity: feature
+    app: Supply Chain Management
+    preconditions:
+      - The Feature management workspace is open.
+    triggers:
+      - '(?i)^\s*enable (the )?unified pricing management pricing rule performance and enhancement feature\b'
+      - '(?i)^\s*turn on (the )?unified pricing management migration feature\b'
+    required_fields: []
+    steps:
+      - action: Search for the Unified pricing management pricing rule performance and enhancement feature.
+        expected: The named feature should appear in the Feature management list.
+        fixed: true
+      - action: Select the feature.
+        expected: The feature details should be displayed.
+        fixed: true
+      - action: Select Enable.
+        expected: The Enable command should be available for the selected feature.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-migrate-to-unified-pricing-management
+        title: Migrate to Unified pricing management (preview)
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says this is a preview feature and that preview features are not meant for production use.
+      - Learn says to go to the Feature Management workspace at System administration > Workspaces > Feature management, and this recipe starts with that workspace open.
+      - Learn prints the feature name Unified pricing management pricing rule performance and enhancement on this page.
+      - The enable page prints Unified pricing management pricing rule performance enhancement for the optional feature.
+      - Learn says that when the feature is enabled, migration options from the Commerce pricing engine to Unified pricing management are unlocked, and that result is a business outcome.
+
+  - id: OOB-SCM-PRICE-MIGRATE-MAP-001
+    title: Set up price group mapping for Unified pricing management migration
+    entity: price group mapping
+    app: Supply Chain Management
+    preconditions:
+      - The Set up Price group mapping for migration page is open.
+    triggers:
+      - '(?i)^\s*set up price group mapping for (unified pricing management )?migration\b'
+      - '(?i)^\s*validate price group mapping for unified pricing management migration\b'
+    required_fields: []
+    steps:
+      - action: Resolve any duplicate mappings that the system prompts for.
+        expected: The duplicate mapping prompt should be displayed when duplicate mappings exist.
+        fixed: true
+      - action: Select Validate.
+        expected: The Validate command should be available on the mapping page.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-migrate-to-unified-pricing-management
+        title: Migrate to Unified pricing management (preview)
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Retail and Commerce > Migration > Set up Price group mapping for migration, and this recipe starts with that page open.
+      - Learn says the system automatically converts existing Commerce price groups to Unified pricing management price groups and that each new group keeps the same price group conditions as its legacy configuration.
+      - Learn says to select Validate after resolving any duplicates and before proceeding.
+      - Learn does not print the control used to resolve a duplicate mapping.
+
+  - id: OOB-SCM-PRICE-MIGRATE-RUN-001
+    title: Run Migrate Commerce Pricing Setup
+    entity: commerce pricing migration
+    app: Supply Chain Management
+    preconditions:
+      - The Migrate Commerce Pricing Setup page is open.
+    triggers:
+      - '(?i)^\s*run migrate commerce pricing setup\b'
+      - '(?i)^\s*migrate commerce pricing setup to unified pricing management\b'
+    required_fields: []
+    steps:
+      - action: Enter Effective after date, include disabled discounts, skip trade agreements, and trade agreement parameters using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select X to start the migration.
+        expected: The migration start control labeled X should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-migrate-to-unified-pricing-management
+        title: Migrate to Unified pricing management (preview)
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Retail and Commerce > Migration > Migrate Commerce Pricing Setup, and this recipe starts with that page open.
+      - Learn prints Effective after date and says to use it to select pricing rules that are still active.
+      - Learn says to choose whether or not to include disabled discounts and skip trade agreements, and does not print those control labels.
+      - Learn says that if existing trade agreements without attributes should continue to apply, configure the corresponding parameters, and does not print those parameter labels.
+      - Learn prints Select X to start the migration and does not print a longer button label.
+      - Learn says starting in Commerce version 10.0.47 shipping discounts, tender discounts, and price adjustments can also be migrated.
+      - Learn says that when migration is complete the data is migrated, and that result is a business outcome.
+
+  - id: OOB-SCM-PRICE-ATTR-PRODUCT-001
+    title: Mark a product attribute as a price attribute
+    entity: attribute
+    app: Supply Chain Management
+    preconditions:
+      - The Attributes page is open.
+    triggers:
+      - '(?i)^\s*mark (a |an |the )?product attribute as (a )?price attribute\b'
+      - '(?i)^\s*set up (a |the )?product price attribute\b'
+    required_fields: []
+    steps:
+      - action: Select an attribute in the list pane, or create a new one.
+        expected: The selected or new attribute should be displayed.
+        fixed: true
+      - action: Enter Attribute type, Can be used as price attribute, and Default value using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The Save command should be available on the Action Pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-price-attributes-setup
+        title: Price attributes for products, customers, and orders
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Product information management > Setup > Categories and attributes > Attributes, and this recipe starts with that page open.
+      - Learn says to set Can be used as price attribute to Yes.
+      - Learn does not print the create control label on the Attributes page.
+      - Learn says attribute types are maintained at Product information management > Setup > Categories and attributes > Attribute types.
+
+  - id: OOB-SCM-PRICE-ATTR-CUSTOMER-SETUP-001
+    title: Set up customer price attributes
+    entity: pricing management parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Pricing management parameters page is open.
+    triggers:
+      - '(?i)^\s*set up customer price attributes\b'
+      - '(?i)^\s*set (the )?customer attribute group on pricing management parameters\b'
+    required_fields: []
+    steps:
+      - action: Select the Price attribute tab.
+        expected: The Price attribute tab should be displayed.
+        fixed: true
+      - action: Enter Customer attribute group using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-price-attributes-setup
+        title: Price attributes for products, customers, and orders
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Pricing management > Setup > Pricing management parameters, and this recipe starts with that page open.
+      - Learn says to first set up the attributes on the Attributes page with Can be used as price attribute set to Yes, then create a customer price attribute group on Attribute groups and add each relevant attribute on the Attributes FastTab.
+      - Learn says there can be only one customer attribute group and that it applies to all customers.
+      - Learn does not print a Save label for this parameters step.
+
+  - id: OOB-SCM-PRICE-ATTR-CUSTOMER-VALUE-001
+    title: Assign customer price attribute values to a customer
+    entity: customer
+    app: Supply Chain Management
+    preconditions:
+      - The customer is open.
+    triggers:
+      - '(?i)^\s*assign customer price attribute values\b'
+      - '(?i)^\s*set customer price attributes on (a |the )?customer\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, on the Price tab, select Customer attributes.
+        expected: The customer attributes list should be displayed.
+        fixed: true
+      - action: Select a customer attribute in the list pane.
+        expected: The Value FastTab should be displayed.
+        fixed: true
+      - action: Enter Value using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-price-attributes-setup
+        title: Price attributes for products, customers, and orders
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Sales and marketing > Customers > All customers and select a customer, and this recipe starts with the customer open.
+      - Learn says to repeat the attribute selection until all required attribute values are assigned.
+      - Learn says customer price attributes are initially assigned the default value set up for the attribute.
+
+  - id: OOB-SCM-PRICE-ATTR-ORDER-SETUP-001
+    title: Set the sales order attribute group
+    entity: pricing management parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Pricing management parameters page is open.
+    triggers:
+      - '(?i)^\s*set (the )?sales order attribute group\b'
+      - '(?i)^\s*set up sales order price attributes\b'
+    required_fields: []
+    steps:
+      - action: Select the Price attribute tab.
+        expected: The Price attribute tab should be displayed.
+        fixed: true
+      - action: Enter Sales order attribute group using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-price-attributes-setup
+        title: Price attributes for products, customers, and orders
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Pricing management > Setup > Pricing management parameters, and this recipe starts with that page open.
+      - Learn says there can be only one sales order attribute group and that it applies to all sales orders.
+      - Learn says an attribute group cannot serve as both the sales order attribute group and the sales line attribute group.
+
+  - id: OOB-SCM-PRICE-ATTR-ORDER-VALUE-001
+    title: Assign sales order price attribute values
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^\s*assign sales order price attribute values\b'
+      - '(?i)^\s*set sales order attributes on (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, on the Price tab, select Sales order attributes.
+        expected: The sales order attributes list should be displayed.
+        fixed: true
+      - action: Select a sales order price attribute in the list pane.
+        expected: The Value FastTab should be displayed.
+        fixed: true
+      - action: Enter Value using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-price-attributes-setup
+        title: Price attributes for products, customers, and orders
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Sales and marketing > Orders > All sales orders and select an order or create a new one, and this recipe starts with the sales order open.
+      - Learn says that on the Value FastTab the attribute value is edited for the customer, and that wording is copied as Learn prints it.
+      - Learn says to repeat until all required attribute values are assigned.
+
+  - id: OOB-SCM-PRICE-ATTR-LINE-SETUP-001
+    title: Set the sales line attribute group
+    entity: pricing management parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Pricing management parameters page is open.
+    triggers:
+      - '(?i)^\s*set (the )?sales line attribute group\b'
+      - '(?i)^\s*set up sales order line price attributes\b'
+    required_fields: []
+    steps:
+      - action: Select the Price attribute tab.
+        expected: The Price attribute tab should be displayed.
+        fixed: true
+      - action: Enter Sales line attribute group using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-price-attributes-setup
+        title: Price attributes for products, customers, and orders
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Pricing management > Setup > Pricing management parameters, and this recipe starts with that page open.
+      - Learn says there can be only one sales line attribute group.
+      - Learn says that if the same group is selected for Sales order attribute group and Sales line attribute group, the message Sales order attribute group and sales line attribute group should not be the same is shown.
+      - Learn says every attribute in those groups must use an attribute type whose data type is Decimal, Integer, Text, or TrueFalse.
+
+  - id: OOB-SCM-PRICE-ATTRGROUP-NEW-001
+    title: Create a price attribute group
+    entity: price attribute group
+    app: Supply Chain Management
+    preconditions:
+      - The Price attribute groups page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?price attribute group\b'
+      - '(?i)^\s*add (a |the )?price attribute group\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: A new price attribute group header should be displayed.
+        fixed: true
+      - action: Enter Price attribute group using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the General FastTab, enter Friendly name, Description, Help text, and Sales order matching scope using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The Save command should be available on the Action Pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-price-attribute-groups
+        title: Price attribute groups
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Pricing management > Setup > Price attribute groups > Price attribute groups, and this recipe starts with that page open.
+      - Learn says Price attribute group and Sales order matching scope become read-only after the group is saved.
+      - Learn says Sales order matching scope values are Header and Line.
+      - Learn says Validated cannot be edited directly and is set to No when a new group is created.
+
+  - id: OOB-SCM-PRICE-ATTRGROUP-ADD-001
+    title: Add attributes to a price attribute group
+    entity: price attribute group
+    app: Supply Chain Management
+    preconditions:
+      - The price attribute group is open.
+    triggers:
+      - '(?i)^\s*add attributes to (a |the )?price attribute group\b'
+      - '(?i)^\s*add (a |the )?price attribute to (a |the )?price attribute group\b'
+    required_fields: []
+    steps:
+      - action: On the Attributes FastTab, select Add.
+        expected: The Add price attribute dialog box should open.
+        fixed: true
+      - action: Select the checkbox for each attribute to add.
+        expected: The selected attribute checkboxes should show the selected state.
+        fixed: true
+      - action: Select Update.
+        expected: The Add price attribute dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-price-attribute-groups
+        title: Price attribute groups
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Add opens the Add price attribute dialog box, which shows attributes that match the selected scope and provides filtering controls.
+      - Learn also names Remove, Move up, and Move down on the Attributes FastTab toolbar.
+      - Learn does not print a Save label after Update.
+
+  - id: OOB-SCM-PRICE-ATTRGROUP-VALIDATE-001
+    title: Validate a price attribute group
+    entity: price attribute group
+    app: Supply Chain Management
+    preconditions:
+      - The price attribute group is open.
+    triggers:
+      - '(?i)^\s*validate (a |the )?price attribute group\b'
+      - '(?i)^\s*run validation on (a |the )?price attribute group\b'
+    required_fields: []
+    steps:
+      - action: Select Validation on the Action Pane.
+        expected: The Validation command should be available on the Action Pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-price-attribute-groups
+        title: Price attribute groups
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says that if the check passes, the system sets Validated to Yes, and that result is a business outcome.
+      - Learn says only validated groups are active and can be used in pricing rules.
+
+  - id: OOB-SCM-PRICE-REBATE-FEATURE-001
+    title: Enable non-attribute based rebate management deals for Unified pricing
+    entity: feature
+    app: Supply Chain Management
+    preconditions:
+      - The Feature management workspace is open.
+    triggers:
+      - '(?i)^\s*enable non-attribute based rebate management deals for unified pricing\b'
+      - '(?i)^\s*turn on non-attribute based rebate management deals\b'
+    required_fields: []
+    steps:
+      - action: Enable the Unified pricing management and Enable non-attribute based rebate management deals for Unified pricing scenario features.
+        expected: The named features should be available in the Feature management workspace.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-enable-standard-rebates
+        title: Enable non-attribute based rebate management deals in Unified pricing management
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to the Feature management workspace, and this recipe starts with that workspace open.
+      - Learn does not print the enable control label on this page.
+      - Learn says Enable non-attribute based rebate management deals for Unified pricing scenario cannot be enabled if Unified pricing management is disabled.
+      - Learn says Unified pricing management cannot be disabled if Enable non-attribute based rebate management deals for Unified pricing scenario is enabled.
+
+  - id: OOB-SCM-PRICE-REBATE-DEALTYPE-001
+    title: Select an attribute or non-attribute rebate deal type
+    entity: rebate management deal
+    app: Supply Chain Management
+    preconditions:
+      - The All rebate management deals page is open.
+    triggers:
+      - '(?i)^\s*select (an |the )?(attribute or )?non-attribute rebate deal type\b'
+      - '(?i)^\s*create (a |the )?non-attribute based rebate deal\b'
+    required_fields: []
+    steps:
+      - action: Enter Type of rebate management deal using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-enable-standard-rebates
+        title: Enable non-attribute based rebate management deals in Unified pricing management
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to the All rebate management deals page, and this recipe starts with that page open.
+      - Learn names Non-attribute based customer rebate deals, Non-attribute based customer royalty deals, Customer rebate deals, Customer royalty deals, and Vendor rebate deals.
+      - Learn says the Attribute-based rebate column shows the status of each rebate deal.
+      - Learn says to process, post, or cancel multiple rebate management deals from Rebate management after expanding Periodic tasks, and does not print those command labels.
+
+  - id: OOB-SCM-PRICE-CUSTGROUP-NEW-001
+    title: Create a customer or product price attribute group
+    entity: customer price attribute group
+    app: Supply Chain Management
+    preconditions:
+      - The Customer price attribute groups page or the Product price attribute groups page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?customer price attribute group\b'
+      - '(?i)^\s*create (a |the )?product price attribute group\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: A new group header should be displayed.
+        fixed: true
+      - action: Enter Price attribute group using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the General FastTab, enter Friendly name, Description, and Help text using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The Save command should be available on the Action Pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-customer-product-attribute-groups
+        title: Customer and product price attribute groups
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Pricing management > Setup > Price attribute groups > Customer price attribute groups or Product price attribute groups, and this recipe starts with the matching page open.
+      - Learn says Sales order matching scope is read-only and is always Header for a customer price attribute group and always Line for a product price attribute group.
+      - Learn says Price attribute group becomes read-only after the group is saved.
+
+  - id: OOB-SCM-PRICE-CUSTGROUP-VALUES-001
+    title: Set attribute values on a customer or product price attribute group
+    entity: customer price attribute group
+    app: Supply Chain Management
+    preconditions:
+      - The customer or product price attribute group is open.
+    triggers:
+      - '(?i)^\s*set attribute values on (a |the )?(customer|product) price attribute group\b'
+      - '(?i)^\s*enter values for (a |the )?(customer|product) price attribute group\b'
+    required_fields: []
+    steps:
+      - action: On the Attributes FastTab, select Add.
+        expected: The Add price attribute dialog box should open.
+        fixed: true
+      - action: Select the checkbox for each attribute to add.
+        expected: The selected attribute checkboxes should show the selected state.
+        fixed: true
+      - action: Select Update.
+        expected: The Add price attribute dialog box should close.
+        fixed: true
+      - action: Enter Value, Enable multiple selections, and Values using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-customer-product-attribute-groups
+        title: Customer and product price attribute groups
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Preview matching results is updated as attributes and values are set.
+      - Learn names Exclude, Include, All variants, Product master, and Exclude values in selected lines.
+      - Learn says an exclusion prefix is an exclamation mark before the value.
+      - Learn says Validation on the Action Pane is used after attributes are arranged.
+
+  - id: OOB-SCM-PRICE-CUSTOM-SCHEMA-001
+    title: Generate a Commerce channel schema SQL script for a custom pricing attribute
+    entity: commerce channel schema
+    app: Supply Chain Management
+    preconditions:
+      - The Commerce channel schema page is open.
+    triggers:
+      - '(?i)^\s*generate (a |the )?commerce channel schema sql script for (a |the )?custom pricing attribute\b'
+      - '(?i)^\s*generate (the )?channel database extension sql script\b'
+    required_fields: []
+    steps:
+      - action: Select the Commerce channel to update.
+        expected: The selected Commerce channel should be displayed.
+        fixed: true
+      - action: On the Channel database extension SQL script tab, select Generate SQL script.
+        expected: The Generate SQL script command should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-support-custom-attributes
+        title: Add custom pricing attributes for Dynamics 365 Commerce Point of Sale
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open the Commerce channel schema page in headquarters, and this recipe starts with that page open.
+      - Learn says to apply the generated script to the channel database and does not print that apply control.
+      - Learn says not to add the field directly to the standard table in the ax schema.
+      - The remaining numbered steps on this page are developer steps for request handlers, X++ classes, CDX files, and SQL updates.
+
+  - id: OOB-SCM-PRICE-CUSTOM-ATTRGROUP-001
+    title: Add a custom pricing attribute to a price attribute group
+    entity: price attribute group
+    app: Supply Chain Management
+    preconditions:
+      - The Price attribute groups page is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?custom pricing attribute to (a |the )?price attribute group\b'
+      - '(?i)^\s*configure (a |the )?custom pricing attribute on (a |the )?price attribute group\b'
+    required_fields: []
+    steps:
+      - action: Select the price attribute group to update.
+        expected: The selected price attribute group should be displayed.
+        fixed: true
+      - action: On the Attributes FastTab, add the custom pricing attribute.
+        expected: The Attributes FastTab should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-support-custom-attributes
+        title: Add custom pricing attributes for Dynamics 365 Commerce Point of Sale
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Pricing management > Setup > Price attribute groups > Price attribute groups, and this recipe starts with that page open.
+      - Learn says to add the custom pricing attribute on the Attributes FastTab and does not print the Add control on this section.
+      - Learn says to repeat these steps for each price attribute group that should use the custom attribute.
+      - Learn says to build the extension models and restart Internet Information Services before this page work, and those steps are not user navigation in Supply Chain Management.
+
+  - id: OOB-SCM-PRICE-CUSTOM-JOB-001
+    title: Run the 1210 Pricing management distribution job
+    entity: distribution schedule
+    app: Supply Chain Management
+    preconditions:
+      - The Distribution schedule page is open.
+    triggers:
+      - '(?i)^\s*run (the )?1210 pricing management (distribution )?job\b'
+      - '(?i)^\s*synchronize custom pricing attributes with (the )?1210 pricing management job\b'
+    required_fields: []
+    steps:
+      - action: Select the 1210 Pricing management job.
+        expected: The 1210 Pricing management job should be listed on the Distribution schedule page.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-support-custom-attributes
+        title: Add custom pricing attributes for Dynamics 365 Commerce Point of Sale
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Retail and Commerce > Retail and Commerce IT > Distribution schedule, and this recipe starts with that page open.
+      - Learn does not print the run control label on this page.
+      - Learn also says to run the 9999 All jobs job and to confirm that GUPPRICINGATTRIBUTELINK.TypeName is set to Customization.
+      - Learn says to verify in POS that the expected price or auto charge is applied, and that result is a business outcome.
+
+  - id: OOB-SCM-PRICE-GROUP-NEW-001
+    title: Create a Unified pricing management price group
+    entity: price group
+    app: Supply Chain Management
+    preconditions:
+      - The All price groups page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?(unified pricing management )?price group\b'
+      - '(?i)^\s*set up (a |the )?price group for unified pricing management\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: A new price group header should be displayed.
+        fixed: true
+      - action: Enter Price group, Name, and Rank using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Conditions FastTab, enter Price attribute group, Value, and Enable multiple selections using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-price-groups-set-up
+        title: Set up price groups for Unified pricing management
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Pricing management > During-sales pricing > Price groups > All price groups, and this recipe starts with that page open.
+      - Learn says Price group can be edited only when a new record is created.
+      - Learn says a larger Rank value is a higher priority.
+      - Learn names the Trade agreement lines, Price adjustments, and Discounts FastTabs.
+      - Learn says the Shipping discounts and Tender discounts FastTabs have no effect in the current version.
+      - Learn does not print a Save label on this page.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-pricing-management-overview
+    reason: Overview page, no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-pricing-management-enable
+    reason: Administration-only Feature management page with no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-price-attributes-overview
+    reason: Overview page, no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-custom-request-handler-example
+    reason: Developer page that provides sample request handler code and has no user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/unified-pricing-management/upm-price-groups-overview
+    reason: Overview page, no numbered user action sequence.

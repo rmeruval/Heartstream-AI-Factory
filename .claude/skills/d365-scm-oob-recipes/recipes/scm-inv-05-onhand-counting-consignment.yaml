@@ -1,0 +1,698 @@
+area: scm-inventory-onhand-counting-consignment
+recipes:
+  - id: OOB-SCM-INV-ONHAND-LIST-001
+    title: Query on-hand inventory
+    entity: on-hand list
+    app: Supply Chain Management
+    preconditions:
+      - The On-hand list page is open.
+    triggers:
+      - '(?i)^\s*query on-hand inventory\b'
+      - '(?i)^\s*check on-hand inventory for (an |the )?item\b'
+    required_fields: []
+    steps:
+      - action: On the Filters pane, enter the product and location filters using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Filters pane, select Apply.
+        expected: The on-hand list should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/inventory-on-hand-list
+        title: Inventory on-hand list
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Inquiries and reports > On-hand list, and this recipe starts with that page open.'
+      - Learn also names Add and Remove on the Filters pane.
+      - Learn names demo company values on this page, and those values are not copied into a step.
+
+  - id: OOB-SCM-INV-ONHAND-DIM-001
+    title: Select dimensions on the on-hand list
+    entity: on-hand list
+    app: Supply Chain Management
+    preconditions:
+      - The On-hand list page is open.
+    triggers:
+      - '(?i)^\s*select dimensions on (the )?on-hand list\b'
+      - '(?i)^\s*change columns on (the )?on-hand list\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Dimensions.
+        expected: The Dimension display dialog should open.
+        fixed: true
+      - action: Enter the dimensions and the keep-selection option using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/inventory-on-hand-list
+        title: Inventory on-hand list
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to start from that page, and this recipe starts with that page open.
+      - Learn prints Save setup Yes to keep the selection the next time the page opens, and that option is the keep-selection field in the step.
+      - The Check the availability of stock page also names Dimensions on the Action Pane for the same list.
+
+  - id: OOB-SCM-INV-ONHAND-TRANS-001
+    title: Open inventory transactions from the on-hand list
+    entity: on-hand list
+    app: Supply Chain Management
+    preconditions:
+      - The On-hand list page is open.
+    triggers:
+      - '(?i)^\s*open inventory transactions from (the )?on-hand list\b'
+      - '(?i)^\s*view transactions from (the )?on-hand list\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Transactions.
+        expected: The Inventory transactions page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/inventory-on-hand-list
+        title: Inventory on-hand list
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to start from that page, and this recipe starts with that page open.
+      - Learn says the same filters and dimensions are applied.
+      - Learn also prints Warehouse transactions on the Action Pane.
+
+  - id: OOB-SCM-INV-ONHAND-PHYS-001
+    title: Check physical on-hand inventory
+    entity: physical on-hand inventory
+    app: Supply Chain Management
+    preconditions:
+      - The Physical on-hand inventory page is open.
+    triggers:
+      - '(?i)^\s*check physical on-hand inventory\b'
+      - '(?i)^\s*open physical on-hand inventory\b'
+    required_fields: []
+    steps:
+      - action: Enter Item number, Site, and Warehouse using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Refresh.
+        expected: The physical on-hand inventory should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/tasks/check-availability-stock
+        title: Check the availability of stock
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Warehouse management > Inquiries and reports > Physical on-hand inventory, and this recipe starts with that page open.'
+      - Learn names Display Dimensions on the Action Pane to change columns.
+
+  - id: OOB-SCM-INV-TRANS-DET-001
+    title: Open inventory transaction details
+    entity: inventory transaction
+    app: Supply Chain Management
+    preconditions:
+      - The Inventory transactions page is open.
+    triggers:
+      - '(?i)^\s*open inventory transaction details\b'
+      - '(?i)^\s*open (the )?transaction details page\b'
+    required_fields: []
+    steps:
+      - action: On the Filters pane, enter the filters using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Apply.
+        expected: The inventory transactions should be listed.
+        fixed: true
+      - action: Select the transaction.
+        expected: The selected transaction should be highlighted.
+        fixed: true
+      - action: On the Action Pane, select Transaction details.
+        expected: The Transaction details page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/inventory-transactions-details
+        title: Inventory transaction details
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Inquiries and reports > Transactions, and this recipe starts with that page open.'
+
+  - id: OOB-SCM-INV-MOVE-JRN-001
+    title: Create an inventory movement journal
+    entity: inventory movement journal
+    app: Supply Chain Management
+    preconditions:
+      - The Movement page is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?inventory movement journal\b'
+      - '(?i)^\s*initialize stock levels in (the )?warehouse\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The journal header dialog should open.
+        fixed: true
+      - action: Enter Name and Offset account using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The journal should be displayed.
+        fixed: true
+      - action: Select New.
+        expected: A new journal line should be available.
+        fixed: true
+      - action: Enter Item number, Site, Warehouse, Location, and Quantity using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The journal line should remain displayed.
+        fixed: true
+      - action: Select Post.
+        expected: The Post dialog should open.
+        fixed: true
+      - action: Select OK.
+        expected: The dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/tasks/initialize-stock-levels-warehouse
+        title: Initialize stock levels in the warehouse
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Journal entries > Items > Movement, and this recipe starts with that page open.'
+      - Learn names demo company values on this page, and those values are not copied into a step.
+      - Learn names Transfer all posting errors to a new journal on the Post dialog.
+      - Learn describes a document or inventory result after this action, and that result is not copied into expected.
+
+  - id: OOB-SCM-INV-TO-LINK-001
+    title: Add sales order lines to a transfer order
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^\s*add sales order lines to (a |the )?transfer order\b'
+      - '(?i)^\s*link transfer order lines with sales order lines\b'
+    required_fields: []
+    steps:
+      - action: On the Sales order lines FastTab, select the lines.
+        expected: The selected lines should be highlighted.
+        fixed: true
+      - action: On the toolbar of the Sales order lines FastTab, select Product and supply.
+        expected: The Product and supply menu should be displayed.
+        fixed: true
+      - action: Select New.
+        expected: The New menu should be displayed.
+        fixed: true
+      - action: Select Transfer order.
+        expected: The transfer order dialog should open.
+        fixed: true
+      - action: Enter From warehouse, To warehouse, Add to an existing transfer order, Ship date, and Reserve items automatically using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/pair-transfer-and-sales-lines
+        title: Link transfer order lines with sales order lines
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Sales and marketing > Sales orders > All sales orders, and this recipe starts with that page open.'
+      - Learn says To warehouse should be selected by default from the sales order line.
+
+  - id: OOB-SCM-INV-TO-RELATED-001
+    title: View transfer orders related to a sales order
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^\s*view transfer orders related to (a |the )?sales order\b'
+      - '(?i)^\s*open related transfer orders from (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: On the Sales order lines FastTab toolbar, select Product and supply.
+        expected: The Product and supply menu should be displayed.
+        fixed: true
+      - action: Select View.
+        expected: The View menu should be displayed.
+        fixed: true
+      - action: Select Related transfer orders.
+        expected: The paired transfer order and sales order lines should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/pair-transfer-and-sales-lines
+        title: Link transfer order lines with sales order lines
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to start from that page, and this recipe starts with that page open.
+      - 'Learn also prints Inventory > Related sales order on a transfer order line.'
+
+  - id: OOB-SCM-INV-XFER-JRN-001
+    title: Create an inventory transfer journal
+    entity: inventory transfer journal
+    app: Supply Chain Management
+    preconditions:
+      - The Transfer page is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?inventory transfer journal\b'
+      - '(?i)^\s*transfer physical inventory within (the )?warehouse\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select New.
+        expected: The journal header dialog should open.
+        fixed: true
+      - action: Enter Name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The journal should be displayed.
+        fixed: true
+      - action: On the Journal lines FastTab, select New.
+        expected: A new journal line should be available.
+        fixed: true
+      - action: Enter Item number, From site, To site, From warehouse, To warehouse, From location, To location, Quantity, and License plate using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The journal line should remain displayed.
+        fixed: true
+      - action: On the Action Pane, select Post.
+        expected: The Post dialog should open.
+        fixed: true
+      - action: Select OK.
+        expected: The dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/tasks/transfer-physical-inventory-within-warehouse
+        title: Transfer physical inventory within the warehouse
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Journal entries > Items > Transfer, and this recipe starts with that page open.'
+      - Learn names demo company values on this page, and those values are not copied into a step.
+      - Learn names License plate on the Line details Inventory dimensions tab under From inventory dimensions.
+      - Learn describes a document or inventory result after this action, and that result is not copied into expected.
+
+  - id: OOB-SCM-INV-ADJ-JRN-001
+    title: Create an inventory adjustment journal
+    entity: inventory adjustment journal
+    app: Supply Chain Management
+    preconditions:
+      - The Inventory adjustment page is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?inventory adjustment journal\b'
+      - '(?i)^\s*adjust stock levels in (the )?warehouse\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The journal header dialog should open.
+        fixed: true
+      - action: Enter Name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The journal should be displayed.
+        fixed: true
+      - action: Select New.
+        expected: A new journal line should be available.
+        fixed: true
+      - action: Enter Item number, Site, Warehouse, and Quantity using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Validate.
+        expected: The Validate dialog should open.
+        fixed: true
+      - action: Select OK.
+        expected: The dialog should close.
+        fixed: true
+      - action: Select Post.
+        expected: The Post dialog should open.
+        fixed: true
+      - action: Select OK.
+        expected: The dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/tasks/adjust-stock-levels-warehouse-basic-warehousing
+        title: Adjust stock levels in the warehouse (basic warehousing)
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Journal entries > Items > Inventory adjustment, and this recipe starts with that page open.'
+      - Learn names demo company values on this page, and those values are not copied into a step.
+      - Learn names cost price as a field that can be changed on the line.
+      - Learn describes a document or inventory result after this action, and that result is not copied into expected.
+
+  - id: OOB-SCM-INV-COUNT-JRN-001
+    title: Create an inventory counting journal
+    entity: inventory counting journal
+    app: Supply Chain Management
+    preconditions:
+      - The Counting page is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?inventory counting journal\b'
+      - '(?i)^\s*count inventory in (a |the )?warehouse\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The journal header dialog should open.
+        fixed: true
+      - action: Enter Name and Worker using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The journal should be displayed.
+        fixed: true
+      - action: Select New.
+        expected: A new journal line should be available.
+        fixed: true
+      - action: Enter Item number, Site, Warehouse, Location, and Counted using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The journal line should remain displayed.
+        fixed: true
+      - action: Select Post.
+        expected: The Post dialog should open.
+        fixed: true
+      - action: Select OK.
+        expected: The dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/tasks/count-inventory-warehouse
+        title: Count inventory in a warehouse
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Journal entries > Item counting > Counting, and this recipe starts with that page open.'
+      - Learn names demo company values on this page, and those values are not copied into a step.
+      - Learn says Quantity updates when Counted differs from On-hand.
+      - Learn describes a document or inventory result after this action, and that result is not copied into expected.
+
+  - id: OOB-SCM-INV-COUNT-GRP-001
+    title: Create a counting group
+    entity: counting group
+    app: Supply Chain Management
+    preconditions:
+      - The Counting groups page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?counting group\b'
+      - '(?i)^\s*set up (a |the )?counting group\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new counting group should be available.
+        fixed: true
+      - action: Enter Counting group, Name, Counting code, and Counting period using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The counting group should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/tasks/define-inventory-counting-processes
+        title: Define inventory counting processes
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Inventory > Counting groups, and this recipe starts with that page open.'
+      - Learn prints Manual, Period, Zero in stock, and Minimum as counting code values, and does not print the Counting code field label.
+      - Learn says Counting period is used when Counting code is Period.
+
+  - id: OOB-SCM-INV-COUNT-NAME-001
+    title: Create a counting journal name
+    entity: inventory journal name
+    app: Supply Chain Management
+    preconditions:
+      - The Inventory journal names page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?counting journal name\b'
+      - '(?i)^\s*set (the )?standard counting journal name\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new journal name should be available.
+        fixed: true
+      - action: Enter Name, Description, Journal type, Voucher series, and Detail level using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The journal name should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/tasks/define-inventory-counting-processes
+        title: Define inventory counting processes
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Journal names > Inventory, and this recipe starts with that page open.'
+      - Learn prints Counting for Journal type on this procedure.
+      - Learn prints Manual, Automatic, and Explosion as reservation values, and does not print that field label.
+      - Learn also names Counting on the Journals tab of Inventory and warehouse management parameters as the default counting journal name.
+      - Learn names Lock items during count on the General tab of those parameters.
+
+  - id: OOB-SCM-INV-COUNT-ITEM-001
+    title: Set the counting group on a released product
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The released product is open.
+    triggers:
+      - '(?i)^\s*set (the )?counting group on (a |the )?released product\b'
+      - '(?i)^\s*set (the )?counting policy for (an |the )?item\b'
+    required_fields: []
+    steps:
+      - action: Select Edit.
+        expected: The released product should be editable.
+        fixed: true
+      - action: Expand the Manage inventory FastTab.
+        expected: The Manage inventory FastTab should be displayed.
+        fixed: true
+      - action: Enter Counting group using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The released product should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/tasks/define-inventory-counting-processes
+        title: Define inventory counting processes
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Products > Released products, and this recipe starts with that page open.'
+      - Learn says the item must be inventory tracked.
+
+  - id: OOB-SCM-INV-OWN-JRN-001
+    title: Create an inventory ownership change journal from production orders
+    entity: inventory ownership change journal
+    app: Supply Chain Management
+    preconditions:
+      - The Inventory ownership change page is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?inventory ownership change journal from production orders\b'
+      - '(?i)^\s*change (the )?ownership of consignment inventory based on production demand\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The journal header dialog should open.
+        fixed: true
+      - action: Enter Name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The journal should be displayed.
+        fixed: true
+      - action: Select Functions.
+        expected: The Functions menu should be displayed.
+        fixed: true
+      - action: Select Create journal lines from production orders.
+        expected: The create lines dialog should open.
+        fixed: true
+      - action: Enter Inventory issue statuses to include using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The dialog should close.
+        fixed: true
+      - action: Select Post.
+        expected: The Post dialog should open.
+        fixed: true
+      - action: Select OK.
+        expected: The dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/tasks/change-ownership-consignment
+        title: Change the ownership of consignment inventory based on production demand
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Journal entries > Items > Inventory ownership change, and this recipe starts with that page open.'
+      - Learn says Name must be an inventory journal name with journal type Ownership change.
+      - Learn names Records to include as additional filtering.
+      - Learn describes a document or inventory result after this action, and that result is not copied into expected.
+
+  - id: OOB-SCM-INV-CONS-RO-001
+    title: Create a consignment replenishment order
+    entity: consignment replenishment order
+    app: Supply Chain Management
+    preconditions:
+      - The Consignment replenishment orders page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?consignment replenishment order\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The journal header dialog should open.
+        fixed: true
+      - action: Enter Vendor account using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The order should be displayed.
+        fixed: true
+      - action: Select Add line.
+        expected: A new line should be available.
+        fixed: true
+      - action: Enter Item number, Quantity, Requested delivery date, and Confirmed delivery date using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/tasks/create-consignment-replenishment-order
+        title: Create a consignment replenishment order
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Procurement and sourcing > Consignment > Consignment replenishment orders, and this recipe starts with that page open.'
+      - Learn names demo company values on this page, and those values are not copied into a step.
+      - Learn says the vendor must be registered as an owner on the Inventory owners page.
+      - Learn says the item must be set up for consignment inventory.
+      - Learn says refresh the page to show Owner on the Inventory dimensions tab.
+
+  - id: OOB-SCM-INV-CONS-RECEIPT-001
+    title: Receive a consignment replenishment order
+    entity: consignment replenishment order
+    app: Supply Chain Management
+    preconditions:
+      - The consignment replenishment order is open.
+    triggers:
+      - '(?i)^\s*receive (a |the )?consignment replenishment order\b'
+      - '(?i)^\s*post (a |the )?product receipt for (a |the )?consignment replenishment order\b'
+    required_fields: []
+    steps:
+      - action: Select Product receipt.
+        expected: The Product receipt dialog should open.
+        fixed: true
+      - action: Enter External product receipt and Quantity using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/tasks/create-consignment-replenishment-order
+        title: Create a consignment replenishment order
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to start from that page, and this recipe starts with that page open.
+      - Learn says Quantity can be lower than the remaining quantity.
+      - Learn describes a document or inventory result after this action, and that result is not copied into expected.
+
+  - id: OOB-SCM-INV-CONS-VENDOR-001
+    title: View products received from consignment inventory
+    entity: consignment inventory
+    app: Supply Chain Management
+    preconditions:
+      - The Products received from consignment inventory page is open.
+    triggers:
+      - '(?i)^\s*view products received from consignment inventory\b'
+      - '(?i)^\s*monitor consignment inventory using vendor collaboration\b'
+    required_fields: []
+    steps:
+      - action: Select View purchase order.
+        expected: The purchase order should open.
+        fixed: true
+      - action: Expand the Line details section.
+        expected: The Line details section should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/tasks/monitor-consignment-inventory-vendor-collaboration
+        title: Monitor consignment inventory using vendor collaboration
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Vendor collaboration > Consignment inventory > Products received from consignment inventory, and this recipe starts with that page open.'
+      - Learn says the line is marked as Consignment.
+
+  - id: OOB-SCM-INV-LOC-CAP-001
+    title: Set default location capacity on inventory parameters
+    entity: inventory parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Inventory and warehouse management parameters page is open.
+    triggers:
+      - '(?i)^\s*set default location capacity on inventory parameters\b'
+      - '(?i)^\s*set (the )?standard location width depth and height\b'
+    required_fields: []
+    steps:
+      - action: Select the Locations tab.
+        expected: The Locations tab should be displayed.
+        fixed: true
+      - action: Enter Standard width, Standard depth, and Standard height using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The parameters should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/tasks/create-new-warehouse-layout
+        title: Create a new warehouse layout
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Inventory and warehouse management parameters, and this recipe starts with that page open.'

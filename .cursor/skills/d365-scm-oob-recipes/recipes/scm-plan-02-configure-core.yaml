@@ -1,0 +1,636 @@
+area: scm-master-planning-configure-core
+recipes:
+  - id: OOB-SCM-PLAN-CAPLOAD-DAYS-001
+    title: Set the number of days on Capacity load
+    entity: resource
+    app: Supply Chain Management
+    preconditions:
+      - The Resources page is open.
+    triggers:
+      - '(?i)^\s*set (the )?number of days on capacity load\b'
+      - '(?i)^\s*open capacity load for (a |the )?resource\b'
+    required_fields: []
+    steps:
+      - action: Select a resource to inspect.
+        expected: The resource should be selected.
+        fixed: true
+      - action: On the Action Pane, on the Resource tab, in the View group, select Capacity load.
+        expected: The Capacity load page should open.
+        fixed: true
+      - action: Enter Number of days using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/make-to-order-supply-automation
+        title: Make-to-order supply automation
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Organization administration > Resources > Resources, and this recipe starts with that page open.
+      - Learn says the Number of days value is saved in memory.
+      - Learn also describes the same Number of days filter on resource groups from Organization administration > Resources > Resource groups.
+
+  - id: OOB-SCM-PLAN-NEGDAYS-PLAN-001
+    title: Set negative days on a master plan
+    entity: master plan
+    app: Supply Chain Management
+    preconditions:
+      - The Master plans page is open.
+    triggers:
+      - '(?i)^\s*set negative days on (a |the )?master plan\b'
+      - '(?i)^\s*set delay tolerance at (the )?master plan level\b'
+    required_fields: []
+    steps:
+      - action: Select a master plan in the list pane.
+        expected: The master plan should be selected.
+        fixed: true
+      - action: On the Time fences in days FastTab, set the Negative days option to Yes.
+        expected: The Negative days option should be set to Yes.
+        fixed: true
+      - action: Enter the number of negative days using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/make-to-order-supply-automation
+        title: Make-to-order supply automation
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Setup > Plans > Master plans, and this recipe starts with that page open.
+      - Learn says negative days on the Master plans page override item coverage and coverage group settings when the plan runs.
+
+  - id: OOB-SCM-PLAN-PEGGING-GROUP-001
+    title: Set the pegging sequence on a coverage group
+    entity: coverage group
+    app: Supply Chain Management
+    preconditions:
+      - The Coverage groups page is open.
+    triggers:
+      - '(?i)^\s*set (the )?pegging sequence on (a |the )?coverage group\b'
+      - '(?i)^\s*configure consume on-hand inventory (and|or) use latest supply\b'
+    required_fields: []
+    steps:
+      - action: Select a group in the list pane.
+        expected: The coverage group should be selected.
+        fixed: true
+      - action: Enter Consume on-hand inventory and Use latest supply on the General FastTab using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/make-to-order-supply-automation
+        title: Make-to-order supply automation
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Setup > Coverage > Coverage groups, and this recipe starts with that page open.
+      - Learn names Consume on-hand inventory and Use latest supply in the Pegging sequence section of the General FastTab.
+      - Learn also describes Override pegging sequence on Item coverage and on Master plans.
+
+  - id: OOB-SCM-PLAN-DYNPOS-ENABLE-001
+    title: Turn on dynamic positive days
+    entity: master planning parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Master planning parameters page is open.
+    triggers:
+      - '(?i)^\s*turn on dynamic positive days\b'
+      - '(?i)^\s*enable (the )?use dynamic positive days option\b'
+    required_fields: []
+    steps:
+      - action: Select the General tab.
+        expected: The General tab should be displayed.
+        fixed: true
+      - action: Set the Use dynamic positive days option to Yes.
+        expected: The Use dynamic positive days option should be set to Yes.
+        fixed: true
+      - action: Select Save on the Action Pane.
+        expected: The Master planning parameters page should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/dynamic-positive-days
+        title: Dynamic positive days for last-minute orders
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Setup > Master planning parameters, and this recipe starts with that page open.
+      - Learn also describes assigning Positive days on a coverage group.
+
+  - id: OOB-SCM-PLAN-POSDAYS-GROUP-001
+    title: Set positive days on a coverage group
+    entity: coverage group
+    app: Supply Chain Management
+    preconditions:
+      - The Coverage groups page is open.
+    triggers:
+      - '(?i)^\s*set positive days on (a |the )?coverage group\b'
+      - '(?i)^\s*assign (the )?number of positive days to (an |the )?item coverage group\b'
+    required_fields: []
+    steps:
+      - action: Select an existing coverage group.
+        expected: The coverage group should be selected.
+        fixed: true
+      - action: Enter Positive days on the General FastTab using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/dynamic-positive-days
+        title: Dynamic positive days for last-minute orders
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Setup > Coverage > Coverage groups, and this recipe starts with that page open.
+
+  - id: OOB-SCM-PLAN-DYNNEG-ENABLE-001
+    title: Turn on dynamic negative days
+    entity: master planning parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Master planning parameters page is open.
+    triggers:
+      - '(?i)^\s*turn on dynamic negative days\b'
+      - '(?i)^\s*enable (the )?use dynamic negative days option\b'
+    required_fields: []
+    steps:
+      - action: Select the General tab.
+        expected: The General tab should be displayed.
+        fixed: true
+      - action: Set the Use dynamic negative days option to Yes.
+        expected: The Use dynamic negative days option should be set to Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/more-about-dynamic-negative-days
+        title: Negative days and dynamic negative days
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Setup > Master planning parameters, and then, on the General tab, to use dynamic negative days.
+      - Learn does not print the exact option label in a numbered list, and this recipe uses Use dynamic negative days as printed in related Planning Optimization delay-tolerance pages.
+
+  - id: OOB-SCM-PLAN-CAL-VENDOR-001
+    title: Assign calendars to a vendor
+    entity: vendor
+    app: Supply Chain Management
+    preconditions:
+      - The All vendors page is open.
+    triggers:
+      - '(?i)^\s*assign (a |the )?purchase calendar to (a |the )?vendor\b'
+      - '(?i)^\s*set (the )?vendor purchase calendar and ship calendar\b'
+    required_fields: []
+    steps:
+      - action: Select the vendor that you want to assign the calendars to.
+        expected: The vendor should be selected.
+        fixed: true
+      - action: Enter Purchase calendar on the Purchase order defaults FastTab using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Enter Ship calendar on the Invoice and delivery FastTab using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/supply-chain-calendars-master-planning
+        title: Calendars and master planning
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Accounts payable > Vendors > All vendors, and this recipe starts with that page open.
+      - Learn says calendars themselves are set up at Organization administration > Calendars > Calendars.
+      - Learn names Purchase calendar for standard operating hours and Ship calendar for shipping days.
+      - The Finance and Operations library also cites this calendars article from purchase-order ship-date recipes.
+
+  - id: OOB-SCM-PLAN-SHIPDATE-ENABLE-001
+    title: Enable supplier requested and confirmed shipment dates
+    entity: procurement and sourcing parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Procurement and sourcing parameters page is open for the legal entity.
+    triggers:
+      - '(?i)^\s*enable supplier requested and confirmed shipment dates in master planning\b'
+      - '(?i)^\s*turn on requested shipment dates for purchase orders from master planning\b'
+    required_fields: []
+    steps:
+      - action: Open the Delivery tab.
+        expected: The Delivery tab should be displayed.
+        fixed: true
+      - action: Enter Supplier requested and confirmed shipment dates using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/supplier-requested-confirmed-dates
+        title: Calculate requested ship dates for purchase orders
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to use the company picker and go to Procurement and sourcing > Setup > Procurement and sourcing parameters, and this recipe starts with that page open.
+      - Learn names Yes to make the feature available and No to hide it for the current legal entity.
+      - Learn says to repeat the setting for each legal entity.
+      - The Finance and Operations library already has OOB-PO-SHIPDATE-ENABLE-010 for this URL, and this SCM trigger is scoped to master planning so the two triggers do not match the same sentence.
+
+  - id: OOB-SCM-PLAN-TRANSPORT-NEW-001
+    title: Create a purchase transport days record
+    entity: purchase transport days
+    app: Supply Chain Management
+    preconditions:
+      - The Purchase transport days page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?purchase transport days record for master planning\b'
+      - '(?i)^\s*add (a |the )?purchase transport days record from master planning\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: The purchase transport days details page should be displayed.
+        fixed: true
+      - action: Select the General tab.
+        expected: The General tab should be displayed.
+        fixed: true
+      - action: Enter the address fields using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Transport days per mode of delivery FastTab.
+        expected: The Transport days per mode of delivery FastTab should be displayed.
+        fixed: true
+      - action: Enter mode of delivery and transport days using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save on the Action Pane.
+        expected: The purchase transport days page should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/supplier-requested-confirmed-dates
+        title: Calculate requested ship dates for purchase orders
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Procurement and sourcing > Setup > Distribution > Purchase transport days, and this recipe starts with that page open.
+      - Learn says to enter Shipping ZIP/postal code first.
+      - Learn names the Default checkbox for a mode of delivery row.
+      - The Finance and Operations library already has OOB-PO-TRANSPORT-NEW-012 for this URL.
+
+  - id: OOB-SCM-PLAN-SITE-SCHED-001
+    title: Create a schedule for a site
+    entity: production order
+    app: Supply Chain Management
+    preconditions:
+      - The All production orders page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?schedule for (a |the )?site\b'
+      - '(?i)^\s*schedule jobs for (a |the )?site production orders\b'
+    required_fields: []
+    steps:
+      - action: Open the Status column filter.
+        expected: The Status filter should be displayed.
+        fixed: true
+      - action: Enter Status using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Schedule.
+        expected: The Schedule commands should be displayed.
+        fixed: true
+      - action: Select Schedule jobs.
+        expected: The job scheduling dialog box should be displayed.
+        fixed: true
+      - action: Enter Scheduling direction, Finite capacity, and Finite material using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/tasks/create-schedule-site
+        title: Create a schedule for a site
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Production control > Production orders > All production orders, and this recipe starts with that page open.
+      - Learn uses a demo site and Status Scheduled in the example and those demo values are not copied here.
+      - Learn prints click Schedule and click Schedule jobs.
+      - Learn names Scheduling direction Backward from delivery date and Finite capacity and Finite material as No in the example.
+
+  - id: OOB-SCM-PLAN-DMDFORECAST-PLAN-001
+    title: Include a demand forecast on a master plan
+    entity: master plan
+    app: Supply Chain Management
+    preconditions:
+      - The Master plans page is open.
+    triggers:
+      - '(?i)^\s*include (a |the )?demand forecast on (a |the )?master plan\b'
+      - '(?i)^\s*set up (a |the )?master plan to include (a |the )?demand forecast\b'
+    required_fields: []
+    steps:
+      - action: Select an existing plan.
+        expected: The master plan should be selected.
+        fixed: true
+      - action: Enter Forecast model, Include demand forecast, Method used to reduce forecast requirements, Forecast plan, and Forecast time period using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/demand-forecast
+        title: Master planning with demand forecasts
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Setup > Plans > Master plans, and this recipe starts with that page open.
+      - Learn names Include demand forecast Yes or No and Method used to reduce forecast requirements.
+
+  - id: OOB-SCM-PLAN-REDKEY-NEW-001
+    title: Create a forecast reduction key
+    entity: reduction key
+    app: Supply Chain Management
+    preconditions:
+      - The Reduction keys page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?forecast reduction key\b'
+      - '(?i)^\s*set up (a |the )?forecast reduction key\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new reduction key should be ready for entry.
+        fixed: true
+      - action: Enter Reduction key and Name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/demand-forecast
+        title: Master planning with demand forecasts
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Setup > Coverage > Reduction keys, and this recipe starts with that page open.
+      - Learn names Effective date and Use the effective date for periods.
+
+  - id: OOB-SCM-PLAN-SUPFORECAST-PLAN-001
+    title: Include a supply forecast on a master plan
+    entity: master plan
+    app: Supply Chain Management
+    preconditions:
+      - The Master plans page is open.
+    triggers:
+      - '(?i)^\s*include (a |the )?supply forecast on (a |the )?master plan\b'
+      - '(?i)^\s*set up (a |the )?master plan to consider supply forecasts\b'
+    required_fields: []
+    steps:
+      - action: Select an existing master plan in the list pane.
+        expected: The master plan should be selected.
+        fixed: true
+      - action: Enter Forecast model, Include supply forecast, and Include demand forecast using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/supply-forecast
+        title: Master planning with supply forecasts
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Setup > Plans > Master plans, and this recipe starts with that page open.
+
+  - id: OOB-SCM-PLAN-SUPFORECAST-ITEM-001
+    title: Enter a supply forecast for a product
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The Released products page is open.
+    triggers:
+      - '(?i)^\s*enter (a |the )?supply forecast for (a |the )?product\b'
+      - '(?i)^\s*open (the )?supply forecast (page )?for (a |the )?released product\b'
+    required_fields: []
+    steps:
+      - action: Select the product.
+        expected: The product should be selected.
+        fixed: true
+      - action: On the Action Pane, on the Plan tab, select Supply forecast.
+        expected: The Supply forecast page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/supply-forecast
+        title: Master planning with supply forecasts
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Product information management > Products > Released products, and this recipe starts with that page open.
+
+  - id: OOB-SCM-PLAN-SUPSCHED-OPEN-001
+    title: Open the Supply schedule page
+    entity: supply schedule
+    app: Supply Chain Management
+    preconditions:
+      - The Supply schedule page is open from Master planning.
+    triggers:
+      - '(?i)^\s*open (the )?supply schedule page\b'
+      - '(?i)^\s*view (the )?supply schedule for (a |the )?product\b'
+    required_fields: []
+    steps:
+      - action: Enter filter values in the Modify filter dialog box using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Supply schedule page should show the filtered plan and product.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/supply-schedule
+        title: Supply schedule
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Go to Master planning > Master planning > Supply schedule, and this recipe starts with that page open on the Modify filter dialog box.
+      - Learn also names Plan tab View group Supply schedule on Released products, Supply schedule on item allocation keys, and View tab View group Supply schedule on planned orders.
+
+  - id: OOB-SCM-PLAN-FILTER-PLAN-001
+    title: Apply a plan filter
+    entity: master plan
+    app: Supply Chain Management
+    preconditions:
+      - The Master plans page is open.
+    triggers:
+      - '(?i)^\s*apply (a |the )?plan filter\b'
+      - '(?i)^\s*set (a |the )?plan filter on (a |the )?master plan\b'
+    required_fields: []
+    steps:
+      - action: Select a plan in the list pane.
+        expected: The master plan should be selected.
+        fixed: true
+      - action: Select Plan filter on the Action Pane.
+        expected: The query editor dialog box should be displayed.
+        fixed: true
+      - action: Enter the filter using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The query editor dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/plan-filters
+        title: Run planning for a subset of items
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Setup > Plans > Master plans, and this recipe starts with that page open.
+
+  - id: OOB-SCM-PLAN-RUN-FILTER-001
+    title: Run master planning with a runtime filter
+    entity: master plan
+    app: Supply Chain Management
+    preconditions:
+      - The Master planning dialog box is open.
+    triggers:
+      - '(?i)^\s*run master planning with (a |the )?runtime filter\b'
+      - '(?i)^\s*apply (a |the )?runtime filter (and set bom levels )?(when running|on) master planning\b'
+    required_fields: []
+    steps:
+      - action: Enter Master plan, Comment, Include all BOM levels, and Filter using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Run in the background FastTab, enter recurrence and batch options using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/plan-filters
+        title: Run planning for a subset of items
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Master planning > Run, and this recipe starts with that dialog open.
+      - Learn names Include all BOM levels values 0, 1, and 2.
+      - Learn says Filter opens a standard query editor.
+
+  - id: OOB-SCM-PLAN-TRADEAG-PARAM-001
+    title: Include purchase trade agreements in master planning
+    entity: master planning parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Master planning parameters page is open.
+    triggers:
+      - '(?i)^\s*include purchase trade agreements in master planning\b'
+      - '(?i)^\s*set find trade agreement on master planning parameters\b'
+    required_fields: []
+    steps:
+      - action: Enter Find trade agreement and the criterion using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/purchase-trade-agreement
+        title: Master planning with purchase trade agreements
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Find trade agreement and Search criterion Minimum lead time or Lowest unit price, and does not print the tab for those fields.
+      - Learn also says to set Vendor to Yes on Activate price/discount and to mark For purchase prices on storage dimension groups.
+
+  - id: OOB-SCM-PLAN-QUOTE-INCLUDE-001
+    title: Include sales quotations and RFQs on a master plan
+    entity: master plan
+    app: Supply Chain Management
+    preconditions:
+      - The Master plans page is open.
+    triggers:
+      - '(?i)^\s*include sales quotations (and|or) rfqs on (a |the )?master plan\b'
+      - '(?i)^\s*plan based on quotations and rfqs\b'
+    required_fields: []
+    steps:
+      - action: Select an existing plan in the list pane.
+        expected: The master plan should be selected.
+        fixed: true
+      - action: Enter Include sales quotations, Probability %, and Include requests for quotations using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/quotation-planning
+        title: Plan based on quotations and RFQs
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master Planning > Setup > Plans > Master plans, and this recipe starts with that page open.
+
+  - id: OOB-SCM-PLAN-SAFETY-GROUP-001
+    title: Set safety margins on a coverage group
+    entity: coverage group
+    app: Supply Chain Management
+    preconditions:
+      - The Coverage groups page is open.
+    triggers:
+      - '(?i)^\s*set safety margins on (a |the )?coverage group\b'
+      - '(?i)^\s*define receipt margin, issue margin, and reorder margin\b'
+    required_fields: []
+    steps:
+      - action: Select the coverage group in the list pane.
+        expected: The coverage group should be selected.
+        fixed: true
+      - action: Enter Receipt margin added to requirement date, Issue margin deducted from requirement date, and Reorder margin added to item lead time using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/safety-margins
+        title: Safety margins
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Setup > Coverage groups, and this recipe starts with that page open.
+      - Learn also names the same three margin fields on Master plans and Working days on Master planning parameters.
+      - Learn names Soft issue margin on the Other FastTab of a coverage group.
+
+  - id: OOB-SCM-PLAN-REQ-INCLUDE-001
+    title: Include requisitions on a master plan
+    entity: master plan
+    app: Supply Chain Management
+    preconditions:
+      - The Master plans page is open.
+    triggers:
+      - '(?i)^\s*include requisitions on (a |the )?master plan\b'
+      - '(?i)^\s*enable (a |the )?master plan to include (approved )?requisitions\b'
+    required_fields: []
+    steps:
+      - action: Select a master plan.
+        expected: The master plan should be selected.
+        fixed: true
+      - action: On the General FastTab, set the Include requisitions option to Yes.
+        expected: The Include requisitions option should be set to Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/purchase-requisitions
+        title: Purchase requisitions
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Setup > Plans > Master plans, and this recipe starts with that page open.
+      - Learn also names Approved requisitions time fence (days) on coverage groups and on the Time fences in days FastTab of a master plan.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/delay-tolerance
+    reason: Concept page about delay tolerance examples with no numbered user action sequence.

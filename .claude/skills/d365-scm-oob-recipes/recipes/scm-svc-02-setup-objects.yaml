@@ -1,0 +1,582 @@
+area: scm-service-management-setup-objects
+recipes:
+  - id: OOB-SCM-SVC-OBJECTGRP-NEW-001
+    title: Create a service object group
+    entity: service object group
+    app: Supply Chain Management
+    preconditions:
+      - The Service object groups page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?service object group\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new service object group should be ready for entry.
+        fixed: true
+      - action: Enter a unique name and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/service-object-groups
+        title: Service object groups
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Service management > Setup > Service objects > Service object groups, and this recipe starts with that page open.'
+      - Learn says the description is optional.
+      - Learn says service objects are assigned to the group on the Service objects page.
+
+  - id: OOB-SCM-SVC-TMPLBOM-ATTACH-AGR-001
+    title: Attach a template BOM to a service object on a service agreement
+    entity: template BOM
+    app: Supply Chain Management
+    preconditions:
+      - The Service agreements list page is open.
+    triggers:
+      - '(?i)^\s*attach (a |the )?template bom to (a |the )?service object on (a |the )?service agreement\b'
+      - '(?i)^\s*attach (a |the )?template bill of materials to (a |the )?service object on (a |the )?service agreement\b'
+    required_fields: []
+    steps:
+      - action: Select the service agreement named in Test Data.
+        expected: The service agreement should be selected.
+        fixed: true
+      - action: Select the Setup tab.
+        expected: The Setup tab should be displayed.
+        fixed: true
+      - action: Select Service objects.
+        expected: The Service objects page should open.
+        fixed: true
+      - action: Select the service object named in Test Data.
+        expected: The service object should be selected.
+        fixed: true
+      - action: Select Functions.
+        expected: The Functions menu should be displayed.
+        fixed: true
+      - action: Select Attach template BOM.
+        expected: The Select template BOM page should open.
+        fixed: true
+      - action: Select the template BOM named in Test Data in the Template BOM field.
+        expected: The selected template BOM should be shown.
+        fixed: true
+      - action: Select OK.
+        expected: The Select template BOM page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/set-up-template-to-represent-objects-at-customer-site
+        title: Set up template to represent objects at customer site
+        retrieved: '2026-12-21'
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/manage-template-boms-on-object-relations
+        title: Manage template BOMs on object relations
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Service management > Service agreements > Service agreements, and this recipe starts with that list page open.'
+      - 'Learn also prints Setup > Service objects and Functions > Attach template BOM on Manage template BOMs on object relations.'
+      - Learn says to use Designer on the Service objects page to modify the template BOM so that it represents the objects.
+
+  - id: OOB-SCM-SVC-TMPLBOM-DESIGNER-001
+    title: Open the template BOM designer from a service object relation
+    entity: template BOM
+    app: Supply Chain Management
+    preconditions:
+      - The service agreement is open.
+    triggers:
+      - '(?i)^\s*open (the )?template bom designer from (a |the )?service object relation\b'
+      - '(?i)^\s*modify (the )?template bom on (a |the )?service object relation\b'
+    required_fields: []
+    steps:
+      - action: Select the Setup tab.
+        expected: The Setup tab should be displayed.
+        fixed: true
+      - action: Select Service objects.
+        expected: The Service objects page should open.
+        fixed: true
+      - action: Select Designer.
+        expected: The Designer page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/service-object-relations
+        title: Service object relations
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Service agreements and open a service agreement, and this recipe starts with the service agreement open.
+      - Learn says Select Service objects to attach a template BOM to the service agreement, and then Select Designer to modify the template BOM.
+
+  - id: OOB-SCM-SVC-OBJREL-AGR-001
+    title: Create a service object relation on a service agreement
+    entity: service object relation
+    app: Supply Chain Management
+    preconditions:
+      - The Service agreements list page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?service object relation on (a |the )?service agreement\b'
+      - '(?i)^\s*attach (a |the )?service object to (a |the )?service agreement\b'
+    required_fields: []
+    steps:
+      - action: Select the service agreement named in Test Data.
+        expected: The service agreement should be selected.
+        fixed: true
+      - action: On the Action Pane, select the Service agreement tab.
+        expected: The Service agreement commands should be displayed.
+        fixed: true
+      - action: In the Relations group, select Service objects.
+        expected: The Service objects page should open.
+        fixed: true
+      - action: Select New.
+        expected: A new service object relation line should be ready for entry.
+        fixed: true
+      - action: Select the service object named in Test Data.
+        expected: The selected service object should be shown on the line.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/create-service-object-relations
+        title: Create service object relations
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Service management > Service agreements > Service agreements, and this recipe starts with that list page open.'
+      - Learn says to select an existing service agreement or select New to create a new service agreement.
+
+  - id: OOB-SCM-SVC-OBJREL-SO-001
+    title: Create a service object relation on a service order
+    entity: service object relation
+    app: Supply Chain Management
+    preconditions:
+      - The Service orders list page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?service object relation on (a |the )?service order\b'
+      - '(?i)^\s*attach (a |the )?service object to (a |the )?service order\b'
+    required_fields: []
+    steps:
+      - action: Select the service order named in Test Data.
+        expected: The service order should be selected.
+        fixed: true
+      - action: On the Action Pane, select the Service order tab.
+        expected: The Service order commands should be displayed.
+        fixed: true
+      - action: In the Relations group, select Service objects.
+        expected: The Service objects page should open.
+        fixed: true
+      - action: Select New.
+        expected: A new service object relation line should be ready for entry.
+        fixed: true
+      - action: Select the service object named in Test Data.
+        expected: The selected service object should be shown on the line.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/create-service-object-relations
+        title: Create service object relations
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Service management > Service orders > Service orders, and this recipe starts with that list page open.'
+      - Learn says to select an existing service order or create a new service order.
+
+  - id: OOB-SCM-SVC-TMPLBOM-NUMSEQ-001
+    title: Assign number sequences for template BOMs
+    entity: service management parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Service management parameters page is open.
+    triggers:
+      - '(?i)^\s*assign number sequences for template boms\b'
+      - '(?i)^\s*set (up )?template bom number sequences\b'
+    required_fields: []
+    steps:
+      - action: Select Number sequences.
+        expected: The Number sequences references should be displayed.
+        fixed: true
+      - action: Select the number sequence code named in Test Data for the number sequence references.
+        expected: The selected number sequence code should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/template-boms
+        title: Template BOMs
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to create number sequences for template BOMs and the BOM history line number on the Number sequences list page before this assignment.
+      - 'Learn says to go to Service management > Setup > Service management parameters, and this recipe starts with that page open.'
+      - Learn says to close the page to save the changes.
+
+  - id: OOB-SCM-SVC-TMPLBOM-NEW-001
+    title: Create a template BOM
+    entity: template BOM
+    app: Supply Chain Management
+    preconditions:
+      - The Template BOMs page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?template bom\b'
+      - '(?i)^\s*create (a |the )?template bill of materials\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The Create template BOM page should open.
+        fixed: true
+      - action: Enter Item number, Name, From date, and To date using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Create template BOM page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/create-template-bom
+        title: Create a template BOM
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Service management > Setup > Service objects > Template BOMs, and this recipe starts with that page open.'
+      - Learn says to enter an item of the type BOM in the Item number field.
+      - Learn says From date and To date are the date interval in which the template BOM is active.
+
+  - id: OOB-SCM-SVC-TMPLBOM-COPY-001
+    title: Create a template BOM by copying an existing template BOM
+    entity: template BOM
+    app: Supply Chain Management
+    preconditions:
+      - The Template BOMs page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?template bom by copying (an |the |a )?existing template bom\b'
+      - '(?i)^\s*copy (an |the |a )?existing template bom\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The Create template BOM page should open.
+        fixed: true
+      - action: Select the existing template BOM named in Test Data in the Reference number field.
+        expected: The selected template BOM should be shown in the Reference number field.
+        fixed: true
+      - action: Enter Name, From date, and To date using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Create template BOM page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/create-template-bom
+        title: Create a template BOM
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Service management > Setup > Service objects > Template BOMs, and this recipe starts with that page open.'
+      - Learn says to select an existing template BOM in the Reference number field to copy to the new template BOM.
+
+  - id: OOB-SCM-SVC-TMPLBOM-BOMVER-001
+    title: Create a template BOM from a BOM version
+    entity: template BOM
+    app: Supply Chain Management
+    preconditions:
+      - The Template BOMs page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?template bom from (a |the )?bom version\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The Create template BOM page should open.
+        fixed: true
+      - action: Select the BOM version named in Test Data in the Reference number field.
+        expected: The selected BOM version should be shown in the Reference number field.
+        fixed: true
+      - action: Enter Name, From date, and To date using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Create template BOM page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/create-template-bom
+        title: Create a template BOM
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says that when a BOM version is selected in the Reference number field, an item of the type BOM is copied to the Item number field.
+      - 'Learn says to go to Service management > Setup > Service objects > Template BOMs, and this recipe starts with that page open.'
+
+  - id: OOB-SCM-SVC-TMPLBOM-PROD-001
+    title: Create a template BOM from a production BOM
+    entity: template BOM
+    app: Supply Chain Management
+    preconditions:
+      - The Template BOMs page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?template bom from (a |the )?production bom\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The Create template BOM page should open.
+        fixed: true
+      - action: Select the production BOM named in Test Data in the Reference number field.
+        expected: The selected production BOM should be shown in the Reference number field.
+        fixed: true
+      - action: Enter Name, From date, and To date using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Create template BOM page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/create-template-bom
+        title: Create a template BOM
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select a production BOM in the Reference number field.
+      - 'Learn says to go to Service management > Setup > Service objects > Template BOMs, and this recipe starts with that page open.'
+
+  - id: OOB-SCM-SVC-TMPLBOM-ATTACH-OBJ-001
+    title: Attach a template BOM to a service object
+    entity: template BOM
+    app: Supply Chain Management
+    preconditions:
+      - The Service objects page is open.
+    triggers:
+      - '(?i)^\s*attach (a |the )?template bom to (a |the )?service object\b'
+      - '(?i)^\s*attach (a |the )?template bill of materials to (a |the )?service object\b'
+    required_fields: []
+    steps:
+      - action: Select the service object named in Test Data.
+        expected: The service object should be selected.
+        fixed: true
+      - action: Select Service agreements or Service orders.
+        expected: The associated service agreements or service orders should be displayed.
+        fixed: true
+      - action: Select the service agreement or service order named in Test Data.
+        expected: The selected record should be shown.
+        fixed: true
+      - action: Select Functions.
+        expected: The Functions menu should be displayed.
+        fixed: true
+      - action: Select Attach template BOM.
+        expected: The template BOM selection should be displayed.
+        fixed: true
+      - action: Select the template BOM named in Test Data.
+        expected: The selected template BOM should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/attach-templates-service-objects
+        title: Attach templates to service objects
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Service management > Setup > Service objects > Service objects, and this recipe starts with that page open.'
+      - Learn prints Select Service agreements or Service orders to display the records the service object has been associated with.
+      - This action is not the same as attaching a template BOM from an open service agreement.
+
+  - id: OOB-SCM-SVC-STAGE-REASON-ON-001
+    title: Turn reason codes on for a service stage
+    entity: service stage
+    app: Supply Chain Management
+    preconditions:
+      - The Service stages page is open.
+    triggers:
+      - '(?i)^\s*turn reason codes on for (a |the )?service stage\b'
+      - '(?i)^\s*require (a |the )?reason code (for|on) (a |the )?service stage\b'
+    required_fields: []
+    steps:
+      - action: Select the service stage named in Test Data.
+        expected: The service stage should be selected.
+        fixed: true
+      - action: Select the Reason check box.
+        expected: The Reason check box should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/reason-codes-service-orders
+        title: Reason codes for service orders
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Service management > Setup > Service orders > Service stages, and this recipe starts with that page open.'
+      - Learn says to close the page to save the changes.
+      - Learn says reason codes are optional, and the Reason check box controls whether a reason code is required when the service order is updated to that stage.
+
+  - id: OOB-SCM-SVC-STAGE-NEW-001
+    title: Set up a service order stage
+    entity: service stage
+    app: Supply Chain Management
+    preconditions:
+      - The Service stages page is open.
+    triggers:
+      - '(?i)^\s*set up (a |the )?service order stage\b'
+      - '(?i)^\s*create (a |the )?service (order )?stage\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new service stage should be ready for entry.
+        fixed: true
+      - action: Enter Service stage, Description, the stage parameters, and Parent using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/set-up-service-order-stages
+        title: Set up service order stages
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Service management > Setup > Service orders > Service stages, and this recipe starts with that page open.'
+      - Learn says to select the appropriate parameters for the stage, and does not list every parameter.
+      - Learn says to leave Parent blank if the stage is the initial stage.
+      - Learn says the Parent field cannot be modified after the stage is saved, and that only one stage may have a blank Parent field.
+
+  - id: OOB-SCM-SVC-REASON-NEW-001
+    title: Create a stage reason code
+    entity: stage reason code
+    app: Supply Chain Management
+    preconditions:
+      - The Stage reason codes page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?stage reason code\b'
+      - '(?i)^\s*create (a |the )?reason code for (a |the )?service (order )?stage\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new stage reason code should be ready for entry.
+        fixed: true
+      - action: Enter Stage reason code and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/use-stage-reason-codes
+        title: Use stage reason codes
+        retrieved: '2026-12-21'
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/create-reason-codes
+        title: Create reason codes
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Service management > Setup > Service orders > Stage reason codes, and this recipe starts with that page open.'
+      - Create reason codes prints Select New and Select Save without naming the fields.
+      - Use stage reason codes prints Stage reason code and Description, and says to close the page to save.
+
+  - id: OOB-SCM-SVC-SLA-NEW-001
+    title: Create a service level agreement
+    entity: service level agreement
+    app: Supply Chain Management
+    preconditions:
+      - The Service level agreements page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?service level agreement\b'
+      - '(?i)^\s*set up (a |the )?service level agreement\b'
+    required_fields: []
+    steps:
+      - action: Enter Service level agreement, the completion time, and Calendar using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/service-level-agreements
+        title: Service level agreements overview
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Service management > Setup > Service agreements > Service level agreements, and this recipe starts with that page open.'
+      - Learn says to type the time allowed for completion of service calls attached to the service level agreement.
+      - Learn says to select a calendar if the service level agreement should be based on a specific calendar.
+      - Learn does not print a New or Save label on this procedure.
+
+  - id: OOB-SCM-SVC-SLA-ASSIGN-AGR-001
+    title: Assign a service level agreement to a service agreement
+    entity: service agreement
+    app: Supply Chain Management
+    preconditions:
+      - The Service agreements list page is open.
+    triggers:
+      - '(?i)^\s*assign (a |the )?service level agreement to (a |the )?service agreement\b'
+    required_fields: []
+    steps:
+      - action: Select the service agreement named in Test Data.
+        expected: The service agreement should be selected.
+        fixed: true
+      - action: On the Action Pane, select Edit.
+        expected: The service agreement should be ready to edit.
+        fixed: true
+      - action: Select the service level agreement named in Test Data in the Service level agreement field.
+        expected: The selected service level agreement should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/service-level-agreements
+        title: Service level agreements overview
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Service management > Service agreements > Service agreements, and this recipe starts with that list page open.'
+
+  - id: OOB-SCM-SVC-SLA-ASSIGN-GRP-001
+    title: Assign a service level agreement to a service agreement group
+    entity: service agreement group
+    app: Supply Chain Management
+    preconditions:
+      - The Service agreement groups page is open.
+    triggers:
+      - '(?i)^\s*assign (a |the )?service level agreement to (a |the )?service agreement group\b'
+    required_fields: []
+    steps:
+      - action: Select the service agreement group named in Test Data.
+        expected: The service agreement group should be selected.
+        fixed: true
+      - action: Select the service level agreement named in Test Data in the Service level agreement field.
+        expected: The selected service level agreement should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/service-level-agreements
+        title: Service level agreements overview
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Service management > Setup > Service agreements > Service agreement groups, and this recipe starts with that page open.'
+
+  - id: OOB-SCM-SVC-SUBFEE-GROUP-001
+    title: Create subscription fees from a subscription group
+    entity: subscription fee
+    app: Supply Chain Management
+    preconditions:
+      - The Subscription groups page is open.
+    triggers:
+      - '(?i)^\s*create subscription fees from (a |the )?subscription group\b'
+      - '(?i)^\s*create (a |the )?subscription fee from (a |the )?subscription group\b'
+    required_fields: []
+    steps:
+      - action: Select Function.
+        expected: The Function menu should be displayed.
+        fixed: true
+      - action: Select Create subscription fee.
+        expected: The Create subscription fee page should open.
+        fixed: true
+      - action: Enter the Create subscription fee fields using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/service-management/subscription-sales-prices
+        title: Subscription sales prices
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Service management > Setup > Service subscriptions > Subscription groups, and this recipe starts with that page open.'
+      - Learn says to enter the appropriate information on the Create subscription fee page, and points to Create subscription fee transactions for more information.
+      - Learn uses demo sales prices and subscription identifiers in the example, and those values are not copied here.

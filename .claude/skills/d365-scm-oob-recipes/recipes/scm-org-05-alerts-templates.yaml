@@ -1,0 +1,841 @@
+area: scm-organization-administration-alerts-templates
+recipes:
+  - id: OOB-SCM-ORG-ALERT-BATCH-001
+    title: Add alert batch jobs for change based and due date alerts
+    entity: batch job
+    app: Supply Chain Management
+    preconditions:
+      - The Alerts periodic tasks page is open.
+    triggers:
+      - '(?i)^\s*add alert batch jobs for change based and due date alerts\b'
+      - '(?i)^\s*ensure (the )?alert batch jobs are running\b'
+    required_fields: []
+    steps:
+      - action: Add a new batch job for Change based alerts or Due date alerts as named in Test Data.
+        expected: The new batch job dialog should open.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/create-alerts
+        title: Create alert rules
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to System administration > Periodic tasks > Alerts, and this recipe starts with that page open.'
+      - 'Learn says if a long and frequently running batch job is needed, select Recurrence and set No end date with a Recurrence pattern of Minutes and a Count of 1. Those sample recurrence values are entered from Test Data.'
+
+  - id: OOB-SCM-ORG-ALERT-RULE-001
+    title: Create an alert rule
+    entity: alert rule
+    app: Supply Chain Management
+    preconditions:
+      - The page that contains the data to monitor is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?alert rule\b'
+      - '(?i)^\s*create (an |the )?alert rule from (a |the )?record page\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, on the Options tab, in the Share group, select Create alert rule.'
+        expected: The Create alert rule dialog box should open.
+        fixed: true
+      - action: Enter Field and Event using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'On the Alert me for FastTab, select the option named in Test Data.'
+        expected: The selected Alert me for option should be shown.
+        fixed: true
+      - action: 'On the Alert me until FastTab, enter an end date using Test Data if an end date is required.'
+        expected: The entered end date should be accepted when an end date is required.
+        fixed: false
+        fields_from: story
+      - action: 'On the Alert me with FastTab, enter Subject and Message using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Create alert rule dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/create-alerts
+        title: Create alert rules
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the alert batch jobs must be running before the rule is created.
+      - Learn says to set Organization-wide to No and Send externally to Yes when the alert is sent as a business event.
+      - 'Learn overview uses Create a custom alert, and this page uses Create alert rule.'
+
+  - id: OOB-SCM-ORG-ALERT-SYSTABLE-001
+    title: Create an alert from SysTableBrowser
+    entity: alert rule
+    app: Supply Chain Management
+    preconditions:
+      - The SysTableBrowser form is open on the table named in Test Data.
+    triggers:
+      - '(?i)^\s*create (an |the )?alert from systablebrowser\b'
+      - '(?i)^\s*create (an |the )?alert for (a |the )?secondary data source\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, on the Options tab, in the Share group, select Create alert rule.'
+        expected: The Create alert rule dialog box should open.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Create alert rule dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/create-alerts
+        title: Create alert rules
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn prints a SysTableBrowser URL pattern that includes a demo company value. That demo value is not copied into this recipe.
+      - Learn says this is a workaround for secondary data sources of a form.
+
+  - id: OOB-SCM-ORG-ALERT-CHANGE-001
+    title: Set up processing for change-based alerts
+    entity: batch job
+    app: Supply Chain Management
+    preconditions:
+      - The Change based alerts dialog box is open.
+    triggers:
+      - '(?i)^\s*set up processing for change-based alerts\b'
+      - '(?i)^\s*configure (the )?change based alerts batch job\b'
+    required_fields: []
+    steps:
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/alerts-managing
+        title: Batch processing of alerts
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to System administration > Periodic tasks > Alerts > Change based alerts, and this recipe starts with that dialog box open.'
+      - Learn says to enter the appropriate information and does not list the dialog field captions.
+
+  - id: OOB-SCM-ORG-ALERT-DUE-001
+    title: Set up processing for due-date alerts
+    entity: batch job
+    app: Supply Chain Management
+    preconditions:
+      - The Due date alerts dialog box is open.
+    triggers:
+      - '(?i)^\s*set up processing for due-date alerts\b'
+      - '(?i)^\s*configure (the )?due date alerts batch job\b'
+    required_fields: []
+    steps:
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/alerts-managing
+        title: Batch processing of alerts
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to System administration > Periodic tasks > Alerts > Due date alerts, and this recipe starts with that dialog box open.'
+      - Learn says to enter the appropriate information and does not list the dialog field captions.
+
+  - id: OOB-SCM-ORG-ESIGN-CERT-001
+    title: Get a certificate for electronic signatures
+    entity: user options
+    app: Supply Chain Management
+    preconditions:
+      - The Options page is open.
+    triggers:
+      - '(?i)^\s*get (a |the )?certificate for electronic signatures\b'
+      - '(?i)^\s*request (a |the )?certificate for electronic signing\b'
+    required_fields: []
+    steps:
+      - action: Select the Accounts tab.
+        expected: The Accounts tab should be displayed.
+        fixed: true
+      - action: Select Get certificate.
+        expected: The certificate password prompt should appear.
+        fixed: true
+      - action: Enter and confirm the password using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/electronic-signature-overview
+        title: Electronic signatures overview
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to reset the certificate from the Options page with Reset certificate if the password is forgotten.
+      - Learn says the database does not store this password.
+
+  - id: OOB-SCM-ORG-ESIGN-SIGN-001
+    title: Sign a document electronically
+    entity: electronic signature
+    app: Supply Chain Management
+    preconditions:
+      - The Sign document page is open.
+    triggers:
+      - '(?i)^\s*sign (a |the )?document electronically\b'
+      - '(?i)^\s*complete (the )?sign document page\b'
+    required_fields: []
+    steps:
+      - action: Select the Document tab.
+        expected: The document changes should be displayed.
+        fixed: true
+      - action: Select the Signature tab.
+        expected: The Signature tab should be displayed.
+        fixed: true
+      - action: 'Enter reason code, comment, Signer, and location using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Sign document page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/electronic-signature-overview
+        title: Electronic signatures overview
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says a comment is entered if a comment is required, and location is entered if required.'
+      - Learn says to select the user ID in the Signer field if it does not appear.
+
+  - id: OOB-SCM-ORG-ESIGN-APPROVER-001
+    title: 'Designate an approver for another user''s changes'
+    entity: user options
+    app: Supply Chain Management
+    preconditions:
+      - The Options page is open.
+    triggers:
+      - '(?i)^\s*designate (an |the )?approver for another user.?s changes\b'
+      - '(?i)^\s*set (an |the )?electronic signature approver\b'
+    required_fields: []
+    steps:
+      - action: Select the Accounts tab.
+        expected: The Accounts tab should be displayed.
+        fixed: true
+      - action: Select Designate approver.
+        expected: The designate approver fields should be displayed.
+        fixed: true
+      - action: Enter Approver user ID and Sign for user ID using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/electronic-signature-overview
+        title: Electronic signatures overview
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the signature must be provided at the workstation of the user who made the change.
+
+  - id: OOB-SCM-ORG-ESIGN-KEY-001
+    title: Enable the Electronic signature configuration key
+    entity: license configuration
+    app: Supply Chain Management
+    preconditions:
+      - The License configuration page is open.
+    triggers:
+      - '(?i)^\s*enable (the )?electronic signature configuration key\b'
+      - '(?i)^\s*turn on (the )?electronic signature configuration key\b'
+    required_fields: []
+    steps:
+      - action: Expand Administration.
+        expected: The Electronic signature checkbox should be displayed.
+        fixed: true
+      - action: Select the Electronic signature checkbox if it is cleared.
+        expected: The Electronic signature checkbox should be selected.
+        fixed: true
+      - action: Close the page.
+        expected: The License configuration page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/tasks/set-up-electronic-signatures
+        title: Set up electronic signatures
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to System administration > Setup > License configuration, and this recipe starts with that page open.'
+      - Learn says maintenance mode must be enabled before the checkbox can be selected if it is cleared.
+
+  - id: OOB-SCM-ORG-ESIGN-PARAM-001
+    title: Set up electronic signature parameters
+    entity: electronic signature parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Electronic signature parameters page is open.
+    triggers:
+      - '(?i)^\s*set up electronic signature parameters\b'
+      - '(?i)^\s*configure (the )?electronic signature parameters\b'
+    required_fields: []
+    steps:
+      - action: Select Edit.
+        expected: The electronic signature parameters should be open for editing.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Electronic signature parameters page should remain open.
+        fixed: true
+      - action: Close the page.
+        expected: The Electronic signature parameters page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/tasks/set-up-electronic-signatures
+        title: Set up electronic signatures
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Organization administration > Setup > Electronic signature > Electronic signature parameters, and this recipe starts with that page open.'
+      - 'Learn names Notice, Require comments, Signature timeout, Key expiry, Signature alert recipient, Minimum length, Minimum alpha, Minimum numerals, and Minimum special.'
+      - Learn prints np signature in the Signature timeout sentence.
+      - Learn says passphrase constraints are a preview enhancement that requires the Electronic signature improvements feature.
+
+  - id: OOB-SCM-ORG-ESIGN-REASON-001
+    title: Set up reason codes for electronic signatures
+    entity: electronic signature reason code
+    app: Supply Chain Management
+    preconditions:
+      - The Electronic signature reason codes page is open.
+    triggers:
+      - '(?i)^\s*set up reason codes for electronic signatures\b'
+      - '(?i)^\s*create (an |the )?electronic signature reason code\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new reason code line should be ready for entry.
+        fixed: true
+      - action: Enter Reason code and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Electronic signature reason codes page should remain open.
+        fixed: true
+      - action: Close the page.
+        expected: The Electronic signature reason codes page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/tasks/set-up-electronic-signatures
+        title: Set up electronic signatures
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Organization administration > Setup > Electronic signature > Electronic signature reason codes, and this recipe starts with that page open.'
+
+  - id: OOB-SCM-ORG-ESIGN-REQ-001
+    title: Require electronic signatures for existing processes
+    entity: electronic signature requirement
+    app: Supply Chain Management
+    preconditions:
+      - The Electronic signature requirements page is open.
+    triggers:
+      - '(?i)^\s*require electronic signatures for existing processes\b'
+      - '(?i)^\s*set signature required on (an |the )?existing electronic signature process\b'
+    required_fields: []
+    steps:
+      - action: Select the process named in Test Data.
+        expected: The selected process should be highlighted.
+        fixed: true
+      - action: Select or clear the Signature required checkbox as named in Test Data.
+        expected: The Signature required checkbox should show the selected state.
+        fixed: true
+      - action: Select Save.
+        expected: The Electronic signature requirements page should remain open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/tasks/set-up-electronic-signatures
+        title: Set up electronic signatures
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Organization administration > Setup > Electronic signature > Electronic signature requirements, and this recipe starts with that page open.'
+
+  - id: OOB-SCM-ORG-ESIGN-CUSTOM-001
+    title: Create a custom requirement for electronic signatures
+    entity: electronic signature requirement
+    app: Supply Chain Management
+    preconditions:
+      - The Electronic signature requirements page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?custom requirement for electronic signatures\b'
+      - '(?i)^\s*add (a |the )?custom electronic signature requirement\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new signature requirement should be ready for entry.
+        fixed: true
+      - action: Select or clear the Signature required check box as named in Test Data.
+        expected: The Signature required check box should show the selected state.
+        fixed: true
+      - action: Enter Name using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'In the Table name field, select the dropdown button to open the lookup.'
+        expected: The table lookup should open.
+        fixed: true
+      - action: Find and select the table named in Test Data.
+        expected: The selected table should be highlighted.
+        fixed: true
+      - action: Select the link in the selected row.
+        expected: The selected table should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/tasks/set-up-electronic-signatures
+        title: Set up electronic signatures
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Organization administration > Setup > Electronic signature > Electronic signature requirements, and this recipe starts with that page open.'
+      - Learn prints that store the data in the table lookup sentence.
+      - The remaining field and timing steps are a separate recipe because the procedure is longer than 12 steps.
+
+  - id: OOB-SCM-ORG-ESIGN-CUSTOM-002
+    title: Finish a custom electronic signature requirement
+    entity: electronic signature requirement
+    app: Supply Chain Management
+    preconditions:
+      - The Electronic signature requirements page is open on the new custom requirement.
+    triggers:
+      - '(?i)^\s*finish (a |the )?custom electronic signature requirement\b'
+      - '(?i)^\s*set (the )?field and timing for (a |the )?custom electronic signature requirement\b'
+    required_fields: []
+    steps:
+      - action: 'In the Field name field, select the dropdown button to open the lookup.'
+        expected: The field lookup should open.
+        fixed: true
+      - action: Find and select the field named in Test Data.
+        expected: The selected field should be highlighted.
+        fixed: true
+      - action: Select the link in the selected row.
+        expected: The selected field should be shown.
+        fixed: true
+      - action: Select Always or Only as named in Test Data.
+        expected: The selected signature timing should be shown.
+        fixed: true
+      - action: 'Select When a record is inserted, When a record is updated, or When a record is deleted if Only is selected.'
+        expected: The selected Only option should be shown when Only is selected.
+        fixed: true
+      - action: Select Save.
+        expected: The Electronic signature requirements page should remain open.
+        fixed: true
+      - action: Close the page.
+        expected: The Electronic signature requirements page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/tasks/set-up-electronic-signatures
+        title: Set up electronic signatures
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says if Only is selected, also select When a record is inserted, When a record is updated, or When a record is deleted.'
+      - Learn prints check box and checkbox on this page.
+
+  - id: OOB-SCM-ORG-RECTMPL-NEW-001
+    title: Create a record template
+    entity: record template
+    app: Supply Chain Management
+    preconditions:
+      - The record page named in Test Data is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?record template\b'
+      - '(?i)^\s*create (a |the )?user template for (a |the )?record\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new record should be ready for entry.
+        fixed: true
+      - action: Enter the record fields named in Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Technical information section if that section is shown.
+        expected: The Technical information section should be expanded when it is shown.
+        fixed: true
+      - action: Enter the Technical information fields named in Test Data if that section is shown.
+        expected: The entered values should be accepted when those fields are shown.
+        fixed: false
+        fields_from: story
+      - action: 'On the Action Pane, select Options.'
+        expected: The Options menu should be displayed.
+        fixed: true
+      - action: Select Record info.
+        expected: The Record information dialog should open.
+        fixed: true
+      - action: Select User template.
+        expected: The user template fields should be displayed.
+        fixed: true
+      - action: Enter Name and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The user template dialog should close.
+        fixed: true
+      - action: Select Close.
+        expected: The Record information dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/create-record-template-facilitate-data-entry
+        title: Create a record template to facilitate data entry
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn uses a Fixed assets example and sample laptop values. Those sample values and the Fixed assets path are not copied as required navigation.
+      - The demo data company named on the page is not copied into this recipe.
+
+  - id: OOB-SCM-ORG-RECTMPL-USE-001
+    title: Use a record template to create a new record
+    entity: record template
+    app: Supply Chain Management
+    preconditions:
+      - The record page named in Test Data is open and a record template exists.
+    triggers:
+      - '(?i)^\s*use (a |the )?record template to create (a |the )?new record\b'
+      - '(?i)^\s*create (a |the )?new record from (a |the )?record template\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A prompt to select a template should appear.
+        fixed: true
+      - action: 'In the list, find and select the template named in Test Data.'
+        expected: The selected template should be highlighted.
+        fixed: true
+      - action: Select OK.
+        expected: The new record page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/use-record-template-new-record
+        title: Use record template to create a new record
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn uses a Fixed assets example. That path is not copied as required navigation.
+      - The demo data company named on the page is not copied into this recipe.
+
+  - id: OOB-SCM-ORG-DOC-TYPE-001
+    title: Create a document type
+    entity: document type
+    app: Supply Chain Management
+    preconditions:
+      - The Document types page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?document type\b'
+      - '(?i)^\s*configure (a |the )?new document type\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new document type should be ready for entry.
+        fixed: true
+      - action: 'Enter Type, Name, and Class using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Enter Location using Test Data if Class is Attach file.
+        expected: The entered Location should be accepted when Class is Attach file.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/configure-document-management
+        title: Configure document management
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to the Document types page, and this recipe starts with that page open.'
+      - 'Learn names Attach file, Attach URL, and Simple note.'
+      - Learn uses sample type names that are not copied into this recipe.
+
+  - id: OOB-SCM-ORG-DOC-SP-001
+    title: Configure SharePoint storage for document management
+    entity: document management parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Document management parameters page is open.
+    triggers:
+      - '(?i)^\s*configure sharepoint storage for document management\b'
+      - '(?i)^\s*set (the )?default sharepoint server for attachments\b'
+    required_fields: []
+    steps:
+      - action: Select the SharePoint tab.
+        expected: The SharePoint tab should be displayed.
+        fixed: true
+      - action: Read Default SharePoint server.
+        expected: The Default SharePoint server host name should be displayed.
+        fixed: true
+      - action: 'Select Test SharePoint connection, Test interactive SharePoint connection, or Test batch SharePoint connection as named in Test Data.'
+        expected: The selected test action should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/configure-document-management
+        title: Configure document management
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to the Document management parameters page, and this recipe starts with that page open.'
+      - Learn says SharePoint storage is only available in Microsoft-managed environments.
+      - Learn uses a sample host name that is not copied into this recipe.
+
+  - id: OOB-SCM-ORG-DOC-FILETYPE-001
+    title: Configure allowed document file types
+    entity: document management parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Document management parameters page is open.
+    triggers:
+      - '(?i)^\s*configure allowed document file types\b'
+      - '(?i)^\s*set (the )?file types on document management parameters\b'
+    required_fields: []
+    steps:
+      - action: Select the File types tab.
+        expected: The File types tab should be displayed.
+        fixed: true
+      - action: 'On the File types tab, review the default file types.'
+        expected: The default file types should be displayed.
+        fixed: true
+      - action: Remove any file types named in Test Data that users should not attach.
+        expected: The removed file types should no longer appear in the list.
+        fixed: true
+      - action: Add any file types named in Test Data that users should attach.
+        expected: The added file types should appear in the list.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/configure-document-management
+        title: Configure document management
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to review the default file types, remove types that users should not attach, and add types that users should attach. It does not print the add and remove control labels.'
+
+  - id: OOB-SCM-ORG-DOC-PREVIEW-001
+    title: Configure document preview
+    entity: document management parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Document management parameters page is open.
+    triggers:
+      - '(?i)^\s*configure document preview\b'
+      - '(?i)^\s*set (the )?office web apps server for attachment preview\b'
+    required_fields: []
+    steps:
+      - action: Select the General tab.
+        expected: The General tab should be displayed.
+        fixed: true
+      - action: Enter Office Web Apps Server using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/configure-document-management
+        title: Configure document management
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints a default Office Web Apps Server URL. That default is not copied into a step.
+      - Learn says on-premises environments that need previews must set the host name of the installed Office Online Server instance.
+
+  - id: OOB-SCM-ORG-DOC-HIST-001
+    title: View document attachment history
+    entity: document attachment
+    app: Supply Chain Management
+    preconditions:
+      - The Attachments page is open for the record.
+    triggers:
+      - '(?i)^\s*view document attachment history\b'
+      - '(?i)^\s*open document history for (an |the )?attachment\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Document history.'
+        expected: The document history for the current attachments should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/configure-document-management
+        title: Configure document management
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says administrators can also select Document history on the Document management parameters page.
+      - Learn says history is available only for actions recorded while the history mechanism is enabled.
+
+  - id: OOB-SCM-ORG-DOC-RET-HIST-001
+    title: Configure document attachment history retention
+    entity: document management parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Document management parameters page is open.
+    triggers:
+      - '(?i)^\s*configure document attachment history retention\b'
+      - '(?i)^\s*set enable document history and retention days\b'
+    required_fields: []
+    steps:
+      - action: Select the General tab.
+        expected: The General tab should be displayed.
+        fixed: true
+      - action: Select History.
+        expected: The History settings should be displayed.
+        fixed: true
+      - action: Enter Enable document history and Number of days to retain history using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/maintain-document-management-storage
+        title: Maintain document management storage
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Document management parameters > General > History, and this recipe starts with the Document management parameters page open.'
+      - Learn says the default Number of days to retain history is 180 days. That default is not copied into a step.
+
+  - id: OOB-SCM-ORG-DOC-RET-DEL-001
+    title: Configure attachment recovery and deferred deletion
+    entity: document management parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Document management parameters page is open.
+    triggers:
+      - '(?i)^\s*configure attachment recovery and deferred deletion\b'
+      - '(?i)^\s*set deferred deletion for document attachments\b'
+    required_fields: []
+    steps:
+      - action: Select the General tab.
+        expected: The General tab should be displayed.
+        fixed: true
+      - action: Select Deferred deletion.
+        expected: The Deferred deletion settings should be displayed.
+        fixed: true
+      - action: Enter Deferred deletion enabled and Number of days to defer deletion using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/maintain-document-management-storage
+        title: Maintain document management storage
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Document management parameters > General > Deferred deletion, and this recipe starts with the Document management parameters page open.'
+      - 'Learn says the default Number of days to defer deletion is 30 days, and 0 means indefinite recovery. Those values are not copied into a step.'
+
+  - id: OOB-SCM-ORG-DOC-MONITOR-001
+    title: Monitor document management storage consumption
+    entity: storage capacity
+    app: Supply Chain Management
+    preconditions:
+      - The Power Platform admin center is open.
+    triggers:
+      - '(?i)^\s*monitor document management storage consumption\b'
+      - '(?i)^\s*review finance and operations storage capacity\b'
+    required_fields: []
+    steps:
+      - action: 'Select Licensing > Capacity add-ons > Finance and Operations.'
+        expected: The Finance and Operations capacity page should open.
+        fixed: true
+      - action: 'Review the affected environment''s reported database and file consumption.'
+        expected: The reported database and file consumption should be displayed.
+        fixed: true
+      - action: Select the value in Finance and operations database usage.
+        expected: The table-level view should open.
+        fixed: true
+      - action: 'Read the large or fast-growing document-related tables, including DOCUHISTORY when it is reported.'
+        expected: Those document-related tables should be displayed when they are reported.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/maintain-document-management-storage
+        title: Maintain document management storage
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to sign in to the Power Platform admin center, and this recipe starts with that admin center open.'
+      - Learn also names View as chart and Export to CSV.
+
+  - id: OOB-SCM-ORG-DOC-CLEANUP-001
+    title: Resume a document management cleanup batch job
+    entity: batch job
+    app: Supply Chain Management
+    preconditions:
+      - The Batch jobs page is open.
+    triggers:
+      - '(?i)^\s*resume (a |the )?document management cleanup batch job\b'
+      - '(?i)^\s*set (a |the )?document management cleanup job to waiting\b'
+    required_fields: []
+    steps:
+      - action: Clear filters that could hide inactive jobs.
+        expected: Inactive jobs should be visible in the list.
+        fixed: true
+      - action: Select the cleanup job named in Test Data.
+        expected: The selected job should be highlighted.
+        fixed: true
+      - action: Select Batch job.
+        expected: The Batch job menu should be displayed.
+        fixed: true
+      - action: Select Functions.
+        expected: The Functions menu should be displayed.
+        fixed: true
+      - action: Select Change status.
+        expected: The Change status menu should be displayed.
+        fixed: true
+      - action: Select Waiting.
+        expected: A confirmation prompt should appear.
+        fixed: true
+      - action: Select OK.
+        expected: The confirmation prompt should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/maintain-document-management-storage
+        title: Maintain document management storage
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to System administration > Inquiries > Batch jobs, and this recipe starts with that page open.'
+      - Learn says not to force-cancel a job that is already executing.
+      - 'Learn names history cleanup, orphan cleanup, deferred-deletion processing, and physical-file deletion jobs.'
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/alert-email-notifications
+    reason: Concept page about client alert email notifications with no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/cases
+    reason: Overview page that describes case management examples and has no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/plan-case-management
+    reason: Planning page that lists case configuration decisions and has no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/record-templates
+    reason: Overview page that describes record templates and has no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/date-time-zones
+    reason: Concept page about date and time fields and time zones with no numbered user action sequence.

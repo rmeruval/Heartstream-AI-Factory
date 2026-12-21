@@ -1,0 +1,958 @@
+area: scm-procurement-catalogs-requisitions
+recipes:
+- id: OOB-SCM-PROC-CATALOG-NEW-001
+  title: Create a procurement catalog
+  entity: procurement catalog
+  app: Supply Chain Management
+  preconditions:
+  - The Procurement catalogs list is open.
+  triggers:
+  - '(?i)^\s*create (a |the )?procurement catalog\b'
+  - '(?i)^\s*add (a |the )?new procurement catalog\b'
+  required_fields: []
+  steps:
+  - action: Select New procurement catalog.
+    expected: The New procurement catalog dialog should open.
+    fixed: true
+  - action: Enter Name using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select OK.
+    expected: The procurement catalog should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-procurement-catalog
+    title: Create a procurement catalog
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Catalogs > Procurement catalogs, and this recipe starts with that list open.'
+  - 'Learn says a procurement category hierarchy must exist before a catalog can be created, and that the hierarchy and its products are inherited by the new catalog.'
+  - 'Learn prints Select New procurement catalog to open the drop dialog.'
+  - 'Learn names CORP PROCUREMENT CATEGORIES, OFFICE MACHINES, and Computers as demo tree nodes and those values are not copied here.'
+
+- id: OOB-SCM-PROC-CATALOG-NAV-001
+  title: Enable category navigation on a procurement catalog
+  entity: procurement catalog
+  app: Supply Chain Management
+  preconditions:
+  - The procurement catalog is open.
+  triggers:
+  - '(?i)^\s*enable category navigation on (a |the )?procurement catalog\b'
+  required_fields: []
+  steps:
+  - action: 'On the Action Pane, select Category navigation.'
+    expected: The Category navigation commands should be displayed.
+    fixed: true
+  - action: Select Enable.
+    expected: Enable should be selected for category navigation.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-procurement-catalog
+    title: Create a procurement catalog
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - 'Learn prints On the Action Pane, select Category navigation and ensure that Enable is selected, and does not name a separate Enable control beyond that instruction.'
+
+- id: OOB-SCM-PROC-CATALOG-ACTIVATE-001
+  title: Activate a procurement catalog
+  entity: procurement catalog
+  app: Supply Chain Management
+  preconditions:
+  - The procurement catalog is open.
+  triggers:
+  - '(?i)^\s*activate (a |the )?procurement catalog\b'
+  - '(?i)^\s*publish (a |the )?procurement catalog\b'
+  required_fields: []
+  steps:
+  - action: Select Activate catalog.
+    expected: The Activate catalog action should be available.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-procurement-catalog
+    title: Create a procurement catalog
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn prints Select Activate catalog and names Publish as an Action Pane action for Static update type catalogs.'
+  - 'Learn says Default update type Dynamic makes new products visible immediately and Static requires republishing.'
+  - 'Learn does not print the screen after Activate catalog.'
+
+- id: OOB-SCM-PROC-CATALOG-POLICY-001
+  title: Assign a procurement catalog on a purchasing policy
+  entity: purchasing policy
+  app: Supply Chain Management
+  preconditions:
+  - The Purchasing policies page is open.
+  triggers:
+  - '(?i)^\s*assign (a |the )?procurement catalog (on |to )(a |the )?purchasing policy\b'
+  - '(?i)^\s*make (a |the )?procurement catalog visible\b'
+  required_fields: []
+  steps:
+  - action: Select the purchasing policy named in Test Data.
+    expected: The purchasing policy should be displayed.
+    fixed: true
+  - action: Select the catalog named in Test Data.
+    expected: The selected catalog should be shown.
+    fixed: true
+  - action: Select OK.
+    expected: The Purchasing policies page should remain displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-procurement-catalog
+    title: Create a procurement catalog
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Setup > Policies > Purchasing policies, and this recipe starts with that page open.'
+  - 'Learn says to select the purchasing policy for the legal entity that the worker connected to the user profile is allowed to order products in.'
+  - 'Learn uses demo policy name Procurement Policy USMF and that value is not copied here.'
+  - 'Learn does not name the catalog policy rule control beyond selecting the catalog and OK.'
+
+- id: OOB-SCM-PROC-HIER-NODE-001
+  title: Add a procurement category node
+  entity: procurement category hierarchy
+  app: Supply Chain Management
+  preconditions:
+  - The Procurement categories page is open.
+  triggers:
+  - '(?i)^\s*add (a |the )?procurement category node\b'
+  - '(?i)^\s*create (a |the )?procurement category\b'
+  required_fields: []
+  steps:
+  - action: 'On the Action Pane, select Edit category hierarchy.'
+    expected: The current procurement category hierarchy should be displayed.
+    fixed: true
+  - action: 'On the Action Pane, select New category node.'
+    expected: A new category node should be displayed.
+    fixed: true
+  - action: Enter Name, Description, and Friendly name using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Save.
+    expected: The procurement category node should remain displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/set-up-procurement-category-hierarchy
+    title: Set up a procurement category hierarchy
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Procurement categories, and this recipe starts with that page open.'
+  - 'Learn says the system selects the top node by default when New category node is selected.'
+  - 'Learn says Friendly name is optional and is displayed in category lookups together with the category name.'
+
+- id: OOB-SCM-PROC-HIER-PRODUCT-001
+  title: Add products to a procurement category
+  entity: procurement category hierarchy
+  app: Supply Chain Management
+  preconditions:
+  - The Procurement categories page is open and the category node is selected.
+  triggers:
+  - '(?i)^\s*add products to (a |the )?procurement category\b'
+  - '(?i)^\s*associate products with (a |the )?procurement category\b'
+  required_fields: []
+  steps:
+  - action: Select Add.
+    expected: The product selection page should open.
+    fixed: true
+  - action: Select the products named in Test Data.
+    expected: The selected products should be marked.
+    fixed: true
+  - action: Select the arrow to add the products to the Selected table.
+    expected: The products should appear in Selected.
+    fixed: true
+  - action: Select OK.
+    expected: The Procurement categories page should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/set-up-procurement-category-hierarchy
+    title: Set up a procurement category hierarchy
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn prints Select Add to associate products with the procurement category.'
+  - 'Learn prints Select the arrow to add the products to the Selected table.'
+
+- id: OOB-SCM-PROC-REQ-PARAM-RFQ-001
+  title: Set purchase requisition RFQ options on Procurement and sourcing parameters
+  entity: procurement and sourcing parameters
+  app: Supply Chain Management
+  preconditions:
+  - The Procurement and sourcing parameters page is open.
+  triggers:
+  - '(?i)^\s*set purchase requisition rfq options on (the )?procurement and sourcing parameters\b'
+  - '(?i)^\s*configure (the )?purchase requisition tab for (an |the )?rfq\b'
+  required_fields: []
+  steps:
+  - action: Select the Purchase requisition tab.
+    expected: The Purchase requisition tab should be displayed.
+    fixed: true
+  - action: 'Enter {fields} using Test Data.'
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-requisitions-overview
+    title: Purchase requisition overview
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Setup > Procurement and sourcing parameters and open the Purchase requisition tab, and this recipe starts with that page open.'
+  - 'Learn does not name the individual Purchase requisition tab fields on this page.'
+
+- id: OOB-SCM-PROC-REQ-NEW-001
+  title: Create a purchase requisition for consumption
+  entity: purchase requisition
+  app: Supply Chain Management
+  preconditions:
+  - The Purchase requisitions prepared by me page is open.
+  triggers:
+  - '(?i)^\s*create (a |the )?purchase requisition for consumption\b'
+  - '(?i)^\s*create (a |the )?requisition for consumption\b'
+  required_fields: []
+  steps:
+  - action: Select New.
+    expected: The new requisition dialog should open.
+    fixed: true
+  - action: Enter Name, Requested date, and Accounting date using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select OK.
+    expected: The purchase requisition should be displayed.
+    fixed: true
+  - action: Enter Reason and Details using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-requisition-consumption
+    title: Create a requisition for consumption
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Purchase requisitions > Purchase requisitions prepared by me, and this recipe starts with that page open.'
+  - 'Learn says Requested date is the requested receipt date and Accounting date records the accounting entry and validates whether budget funds are available.'
+  - 'Learn says the business justification reason selected in Reason appears for the lines by default.'
+
+- id: OOB-SCM-PROC-REQ-LINE-001
+  title: Add a catalog line to a purchase requisition
+  entity: purchase requisition
+  app: Supply Chain Management
+  preconditions:
+  - The purchase requisition is open.
+  triggers:
+  - '(?i)^\s*add (a |the )?line to (a |the )?purchase requisition\b'
+  - '(?i)^\s*add (a |the )?catalog item to (a |the )?purchase requisition\b'
+  required_fields: []
+  steps:
+  - action: Select Add line.
+    expected: A new requisition line should be displayed.
+    fixed: true
+  - action: Select the row you just created.
+    expected: The new line should be selected.
+    fixed: true
+  - action: Enter Item number and Quantity using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-requisition-consumption
+    title: Create a requisition for consumption
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says Add line is used when the product number is known or the product is not in the catalog, and Add products is used to search the catalog.'
+  - 'Learn says the items available are limited by the category access policy and the procurement catalog for the buying legal entity.'
+
+- id: OOB-SCM-PROC-REQ-ADDPROD-001
+  title: Add catalog products to a purchase requisition
+  entity: purchase requisition
+  app: Supply Chain Management
+  preconditions:
+  - The purchase requisition is open.
+  triggers:
+  - '(?i)^\s*add products to (a |the )?purchase requisition\b'
+  - '(?i)^\s*add catalog products to (a |the )?requisition\b'
+  required_fields: []
+  steps:
+  - action: Select Add products.
+    expected: The product catalog should be displayed.
+    fixed: true
+  - action: Enter Find procurement category node using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select the product card named in Test Data.
+    expected: The product card should be selected.
+    fixed: true
+  - action: Select Add to lines.
+    expected: The product should be added to the lines.
+    fixed: true
+  - action: Enter Quantity using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-requisition-consumption
+    title: Create a requisition for consumption
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says Add products lets you search for products in the product catalog.'
+  - 'Learn says to enter the first part of the category name in Find procurement category node and then select Enter.'
+  - 'Learn uses demo category fragments that are not copied here.'
+
+- id: OOB-SCM-PROC-REQ-UNLISTED-001
+  title: Add an unlisted product to a purchase requisition
+  entity: purchase requisition
+  app: Supply Chain Management
+  preconditions:
+  - The Add products page is open on the purchase requisition.
+  triggers:
+  - '(?i)^\s*add (an |the )?unlisted product to (a |the )?purchase requisition\b'
+  - '(?i)^\s*add (a |the )?product that is not listed (in |to )(the )?procurement catalog\b'
+  required_fields: []
+  steps:
+  - action: Select Add unlisted product to lines.
+    expected: The unlisted product dialog should open.
+    fixed: true
+  - action: Enter Product name and Unit using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select OK.
+    expected: The unlisted product line should be displayed.
+    fixed: true
+  - action: Enter Item description, Quantity, Unit price, Vendor account, and External item number using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select OK.
+    expected: The purchase requisition lines should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-requisition-consumption
+    title: Create a requisition for consumption
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn prints Select Add unlisted product to lines to add a product that is not listed in the procurement catalog.'
+  - 'Learn says vendors available in Vendor account depend on purchasing policies and vendor status for the current procurement category, and that Suggest vendor is an alternative.'
+  - 'Learn says External item number is a reference number that the vendor knows.'
+
+- id: OOB-SCM-PROC-REQ-DISTRIBUTE-001
+  title: Distribute amounts on a purchase requisition line
+  entity: purchase requisition
+  app: Supply Chain Management
+  preconditions:
+  - The purchase requisition is open and a line is selected.
+  triggers:
+  - '(?i)^\s*distribute amounts on (a |the )?purchase requisition\b'
+  - '(?i)^\s*split (the )?distribution on (a |the )?purchase requisition line\b'
+  required_fields: []
+  steps:
+  - action: Select Financials.
+    expected: The Financials commands should be displayed.
+    fixed: true
+  - action: Select Distribute amounts.
+    expected: The distributions should be displayed.
+    fixed: true
+  - action: Select Split.
+    expected: A new distribution line should be displayed.
+    fixed: true
+  - action: Enter Ledger account using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select the other distribution line.
+    expected: The other distribution line should be selected.
+    fixed: true
+  - action: Enter Ledger account using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Distribute equally.
+    expected: The distribution amounts should be shown as equal.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-requisition-consumption
+    title: Create a requisition for consumption
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says this process distributes the cost for the first line between two accounts, and that amounts can also be distributed later when the requisition is in review.'
+
+- id: OOB-SCM-PROC-REQ-SUBMIT-001
+  title: Submit a purchase requisition to workflow
+  entity: purchase requisition
+  app: Supply Chain Management
+  preconditions:
+  - The purchase requisition is open.
+  triggers:
+  - '(?i)^\s*submit (a |the )?purchase requisition( to workflow)?\b'
+  - '(?i)^\s*submit (a |the )?requisition for review\b'
+  required_fields: []
+  steps:
+  - action: Select Workflow.
+    expected: The Workflow drop dialog should open.
+    fixed: true
+  - action: Select Submit.
+    expected: The Submit dialog should be displayed.
+    fixed: true
+  - action: Enter Comment using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Submit.
+    expected: The Workflow drop dialog should close.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-requisition-consumption
+    title: Create a requisition for consumption
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn prints Select Workflow to open the drop dialog, then Select Submit, then Comment, then Select Submit.'
+  - 'Learn says Comment is a note for the approver of the requisition.'
+
+- id: OOB-SCM-PROC-REQ-RFQ-001
+  title: Create a purchase requisition that uses an RFQ
+  entity: purchase requisition
+  app: Supply Chain Management
+  preconditions:
+  - The Purchase requisitions prepared by me page is open.
+  triggers:
+  - '(?i)^\s*create (a |the )?purchase requisition that uses (an |the )?rfq\b'
+  - '(?i)^\s*create (a |the )?requisition that uses (an |the )?rfq\b'
+  required_fields: []
+  steps:
+  - action: Select New.
+    expected: The new requisition dialog should open.
+    fixed: true
+  - action: Enter Name, Requested date, and Accounting date using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select OK.
+    expected: The purchase requisition should be displayed.
+    fixed: true
+  - action: Enter Reason using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Add line.
+    expected: A new requisition line should be displayed.
+    fixed: true
+  - action: Enter Procurement category, Product name, Quantity, and Unit using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Save.
+    expected: The purchase requisition should remain displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-requisition-uses-rfq
+    title: Create a requisition that uses an RFQ
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Purchase requisitions > Purchase requisitions prepared by me, and this recipe starts with that page open.'
+  - 'Learn prints In the Procurement category field, select a category in the tree, and then select OK.'
+  - 'Learn shows a later Request for quotation action on the same page as a separate recipe.'
+
+- id: OOB-SCM-PROC-REQ-REASSIGN-001
+  title: Reassign a purchase requisition workflow task
+  entity: purchase requisition
+  app: Supply Chain Management
+  preconditions:
+  - The purchase requisition is open.
+  triggers:
+  - '(?i)^\s*reassign (a |the )?purchase requisition workflow task\b'
+  - '(?i)^\s*reassign (a |the )?workflow task on (a |the )?requisition\b'
+  required_fields: []
+  steps:
+  - action: Select Workflow.
+    expected: The Workflow drop dialog should open.
+    fixed: true
+  - action: Select View history.
+    expected: The workflow history should be displayed.
+    fixed: true
+  - action: Expand the Tracking details section.
+    expected: The Tracking details section should be displayed.
+    fixed: true
+  - action: Select View workflow details.
+    expected: The workflow details should be displayed.
+    fixed: true
+  - action: Expand the Work items section.
+    expected: The Work items section should be displayed.
+    fixed: true
+  - action: Select Reassign.
+    expected: The Reassign dialog should open.
+    fixed: true
+  - action: Enter User using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Reassign.
+    expected: The Reassign dialog should close.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-requisition-uses-rfq
+    title: Create a requisition that uses an RFQ
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn uses demo user Admin in the User field and that value is not copied here.'
+
+- id: OOB-SCM-PROC-REQ-CREATE-RFQ-001
+  title: Create an RFQ from a purchase requisition
+  entity: request for quotation
+  app: Supply Chain Management
+  preconditions:
+  - The purchase requisition is open.
+  triggers:
+  - '(?i)^\s*create (an |the )?rfq from (a |the )?purchase requisition\b'
+  - '(?i)^\s*create (a |the )?request for quotation from (a |the )?requisition\b'
+  required_fields: []
+  steps:
+  - action: Select Request for quotation.
+    expected: The Request for quotation dialog should open.
+    fixed: true
+  - action: Enter Buying legal entity using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select the requisition lines named in Test Data.
+    expected: The selected lines should be marked.
+    fixed: true
+  - action: Select OK.
+    expected: The request for quotation should be created.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-requisition-uses-rfq
+    title: Create a requisition that uses an RFQ
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says Buying legal entity must be the same legal entity as on the requisition line.'
+  - 'Learn uses demo legal entity USMF and that value is not copied here.'
+  - 'Learn says if there are multiple lines, select all the lines to add to the RFQ.'
+
+- id: OOB-SCM-PROC-RFQ-SEND-REPLY-001
+  title: Send an RFQ created from a requisition and enter a reply
+  entity: request for quotation
+  app: Supply Chain Management
+  preconditions:
+  - The request for quotation created from the requisition is open.
+  triggers:
+  - '(?i)^\s*send (an |the )?rfq created from (a |the )?requisition and enter (a |the )?reply\b'
+  - '(?i)^\s*enter (an |the )?rfq reply from (a |the )?requisition rfq\b'
+  required_fields: []
+  steps:
+  - action: Select Header.
+    expected: The header view should be displayed.
+    fixed: true
+  - action: Select Add.
+    expected: A vendor row should be displayed.
+    fixed: true
+  - action: Enter Vendor account using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Send.
+    expected: The send dialog should open.
+    fixed: true
+  - action: Select OK.
+    expected: The RFQ should remain displayed.
+    fixed: true
+  - action: Use the Enter reply action.
+    expected: The reply should be displayed.
+    fixed: true
+  - action: 'On the Action Pane, select Reply.'
+    expected: The Reply commands should be displayed.
+    fixed: true
+  - action: Select Copy data to reply.
+    expected: Data from the RFQ should be shown on the reply.
+    fixed: true
+  - action: Enter Unit price using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Accept.
+    expected: The Accept dialog should open.
+    fixed: true
+  - action: Select OK.
+    expected: The RFQ should remain displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-requisition-uses-rfq
+    title: Create a requisition that uses an RFQ
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says Copy data to reply copies data such as the quantity and dates from the RFQ to the reply.'
+  - 'Learn says Unit price is the price received from the vendor.'
+  - 'This procedure is longer than one form, and the Accept result on the requisition is a separate recipe.'
+
+- id: OOB-SCM-PROC-RFQ-DEFAULT-001
+  title: Set default RFQ reply fields on Procurement and sourcing parameters
+  entity: procurement and sourcing parameters
+  app: Supply Chain Management
+  preconditions:
+  - The Procurement and sourcing parameters page is open.
+  triggers:
+  - '(?i)^\s*set default rfq reply fields\b'
+  - '(?i)^\s*choose default fields to include in vendor rfq reply forms\b'
+  required_fields: []
+  steps:
+  - action: Select the Request for quotation tab.
+    expected: The Request for quotation tab should be displayed.
+    fixed: true
+  - action: Select Default requests for quotation reply fields.
+    expected: The default reply fields should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/request-quotations
+    title: Request for quotations (RFQs) overview
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says the link is under the Set up default values for requests for quotations heading on the Request for quotation tab.'
+  - 'Learn does not name the individual reply field check boxes on the page that opens.'
+
+- id: OOB-SCM-PROC-RFQ-NEW-001
+  title: Create a request for quotation
+  entity: request for quotation
+  app: Supply Chain Management
+  preconditions:
+  - The All requests for quotations page is open.
+  triggers:
+  - '(?i)^\s*create (a |the )?request for quotation\b'
+  - '(?i)^\s*prepare (a |the )?new rfq\b'
+  required_fields: []
+  steps:
+  - action: Select New.
+    expected: The new RFQ dialog should open.
+    fixed: true
+  - action: Enter Document title, Solicitation type, Receipt date, Expiration date and time, and Warehouse using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select OK.
+    expected: The request for quotation should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-request-quotation
+    title: Create a request for quotation
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Requests for quotations > All requests for quotations, and this recipe starts with that list open.'
+  - 'Learn says purchase types are available when New is selected and does not print those type labels as a required click on this page.'
+  - 'Learn says the delivery address defaults to the warehouse address.'
+
+- id: OOB-SCM-PROC-RFQ-LINE-001
+  title: Add lines to a request for quotation
+  entity: request for quotation
+  app: Supply Chain Management
+  preconditions:
+  - The request for quotation is open.
+  triggers:
+  - '(?i)^\s*add lines to (a |the )?request for quotation\b'
+  - '(?i)^\s*add (an |the )?item and category line to (an |the )?rfq\b'
+  required_fields: []
+  steps:
+  - action: Enter Item number and Quantity using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Add line.
+    expected: A new RFQ line should be displayed.
+    fixed: true
+  - action: 'In the Line type field, select Category.'
+    expected: Line type should show Category.
+    fixed: true
+  - action: Enter Procurement category, Product name, Quantity, and Unit using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-request-quotation
+    title: Create a request for quotation
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says Category line type is used for noninventory goods or services selected from a hierarchy of procurement categories.'
+  - 'Learn uses demo item T0020 and that value is not copied here.'
+
+- id: OOB-SCM-PROC-RFQ-VENDOR-001
+  title: Add vendors to a request for quotation
+  entity: request for quotation
+  app: Supply Chain Management
+  preconditions:
+  - The request for quotation is open.
+  triggers:
+  - '(?i)^\s*add vendors to (a |the )?request for quotation\b'
+  - '(?i)^\s*auto-add vendors (to |on )(an |the )?rfq\b'
+  required_fields: []
+  steps:
+  - action: Select Header.
+    expected: The header view should be displayed.
+    fixed: true
+  - action: Expand the Vendor section.
+    expected: The Vendor section should be displayed.
+    fixed: true
+  - action: Select Auto-add vendors.
+    expected: Vendors should be listed or remain available to add.
+    fixed: true
+  - action: Select Add.
+    expected: A vendor row should be displayed.
+    fixed: true
+  - action: Enter Vendor account using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-request-quotation
+    title: Create a request for quotation
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says Auto-add vendors adds vendors based on the procurement category of the items requested, and that vendors can be added manually if none are approved.'
+  - 'Learn says when you select a vendor the status is Created, which means the vendor is saved on the RFQ but the RFQ has not been sent.'
+
+- id: OOB-SCM-PROC-RFQ-SEND-001
+  title: Send a request for quotation to vendors
+  entity: request for quotation
+  app: Supply Chain Management
+  preconditions:
+  - The request for quotation is open.
+  triggers:
+  - '(?i)^\s*send (a |the )?request for quotation to vendors\b'
+  - '(?i)^\s*send (an |the )?rfq to vendors\b'
+  required_fields: []
+  steps:
+  - action: 'On the Action Pane, select Send.'
+    expected: The Sending request for quotation page should be displayed.
+    fixed: true
+  - action: Select Print.
+    expected: The Print dialog should open.
+    fixed: true
+  - action: Select Cancel.
+    expected: The Print dialog should close.
+    fixed: true
+  - action: Select OK.
+    expected: The All requests for quotations page or the RFQ should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-request-quotation
+    title: Create a request for quotation
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to check that the vendors in the list are the ones that should receive the RFQ.'
+  - 'Learn says if you print a reply sheet, the contents are defined in Procurement and sourcing parameters, and Advanced printing options is in the Print dialog.'
+  - 'Learn says one RFQ is printed for each vendor containing lines with status Created or Sent, and that canceled lines and lines with registered replies are not printed.'
+  - 'This recipe selects Cancel on the Print dialog because Learn shows that control after Print and does not require a print destination.'
+
+- id: OOB-SCM-PROC-RFQ-SENDALL-001
+  title: Send several requests for quotation at once
+  entity: request for quotation
+  app: Supply Chain Management
+  preconditions:
+  - The All requests for quotations page is open.
+  triggers:
+  - '(?i)^\s*send several requests for quotation at once\b'
+  - '(?i)^\s*send all lines (on |for )(the )?selected rfqs\b'
+  required_fields: []
+  steps:
+  - action: Select the checkbox for each RFQ named in Test Data.
+    expected: The selected RFQs should be marked.
+    fixed: true
+  - action: 'On the Action Pane, open the Quotation tab and select Send all lines.'
+    expected: The send dialog should open.
+    fixed: true
+  - action: Select OK.
+    expected: The All requests for quotations page should remain displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-request-quotation
+    title: Create a request for quotation
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn prints On the Action Pane, open the Quotation tab and select Send all lines.'
+
+- id: OOB-SCM-PROC-RFQ-JOURNAL-001
+  title: Preview a request for quotation journal
+  entity: request for quotation journal
+  app: Supply Chain Management
+  preconditions:
+  - The Request for quotation journals page is open.
+  triggers:
+  - '(?i)^\s*preview (a |the )?request for quotation journal\b'
+  - '(?i)^\s*view (the )?rfq journal\b'
+  required_fields: []
+  steps:
+  - action: Select Preview/Print.
+    expected: The Preview/Print commands should be displayed.
+    fixed: true
+  - action: Select Original preview.
+    expected: The original preview should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-request-quotation
+    title: Create a request for quotation
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Requests for quotations > Request for quotations follow-up > Request for quotation journals, and this recipe starts with that page open.'
+
+- id: OOB-SCM-PROC-RFQ-SEALED-EXP-001
+  title: Set the sealed bidding encryption key expiration
+  entity: procurement and sourcing parameters
+  app: Supply Chain Management
+  preconditions:
+  - The Procurement and sourcing parameters page is open.
+  triggers:
+  - '(?i)^\s*set (the )?sealed bidding encryption key expiration\b'
+  - '(?i)^\s*set (the )?encryption key expiration day offset\b'
+  required_fields: []
+  steps:
+  - action: Enter Encryption key expiration day offset using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/sealed-bidding
+    title: Sealed bidding for RFQs
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says after the encryption key expires, nobody will be able to view, edit, or unseal the sealed bid that uses it.'
+  - 'Learn prints Go to Procurement and sourcing parameters > Setup > Procurement and sourcing parameters, and this recipe starts with that page open.'
+  - 'Learn does not name the tab that holds Encryption key expiration day offset.'
+
+- id: OOB-SCM-PROC-RFQ-SEALED-TYPE-001
+  title: Set a solicitation type bid type to Sealed
+  entity: solicitation type
+  app: Supply Chain Management
+  preconditions:
+  - The Solicitation type page is open.
+  triggers:
+  - '(?i)^\s*set (a |the )?solicitation type bid type to sealed\b'
+  - '(?i)^\s*configure sealed bidding on (a |the )?solicitation type\b'
+  required_fields: []
+  steps:
+  - action: Set the Bid type field to Sealed.
+    expected: Bid type should show Sealed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/sealed-bidding
+    title: Sealed bidding for RFQs
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Setup > Request for Quotation > Solicitation type, and this recipe starts with that page open.'
+  - 'Learn also says the Bid type can be set directly on the RFQ case after it is created.'
+
+- id: OOB-SCM-PROC-RFQ-SCORE-NEW-001
+  title: Create a scoring method for RFQs
+  entity: scoring method
+  app: Supply Chain Management
+  preconditions:
+  - The Scoring method page is open.
+  triggers:
+  - '(?i)^\s*create (a |the )?scoring method for rfqs\b'
+  - '(?i)^\s*add (a |the )?scoring method\b'
+  required_fields: []
+  steps:
+  - action: Select New.
+    expected: A new scoring method should be displayed.
+    fixed: true
+  - action: Enter Name and Description using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Save.
+    expected: The scoring method should remain displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-scoring-method-rfqs
+    title: Create a scoring method for RFQs
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says to go to Procurement and sourcing > Setup > Request for quotation > Scoring method, and this recipe starts with that page open.'
+  - 'Learn prints Click New and Click Save, and this recipe uses Select for those actions.'
+  - 'Learn says a scoring method can be associated with a solicitation type as the default scoring method for RFQs of that type.'
+
+- id: OOB-SCM-PROC-RFQ-SCORE-CRIT-001
+  title: Add scoring criteria to a scoring method
+  entity: scoring method
+  app: Supply Chain Management
+  preconditions:
+  - The scoring method is open.
+  triggers:
+  - '(?i)^\s*add scoring criteria to (a |the )?scoring method\b'
+  - '(?i)^\s*add (a |the )?criterion to (a |the )?scoring method\b'
+  required_fields: []
+  steps:
+  - action: Select New.
+    expected: A new criterion row should be displayed.
+    fixed: true
+  - action: Enter Name, Description, Range from, and Range to using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-scoring-method-rfqs
+    title: Create a scoring method for RFQs
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - 'Learn says the description is shown along with the scoring method name when a scoring method is selected for an RFQ.'
+  - 'Learn says Range from and Range to limit what the procurement professional can enter as a score, and that scores are added together when there are multiple scoring criteria.'
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/procurement-sourcing-overview
+    reason: Overview page of the Procurement and sourcing module with no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/procurement-sourcing-workflows
+    reason: Concept page listing procurement workflow types and participant groups with no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/procurement-catalogs
+    reason: Overview page describing catalog setup considerations with no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-requisitions-workflow
+    reason: Concept page describing purchase requisition workflow routing with no numbered user action sequence.

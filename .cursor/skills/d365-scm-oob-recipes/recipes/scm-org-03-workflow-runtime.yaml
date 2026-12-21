@@ -1,0 +1,1212 @@
+area: scm-organization-administration-workflow-runtime
+recipes:
+  - id: OOB-SCM-ORG-WF-APPR-NAME-001
+    title: Name an approval process in a workflow
+    entity: workflow approval
+    app: Supply Chain Management
+    preconditions:
+      - The workflow editor is open on the workflow.
+    triggers:
+      - '(?i)^\s*name (an |the )?approval process in (a |the )?workflow\b'
+      - '(?i)^\s*configure (the )?approval process name in (a |the )?workflow\b'
+    required_fields: []
+    steps:
+      - action: 'Right-click the approval element, and then select Properties.'
+        expected: The Properties form should open.
+        fixed: true
+      - action: 'In the left pane, select Basic Settings.'
+        expected: The Basic Settings page should be displayed.
+        fixed: true
+      - action: Enter Name using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-approval-process-workflow
+        title: Configure approval processes in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to right-click the approval element and then select Properties.
+
+  - id: OOB-SCM-ORG-WF-APPR-AUTO-001
+    title: Set automatic actions for a workflow approval process
+    entity: workflow approval
+    app: Supply Chain Management
+    preconditions:
+      - The approval process Properties form is open.
+    triggers:
+      - '(?i)^\s*set automatic actions for (a |the )?workflow approval process\b'
+      - '(?i)^\s*enable automatic actions on (an |the )?approval process\b'
+    required_fields: []
+    steps:
+      - action: 'In the left pane, select Automatic actions.'
+        expected: The Automatic actions settings should be displayed.
+        fixed: true
+      - action: Select the Enable automatic actions check box.
+        expected: The automatic action controls should be displayed.
+        fixed: true
+      - action: Select Add condition.
+        expected: A new condition row should be displayed.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Test.
+        expected: The Test workflow condition form should open.
+        fixed: true
+      - action: Select a record in the Validate condition area.
+        expected: The selected record should be shown.
+        fixed: true
+      - action: Select Test.
+        expected: The condition evaluation should be displayed.
+        fixed: true
+      - action: Select OK or Cancel.
+        expected: The Properties form should be displayed.
+        fixed: true
+      - action: 'In the Auto complete action list, select the action named in Test Data.'
+        expected: The selected auto complete action should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-approval-process-workflow
+        title: Configure approval processes in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn uses a sample amount in the automatic-action example. That amount is not copied into this recipe.
+
+  - id: OOB-SCM-ORG-WF-APPR-NOTIFY-001
+    title: Set notifications for a workflow approval process
+    entity: workflow approval
+    app: Supply Chain Management
+    preconditions:
+      - The approval process Properties form is open.
+    triggers:
+      - '(?i)^\s*set notifications for (a |the )?workflow approval process\b'
+      - '(?i)^\s*specify when to send approval process notifications\b'
+    required_fields: []
+    steps:
+      - action: 'In the left pane, select Notifications.'
+        expected: The Notifications settings should be displayed.
+        fixed: true
+      - action: Select the event check boxes named in Test Data.
+        expected: The selected event check boxes should be shown.
+        fixed: true
+      - action: Select the row for an event named in Test Data.
+        expected: The selected event row should be highlighted.
+        fixed: true
+      - action: 'On the Notification text tab, enter the notification text using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Insert placeholder if a placeholder is named in Test Data.
+        expected: The placeholder list should be displayed when Insert placeholder is selected.
+        fixed: true
+      - action: Select Translations if a translation is named in Test Data.
+        expected: The translations page should open when Translations is selected.
+        fixed: true
+      - action: 'On the Recipient tab, select the recipient option named in Test Data.'
+        expected: The selected recipient option should be shown.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-approval-process-workflow
+        title: Configure approval processes in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn names Delegate, Escalate, Approve, Reject, and Request change.'
+
+  - id: OOB-SCM-ORG-WF-APPR-FINAL-001
+    title: Specify a final approver for a workflow approval
+    entity: workflow approval
+    app: Supply Chain Management
+    preconditions:
+      - The workflow editor is open on the workflow.
+    triggers:
+      - '(?i)^\s*specify (a |the )?final approver for (a |the )?workflow approval\b'
+      - '(?i)^\s*set (the )?final approver on (an |the )?approval process\b'
+    required_fields: []
+    steps:
+      - action: 'Right-click the approval element, and then select Properties.'
+        expected: The Properties form should open.
+        fixed: true
+      - action: 'In the left pane, select Advanced settings.'
+        expected: The Advanced settings page should be displayed.
+        fixed: true
+      - action: Select the Use final approver check box.
+        expected: The final approver list should be displayed.
+        fixed: true
+      - action: Select the user named in Test Data as the final approver.
+        expected: The selected final approver should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-approval-process-workflow
+        title: Configure approval processes in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says a final approver is used when the user who submitted the document also approves it.
+
+  - id: OOB-SCM-ORG-WF-APPR-SUBMITTER-001
+    title: Disallow approval by the workflow submitter
+    entity: workflow parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Workflow parameters page is open.
+    triggers:
+      - '(?i)^\s*disallow approval by (the )?workflow submitter\b'
+      - '(?i)^\s*prevent (the )?submitter from approving workflow steps\b'
+    required_fields: []
+    steps:
+      - action: Select the General tab.
+        expected: The General tab should be displayed.
+        fixed: true
+      - action: Select Approver.
+        expected: The Approver settings should be displayed.
+        fixed: true
+      - action: Enter Disallow approval by submitter using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-approval-process-workflow
+        title: Configure approval processes in a workflow
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to System administration > Workflow > Workflow parameters > General > Approver, and this recipe starts with the Workflow parameters page open.'
+      - Learn says by default Disallow approval by submitter is No.
+
+  - id: OOB-SCM-ORG-WF-APPR-LIMIT-001
+    title: Set a time limit for a workflow approval process
+    entity: workflow approval
+    app: Supply Chain Management
+    preconditions:
+      - The approval process Properties form is open.
+    triggers:
+      - '(?i)^\s*set (a |the )?time limit for (a |the )?workflow approval process\b'
+      - '(?i)^\s*set (a |the )?time limit for (an |the )?approval workflow element\b'
+    required_fields: []
+    steps:
+      - action: 'In the left pane, select Advanced settings.'
+        expected: The Advanced settings page should be displayed.
+        fixed: true
+      - action: Select the Set a time limit for the workflow element check box.
+        expected: The Duration and Action fields should be displayed.
+        fixed: true
+      - action: Enter Duration using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'In the Action list, select the action named in Test Data.'
+        expected: The selected action should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-approval-process-workflow
+        title: Configure approval processes in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says these options override the Assignment and Escalation time limits of each approval step.
+
+  - id: OOB-SCM-ORG-WF-APPR-ACTIONS-001
+    title: Specify actions available on a workflow approval
+    entity: workflow approval
+    app: Supply Chain Management
+    preconditions:
+      - The approval process Properties form is open.
+    triggers:
+      - '(?i)^\s*specify actions available on (a |the )?workflow approval\b'
+      - '(?i)^\s*set (the )?available actions for (an |the )?approval process\b'
+    required_fields: []
+    steps:
+      - action: 'In the left pane, select Advanced settings.'
+        expected: The Advanced settings page should be displayed.
+        fixed: true
+      - action: 'Select or clear Approve, Reject, Request change, and Delegate as named in Test Data.'
+        expected: Those check boxes should show the selected state.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-approval-process-workflow
+        title: Configure approval processes in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Enable actions from the work list in Enterprise Portal check box is deprecated.
+
+  - id: OOB-SCM-ORG-WF-APPR-STEPS-001
+    title: Add approval steps to a workflow approval process
+    entity: workflow approval
+    app: Supply Chain Management
+    preconditions:
+      - The workflow editor is open on the workflow.
+    triggers:
+      - '(?i)^\s*add approval steps to (a |the )?workflow approval process\b'
+      - '(?i)^\s*configure (the )?approval steps of (an |the )?approval process\b'
+    required_fields: []
+    steps:
+      - action: Double-click the approval process.
+        expected: The steps of the approval process should be displayed.
+        fixed: true
+      - action: Drag the approval step from the Workflow elements area to the canvas.
+        expected: The approval step should appear on the canvas.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-approval-process-workflow
+        title: Configure approval processes in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to see Configure approval steps in a workflow to configure an approval step.
+
+  - id: OOB-SCM-ORG-WF-STEP-NAME-001
+    title: Name an approval step in a workflow
+    entity: workflow approval step
+    app: Supply Chain Management
+    preconditions:
+      - The workflow editor is open on the approval process.
+    triggers:
+      - '(?i)^\s*name (an |the )?approval step in (a |the )?workflow\b'
+      - '(?i)^\s*configure (the )?approval step name in (a |the )?workflow\b'
+    required_fields: []
+    steps:
+      - action: 'Right-click the approval step, and then select Properties.'
+        expected: The Properties page should open.
+        fixed: true
+      - action: 'In the left pane, select Basic Settings.'
+        expected: The Basic Settings page should be displayed.
+        fixed: true
+      - action: Enter Name using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-approval-step-workflow
+        title: Configure approval steps in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to right-click the approval step and then select Properties.
+
+  - id: OOB-SCM-ORG-WF-STEP-INSTR-001
+    title: Enter a subject line and instructions for an approval step
+    entity: workflow approval step
+    app: Supply Chain Management
+    preconditions:
+      - The approval step Properties page is open on Basic Settings.
+    triggers:
+      - '(?i)^\s*enter (a |the )?subject line and instructions for (an |the )?approval step\b'
+      - '(?i)^\s*set (the )?work item subject for (an |the )?approval step\b'
+    required_fields: []
+    steps:
+      - action: Enter Work item subject and Work item instructions using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Insert placeholder if a placeholder is named in Test Data.
+        expected: The placeholder list should be displayed when Insert placeholder is selected.
+        fixed: true
+      - action: Select Translations if a translation is named in Test Data.
+        expected: The translations page should open when Translations is selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-approval-step-workflow
+        title: Configure approval steps in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the subject line appears in a message bar on the page.
+
+  - id: OOB-SCM-ORG-WF-STEP-ASSIGN-001
+    title: Assign an approval step in a workflow
+    entity: workflow approval step
+    app: Supply Chain Management
+    preconditions:
+      - The approval step Properties page is open.
+    triggers:
+      - '(?i)^\s*assign (an |the )?approval step in (a |the )?workflow\b'
+      - '(?i)^\s*set (the )?assignment for (an |the )?workflow approval step\b'
+    required_fields: []
+    steps:
+      - action: 'In the left pane, select Assignment.'
+        expected: The Assignment settings should be displayed.
+        fixed: true
+      - action: 'On the Assignment type tab, select the option named in Test Data.'
+        expected: The selected assignment type should be shown.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'On the Time limit tab, enter Duration using Test Data.'
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'On the Completion policy tab, select the option named in Test Data if that tab is shown.'
+        expected: The selected completion policy should be shown when the tab is available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-approval-step-workflow
+        title: Configure approval steps in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn names Single approver, Majority of approvers, Percentage of approvers, and All approvers.'
+      - Learn uses sample user names in the completion-policy examples. Those names are not copied into this recipe.
+
+  - id: OOB-SCM-ORG-WF-STEP-COND-001
+    title: Specify when a workflow approval step is required
+    entity: workflow approval step
+    app: Supply Chain Management
+    preconditions:
+      - The approval step Properties page is open.
+    triggers:
+      - '(?i)^\s*specify when (a |the )?workflow approval step is required\b'
+      - '(?i)^\s*set (the )?condition for (an |the )?approval step\b'
+    required_fields: []
+    steps:
+      - action: 'In the left pane, select Condition.'
+        expected: The Condition settings should be displayed.
+        fixed: true
+      - action: Select Always run this step or Run this step only when the following condition is met as named in Test Data.
+        expected: The selected condition option should be shown.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-approval-step-workflow
+        title: Configure approval steps in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn uses a sample amount in the condition example. That amount is not copied into this recipe.
+
+  - id: OOB-SCM-ORG-WF-STEP-ESC-001
+    title: Set escalation for a workflow approval step
+    entity: workflow approval step
+    app: Supply Chain Management
+    preconditions:
+      - The approval step Properties page is open.
+    triggers:
+      - '(?i)^\s*set escalation for (a |the )?workflow approval step\b'
+      - '(?i)^\s*configure (the )?escalation path for (an |the )?approval step\b'
+    required_fields: []
+    steps:
+      - action: 'In the left pane, select Escalation.'
+        expected: The Escalation settings should be displayed.
+        fixed: true
+      - action: Select the Use escalation path check box.
+        expected: The escalation path controls should be displayed.
+        fixed: true
+      - action: Select Add escalation.
+        expected: A new escalation row should be displayed.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Action row.
+        expected: The End action tab should be displayed.
+        fixed: true
+      - action: 'On the End action tab, select the action named in Test Data.'
+        expected: The selected end action should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-approval-step-workflow
+        title: Configure approval steps in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn uses sample user names in the escalation example. Those names are not copied into this recipe.
+
+  - id: OOB-SCM-ORG-EXP-REV-NEW-001
+    title: Set up a purchase requisition expenditure reviewer
+    entity: expenditure reviewer
+    app: Supply Chain Management
+    preconditions:
+      - The Purchase requisition expenditure reviewers page is open.
+    triggers:
+      - '(?i)^\s*set up (a |the )?purchase requisition expenditure reviewer\b'
+      - '(?i)^\s*create (a |the )?purchase requisition expenditure reviewer configuration\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new expenditure reviewer configuration should be ready for entry.
+        fixed: true
+      - action: Enter Name using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'On the Expenditure reviewers by legal entity FastTab, select the legal entity named in Test Data.'
+        expected: The selected legal entity should be shown.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-expenditure-reviewers
+        title: Configure expenditure reviewers
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Procurement and sourcing > Setup > Policies > Purchase requisition expenditure reviewers, and this recipe starts with that page open.'
+      - Learn says other expenditure reviewer types use a different navigation path from the table on the page.
+      - Learn uses sample configuration names that are not copied into this recipe.
+
+  - id: OOB-SCM-ORG-EXP-REV-OWNER-001
+    title: Assign an owner to a financial dimension value
+    entity: financial dimension
+    app: Supply Chain Management
+    preconditions:
+      - The Financial dimensions page is open.
+    triggers:
+      - '(?i)^\s*assign (an |the )?owner to (a |the )?financial dimension value\b'
+      - '(?i)^\s*set (the )?owner on (a |the )?financial dimension value\b'
+    required_fields: []
+    steps:
+      - action: Select the financial dimension named in Test Data.
+        expected: The selected financial dimension should be highlighted.
+        fixed: true
+      - action: Select Dimension values.
+        expected: The dimension values should be displayed.
+        fixed: true
+      - action: Select Edit.
+        expected: The dimension values should be open for editing.
+        fixed: true
+      - action: Select the dimension value named in Test Data.
+        expected: The selected dimension value should be highlighted.
+        fixed: true
+      - action: Enter Owner using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-expenditure-reviewers
+        title: Configure expenditure reviewers
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to General ledger > Chart of accounts > Dimensions > Financial dimensions, and this recipe starts with that page open.'
+
+  - id: OOB-SCM-ORG-EXP-REV-PROJECT-001
+    title: Assign project authorities for expenditure reviewers
+    entity: project
+    app: Supply Chain Management
+    preconditions:
+      - The All projects page is open.
+    triggers:
+      - '(?i)^\s*assign project authorities for expenditure reviewers\b'
+      - '(?i)^\s*set project manager for expenditure reviewer routing\b'
+    required_fields: []
+    steps:
+      - action: Select the project named in Test Data.
+        expected: The selected project should be highlighted.
+        fixed: true
+      - action: Select Edit.
+        expected: The project should be open for editing.
+        fixed: true
+      - action: 'On the General FastTab, in the Responsible section, enter Sales manager, Project manager, and Project controller using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'On the Financial dimensions FastTab, enter the financial dimensions using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-expenditure-reviewers
+        title: Configure expenditure reviewers
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Project management and accounting > Projects > All projects, and this recipe starts with that page open.'
+
+  - id: OOB-SCM-ORG-EXP-REV-ASSIGN-001
+    title: Assign an expenditure reviewer to a workflow task
+    entity: workflow task
+    app: Supply Chain Management
+    preconditions:
+      - The Procurement and sourcing workflows page is open.
+    triggers:
+      - '(?i)^\s*assign (an |the )?expenditure reviewer to (a |the )?workflow task\b'
+      - '(?i)^\s*set expenditure participants on (a |the )?workflow task\b'
+    required_fields: []
+    steps:
+      - action: Double-click the workflow named in Test Data.
+        expected: The workflow editor should open.
+        fixed: true
+      - action: Select the task named in Test Data.
+        expected: The selected task should be highlighted.
+        fixed: true
+      - action: 'On the Action Pane, in the Show group, select Properties.'
+        expected: The Properties page should open.
+        fixed: true
+      - action: 'In the left pane, select Assignment.'
+        expected: The Assignment settings should be displayed.
+        fixed: true
+      - action: 'On the Assignment type tab, select Participant.'
+        expected: The Role-based tab should be available.
+        fixed: true
+      - action: Enter Type of participant and Participant using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-expenditure-reviewers
+        title: Configure expenditure reviewers
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Procurement and sourcing > Setup > Procurement and sourcing workflows, and this recipe starts with that page open.'
+      - Learn says Expenditure participants is selected in the Type of participant field.
+
+  - id: OOB-SCM-ORG-WF-DEC-NAME-001
+    title: Name a manual decision in a workflow
+    entity: workflow decision
+    app: Supply Chain Management
+    preconditions:
+      - The workflow editor is open on the workflow.
+    triggers:
+      - '(?i)^\s*name (a |the )?manual decision in (a |the )?workflow\b'
+      - '(?i)^\s*configure (the )?manual decision name in (a |the )?workflow\b'
+    required_fields: []
+    steps:
+      - action: 'Right-click the manual decision, and then select Properties.'
+        expected: The Properties page should open.
+        fixed: true
+      - action: 'In the left pane, select Basic Settings.'
+        expected: The Basic Settings page should be displayed.
+        fixed: true
+      - action: Enter Name using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-manual-decision-workflow
+        title: Configure manual decisions in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to right-click the manual decision and then select Properties.
+
+  - id: OOB-SCM-ORG-WF-DEC-INSTR-001
+    title: Enter a subject line and instructions for a manual decision
+    entity: workflow decision
+    app: Supply Chain Management
+    preconditions:
+      - The manual decision Properties page is open on Basic Settings.
+    triggers:
+      - '(?i)^\s*enter (a |the )?subject line and instructions for (a |the )?manual decision\b'
+      - '(?i)^\s*set (the )?work item subject for (a |the )?manual decision\b'
+    required_fields: []
+    steps:
+      - action: Select the Instructions tab.
+        expected: The Instructions tab should be displayed.
+        fixed: true
+      - action: Enter Work item subject and Work item instructions using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Insert placeholder if a placeholder is named in Test Data.
+        expected: The placeholder list should be displayed when Insert placeholder is selected.
+        fixed: true
+      - action: Select Translations if a translation is named in Test Data.
+        expected: The translations page should open when Translations is selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-manual-decision-workflow
+        title: Configure manual decisions in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the subject line appears in a message bar on the page.
+
+  - id: OOB-SCM-ORG-WF-DEC-OUTCOME-001
+    title: Specify the outcomes of a manual workflow decision
+    entity: workflow decision
+    app: Supply Chain Management
+    preconditions:
+      - The manual decision Properties page is open.
+    triggers:
+      - '(?i)^\s*specify (the )?outcomes of (a |the )?manual workflow decision\b'
+      - '(?i)^\s*set outcome 1 and outcome 2 for (a |the )?manual decision\b'
+    required_fields: []
+    steps:
+      - action: 'In the left pane, select Basic Settings.'
+        expected: The Basic Settings page should be displayed.
+        fixed: true
+      - action: Select the Outcomes tab.
+        expected: The Outcomes tab should be displayed.
+        fixed: true
+      - action: Enter Outcome 1 and Outcome 2 using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-manual-decision-workflow
+        title: Configure manual decisions in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says the answer is usually Yes or No, or True or False. Those sample outcomes are not copied as required values.'
+
+  - id: OOB-SCM-ORG-WF-DEC-NOTIFY-001
+    title: Set notifications for a manual workflow decision
+    entity: workflow decision
+    app: Supply Chain Management
+    preconditions:
+      - The manual decision Properties page is open.
+    triggers:
+      - '(?i)^\s*set notifications for (a |the )?manual workflow decision\b'
+      - '(?i)^\s*specify when to send manual decision notifications\b'
+    required_fields: []
+    steps:
+      - action: 'In the left pane, select Notifications.'
+        expected: The Notifications settings should be displayed.
+        fixed: true
+      - action: Select the event check boxes named in Test Data.
+        expected: The selected event check boxes should be shown.
+        fixed: true
+      - action: Select the row for an event named in Test Data.
+        expected: The selected event row should be highlighted.
+        fixed: true
+      - action: 'On the Notification text tab, enter the notification text using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Insert placeholder if a placeholder is named in Test Data.
+        expected: The placeholder list should be displayed when Insert placeholder is selected.
+        fixed: true
+      - action: Select Translations if a translation is named in Test Data.
+        expected: The translations page should open when Translations is selected.
+        fixed: true
+      - action: 'On the Recipient tab, select the recipient option named in Test Data.'
+        expected: The selected recipient option should be shown.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-manual-decision-workflow
+        title: Configure manual decisions in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn names Choice 1, Choice 2, Delegate, and Escalate.'
+
+  - id: OOB-SCM-ORG-WF-DEC-ASSIGN-001
+    title: Assign a manual decision in a workflow
+    entity: workflow decision
+    app: Supply Chain Management
+    preconditions:
+      - The manual decision Properties page is open.
+    triggers:
+      - '(?i)^\s*assign (a |the )?manual decision in (a |the )?workflow\b'
+      - '(?i)^\s*set (the )?assignment for (a |the )?manual workflow decision\b'
+    required_fields: []
+    steps:
+      - action: 'In the left pane, select Assignment.'
+        expected: The Assignment settings should be displayed.
+        fixed: true
+      - action: 'On the Assignment type tab, select the option named in Test Data.'
+        expected: The selected assignment type should be shown.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'On the Time limit tab, enter Duration using Test Data.'
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-manual-decision-workflow
+        title: Configure manual decisions in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn names Participant, Hierarchy, Workflow user, and User.'
+
+  - id: OOB-SCM-ORG-WF-DEC-ESC-001
+    title: Set escalation for a manual workflow decision
+    entity: workflow decision
+    app: Supply Chain Management
+    preconditions:
+      - The manual decision Properties page is open.
+    triggers:
+      - '(?i)^\s*set escalation for (a |the )?manual workflow decision\b'
+      - '(?i)^\s*configure (the )?escalation path for (a |the )?manual decision\b'
+    required_fields: []
+    steps:
+      - action: 'In the left pane, select Escalation.'
+        expected: The Escalation settings should be displayed.
+        fixed: true
+      - action: Select the Use escalation path check box.
+        expected: The escalation path controls should be displayed.
+        fixed: true
+      - action: Select Add escalation.
+        expected: A new escalation row should be displayed.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Action row.
+        expected: The End action tab should be displayed.
+        fixed: true
+      - action: 'On the End action tab, select the option named in Test Data.'
+        expected: The selected end action should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-manual-decision-workflow
+        title: Configure manual decisions in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn uses sample user names in the escalation example. Those names are not copied into this recipe.
+
+  - id: OOB-SCM-ORG-WF-DEC-LIMIT-001
+    title: Set a time limit for a manual workflow decision
+    entity: workflow decision
+    app: Supply Chain Management
+    preconditions:
+      - The manual decision Properties page is open.
+    triggers:
+      - '(?i)^\s*set (a |the )?time limit for (a |the )?manual workflow decision\b'
+      - '(?i)^\s*set (a |the )?time limit for (a |the )?manual decision workflow element\b'
+    required_fields: []
+    steps:
+      - action: 'In the left pane, select Advanced settings.'
+        expected: The Advanced settings page should be displayed.
+        fixed: true
+      - action: Select the Set a time limit for the workflow element check box.
+        expected: The Duration and Action fields should be displayed.
+        fixed: true
+      - action: Enter Duration using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'In the Action list, select the option named in Test Data.'
+        expected: The selected action should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-manual-decision-workflow
+        title: Configure manual decisions in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says these options override the Assignment and Escalation time limits.
+
+  - id: OOB-SCM-ORG-WF-COND-001
+    title: Configure a conditional decision in a workflow
+    entity: workflow decision
+    app: Supply Chain Management
+    preconditions:
+      - The workflow editor is open on the workflow.
+    triggers:
+      - '(?i)^\s*configure (a |the )?conditional decision in (a |the )?workflow\b'
+      - '(?i)^\s*set conditions for (a |the )?conditional workflow decision\b'
+    required_fields: []
+    steps:
+      - action: 'Right-click the conditional decision, and then select Properties.'
+        expected: The Properties form should open.
+        fixed: true
+      - action: 'In the left pane, select Basic Settings.'
+        expected: The Basic Settings page should be displayed.
+        fixed: true
+      - action: Enter Name using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Add condition.
+        expected: A new condition row should be displayed.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Test.
+        expected: The Test workflow condition form should open.
+        fixed: true
+      - action: Select a record in the Validate condition area.
+        expected: The selected record should be shown.
+        fixed: true
+      - action: Select Test.
+        expected: The condition evaluation should be displayed.
+        fixed: true
+      - action: Select OK or Cancel.
+        expected: The Properties form should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-conditional-decision-workflow
+        title: Configure conditional decisions in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to right-click the conditional decision and then select Properties.
+
+  - id: OOB-SCM-ORG-WF-PAR-NAME-001
+    title: Name a parallel activity in a workflow
+    entity: workflow parallel activity
+    app: Supply Chain Management
+    preconditions:
+      - The workflow editor is open on the workflow.
+    triggers:
+      - '(?i)^\s*name (a |the )?parallel activity in (a |the )?workflow\b'
+      - '(?i)^\s*configure (the )?parallel activity name in (a |the )?workflow\b'
+    required_fields: []
+    steps:
+      - action: 'Right-click the parallel activity, and then select Properties.'
+        expected: The Properties form should open.
+        fixed: true
+      - action: 'In the left pane, select Basic Settings.'
+        expected: The Basic Settings page should be displayed.
+        fixed: true
+      - action: Enter Name using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Close.
+        expected: The Properties form should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-parallel-activity-workflow
+        title: Configure parallel activities in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to right-click the parallel activity and then select Properties.
+
+  - id: OOB-SCM-ORG-WF-PAR-BRANCH-001
+    title: Add a branch to a parallel activity
+    entity: workflow parallel activity
+    app: Supply Chain Management
+    preconditions:
+      - The workflow editor is open on the workflow.
+    triggers:
+      - '(?i)^\s*add (a |the )?branch to (a |the )?parallel activity\b'
+      - '(?i)^\s*configure (the )?branches of (a |the )?parallel activity\b'
+    required_fields: []
+    steps:
+      - action: Double-click the parallel activity.
+        expected: The branches of the parallel activity should be displayed.
+        fixed: true
+      - action: Drag the Branch element from the Workflow elements area to an insertion point on the canvas.
+        expected: The branch should appear on the canvas.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-parallel-activity-workflow
+        title: Configure parallel activities in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the order of the branches does not matter because all branches run at the same time.
+
+  - id: OOB-SCM-ORG-WF-BR-NAME-001
+    title: Name a parallel branch in a workflow
+    entity: workflow parallel branch
+    app: Supply Chain Management
+    preconditions:
+      - The workflow editor is open on the parallel activity.
+    triggers:
+      - '(?i)^\s*name (a |the )?parallel branch in (a |the )?workflow\b'
+      - '(?i)^\s*configure (the )?parallel branch name in (a |the )?workflow\b'
+    required_fields: []
+    steps:
+      - action: 'Right-click the parallel branch, and then select Properties.'
+        expected: The Properties form should appear.
+        fixed: true
+      - action: 'In the left pane, select Basic Settings.'
+        expected: The Basic Settings page should be displayed.
+        fixed: true
+      - action: Enter Name using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Close.
+        expected: The Properties form should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-parallel-branch-workflow
+        title: Configure parallel branches in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to right-click the parallel branch and then select Properties.
+
+  - id: OOB-SCM-ORG-WF-BR-DESIGN-001
+    title: Design the elements of a parallel branch
+    entity: workflow parallel branch
+    app: Supply Chain Management
+    preconditions:
+      - The workflow editor is open on the parallel activity.
+    triggers:
+      - '(?i)^\s*design (the )?elements of (a |the )?parallel branch\b'
+      - '(?i)^\s*add workflow elements to (a |the )?parallel branch\b'
+    required_fields: []
+    steps:
+      - action: Double-click the parallel branch.
+        expected: The parallel branch canvas should be displayed.
+        fixed: true
+      - action: Drag the workflow elements named in Test Data onto the canvas.
+        expected: The dragged elements should appear on the canvas.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-parallel-branch-workflow
+        title: Configure parallel branches in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to configure the elements just as you would to create any other workflow.
+
+  - id: OOB-SCM-ORG-WF-LINE-001
+    title: Configure a line-item workflow element
+    entity: workflow line item
+    app: Supply Chain Management
+    preconditions:
+      - The workflow editor is open on the workflow.
+    triggers:
+      - '(?i)^\s*configure (a |the )?line-item workflow element\b'
+      - '(?i)^\s*configure (a |the )?line item workflow\b'
+    required_fields: []
+    steps:
+      - action: 'Right-click the line item workflow element, and then select Properties.'
+        expected: The Properties page should open.
+        fixed: true
+      - action: 'In the left pane, select Basic Settings.'
+        expected: The Basic Settings page should be displayed.
+        fixed: true
+      - action: Enter Name using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Invoke a single workflow for all line-items or Invoke a workflow for each line-item as named in Test Data.
+        expected: The selected invoke option should be shown.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-line-item-workflow
+        title: Configure line item workflows
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to right-click the element and then select Properties.
+      - 'Learn names Add, Condition name, Add condition, Test, and the Workflow tab when a workflow is invoked for each line item.'
+
+  - id: OOB-SCM-ORG-WF-BATCH-CRIT-001
+    title: Configure the Workflow message processing batch job as critical
+    entity: batch job
+    app: Supply Chain Management
+    preconditions:
+      - The Batch jobs page is open.
+    triggers:
+      - '(?i)^\s*configure (the )?workflow message processing batch job as critical\b'
+      - '(?i)^\s*mark (the )?workflow message processing batch job as critical\b'
+    required_fields: []
+    steps:
+      - action: Search for Workflow message processing by using the quick filter.
+        expected: The Workflow message processing batch job should appear in the list.
+        fixed: true
+      - action: Select the Workflow message processing batch job.
+        expected: The selected batch job should be highlighted.
+        fixed: true
+      - action: Select Edit in the action pane.
+        expected: The batch job should be open for editing.
+        fixed: true
+      - action: Select the Critical Job check box.
+        expected: The Critical Job check box should be selected.
+        fixed: true
+      - action: Select Save in the action pane.
+        expected: The Batch jobs page should remain open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/workflow-batch-job-critical
+        title: Configure the Workflow message processing batch job as critical
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to the Batch jobs page, and this recipe starts with that page open.'
+      - Learn prints Workflow message processing with that capitalization.
+
+  - id: OOB-SCM-ORG-WF-DELEGATE-ONE-001
+    title: Manually delegate a workflow work item
+    entity: work item
+    app: Supply Chain Management
+    preconditions:
+      - The workflow work item is open.
+    triggers:
+      - '(?i)^\s*manually delegate (a |the )?workflow work item\b'
+      - '(?i)^\s*delegate (an |the )?individual workflow work item\b'
+    required_fields: []
+    steps:
+      - action: Select the Delegate option in the Workflow menu.
+        expected: The delegate controls should be displayed.
+        fixed: true
+      - action: Enter the user to delegate to and a comment using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/tasks/delegate-work-items-workflow
+        title: Delegate work items in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says this action reassigns the work item to that user. That result is a business outcome and is not an expected step result here.
+
+  - id: OOB-SCM-ORG-WF-DELEGATE-MANY-001
+    title: Manually delegate multiple workflow work items
+    entity: work item
+    app: Supply Chain Management
+    preconditions:
+      - The Work items assigned to me page is open.
+    triggers:
+      - '(?i)^\s*manually delegate multiple workflow work items\b'
+      - '(?i)^\s*delegate multiple work items assigned to me\b'
+    required_fields: []
+    steps:
+      - action: Select the work items named in Test Data.
+        expected: The selected work items should be highlighted.
+        fixed: true
+      - action: Select the Delegate work items menu.
+        expected: The delegate dialog should open.
+        fixed: true
+      - action: Enter User and Comment using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Delegate work items button.
+        expected: The delegate dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/tasks/delegate-work-items-workflow
+        title: Delegate work items in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Common > Common > Work items > Work items assigned to me, and this recipe starts with that page open.'
+      - Learn says the Delegate multiple work items feature is disabled by default and can be enabled in Feature management.
+      - 'Learn names Purchase agreement approval workflow, Purchase order workflow, Purchase requisition review, and Vendor invoice workflow as eligible types.'
+
+  - id: OOB-SCM-ORG-WF-DELEGATE-AUTO-001
+    title: Set up automatic delegation of workflow work items
+    entity: user options
+    app: Supply Chain Management
+    preconditions:
+      - The User options page is open.
+    triggers:
+      - '(?i)^\s*set up automatic delegation of workflow work items\b'
+      - '(?i)^\s*create (a |the )?workflow delegation rule\b'
+    required_fields: []
+    steps:
+      - action: Select the Workflow tab.
+        expected: The Workflow tab should be displayed.
+        fixed: true
+      - action: Expand the Delegation section.
+        expected: The Delegation section should be expanded.
+        fixed: true
+      - action: Select Add.
+        expected: A new delegation rule should be ready for entry.
+        fixed: true
+      - action: 'Select All, Module, or Workflow as named in Test Data.'
+        expected: The selected scope should be shown.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Enabled check box.
+        expected: The Enabled check box should be selected.
+        fixed: true
+      - action: Enter Comment using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/tasks/delegate-work-items-workflow
+        title: Delegate work items in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Common > Setup > User options, and this recipe starts with that page open.'
+      - 'Learn names Delegate, Start date/time, and End date/time.'
+
+  - id: OOB-SCM-ORG-WF-HIST-VIEW-001
+    title: View workflow history for a submitted document
+    entity: workflow history
+    app: Supply Chain Management
+    preconditions:
+      - The Workflow history page is open for the document.
+    triggers:
+      - '(?i)^\s*view workflow history for (a |the )?submitted document\b'
+      - '(?i)^\s*open (the )?workflow history page\b'
+    required_fields: []
+    steps:
+      - action: 'Read Instance ID, Status, Workflow ID, Document, Document type, Workflow, Version, Created date and time, and Elapsed time.'
+        expected: Those workflow history fields should be displayed.
+        fixed: true
+      - action: Expand the Work items section.
+        expected: The work items associated with the document should be displayed.
+        fixed: true
+      - action: Expand the Tracking details section.
+        expected: The workflow history of the selected document should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/tasks/view-workflow-history
+        title: View workflow history
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn names Resume, Recall, and Reassign. Those actions change processing and are not included as required steps of viewing history.'
+      - The demo data company named on the page is not copied into this recipe.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/workflow-history-summary
+    reason: Copilot summary page for Workflow history with no numbered user action sequence.

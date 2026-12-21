@@ -1,0 +1,497 @@
+area: scm-master-planning-orders-forecast
+recipes:
+  - id: OOB-SCM-PLAN-SAFETY-MIN-001
+    title: Set the safety stock level for an item
+    entity: item coverage
+    app: Supply Chain Management
+    preconditions:
+      - The Released products page is open.
+    triggers:
+      - '(?i)^\s*set (the )?safety stock level for (an |the )?item\b'
+      - '(?i)^\s*enter (the )?minimum (field )?as safety stock on item coverage\b'
+    required_fields: []
+    steps:
+      - action: Select the relevant product in the grid.
+        expected: The product should be selected.
+        fixed: true
+      - action: On the Action Pane, on the Plan tab, select Item coverage.
+        expected: The Item coverage page should open.
+        fixed: true
+      - action: Select New on the Action Pane.
+        expected: A new line should be added to the grid.
+        fixed: true
+      - action: Enter the product dimensions and Minimum using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/safety-stock-replenishment
+        title: Safety stock fulfillment for items
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Product information management > Products > Released products, and this recipe starts with that page open.
+      - Learn names Site, Warehouse, and other dimensions such as Color or Style.
+
+  - id: OOB-SCM-PLAN-MINMAX-KEY-001
+    title: Create a minimum/maximum key
+    entity: minimum/maximum key
+    app: Supply Chain Management
+    preconditions:
+      - The Minimum/maximum keys page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?minimum/maximum key\b'
+      - '(?i)^\s*set up (a |the )?min/max key\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new key should be ready for entry.
+        fixed: true
+      - action: Enter Minimum or maximum key, Name, Use the effective date, Change, Unit, and Factor using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/safety-stock-replenishment
+        title: Safety stock fulfillment for items
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Setup > Coverage > Minimum/maximum keys, and this recipe starts with that page open.
+
+  - id: OOB-SCM-PLAN-SAFETY-PEGGING-001
+    title: Set safety stock pegging options
+    entity: coverage group
+    app: Supply Chain Management
+    preconditions:
+      - The Coverage groups page is open.
+    triggers:
+      - '(?i)^\s*set safety stock pegging options\b'
+      - '(?i)^\s*enable strict safety stock pegging on (a |the )?coverage group\b'
+    required_fields: []
+    steps:
+      - action: Select a coverage group in the list pane.
+        expected: The coverage group should be selected.
+        fixed: true
+      - action: Enter the safety stock pegging option using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/safety-stock-pegging
+        title: Safety stock pegging options
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Setup > Coverage > Coverage groups, and this recipe starts with that page open.
+      - Learn names Yes for strict safety stock pegging and No when safety stock is not treated as actual demand.
+      - Learn does not print the field label for that option in the numbered list.
+
+  - id: OOB-SCM-PLAN-SSJ-NAME-001
+    title: Create a safety stock journal name
+    entity: safety stock journal name
+    app: Supply Chain Management
+    preconditions:
+      - The Safety stock journal names page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?safety stock journal name\b'
+      - '(?i)^\s*add (a |the )?safety stock journal name\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: A new journal name should be ready for entry.
+        fixed: true
+      - action: Enter Name, Description, Private for user group, and Delete lines after posting using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/safety-stock-journal
+        title: Use the safety stock journal to update minimum coverage for items
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Setup > Safety stock journal names, and this recipe starts with that page open.
+
+  - id: OOB-SCM-PLAN-SSJ-CREATE-001
+    title: Create a safety stock journal and lines
+    entity: safety stock journal
+    app: Supply Chain Management
+    preconditions:
+      - The Safety stock calculation page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?safety stock journal and lines\b'
+      - '(?i)^\s*create lines (for|on) (a |the )?safety stock journal\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: A new safety stock journal should be ready for entry.
+        fixed: true
+      - action: Enter Name, Description, and Delete lines after posting using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Journal lines FastTab toolbar, select Create lines.
+        expected: The create lines dialog box should be displayed.
+        fixed: true
+      - action: Enter From date, To date, Calculate standard deviation, Records to include, and Run in the background using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: Lines should be created for the dimensions that have inventory transactions.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/safety-stock-journal
+        title: Use the safety stock journal to update minimum coverage for items
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Master planning > Run > Safety stock calculation, and this recipe starts with that page open.
+      - Learn says there must be at least two months between From date and To date.
+
+  - id: OOB-SCM-PLAN-PO-STATUS-001
+    title: Change the status of a planned order
+    entity: planned order
+    app: Supply Chain Management
+    preconditions:
+      - A planned orders list page is open.
+    triggers:
+      - '(?i)^\s*change (the )?status of (a |the )?planned order\b'
+      - '(?i)^\s*approve (a |the )?planned order\b'
+    required_fields: []
+    steps:
+      - action: Open the planned order.
+        expected: The planned order should be open.
+        fixed: true
+      - action: On the Action Pane, on the Planned order tab, in the Process group, select Change status.
+        expected: The status options should be displayed.
+        fixed: true
+      - action: Enter Status using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/approved-planned-order
+        title: View, manage, and approve planned orders
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Status values Unprocessed, Completed, and Approved.
+      - Learn also names Change status and Approve on the Action Pane for a single order or for several selected orders.
+      - Learn says the General FastTab Status field can be changed instead of Change status.
+
+  - id: OOB-SCM-PLAN-FIRM-MANUAL-001
+    title: Firm selected planned orders
+    entity: planned order
+    app: Supply Chain Management
+    preconditions:
+      - A planned orders list page is open.
+    triggers:
+      - '(?i)^\s*firm selected planned orders\b'
+      - '(?i)^\s*manually firm (a |the )?planned orders?\b'
+    required_fields: []
+    steps:
+      - action: Select the check box for each planned order that you want to firm.
+        expected: The planned orders should be selected.
+        fixed: true
+      - action: Select Firm.
+        expected: The firming dialog box should be displayed.
+        fixed: true
+      - action: Enter Update marking, Stop firming if an error occurs, Parallelize firming, Number of threads, and the Group by options using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The firming dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/planned-order-firming
+        title: Firm planned orders
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Firm for selected orders and Firm all for all listed orders.
+      - Learn names Group by vendor, Group by buyer group, Group by purchase agreement, and Group by period.
+      - Learn says a value of 0 for Number of threads increases running time and the field should be more than 0.
+
+  - id: OOB-SCM-PLAN-FIRM-QUERY-001
+    title: Firm planned orders by using a query
+    entity: planned order
+    app: Supply Chain Management
+    preconditions:
+      - The Planned order firming dialog box is open.
+    triggers:
+      - '(?i)^\s*firm planned orders by using (a |the )?query\b'
+      - '(?i)^\s*run (the )?planned order firming query\b'
+    required_fields: []
+    steps:
+      - action: Enter Plan, Firming time fence days forward, and Firming time fence days backward using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Filter on the Records to include FastTab.
+        expected: The query dialog should be displayed.
+        fixed: true
+      - action: Enter the query using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Preview.
+        expected: The list of planned orders that the process would firm should be shown as a message.
+        fixed: true
+      - action: Select OK.
+        expected: The Planned order firming dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/planned-order-firming
+        title: Firm planned orders
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master-planning > Master planning > Run > Planned order firming, and this recipe starts with that dialog open.
+      - Learn says always use Preview before continuing.
+      - Learn also describes auto-firming time fences on coverage groups, item coverage, and master plans.
+
+  - id: OOB-SCM-PLAN-FIRM-HIST-001
+    title: View firming history
+    entity: planned order
+    app: Supply Chain Management
+    preconditions:
+      - The Firming history page is open.
+    triggers:
+      - '(?i)^\s*view (the )?firming history (for|of) planned orders\b'
+      - '(?i)^\s*open (the )?firming history (page|inquiry)\b'
+    required_fields: []
+    steps:
+      - action: Read the rows in the history grid.
+        expected: Firming history rows should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/planned-order-firming
+        title: Firm planned orders
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the recipe can also start from a planned order page View > Firming history.
+      - Learn says the history is not related to a selected planned order.
+      - This recipe names the menu path because Learn's procedure is to go to that inquiry, and the page is the inquiry itself.
+
+  - id: OOB-SCM-PLAN-PO-SIMPLE-001
+    title: Open Planned orders simplified
+    entity: planned order
+    app: Supply Chain Management
+    preconditions:
+      - The Planned orders simplified page is open.
+    triggers:
+      - '(?i)^\s*open planned orders simplified\b'
+      - '(?i)^\s*view planned orders on (the )?planned orders simplified page\b'
+    required_fields: []
+    steps:
+      - action: Select the plan.
+        expected: Planned orders for the selected plan should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/planned-orders-simplified
+        title: Planned orders simplified
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Master planning > Planned orders simplified, and this recipe starts with that page open.
+      - Learn says the page can view, create, delete, firm, and change status of planned orders.
+
+  - id: OOB-SCM-PLAN-ACTION-MSG-001
+    title: Select action messages on a coverage group
+    entity: coverage group
+    app: Supply Chain Management
+    preconditions:
+      - The Coverage groups page is open.
+    triggers:
+      - '(?i)^\s*select action messages on (a |the )?coverage group\b'
+      - '(?i)^\s*set (the )?action messages (for|on) (a |the )?coverage group\b'
+    required_fields: []
+    steps:
+      - action: Select the coverage group.
+        expected: The coverage group should be selected.
+        fixed: true
+      - action: Enter the action message options using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/action-messages
+        title: Action messages
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names Advance, Postpone, Decrease, Increase, and Derived actions.
+      - Learn names Advance margin and Postpone margin.
+      - Learn does not print the FastTab for those check boxes.
+
+  - id: OOB-SCM-PLAN-DMDFORECAST-OPEN-001
+    title: Open a demand forecast for a product
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The Released products page is open.
+    triggers:
+      - '(?i)^\s*open (a |the )?demand forecast for (a |the )?product\b'
+      - '(?i)^\s*enter (a |the )?demand forecast (line )?for (a |the )?released product\b'
+    required_fields: []
+    steps:
+      - action: Select the product to create a forecast for.
+        expected: The product should be selected.
+        fixed: true
+      - action: On the Action Pane, on the Plan tab, in the Forecast group, select Demand forecast.
+        expected: The Demand forecast page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/inventory-forecast
+        title: Inventory forecasts
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also names Supply forecast and Inventory forecast on the same Plan tab Forecast group.
+      - Learn names the same forecast commands on released product variants, item groups, item allocation keys, customers, customer groups, and vendors.
+
+  - id: OOB-SCM-PLAN-DMDFORECAST-EDIT-001
+    title: Modify a demand forecast for a selected item
+    entity: demand forecast
+    app: Supply Chain Management
+    preconditions:
+      - The Demand forecast page is open for the item.
+    triggers:
+      - '(?i)^\s*modify (a |the )?demand forecast for (a |the )?selected item\b'
+      - '(?i)^\s*enter sales quantity on (a |the )?demand forecast line\b'
+    required_fields: []
+    steps:
+      - action: Select a row.
+        expected: The forecast line should be selected.
+        fixed: true
+      - action: Enter Sales quantity and the other fields using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save on the Action Pane.
+        expected: The Demand forecast page should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/tasks/modify-demand-forecast-manually
+        title: 'Guide: Modify a demand forecast manually'
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to create a new line by selecting New on the Action Pane if there are no forecast lines.
+      - Learn says an error is shown if Sales quantity is negative.
+
+  - id: OOB-SCM-PLAN-DMDFORECAST-EXCEL-001
+    title: Modify demand forecast lines in Excel
+    entity: demand forecast
+    app: Supply Chain Management
+    preconditions:
+      - The Demand forecast lines page is open.
+    triggers:
+      - '(?i)^\s*modify demand forecast lines in excel\b'
+      - '(?i)^\s*open demand forecast entries in microsoft office\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Open in Microsoft Office.
+        expected: The Office options should be displayed.
+        fixed: true
+      - action: Select Demand forecast entries.
+        expected: The workbook should be offered for download.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/tasks/modify-demand-forecast-manually
+        title: 'Guide: Modify a demand forecast manually'
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Forecasting > Manual forecast entry > Demand forecast lines, and this recipe starts with that page open.
+      - Learn continues with Enable editing, sign in with Keep me signed in, edit lines, and Publish on the Microsoft Dynamics task pane.
+
+  - id: OOB-SCM-PLAN-IALLOC-NEW-001
+    title: Create an item allocation key
+    entity: item allocation key
+    app: Supply Chain Management
+    preconditions:
+      - The Item allocation keys page is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?item allocation key\b'
+      - '(?i)^\s*set up (an |the )?item allocation key for demand forecasting\b'
+    required_fields: []
+    steps:
+      - action: Enter Item allocation key and Name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Item allocation FastTab, select New on the toolbar.
+        expected: A new item row should be ready for entry.
+        fixed: true
+      - action: Enter the item number using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/demand-forecasting-setup
+        title: Demand forecasting setup
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Setup > Demand forecasting > Item allocation keys, and this recipe starts with that page open.
+      - Learn names Assign items on the Action Pane to assign multiple items.
+
+  - id: OOB-SCM-PLAN-ICGROUP-NEW-001
+    title: Create an intercompany planning group
+    entity: intercompany planning group
+    app: Supply Chain Management
+    preconditions:
+      - The Intercompany planning groups page is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?intercompany planning group\b'
+      - '(?i)^\s*set up (an |the )?intercompany planning group for demand forecasting\b'
+    required_fields: []
+    steps:
+      - action: Enter Name and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Enter Legal entity, Scheduling sequence, Master plan, Automatic copy to static plan, and Automatic copy to dynamic plan using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/demand-forecasting-setup
+        title: Demand forecasting setup
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Setup > Intercompany planning groups, and this recipe starts with that page open.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/master-plan-bom-version-determined
+    reason: Concept page about BOM version determination with no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/master-plan-explosion-bom-version
+    reason: Concept page about BOM explosion with no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/maintain-planned-orders
+    reason: Concept page about planned order status with no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/introduction-demand-forecasting
+    reason: Overview page, no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/intercompany-planning-groups-demand-forecasting
+    reason: Concept page that points to demand forecasting setup with no numbered user action sequence.

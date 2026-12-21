@@ -61,6 +61,8 @@ def _normalize_case(case: dict) -> dict:
         out["test_case_description"] = out.get("description") or ""
     if not out.get("test_case_title"):
         out["test_case_title"] = out.get("title") or ""
+    if not out.get("area_path"):
+        out["area_path"] = out.get("Area Path") or ""
     steps = []
     for step in out.get("steps") or []:
         if not isinstance(step, dict):
@@ -85,7 +87,7 @@ def main() -> int:
     parser.add_argument(
         "--dual-write",
         action="store_true",
-        help="Enforce OOB expansion against the CRM, FNO, and Dual-write recipe libraries.",
+        help="Enforce OOB expansion against the CRM, FNO, SCM, and Dual-write recipe libraries.",
     )
     add_register_arguments(parser)
     args = parser.parse_args()

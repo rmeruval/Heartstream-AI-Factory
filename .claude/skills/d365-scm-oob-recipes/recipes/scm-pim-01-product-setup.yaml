@@ -1,0 +1,1405 @@
+area: scm-product-information-setup
+recipes:
+  - id: OOB-SCM-PIM-EXTITEM-CUST-001
+    title: Open external item descriptions for customers
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The Released products page is open and a released product is selected.
+    triggers:
+      - '(?i)^\s*open (the )?external item descriptions? for (a |the )?customer\b'
+      - '(?i)^\s*maintain (the )?customer external item descriptions?\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, open the Sell tab.'
+        expected: The Related information group should be displayed.
+        fixed: true
+      - action: 'In the Related information group, select External item description.'
+        expected: The External item descriptions page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/product-identifiers
+        title: Product identifiers
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to start from the Released products page, and this recipe starts with that page open and a released product selected.'
+      - Learn says the association must be made for each legal entity.
+
+  - id: OOB-SCM-PIM-EXTITEM-VEND-001
+    title: Open external item descriptions for vendors
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The Released products page is open and a released product is selected.
+    triggers:
+      - '(?i)^\s*open (the )?external item descriptions? for (a |the )?vendor\b'
+      - '(?i)^\s*maintain (the )?vendor external item descriptions?\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, open the Purchase tab.'
+        expected: The Related information group should be displayed.
+        fixed: true
+      - action: 'In the Related information group, select External item description.'
+        expected: The External item descriptions page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/product-identifiers
+        title: Product identifiers
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to start from the Released products page, and this recipe starts with that page open and a released product selected.'
+
+  - id: OOB-SCM-PIM-SEARCH-LOOKUP-001
+    title: Enable lookup for product search
+    entity: search parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Search parameters page is open.
+    triggers:
+      - '(?i)^\s*enable (the )?lookup for product search\b'
+      - '(?i)^\s*set (the )?enable lookup for product search option\b'
+    required_fields: []
+    steps:
+      - action: Enter the lookup option using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/product-identifiers
+        title: Product identifiers
+        retrieved: '2026-12-21'
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/search-products-product-variants
+        title: Search for products and product variants during order entry
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Sales and marketing > Setup > Search > Search parameters, and this recipe starts with that page open.'
+      - 'The search page prints Enable lookup for search on the General tab, and the identifiers page prints Enable lookup for product search.'
+      - 'Learn says that when Enable lookup for product search is Yes, the lookup shows product masters and product variants.'
+      - Learn does not print the other Search parameters fields on this page.
+
+  - id: OOB-SCM-PIM-BARCODE-OPEN-001
+    title: Open bar codes for a released product
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The Released products page is open and a released product is selected.
+    triggers:
+      - '(?i)^\s*open (the )?bar codes for (a |the )?released product\b'
+      - '(?i)^\s*maintain (the )?bar codes for (a |the )?product\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, open the Manage inventory tab.'
+        expected: The Warehouse group should be displayed.
+        fixed: true
+      - action: 'In the Warehouse group, select Bar codes.'
+        expected: The bar codes page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/product-identifiers
+        title: Product identifiers
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to start from the Released products page Action Pane, and this recipe starts with that page open.'
+
+  - id: OOB-SCM-PIM-GTIN-OPEN-001
+    title: Open GTIN codes for a released product
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The Released products page is open and a released product is selected.
+    triggers:
+      - '(?i)^\s*open (the )?gtin codes for (a |the )?released product\b'
+      - '(?i)^\s*open (the )?item gtin page\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, open the Manage inventory tab.'
+        expected: The Warehouse group should be displayed.
+        fixed: true
+      - action: 'From the Warehouse group, select GTIN codes.'
+        expected: The Item - GTIN page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/product-identifiers
+        title: Product identifiers
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to select a released product first, and this recipe starts with that product selected.'
+
+  - id: OOB-SCM-PIM-IDENT-HIER-001
+    title: Associate the Common data service category hierarchy
+    entity: category hierarchy role association
+    app: Supply Chain Management
+    preconditions:
+      - The Category hierarchy role associations page is open.
+    triggers:
+      - '(?i)^\s*associate (the )?common data service category hierarchy\b'
+      - '(?i)^\s*select (the )?category hierarchy for dataverse\b'
+    required_fields: []
+    steps:
+      - action: Select the Common data service role.
+        expected: The Common data service role should be selected.
+        fixed: true
+      - action: Enter category hierarchy using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/product-identifiers
+        title: Product identifiers
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says that if no hierarchy is associated with the Common data service role, create a new association, and Learn does not print that New control on this step list.'
+      - Learn does not print every field on the Category hierarchy role associations page.
+
+  - id: OOB-SCM-PIM-IDENT-MASTER-001
+    title: Select the master company for product identifiers
+    entity: product information management parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Product information management parameters page is open.
+    triggers:
+      - '(?i)^\s*select (the )?legal entity for global product master data\b'
+      - '(?i)^\s*set (the )?master company for product identifiers\b'
+    required_fields: []
+    steps:
+      - action: Select the Product attributes tab.
+        expected: The Product attributes tab should be displayed.
+        fixed: true
+      - action: Enter master company using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/product-identifiers
+        title: Product identifiers
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select the master company where the product and item identifiers are primarily maintained.
+      - Learn does not print the exact field label for that master company.
+
+  - id: OOB-SCM-PIM-IDENT-CODES-001
+    title: Generate product identifier codes
+    entity: product identifier codes
+    app: Supply Chain Management
+    preconditions:
+      - The Product identifier codes page is open.
+    triggers:
+      - '(?i)^\s*generate (the )?product identifier codes\b'
+      - '(?i)^\s*generate codes for product identifiers\b'
+    required_fields: []
+    steps:
+      - action: Select Generate codes.
+        expected: The Generate codes command should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/product-identifiers
+        title: Product identifiers
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Setup > Product identifier codes, and this recipe starts with that page open.'
+      - 'Learn says you can change the code, name, and description and delete code types, and those edits are not this recipe.'
+
+  - id: OOB-SCM-PIM-IDENT-JOB-001
+    title: Create product entity identifiers
+    entity: product entity identifier codes
+    app: Supply Chain Management
+    preconditions:
+      - The Product entity identifier codes page is open.
+    triggers:
+      - '(?i)^\s*create (the )?product entity identifiers\b'
+      - '(?i)^\s*run (the )?create product entity identifiers job\b'
+    required_fields: []
+    steps:
+      - action: Start the Create product entity identifiers job.
+        expected: The Create product entity identifiers job should start.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/product-identifiers
+        title: Product identifiers
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to run this job in a batch and to set it up as a periodic batch job.
+      - Learn does not print the batch dialog fields on this page.
+
+  - id: OOB-SCM-PIM-CATHIER-NEW-001
+    title: Create a category hierarchy
+    entity: category hierarchy
+    app: Supply Chain Management
+    preconditions:
+      - The Category hierarchies page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?category hierarchy\b'
+      - '(?i)^\s*create (a |the )?new category hierarchy\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new category hierarchy should be ready for entry.
+        fixed: true
+      - action: Enter Name and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Create.
+        expected: The category hierarchy form should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/create-hierarchy-product-classification
+        title: Create a hierarchy of product classification
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Setup > Categories and attributes > Category hierarchies, and this recipe starts with that page open.'
+      - 'Learn uses demo company USMF, and that value is not copied here.'
+
+  - id: OOB-SCM-PIM-CATHIER-NODE-001
+    title: Add a category node to a category hierarchy
+    entity: category hierarchy
+    app: Supply Chain Management
+    preconditions:
+      - The category hierarchy is open for editing.
+    triggers:
+      - '(?i)^\s*add (a |the )?category node\b'
+      - '(?i)^\s*create (a |the )?new category node\b'
+    required_fields: []
+    steps:
+      - action: Select New category node.
+        expected: A new category node should be ready for entry.
+        fixed: true
+      - action: 'Enter Name, Code, and Friendly name using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/create-hierarchy-product-classification
+        title: Create a hierarchy of product classification
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn repeats New category node and the same three fields for each node, and this recipe covers one node.'
+      - Learn does not print a Save control on the node steps.
+
+  - id: OOB-SCM-PIM-CATHIER-TYPE-001
+    title: Associate a commodity code hierarchy type
+    entity: category hierarchy
+    app: Supply Chain Management
+    preconditions:
+      - The Category hierarchies list is open.
+    triggers:
+      - '(?i)^\s*associate (a |the )?commodity code hierarchy type\b'
+      - '(?i)^\s*classify (the )?category hierarchy\b'
+    required_fields: []
+    steps:
+      - action: 'In the list, find and select the desired record.'
+        expected: The category hierarchy should be selected.
+        fixed: true
+      - action: 'On the Action Pane, select Category hierarchy.'
+        expected: The Category hierarchy tab should be displayed.
+        fixed: true
+      - action: Select Associate hierarchy type.
+        expected: The hierarchy type association should open.
+        fixed: true
+      - action: Select New.
+        expected: A new association should be ready for entry.
+        fixed: true
+      - action: Enter Category hierarchy type and Category hierarchy using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/create-hierarchy-product-classification
+        title: Create a hierarchy of product classification
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select the Commodity code category hierarchy type for product classification.
+      - 'Learn then says to open the Category hierarchy lookup, find the record, and select the link, and those lookup clicks are covered by the entry step.'
+
+  - id: OOB-SCM-PIM-PRODCAT-ASSIGN-001
+    title: Classify a product using category hierarchies
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The Released products page is open.
+    triggers:
+      - '(?i)^\s*classify (a |the )?product using category hierarchies\b'
+      - '(?i)^\s*assign (a |the )?product categor(y|ies) to (a |the )?released product\b'
+    required_fields: []
+    steps:
+      - action: 'In the list, find and select the desired record.'
+        expected: The released product should be selected.
+        fixed: true
+      - action: 'On the Action Pane, select Product.'
+        expected: The Product tab should be displayed.
+        fixed: true
+      - action: Select Product categories.
+        expected: The product categories page should open.
+        fixed: true
+      - action: Select New.
+        expected: A new product category row should be ready for entry.
+        fixed: true
+      - action: Enter Category hierarchy and Category using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/classify-product-category-hierarchies
+        title: Classify a product using category hierarchies
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Products > Released products, and this recipe starts with that page open.'
+      - 'Learn repeats New and the same two fields for a second category, and this recipe covers one category assignment.'
+      - 'Learn uses demo product number M0009 and company USMF, and those values are not copied here.'
+
+  - id: OOB-SCM-PIM-NOMEN-PREDEF-001
+    title: Create a product number nomenclature for predefined product variants
+    entity: product nomenclature
+    app: Supply Chain Management
+    preconditions:
+      - The Product nomenclature page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?product number nomenclature for predefined product variants\b'
+      - '(?i)^\s*set up (a |the )?predefined product variant nomenclature\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new nomenclature should be ready for entry.
+        fixed: true
+      - action: Enter Name and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Add.
+        expected: The segment list should open.
+        fixed: true
+      - action: Select Product master number.
+        expected: Product master number should be added as a segment.
+        fixed: true
+      - action: Select Add.
+        expected: The segment list should open.
+        fixed: true
+      - action: Select Text constant.
+        expected: A text constant segment should be added.
+        fixed: true
+      - action: Enter Text using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Add.
+        expected: The segment list should open.
+        fixed: true
+      - action: Select Color.
+        expected: Color should be added as a segment.
+        fixed: true
+      - action: Select Add.
+        expected: The segment list should open.
+        fixed: true
+      - action: Select Text constant.
+        expected: A text constant segment should be added.
+        fixed: true
+      - action: Enter Text using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/create-product-number-nomenclature-predefined-variants-2016-11
+        title: Create a product number nomenclature for predefined product variants
+        retrieved: '2026-12-21'
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/product-variant-identification-nomenclature
+        title: Nomenclature of product variant numbers and names
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Setup > Product nomenclature, and this recipe starts with that page open.'
+      - 'Learn continues with Add and Size after the second text constant, and those remaining segments are the next recipe.'
+      - 'Learn uses a demo nomenclature name and company USMF, and those values are not copied here.'
+
+  - id: OOB-SCM-PIM-NOMEN-PREDEF-002
+    title: Add the size segment to a predefined variant nomenclature
+    entity: product nomenclature
+    app: Supply Chain Management
+    preconditions:
+      - The product nomenclature for predefined variants is open and the Color segment is already added.
+    triggers:
+      - '(?i)^\s*add (the )?size segment to (a |the )?predefined variant nomenclature\b'
+      - '(?i)^\s*add size to (a |the )?product number nomenclature\b'
+    required_fields: []
+    steps:
+      - action: Select Add.
+        expected: The segment list should open.
+        fixed: true
+      - action: Select Size.
+        expected: Size should be added as a segment.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/create-product-number-nomenclature-predefined-variants-2016-11
+        title: Create a product number nomenclature for predefined product variants
+        retrieved: '2026-12-21'
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/product-variant-identification-nomenclature
+        title: Nomenclature of product variant numbers and names
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn lists Size as the last segment after Color and a text constant.
+
+  - id: OOB-SCM-PIM-NOMEN-ASSIGN-GRP-001
+    title: Assign a product variant number nomenclature to a product dimension group
+    entity: product dimension group
+    app: Supply Chain Management
+    preconditions:
+      - The Product dimension groups page is open.
+    triggers:
+      - '(?i)^\s*assign (a |the )?product variant number nomenclature to (a |the )?product dimension group\b'
+      - '(?i)^\s*assign (the )?nomenclature to (a |the )?product dimension group\b'
+    required_fields: []
+    steps:
+      - action: Select the product dimension group named in Test Data.
+        expected: The product dimension group should be selected.
+        fixed: true
+      - action: Select Edit.
+        expected: The product dimension group should be editable.
+        fixed: true
+      - action: Enter Use nomenclature and Product variant number nomenclature using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/create-product-number-nomenclature-predefined-variants-2016-11
+        title: Create a product number nomenclature for predefined product variants
+        retrieved: '2026-12-21'
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/product-variant-identification-nomenclature
+        title: Nomenclature of product variant numbers and names
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select Yes in the Use nomenclature field.
+      - 'Learn uses a demo SizeCol product dimension group, and that value is not copied here.'
+
+  - id: OOB-SCM-PIM-NOMEN-CONFIG-001
+    title: Create a product number nomenclature for configured product variants
+    entity: product nomenclature
+    app: Supply Chain Management
+    preconditions:
+      - The Product nomenclature page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?product number nomenclature for configured product variants\b'
+      - '(?i)^\s*set up (a |the )?configured product variant nomenclature\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new nomenclature should be ready for entry.
+        fixed: true
+      - action: Enter Name and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Add.
+        expected: The segment list should open.
+        fixed: true
+      - action: Select Product master number.
+        expected: Product master number should be added as a segment.
+        fixed: true
+      - action: Select Add.
+        expected: The segment list should open.
+        fixed: true
+      - action: Select Text constant.
+        expected: A text constant segment should be added.
+        fixed: true
+      - action: 'In the list, mark the selected row.'
+        expected: The text constant row should be marked.
+        fixed: true
+      - action: Enter Text using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Add.
+        expected: The segment list should open.
+        fixed: true
+      - action: Select Configuration.
+        expected: Configuration should be added as a segment.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/create-product-number-nomenclature-product-variants_2016_11
+        title: Create a product number nomenclature for configured product variants
+        retrieved: '2026-12-21'
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/product-variant-identification-nomenclature
+        title: Nomenclature of product variant numbers and names
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Setup > Product nomenclature, and this recipe starts with that page open.'
+
+  - id: OOB-SCM-PIM-NOMEN-ASSIGN-MASTER-001
+    title: Assign a product number nomenclature to a product master
+    entity: product master
+    app: Supply Chain Management
+    preconditions:
+      - The Product masters page is open.
+    triggers:
+      - '(?i)^\s*assign (a |the )?product number nomenclature to (a |the )?product master\b'
+      - '(?i)^\s*attach (a |the )?nomenclature to (a |the )?configurable product master\b'
+    required_fields: []
+    steps:
+      - action: Use the Quick Filter to find records.
+        expected: Matching product masters should be listed.
+        fixed: true
+      - action: 'In the list, select the link in the selected row.'
+        expected: The product master should open.
+        fixed: true
+      - action: Select Edit.
+        expected: The product master should be editable.
+        fixed: true
+      - action: Enter Use nomenclature and Product variant number nomenclature using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/create-product-number-nomenclature-product-variants_2016_11
+        title: Create a product number nomenclature for configured product variants
+        retrieved: '2026-12-21'
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/product-variant-identification-nomenclature
+        title: Nomenclature of product variant numbers and names
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Products > Product masters, and this recipe starts with that page open.'
+      - 'Learn uses a demo Product number filter and product master D0004, and those values are not copied here.'
+      - Learn says to select Yes in the Use nomenclature field.
+
+  - id: OOB-SCM-PIM-NOMEN-COMPONENT-001
+    title: Create a configuration nomenclature for a product configuration model component
+    entity: product configuration model
+    app: Supply Chain Management
+    preconditions:
+      - The Product configuration models page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?configuration nomenclature for (a |the )?product configuration model component\b'
+      - '(?i)^\s*build (a |the )?configuration nomenclature for (a |the )?component\b'
+    required_fields: []
+    steps:
+      - action: 'In the list, find and select the desired record.'
+        expected: The product configuration model should be selected.
+        fixed: true
+      - action: 'In the list, select the link in the selected row.'
+        expected: The product configuration model should open.
+        fixed: true
+      - action: Select Edit.
+        expected: The product configuration model should be editable.
+        fixed: true
+      - action: Enter Use configuration nomenclature using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Add.
+        expected: A nomenclature segment row should be added.
+        fixed: true
+      - action: Select Attribute value.
+        expected: An Attribute value segment should be added.
+        fixed: true
+      - action: 'In the list, mark the selected row.'
+        expected: The Attribute value row should be marked.
+        fixed: true
+      - action: Enter Attribute using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/create-product-number-nomenclature-product-variants_2016_11
+        title: Create a product number nomenclature for configured product variants
+        retrieved: '2026-12-21'
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/product-variant-identification-nomenclature
+        title: Nomenclature of product variant numbers and names
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Products > Product configuration models, and this recipe starts with that page open.'
+      - 'Learn repeats Attribute value and Text constant segments and ends with Number sequence value, and those later segments are the next recipe.'
+      - Learn says to select Yes in the Use configuration nomenclature field.
+
+  - id: OOB-SCM-PIM-NOMEN-COMPONENT-002
+    title: Add a number sequence segment to a configuration nomenclature
+    entity: product configuration model
+    app: Supply Chain Management
+    preconditions:
+      - The product configuration model is open for editing and earlier configuration nomenclature segments are already added.
+    triggers:
+      - '(?i)^\s*add (a |the )?number sequence segment to (a |the )?configuration nomenclature\b'
+      - '(?i)^\s*add number sequence value to (a |the )?configuration nomenclature\b'
+    required_fields: []
+    steps:
+      - action: Select Add.
+        expected: A nomenclature segment row should be added.
+        fixed: true
+      - action: Select Number sequence value.
+        expected: A Number sequence value segment should be added.
+        fixed: true
+      - action: 'In the list, mark the selected row.'
+        expected: The Number sequence value row should be marked.
+        fixed: true
+      - action: Enter Number sequence using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/create-product-number-nomenclature-product-variants_2016_11
+        title: Create a product number nomenclature for configured product variants
+        retrieved: '2026-12-21'
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/product-variant-identification-nomenclature
+        title: Nomenclature of product variant numbers and names
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn lists Number sequence value as the last segment on this procedure.
+
+  - id: OOB-SCM-PIM-MASTER-NEW-001
+    title: Create a product master
+    entity: product master
+    app: Supply Chain Management
+    preconditions:
+      - The Product masters page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?product master\b'
+      - '(?i)^\s*create (a |the )?new product master for predefined variants\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The new product master dialog should open.
+        fixed: true
+      - action: 'Enter Product number, Product name, and Product dimension group using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The new product master should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/create-product-master
+        title: Create a product master
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Products > Product masters, and this recipe starts with that page open.'
+      - 'Learn says a number sequence can fill Product number, and that the default Configuration technology is Predefined variant.'
+      - 'Learn uses demo company USMF, and that value is not copied here.'
+
+  - id: OOB-SCM-PIM-MASTER-DIMGRP-001
+    title: Select color and size groups on a product master
+    entity: product master
+    app: Supply Chain Management
+    preconditions:
+      - The product master is open.
+    triggers:
+      - '(?i)^\s*select (the )?color and size groups on (a |the )?product master\b'
+      - '(?i)^\s*set (the )?color group and size group on (a |the )?product master\b'
+    required_fields: []
+    steps:
+      - action: Enter Color group and Size group using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/create-product-master
+        title: Create a product master
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to open the Color group and Size group lookups and select a record, and those lookup values come from Test Data.'
+
+  - id: OOB-SCM-PIM-MASTER-STORTRACK-001
+    title: Set storage and tracking dimension groups on a product master
+    entity: product master
+    app: Supply Chain Management
+    preconditions:
+      - The product master is open.
+    triggers:
+      - '(?i)^\s*set (the )?storage and tracking dimension groups on (a |the )?product master\b'
+      - '(?i)^\s*add dimension groups to (a |the )?product master\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Product.'
+        expected: The Product tab should be displayed.
+        fixed: true
+      - action: Select Dimension groups to open the drop dialog.
+        expected: The Dimension groups dialog should open.
+        fixed: true
+      - action: Enter Storage dimension group and Tracking dimension group using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Dimension groups dialog should close.
+        fixed: true
+      - action: Select Save.
+        expected: The product master should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/create-product-master
+        title: Create a product master
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says storage dimensions help control how items are stored and taken from inventory, and tracking dimensions include batch number and serial number.'
+
+  - id: OOB-SCM-PIM-VARIANT-DIM-001
+    title: Add product dimensions to a product master
+    entity: product master
+    app: Supply Chain Management
+    preconditions:
+      - The product master is open.
+    triggers:
+      - '(?i)^\s*add product dimensions to (a |the )?product master\b'
+      - '(?i)^\s*enter product dimensions for (a |the )?product master\b'
+    required_fields: []
+    steps:
+      - action: Select Product dimensions on the Action Pane.
+        expected: The Product dimensions page should open.
+        fixed: true
+      - action: Open the Size tab.
+        expected: The Size tab should be displayed.
+        fixed: true
+      - action: Select New on the toolbar.
+        expected: A new size row should be added.
+        fixed: true
+      - action: Enter Size and Name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Open the Colors tab.
+        expected: The Colors tab should be displayed.
+        fixed: true
+      - action: Select New on the toolbar.
+        expected: A new color row should be added.
+        fixed: true
+      - action: Enter Color and Name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The product dimensions should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/create-predefined-product-variants
+        title: Create predefined product variants
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says you can also select a size, color, or style group instead of entering dimensions manually.'
+      - 'Learn repeats New for a second size and a second color, and this recipe covers one size row and one color row.'
+      - 'Learn uses demo dimension group SizeCol and company USMF, and those values are not copied here.'
+
+  - id: OOB-SCM-PIM-VARIANT-GEN-001
+    title: Generate predefined product variants from suggestions
+    entity: product master
+    app: Supply Chain Management
+    preconditions:
+      - The product master is open and the required product dimensions are added.
+    triggers:
+      - '(?i)^\s*generate predefined product variants\b'
+      - '(?i)^\s*create product variants from variant suggestions\b'
+    required_fields: []
+    steps:
+      - action: Select Product variants on the Action Pane.
+        expected: The product variants page should open.
+        fixed: true
+      - action: Select Variant suggestions on the Action Pane.
+        expected: The variant suggestions should open.
+        fixed: true
+      - action: Select the values that you want to use for each of the dimensions.
+        expected: The selected dimension values should be shown.
+        fixed: true
+      - action: 'On the top toolbar, select Suggest.'
+        expected: Suggested variants should be listed.
+        fixed: true
+      - action: 'On the Suggested variants FastTab, select the check box for each product dimension combination that you want to use.'
+        expected: The selected combinations should be checked.
+        fixed: true
+      - action: Select Create.
+        expected: The create command should run for the selected variants.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/create-predefined-product-variants
+        title: Create predefined product variants
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also offers Select all on the toolbar to select every suggested combination.
+      - 'Learn says Create adds the variants, and this recipe does not state that business result as the expected text.'
+
+  - id: OOB-SCM-PIM-VARIANT-TAX-001
+    title: Assign an item sales tax group to a released product variant
+    entity: released product variant
+    app: Supply Chain Management
+    preconditions:
+      - The Released products page is open.
+    triggers:
+      - '(?i)^\s*assign (an |the )?item sales tax group to (a |the )?released product variant\b'
+      - '(?i)^\s*set (a |the )?variant-specific item sales tax group\b'
+    required_fields: []
+    steps:
+      - action: Open the product that you want to set up variant-specific item sales tax groups for.
+        expected: The Released product details page should open.
+        fixed: true
+      - action: 'On the Action Pane, on the Product tab, select Released product variants.'
+        expected: The Released products variants page should open.
+        fixed: true
+      - action: 'Find the variant that you want to set up, and open it by selecting the link in the Product number column.'
+        expected: The released product variant should open.
+        fixed: true
+      - action: Enter Item sales tax group using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/create-predefined-product-variants
+        title: Create predefined product variants
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Products > Released products, and this recipe starts with that page open.'
+      - Learn says the Purchase FastTab holds the procurement Item sales tax group and the Sell FastTab holds the sales Item sales tax group.
+      - 'Learn says the Apply sales tax group for product variants in sales and procurement feature must be available, and this page does not print the Feature management clicks.'
+
+  - id: OOB-SCM-PIM-TRANSLATE-PARAM-001
+    title: 'Set Display product info in user''s language'
+    entity: product information management parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Product information management parameters page is open.
+    triggers:
+      - '(?i)^\s*set display product info in user''?s language\b'
+      - '(?i)^\s*configure (the )?system to show translated product information\b'
+    required_fields: []
+    steps:
+      - action: Select the General tab.
+        expected: The General tab should be displayed.
+        fixed: true
+      - action: 'Enter Display product info in user''s language using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/show-translated-product-info
+        title: Show translated product names and descriptions in the UI
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Setup > Product information management parameters, and this recipe starts with that page open.'
+      - 'Learn says Yes shows names and descriptions in the user''s preferred language and No always uses the system language.'
+      - 'Learn says the Display product info in user''s language feature must be turned on in Feature management.'
+
+  - id: OOB-SCM-PIM-TRANSLATE-PROD-001
+    title: Enter translated product names and details
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The Released products page is open.
+    triggers:
+      - '(?i)^\s*enter translated product names and details\b'
+      - '(?i)^\s*add (a |the )?product translation\b'
+    required_fields: []
+    steps:
+      - action: Find and select the product that you want to work with.
+        expected: The product should be selected.
+        fixed: true
+      - action: 'On the Action Pane, on the Product tab, select Translations.'
+        expected: The Text translations page should open.
+        fixed: true
+      - action: 'On the Action Pane, select Add.'
+        expected: The language drop-down dialog should open.
+        fixed: true
+      - action: Enter language and translations using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/show-translated-product-info
+        title: Show translated product names and descriptions in the UI
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Products > Released products, and this recipe starts with that page open.'
+      - Learn says to switch languages with the Language drop-down list to add more translations.
+
+  - id: OOB-SCM-PIM-UOM-NEW-001
+    title: Create a unit of measure
+    entity: unit of measure
+    app: Supply Chain Management
+    preconditions:
+      - The Units page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?unit of measure\b'
+      - '(?i)^\s*create (a |the )?new unit of measure\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: A new unit should be ready for entry.
+        fixed: true
+      - action: 'Enter Unit, Description, Unit class, System of units, Base unit, System unit, and Decimal precision using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'On the Action Pane, select Save.'
+        expected: The unit should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/manage-unit-measure
+        title: Manage units of measure
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Organization administration > Setup > Units > Units, and this recipe starts with that page open.'
+      - Learn says only one base unit and one system unit are allowed per unit class.
+      - 'Learn also describes Unit creation wizard, and that wizard is a separate action.'
+
+  - id: OOB-SCM-PIM-UOM-WIZARD-001
+    title: Run the unit creation wizard
+    entity: unit of measure
+    app: Supply Chain Management
+    preconditions:
+      - The Units page is open.
+    triggers:
+      - '(?i)^\s*run (the )?unit creation wizard\b'
+      - '(?i)^\s*create standard units and conversions\b'
+    required_fields: []
+    steps:
+      - action: Select Unit creation wizard on the Action Pane.
+        expected: The unit setup wizard should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/manage-unit-measure
+        title: Manage units of measure
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to follow the on-screen instructions and does not print those wizard fields.
+
+  - id: OOB-SCM-PIM-UOM-TEXT-001
+    title: Define a unit text translation
+    entity: unit of measure
+    app: Supply Chain Management
+    preconditions:
+      - The Units page is open and the unit is selected.
+    triggers:
+      - '(?i)^\s*define (a |the )?unit text translation\b'
+      - '(?i)^\s*translate (a |the )?unit id or symbol\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Unit texts.'
+        expected: The Unit texts page should appear.
+        fixed: true
+      - action: 'On the Action Pane, select New.'
+        expected: A new unit text should be ready for entry.
+        fixed: true
+      - action: Enter Language and Text using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'On the Action Pane, select Save.'
+        expected: The unit text should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/manage-unit-measure
+        title: Manage units of measure
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Unit texts define translations for the ID or symbol of the selected unit.
+
+  - id: OOB-SCM-PIM-UOM-DESC-001
+    title: Define a translated unit description
+    entity: unit of measure
+    app: Supply Chain Management
+    preconditions:
+      - The Units page is open and the unit is selected.
+    triggers:
+      - '(?i)^\s*define (a |the )?translated unit description\b'
+      - '(?i)^\s*translate (a |the )?unit description\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Translated unit descriptions.'
+        expected: The Translated unit descriptions page should appear.
+        fixed: true
+      - action: 'On the Action Pane, select New.'
+        expected: A new translated description should be ready for entry.
+        fixed: true
+      - action: Enter Language and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'On the Action Pane, select Save.'
+        expected: The translated description should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/manage-unit-measure
+        title: Manage units of measure
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Translated unit descriptions define language-specific descriptions for the selected unit.
+
+  - id: OOB-SCM-PIM-UOM-CONV-001
+    title: Define a unit conversion rule
+    entity: unit of measure
+    app: Supply Chain Management
+    preconditions:
+      - The Units page is open and the unit is selected.
+    triggers:
+      - '(?i)^\s*define (a |the )?unit conversion rule\b'
+      - '(?i)^\s*create (a |the )?unit conversion\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Unit conversions.'
+        expected: The Unit conversions page should appear.
+        fixed: true
+      - action: 'Select Standard conversions, Intra-class conversions, or Inter-class conversions.'
+        expected: The selected conversion tab should be displayed.
+        fixed: true
+      - action: Select New on the toolbar.
+        expected: The conversion drop-down dialog should appear.
+        fixed: true
+      - action: 'Enter Product, Formula layout, From unit, To unit, Rounding, and Conversion formula using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The conversion drop-down dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/manage-unit-measure
+        title: Manage units of measure
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Product is available only for intra-class and inter-class conversions.
+      - Learn says Formula layout can stay Simple or be set to Advanced.
+
+  - id: OOB-SCM-PIM-UOM-VAR-ENABLE-001
+    title: Enable unit of measure conversions on a product master
+    entity: product master
+    app: Supply Chain Management
+    preconditions:
+      - The Product details page for the product master is open.
+    triggers:
+      - '(?i)^\s*enable unit of measure conversions on (a |the )?product master\b'
+      - '(?i)^\s*set enable unit of measure conversions to yes\b'
+    required_fields: []
+    steps:
+      - action: Enter Enable unit of measure conversions using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/uom-conversion-per-product-variant
+        title: Unit of measure conversion per product variant
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Products > Product masters and open the product master, and this recipe starts with Product details open.'
+      - Learn says the Unit of measure conversions for product variants feature must be turned on in Feature management.
+      - Learn says the feature is not available for catch-weight products.
+
+  - id: OOB-SCM-PIM-UOM-VAR-CONV-001
+    title: Set up a unit conversion for a product variant
+    entity: product master
+    app: Supply Chain Management
+    preconditions:
+      - The Product details page for the product master is open.
+    triggers:
+      - '(?i)^\s*set up (a |the )?unit conversion for (a |the )?product variant\b'
+      - '(?i)^\s*create (a |the )?unit of measure conversion per product variant\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, on the Product tab, in the Set up group, select Unit conversions.'
+        expected: The Unit conversions page should open.
+        fixed: true
+      - action: Select Intra-class conversions or Inter-class conversions.
+        expected: The selected conversion tab should be displayed.
+        fixed: true
+      - action: Select New to add a new unit conversion.
+        expected: A new unit conversion should be ready for entry.
+        fixed: true
+      - action: 'Enter Create conversion for, Product variant, and the other conversion fields using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK to save the new unit conversion.
+        expected: The Unit conversions page should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/uom-conversion-per-product-variant
+        title: Unit of measure conversion per product variant
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Create conversion for can be Product or Product variant.
+      - Learn says Product variant is used when Create conversion for is Product variant.
+      - 'Learn uses demo T-shirt sizes and factors, and those values are not copied here.'
+
+  - id: OOB-SCM-PIM-RELEASED-NEW-001
+    title: Create a released product for a single company
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The Released products page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?released product for (a |the )?single company\b'
+      - '(?i)^\s*create (a |the )?single released product\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: The new released product dialog should open.
+        fixed: true
+      - action: 'Enter Product number, Product name, Item model group, Item group, Storage dimension group, Tracking dimension group, Inventory unit, Purchase unit, Sales unit, BOM unit, and Item sales tax group using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The new released product dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/create-released-product-single-company
+        title: Create a released product for a single company
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Released products, and this recipe starts with that page open.'
+      - 'Learn names Item sales tax group twice, once for Sales taxation group and once for Purchase taxation group.'
+      - 'Learn uses demo company USMF, and that value is not copied here.'
+      - Learn prints Click OK on the last dialog step.
+
+  - id: OOB-SCM-PIM-RELEASED-PHYS-001
+    title: Add product characteristics to a released product
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The released product is open.
+    triggers:
+      - '(?i)^\s*add product characteristics to (a |the )?released product\b'
+      - '(?i)^\s*enter physical dimensions on (a |the )?released product\b'
+    required_fields: []
+    steps:
+      - action: Expand or collapse the Manage inventory section.
+        expected: The Manage inventory section should show its fields.
+        fixed: true
+      - action: 'Enter Net weight, Tare weight, Gross depth, Gross width, Gross height, and Volume using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/create-released-product-single-company
+        title: Create a released product for a single company
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names those Manage inventory fields after the released product is created.
+
+  - id: OOB-SCM-PIM-RELEASED-FINDIM-001
+    title: Add financial dimensions to a released product
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The released product is open.
+    triggers:
+      - '(?i)^\s*add financial dimensions to (a |the )?released product\b'
+      - '(?i)^\s*set financial dimensions on (a |the )?released product\b'
+    required_fields: []
+    steps:
+      - action: Expand or collapse the Financial dimensions section.
+        expected: The Financial dimensions section should show its fields.
+        fixed: true
+      - action: 'Enter BusinessUnit, CostCenter, Department, and ItemGroup using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/create-released-product-single-company
+        title: Create a released product for a single company
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn prints BusinessUnit, CostCenter, Department, and ItemGroup as the financial dimension fields on this procedure.'
+
+  - id: OOB-SCM-PIM-SHARE-DUP-001
+    title: Create a duplicate record sharing policy for products
+    entity: cross-company data sharing policy
+    app: Supply Chain Management
+    preconditions:
+      - The Configure cross-company data sharing page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?duplicate record sharing policy for products\b'
+      - '(?i)^\s*set up (a |the )?duplicate record sharing policy\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select New.'
+        expected: A new sharing policy should be ready for entry.
+        fixed: true
+      - action: Enter Name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Leave the Master company data sharing policy option set to No.
+        expected: Master company data sharing policy should remain No.
+        fixed: true
+      - action: 'On the Action Pane, select Save.'
+        expected: The sharing policy should remain displayed.
+        fixed: true
+      - action: Enter Companies which share the records in these tables using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'In the Tables and fields to share section, select Add on the toolbar.'
+        expected: The table drop-down dialog should open.
+        fixed: true
+      - action: Enter Table name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Add table.
+        expected: The table should be added.
+        fixed: true
+      - action: Select which fields to share by selecting and clearing the different checkboxes.
+        expected: The selected fields should show the chosen share state.
+        fixed: true
+      - action: 'On the Action Pane, select Save.'
+        expected: The sharing policy should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/share-products-across-companies
+        title: Cross-company product sharing
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to System administration > Setup > Configure cross-company data sharing, and this recipe starts with that page open.'
+      - Learn says duplicate shared policies must be enabled before single record sharing policies.
+      - Learn requires Master company data sharing and Cross-company data sharing for products in Feature management.
+
+  - id: OOB-SCM-PIM-SHARE-SINGLE-001
+    title: Create a single record sharing policy for released products
+    entity: cross-company data sharing policy
+    app: Supply Chain Management
+    preconditions:
+      - The Configure cross-company data sharing page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?single record sharing policy for released products\b'
+      - '(?i)^\s*set up (a |the )?single record sharing policy for products\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select New.'
+        expected: A new sharing policy should be ready for entry.
+        fixed: true
+      - action: 'Enter Name, Master company data sharing policy, and Master company using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'On the Action Pane, select Save.'
+        expected: The sharing policy should remain displayed.
+        fixed: true
+      - action: Enter Child companies using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'In the Tables and fields to share section, select Add on the toolbar.'
+        expected: The table drop-down dialog should open.
+        fixed: true
+      - action: Enter Table name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Add table.
+        expected: The table should be added.
+        fixed: true
+      - action: 'Expand the newly added table, and review the status of each of its fields.'
+        expected: The field share status should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/share-products-across-companies
+        title: Cross-company product sharing
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Master company data sharing policy must be Yes for single record sharing policies.
+      - Learn says the Released products table Inventtable must use single record sharing.
+      - Learn says a company that already has product records can never be made into a child company for single record sharing.
+
+  - id: OOB-SCM-PIM-SHARE-UNIT-001
+    title: Set the default unit for a company
+    entity: inventory and warehouse management parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Inventory and warehouse management parameters page is open.
+    triggers:
+      - '(?i)^\s*set (the )?default unit for (a |the )?company\b'
+      - '(?i)^\s*assign (the )?default unit of measure for (a |the )?company\b'
+    required_fields: []
+    steps:
+      - action: Select the General tab.
+        expected: The General tab should be displayed.
+        fixed: true
+      - action: Enter Unit using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/share-products-across-companies
+        title: Cross-company product sharing
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to select the company on the navigation bar and go to Inventory management > Setup > Inventory and warehouse management parameters, and this recipe starts with that page open.'
+      - Learn says the default unit is set in the Unit field in the Default values section.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/product-information
+    reason: Overview page that describes product information management concepts and has no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/data-entities
+    reason: Developer data-entity page with no user action sequence.

@@ -1,0 +1,1028 @@
+area: scm-inventory-nonconformance-samples
+recipes:
+  - id: OOB-SCM-INV-QWORKER-USER-001
+    title: Enable a user for nonconformance processing
+    entity: user
+    app: Supply Chain Management
+    preconditions:
+      - The Users page is open.
+    triggers:
+      - '(?i)^\s*enable (a |the )?user for nonconformance processing\b'
+      - '(?i)^\s*set enable document handling for (a |the )?user\b'
+    required_fields: []
+    steps:
+      - action: Find and open the user.
+        expected: The user record should be displayed.
+        fixed: true
+      - action: Enter Person using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select User options.
+        expected: The Options page should open.
+        fixed: true
+      - action: Select the Preferences tab.
+        expected: The Preferences tab should be displayed.
+        fixed: true
+      - action: Set the Enable document handling option to Yes.
+        expected: Enable document handling should show Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-responsible-workers
+        title: Workers responsible for approving nonconformances
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to System administration > Users > Users, and this recipe starts with that page open.'
+      - Learn says set Person to the worker related to the user record.
+
+  - id: OOB-SCM-INV-QWORKER-RESP-001
+    title: Define workers responsible for quality
+    entity: quality worker
+    app: Supply Chain Management
+    preconditions:
+      - The Workers responsible for quality page is open.
+    triggers:
+      - '(?i)^\s*define workers responsible for quality\b'
+      - '(?i)^\s*create (a |the )?worker responsible for quality\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select New.
+        expected: A new worker row should be available.
+        fixed: true
+      - action: Enter Worker and Worker responsible using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-responsible-workers
+        title: Workers responsible for approving nonconformances
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Quality control > Workers responsible for quality, and this recipe starts with that page open.'
+      - Learn says Worker is the worker that enters quality data, and Worker responsible is the worker that the selected worker enters work on behalf of.
+
+  - id: OOB-SCM-INV-QPROB-NEW-001
+    title: Create a nonconformance problem type
+    entity: problem type
+    app: Supply Chain Management
+    preconditions:
+      - The Problem types page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?nonconformance problem type\b'
+      - '(?i)^\s*create (a |the )?problem type\b'
+    required_fields: []
+    steps:
+      - action: Enter Problem type and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Non conformance types.
+        expected: The non conformance types page should open.
+        fixed: true
+      - action: On the Action Pane, select New.
+        expected: A new row should be available.
+        fixed: true
+      - action: Enter Non conformance type using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-problem-types
+        title: Problem types for nonconformances
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Quality management > Problem types, and this recipe starts with that page open.'
+      - Learn does not print New on the Problem types header procedure.
+
+  - id: OOB-SCM-INV-QZONE-NEW-001
+    title: Create a nonconformance quarantine zone
+    entity: quarantine zone
+    app: Supply Chain Management
+    preconditions:
+      - The Quarantine zones page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?nonconformance quarantine zone\b'
+      - '(?i)^\s*create (a |the )?quarantine zone\b'
+    required_fields: []
+    steps:
+      - action: Enter Quarantine zone and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-quarantine-zones
+        title: Quarantine zones for nonconformances
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Quality management > Quarantine zones, and this recipe starts with that page open.'
+      - Learn does not print New or Save on this procedure.
+
+  - id: OOB-SCM-INV-QDIAG-NEW-001
+    title: Create a nonconformance diagnostic type
+    entity: diagnostic type
+    app: Supply Chain Management
+    preconditions:
+      - The Diagnostic types page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?nonconformance diagnostic type\b'
+      - '(?i)^\s*create (a |the )?diagnostic type\b'
+    required_fields: []
+    steps:
+      - action: Enter Diagnostic and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-diagnostic-types
+        title: Diagnostic types for nonconformances
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Quality management > Diagnostic types, and this recipe starts with that page open.'
+      - Learn does not print New or Save on this procedure.
+
+  - id: OOB-SCM-INV-QDIAG-GRP-001
+    title: Create a nonconformance diagnostic group
+    entity: diagnostic group
+    app: Supply Chain Management
+    preconditions:
+      - The Diagnostic groups page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?nonconformance diagnostic group\b'
+      - '(?i)^\s*manage (a |the )?diagnostic group\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select New.
+        expected: A new diagnostic group should be available.
+        fixed: true
+      - action: Enter name and description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Diagnostic FastTab, select Add.
+        expected: A diagnostic row should be available.
+        fixed: true
+      - action: Enter the diagnostic and the worker using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-diagnostic-types
+        title: Diagnostic types for nonconformances
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Quality management > Diagnostic groups, and this recipe starts with that page open.'
+      - Learn says use the Action Pane to create, edit, or delete groups.
+      - Learn does not print the heading field labels for name and description.
+      - Learn does not print the toolbar button label used to add a diagnostic.
+
+  - id: OOB-SCM-INV-QROOT-NEW-001
+    title: Create a nonconformance root cause code
+    entity: root cause code
+    app: Supply Chain Management
+    preconditions:
+      - The Correction root cause codes page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?nonconformance root cause code\b'
+      - '(?i)^\s*create (a |the )?correction root cause code\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select New.
+        expected: A new root cause code should be available.
+        fixed: true
+      - action: Enter Root cause code and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-root-cause-codes
+        title: Nonconformance root cause codes
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Quality management > Correction root cause codes, and this recipe starts with that page open.'
+      - Learn says use the Action Pane to add, edit, or delete codes.
+
+  - id: OOB-SCM-INV-QWORK-GRP-001
+    title: Create a nonconformance work group
+    entity: nonconformance work group
+    app: Supply Chain Management
+    preconditions:
+      - The Non conformance work groups page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?nonconformance work group\b'
+      - '(?i)^\s*manage (a |the )?nonconformance work group\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select New.
+        expected: A new work group should be available.
+        fixed: true
+      - action: Enter Work group and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-nonconformance-workgroup
+        title: Nonconformance work groups
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Quality management > Non conformance work groups, and this recipe starts with that page open.'
+
+  - id: OOB-SCM-INV-QOPER-NEW-001
+    title: Create a nonconformance operation
+    entity: nonconformance operation
+    app: Supply Chain Management
+    preconditions:
+      - The Operations page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?nonconformance operation\b'
+      - '(?i)^\s*create (a |the )?quality operation\b'
+    required_fields: []
+    steps:
+      - action: Enter Operation, Description, and Type using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-operations
+        title: Operations for nonconformances
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Quality management > Operations, and this recipe starts with that page open.'
+      - Learn prints Purchase order or Sales order for Type when the operation is limited to a specific order type.
+      - Learn does not print New or Save on this procedure.
+
+  - id: OOB-SCM-INV-QOPER-GRP-001
+    title: Create a nonconformance operation group
+    entity: nonconformance operation group
+    app: Supply Chain Management
+    preconditions:
+      - The Non conformance operation groups page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?nonconformance operation group\b'
+      - '(?i)^\s*manage (a |the )?nonconformance operation group\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select New.
+        expected: A new operation group should be available.
+        fixed: true
+      - action: Enter name and description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Operations FastTab, select Add.
+        expected: An operation row should be available.
+        fixed: true
+      - action: Enter the operation using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-operations
+        title: Operations for nonconformances
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Quality management > Non conformance operation groups, and this recipe starts with that page open.'
+      - Learn does not print the heading field labels for name and description.
+      - Learn does not print the toolbar button label used to add an operation.
+
+  - id: OOB-SCM-INV-QCHARGE-NEW-001
+    title: Create a quality charge
+    entity: quality charge
+    app: Supply Chain Management
+    preconditions:
+      - The Quality charges page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?quality charge\b'
+      - '(?i)^\s*create (a |the )?nonconformance operation charge\b'
+    required_fields: []
+    steps:
+      - action: Enter Charges code and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-charges
+        title: Charges for nonconformance operations
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Quality management > Quality charges, and this recipe starts with that page open.'
+      - Learn does not print New or Save on this procedure.
+
+  - id: OOB-SCM-INV-SAMP-NUMSEQ-001
+    title: Set the sample ID number sequence
+    entity: inventory parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Inventory and warehouse management parameters page is open.
+    triggers:
+      - '(?i)^\s*set (the )?sample id number sequence\b'
+      - '(?i)^\s*assign (the )?sample id number sequence\b'
+    required_fields: []
+    steps:
+      - action: Select the Number sequences tab.
+        expected: The Number sequences tab should be displayed.
+        fixed: true
+      - action: Find the row with Reference of Sample ID.
+        expected: The Sample ID row should be highlighted.
+        fixed: true
+      - action: Enter Number sequence code using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The parameters should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-sample-management-admin
+        title: Enable and configure sample management
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to create the number sequence on Organization administration > Number sequences > Number sequences with a non-shared scope before this page.'
+      - 'Learn says to go to Inventory management > Setup > Inventory and warehouse management parameters, and this recipe starts with that page open.'
+      - Creating the number sequence itself is on the platform number sequences page, and this recipe does not repeat that path.
+
+  - id: OOB-SCM-INV-SAMP-LABEL-001
+    title: Create a sample label layout
+    entity: sample label layout
+    app: Supply Chain Management
+    preconditions:
+      - The Sample label layouts page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?sample label layout\b'
+      - '(?i)^\s*design (a |the )?sample label layout\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select New.
+        expected: A new layout should be available.
+        fixed: true
+      - action: Enter name, description, and dimensions using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Label layout FastTab, enter the label layout using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-sample-management-admin
+        title: Enable and configure sample management
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Sample management > Sample label layouts, and this recipe starts with that page open.'
+      - Learn does not print the header field labels except as name, description, and dimensions.
+      - Learn says Use fields from can insert a field value from a database record such as Samples.
+
+  - id: OOB-SCM-INV-SAMP-STATE-001
+    title: Create a sample lifecycle state
+    entity: sample lifecycle state
+    app: Supply Chain Management
+    preconditions:
+      - The Sample lifecycle states page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?sample lifecycle state\b'
+      - '(?i)^\s*configure (a |the )?sample lifecycle state\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select New.
+        expected: A new lifecycle state should be available.
+        fixed: true
+      - action: Enter Sample lifecycle state, Sample lifecycle state description, Quality order created, Quality order validated, and Sample scrapped using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The lifecycle state should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-sample-management-admin
+        title: Enable and configure sample management
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Sample management > Sample lifecycle states, and this recipe starts with that page open.'
+      - Learn names Registered, Tested, Archived, or Scrapped as example names, and those values are not copied into a step.
+
+  - id: OOB-SCM-INV-SAMP-PTYPE-001
+    title: Create a sample procedure type
+    entity: sample procedure type
+    app: Supply Chain Management
+    preconditions:
+      - The Sample procedure types page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?sample procedure type\b'
+      - '(?i)^\s*configure (a |the )?sample procedure type\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select New.
+        expected: A new procedure type should be available.
+        fixed: true
+      - action: Enter Sample procedure type and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The procedure type should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-sample-management-admin
+        title: Enable and configure sample management
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Sample management > Sample procedure types, and this recipe starts with that page open.'
+
+  - id: OOB-SCM-INV-SAMP-PROC-001
+    title: Create a sample procedure
+    entity: sample procedure
+    app: Supply Chain Management
+    preconditions:
+      - The Sample procedures page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?sample procedure\b'
+      - '(?i)^\s*define (a |the )?sample procedure\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select New.
+        expected: A new procedure should be available.
+        fixed: true
+      - action: Enter Sample procedure ID, Description, Sample procedure type, Sample inspections method, and Procedure using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The procedure should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-sample-management-admin
+        title: Enable and configure sample management
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Sample management > Sample procedures, and this recipe starts with that page open.'
+      - Learn prints Inline process, Continuous process, or Both for Sample inspections method.
+      - Learn names the Procedure FastTab for the instructions.
+
+  - id: OOB-SCM-INV-SAMP-TYPE-001
+    title: Create a sample type
+    entity: sample type
+    app: Supply Chain Management
+    preconditions:
+      - The Sample types page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?sample type\b'
+      - '(?i)^\s*define (a |the )?sample type\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select New.
+        expected: A new sample type should be available.
+        fixed: true
+      - action: Enter Sample type, Description, Sample inspections method, and Label layout using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The sample type should remain displayed.
+        fixed: true
+      - action: On the Sample lifecycle states FastTab, move the relevant states to Selected.
+        expected: The selected lifecycle states should be listed.
+        fixed: true
+      - action: On the Action Pane, select Save.
+        expected: The sample type should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-sample-management-admin
+        title: Enable and configure sample management
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Sample management > Sample types, and this recipe starts with that page open.'
+      - Learn names Inline or Continuous as example Sample type values, and those values are not copied into a step.
+      - Learn says Description of the selected label layout is read only.
+      - Learn says use the buttons between Available and Selected to move lifecycle states.
+
+  - id: OOB-SCM-INV-SAMP-ASSOC-001
+    title: Create a sample association
+    entity: sample association
+    app: Supply Chain Management
+    preconditions:
+      - The Sample associations page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?sample association\b'
+      - '(?i)^\s*set up (a |the )?sample association\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select New.
+        expected: A new sample association should be available.
+        fixed: true
+      - action: Enter Item code, Item, Inline sample type, Inline sample scrap in days, Default item sampling for inline, Default inline test group, Continuous sample type, and Continuous sample scrap in days using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: In the bottom section, add the sample procedures using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The sample association should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-sample-management-admin
+        title: Enable and configure sample management
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Setup > Sample management > Sample associations, and this recipe starts with that page open.'
+      - Learn prints Table, Group, and All for Item code.
+      - Learn says leave Item blank when Item code is All.
+
+  - id: OOB-SCM-INV-SAMP-ISAMP-001
+    title: Set sample management on an item sampling
+    entity: item sampling
+    app: Supply Chain Management
+    preconditions:
+      - The Item sampling page is open.
+    triggers:
+      - '(?i)^\s*set sample management on (an |the )?item sampling\b'
+      - '(?i)^\s*configure (an |the )?item sampling for sample management\b'
+    required_fields: []
+    steps:
+      - action: Select the item sampling.
+        expected: The selected item sampling should be highlighted.
+        fixed: true
+      - action: Enter Sample inspections method, Sample size, Unit, One sample every, and Number of samples per quality order generated using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The item sampling should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-sample-management-admin
+        title: Enable and configure sample management
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to start from that page, and this recipe starts with that page open.
+      - Learn prints Inline process and Continuous process for Sample inspections method on this page.
+      - Learn names One sample every with batches or license plates.
+      - Creating the item sampling header is already covered by OOB-SCM-INV-QSAMP-NEW-001.
+
+  - id: OOB-SCM-INV-SAMP-DEFSTAT-001
+    title: Set default item status for sample management
+    entity: default item status
+    app: Supply Chain Management
+    preconditions:
+      - The Default item status page is open.
+    triggers:
+      - '(?i)^\s*set default item status for sample management\b'
+      - '(?i)^\s*create (a |the )?default item status for sample management\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select New.
+        expected: A new default item status record should be available.
+        fixed: true
+      - action: Enter Item number, Module, and Default inventory status ID using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-sample-management-admin
+        title: Enable and configure sample management
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Warehouse management > Setup > Inventory > Default item status, and this recipe starts with that page open.'
+      - Learn says Module must be Inventory for sample management.
+
+  - id: OOB-SCM-INV-SAMP-WHSTAT-001
+    title: Set default inventory status on a warehouse
+    entity: warehouse
+    app: Supply Chain Management
+    preconditions:
+      - The Warehouses page is open.
+    triggers:
+      - '(?i)^\s*set default inventory status on (a |the )?warehouse\b'
+      - '(?i)^\s*set default inventory status id on (a |the )?warehouse\b'
+    required_fields: []
+    steps:
+      - action: Find and select the warehouse.
+        expected: The selected warehouse should be highlighted.
+        fixed: true
+      - action: On the Warehouse FastTab, enter Default inventory status ID using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-sample-management-admin
+        title: Enable and configure sample management
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Warehouse management > Setup > Inventory breakdown > Warehouses, and this recipe starts with that page open.'
+
+  - id: OOB-SCM-INV-SAMP-INLINE-001
+    title: Initiate an inline sample
+    entity: production order
+    app: Supply Chain Management
+    preconditions:
+      - The All production orders page is open and a started production or batch order is selected.
+    triggers:
+      - '(?i)^\s*initiate (an |the )?inline sample\b'
+      - '(?i)^\s*initiate inline sample management\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, open the View tab.
+        expected: The Manage quality group should be displayed.
+        fixed: true
+      - action: In the Manage quality group, select Initiate inline sample management.
+        expected: The create dialog should open.
+        fixed: true
+      - action: Enter Sample type, Item sampling, and Test group using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-sample-management-inline
+        title: Initiate an inline sample
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Production control > Production orders > All production orders, and this recipe starts with that page open.'
+      - Learn says bring the order into status Started before this action, and that status change is a precondition.
+      - Learn prints Item number, Product name, Sample size, and Unit as defaulted or read-only fields.
+      - Learn names Inline as the Sample type value on this dialog.
+      - Learn describes a document or inventory result after this action, and that result is not copied into expected.
+
+  - id: OOB-SCM-INV-SAMP-WB-OPEN-001
+    title: Open the sample management workbench from a production order
+    entity: production order
+    app: Supply Chain Management
+    preconditions:
+      - The production order details page is open.
+    triggers:
+      - '(?i)^\s*open (the )?sample management workbench from (a |the )?production order\b'
+      - '(?i)^\s*open sample management workbench on (a |the )?production order\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, open the View tab.
+        expected: The Manage quality group should be displayed.
+        fixed: true
+      - action: In the Manage quality group, select Sample management workbench.
+        expected: The sample management workbench should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-sample-management-inline
+        title: Initiate an inline sample
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to start from that page, and this recipe starts with that page open.
+      - Learn says initiate an inline sample before opening the workbench from the production order.
+
+  - id: OOB-SCM-INV-SAMP-CREATE-001
+    title: Create a sample from the sample management workbench
+    entity: sample
+    app: Supply Chain Management
+    preconditions:
+      - The Sample Management Workbench page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?sample from (the )?sample management workbench\b'
+      - '(?i)^\s*register (a |the )?manual sample\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, open the Sample tab.
+        expected: The Sample tab should be displayed.
+        fixed: true
+      - action: Select Create sample.
+        expected: The Create manual sample page should open.
+        fixed: true
+      - action: Select the license plate or batch number.
+        expected: The selected license plate or batch number should be highlighted.
+        fixed: true
+      - action: On the Action Pane, select Create sample.
+        expected: The sample management workbench should list the sample.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-sample-management-use
+        title: Manage and process samples
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Periodic tasks > Quality management > Sample Management Workbench, and this recipe starts with that page open.'
+
+  - id: OOB-SCM-INV-SAMP-QO-MANUAL-001
+    title: Create a manual quality order for a sample
+    entity: sample
+    app: Supply Chain Management
+    preconditions:
+      - The Sample Management Workbench page is open and a sample is selected.
+    triggers:
+      - '(?i)^\s*create (a |the )?manual quality order for (a |the )?sample\b'
+      - '(?i)^\s*create (a |the )?quality order from (the )?sample management workbench\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, open the Sample tab.
+        expected: The Sample tab should be displayed.
+        fixed: true
+      - action: Select Create manual quality order.
+        expected: The Create manual quality order dialog should open.
+        fixed: true
+      - action: Select OK.
+        expected: The dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-sample-management-use
+        title: Manage and process samples
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to start from that page, and this recipe starts with that page open.
+      - Learn says review the information and edit it as needed before OK.
+
+  - id: OOB-SCM-INV-SAMP-LABEL-PRINT-001
+    title: Print a sample label
+    entity: sample
+    app: Supply Chain Management
+    preconditions:
+      - The Sample Management Workbench page is open.
+    triggers:
+      - '(?i)^\s*print (a |the )?sample label\b'
+      - '(?i)^\s*print sample labels from (the )?sample management workbench\b'
+    required_fields: []
+    steps:
+      - action: Find and select the samples.
+        expected: The selected samples should be highlighted.
+        fixed: true
+      - action: On the Action Pane, open the Samples tab.
+        expected: The Samples tab should be displayed.
+        fixed: true
+      - action: Select Print sample label.
+        expected: The print dialog should open.
+        fixed: true
+      - action: Enter Print destination and Name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-sample-management-use
+        title: Manage and process samples
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to start from that page, and this recipe starts with that page open.
+      - Learn prints File or Print for Print destination.
+      - Learn says Name is used when Print destination is Print.
+      - Learn names Change label layout on the Samples tab as an optional layout change before print.
+
+  - id: OOB-SCM-INV-SAMP-TEST-001
+    title: Enter a test result for a sample quality order
+    entity: sample
+    app: Supply Chain Management
+    preconditions:
+      - The Sample Management Workbench page is open.
+    triggers:
+      - '(?i)^\s*enter (a |the )?test result for (a |the )?sample quality order\b'
+      - '(?i)^\s*test (an |the )?inline sample\b'
+    required_fields: []
+    steps:
+      - action: Find and select the sample.
+        expected: The selected sample should be highlighted.
+        fixed: true
+      - action: On the Action Pane, open the Sample tab.
+        expected: The Sample tab should be displayed.
+        fixed: true
+      - action: Select Quality orders.
+        expected: The quality order should open.
+        fixed: true
+      - action: On the Action Pane, select Quick result entry.
+        expected: The Quick results entry page should open.
+        fixed: true
+      - action: Enter Result value using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Back.
+        expected: The quality order should be displayed.
+        fixed: true
+      - action: On the Action Pane, select Validate.
+        expected: The Validate dialog should open.
+        fixed: true
+      - action: Select OK.
+        expected: The dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-sample-management-use
+        title: Manage and process samples
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to start from that page, and this recipe starts with that page open.
+      - Learn says the test passes or fails based on whether the measure value is within the acceptable limits, and that result is not copied into expected.
+      - Learn describes inventory status updates after a continuous sample test, and those results are not copied into expected.
+
+  - id: OOB-SCM-INV-SAMP-STATE-CHG-001
+    title: Change the lifecycle state of a sample
+    entity: sample
+    app: Supply Chain Management
+    preconditions:
+      - The Sample Management Workbench page is open.
+    triggers:
+      - '(?i)^\s*change (the )?lifecycle state of (a |the )?sample\b'
+      - '(?i)^\s*archive (a |the )?sample\b'
+    required_fields: []
+    steps:
+      - action: Find and select the sample.
+        expected: The selected sample should be highlighted.
+        fixed: true
+      - action: On the Action Pane, open the Sample tab.
+        expected: The Sample tab should be displayed.
+        fixed: true
+      - action: Select Change lifecycle state.
+        expected: The lifecycle state dialog should open.
+        fixed: true
+      - action: Enter the lifecycle state using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-sample-management-use
+        title: Manage and process samples
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to start from that page, and this recipe starts with that page open.
+      - Learn uses Change lifecycle state for both archive and disposal, and does not print a separate disposal button.
+
+  - id: OOB-SCM-INV-SAMP-ANALYZE-001
+    title: Analyze sample test results for a production order
+    entity: production order
+    app: Supply Chain Management
+    preconditions:
+      - The All production orders page is open.
+    triggers:
+      - '(?i)^\s*analyze sample test results for (a |the )?production order\b'
+      - '(?i)^\s*analyze inline sample results\b'
+    required_fields: []
+    steps:
+      - action: Find and select the order.
+        expected: The selected order should be highlighted.
+        fixed: true
+      - action: On the Action Pane, open the View tab.
+        expected: The Manage quality group should be displayed.
+        fixed: true
+      - action: In the Manage quality group, select Analyze inline sample results or Analyze continuous sample results.
+        expected: The analyze dialog should open.
+        fixed: true
+      - action: Enter Test and Item number using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The report should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-sample-management-audit-reports
+        title: Sample management reports and auditing
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Production control > Production orders > All production orders, and this recipe starts with that page open.'
+      - Learn says Item number is read-only for production orders.
+      - Learn does not print a single button that covers both analyze actions.
+
+  - id: OOB-SCM-INV-SAMP-PROCS-001
+    title: View sample procedures on the workbench
+    entity: sample
+    app: Supply Chain Management
+    preconditions:
+      - The Sample management workbench page is open.
+    triggers:
+      - '(?i)^\s*view sample procedures on (the )?workbench\b'
+      - '(?i)^\s*open sample procedures for (a |the )?sample\b'
+    required_fields: []
+    steps:
+      - action: Find and select the sample.
+        expected: The selected sample should be highlighted.
+        fixed: true
+      - action: On the Action Pane, open the Sample tab.
+        expected: The Sample tab should be displayed.
+        fixed: true
+      - action: Select Sample procedures.
+        expected: The sample procedures should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-sample-management-audit-reports
+        title: Sample management reports and auditing
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Periodic tasks > Quality management > Sample management workbench, and this recipe starts with that page open.'
+
+  - id: OOB-SCM-INV-SAMP-AUDIT-001
+    title: View the sample audit trail
+    entity: sample
+    app: Supply Chain Management
+    preconditions:
+      - The Sample management workbench page is open.
+    triggers:
+      - '(?i)^\s*view (the )?sample audit trail\b'
+      - '(?i)^\s*open (the )?audit trail for (a |the )?sample\b'
+    required_fields: []
+    steps:
+      - action: Find and select the sample.
+        expected: The selected sample should be highlighted.
+        fixed: true
+      - action: On the Action Pane, open the Sample tab.
+        expected: The Sample tab should be displayed.
+        fixed: true
+      - action: Select Audit trail.
+        expected: The audit trail should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-sample-management-audit-reports
+        title: Sample management reports and auditing
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Periodic tasks > Quality management > Sample management workbench, and this recipe starts with that page open.'
+
+  - id: OOB-SCM-INV-SAMP-CONT-001
+    title: Report a production order as finished for continuous sampling
+    entity: production order
+    app: Supply Chain Management
+    preconditions:
+      - The production or batch order is open.
+    triggers:
+      - '(?i)^\s*report (a |the )?production order as finished for continuous sampling\b'
+      - '(?i)^\s*report as finished for continuous sampling\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, open the Production order tab.
+        expected: The Process group should be displayed.
+        fixed: true
+      - action: In the Process group, select Report as finished.
+        expected: The Report as finished page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-sample-management-continuous
+        title: Set up continuous sampling
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to start from that page, and this recipe starts with that page open.
+      - Learn writes this page as an example scenario with demo quantities and item sampling values, and those values are not copied into a step.
+      - Learn says the remaining numbered items are product, warehouse, item sampling, and quality association setup that other recipes already cover.
+      - This recipe keeps only the Report as finished click path printed on the page.

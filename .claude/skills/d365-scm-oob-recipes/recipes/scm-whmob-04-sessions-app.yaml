@@ -1,0 +1,477 @@
+area: scm-whmob-sessions-app
+recipes:
+- id: OOB-SCM-WHMOB-USER-SETTINGS-001
+  title: Create or edit a mobile device user settings profile
+  entity: mobile device user settings
+  app: Supply Chain Management
+  preconditions:
+  - The Mobile device user settings page is open.
+  triggers:
+  - (?i)^\s*(create|edit) (a |the )?mobile device user settings profile\b
+  - (?i)^\s*set mobile device user settings for (a |the )?warehouse worker\b
+  required_fields: []
+  steps:
+  - action: Select an existing user settings profile in the list pane, or select New on the Action Pane.
+    expected: The settings profile record should open.
+    fixed: true
+  - action: Enter Device brand name, Device model ID, and User ID using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Enter the user settings values on the General FastTab using Test Data.
+    expected: The entered value should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/mobile-device-user-settings
+    title: Mobile device user settings
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Warehouse management > Setup > Mobile device > Mobile device user settings, and this recipe starts
+    with that page open.
+  - Learn says the General FastTab settings are the same as those offered in the app, except Server request timeout and Configuration
+    mode.
+  - Learn does not print a Save label on this page.
+- id: OOB-SCM-WHMOB-DEVICE-BRAND-001
+  title: Create or edit a mobile device brand and model
+  entity: mobile device brand
+  app: Supply Chain Management
+  preconditions:
+  - The Mobile device brands page is open.
+  triggers:
+  - (?i)^\s*(create|edit) (a |the )?mobile device brand\b
+  - (?i)^\s*add (a |the )?mobile device model to (a |the )?mobile device brand\b
+  required_fields: []
+  steps:
+  - action: In the list pane, select a mobile device brand, or select New on the Action Pane.
+    expected: The device brand record should open.
+    fixed: true
+  - action: Enter Device brand name and Description using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Enter Device model ID and Description on the Mobile device models FastTab using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/mobile-device-user-settings
+    title: Mobile device user settings
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Warehouse management > Setup > Mobile device > Mobile device brands, and this recipe starts with that
+    page open.
+  - Learn prints example Device brand name Microsoft Corporation and Device model ID Surface Book 2, and those demo values
+    are not copied here.
+- id: OOB-SCM-WHMOB-EVENTS-BATCH-001
+  title: Set up a batch job to process warehouse app events
+  entity: warehouse app event
+  app: Supply Chain Management
+  preconditions:
+  - The Process warehouse app events dialog box is open.
+  triggers:
+  - (?i)^\s*set up (a |the )?batch job to process warehouse app events\b
+  - (?i)^\s*schedule process warehouse app events\b
+  required_fields: []
+  steps:
+  - action: Expand the Run in background FastTab.
+    expected: The Batch processing field should be available.
+    fixed: true
+  - action: Enter Batch processing using Test Data.
+    expected: The entered value should be accepted.
+    fixed: false
+    fields_from: story
+  - action: On the Run in the background FastTab, select Recurrence.
+    expected: The Define recurrence dialog box should open.
+    fixed: true
+  - action: Enter the run schedule using Test Data.
+    expected: The entered value should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select OK.
+    expected: The Process warehouse app events dialog box should open.
+    fixed: true
+  - action: Select OK in the Process warehouse app events dialog box.
+    expected: The Process warehouse app events dialog box should close.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/events
+    title: Warehouse app events
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Warehouse management > Periodic tasks > Process warehouse app events, and this recipe starts with
+    that dialog box open.
+  - Learn prints Run in background on step 2 and Run in the background on step 3.
+  - Learn says Batch processing is Yes.
+  - Learn says adding the batch job to the batch queue is the result of selecting OK.
+- id: OOB-SCM-WHMOB-EVENTS-RESET-001
+  title: Reset a failed warehouse app event message
+  entity: warehouse app event
+  app: Supply Chain Management
+  preconditions:
+  - The Warehouse app events page is open.
+  triggers:
+  - (?i)^\s*reset (a |the )?failed warehouse app event( message)?\b
+  - (?i)^\s*handle warehouse app event errors\b
+  required_fields: []
+  steps:
+  - action: On the Warehouse app event messages FastTab, find and select a relevant event that is showing Failed in the Event
+      state column.
+    expected: The failed event message should be selected.
+    fixed: true
+  - action: Select Reset from the Warehouse app event messages toolbar.
+    expected: The Reset action should be available on the toolbar.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/events
+    title: Warehouse app events
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to Warehouse management > Enquiries and reports > Mobile device logs > Warehouse app events, and this
+    recipe starts with that page open.
+  - Learn prints Enquiries on this page and Inquiries on the work user sessions page.
+- id: OOB-SCM-WHMOB-SESSION-INSPECT-001
+  title: Inspect details of an active Warehouse Management mobile app session
+  entity: work user session
+  app: Supply Chain Management
+  preconditions:
+  - The Work user sessions page is open.
+  triggers:
+  - (?i)^\s*inspect (the )?details of (an |the )?active warehouse management mobile app session\b
+  - (?i)^\s*open (the )?work user sessions page\b
+  required_fields: []
+  steps:
+  - action: Select the work user session to inspect.
+    expected: The selected session should be highlighted.
+    fixed: true
+  - action: Read User name, User ID, Login date and time, and Last user action date and time.
+    expected: Those session values should be displayed.
+    fixed: true
+  - action: Read the XML communication messages and logged errors for the session.
+    expected: The XML messages and logged errors should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/work-user-sessions
+    title: Inspect details of active Warehouse Management mobile app sessions
+    retrieved: '2026-12-21'
+  confidence: derived
+  tenant_verified: false
+  notes:
+  - Learn says to go to Warehouse management > Inquiries and reports > Mobile device logs > Work user sessions, and this recipe
+    starts with that page open.
+  - Learn says to use the actual Warehouse Management mobile app, not the browser-based emulator, to view the correct XML.
+  - Learn prints an example XML message that uses demo license plate, load, and user values, and those values are not copied
+    here.
+- id: OOB-SCM-WHMOB-ALLOWED-APPS-001
+  title: Allow a hardware provider app in the Warehouse Management mobile app
+  entity: Warehouse Management mobile app client settings
+  app: Supply Chain Management
+  preconditions:
+  - The Warehouse Management mobile app is open on the Android device and the sign-in screen is displayed.
+  triggers:
+  - (?i)^\s*allow (a |the )?(hardware )?provider app in (the )?warehouse management mobile app\b
+  - (?i)^\s*set allowed apps for (the )?warehouse management mobile app form bridge\b
+  required_fields: []
+  steps:
+  - action: Open Connection setup.
+    expected: The Client settings choice should be available.
+    fixed: true
+  - action: Select Client settings.
+    expected: The Allowed apps setting should be available.
+    fixed: true
+  - action: Select Allowed apps.
+    expected: The Allowed apps field should be displayed.
+    fixed: true
+  - action: Enter the provider app Android package name using Test Data.
+    expected: The entered value should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/hardware-integration
+    title: Integrate hardware with the Warehouse Management mobile app
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to open the Warehouse Management mobile app, and this recipe starts with the sign-in screen displayed.
+  - Learn prints Connection setup > Client settings > Allowed apps.
+  - Learn says to separate multiple package names with a semicolon.
+  - Learn prints example package names, and those demo values are not copied here.
+  - Learn says an empty Allowed apps list disables the form bridge in both directions.
+  - The remaining form-bridge payload steps are developer protocol steps, not warehouse worker UI steps.
+- id: OOB-SCM-WHMOB-APP-SETTINGS-001
+  title: Set local user preferences in the Warehouse Management mobile app
+  entity: Warehouse Management mobile app user settings
+  app: Supply Chain Management
+  preconditions:
+  - The Main menu page of the Warehouse Management mobile app is open.
+  triggers:
+  - (?i)^\s*set (local )?user preferences on (a |the )?(warehouse management )?mobile (device|app)\b
+  - (?i)^\s*open warehouse management mobile app settings\b
+  required_fields: []
+  steps:
+  - action: Select the Settings button.
+    expected: The Settings page should open.
+    fixed: true
+  - action: Select a settings category.
+    expected: The selected category should open.
+    fixed: true
+  - action: Enter the settings in the selected category using Test Data.
+    expected: The entered value should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Back.
+    expected: The Settings page or Main menu should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/user-settings
+    title: Warehouse Management mobile app user settings
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to sign in and go to the Main menu page, and this recipe starts with that page open.
+  - Learn says the Settings button is the gear icon in the top-right corner of the screen.
+  - Learn names General, Layout, Sounds, Scanner, and Camera.
+  - Learn prints Yellow (default) for Scan marker color on this page.
+  - The camera scanning page prints Peach (default) for Scan marker color.
+- id: OOB-SCM-WHMOB-AUTOSUBMIT-001
+  title: Set Auto submit in the Warehouse Management mobile app
+  entity: Warehouse Management mobile app user settings
+  app: Supply Chain Management
+  preconditions:
+  - The Main menu page of the Warehouse Management mobile app is open.
+  triggers:
+  - (?i)^\s*set auto submit in (the )?warehouse management mobile app\b
+  - (?i)^\s*configure auto submit in (the )?warehouse management mobile app\b
+  required_fields: []
+  steps:
+  - action: Select the Settings button.
+    expected: The Settings page should open.
+    fixed: true
+  - action: Enter Auto submit using Test Data.
+    expected: The entered value should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/autosubmit-behavior
+    title: Data submission behavior in the Warehouse Management mobile app
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to sign in and go to the Main menu page, and this recipe starts with that page open.
+  - Learn says the Settings button is the gear icon in the top-right corner.
+  - Learn says Auto submit is No (recommended).
+  - The user settings page places Auto submit in the Scanner category.
+  - Learn says device-controlled Auto submit = No is recommended and app-controlled Auto submit = Yes is not recommended for
+    new installations.
+- id: OOB-SCM-WHMOB-CALC-OPERATOR-001
+  title: Select an arithmetical operator on the Warehouse Management mobile app calculator
+  entity: Warehouse Management mobile app calculator
+  app: Supply Chain Management
+  preconditions:
+  - The Warehouse Management mobile app calculator keypad is open.
+  triggers:
+  - (?i)^\s*select (an |the )?arithmetical operator on (the )?warehouse management mobile app calculator\b
+  - (?i)^\s*open (the )?operator menu on (the )?warehouse management mobile app calculator\b
+  required_fields: []
+  steps:
+  - action: Long press the decimal point key on the keypad.
+    expected: The arithmetical operators menu should open.
+    fixed: true
+  - action: Select the desired operator.
+    expected: The selected operator should appear in the calculator.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/calculator
+    title: Warehouse Management mobile app calculator
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says the long-press gestures require a press duration of at least half a second.
+  - Learn names addition, subtraction, multiplication, and division.
+  - Learn says to long press the 9 key to toggle a value from positive to negative.
+- id: OOB-SCM-WHMOB-CALC-NEGATIVE-001
+  title: Enter a negative number on the Warehouse Management mobile app calculator
+  entity: Warehouse Management mobile app calculator
+  app: Supply Chain Management
+  preconditions:
+  - The Warehouse Management mobile app calculator keypad is open.
+  triggers:
+  - (?i)^\s*enter (a |the )?negative number on (the )?warehouse management mobile app calculator\b
+  required_fields: []
+  steps:
+  - action: Enter the value using the numeric keypad using Test Data.
+    expected: The entered value should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Long press the 9 key on the keypad to toggle the entered value from positive to negative.
+    expected: The entered value sign should change.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/calculator
+    title: Warehouse Management mobile app calculator
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says the long-press gestures require a press duration of at least half a second.
+  - The quantity value is tester-supplied and is not copied from Learn.
+- id: OOB-SCM-WHMOB-COPILOT-STARTUP-001
+  title: Choose whether the Copilot workload page is shown after sign-in
+  entity: Warehouse Management mobile app settings
+  app: Supply Chain Management
+  preconditions:
+  - The Main menu of the Warehouse Management mobile app is open.
+  triggers:
+  - (?i)^\s*choose whether (the )?(copilot )?workload page is shown after sign-in\b
+  - (?i)^\s*set show copilot on startup\b
+  required_fields: []
+  steps:
+  - action: Open the Settings menu.
+    expected: The Settings menu should open.
+    fixed: true
+  - action: Select the Show copilot on startup entry.
+    expected: The Show copilot on startup choices should be displayed.
+    fixed: true
+  - action: Select Yes or No.
+    expected: The selected Show copilot on startup option should be marked.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/mobile-app-insights
+    title: Workload insights with Copilot in the Warehouse Management mobile app
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says Yes shows the workload page each time the worker signs in, and No goes straight to the Main menu.
+  - Learn says this setting is shown only when the Copilot feature is available.
+- id: OOB-SCM-WHMOB-COPILOT-DATA-001
+  title: Choose whether Copilot workload data is shown as headers or lines
+  entity: Warehouse Management mobile app settings
+  app: Supply Chain Management
+  preconditions:
+  - The Main menu of the Warehouse Management mobile app is open.
+  triggers:
+  - (?i)^\s*choose whether (copilot )?workload data is shown as headers or lines\b
+  - (?i)^\s*set show copilot data as\b
+  required_fields: []
+  steps:
+  - action: Open the Settings menu.
+    expected: The Settings menu should open.
+    fixed: true
+  - action: Select the Show copilot data as entry.
+    expected: The Show copilot data as choices should be displayed.
+    fixed: true
+  - action: Select Work lines or Work headers.
+    expected: The selected Show copilot data as option should be marked.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/mobile-app-insights
+    title: Workload insights with Copilot in the Warehouse Management mobile app
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says Work lines is the default setting.
+  - Learn says this setting is shown only when the Copilot feature is available.
+- id: OOB-SCM-WHMOB-WORKLOAD-OPEN-001
+  title: Open the workload page in the Warehouse Management mobile app
+  entity: Warehouse Management mobile app workload page
+  app: Supply Chain Management
+  preconditions:
+  - The Main menu of the Warehouse Management mobile app is open.
+  triggers:
+  - (?i)^\s*open (the )?workload page in (the )?warehouse management mobile app\b
+  required_fields: []
+  steps:
+  - action: Select the Workload button at the top of the page.
+    expected: The workload page should open.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/mobile-app-insights
+    title: Workload insights with Copilot in the Warehouse Management mobile app
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says workers can open the workload page even if it is not shown after sign-in.
+  - Learn says to close the workload page and open the Main menu, workers select the check mark button.
+- id: OOB-SCM-WHMOB-LOG-VIEW-001
+  title: Open the Local log view page in the Warehouse Management mobile app
+  entity: Warehouse Management mobile app log
+  app: Supply Chain Management
+  preconditions:
+  - The Warehouse Management mobile app is open on the device.
+  triggers:
+  - (?i)^\s*open (the )?local log view( page)?( in (the )?warehouse management mobile app)?\b
+  - (?i)^\s*view (the )?app log on (a |the )?mobile device\b
+  required_fields: []
+  steps:
+  - action: Open the Diagnostics page from the Welcome page or from the Main menu.
+    expected: The Diagnostics page should open.
+    fixed: true
+  - action: Select Local log view.
+    expected: The Local log view page should open.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/log-view
+    title: View the app log on a mobile device
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says from the Welcome page select Set up connection, or select Connect and then Set up connection, and then select
+    Diagnostics.
+  - Learn says from the Main menu select Connection settings, then Set up connection, and then Diagnostics.
+  - Learn says Save next to the Search field saves all log entries as a text file.
+- id: OOB-SCM-WHMOB-WIFI-DIAG-001
+  title: Run a network diagnostic test in the Warehouse Management mobile app
+  entity: Warehouse Management mobile app diagnostics
+  app: Supply Chain Management
+  preconditions:
+  - The Warehouse Management mobile app is open on the device.
+  triggers:
+  - (?i)^\s*run (a |the )?network diagnostic test in (the )?warehouse management mobile app\b
+  - (?i)^\s*check wi-fi connectivity (and performance )?in (the )?warehouse management mobile app\b
+  required_fields: []
+  steps:
+  - action: Open the Diagnostics page from the Welcome page or from the Main menu.
+    expected: The Diagnostics page should open.
+    fixed: true
+  - action: Select Analyze Wi-Fi.
+    expected: The Wi-Fi diagnostics page should open.
+    fixed: true
+  - action: Select Run network diagnostics.
+    expected: The network diagnostics results should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/network-diagnostics
+    title: Check Wi-Fi connectivity and performance
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says from the Welcome page select Set up connection, or select Connect and then Set up connection, and then select
+    Diagnostics.
+  - Learn says from the Main menu select Connection settings, then Set up connection, and then Diagnostics.
+  - Learn says Analyze Wi-Fi shows details about the current Wi-Fi connection.
+skipped:
+- url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/process-guide-framework
+  reason: Developer page whose numbered items are X++ class overrides, not a warehouse user action sequence.
+- url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/step-icons-titles
+  reason: Developer page whose numbered items describe a custom flow, not a warehouse user action sequence.
+- url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/haptic-feedback
+  reason: Concept page whose numbered items describe a hands-free picking scenario, not a user action sequence.
+- url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/accessibility
+  reason: Concept page that describes accessibility features and has no numbered user action sequence.

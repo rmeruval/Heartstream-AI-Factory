@@ -1,0 +1,733 @@
+area: scm-sales-commissions-portal
+recipes:
+  - id: OOB-SCM-SALES-RET-INV-001
+    title: Post an invoice for a return order
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The sales order with Order type Returned order is open.
+    triggers:
+      - '(?i)^\s*post (an |the )?invoice for (a |the )?return order\b'
+      - '(?i)^\s*perform invoice updates for returns\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select the Invoice tab.'
+        expected: The Invoice commands should be displayed.
+        fixed: true
+      - action: Select Invoice.
+        expected: The posting invoice dialog should open.
+        fixed: true
+      - action: Enter Posting using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The posting invoice dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/perform-invoice-updates-for-returns
+        title: Perform invoice updates for returns
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Accounts receivable > Orders > All sales orders and select a sales order for which Returned order is displayed in the Order type field, and this recipe starts with that order open.'
+      - 'Learn names the Posting check box on the Parameters tab.'
+      - 'Learn says the credit note is posted, and that result is a business outcome.'
+
+  - id: OOB-SCM-SALES-COMM-INV-001
+    title: Invoice a sales order that qualifies for commission
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The sales order is open and its lines are entered.
+    triggers:
+      - '(?i)^\s*invoice (a |the )?sales order that qualifies for commission\b'
+      - '(?i)^\s*register sales commissions from (a |the )?sales order invoice\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Invoice.'
+        expected: The Invoice commands should be displayed.
+        fixed: true
+      - action: Select Invoice.
+        expected: The posting invoice dialog should open.
+        fixed: true
+      - action: Expand the Parameters section.
+        expected: The Parameters section should be displayed.
+        fixed: true
+      - action: Enter Quantity and Posting using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The posting invoice dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/register-sales-commissions
+        title: Register sales commissions
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn names Sales group and Commission group on the Setup section of Header view and does not make changing those fields a required click in this recipe.'
+      - 'Learn commission amounts are a business outcome.'
+
+  - id: OOB-SCM-SALES-COMM-TXN-001
+    title: Open commission transactions for a sales invoice
+    entity: sales invoice
+    app: Supply Chain Management
+    preconditions:
+      - The sales invoice journal is open.
+    triggers:
+      - '(?i)^\s*open commission transactions for (a |the )?sales invoice\b'
+      - '(?i)^\s*review (the )?registered sales commissions\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Invoice.'
+        expected: The Invoice commands should be displayed.
+        fixed: true
+      - action: Select Commission transactions.
+        expected: The commission transactions should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/register-sales-commissions
+        title: Register sales commissions
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn prints On the Action Pane, select Invoice, then select Commission transactions.'
+      - 'Learn also names Voucher for reviewing voucher transactions.'
+      - 'Learn uses a demo commission split and those amounts are not copied here.'
+
+  - id: OOB-SCM-SALES-COMM-CUSTGRP-001
+    title: Create a customer group for commission
+    entity: customer group for commission
+    app: Supply Chain Management
+    preconditions:
+      - The Customer groups for commission page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?customer group for commission\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new customer group for commission should be displayed.
+        fixed: true
+      - action: Enter Group and Name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The page should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/set-up-sales-commission-rules
+        title: Set up sales commission rules
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Sales and marketing > Commissions > Customer groups for commission, and this recipe starts with that page open.'
+
+  - id: OOB-SCM-SALES-COMM-ITEMGRP-001
+    title: Create an item group for commission
+    entity: item group
+    app: Supply Chain Management
+    preconditions:
+      - The Item groups page for commissions is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?item group for commission\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new item group should be displayed.
+        fixed: true
+      - action: Enter Group and Name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The page should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/set-up-sales-commission-rules
+        title: Set up sales commission rules
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Sales and marketing > Commissions > Item groups, and this recipe starts with that page open.'
+
+  - id: OOB-SCM-SALES-COMM-CALC-001
+    title: Create a commission calculation
+    entity: commission calculation
+    app: Supply Chain Management
+    preconditions:
+      - The Commission calculation page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?commission calculation\b'
+      - '(?i)^\s*set (the )?commission rate\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new commission calculation should be displayed.
+        fixed: true
+      - action: Enter Item code, Item relation, Customer code, Customer relation, Sales rep relation, and Commission percentage using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Commission calculation page should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/set-up-sales-commission-rules
+        title: Set up sales commission rules
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Sales and marketing > Commissions > Commission calculation, and this recipe starts with that page open.'
+      - 'Learn names Before line discount and Revenue as options to keep on this procedure.'
+      - 'Learn Sales groups and Sales rep. commission share setup is a separate procedure on the same page.'
+
+  - id: OOB-SCM-SALES-COMM-SHARE-001
+    title: Set commission share on a sales group
+    entity: sales group
+    app: Supply Chain Management
+    preconditions:
+      - The Sales rep. page for the sales group is open.
+    triggers:
+      - '(?i)^\s*set commission share on (a |the )?sales group\b'
+      - '(?i)^\s*assign sales representatives to (a |the )?commission sales group\b'
+    required_fields: []
+    steps:
+      - action: Select Edit.
+        expected: The sales representative row should be ready for edit.
+        fixed: true
+      - action: Enter Commission share using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select New.
+        expected: A new sales representative row should be displayed.
+        fixed: true
+      - action: Enter Name and Commission share using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Sales rep. page should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/set-up-sales-commission-rules
+        title: Set up sales commission rules
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Sales and marketing > Commissions > Sales groups, then On the Action Pane, select General, then Select Sales rep.'
+      - 'Learn uses demo name Susan Burk and 50 percent shares and those values are not copied here.'
+      - 'Learn says the total commission share across all employees must not exceed 100, and that rule is recorded as Learn states it.'
+
+  - id: OOB-SCM-SALES-COMM-CUST-001
+    title: Assign commission groups on a customer
+    entity: customer
+    app: Supply Chain Management
+    preconditions:
+      - The customer record is open.
+    triggers:
+      - '(?i)^\s*assign commission groups on (a |the )?customer\b'
+    required_fields: []
+    steps:
+      - action: Select Edit.
+        expected: The customer record should be ready for edit.
+        fixed: true
+      - action: Expand the Sales order defaults section.
+        expected: The Sales order defaults section should be displayed.
+        fixed: true
+      - action: Enter Commission group and Sales group using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The customer record should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/set-up-sales-commission-rules
+        title: Set up sales commission rules
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Sales and marketing > Customers > All customers, and this recipe starts with the customer record open.'
+      - 'Learn names Commission group and Sales group on Sales order defaults.'
+
+  - id: OOB-SCM-SALES-COMM-PROD-001
+    title: Assign a commission group on a released product
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The released product is open.
+    triggers:
+      - '(?i)^\s*assign (a |the )?commission group on (a |the )?released product\b'
+    required_fields: []
+    steps:
+      - action: Select Edit.
+        expected: The released product should be ready for edit.
+        fixed: true
+      - action: Expand the Sell section.
+        expected: The Sell section should be displayed.
+        fixed: true
+      - action: Enter Commission group using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The released product should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/set-up-sales-commission-rules
+        title: Set up sales commission rules
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Product information management > Products > Released products, and this recipe starts with the product open.'
+      - 'Learn uses item T0020 only as a demo value.'
+
+  - id: OOB-SCM-SALES-PORTAL-INST-001
+    title: Provision the Customer portal
+    entity: customer portal
+    app: Supply Chain Management
+    preconditions:
+      - Power Pages is open in the environment where dual-write is enabled.
+    triggers:
+      - '(?i)^\s*provision (the )?customer portal\b'
+      - '(?i)^\s*install (the )?customer portal\b'
+    required_fields: []
+    steps:
+      - action: Select the Templates tab.
+        expected: The Templates tab should be displayed.
+        fixed: true
+      - action: Open the Dynamics 365 tab.
+        expected: The Dynamics 365 tab should be displayed.
+        fixed: true
+      - action: Select the Customer Portal template.
+        expected: The Customer Portal template should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/customer-portal-setup
+        title: Install, set up, and update the Customer portal
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn prints Go to Power Pages, then On the Templates tab, open the Dynamics 365 tab, and select the template named Customer Portal.'
+      - 'Learn says to follow the on-screen instructions and does not print those later control labels.'
+      - 'Learn names dual-write and Power Apps portals as dependencies.'
+
+  - id: OOB-SCM-SALES-PORTAL-USER-001
+    title: Set Customer portal user company and account number
+    entity: customer portal user
+    app: Supply Chain Management
+    preconditions:
+      - The Customer portal user invitation or contact form is open.
+    triggers:
+      - '(?i)^\s*set customer portal user company and account number\b'
+      - '(?i)^\s*create (a |the )?customer portal user\b'
+    required_fields: []
+    steps:
+      - action: Enter Company and Account Number using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/customer-portal-user-admin
+        title: Create and manage Customer portal users
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn prints Set the Company field to the legal entity and Set the Account Number field to the customer account number.'
+      - 'Learn does not print the page or dialog title that holds those two fields.'
+      - 'Learn names out-of-box web roles and the invitation process and does not print click-by-click labels for those sections.'
+
+  - id: OOB-SCM-SALES-PORTAL-ORDER-001
+    title: Create an order in the Customer portal
+    entity: customer portal order
+    app: Supply Chain Management
+    preconditions:
+      - The Customer portal home page is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?order in (the )?customer portal\b'
+    required_fields: []
+    steps:
+      - action: Select the Create order tile.
+        expected: The Create Order wizard should open.
+        fixed: true
+      - action: Enter Requested receipt date, Delivery address, Company, Requisition number, and Ship to country/region using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Next.
+        expected: The Items page should be displayed.
+        fixed: true
+      - action: Select Add Item.
+        expected: The Item Information dialog should open.
+        fixed: true
+      - action: Enter Product Name, Quantity, and Unit using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Submit.
+        expected: The item should appear on the order.
+        fixed: true
+      - action: Select Next.
+        expected: The Order Information page should be displayed.
+        fixed: true
+      - action: Select Submit.
+        expected: The Submit action should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/customer-portal-customize
+        title: Customize and use the Customer portal
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn prints On the home page, select the Create order tile.'
+      - 'Learn names Requested receipt date, Delivery address, Company, Requisition number, Ship to country/region, Add Item, Product Name, Quantity, Unit, and Submit.'
+      - 'Learn says Estimated net amount is calculated, and that amount is a business outcome.'
+
+  - id: OOB-SCM-SALES-ACL-CUST-001
+    title: Open the approved customer list from a customer
+    entity: customer
+    app: Supply Chain Management
+    preconditions:
+      - The customer record is open.
+    triggers:
+      - '(?i)^\s*open (the )?approved customer list from (a |the )?customer\b'
+      - '(?i)^\s*set up approved items for (a |the )?customer\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select the Sell tab.'
+        expected: The Sell commands should be displayed.
+        fixed: true
+      - action: Select Setup.
+        expected: The Approved customer list page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/approved-customer-lists
+        title: Approved customer lists
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn prints On the Action Pane, on the Sell tab, in the Approved customer group, select Setup, Approved items, or Effective period.'
+      - 'This recipe uses Setup.'
+      - 'Learn says when you create a line item in this context, you specify approved items or item groups.'
+
+  - id: OOB-SCM-SALES-ACL-ITEM-001
+    title: Open the approved customer list from a released product
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The released product is open.
+    triggers:
+      - '(?i)^\s*open (the )?approved customer list from (a |the )?released product\b'
+      - '(?i)^\s*set up approved customers for (a |the )?released product\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select the Sell tab.'
+        expected: The Sell commands should be displayed.
+        fixed: true
+      - action: Select Setup.
+        expected: The Approved customer list page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/approved-customer-lists
+        title: Approved customer lists
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn prints On the Action Pane, on the Sell tab, in the Approved customer group, select Setup, Approved customers, or Effective period.'
+      - 'This recipe uses Setup.'
+
+  - id: OOB-SCM-SALES-CREDIT-SET-001
+    title: Set the credit limit on a customer
+    entity: customer
+    app: Supply Chain Management
+    preconditions:
+      - The customer record is open.
+    triggers:
+      - '(?i)^\s*set (the )?credit limit on (a |the )?customer\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Edit.'
+        expected: The customer record should be ready for edit.
+        fixed: true
+      - action: Enter Credit limit and Government identification using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/credit-limits-customers
+        title: Credit limits for customers
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Accounts receivable > Customers > All customers, and this recipe starts with the customer record open.'
+      - 'Learn names Credit limit and Government identification.'
+      - 'Learn says Credit limit must be higher than zero.'
+
+  - id: OOB-SCM-SALES-CREDIT-CHK-001
+    title: Check the credit limit on a sales order
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^\s*check (the )?credit limit on (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select the Manage tab.'
+        expected: The Manage commands should be displayed.
+        fixed: true
+      - action: Select Check credit limit.
+        expected: The Check credit limit action should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/credit-limits-customers
+        title: Credit limits for customers
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn prints In the Sales order page, on the Action Pane, on the Manage tab, select Check credit limit.'
+      - 'Learn remaining credit amounts are a business outcome.'
+
+  - id: OOB-SCM-SALES-TA-NEW-001
+    title: Create and post a trade agreement journal
+    entity: trade agreement journal
+    app: Supply Chain Management
+    preconditions:
+      - The Trade agreement journals page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?trade agreement journal\b'
+      - '(?i)^\s*post (a |the )?trade agreement journal\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new trade agreement journal should be displayed.
+        fixed: true
+      - action: Enter Name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'On the Action Pane, select Lines.'
+        expected: The journal lines should be displayed.
+        fixed: true
+      - action: Enter Party code type, Account selection, Product code type, Item relation, From, Amount in currency, and From date using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The journal lines should remain displayed.
+        fixed: true
+      - action: Select Validate.
+        expected: The Validate commands should be displayed.
+        fixed: true
+      - action: Select Validate selected lines.
+        expected: The validate dialog should open.
+        fixed: true
+      - action: Select OK.
+        expected: The validate dialog should close.
+        fixed: true
+      - action: Select Post.
+        expected: The post dialog should open.
+        fixed: true
+      - action: Select OK.
+        expected: The post dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/create-new-trade-agreement
+        title: Create a new trade agreement
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Sales and marketing > Prices and discounts > Trade agreement journals, and this recipe starts with that page open.'
+      - 'Learn names Party code type Table, Product code type Table, From, Amount in currency, and From date.'
+      - 'Learn names Validate selected lines and Post.'
+
+  - id: OOB-SCM-SALES-TA-VIEW-001
+    title: View trade agreements for a released product
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The released product is open.
+    triggers:
+      - '(?i)^\s*view trade agreements for (a |the )?released product\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Sell.'
+        expected: The Sell commands should be displayed.
+        fixed: true
+      - action: Select View trade agreements.
+        expected: The trade agreements should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/create-new-trade-agreement
+        title: Create a new trade agreement
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn prints On the Action Pane, select Sell, then Select View trade agreements.'
+
+  - id: OOB-SCM-SALES-TA-EDIT-001
+    title: Convert posted trade agreement lines for export
+    entity: trade agreement
+    app: Supply Chain Management
+    preconditions:
+      - The Trade agreements page for the customer or vendor is open.
+    triggers:
+      - '(?i)^\s*convert posted trade agreement lines for export\b'
+      - '(?i)^\s*edit selected posted trade agreement lines\b'
+    required_fields: []
+    steps:
+      - action: Enter the lines to convert using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'On the Action Pane, select Edit selected lines.'
+        expected: The dialog should open.
+        fixed: true
+      - action: Enter Name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/trade-agreement-export-posted-lines
+        title: Export posted trade agreement lines
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says for sales trade agreements to go to Accounts receivable > Customers > All customers, then On the Action Pane, open the Sell tab and, from the Trade agreements group, select Agreements.'
+      - 'Learn names Edit selected lines and Name of the journal.'
+
+  - id: OOB-SCM-SALES-TA-EXPORT-001
+    title: Export open sales price journal lines
+    entity: trade agreement
+    app: Supply Chain Management
+    preconditions:
+      - The Data management workspace is open.
+    triggers:
+      - '(?i)^\s*export open sales price journal lines\b'
+      - '(?i)^\s*export (the )?open trade agreement lines\b'
+    required_fields: []
+    steps:
+      - action: Select the Export tile.
+        expected: The Export page should open.
+        fixed: true
+      - action: Enter Group name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'On the Selected entities FastTab toolbar, select Add entity.'
+        expected: The Add entity dialog should open.
+        fixed: true
+      - action: Enter Entity name and Target data format using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Add.
+        expected: The entity row should be displayed.
+        fixed: true
+      - action: Select Close.
+        expected: The Add entity dialog should close.
+        fixed: true
+      - action: 'On the Action Pane, select Save.'
+        expected: The export job should remain displayed.
+        fixed: true
+      - action: 'On the Action Pane, select Export now.'
+        expected: The Execution summary page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/trade-agreement-export-posted-lines
+        title: Export posted trade agreement lines
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to System administration > Workspaces > Data management, and this recipe starts with that workspace open.'
+      - 'Learn names Entity name values Open purchase price journal lines V2 and Open sales price journal lines V2.'
+      - 'Learn names Download file on the Execution summary page.'
+
+  - id: OOB-SCM-SALES-NETAMT-001
+    title: Set calculate line net amount on import
+    entity: accounts receivable parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Accounts receivable parameters page is open.
+    triggers:
+      - '(?i)^\s*set calculate line net amount on import\b'
+      - '(?i)^\s*recalculate line net amounts when importing sales orders\b'
+    required_fields: []
+    steps:
+      - action: Select the Prices tab.
+        expected: The Prices tab should be displayed.
+        fixed: true
+      - action: Expand the Line net amount calculation through integration FastTab.
+        expected: The Line net amount calculation through integration FastTab should be displayed.
+        fixed: true
+      - action: Enter Calculate line net amount using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/calc-line-net-amounts-import
+        title: Recalculate line net amounts when importing sales orders and quotations
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Accounts receivable > Setup > Accounts receivable parameters, and this recipe starts with that page open.'
+      - 'Learn names Calculate line net amount values Yes and No on the Line net amount calculation through integration FastTab.'
+      - 'Learn mentions version 10.0.29 in the heading, and that version number is not copied into a step action.'
+
+  - id: OOB-SCM-SALES-HIST-CLEAN-001
+    title: Schedule sales update history cleanup
+    entity: sales update history
+    app: Supply Chain Management
+    preconditions:
+      - The Clean up sales update history dialog is open.
+    triggers:
+      - '(?i)^\s*schedule sales update history cleanup\b'
+      - '(?i)^\s*run (the )?sales history cleanup\b'
+    required_fields: []
+    steps:
+      - action: Enter Clean up, Retain records based on age, Created until, and Maximum age using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Clean up sales update history dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/sales-update-history-cleanup-performance-improvements
+        title: Schedule sales history data cleanup
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Sales and marketing > Period tasks > Cleanup > Sales update history cleanup, and this recipe starts with that dialog open.'
+      - 'Learn names Clean up values Executed, Executed and erroneous, and All, and Retain records based on age, Created until, and Maximum age.'
+      - 'Learn names the Run in the background FastTab and does not require those clicks for a one-time run.'
+      - 'Learn first step Analyze your business needs is not a UI click.'

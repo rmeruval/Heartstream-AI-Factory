@@ -1,0 +1,883 @@
+area: scm-demand-planning-setup-import
+recipes:
+  - id: OOB-SCM-DEM-INSTALL-PP-001
+    title: Install Demand planning in Power Platform admin center
+    entity: Demand planning app
+    app: Supply Chain Management
+    preconditions:
+      - Power Platform admin center is open.
+    triggers:
+      - '(?i)^\s*install (the )?demand planning (app|application) in power platform\b'
+      - '(?i)^\s*install dynamics 365 demand planning application\b'
+    required_fields: []
+    steps:
+      - action: Select Resources on the left navigation pane.
+        expected: The Resources menu should be displayed.
+        fixed: true
+      - action: Select Dynamics 365 apps.
+        expected: The Dynamics 365 apps list should be displayed.
+        fixed: true
+      - action: Search for Dynamics 365 Demand Planning Application.
+        expected: Dynamics 365 Demand Planning Application should appear in the list.
+        fixed: true
+      - action: Select Dynamics 365 Demand Planning Application.
+        expected: The app details should be displayed.
+        fixed: true
+      - action: Select Install on the top toolbar.
+        expected: The install dialog should be displayed.
+        fixed: true
+      - action: Select the environment named in Test Data.
+        expected: The packages that will be installed should be listed.
+        fixed: true
+      - action: Select the I agree to the terms of service checkbox.
+        expected: The I agree to the terms of service checkbox should be selected.
+        fixed: true
+      - action: Select Install.
+        expected: The install dialog should close or show install progress.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/install-demand-planning
+        title: Install, enable, and set up Demand planning
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Demand planning must be installed on the same tenant as the Supply Chain Management environment.
+      - Learn says Demand planning cannot be installed on the tenant default environment.
+      - Learn says Demand planning no longer supports Supply Chain Management Cloud hosted environments.
+      - This recipe starts with Power Platform admin center open.
+
+  - id: OOB-SCM-DEM-FEATURE-ENABLE-001
+    title: Turn on the Demand Planning feature
+    entity: feature management
+    app: Supply Chain Management
+    preconditions:
+      - The Feature management workspace is open.
+    triggers:
+      - '(?i)^\s*enable demand planning in feature management\b'
+      - '(?i)^\s*turn on demand planning from the feature management workspace\b'
+    required_fields: []
+    steps:
+      - action: Turn on the Demand Planning feature.
+        expected: The Feature management workspace should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/install-demand-planning
+        title: Install, enable, and set up Demand planning
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to turn on the Demand Planning feature in the Feature management workspace and does not print the enable control label.
+      - Learn says that as of Supply Chain Management version 10.0.40 the feature is turned on by default.
+
+  - id: OOB-SCM-DEM-PARAM-URL-001
+    title: Set the Demand planning app URL
+    entity: demand planning app parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Demand planning app parameters page is open.
+    triggers:
+      - '(?i)^\s*set (the )?demand planning app url\b'
+      - '(?i)^\s*configure (the )?demand planning app url on demand planning app parameters\b'
+    required_fields: []
+    steps:
+      - action: Select the General tab.
+        expected: The General tab fields should be displayed.
+        fixed: true
+      - action: Enter the Demand planning app URL using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/install-demand-planning
+        title: Install, enable, and set up Demand planning
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to System administration > Setup > Demand planning app parameters, and this recipe starts with that page open.
+      - Learn names Demand planning app URL on the General tab and does not name a Save control on this page.
+
+  - id: OOB-SCM-DEM-NUMSEQ-PREALLOC-001
+    title: Set demand forecast sequence number preallocation
+    entity: number sequence
+    app: Supply Chain Management
+    preconditions:
+      - The Master planning parameters page is open.
+    triggers:
+      - '(?i)^\s*set demand forecast sequence number preallocation\b'
+      - '(?i)^\s*configure (the )?demand forecast sequence number\b'
+    required_fields: []
+    steps:
+      - action: Select the Number sequences tab.
+        expected: The Number sequences grid should be displayed.
+        fixed: true
+      - action: Select the link in the Number sequence column for the Demand forecast sequence number row.
+        expected: The number sequence details page should open.
+        fixed: true
+      - action: Enter Preallocation and Quantity of numbers on the Performance FastTab using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save on the Action Pane.
+        expected: The number sequence details page should remain open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/install-demand-planning
+        title: Install, enable, and set up Demand planning
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master Planning > Setup > Master planning parameters, and this recipe starts with that page open.
+      - Learn says to find the row where Reference is Demand forecast sequence number.
+      - Learn states Preallocation Yes and Quantity of numbers 500. Those values are not copied into the step.
+
+  - id: OOB-SCM-DEM-ENTITY-REFRESH-001
+    title: Refresh the data entity list for Demand planning
+    entity: data management
+    app: Supply Chain Management
+    preconditions:
+      - The Data management workspace is open.
+    triggers:
+      - '(?i)^\s*refresh (the )?data entity list for demand planning\b'
+      - '(?i)^\s*refresh (the )?entity list in data management\b'
+    required_fields: []
+    steps:
+      - action: Select the Framework parameters tile.
+        expected: The Framework parameters page should open.
+        fixed: true
+      - action: Open the Entity settings tab.
+        expected: The Entity settings tab should be displayed.
+        fixed: true
+      - action: Select Refresh entity list.
+        expected: The Entity settings tab should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/install-demand-planning
+        title: Install, enable, and set up Demand planning
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to System administration > Workspaces > Data management, and this recipe starts with that workspace open.
+      - Learn says this refresh is required so that imports and exports between Supply Chain Management and Demand planning work correctly.
+
+  - id: OOB-SCM-DEM-STAGING-CLEAN-001
+    title: Manually clean up Demand planning staging data
+    entity: demand planning app parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Demand planning app parameters page is open.
+    triggers:
+      - '(?i)^\s*manually clean up (demand planning )?staging data\b'
+      - '(?i)^\s*run (the )?demand planning staging data clean up job\b'
+    required_fields: []
+    steps:
+      - action: Open the Periodic tasks tab.
+        expected: The Periodic tasks fields should be displayed.
+        fixed: true
+      - action: Enter the Delete data from jobs executed before date using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Run clean up job.
+        expected: The Demand planning app parameters page should remain open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/clean-up-staging-data
+        title: Clean up staging data
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to System administration > Periodic tasks > Setup > Demand planning app parameters, and this recipe starts with that page open.
+      - Learn says all staging data older than the entered date is deleted, and that result is a business outcome that this recipe does not state.
+
+  - id: OOB-SCM-DEM-STAGING-AUTO-001
+    title: Turn on periodic staging data cleanup
+    entity: demand planning app parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Demand planning app parameters page is open.
+    triggers:
+      - '(?i)^\s*turn on periodic (demand planning )?staging data cleanup\b'
+      - '(?i)^\s*set clean up staging data to run automatically\b'
+    required_fields: []
+    steps:
+      - action: Open the General tab.
+        expected: The General tab fields should be displayed.
+        fixed: true
+      - action: Enter Clean up staging data using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/clean-up-staging-data
+        title: Clean up staging data
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to set Clean up staging data to Yes so a batch job runs the cleanup once a month.
+      - Learn does not name a Save control on this page.
+
+  - id: OOB-SCM-DEM-RLS-NEW-001
+    title: Create a Demand planning row-level access rule
+    entity: row-level access rule
+    app: Supply Chain Management
+    preconditions:
+      - The Row level access page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?demand planning row-level access rule\b'
+      - '(?i)^\s*set up row-level security in demand planning\b'
+    required_fields: []
+    steps:
+      - action: Select New from the top toolbar.
+        expected: The row-level access setup wizard should open.
+        fixed: true
+      - action: Enter Name and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Conditions tab or wizard page, enter Table, Column, Operator, and Value using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Users tab or wizard page, add each user named in Test Data.
+        expected: The selected users should be listed for the rule.
+        fixed: true
+      - action: On the Activation tab or wizard page, enter Activation using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/users-access
+        title: Security roles and row-level security in Demand planning
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to sign in to Demand planning using a system admin account and select Configuration > Row level access, and this recipe starts with that page open.
+      - Learn says each wizard page maps to a tab in the edit dialog and does not print Next or Finish labels for this wizard.
+      - Learn says to use the buttons to add or remove conditions and does not print those button labels.
+      - Learn names equals, greater than, less than, and Select all as Operator values.
+      - Learn says Activation can be Active or Inactive.
+
+  - id: OOB-SCM-DEM-RLS-EDIT-001
+    title: Edit a Demand planning row-level access rule
+    entity: row-level access rule
+    app: Supply Chain Management
+    preconditions:
+      - The Row level access page is open.
+    triggers:
+      - '(?i)^\s*edit (a |the )?demand planning row-level access rule\b'
+    required_fields: []
+    steps:
+      - action: Select the rule in the list.
+        expected: The rule should be selected.
+        fixed: true
+      - action: Select Edit from the grid toolbar.
+        expected: The edit dialog should open.
+        fixed: true
+      - action: Enter the rule fields using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/users-access
+        title: Security roles and row-level security in Demand planning
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Create rule, Conditions, Users, and Activation tabs on the edit dialog.
+      - Learn does not name a Save control on the edit dialog.
+
+  - id: OOB-SCM-DEM-PROFILE-DELETE-001
+    title: Delete a Demand planning import or export profile
+    entity: import or export profile
+    app: Supply Chain Management
+    preconditions:
+      - The Import page or the Export page is open.
+    triggers:
+      - '(?i)^\s*delete (a |the )?demand planning (import|export) profile\b'
+    required_fields: []
+    steps:
+      - action: Select the profile to delete.
+        expected: The profile should be selected.
+        fixed: true
+      - action: Select Delete.
+        expected: The Import or Export page should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/convert-demand-planning-environment-from-sandbox-to-production
+        title: Convert a Demand planning environment from sandbox to production
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Data management > Import or Data management > Export, and this recipe starts with one of those pages open.
+      - Learn says existing import and export profiles should be deleted before converting a sandbox environment to production, and then re-created after conversion.
+      - Learn does not name a confirmation dialog for Delete.
+
+  - id: OOB-SCM-DEM-TABLE-DELETE-001
+    title: Delete a Demand planning table or time series
+    entity: table or time series
+    app: Supply Chain Management
+    preconditions:
+      - The Tables and data page or the Planning data All page is open.
+    triggers:
+      - '(?i)^\s*delete (a |the )?demand planning (table|time series)\b'
+    required_fields: []
+    steps:
+      - action: Select the table or time series to delete.
+        expected: The table or time series should be selected.
+        fixed: true
+      - action: Select Delete.
+        expected: The Tables and data page or the Planning data page should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/convert-demand-planning-environment-from-sandbox-to-production
+        title: Convert a Demand planning environment from sandbox to production
+        retrieved: '2026-12-21'
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/tables
+        title: View and customize tables for holding imported data
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - The convert page says to go to Data management > Tables and data or Planning data > All.
+      - The tables page says to select the checkbox next to the name of each non-system table and then select Delete on the Action Pane.
+      - Learn says system tables cannot be deleted.
+      - Learn says the system might block deletion when a time series is used as an input in a forecast or calculation profile.
+
+  - id: OOB-SCM-DEM-TABLE-VIEW-001
+    title: Open a Demand planning table
+    entity: demand planning table
+    app: Supply Chain Management
+    preconditions:
+      - The Tables and data page is open.
+    triggers:
+      - '(?i)^\s*open (a |the )?demand planning table\b'
+      - '(?i)^\s*view (a |the )?demand planning table details\b'
+    required_fields: []
+    steps:
+      - action: Select the table name in the Name column.
+        expected: The table details should open, including column definitions, relationships, and data.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/tables
+        title: View and customize tables for holding imported data
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Data management > Tables and data on the navigation pane, and this recipe starts with that page open.
+      - Learn says the Is System column shows Yes for a system table and No for a custom table.
+
+  - id: OOB-SCM-DEM-TABLE-NEW-001
+    title: Create a custom Demand planning table
+    entity: demand planning table
+    app: Supply Chain Management
+    preconditions:
+      - The Tables and data page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?custom demand planning table\b'
+      - '(?i)^\s*add (a |the )?non-system table in demand planning\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: A new table should be ready for entry.
+        fixed: true
+      - action: Enter Name, Owner, and Key using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save on the Action Pane.
+        expected: The table details should remain open.
+        fixed: true
+      - action: Select the Columns tab.
+        expected: The column list should be displayed.
+        fixed: true
+      - action: Add the columns named in Test Data.
+        expected: The new columns should appear on the Columns tab.
+        fixed: true
+      - action: Select Save on the Action Pane.
+        expected: The table details should remain open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/tables
+        title: View and customize tables for holding imported data
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to select Data management > Tables and data, and this recipe starts with that page open.
+      - Learn names Name, Owner, and Key on the General tab.
+      - Learn says Key cannot be set on a new table until the key columns exist.
+      - Learn says to use the buttons on the toolbar to add new columns and does not print those button labels.
+      - Learn says each column must have a Name value and a Data Type value.
+
+  - id: OOB-SCM-DEM-TABLE-EDIT-001
+    title: Edit a Demand planning table
+    entity: demand planning table
+    app: Supply Chain Management
+    preconditions:
+      - The table details page is open.
+    triggers:
+      - '(?i)^\s*edit (a |the )?demand planning table\b'
+    required_fields: []
+    steps:
+      - action: Select the General tab.
+        expected: The General tab fields should be displayed.
+        fixed: true
+      - action: Enter Owner and Key using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save on the Action Pane.
+        expected: The table details should remain open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/tables
+        title: View and customize tables for holding imported data
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Name is read-only for existing tables.
+      - Learn says to select the link in the Name column to edit an existing table.
+
+  - id: OOB-SCM-DEM-TABLE-REL-NEW-001
+    title: Add a Demand planning table relationship
+    entity: table relationship
+    app: Supply Chain Management
+    preconditions:
+      - The table details page is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?demand planning table relationship\b'
+      - '(?i)^\s*create (a |the )?relationship between demand planning tables\b'
+    required_fields: []
+    steps:
+      - action: Select the Relationships tab.
+        expected: The Relationships tab should be displayed.
+        fixed: true
+      - action: Select New Relationship on the toolbar.
+        expected: The Quick Create Relationship dialog box should open.
+        fixed: true
+      - action: Enter From Table, From Column, To Table, and To Column using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save and Close.
+        expected: The Quick Create Relationship dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/tables
+        title: View and customize tables for holding imported data
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints Quick Create: Relationship dialog box.
+      - Learn says system relationships cannot be deleted or changed.
+      - Learn says relationships are currently directional.
+
+  - id: OOB-SCM-DEM-TABLE-DATA-DELETE-001
+    title: Delete all records in a Demand planning table
+    entity: demand planning table
+    app: Supply Chain Management
+    preconditions:
+      - The table details page is open.
+    triggers:
+      - '(?i)^\s*delete all records in (a |the )?demand planning table\b'
+      - '(?i)^\s*delete data from (a |the )?demand planning table\b'
+    required_fields: []
+    steps:
+      - action: Select Delete Data on the Action Pane.
+        expected: A confirmation prompt should be displayed.
+        fixed: true
+      - action: Select OK to confirm the deletion.
+        expected: The table details page should remain open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/tables
+        title: View and customize tables for holding imported data
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says this action deletes all records and keeps the table schema and its relationships.
+      - Learn says the records are deleted after OK, and that result is a business outcome that this recipe does not state.
+
+  - id: OOB-SCM-DEM-ENTITY-PRIV-001
+    title: Configure security for a custom Demand planning entity
+    entity: security privilege
+    app: Supply Chain Management
+    preconditions:
+      - The Security configuration page is open.
+    triggers:
+      - '(?i)^\s*configure security for (a |the )?custom demand planning entity\b'
+      - '(?i)^\s*create (a |the )?privilege for (a |the )?custom demand planning entity\b'
+    required_fields: []
+    steps:
+      - action: Open the Privileges tab.
+        expected: The Privileges tab should be displayed.
+        fixed: true
+      - action: Select Create new from the toolbar.
+        expected: The privilege dialog should open.
+        fixed: true
+      - action: Enter a Name for the new privilege using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The new privilege should be added to the list and selected.
+        fixed: true
+      - action: In the middle column, select Entities.
+        expected: The Entities list should be displayed.
+        fixed: true
+      - action: Select Add references on the toolbar.
+        expected: The entity reference dialog should open.
+        fixed: true
+      - action: Find and select the custom entity named in Test Data.
+        expected: The custom entity should be selected.
+        fixed: true
+      - action: Select the access properties named in Test Data.
+        expected: The selected access properties should be marked.
+        fixed: true
+      - action: Select OK.
+        expected: The entity reference dialog should close.
+        fixed: true
+      - action: In the middle column, select Duties.
+        expected: The Duties list should be displayed.
+        fixed: true
+      - action: Select Add references on the toolbar.
+        expected: The duty reference dialog should open.
+        fixed: true
+      - action: Find and select the duty named in Test Data.
+        expected: The duty should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/tables
+        title: View and customize tables for holding imported data
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to System Administration > Security > Security Configuration, and this recipe starts with that page open.
+      - Learn names View Document entity data for data management and Create data management project and details using entity as the duties to choose from.
+      - Learn continues with Select OK to add the selected duty, then Open the Unpublished objects tab, then Publish all. Those remaining clicks are a second recipe because this procedure is longer than 12 steps.
+
+  - id: OOB-SCM-DEM-ENTITY-PRIV-PUBLISH-001
+    title: Publish a custom Demand planning entity privilege
+    entity: security privilege
+    app: Supply Chain Management
+    preconditions:
+      - The Security configuration page is open and the custom privilege is selected with its duty added.
+    triggers:
+      - '(?i)^\s*publish (a |the )?custom demand planning entity privilege\b'
+    required_fields: []
+    steps:
+      - action: Select OK to add the selected duty to the new privilege.
+        expected: The duty should be added to the privilege.
+        fixed: true
+      - action: Open the Unpublished objects tab.
+        expected: The Unpublished objects tab should be displayed.
+        fixed: true
+      - action: Select Publish all on the toolbar.
+        expected: The Unpublished objects tab should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/tables
+        title: View and customize tables for holding imported data
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - This recipe continues the custom entity security procedure after the duty is selected.
+
+  - id: OOB-SCM-DEM-IMPORT-RUN-001
+    title: Run an existing Demand planning import profile
+    entity: import profile
+    app: Supply Chain Management
+    preconditions:
+      - The import profile details page is open.
+    triggers:
+      - '(?i)^\s*run (an |the )?existing demand planning import profile\b'
+      - '(?i)^\s*run (a |the )?demand planning data import profile\b'
+    required_fields: []
+    steps:
+      - action: Select Run on the Action Pane.
+        expected: A new row should appear on the Jobs tab.
+        fixed: true
+      - action: Select Refresh on the grid toolbar.
+        expected: The Jobs tab status information should update.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/import-data
+        title: Import data into Demand planning
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Data management > Import and then the profile link in the Name column, and this recipe starts with the profile details page open.
+      - Learn says the page is not automatically refreshed.
+      - Learn names Summary, Configure provider, Run schedule, and Jobs tabs.
+
+  - id: OOB-SCM-DEM-IMPORT-FO-NEW-001
+    title: Start a finance and operations import profile
+    entity: import profile
+    app: Supply Chain Management
+    preconditions:
+      - The Import page is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?import profile from (supply chain management|finance and operations)\b'
+      - '(?i)^\s*create (a |the )?microsoft finance and operations apps import profile\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: The Select data provider page should open.
+        fixed: true
+      - action: Select the Microsoft finance and operations apps tile.
+        expected: The setup wizard should open on Get started.
+        fixed: true
+      - action: Enter a name and description for the new profile using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Next.
+        expected: The Configure connection page should open.
+        fixed: true
+      - action: Enter the Connection URL using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Next.
+        expected: The Entity selection page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/import-data
+        title: Import data into Demand planning
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Data management > Import, and this recipe starts with that page open.
+      - Learn names Connection URL on Configure connection.
+      - Entity mapping, schedule, and Review and finish continue in a second recipe because the wizard is longer than 12 steps.
+
+  - id: OOB-SCM-DEM-IMPORT-FO-MAP-001
+    title: Finish a finance and operations import profile
+    entity: import profile
+    app: Supply Chain Management
+    preconditions:
+      - The import profile wizard is open on the Entity selection page.
+    triggers:
+      - '(?i)^\s*finish (a |the )?finance and operations import profile\b'
+      - '(?i)^\s*map entities on (a |the )?demand planning import profile\b'
+    required_fields: []
+    steps:
+      - action: Enter Synchronize, Delete data, and Company for the listed entities using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Next.
+        expected: The Set run schedule page should open.
+        fixed: true
+      - action: Select Next.
+        expected: The Review and finish page should open.
+        fixed: true
+      - action: Select Review and finish.
+        expected: The Active Import Data Profiles page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/import-data
+        title: Import data into Demand planning
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Synchronize Yes imports the entity and Synchronize No ignores it.
+      - Learn says Delete data Yes deletes all data from the listed Target table each time the profile runs.
+      - Learn says to select an entity and then Edit to open the Add mapping dialog, and to select Add to add an unlisted entity.
+      - Learn says the profile is available after Review and finish and has not yet run.
+
+  - id: OOB-SCM-DEM-IMPORT-PQ-NEW-001
+    title: Start a Power Query import profile
+    entity: import profile
+    app: Supply Chain Management
+    preconditions:
+      - The Import page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?power query import profile\b'
+      - '(?i)^\s*create (an |the )?import profile from (excel|csv|a data lake)\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: The Select data provider page should open.
+        fixed: true
+      - action: Under Power Query providers, select the tile named in Test Data.
+        expected: The setup wizard should open on Get started.
+        fixed: true
+      - action: Enter a name and description for the new profile using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Next.
+        expected: The Select target table page should open.
+        fixed: true
+      - action: Enter the target table name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Next.
+        expected: The Configure provider page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/import-data
+        title: Import data into Demand planning
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Power Query providers import CSV, Excel, or Azure data lake storage.
+      - Learn says Power Query is used to transform and map columns, and those Power Query clicks are documented on the Power Query pages rather than on this page.
+      - Refresh settings, schedule, and Review and finish continue in a second recipe.
+
+  - id: OOB-SCM-DEM-IMPORT-PQ-FINISH-001
+    title: Finish a Power Query import profile
+    entity: import profile
+    app: Supply Chain Management
+    preconditions:
+      - The Power Query import profile wizard is open on Refresh settings after Power Query mapping is finished.
+    triggers:
+      - '(?i)^\s*finish (a |the )?power query import profile\b'
+    required_fields: []
+    steps:
+      - action: Select Next after Power Query mapping is finished.
+        expected: The Refresh settings page should open.
+        fixed: true
+      - action: Select or clear the Delete all data for the chosen table before import checkbox as named in Test Data.
+        expected: The checkbox should show the selected state.
+        fixed: true
+      - action: Select Next.
+        expected: The Set run schedule page should open.
+        fixed: true
+      - action: Select Next.
+        expected: The Review and finish page should open.
+        fixed: true
+      - action: Select Review and finish.
+        expected: The Active Import Data Profiles page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/import-data
+        title: Import data into Demand planning
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Selected deletes all data currently in the target table, and Cleared keeps that data.
+      - Learn says the profile is available after Review and finish and has not yet run.
+
+  - id: OOB-SCM-DEM-XFORM-RUN-001
+    title: Run an existing Demand planning transformation profile
+    entity: transformation profile
+    app: Supply Chain Management
+    preconditions:
+      - The transformation profile details page is open.
+    triggers:
+      - '(?i)^\s*run (an |the )?existing demand planning transformation profile\b'
+      - '(?i)^\s*run (a |the )?demand planning transformation profile\b'
+    required_fields: []
+    steps:
+      - action: Select Run on the Action Pane.
+        expected: A new row should appear on the Jobs tab.
+        fixed: true
+      - action: Select Refresh on the grid toolbar.
+        expected: The Jobs tab status information should update.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/transform-data
+        title: Transform data
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Operations > Transformations and then the profile link in the Name column, and this recipe starts with the profile details page open.
+      - Learn says the page is not automatically refreshed.
+      - Learn names Summary, Transformations, Run schedule, and Jobs tabs.
+
+  - id: OOB-SCM-DEM-XFORM-NEW-001
+    title: Start a Demand planning transformation profile
+    entity: transformation profile
+    app: Supply Chain Management
+    preconditions:
+      - The Transformations page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?demand planning transformation profile\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: The setup wizard should open on Get started.
+        fixed: true
+      - action: Enter Name, Description, Owner, Time Bucket, Precision, and Aggregation Method using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Next.
+        expected: The Configure transformation page should open.
+        fixed: true
+      - action: Select Add column on the toolbar.
+        expected: The Add columns to your transformation dialog box should open.
+        fixed: true
+      - action: Enter the main table, Timestamp, Measure, and Dimension columns using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Add columns to your transformation dialog box should close.
+        fixed: true
+      - action: Select Next.
+        expected: The Set run schedule page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/transform-data
+        title: Transform data
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Operations > Transformations, and this recipe starts with that page open.
+      - Learn names Daily, Weekly, and Monthly for Time Bucket.
+      - Learn says Precision default is 0.01 and Aggregation Method default is Sum. Those defaults are not copied into the step.
+      - Learn says exactly one Timestamp column, exactly one Measure column, and at least one Dimension column must be selected.
+      - Review and finish continues in a second recipe.
+
+  - id: OOB-SCM-DEM-XFORM-FINISH-001
+    title: Finish a Demand planning transformation profile
+    entity: transformation profile
+    app: Supply Chain Management
+    preconditions:
+      - The transformation profile wizard is open on the Set run schedule page.
+    triggers:
+      - '(?i)^\s*finish (a |the )?demand planning transformation profile\b'
+    required_fields: []
+    steps:
+      - action: Select Next.
+        expected: The Review and finish page should open.
+        fixed: true
+      - action: Select Review and finish.
+        expected: The setup wizard should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/transform-data
+        title: Transform data
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the profile is saved and has not yet run.
+      - Learn says Run on the Action Pane can then create a time series. That run is a separate recipe.

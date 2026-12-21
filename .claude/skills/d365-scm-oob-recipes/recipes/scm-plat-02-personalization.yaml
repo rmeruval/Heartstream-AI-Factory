@@ -1,0 +1,878 @@
+area: scm-plat-personalization
+recipes:
+  - id: OOB-SCM-PLAT-NAV-SEARCH-001
+    title: Navigate to a page with navigation search
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - A finance and operations page is open.
+    triggers:
+      - '(?i)^\s*navigate to (a |the )?page with navigation search\b'
+      - '(?i)^\s*use navigation search to (find|open) (a |the )?page\b'
+    required_fields: []
+    steps:
+      - action: Select the Search icon.
+        expected: The Search box should be displayed.
+        fixed: true
+      - action: Enter the page name using Test Data.
+        expected: Matching pages should appear in the search results.
+        fixed: false
+        fields_from: story
+      - action: Select the page named in Test Data in the search results.
+        expected: The selected page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/navigation-search
+        title: Navigation search
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Search box helps you find and navigate to pages and does not help you find specific data or actions.
+      - Learn says the list of search results is limited to 10 items.
+      - Learn says power users can enter form: followed by the technical form name.
+      - Learn prints a doubled letter in the sentence about matching the page title and its navigation path.
+
+  - id: OOB-SCM-PLAT-USEROPT-OPEN-001
+    title: Open User options from the Settings menu
+    entity: user options
+    app: Supply Chain Management
+    preconditions:
+      - A finance and operations page is open.
+    triggers:
+      - '(?i)^\s*open user options from (the )?settings menu\b'
+      - '(?i)^\s*open (the )?user options page\b'
+    required_fields: []
+    steps:
+      - action: Select the Settings button on the navigation bar.
+        expected: The Settings menu should be displayed.
+        fixed: true
+      - action: Select User options.
+        expected: The User options page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/get-started/personalize-user-experience
+        title: Personalize the user experience
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the User options page has Visual, Preferences, Account, and Workflow tabs.
+      - Learn says Usage data is on the Action Pane of the User options page.
+
+  - id: OOB-SCM-PLAT-PERSONALIZE-OPEN-001
+    title: Open the Personalization toolbar
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The page to personalize is open.
+    triggers:
+      - '(?i)^\s*open (the )?personalization toolbar\b'
+      - '(?i)^\s*personalize this page from (the )?options tab\b'
+    required_fields: []
+    steps:
+      - action: Select the Options tab of the page Action Pane.
+        expected: The Options tab should be displayed.
+        fixed: true
+      - action: In the Personalize group, select Personalize this page.
+        expected: The Personalization toolbar should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/get-started/personalize-user-experience
+        title: Personalize the user experience
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also says you can open the toolbar with Ctrl+Shift+P, from Personalize this page in an element property window, or from Settings then Personalize.
+      - Learn says when the Personalization toolbar is open, the underlying page is read-only.
+      - Learn says you must explicitly save personalizations to a view for them to be persisted on pages with saved views.
+
+  - id: OOB-SCM-PLAT-PERSONALIZE-HIDE-001
+    title: Hide a grid column with the shortcut menu
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The page with the grid is open.
+    triggers:
+      - '(?i)^\s*hide (a |the )?grid column with (the )?shortcut menu\b'
+      - '(?i)^\s*hide this column on (a |the )?grid\b'
+    required_fields: []
+    steps:
+      - action: Right-click a column header.
+        expected: The shortcut menu should be displayed.
+        fixed: true
+      - action: Select Hide this column.
+        expected: The selected column should no longer be shown on the page.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/get-started/personalize-user-experience
+        title: Personalize the user experience
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also prints Insert columns on the same shortcut menu.
+      - Learn says the data in a hidden field is not deleted or modified.
+
+  - id: OOB-SCM-PLAT-PERSONALIZE-ADDFIELD-001
+    title: Add fields to a page with the Personalization toolbar
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The Personalization toolbar is open on the page.
+    triggers:
+      - '(?i)^\s*add fields to (a |the )?page with (the )?personalization toolbar\b'
+      - '(?i)^\s*use (the )?add fields tool\b'
+    required_fields: []
+    steps:
+      - action: Select the Add fields button on the toolbar.
+        expected: The Add fields tool should be active.
+        fixed: true
+      - action: Select the grid or section where you want to add a field.
+        expected: A dialog should show the list of fields that are related to the selected grid or section.
+        fixed: true
+      - action: Select the fields named in Test Data.
+        expected: The selected fields should be marked in the dialog.
+        fixed: true
+      - action: Select Update.
+        expected: The dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/get-started/personalize-user-experience
+        title: Personalize the user experience
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says you can only add fields that are part of the page definition.
+      - Learn says the Recommended fields list shows fields that were previously added by other users in the organization.
+
+  - id: OOB-SCM-PLAT-WS-ADD-001
+    title: Add a list to a workspace
+    entity: workspace
+    app: Supply Chain Management
+    preconditions:
+      - The list page is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?list to (a |the )?workspace\b'
+      - '(?i)^\s*use add to workspace for (a |the )?list\b'
+    required_fields: []
+    steps:
+      - action: Select the Options tab of the Action Pane.
+        expected: The Options tab should be displayed.
+        fixed: true
+      - action: In the Personalize group, select Add to workspace.
+        expected: The Add to workspace dialog should open.
+        fixed: true
+      - action: Enter the workspace and Presentation using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Configure.
+        expected: The Configure dialog should open.
+        fixed: true
+      - action: Enter the columns and the label using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/get-started/personalize-user-experience
+        title: Personalize the user experience
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to first sort or filter the list so that it displays the information as you want it to appear in the workspace.
+      - Learn says Presentation can be List, Tile, or Link.
+      - Learn does not print the Configure dialog confirm button.
+      - Learn says if Saved views for workspaces is enabled, you also have to select the workspace view in the Workspace options section.
+
+  - id: OOB-SCM-PLAT-TILE-PIN-001
+    title: Pin a workspace count tile to the dashboard
+    entity: workspace
+    app: Supply Chain Management
+    preconditions:
+      - The workspace is open.
+    triggers:
+      - '(?i)^\s*pin (a |the )?(workspace )?(count )?tile to (the )?dashboard\b'
+      - '(?i)^\s*promote (a |the )?tile from (a |the )?workspace to (a |the )?dashboard\b'
+    required_fields: []
+    steps:
+      - action: Right-click a count tile.
+        expected: The shortcut menu should be displayed.
+        fixed: true
+      - action: Select Personalize.
+        expected: The tile property window should appear.
+        fixed: true
+      - action: Select Pin to dashboard.
+        expected: The Pin to dashboard option should show the selected state.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/get-started/personalize-user-experience
+        title: Personalize the user experience
+        retrieved: '2026-12-21'
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/default-dashboard
+        title: Overview of the default dashboard in finance and operations apps
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the next time you open and refresh the dashboard, the count appears below the navigation tile for that workspace.
+      - The default dashboard page says to select Personalize: <tile name> and then select the Pin to dashboard checkbox.
+
+  - id: OOB-SCM-PLAT-VIEW-SWITCH-001
+    title: Switch to a different saved view
+    entity: saved view
+    app: Supply Chain Management
+    preconditions:
+      - A page that supports views is open.
+    triggers:
+      - '(?i)^\s*switch to (a |the )?different saved view\b'
+      - '(?i)^\s*select (a |the )?saved view on (a |the )?page\b'
+    required_fields: []
+    steps:
+      - action: Select the view name to open the view selector.
+        expected: The view selector should show the list of available views for the page.
+        fixed: true
+      - action: Select the view named in Test Data.
+        expected: The selected view should load.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/get-started/saved-views
+        title: Saved views
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Standard view is the out-of-box view of the page, where no personalizations are applied.
+      - Learn says locked views have a padlock symbol next to them in the view selector.
+
+  - id: OOB-SCM-PLAT-VIEW-SAVE-001
+    title: Save changes to the current saved view
+    entity: saved view
+    app: Supply Chain Management
+    preconditions:
+      - A page that supports views is open and the current view has unsaved changes.
+    triggers:
+      - '(?i)^\s*save changes to (the )?current saved view\b'
+      - '(?i)^\s*save (the )?modified saved view\b'
+    required_fields: []
+    steps:
+      - action: Select the view name to open the view selector.
+        expected: The view selector should open.
+        fixed: true
+      - action: Select Save.
+        expected: The view selector should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/get-started/saved-views
+        title: Saved views
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Save is not available for locked views.
+      - Learn says an asterisk appears next to the current view name when the view has unsaved changes.
+
+  - id: OOB-SCM-PLAT-VIEW-SAVEAS-001
+    title: Create a new saved view with Save as
+    entity: saved view
+    app: Supply Chain Management
+    preconditions:
+      - A page that supports views is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?new saved view with save as\b'
+      - '(?i)^\s*save as (a |the )?new saved view\b'
+    required_fields: []
+    steps:
+      - action: Select the view name to open the view selector.
+        expected: The view selector should open.
+        fixed: true
+      - action: Select Save as.
+        expected: The Save view as pane should open.
+        fixed: true
+      - action: Enter the name and description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save view as pane should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/get-started/saved-views
+        title: Saved views
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says you can select Pin as default if you want this view to be your default view.
+      - Learn says by default, views are saved as global views, and you can optionally make the view available for a subset of legal entities.
+
+  - id: OOB-SCM-PLAT-VIEW-DEFAULT-001
+    title: Pin a saved view as the default view
+    entity: saved view
+    app: Supply Chain Management
+    preconditions:
+      - A page that supports views is open and the view to use as the default is loaded.
+    triggers:
+      - '(?i)^\s*pin (a |the )?saved view as (the )?default( view)?\b'
+      - '(?i)^\s*change (the )?default saved view\b'
+    required_fields: []
+    steps:
+      - action: Select the view name to open the view selector.
+        expected: The view selector should open.
+        fixed: true
+      - action: Select More.
+        expected: The More menu should be displayed.
+        fixed: true
+      - action: Select Pin as default.
+        expected: The current view should be marked as the default view.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/get-started/saved-views
+        title: Saved views
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says if the view is specific to one or more legal entities, it becomes the default view for those legal entities.
+      - Learn says if the view is global, it becomes the default view for legal entities that do not have a legal-entity specific default view defined.
+
+  - id: OOB-SCM-PLAT-VIEW-MANAGE-001
+    title: Open Manage my views
+    entity: saved view
+    app: Supply Chain Management
+    preconditions:
+      - A page that supports views is open.
+    triggers:
+      - '(?i)^\s*open manage my views\b'
+      - '(?i)^\s*manage (my |personal )?saved views\b'
+    required_fields: []
+    steps:
+      - action: Select the view name to open the view selector drop-down menu.
+        expected: The view selector should open.
+        fixed: true
+      - action: Select More.
+        expected: The More menu should be displayed.
+        fixed: true
+      - action: Select Manage my views.
+        expected: The Manage my views dialog box should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/get-started/saved-views
+        title: Saved views
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Manage my views provides Pin as default, Move up, Move down, Rename, and Delete.
+      - Learn says any changes in this dialog box take effect after you select the Update button.
+      - Learn says Rename is turned off for locked views.
+
+  - id: OOB-SCM-PLAT-VIEW-PUBLISH-001
+    title: Publish a saved view
+    entity: saved view
+    app: Supply Chain Management
+    preconditions:
+      - A page that supports views is open and a personal copy of the view to publish is loaded.
+    triggers:
+      - '(?i)^\s*publish (a |the )?saved view\b'
+      - '(?i)^\s*publish (a |the )?view to (security )?roles\b'
+    required_fields: []
+    steps:
+      - action: Select the view name to open the view selector drop-down menu.
+        expected: The view selector should open.
+        fixed: true
+      - action: Select the More button.
+        expected: The More menu should be displayed.
+        fixed: true
+      - action: Select Publish.
+        expected: The Publish dialog box should open.
+        fixed: true
+      - action: Enter the name, description, security roles, and legal entities using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Publish.
+        expected: The Publish dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/get-started/saved-views
+        title: Saved views
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says only system admins and users assigned to the Saved views administrator role can publish views.
+      - Learn says the names of published views for a page must be unique.
+      - Learn says you can add translations for the view name by selecting the Translations button next to the Name field.
+      - Learn says in some environments it might take up to an hour before users see the published view.
+
+  - id: OOB-SCM-PLAT-VIEW-CLOSED-001
+    title: Find closed warehouse work with the All work view
+    entity: warehouse work
+    app: Supply Chain Management
+    preconditions:
+      - The All work page is open.
+    triggers:
+      - '(?i)^\s*find closed warehouse work with (the )?all work view\b'
+      - '(?i)^\s*show closed work on (the )?all work page\b'
+    required_fields: []
+    steps:
+      - action: Open the view selector above the top-left corner of the grid.
+        expected: The view selector should show the available views.
+        fixed: true
+      - action: Select All work.
+        expected: The All work view should load.
+        fixed: true
+      - action: Enter the Work status filter using Test Data.
+        expected: The entered filter should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/get-started/saved-views-scm
+        title: Standard saved views for Supply Chain Management
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Warehouse management > Work > All work, and this recipe starts with the All work page open.
+      - Learn says the All work view includes both open and closed work.
+      - Learn says to show only closed work orders, filter the Work status column to Closed.
+      - Learn says this view requires that the Remove Show Closed Button feature is turned on in feature management.
+      - Learn says to reuse the filter, open the view selector and select Save as to save a personal view.
+
+  - id: OOB-SCM-PLAT-GRID-FOOTER-001
+    title: Show the grid footer
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The page with the grid is open.
+    triggers:
+      - '(?i)^\s*show (the )?grid footer\b'
+      - '(?i)^\s*turn on (the )?footer for (a |the )?grid\b'
+    required_fields: []
+    steps:
+      - action: Select the Grid options button in the grid header.
+        expected: The Grid options menu should be displayed.
+        fixed: true
+      - action: Select Show footer.
+        expected: The footer area at the bottom of the grid should be visible.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/get-started/grid-capabilities
+        title: Grid capabilities
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the footer is hidden by default.
+      - Learn says to hide the footer, select Hide footer on the Grid options menu.
+
+  - id: OOB-SCM-PLAT-GRID-TOTAL-001
+    title: Show a calculated value for a grid column
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The page with the grid is open.
+    triggers:
+      - '(?i)^\s*show (a |the )?calculated value for (a |the )?grid column\b'
+      - '(?i)^\s*total (this |a |the )?grid column\b'
+    required_fields: []
+    steps:
+      - action: Right-click in the column named in Test Data.
+        expected: The column shortcut menu should be displayed.
+        fixed: true
+      - action: Select Total this column.
+        expected: The grid footer should become visible.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/get-started/grid-capabilities
+        title: Grid capabilities
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says if the Extended grid aggregation capabilities feature is enabled, select View column totals, and then select the desired calculated value.
+      - Learn says currently no columns show calculated values by default.
+      - Learn says if dashes appear in the footer, select the Calculate button in the footer.
+
+  - id: OOB-SCM-PLAT-GRID-GROUP-001
+    title: Group a grid by a column
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The page with the grid is open.
+    triggers:
+      - '(?i)^\s*group (a |the )?grid by (a |the )?column\b'
+      - '(?i)^\s*group by this column\b'
+    required_fields: []
+    steps:
+      - action: Right-click the column named in Test Data.
+        expected: The column shortcut menu should be displayed.
+        fixed: true
+      - action: Select Group by this column.
+        expected: A Group by column should appear at the beginning of the grid.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/get-started/grid-capabilities
+        title: Grid capabilities
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says grouping is enabled separately by using the Grouping in grids feature.
+      - Learn says the maximum supported depth is 5 nested levels of grouping.
+      - Learn says to remove grouping on a column, right-click that column and select Ungroup.
+
+  - id: OOB-SCM-PLAT-GRID-FREEZE-001
+    title: Freeze a grid column
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The page with the grid is open.
+    triggers:
+      - '(?i)^\s*freeze (a |the )?grid column\b'
+      - '(?i)^\s*freeze column on (a |the )?grid\b'
+    required_fields: []
+    steps:
+      - action: Right-click in the column header named in Test Data.
+        expected: The column shortcut menu should be displayed.
+        fixed: true
+      - action: Select Freeze column.
+        expected: The selected column should become the first column.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/get-started/grid-capabilities
+        title: Grid capabilities
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says freezing columns is enabled separately by using the Freezing columns in grids feature.
+      - Learn says to unfreeze a column, right-click in the frozen column header and select Unfreeze column.
+      - Learn says the row selection and row status columns are always frozen as the first two columns.
+
+  - id: OOB-SCM-PLAT-GRID-BULK-001
+    title: Edit selected rows in a grid
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The page with the grid is open.
+    triggers:
+      - '(?i)^\s*edit selected rows in (a |the )?grid\b'
+      - '(?i)^\s*bulk edit (selected )?rows in (a |the )?grid\b'
+    required_fields: []
+    steps:
+      - action: In the grid, select the rows named in Test Data.
+        expected: The selected rows should be marked.
+        fixed: true
+      - action: Select Grid options.
+        expected: The Grid options menu should be displayed.
+        fixed: true
+      - action: Select Edit selected rows.
+        expected: The Edit rows dialog box should appear.
+        fixed: true
+      - action: Enter the columns and the new values using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Apply.
+        expected: The grid should show the updated contents as a preview.
+        fixed: true
+      - action: Select Save.
+        expected: The save process should start.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/get-started/grid-capabilities
+        title: Grid capabilities
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says bulk editing in grids can be enabled through Feature management.
+      - Learn says only columns that are backed by editable fields in the grid can be selected for update.
+      - Learn says Select Discard to cancel the bulk editing.
+      - Learn says the updated contents appear in italic as a preview.
+
+  - id: OOB-SCM-PLAT-CUSTOM-FIELD-001
+    title: Create a custom field and insert it on a page
+    entity: custom field
+    app: Supply Chain Management
+    preconditions:
+      - The page where the new field is needed is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?custom field and insert it on (a |the )?page\b'
+      - '(?i)^\s*add (a |the )?custom field to (a |the )?page\b'
+    required_fields: []
+    steps:
+      - action: Select Options.
+        expected: The Options menu should be displayed.
+        fixed: true
+      - action: Select Personalize this form.
+        expected: The personalization toolbar should open.
+        fixed: true
+      - action: Select Insert.
+        expected: The Insert menu should be displayed.
+        fixed: true
+      - action: Select Field.
+        expected: The page should wait for a region selection.
+        fixed: true
+      - action: Select the region of the form where you want to expose the new field.
+        expected: The Insert fields dialog box should display a list of existing fields.
+        fixed: true
+      - action: Select Create new field.
+        expected: The Create new field dialog box should open.
+        fixed: true
+      - action: Enter the table, data type, name, label, and help text using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Create new field dialog box should close.
+        fixed: true
+      - action: Select Insert.
+        expected: The marked fields should be inserted into the selected region of the page.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/user-defined-fields
+        title: Create and work with custom fields
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says if you do not see the Create new field button, you do not have the necessary permissions to use this feature.
+      - Learn says there is a limit of 20 custom fields per table.
+      - Learn says if you need to create additional fields, select Save and new.
+      - The personalize page prints Personalize this page and Add fields, and this recipe uses the labels printed on the custom fields page.
+
+  - id: OOB-SCM-PLAT-CUSTOM-ENTITY-001
+    title: Expose a custom field on a data entity
+    entity: custom field
+    app: Supply Chain Management
+    preconditions:
+      - The Custom fields page is open.
+    triggers:
+      - '(?i)^\s*expose (a |the )?custom field on (a |the )?data entity\b'
+      - '(?i)^\s*enable (a |the )?custom field on (a |the )?data entity\b'
+    required_fields: []
+    steps:
+      - action: Select the custom field named in Test Data.
+        expected: The details of the selected custom field should be displayed.
+        fixed: true
+      - action: Expand the Entities section.
+        expected: The set of relevant entities should be displayed.
+        fixed: true
+      - action: Select Edit.
+        expected: The entity list should be editable.
+        fixed: true
+      - action: Enter Enabled using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Apply changes.
+        expected: The Custom fields page should remain open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/user-defined-fields
+        title: Create and work with custom fields
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says management of all custom fields is on the Custom fields page in the System administration module, and this recipe starts with that page open.
+      - Learn says to modify the Enabled field to be selected for each entity that should expose this field.
+
+  - id: OOB-SCM-PLAT-POWERAPP-PAGE-001
+    title: Embed a canvas app on an existing page
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The page where you want to embed the canvas app is open.
+    triggers:
+      - '(?i)^\s*embed (a |the )?canvas app on (an |the )?existing page\b'
+      - '(?i)^\s*add (a |the )?power apps canvas app to (a |the )?page\b'
+    required_fields: []
+    steps:
+      - action: Select Options.
+        expected: The Options menu should be displayed.
+        fixed: true
+      - action: Select Personalize this page.
+        expected: The personalization experience should open.
+        fixed: true
+      - action: Select More.
+        expected: The More menu should be displayed.
+        fixed: true
+      - action: Select Add a page.
+        expected: The page should wait for a region selection.
+        fixed: true
+      - action: Select the region on the page where you want to add the app.
+        expected: The Add an app pane should open.
+        fixed: true
+      - action: Select Power Apps.
+        expected: The canvas app configuration should be displayed.
+        fixed: true
+      - action: Enter Name, App ID, Input context for the app, and Application size using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Insert.
+        expected: The embedded app should appear on the page.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/get-started/embed-power-apps
+        title: Embed canvas apps from Power Apps
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to retrieve App ID from make.powerapps.com under Details.
+      - Learn says Application size is Thin for mobile devices or Wide for tablets.
+      - Learn says to save the view for the change to be persisted if the page supports views.
+      - Learn says you cannot use this mechanism to embed model-driven apps.
+
+  - id: OOB-SCM-PLAT-WEBSITE-PAGE-001
+    title: Embed a website on an existing page
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The page where you want to embed the app is open.
+    triggers:
+      - '(?i)^\s*embed (a |the )?website on (an |the )?existing page\b'
+      - '(?i)^\s*embed (a |the )?third-party app on (an |the )?existing page\b'
+    required_fields: []
+    steps:
+      - action: Select Settings.
+        expected: The Settings menu should be displayed.
+        fixed: true
+      - action: Select Personalize.
+        expected: The Personalization toolbar should open.
+        fixed: true
+      - action: Select More.
+        expected: The More menu should be displayed.
+        fixed: true
+      - action: Select Add an app.
+        expected: The page should wait for a region selection.
+        fixed: true
+      - action: Select the region of the page where you want to add the app.
+        expected: The app type choices should be displayed.
+        fixed: true
+      - action: Select Website.
+        expected: The website configuration should be displayed.
+        fixed: true
+      - action: Enter Name and URL using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The app should be added as the last tab or section in the group.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/get-started/embed-website
+        title: Embed third-party apps
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the region must be a tab container for a pivot tab, FastTab, blade, or workspace section.
+      - Learn says the URL must use HTTPS.
+      - Learn says if the page supports views, open the view selector and select Save or Save as.
+
+  - id: OOB-SCM-PLAT-LOOKUP-FILTER-001
+    title: Filter a lookup by using a grid column header
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The page with the lookup field is open and the lookup drop-down menu is open.
+    triggers:
+      - '(?i)^\s*filter (a |the )?lookup by using (a |the )?grid column header\b'
+      - '(?i)^\s*filter (a |the )?lookup drop-down menu\b'
+    required_fields: []
+    steps:
+      - action: Select the column header named in Test Data.
+        expected: The filtering and sorting options for that column should be displayed.
+        fixed: true
+      - action: Enter the filter using Test Data.
+        expected: The lookup rows should show the applied filter.
+        fixed: false
+        fields_from: story
+      - action: Select the row named in Test Data.
+        expected: The lookup control should show the selected value.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/use-lookups-to-find-information
+        title: Find information by using lookups
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to clear the value of the lookup control and open the lookup drop-down menu before filtering with the grid column header.
+      - Learn says a keyboard user presses Alt+Down arrow a second time to move focus into the drop-down menu, then tabs to the column and presses Ctrl+G.
+      - Learn uses demo product and customer names that are not copied into this recipe.
+
+  - id: OOB-SCM-PLAT-SESSION-DATE-001
+    title: Change the date for a session
+    entity: session date
+    app: Supply Chain Management
+    preconditions:
+      - The Session date and time page is open.
+    triggers:
+      - '(?i)^\s*change (the )?date for (a |the )?session\b'
+      - '(?i)^\s*set (the )?session date\b'
+    required_fields: []
+    steps:
+      - action: Enter Date using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Session date and time page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/tasks/change-date-session
+        title: Change the date for a session
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Modules > Common > Common > Session date and time, and this recipe starts with the Session date and time page open.
+      - Learn says by default the current date is used when you enter journal entries or source documents.
+
+  - id: OOB-SCM-PLAT-TIMEZONE-001
+    title: Set a user preferred time zone
+    entity: user
+    app: Supply Chain Management
+    preconditions:
+      - The Users page is open.
+    triggers:
+      - '(?i)^\s*set (a |the )?user.?s? preferred time zone\b'
+      - '(?i)^\s*set (the )?time zone for (a |the )?user\b'
+    required_fields: []
+    steps:
+      - action: In the list, find and select the record named in Test Data.
+        expected: The selected user should be highlighted in the list.
+        fixed: true
+      - action: Select User options.
+        expected: The User options page should open.
+        fixed: true
+      - action: Select the Preferences tab.
+        expected: The Preferences tab should be displayed.
+        fixed: true
+      - action: Enter Time zone using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The User options page should remain open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/tasks/set-users-preferred-time-zone
+        title: Set a user's preferred time zone
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Navigation pane > Modules > System administration > Users > Users, and this recipe starts with the Users page open.
+      - Learn says a user in the System Administrator role sets the time zone.
+      - Learn says to select an option from the Time zone drop-down list.

@@ -1,0 +1,860 @@
+area: scm-transportation-docs-reconcile
+recipes:
+  - id: OOB-SCM-TMS-COMMINV-PRINT-001
+    title: Print a commercial invoice for a shipment
+    entity: shipment
+    app: Supply Chain Management
+    preconditions:
+      - The shipment is selected on All shipments, or the Shipment details page is open.
+    triggers:
+      - '(?i)^\s*print (a |the )?commercial invoice\b'
+      - '(?i)^\s*print (a |the )?commercial invoice for (a |the )?shipment\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, on the Shipments tab, in the Print group, select Commercial invoice.
+        expected: A preview of the document should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/commercial-invoice
+        title: Commercial invoices
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Planning > Shipments > All shipments or open Shipment details, and this recipe starts with the shipment selected or the details page open.
+      - Learn says the Action Pane commands print or export the preview.
+
+  - id: OOB-SCM-TMS-LTL-NEW-001
+    title: Create an LTL class
+    entity: LTL class
+    app: Supply Chain Management
+    preconditions:
+      - The LTL classes page is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?ltl class\b'
+      - '(?i)^\s*set up (an |the )?ltl class\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select New.
+        expected: A new LTL class row should be displayed.
+        fixed: true
+      - action: Enter LTL class, Name, and Class using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/ltl-class
+        title: Less than truckload (LTL) classes
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Warehouse management > Setup > Inventory > LTL classes or Transportation management > Setup > Transportation standards > LTL classes, and this recipe starts with that page open.
+      - Learn does not print a Save label on the create procedure. The example later selects Save.
+      - Learn prints example class values, and those example values are not copied into this recipe.
+
+  - id: OOB-SCM-TMS-NMFC-NEW-001
+    title: Create an NMFC code
+    entity: NMFC code
+    app: Supply Chain Management
+    preconditions:
+      - The NMFC codes page is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?nmfc code\b'
+      - '(?i)^\s*set up (an |the )?nmfc code\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new NMFC code row should be displayed.
+        fixed: true
+      - action: Enter NMFC code, Name, LTL class, and BOL handling unit using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/nmfc-codes
+        title: Work with NMFC codes in Dynamics 365 Supply Chain Management
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Warehouse management > Setup > Inventory > NMFC codes or Transportation management > Setup > Transportation standards > NMFC codes, and this recipe starts with that page open.
+      - Learn says LTL freight classes must be set up before NMFC codes.
+      - Learn does not print a Save label on the create procedure. The example later selects Save on the Action Pane.
+      - Learn prints example NMFC values, and those example values are not copied into this recipe.
+
+  - id: OOB-SCM-TMS-APPT-NEW-001
+    title: Set up an appointment for a load
+    entity: appointment
+    app: Supply Chain Management
+    preconditions:
+      - The inbound or outbound load planning workbench is open.
+    triggers:
+      - '(?i)^\s*set up (an |the )?appointment for (a |the )?load\b'
+      - '(?i)^\s*schedule (an |the )?appointment for (a |the )?load\b'
+    required_fields: []
+    steps:
+      - action: Select a load to create an appointment for.
+        expected: The selected load should be displayed.
+        fixed: true
+      - action: From the Loads toolbar, select Transportation, then Appointment scheduling.
+        expected: The appointment scheduling page should open.
+        fixed: true
+      - action: On the Action Pane, select New.
+        expected: A new appointment should be displayed.
+        fixed: true
+      - action: Enter Appointment rule and Planned start date/time at location using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save command should be available.
+        fixed: true
+      - action: Select Update status.
+        expected: The Update status commands should be displayed.
+        fixed: true
+      - action: Select Firm.
+        expected: The Firm command should be available.
+        fixed: true
+      - action: Select Save.
+        expected: The Save command should be available.
+        fixed: true
+      - action: Close the page.
+        expected: The appointment scheduling page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/set-up-appointment-load
+        title: Set up an appointment for a load
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open Transportation management > Planning > Inbound load planning workbench or Outbound load planning workbench, and this recipe starts with that workbench open.
+      - Learn says to clear Hide shipped and received if the load does not appear.
+      - Learn says Planned end date/time at location is populated from the Duration field of the selected appointment rule.
+      - Learn says appointment rules are configured at Transport management > Setup > Appointment scheduling > Appointment rules.
+      - Learn says the appointment status changes to Waiting after scheduling, and that status change is a business outcome.
+
+  - id: OOB-SCM-TMS-APPT-SELECT-001
+    title: Select an appointment for driver check-in
+    entity: appointment
+    app: Supply Chain Management
+    preconditions:
+      - The Driver check-in and check-out page is open.
+    triggers:
+      - '(?i)^\s*select (an |the )?appointment for driver check-in\b'
+      - '(?i)^\s*open (an |the )?appointment for driver check-in\b'
+    required_fields: []
+    steps:
+      - action: Set the Display completed and canceled appointments check box as needed.
+        expected: The Display completed and canceled appointments check box should show the selected state.
+        fixed: true
+      - action: Select an appointment.
+        expected: The selected appointment should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/register-driver-check-check-out-appointment
+        title: Register driver check-in and check-out for an appointment
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Planning > Dock appointment scheduling > Driver check-in and check-out, and this recipe starts with that page open.
+      - Learn says an appointment must already be set up for a load.
+
+  - id: OOB-SCM-TMS-DRIVER-CHECKIN-001
+    title: Register driver check-in in the web client
+    entity: appointment
+    app: Supply Chain Management
+    preconditions:
+      - The Driver check-in and check-out page is open and an appointment is selected.
+    triggers:
+      - '(?i)^\s*register driver check-in in (the )?web client\b'
+      - '(?i)^\s*check in (a |the )?driver (in |using )?(the )?web client\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Driver check-in.
+        expected: The driver check-in dialog should open.
+        fixed: true
+      - action: Enter Actual start date/time at location using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Enter the fields on The driver's information dialog using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The driver's information dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/register-driver-check-check-out-appointment
+        title: Register driver check-in and check-out for an appointment
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints the dialog name as The driver's information dialog and does not name each field on that dialog.
+      - Learn says Appointment status changes to Checked in when check-in is within the scheduled window, and that status change is a business outcome.
+
+  - id: OOB-SCM-TMS-DRIVER-CHECKIN-MOB-001
+    title: Register driver check-in in the Warehouse Management mobile app
+    entity: appointment
+    app: Supply Chain Management
+    preconditions:
+      - The Warehouse Management mobile app is open.
+    triggers:
+      - '(?i)^\s*register driver check-in in (the )?warehouse management mobile app\b'
+      - '(?i)^\s*check in (a |the )?driver (in |using )?(the )?warehouse management mobile app\b'
+    required_fields: []
+    steps:
+      - action: Select Driver check-in.
+        expected: The Driver check-in menu item should open.
+        fixed: true
+      - action: Enter the load or appointment ID using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Confirm the load or appointment ID on the mobile app.
+        expected: The confirmation command should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/register-driver-check-check-out-appointment
+        title: Register driver check-in and check-out for an appointment
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to scan or enter the load or appointment ID.
+      - Learn prints Select Enter as the confirmation step. The recipe cannot use Enter in a select action because the shared validator treats that as mixed entry and navigation.
+      - Learn points to Create and configure mobile device menu items for adding the menu item.
+
+  - id: OOB-SCM-TMS-DRIVER-CHECKOUT-001
+    title: Register driver check-out in the web client
+    entity: appointment
+    app: Supply Chain Management
+    preconditions:
+      - The Driver check-in and check-out page is open and an appointment is selected.
+    triggers:
+      - '(?i)^\s*register driver check-out in (the )?web client\b'
+      - '(?i)^\s*check out (a |the )?driver (in |using )?(the )?web client\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select Driver check-out.
+        expected: The driver check-out dialog should open.
+        fixed: true
+      - action: Enter the fields on The driver's information dialog using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The driver's information dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/register-driver-check-check-out-appointment
+        title: Register driver check-in and check-out for an appointment
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints the dialog name as The driver's information dialog and does not name each field on that dialog.
+      - Learn says Appointment status changes to Completed when check-in and check-out are within or before the scheduled appointments, and that status change is a business outcome.
+
+  - id: OOB-SCM-TMS-DRIVER-CHECKOUT-MOB-001
+    title: Register driver check-out in the Warehouse Management mobile app
+    entity: appointment
+    app: Supply Chain Management
+    preconditions:
+      - The Warehouse Management mobile app is open.
+    triggers:
+      - '(?i)^\s*register driver check-out in (the )?warehouse management mobile app\b'
+      - '(?i)^\s*check out (a |the )?driver (in |using )?(the )?warehouse management mobile app\b'
+    required_fields: []
+    steps:
+      - action: Select Driver check-out.
+        expected: The Driver check-out menu item should open.
+        fixed: true
+      - action: Enter the load or appointment ID using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Confirm the load or appointment ID on the mobile app.
+        expected: The confirmation command should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/register-driver-check-check-out-appointment
+        title: Register driver check-in and check-out for an appointment
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to scan or enter the load or appointment ID.
+      - Learn prints Select Enter as the confirmation step. The recipe cannot use Enter in a select action because the shared validator treats that as mixed entry and navigation.
+      - Learn prints Driver check-out without a final period on that mobile step.
+
+  - id: OOB-SCM-TMS-FREIGHT-ENABLE-001
+    title: Enable freight reconciliation
+    entity: transportation management parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Transportation management parameters page is open.
+    triggers:
+      - '(?i)^\s*enable freight reconciliation\b'
+    required_fields: []
+    steps:
+      - action: Open the General tab.
+        expected: The General tab should be displayed.
+        fixed: true
+      - action: Enter Enable freight reconciliation using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/reconcile-freight-transportation-management
+        title: Reconcile freight in transportation management
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Transportation management parameters, and this recipe starts with that page open.
+      - Learn says Enable freight reconciliation is on the Freight reconciliation FastTab and the procedure sets it to Yes.
+      - Learn does not print a Save label on this procedure.
+
+  - id: OOB-SCM-TMS-FREIGHT-SELECT-001
+    title: Select a load to reconcile freight
+    entity: load
+    app: Supply Chain Management
+    preconditions:
+      - The inbound or outbound load planning workbench is open.
+    triggers:
+      - '(?i)^\s*select (a |the )?load to reconcile freight\b'
+      - '(?i)^\s*select (a |the )?load to reconcile\b'
+    required_fields: []
+    steps:
+      - action: Clear the Hide shipped and received checkbox.
+        expected: The Hide shipped and received checkbox should be cleared.
+        fixed: true
+      - action: In the Load grid, select the load to reconcile.
+        expected: The selected load should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/reconcile-freight-transportation-management
+        title: Reconcile freight in transportation management
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open Transportation management > Planning > Inbound load planning workbench or Outbound load planning workbench, and this recipe starts with that workbench open.
+      - Learn prints Load grid on this procedure and Loads grid on other transportation pages.
+
+  - id: OOB-SCM-TMS-FREIGHT-INV-001
+    title: Create a carrier invoice from a freight bill
+    entity: freight bill
+    app: Supply Chain Management
+    preconditions:
+      - The load to reconcile is selected on the load planning workbench.
+    triggers:
+      - '(?i)^\s*create (a |the )?carrier invoice from (a |the )?freight bill\b'
+      - '(?i)^\s*generate (a |the )?freight bill invoice\b'
+    required_fields: []
+    steps:
+      - action: Select Related information.
+        expected: The Related information commands should be displayed.
+        fixed: true
+      - action: Select Freight bill details.
+        expected: The Freight bill details page should open.
+        fixed: true
+      - action: Select Generate freight bill invoice.
+        expected: The generate freight bill invoice dialog should open.
+        fixed: true
+      - action: Enter Invoice using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The generate freight bill invoice dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/reconcile-freight-transportation-management
+        title: Reconcile freight in transportation management
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says this path is used when freight is reconciled manually and carrier invoices are not received automatically.
+      - Learn does not print the dialog title.
+
+  - id: OOB-SCM-TMS-FREIGHT-MATCH-001
+    title: Match freight bills and invoices
+    entity: freight invoice
+    app: Supply Chain Management
+    preconditions:
+      - The freight bill details for the load are open.
+    triggers:
+      - '(?i)^\s*match freight bills and invoices\b'
+      - '(?i)^\s*reconcile (the |a )?freight invoice\b'
+    required_fields: []
+    steps:
+      - action: Select Match freight bills and invoices.
+        expected: The Freight bill and invoice matching page should open.
+        fixed: true
+      - action: In the Invoice details section, expand the Unmatched freight bill details section.
+        expected: The Unmatched freight bill details section should be displayed.
+        fixed: true
+      - action: In the list, mark the selected row.
+        expected: The selected row should be marked.
+        fixed: true
+      - action: Select Match.
+        expected: The Match command should be available.
+        fixed: true
+      - action: Expand the Matched freight bill details section.
+        expected: The Matched freight bill details section should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/reconcile-freight-transportation-management
+        title: Reconcile freight in transportation management
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says matching is line by line.
+      - Learn says a reconciliation reason is selected when the invoice line amount does not match the freight bill amount, and does not print that selection as a numbered step.
+      - Learn says freight invoices with negative amounts should be matched manually.
+      - Matching is a navigation step. Any matched amount is a business outcome.
+
+  - id: OOB-SCM-TMS-FREIGHT-SUBMIT-001
+    title: Submit a freight invoice for approval
+    entity: freight invoice
+    app: Supply Chain Management
+    preconditions:
+      - The Freight bill and invoice matching page is open.
+    triggers:
+      - '(?i)^\s*submit (a |the )?freight invoice for approval\b'
+    required_fields: []
+    steps:
+      - action: Select Submit for approval.
+        expected: The Submit for approval command should be available.
+        fixed: true
+      - action: Close the page.
+        expected: The Freight bill and invoice matching page should close.
+        fixed: true
+      - action: Clear the Hide approved checkbox.
+        expected: The Hide approved checkbox should be cleared.
+        fixed: true
+      - action: Select Vendor invoice journals.
+        expected: The Vendor invoice journals page should open.
+        fixed: true
+      - action: In the Reference journal number field, select the link.
+        expected: The referenced journal should open.
+        fixed: true
+      - action: Select Lines.
+        expected: The journal lines should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/reconcile-freight-transportation-management
+        title: Reconcile freight in transportation management
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the journal is posted after approval, and posting is a business outcome.
+      - Learn does not print the page that shows Hide approved.
+
+  - id: OOB-SCM-TMS-FREIGHT-RECALC-001
+    title: Review a freight invoice status recalculation
+    entity: freight invoice
+    app: Supply Chain Management
+    preconditions:
+      - The Recalculate freight invoice status page is open.
+    triggers:
+      - '(?i)^\s*review (a |the )?freight invoice status recalculation\b'
+      - '(?i)^\s*recalculate freight invoice status\b'
+    required_fields: []
+    steps:
+      - action: Enter Internal invoice using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Enter Fix status using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: A message should identify the current status and the proposed status when the invoice meets the correction conditions.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/reconcile-freight-transportation-management
+        title: Reconcile freight in transportation management
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Periodic tasks > Clean up > Recalculate freight invoice status, and this recipe starts with that page open.
+      - Learn says to use the internal invoice number, not the carrier invoice number.
+      - Learn says the review procedure sets Fix status to No.
+      - Learn says Supply Chain Management version 10.0.47 or later is required, and the security role must include Process freight invoice status recalculation.
+
+  - id: OOB-SCM-TMS-FREIGHT-RECALC-FIX-001
+    title: Apply a freight invoice status correction
+    entity: freight invoice
+    app: Supply Chain Management
+    preconditions:
+      - The Recalculate freight invoice status page is open.
+    triggers:
+      - '(?i)^\s*apply (a |the )?freight invoice status correction\b'
+    required_fields: []
+    steps:
+      - action: Enter Internal invoice using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Enter Fix status using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The OK command should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/reconcile-freight-transportation-management
+        title: Reconcile freight in transportation management
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to reopen Recalculate freight invoice status, select the same internal invoice, and set Fix status to Yes.
+      - Learn says the operation updates invoice status, and that status change is a business outcome.
+      - Learn says an already-approved header is skipped.
+
+  - id: OOB-SCM-TMS-FREIGHT-BILLTYPE-001
+    title: Set up a freight bill type
+    entity: freight bill type
+    app: Supply Chain Management
+    preconditions:
+      - The Freight bill type page is open.
+    triggers:
+      - '(?i)^\s*set up (a |the )?freight bill type\b'
+      - '(?i)^\s*create (a |the )?freight bill type\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new freight bill type should be displayed.
+        fixed: true
+      - action: Enter Freight bill type, Engine assembly, and Engine class using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select New.
+        expected: A new freight bill type detail row should be displayed.
+        fixed: true
+      - action: Enter Description and Match required using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Save command should be available.
+        fixed: true
+      - action: Close the page.
+        expected: The Freight bill type page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/reconcile-freight-transportation-management
+        title: Reconcile freight in transportation management
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Freight reconciliation > Freight bill type, and this recipe starts with that page open.
+      - Learn prints Microsoft.Dynamics.Ax.Tms.dll as the Engine assembly value and Microsoft.Dynamics.Ax.Tms.Bll.GenericNormalizer as the Engine class value.
+      - Learn names Yes and No as Match required values.
+
+  - id: OOB-SCM-TMS-FREIGHT-ASSIGN-001
+    title: Set up a freight bill type assignment
+    entity: freight bill type assignment
+    app: Supply Chain Management
+    preconditions:
+      - The Freight bill type assignments page is open.
+    triggers:
+      - '(?i)^\s*set up (a |the )?freight bill type assignment\b'
+      - '(?i)^\s*create (a |the )?freight bill type assignment\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new freight bill type assignment should be displayed.
+        fixed: true
+      - action: Enter Mode, Shipping carrier, and Freight bill type using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Close the page.
+        expected: The Freight bill type assignments page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/reconcile-freight-transportation-management
+        title: Reconcile freight in transportation management
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Freight reconciliation > Freight bill type assignments, and this recipe starts with that page open.
+      - Learn says to leave Site and Warehouse blank when carriers ship from or to multiple sites and warehouses in the same legal entity.
+      - Learn does not print a Save label on this procedure.
+
+  - id: OOB-SCM-TMS-FREIGHT-AUDIT-001
+    title: Set up an audit master
+    entity: audit master
+    app: Supply Chain Management
+    preconditions:
+      - The Audit master page is open.
+    triggers:
+      - '(?i)^\s*set up (an |the )?audit master\b'
+      - '(?i)^\s*create (an |the )?audit master\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new audit master should be displayed.
+        fixed: true
+      - action: Enter Audit master ID, Shipping carrier, and Freight bill type using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Enter Minimum tolerance level and Maximum tolerance level using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Enter Overpayment reason code and Underpayment reason code using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Close the page.
+        expected: The Audit master page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/reconcile-freight-transportation-management
+        title: Reconcile freight in transportation management
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Freight reconciliation > Audit master, and this recipe starts with that page open.
+      - Learn says Minimum tolerance level and Maximum tolerance level are on the Tolerance FastTab.
+      - Learn says Overpayment reason code and Underpayment reason code are on the Result FastTab.
+      - Learn does not print a Save label on this procedure.
+
+  - id: OOB-SCM-TMS-AUTOMATCH-ENABLE-001
+    title: Enable automatic freight matching
+    entity: transportation management parameters
+    app: Supply Chain Management
+    preconditions:
+      - The freight reconciliation setup page is open.
+    triggers:
+      - '(?i)^\s*enable automatic freight matching\b'
+    required_fields: []
+    steps:
+      - action: Open the General tab.
+        expected: The General tab should be displayed.
+        fixed: true
+      - action: Enter Automatically match and pay the freight invoice and Enable freight reconciliation using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Action Pane, select Save.
+        expected: The Save command should be available on the Action Pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/resolve-unmatched-freight-invoices
+        title: Resolve unmatched invoices in automatic freight matching
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Freight reconciliation, and this recipe starts with that page open.
+      - Learn says Automatically match and pay the freight invoice is on the Vendor invoice FastTab, and Enable freight reconciliation is on the Freight reconciliation FastTab.
+      - Learn says both options are set to Yes in this procedure.
+      - Learn does not print the page title for Transportation management > Setup > Freight reconciliation.
+
+  - id: OOB-SCM-TMS-AUTOMATCH-BATCH-001
+    title: Schedule the Auto match batch job
+    entity: auto match batch
+    app: Supply Chain Management
+    preconditions:
+      - The Auto match batch page is open.
+    triggers:
+      - '(?i)^\s*schedule (the )?auto match batch job\b'
+      - '(?i)^\s*run (the )?auto match batch job\b'
+    required_fields: []
+    steps:
+      - action: Enter Batch processing using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Recurrence in the FastTab toolbar.
+        expected: The recurrence dialog should open.
+        fixed: true
+      - action: Enter the recurrence schedule using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK to submit the schedule.
+        expected: The recurrence dialog should close.
+        fixed: true
+      - action: Select OK to save the batch job settings.
+        expected: The Auto match batch dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/resolve-unmatched-freight-invoices
+        title: Resolve unmatched invoices in automatic freight matching
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Freight bills and invoices > Auto match batch, and this recipe starts with that page open.
+      - Learn says Batch processing is on the Run in the background FastTab.
+      - Learn says Batch processing No runs the job immediately without batch processing.
+
+  - id: OOB-SCM-TMS-AUTOMATCH-LOG-001
+    title: Read the transportation system error log for a failed Auto match run
+    entity: transportation system error log
+    app: Supply Chain Management
+    preconditions:
+      - The Transportation system error log page is open.
+    triggers:
+      - '(?i)^\s*read (the )?transportation system error log\b'
+      - '(?i)^\s*review (the )?auto match execution failed error\b'
+    required_fields: []
+    steps:
+      - action: Use Timestamp to find the entry for the failed run.
+        expected: The failed-run entry should be displayed.
+        fixed: true
+      - action: Select the entry.
+        expected: The selected error entry should be displayed.
+        fixed: true
+      - action: Read Error entry, including the messages at the inner exception levels.
+        expected: The Error entry text should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/resolve-unmatched-freight-invoices
+        title: Resolve unmatched invoices in automatic freight matching
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Periodic tasks > Transportation system error log, and this recipe starts with that page open.
+      - Learn says Auto Match execution failed alone does not identify the cause.
+      - Learn says to look for a message that names an assembly that could not load or an engine class that could not be found or created.
+
+  - id: OOB-SCM-TMS-AUTOMATCH-CHECK-001
+    title: Check why an invoice remained unmatched after Auto match
+    entity: freight invoice
+    app: Supply Chain Management
+    preconditions:
+      - The Freight invoice details page is open.
+    triggers:
+      - '(?i)^\s*check why (an |the )?invoice remained unmatched\b'
+      - '(?i)^\s*resolve (an |the )?unmatched freight invoice\b'
+    required_fields: []
+    steps:
+      - action: Open the invoice.
+        expected: The invoice details should be displayed.
+        fixed: true
+      - action: Read Invoice is ready for automatic matching.
+        expected: The Invoice is ready for automatic matching value should be displayed.
+        fixed: true
+      - action: On the Action Pane, select Match freight bills and invoices.
+        expected: The Freight bill and invoice matching page should open.
+        fixed: true
+      - action: Read the invoice line status and remaining amount.
+        expected: The invoice line status and remaining amount should be displayed.
+        fixed: true
+      - action: Read Freight bill type on the invoice line and on the unmatched freight bill details.
+        expected: The Freight bill type values should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/resolve-unmatched-freight-invoices
+        title: Resolve unmatched invoices in automatic freight matching
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Inquiries and reports > Freight invoice details, and this recipe starts with that page open.
+      - Learn continues with checks on Freight bill type assignments, Audit master, Freight bill type Match required fields, and audit master tolerance, and those checks are separate navigation.
+      - Learn says the job skips a line that is already matched or approved, or that has no remaining amount.
+
+  - id: OOB-SCM-TMS-PARAM-DISCARD-001
+    title: Set the freight bill discard vendor invoice journal creation policy
+    entity: transportation management parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Transportation management parameters page is open.
+    triggers:
+      - '(?i)^\s*set (the )?freight bill discard vendor invoice journal creation policy\b'
+      - '(?i)^\s*always create vendor invoice journals when discarding freight bills\b'
+    required_fields: []
+    steps:
+      - action: Open the General tab.
+        expected: The General tab should be displayed.
+        fixed: true
+      - action: Enter Freight bill discard vendor invoice journal creation policy using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Save the changes.
+        expected: The save command should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/vendor-invoice-journal-creation-when-discarding-freight-bills
+        title: Vendor invoice journal creation when discarding freight bills
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Setup > Transportation management parameters, and this recipe starts with that page open.
+      - Learn says the field is on the Vendor invoice FastTab and this procedure selects Always.
+      - Learn prints Save your changes and does not print a Save label.
+      - Learn says the default is Only for reconciliation reasons with pay the freight vendor.
+      - Learn says the field is available as of Supply Chain Management version 10.0.42.
+
+  - id: OOB-SCM-TMS-PURGE-RUN-001
+    title: Schedule and configure the transportation transaction purge job
+    entity: transaction purge
+    app: Supply Chain Management
+    preconditions:
+      - The Transaction purge page is open.
+    triggers:
+      - '(?i)^\s*schedule (the )?transportation transaction purge job\b'
+      - '(?i)^\s*purge old transportation transaction records\b'
+    required_fields: []
+    steps:
+      - action: Enter Days using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Run in the background FastTab.
+        expected: The Run in the background FastTab should be displayed.
+        fixed: true
+      - action: Enter Batch processing using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Recurrence.
+        expected: The recurrence dialog should open.
+        fixed: true
+      - action: Enter the schedule using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Transaction purge dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/transaction-purge
+        title: Purge old transportation transaction records
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Transportation management > Periodic tasks > Transaction purge, and this recipe starts with that page open.
+      - Learn says Days is on the Parameters FastTab and is the age in days of the oldest transaction records to keep.
+      - Learn says Days 0 keeps the most recent 24 hours and deletes older records.
+      - Learn says to try settings in a test environment before scheduling the job in production.
+      - Submitting the job is a navigation step. Deleting records is a business outcome.

@@ -869,23 +869,36 @@ generation:
       notification, refresh, and reopen.
       A story step that names a standard Dynamics 365 action, such as
       creating a call on the opportunity timeline or closing an opportunity
-      as won, is not written as that one sentence. A CRM story loads
-      d365-crm-oob-recipes. A Finance and Operations story loads
-      d365-fno-oob-recipes. Write the matching recipe's steps instead: one
+      as won, is not written as that one sentence. On an unflagged run,
+      Area Path Node2 selects the recipe library. Split the Area Path on
+      \ or / and trim spaces. Node2 CRM loads d365-crm-oob-recipes.
+      Node2 Finance loads d365-fno-oob-recipes. Node2 SCM loads
+      d365-scm-oob-recipes. Application / ISV Finance and Operations names
+      the Finance and Operations client and does not override Node2. If
+      Area Path has none of CRM, Finance, or SCM, keep the Application /
+      ISV token fallback. If more than one of those Node2 values appears,
+      do not pick a recipe library. Day2 PLM, ISV, Power Platform, Data
+      Migration, Infrastructure, and E2E Business Model do not select a
+      library. Write the matching recipe's steps instead: one
       row per click, selection, or read, and one row for the inputs on each
       form or dialog the recipe opens. A CRM case starts with "From the left
-      navigation menu, select {sitemap item}." An FNO case starts by opening
-      the module page with Modules and the menu item from fno-sitemap-map.
-      A control named by a recipe is allowed in Step Action. A matched
-      recipe input row may name more than one field. Every other Enter step
-      still names one field. When no recipe matches, keep the story's
-      sentence, mark the case Execution Status: Blocked - Pending
-      Clarification, and ask the operator. When the story cites both
-      applications, or none, do not pick a recipe library.
+      navigation menu, select {sitemap item}." A Finance or SCM case starts
+      by opening the module page with Modules and the menu item from
+      fno-sitemap-map. SCM and Finance both run in the Finance and
+      Operations client. A control named by a recipe is allowed in Step
+      Action. A matched recipe input row may name more than one field.
+      Every other Enter step still names one field. When no recipe matches,
+      keep the story's sentence, mark the case Execution Status: Blocked -
+      Pending Clarification, and ask the operator. When Area Path has none
+      of CRM, Finance, or SCM and the story cites both applications, or
+      none, do not pick a recipe library.
       A --DualWrite run is the exception. The flag identifies the run. Do
-      not infer Dual-write from story text or an extra column. Source-app
-      create, update, or delete uses the CRM or FNO recipes for the story's
-      stated source app, plus that app's sitemap. A Dual-write action such
+      not infer Dual-write from story text or an extra column. Application
+      / ISV chooses the app library for that case part. Source-app create,
+      update, or delete uses the CRM recipes when Application / ISV is CRM,
+      Sales, Sales Hub, or Customer Service Hub. Finance or Finance and
+      Operations uses FNO recipes, except Area Path Node2 SCM uses SCM
+      recipes for that F&O-side action. A Dual-write action such
       as open map, run, pause, initial sync, or read an error uses
       d365-dualwrite-oob-recipes. A target-app read uses the other app's
       recipes. Business expected results stay the story's. Unstated
@@ -903,6 +916,8 @@ generation:
         - .cursor/skills/d365-crm-oob-recipes/recipes
         - .claude/skills/d365-fno-oob-recipes/recipes
         - .cursor/skills/d365-fno-oob-recipes/recipes
+        - .claude/skills/d365-scm-oob-recipes/recipes
+        - .cursor/skills/d365-scm-oob-recipes/recipes
         - .claude/skills/d365-dualwrite-oob-recipes/recipes
         - .cursor/skills/d365-dualwrite-oob-recipes/recipes
       enforce: true

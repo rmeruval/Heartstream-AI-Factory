@@ -1,0 +1,1042 @@
+area: scm-demand-planning-timeseries-export
+recipes:
+  - id: OOB-SCM-DEM-PHASE-GROUP-NEW-001
+    title: Create a phase in/out rule group
+    entity: phase in/out rule group
+    app: Supply Chain Management
+    preconditions:
+      - The Phase in/out page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?phase in/out rule group\b'
+      - '(?i)^\s*add (a |the )?phase in/out rule group\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: The new rule group wizard should open.
+        fixed: true
+      - action: Enter Name, Description, Owner, and Active using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Review and finish on the last wizard page.
+        expected: The rule group details page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/phase-in-out
+        title: Use phase in/out functionality to simulate planned changes
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Configuration > Phase in/out, and this recipe starts with that page open.
+      - Learn says Owner is available only in the wizard.
+      - Learn says only active rule groups can be assigned to phase in/out steps.
+      - Learn uses demo product names and percentages in the example. Those demo values are not copied here.
+
+  - id: OOB-SCM-DEM-PHASE-RULE-NEW-001
+    title: Add a phase in/out rule
+    entity: phase in/out rule
+    app: Supply Chain Management
+    preconditions:
+      - The phase in/out rule group is open on the Rules tab.
+    triggers:
+      - '(?i)^\s*add (a |the )?phase in/out rule\b'
+      - '(?i)^\s*create (a |the )?phase in/out rule\b'
+    required_fields: []
+    steps:
+      - action: Add a rule from the toolbar.
+        expected: The Edit rule dialog box should appear.
+        fixed: true
+      - action: Enter Rule name, Start date, End date, Rule type, Uplift/reduction factor, Copy data from, and Apply data to using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/phase-in-out
+        title: Use phase in/out functionality to simulate planned changes
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to use the buttons on the toolbar to add, remove, and edit rules, and it does not print those button labels.
+      - Learn names Phase in and Phase out as Rule type values.
+      - Learn says Apply data to applies only to phase in rules.
+      - Learn names Add condition for Copy data from and Apply data to.
+      - Learn does not name a Save or OK control on the Edit rule dialog box.
+
+  - id: OOB-SCM-DEM-TS-OPEN-001
+    title: Open a Demand planning time series
+    entity: time series
+    app: Supply Chain Management
+    preconditions:
+      - The Planning data All page or a planning data category page is open.
+    triggers:
+      - '(?i)^\s*open (a |the )?demand planning time series\b'
+      - '(?i)^\s*open (a |the )?planning data record\b'
+    required_fields: []
+    steps:
+      - action: Select the time series name in the Name column.
+        expected: The time series details page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/time-series
+        title: Time series, worksheets, and planning data
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Planning data > All, or a planning data category, and this recipe starts with that list open.
+      - Learn says shared worksheets are listed at Home > Worksheets.
+
+  - id: OOB-SCM-DEM-TS-FILTER-001
+    title: Add a filter to a Demand planning time series
+    entity: time series
+    app: Supply Chain Management
+    preconditions:
+      - The time series details page is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?filter to (a |the )?demand planning time series\b'
+      - '(?i)^\s*filter (a |the )?demand planning time series\b'
+    required_fields: []
+    steps:
+      - action: Select Add filter.
+        expected: The filter menu should open.
+        fixed: true
+      - action: Enter the date or dimension filter values using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/time-series
+        title: Time series, worksheets, and planning data
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says applied filters appear as colored blocks next to Add filter and can be removed with the Close button.
+
+  - id: OOB-SCM-DEM-TS-EDIT-001
+    title: Edit a Demand planning time series cell
+    entity: time series
+    app: Supply Chain Management
+    preconditions:
+      - The time series details page is open and Edit is available on the Time series values FastTab.
+    triggers:
+      - '(?i)^\s*edit (a |the )?demand planning time series cell\b'
+      - '(?i)^\s*edit (a |the )?time series value\b'
+    required_fields: []
+    steps:
+      - action: Select Edit on the Time series values FastTab.
+        expected: The data table should allow cell edits.
+        fixed: true
+      - action: Enter the cell value using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/time-series
+        title: Time series, worksheets, and planning data
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says a lock symbol means the cell is locked by a time fence and cannot be edited.
+      - Learn says an aggregated edit is divided proportionally among the aggregated data rows.
+      - Learn says Allow manual edits on the General tab indicates whether the series allows manual edits.
+
+  - id: OOB-SCM-DEM-TS-COMMENT-CELL-001
+    title: Add a cell comment on a Demand planning time series
+    entity: time series
+    app: Supply Chain Management
+    preconditions:
+      - The time series details page is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?cell comment on (a |the )?demand planning time series\b'
+    required_fields: []
+    steps:
+      - action: Select the cell named in Test Data.
+        expected: The cell should be selected.
+        fixed: true
+      - action: Select the Add a cell comment button in the toolbar above the data grid.
+        expected: The cell comment entry should be displayed.
+        fixed: true
+      - action: Enter the comment using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/time-series
+        title: Time series, worksheets, and planning data
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says cells that have comments show a comment symbol.
+
+  - id: OOB-SCM-DEM-TS-DOWNLOAD-001
+    title: Download Demand planning time series values as CSV
+    entity: time series
+    app: Supply Chain Management
+    preconditions:
+      - The time series details page is open.
+    triggers:
+      - '(?i)^\s*download (the )?demand planning time series values as csv\b'
+      - '(?i)^\s*download (the )?time series values grid\b'
+    required_fields: []
+    steps:
+      - action: Select Download on the Time series values FastTab toolbar.
+        expected: A CSV file should be saved in the local download folder.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/time-series
+        title: Time series, worksheets, and planning data
+        retrieved: '2026-12-21'
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/export-data
+        title: Export and download data
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - The time series page prints Downloads. The export page prints Download on the Time series values FastTab.
+      - Learn says the CSV uses the current filter and group options.
+
+  - id: OOB-SCM-DEM-TS-GROUP-001
+    title: Group Demand planning time series values
+    entity: time series
+    app: Supply Chain Management
+    preconditions:
+      - The time series details page is open.
+    triggers:
+      - '(?i)^\s*group (the )?demand planning time series values\b'
+    required_fields: []
+    steps:
+      - action: Select Group by on the Time series values FastTab.
+        expected: The Group by menu should open.
+        fixed: true
+      - action: Select Dimensions or Time as named in Test Data.
+        expected: The grouping options should be displayed.
+        fixed: true
+      - action: Enter the grouping hierarchy using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/time-series
+        title: Time series, worksheets, and planning data
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Group by > Dimensions and Group by > Time.
+      - Learn says arrows in the drop-down dialog establish the grouping hierarchy.
+
+  - id: OOB-SCM-DEM-TS-OVERLAY-001
+    title: Overlay another time series on a Demand planning time series
+    entity: time series
+    app: Supply Chain Management
+    preconditions:
+      - The time series details page is open.
+    triggers:
+      - '(?i)^\s*overlay another time series on (a |the )?demand planning time series\b'
+      - '(?i)^\s*add another time series to (the )?select data dialog\b'
+    required_fields: []
+    steps:
+      - action: Select Select data.
+        expected: The Select data dialog box should appear.
+        fixed: true
+      - action: Select Add.
+        expected: The time series picker should open.
+        fixed: true
+      - action: Select the existing time series named in Test Data.
+        expected: The selected time series should appear as a new row in the Select data dialog box.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/time-series
+        title: Time series, worksheets, and planning data
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Select data is available on the Timeline FastTab and on the Time series values FastTab.
+      - Learn names Version, Show in chart, Chart styling, Show in grid, and Grid formatting on each Select data row.
+
+  - id: OOB-SCM-DEM-TS-VERSION-SAVE-001
+    title: Save Demand planning time series changes as a version
+    entity: time series
+    app: Supply Chain Management
+    preconditions:
+      - The time series details page is open.
+    triggers:
+      - '(?i)^\s*save (the )?demand planning time series changes as a version\b'
+      - '(?i)^\s*save changes as current version\b'
+    required_fields: []
+    steps:
+      - action: Select Version history on the Action Pane.
+        expected: The Version history pane should appear.
+        fixed: true
+      - action: Select Save changes as current version.
+        expected: A prompt for the version name should be displayed.
+        fixed: true
+      - action: Enter the version name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/time-series
+        title: Time series, worksheets, and planning data
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Save changes as current version prompts for a name.
+      - Learn does not name the confirm control on that prompt.
+
+  - id: OOB-SCM-DEM-TS-VERSION-RESTORE-001
+    title: Restore a Demand planning time series version
+    entity: time series
+    app: Supply Chain Management
+    preconditions:
+      - The time series details page is open and the Version history pane is open.
+    triggers:
+      - '(?i)^\s*restore (a |the )?demand planning time series version\b'
+    required_fields: []
+    steps:
+      - action: Select the version named in Test Data.
+        expected: The selected version should be shown in the chart and data table.
+        fixed: true
+      - action: Select the version edit button.
+        expected: The version action menu should open.
+        fixed: true
+      - action: Select Restore.
+        expected: The Version history pane should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/time-series
+        title: Time series, worksheets, and planning data
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Rename, Restore, Deactivate, and Activate on the version edit menu.
+      - Learn says Restore makes the selected version the current version, and that result is a business outcome that this recipe does not state.
+
+  - id: OOB-SCM-DEM-TS-COMMENT-NEW-001
+    title: Add a comment on a Demand planning time series
+    entity: time series
+    app: Supply Chain Management
+    preconditions:
+      - The time series details page is open.
+    triggers:
+      - '(?i)^\s*add (a |the )?comment on (a |the )?demand planning time series\b'
+    required_fields: []
+    steps:
+      - action: Select the Comments button in the Action Pane.
+        expected: The commenting pane should appear.
+        fixed: true
+      - action: Select New.
+        expected: A new comment should be ready for entry.
+        fixed: true
+      - action: Enter the comment using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/time-series
+        title: Time series, worksheets, and planning data
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says existing comments can be edited, deleted, replied to, or marked resolved from More thread actions.
+      - Learn does not name a Save control for the new comment.
+
+  - id: OOB-SCM-DEM-TS-DIM-BREAKDOWN-001
+    title: Open the Dimension breakdown view
+    entity: time series
+    app: Supply Chain Management
+    preconditions:
+      - The time series details page is open.
+    triggers:
+      - '(?i)^\s*open (the )?dimension breakdown view\b'
+    required_fields: []
+    steps:
+      - action: Select the Dimension breakdown tab.
+        expected: The Dimension breakdown view should open.
+        fixed: true
+      - action: Choose the dimension and the contributors named in Test Data.
+        expected: The contributor list, chart, and grid should show the selected contributors.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/time-series
+        title: Time series, worksheets, and planning data
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Dimension breakdown is available starting with version 1.5.
+      - Learn says up to 50 contributors can be compared.
+
+  - id: OOB-SCM-DEM-TS-TS-BREAKDOWN-001
+    title: Open the Time series breakdown view
+    entity: time series
+    app: Supply Chain Management
+    preconditions:
+      - The forecast or worksheet is open.
+    triggers:
+      - '(?i)^\s*open (the )?time series breakdown view\b'
+    required_fields: []
+    steps:
+      - action: Select the Time series breakdown tab above the chart.
+        expected: The Time series breakdown view should open.
+        fixed: true
+      - action: Select Add filter.
+        expected: The filter menu should open.
+        fixed: true
+      - action: Enter the date range, product, location, or other dimension using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select a row in the Time series values grid.
+        expected: The breakdown for that combination of dimensions should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/time-series
+        title: Time series, worksheets, and planning data
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Time series breakdown is available starting with version 1.5.
+      - Learn says signal contributions appear only when explainability data is available.
+
+  - id: OOB-SCM-DEM-WS-SAVE-001
+    title: Save the current time series view as a worksheet
+    entity: worksheet
+    app: Supply Chain Management
+    preconditions:
+      - The time series details page is open.
+    triggers:
+      - '(?i)^\s*save (the )?current time series view as a worksheet\b'
+      - '(?i)^\s*create (a |the )?demand planning worksheet\b'
+    required_fields: []
+    steps:
+      - action: Open the Create and select worksheets menu.
+        expected: The worksheet menu should be displayed.
+        fixed: true
+      - action: Save the current view as a worksheet.
+        expected: The worksheet should be listed for the current planning data record.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/time-series
+        title: Time series, worksheets, and planning data
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the Create and select worksheets menu saves the current view as a worksheet, and it does not print the save command label.
+      - Learn says each worksheet has a share setting.
+
+  - id: OOB-SCM-DEM-CURSOR-OPEN-001
+    title: Open the Copilot grid cursor for a time series cell
+    entity: time series
+    app: Supply Chain Management
+    preconditions:
+      - The time series details page is open.
+    triggers:
+      - '(?i)^\s*open (the )?copilot grid cursor\b'
+      - '(?i)^\s*analyze (a |the )?time series cell with (the )?copilot grid cursor\b'
+    required_fields: []
+    steps:
+      - action: In the Time series values section, select the cell named in Test Data.
+        expected: The Copilot grid cursor icon should appear to the right of the cell.
+        fixed: true
+      - action: Select the Copilot grid cursor icon.
+        expected: The Cell analysis dialog should open.
+        fixed: true
+      - action: Select Breakdown.
+        expected: The Breakdown graph should be displayed.
+        fixed: true
+      - action: Select Adjustment history.
+        expected: The adjustment history timeline should be displayed.
+        fixed: true
+      - action: Select the Close button in the upper-right corner of the dialog.
+        expected: The Cell analysis dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/copilot-grid-cursor
+        title: Copilot grid cursor
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Planning data > Forecasts and then the time series, and this recipe starts with the time series open.
+      - Learn names Summary, Breakdown, and Adjustment history on the Cell analysis dialog.
+      - Learn names Show details on an adjustment history row.
+
+  - id: OOB-SCM-DEM-INSIGHTS-GEN-001
+    title: Generate generative insights for a Demand planning time series
+    entity: time series
+    app: Supply Chain Management
+    preconditions:
+      - The time series details page is open.
+    triggers:
+      - '(?i)^\s*generate generative insights for (a |the )?demand planning time series\b'
+      - '(?i)^\s*view generative insights for (a |the )?demand planning time series\b'
+    required_fields: []
+    steps:
+      - action: Select Generate insights in the Generative insights section.
+        expected: The Generative insights section should show that insights are being generated.
+        fixed: true
+      - action: Select View insights on the Insight detection tile.
+        expected: The insight details should be displayed.
+        fixed: true
+      - action: Select Back to time series.
+        expected: The time series details page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/generative-insights
+        title: Generative insights for Demand planning (production-ready preview)
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says this is a production-ready preview feature.
+      - Learn says Generate insights is used when insights have never been generated, and Regenerate is used after the time series is updated.
+      - Learn names Insights detection and Summary tiles, and Signal correlation and Seasonality tabs.
+      - Learn says generation might take a few minutes.
+
+  - id: OOB-SCM-DEM-COPILOT-ASK-001
+    title: Ask Copilot to analyze a Demand planning worksheet
+    entity: worksheet
+    app: Supply Chain Management
+    preconditions:
+      - The worksheet is open.
+    triggers:
+      - '(?i)^\s*ask copilot to analyze (a |the )?demand planning worksheet\b'
+      - '(?i)^\s*analyze (a |the )?demand plan with copilot\b'
+    required_fields: []
+    steps:
+      - action: In the Timeline section, on the chart, select the point for the period named in Test Data.
+        expected: The Copilot menu should show one or more questions.
+        fixed: true
+      - action: Select the question named in Test Data.
+        expected: The Copilot answer should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/demand-planning-copilot
+        title: Analyze demand plans with Copilot
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Worksheets and open the worksheet, and this recipe starts with the worksheet open.
+      - Learn uses example period labels in the question table. Those demo labels are not copied here.
+      - Learn says Deviations asks for a second time series when the worksheet includes at least two time series.
+
+  - id: OOB-SCM-DEM-COPILOT-TOGGLE-001
+    title: Turn Analyze demand plans with Copilot on or off
+    entity: Copilot for demand planning setting
+    app: Supply Chain Management
+    preconditions:
+      - The Power Apps maker portal is open.
+    triggers:
+      - '(?i)^\s*turn analyze demand plans with copilot (on|off)\b'
+    required_fields: []
+    steps:
+      - action: Use the selector in the upper right of the page to select the environment named in Test Data.
+        expected: The selected environment should be shown.
+        fixed: true
+      - action: Go to Solutions.
+        expected: The Solutions list should be displayed.
+        fixed: true
+      - action: In the Default Solution row, select the link in the Default name column.
+        expected: The Default Solution should open.
+        fixed: true
+      - action: In the Objects list, select Settings.
+        expected: The Settings list should be displayed.
+        fixed: true
+      - action: In the Copilot for demand planning row, select the link in the Display name column.
+        expected: The Edit Copilot for demand planning dialog box should open.
+        fixed: true
+      - action: In the Setting environment value section, select Add existing value.
+        expected: The environment value list should be displayed.
+        fixed: true
+      - action: Enter the Yes or No value using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Edit Copilot for demand planning dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/demand-planning-copilot
+        title: Analyze demand plans with Copilot
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says a system administrator must complete this procedure.
+      - Learn says the feature is on by default.
+      - Learn says to select Yes to enable the feature or No to disable it. Those values come from Test Data.
+      - Learn prints Default Solution and Default name.
+
+  - id: OOB-SCM-DEM-FENCE-NEW-001
+    title: Create a Demand planning time fence
+    entity: time fence
+    app: Supply Chain Management
+    preconditions:
+      - The Time fences page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?demand planning time fence\b'
+      - '(?i)^\s*add (a |the )?time fence rule\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: The time fence wizard should open.
+        fixed: true
+      - action: Enter Name, Description, and Owner using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Add conditions wizard page, enter Table, Column, Operator, and Value using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Time fence horizon wizard page, enter Time buckets and Current period + using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Select roles wizard page, select the user security roles named in Test Data.
+        expected: The selected roles should be marked.
+        fixed: true
+      - action: On the Review and finish wizard page, enter Active using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Review and Finish.
+        expected: The time fence wizard should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/time-fences
+        title: Limit manual time series edits with time fences
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Configuration > Time fences, and this recipe starts with that page open.
+      - Learn names Add condition and Delete (trashcan) on the conditions page.
+      - Learn names equals, greater than, less than, and Select all as Operator values.
+      - Learn says Review and Finish creates the time fence. That create is the wizard close, not a story outcome.
+      - Learn uses demo product and warehouse values in the example. Those demo values are not copied here.
+      - Learn says the create procedure mentions a new time freeze in one sentence. The page is about time fences.
+
+  - id: OOB-SCM-DEM-FENCE-DELETE-001
+    title: Delete a Demand planning time fence
+    entity: time fence
+    app: Supply Chain Management
+    preconditions:
+      - The Time fences page is open.
+    triggers:
+      - '(?i)^\s*delete (a |the )?demand planning time fence\b'
+    required_fields: []
+    steps:
+      - action: Select the row for the time fence.
+        expected: The time fence row should be selected.
+        fixed: true
+      - action: Select Delete on the Action Pane.
+        expected: The Time fences page should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/time-fences
+        title: Limit manual time series edits with time fences
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not name a confirmation dialog for Delete.
+
+  - id: OOB-SCM-DEM-FREEZE-NEW-001
+    title: Create a Demand planning time freeze rule
+    entity: time freeze rule
+    app: Supply Chain Management
+    preconditions:
+      - The Time freezes page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?demand planning time freeze rule\b'
+      - '(?i)^\s*add (a |the )?time freeze rule\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: The time freeze wizard should open.
+        fixed: true
+      - action: Enter Name, Description, and Owner using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Add conditions wizard page, enter Table, Column, Operator, and Value using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Time freeze horizon wizard page, enter Time buckets and Current period + using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the Review and finish wizard page, enter Active using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Review and Finish.
+        expected: The time freeze wizard should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/time-freeze
+        title: Limit automatic time series updates with time freezes
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Configuration > Time freezes, and this recipe starts with that page open.
+      - Learn names Add condition and Delete (trashcan) on the conditions page.
+      - Learn says Review and Finish creates the rule.
+      - Learn uses a demo product ID and color in the example. Those demo values are not copied here.
+
+  - id: OOB-SCM-DEM-FREEZE-ASSIGN-001
+    title: Add a time freeze rule to a forecast step
+    entity: forecast model step
+    app: Supply Chain Management
+    preconditions:
+      - The forecast profile is open on the Forecast model tab.
+    triggers:
+      - '(?i)^\s*add (a |the )?time freeze rule to (a |the )?forecast step\b'
+      - '(?i)^\s*assign (a |the )?time freeze rule to (a |the )?forecast profile\b'
+    required_fields: []
+    steps:
+      - action: Create or select the Forecast or Forecast with signals step named in Test Data.
+        expected: The step should be selected.
+        fixed: true
+      - action: Open the Actions menu for the step.
+        expected: The Actions menu should be displayed.
+        fixed: true
+      - action: Select Settings.
+        expected: The step settings should open.
+        fixed: true
+      - action: In the Freeze values section, select the Enable time freeze check box.
+        expected: The Enable time freeze check box should be selected.
+        fixed: true
+      - action: Select the Use time freeze rules radio button.
+        expected: The Use time freeze rules radio button should be selected.
+        fixed: true
+      - action: Enter the Time freeze rules using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/time-freeze
+        title: Limit automatic time series updates with time freezes
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the step must be a Forecast or Forecast with signals step.
+      - Learn does not name a Save control after the time freeze rules are selected.
+
+  - id: OOB-SCM-DEM-FREEZE-MANUAL-001
+    title: Freeze manual adjustments on a forecast step
+    entity: forecast model step
+    app: Supply Chain Management
+    preconditions:
+      - The forecast profile is open on the Forecast model tab.
+    triggers:
+      - '(?i)^\s*freeze manual adjustments on (a |the )?forecast step\b'
+      - '(?i)^\s*enable freeze manual adjustments for (a |the )?forecast profile\b'
+    required_fields: []
+    steps:
+      - action: Create or select the Forecast or Forecast with signals step named in Test Data.
+        expected: The step should be selected.
+        fixed: true
+      - action: Open the Actions menu for the step.
+        expected: The Actions menu should be displayed.
+        fixed: true
+      - action: Select Settings.
+        expected: The step settings should open.
+        fixed: true
+      - action: In the Freeze values section, select the Enable time freeze check box.
+        expected: The Enable time freeze check box should be selected.
+        fixed: true
+      - action: Select the Freeze manual adjustments rules radio button.
+        expected: The Freeze manual adjustments rules radio button should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/time-freeze
+        title: Limit automatic time series updates with time freezes
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints Freeze manual adjustments rules in this procedure and Freeze manual adjustments on the Design forecast models page.
+      - Learn says no time freeze rules are required for this setting.
+
+  - id: OOB-SCM-DEM-CLEANUP-VERSION-001
+    title: Delete Demand planning time series versions
+    entity: time series version
+    app: Supply Chain Management
+    preconditions:
+      - The Data cleanup page is open and the versions to delete have no remaining references.
+    triggers:
+      - '(?i)^\s*delete (the )?demand planning time series versions\b'
+    required_fields: []
+    steps:
+      - action: Select the link in the Name column for the time series named in Test Data.
+        expected: The versions view should open.
+        fixed: true
+      - action: Select the check box for each version to delete.
+        expected: The selected versions should be marked.
+        fixed: true
+      - action: Select Delete selected versions on the toolbar.
+        expected: A confirmation prompt should be displayed.
+        fixed: true
+      - action: Select Confirm.
+        expected: The versions view should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/clean-up-time-series-data
+        title: Clean up time series data
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Data management > Data cleanup, and this recipe starts with that page open.
+      - Learn says only users with the Demand planning manager role can access data cleanup.
+      - Learn says deletion is permanent and cannot be undone.
+      - Learn says the Current version and any version that has references cannot be selected.
+      - Learn says references are removed by opening each listed profile and deleting it or changing its input. Those profile clicks are separate actions.
+
+  - id: OOB-SCM-DEM-CLEANUP-SERIES-001
+    title: Delete a Demand planning time series from data cleanup
+    entity: time series
+    app: Supply Chain Management
+    preconditions:
+      - The Data cleanup page is open and the time series has no remaining references.
+    triggers:
+      - '(?i)^\s*delete (a |the )?demand planning time series from data cleanup\b'
+    required_fields: []
+    steps:
+      - action: Select the checkbox in the left column for the time series.
+        expected: The time series should be selected.
+        fixed: true
+      - action: Select Delete selected timeseries on the toolbar.
+        expected: A confirmation prompt should be displayed.
+        fixed: true
+      - action: Select Confirm.
+        expected: The Data cleanup page should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/clean-up-time-series-data
+        title: Clean up time series data
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints Delete selected timeseries.
+      - Learn says deletion is permanent and cannot be undone.
+      - Learn says a referenced time series cannot be deleted until the references are removed.
+
+  - id: OOB-SCM-DEM-EXPORT-RUN-001
+    title: Run an existing Demand planning export profile
+    entity: export profile
+    app: Supply Chain Management
+    preconditions:
+      - The export profile details page is open.
+    triggers:
+      - '(?i)^\s*run (an |the )?existing demand planning export profile\b'
+      - '(?i)^\s*run (a |the )?demand planning data export profile\b'
+    required_fields: []
+    steps:
+      - action: Select Run on the Action Pane.
+        expected: A new row should appear on the Jobs tab.
+        fixed: true
+      - action: Select Refresh on the grid toolbar.
+        expected: The Jobs tab status information should update.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/export-data
+        title: Export and download data
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Data management > Export and then the profile link in the Name column, and this recipe starts with the profile details page open.
+      - Learn says the page is not automatically refreshed.
+      - Learn says a CSV export then uses Download on the Action Pane after the job is finished.
+
+  - id: OOB-SCM-DEM-EXPORT-CSV-DL-001
+    title: Download a completed Demand planning CSV export
+    entity: export profile
+    app: Supply Chain Management
+    preconditions:
+      - The CSV export profile details page is open and the export job is finished.
+    triggers:
+      - '(?i)^\s*download (a |the )?completed demand planning csv export\b'
+    required_fields: []
+    steps:
+      - action: Select Download on the Action Pane.
+        expected: A CSV file should be saved in the local download folder.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/export-data
+        title: Export and download data
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Download is used when the job is finished.
+
+  - id: OOB-SCM-DEM-EXPORT-FO-NEW-001
+    title: Start a Supply Chain Management export profile
+    entity: export profile
+    app: Supply Chain Management
+    preconditions:
+      - The Export page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?supply chain management export profile\b'
+      - '(?i)^\s*create (an |the )?export profile to supply chain management\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: The Select data provider page should open.
+        fixed: true
+      - action: Select the Microsoft finance and operations apps tile.
+        expected: The setup wizard should open on Get started.
+        fixed: true
+      - action: Enter a name and description for the new profile using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Next.
+        expected: The Configure data provider page should open.
+        fixed: true
+      - action: Enter the Connection URL using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Next.
+        expected: The Select output data page should open.
+        fixed: true
+      - action: Select the time series to export in the grid.
+        expected: The time series should be selected.
+        fixed: true
+      - action: Select Include data source on the toolbar.
+        expected: The Included tab should show the selected time series.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/export-data
+        title: Export and download data
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Data management > Export, and this recipe starts with that page open.
+      - Learn says exactly one time series must be selected.
+      - Learn names Output version, Remove, and Filter data source on Select output data.
+      - Map columns, export rules, schedule, and Review and finish continue in a second recipe.
+
+  - id: OOB-SCM-DEM-EXPORT-FO-FINISH-001
+    title: Finish a Supply Chain Management export profile
+    entity: export profile
+    app: Supply Chain Management
+    preconditions:
+      - The export profile wizard is open on the Select output data page and the time series is included.
+    triggers:
+      - '(?i)^\s*finish (a |the )?supply chain management export profile\b'
+    required_fields: []
+    steps:
+      - action: Select Next.
+        expected: The Map columns page should open.
+        fixed: true
+      - action: Enter the column mappings using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Next.
+        expected: The Define data export rules page should open.
+        fixed: true
+      - action: Enter the target company and forecast model ID using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Next.
+        expected: The Set run schedule page should open.
+        fixed: true
+      - action: Select Next.
+        expected: The Review and finish page should open.
+        fixed: true
+      - action: Select Review and finish.
+        expected: The export profile should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/export-data
+        title: Export and download data
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names All and Custom on Define data export rules.
+      - Learn says the profile is available and has not yet run.
+
+  - id: OOB-SCM-DEM-EXPORT-CSV-NEW-001
+    title: Create a Demand planning CSV export profile
+    entity: export profile
+    app: Supply Chain Management
+    preconditions:
+      - The Export page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?demand planning csv export profile\b'
+      - '(?i)^\s*create (an |the )?export profile to csv\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: The Select data provider page should open.
+        fixed: true
+      - action: Select the CSV tile.
+        expected: The setup wizard should open on Get started.
+        fixed: true
+      - action: Enter a name and description for the new profile using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Next.
+        expected: The Configure data provider page should open.
+        fixed: true
+      - action: Enter the Connection URL using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Next.
+        expected: The Select output data page should open.
+        fixed: true
+      - action: Select the time series to export in the grid.
+        expected: The time series should be selected.
+        fixed: true
+      - action: Select Include data source on the toolbar.
+        expected: The Included tab should show the selected time series.
+        fixed: true
+      - action: Select Next.
+        expected: The Set run schedule page should open.
+        fixed: true
+      - action: Select Next.
+        expected: The Review and finish page should open.
+        fixed: true
+      - action: Select Review and finish.
+        expected: The export profile should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/demand-planning/export-data
+        title: Export and download data
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to select Data management > Export, and this recipe starts with that page open.
+      - Learn says exactly one time series must be selected.
+      - Learn says the CSV export profile Configure data provider page has a Connection URL field for the Supply Chain Management environment.
+      - Learn says the profile is available and has not yet run.

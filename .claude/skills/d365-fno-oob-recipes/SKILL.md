@@ -3,10 +3,11 @@ name: d365-fno-oob-recipes
 description: >-
   Out-of-box Dynamics 365 Finance and Operations UI action recipes distilled from
   Microsoft Learn for the eight FNO.xlsx modules. Load this skill during
-  /generate-test-cases-from-user-stories when the story or feature cites Finance
-  and Operations. Also use it when a batch is writing those recipes from
-  manifest.yaml. Learn-only: recipes are not tenant-verified until a browser
-  capture confirms them. Do not start a batch from this file; follow
+  /generate-test-cases-from-user-stories when an unflagged story's Area Path
+  Node2 is Finance, or when a Dual-write case part is Finance and Operations
+  and Area Path Node2 is not SCM. Also use it when a batch is writing those
+  recipes from manifest.yaml. Learn-only: recipes are not tenant-verified until
+  a browser capture confirms them. Do not start a batch from this file; follow
   instruction.md when the operator starts one.
 ---
 
@@ -19,9 +20,17 @@ expected business outcome, or any HeartStream-specific behavior.
 ## Who loads this skill, and when
 
 A recipe batch loads `instruction.md` and writes YAML under `recipes/`.
-`/generate-test-cases-from-user-stories` loads this skill in Act when the story or
-feature cites Finance and Operations. CRM stories keep `d365-crm-oob-recipes`.
-When the story cites both applications, or none, do not pick a recipe library.
+`/generate-test-cases-from-user-stories` loads this skill in Act on an unflagged
+run when Area Path Node2 is Finance. Application / ISV Finance and Operations
+does not override that Node2. If Area Path has none of CRM, Finance, or SCM,
+Application / ISV Finance and Operations still selects this library. A
+`--DualWrite` run uses this library when Application / ISV is Finance or
+Finance and Operations and Area Path Node2 is not SCM. Area Path Node2 SCM
+uses `d365-scm-oob-recipes` for that F&O-side action. CRM Node2 keeps
+`d365-crm-oob-recipes`. When more than one of CRM, Finance, or SCM appears as
+Node2, or the Application / ISV fallback cites both applications or none, do
+not pick a recipe library. Finance and SCM stories both run in the Finance and
+Operations client.
 
 When it is loaded, the source order is:
 

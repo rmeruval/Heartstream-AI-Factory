@@ -1,0 +1,454 @@
+area: scm-plat-navigation
+recipes:
+  - id: OOB-SCM-PLAT-INITPAGE-ADMIN-001
+    title: Set the initial page for another user
+    entity: user
+    app: Supply Chain Management
+    preconditions:
+      - The Users page is open.
+    triggers:
+      - '(?i)^\s*set (the )?initial page for (another |a )?user\b'
+      - '(?i)^\s*set (the )?preferred initial page for (another |a )?user\b'
+    required_fields: []
+    steps:
+      - action: In the list, find and select the user you want to set up.
+        expected: The selected user should be highlighted in the list.
+        fixed: true
+      - action: On the Action Pane, select User options.
+        expected: The User options page should open.
+        fixed: true
+      - action: Open the Preferences tab.
+        expected: The Preferences tab should be displayed.
+        fixed: true
+      - action: Enter Initial page using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The User options page should remain open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/set-users-initial-page
+        title: Set the preferred initial page for each user
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to System administration > Users > Users, and this recipe starts with the Users page open.
+      - Learn says the Initial page field is on the Startup FastTab.
+      - Learn says by default the initial page is set to the default dashboard.
+
+  - id: OOB-SCM-PLAT-INITPAGE-USER-001
+    title: Set your own initial page
+    entity: user options
+    app: Supply Chain Management
+    preconditions:
+      - A finance and operations page is open.
+    triggers:
+      - '(?i)^\s*set (your |my |the user.?s )?own initial page\b'
+      - '(?i)^\s*set (the )?preferred initial page as a user\b'
+    required_fields: []
+    steps:
+      - action: Open the Settings menu in the top navigation bar.
+        expected: The Settings menu should be displayed.
+        fixed: true
+      - action: Select User options.
+        expected: The User options page should open.
+        fixed: true
+      - action: Open the Preferences tab.
+        expected: The Preferences tab should be displayed.
+        fixed: true
+      - action: Enter Initial page using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The User options page should remain open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/set-users-initial-page
+        title: Set the preferred initial page for each user
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Settings menu is the gear icon in the top navigation bar.
+      - Learn says the Initial page field is on the Startup FastTab.
+
+  - id: OOB-SCM-PLAT-FEATURE-ENABLE-001
+    title: Enable a feature in Feature management
+    entity: feature
+    app: Supply Chain Management
+    preconditions:
+      - The Feature management workspace is open.
+    triggers:
+      - '(?i)^\s*enable (a |the )?feature in feature management\b'
+      - '(?i)^\s*turn on (a |the )?feature in feature management\b'
+    required_fields: []
+    steps:
+      - action: Select the feature named in Test Data.
+        expected: More information should appear in the details pane to the right of the feature list.
+        fixed: true
+      - action: Select Enable now.
+        expected: A message should appear below the Learn more link in the details pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/feature-management/feature-management-overview
+        title: Feature management overview
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to open the Feature management workspace by selecting the appropriate tile on the dashboard, and this recipe starts with that workspace open.
+      - Learn says some features display a message before you enable them, and some features that cannot be disabled show a warning with Cancel and Enable.
+      - Learn does not print the exact text of the message that appears after a feature is enabled.
+
+  - id: OOB-SCM-PLAT-FEATURE-DISABLE-001
+    title: Disable a feature in Feature management
+    entity: feature
+    app: Supply Chain Management
+    preconditions:
+      - The Feature management workspace is open.
+    triggers:
+      - '(?i)^\s*disable (a |the )?feature in feature management\b'
+      - '(?i)^\s*turn off (a |the )?feature in feature management\b'
+    required_fields: []
+    steps:
+      - action: Select the feature named in Test Data.
+        expected: More information should appear in the details pane to the right of the feature list.
+        fixed: true
+      - action: Select Disable.
+        expected: A message should appear below the Learn more link in the details pane.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/feature-management/feature-management-overview
+        title: Feature management overview
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Disable button is not available if the feature cannot be disabled.
+      - Learn says features that have not been enabled appear on the Not enabled tab.
+
+  - id: OOB-SCM-PLAT-FEATURE-SCHEDULE-001
+    title: Reschedule a feature in Feature management
+    entity: feature
+    app: Supply Chain Management
+    preconditions:
+      - The Feature management workspace is open.
+    triggers:
+      - '(?i)^\s*reschedule (a |the )?feature in feature management\b'
+      - '(?i)^\s*change (the )?enable date (for |of )?(a |the )?feature\b'
+    required_fields: []
+    steps:
+      - action: Select the scheduled feature to reschedule.
+        expected: More information should appear in the details pane.
+        fixed: true
+      - action: In the details pane, select Schedule.
+        expected: A dialog box should appear.
+        fixed: true
+      - action: Enter Enable date using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Enable to reschedule the feature.
+        expected: The dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/feature-management/feature-management-overview
+        title: Feature management overview
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says Select Disable to cancel the schedule.
+      - Learn says features scheduled to be enabled in the future appear on the Scheduled tab.
+
+  - id: OOB-SCM-PLAT-FEATURE-ENABLEALL-001
+    title: Enable all features in Feature management
+    entity: feature
+    app: Supply Chain Management
+    preconditions:
+      - The Feature management workspace is open.
+    triggers:
+      - '(?i)^\s*enable all features in feature management\b'
+      - '(?i)^\s*select enable all in feature management\b'
+    required_fields: []
+    steps:
+      - action: Select Enable all.
+        expected: An option should appear where you must provide information about features that require confirmation.
+        fixed: true
+      - action: Select Yes for Enable features requiring confirmation when that list is shown.
+        expected: The confirmation list should accept the Yes selection.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/feature-management/feature-management-overview
+        title: Feature management overview
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says a list of all features that cannot be enabled will be shown and those features will not be enabled.
+      - Learn says if a feature is already scheduled to be enabled in the future, the schedule does not change.
+
+  - id: OOB-SCM-PLAT-FEATURE-AUTO-001
+    title: Enable new features automatically
+    entity: feature
+    app: Supply Chain Management
+    preconditions:
+      - The Feature management workspace is open.
+    triggers:
+      - '(?i)^\s*enable new features automatically\b'
+      - '(?i)^\s*turn on automatic enablement of new features\b'
+    required_fields: []
+    steps:
+      - action: Select the drop-down list under the workspace title.
+        expected: The automatic enablement options should be displayed.
+        fixed: true
+      - action: Select Enable new features automatically.
+        expected: The drop-down list should show Enable new features automatically.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/feature-management/feature-management-overview
+        title: Feature management overview
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also prints Do not enable new features automatically.
+      - Learn says automatic enablement does not enable features that require confirmation or features that cannot be enabled until an action is taken.
+
+  - id: OOB-SCM-PLAT-FEATURE-CHECK-001
+    title: Check for feature updates
+    entity: feature
+    app: Supply Chain Management
+    preconditions:
+      - The Feature management workspace is open.
+    triggers:
+      - '(?i)^\s*check for (feature )?updates in feature management\b'
+      - '(?i)^\s*refresh (the )?feature management list\b'
+    required_fields: []
+    steps:
+      - action: Select Check for updates.
+        expected: Any feature that was added to the system after the update should be added to the list of features.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/feature-management/feature-management-overview
+        title: Feature management overview
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn later says Check for update when a configuration key is turned on, and the earlier heading prints Check for updates.
+
+  - id: OOB-SCM-PLAT-ACTION-SEARCH-001
+    title: Find and run an action with action search
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The page that contains the action is open.
+    triggers:
+      - '(?i)^\s*find and run (an |the )?action with action search\b'
+      - '(?i)^\s*use action search to run (an |the )?action\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select the Action search field.
+        expected: The Action search field should receive focus.
+        fixed: true
+      - action: Enter the button name using Test Data.
+        expected: Matching buttons should appear in the results list.
+        fixed: false
+        fields_from: story
+      - action: Select the button named in Test Data in the results list.
+        expected: The selected button should run.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/action-search
+        title: Action search
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the action search field contains a magnifying glass icon.
+      - Learn says you can also start action search by pressing Ctrl+/ or Alt+Q.
+      - Learn says some buttons do not show up in Action search, including drop dialog buttons and buttons from subforms.
+      - After the button is run, Learn says the focus is returned to the last position on the page.
+
+  - id: OOB-SCM-PLAT-FILTER-INQUIRY-001
+    title: Apply an advanced filter on the Inquiry page
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The list page that will be filtered is open.
+    triggers:
+      - '(?i)^\s*apply (an |the )?advanced filter on (the )?inquiry page\b'
+      - '(?i)^\s*open (the )?inquiry page and apply (an |the )?advanced filter\b'
+    required_fields: []
+    steps:
+      - action: Open the Inquiry page.
+        expected: The Inquiry page should open.
+        fixed: true
+      - action: On the Range tab, select Add.
+        expected: A new range row should be available.
+        fixed: true
+      - action: Enter Table, Field, and Criteria using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Inquiry page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/advanced-filtering-query-options
+        title: Advanced filtering and query syntax
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to press Ctrl+Shift+F3 to open the Inquiry page.
+      - Learn prints query syntax in a table and uses demo field values that are not copied into this recipe.
+      - Learn says the list page is updated after OK.
+
+  - id: OOB-SCM-PLAT-WS-CONFIG-001
+    title: Configure a workspace
+    entity: workspace
+    app: Supply Chain Management
+    preconditions:
+      - The workspace is open.
+    triggers:
+      - '(?i)^\s*configure (a |the )?workspace\b'
+      - '(?i)^\s*change (the )?configuration (of |for )?(a |the )?workspace\b'
+    required_fields: []
+    steps:
+      - action: On the Action Pane, select the configuration button.
+        expected: A dialog should appear where you can modify the predefined settings for the workspace.
+        fixed: true
+      - action: Enter the workspace settings using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/configure-filter-workspaces
+        title: Configure and filter workspaces
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says that when a workspace can be configured, the Action Pane includes a button that instructs you to click it to make configuration changes, and Learn does not print that button label.
+      - Learn says the specific settings in the dialog vary by workspace.
+      - Learn does not print the dialog confirm button.
+
+  - id: OOB-SCM-PLAT-WS-FILTER-001
+    title: Filter a workspace with a workspace-wide filter
+    entity: workspace
+    app: Supply Chain Management
+    preconditions:
+      - The workspace is open.
+    triggers:
+      - '(?i)^\s*filter (a |the )?workspace with (a |the )?workspace-wide filter\b'
+      - '(?i)^\s*apply (a |the )?workspace-wide filter\b'
+    required_fields: []
+    steps:
+      - action: Select the workspace-wide filter in the upper-left corner of the workspace.
+        expected: Several filter options should be displayed.
+        fixed: true
+      - action: Select the filter option named in Test Data.
+        expected: The contents of the workspace should show the selected filter.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/configure-filter-workspaces
+        title: Configure and filter workspaces
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says a workspace-wide filter appears in the upper-left corner of the workspace.
+      - Learn says individual sections of a workspace can also have filters, including a free-form text field that contains the text Filter.
+
+  - id: OOB-SCM-PLAT-OPEN-NEWWIN-001
+    title: Open a page in a new window
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The page that shows the Open in new window icon is open.
+    triggers:
+      - '(?i)^\s*open (a |the )?page in (a |the )?new window\b'
+      - '(?i)^\s*show pages side-by-side with open in new window\b'
+    required_fields: []
+    steps:
+      - action: Select the Open in new window icon.
+        expected: The page should open in a new pop-up browser window.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/display-pages-side-by-side
+        title: Show pages side-by-side using the Open in new window feature
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says clicking the Open in new window icon opens the lines page in a new pop-up browser and then navigates the original browser back in history to the list page.
+      - Learn says the Open in new window feature is only available when there is more than one page open in the window.
+      - Learn says the browser pop-up blocker should allow pop-ups from the site URL.
+
+  - id: OOB-SCM-PLAT-SHORTCUT-VIEW-001
+    title: View currently available keyboard shortcuts
+    entity: Cross-cutting
+    app: Supply Chain Management
+    preconditions:
+      - The page is open.
+    triggers:
+      - '(?i)^\s*view (the )?currently available (keyboard )?shortcuts\b'
+      - '(?i)^\s*open (the )?view shortcuts dialog\b'
+    required_fields: []
+    steps:
+      - action: Right-click on a control.
+        expected: The shortcut menu should be displayed.
+        fixed: true
+      - action: Select View shortcuts.
+        expected: A dialog box showing the shortcuts you can use based on where you are on the page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/shortcut-keys
+        title: Keyboard shortcuts
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says you can also press Alt+Shift+K to open this dialog box, and press Alt+Shift+K a second time to see all currently available shortcuts for the page.
+      - Learn says the shortcuts on the page refer to the United States keyboard layout.
+
+  - id: OOB-SCM-PLAT-BANNER-CHANGE-001
+    title: Change the banner or logo for a legal entity
+    entity: legal entity
+    app: Supply Chain Management
+    preconditions:
+      - The Legal entities page is open.
+    triggers:
+      - '(?i)^\s*change (the )?(banner|logo)( image)? for (a |the )?legal entity\b'
+      - '(?i)^\s*update (the )?(banner|logo) image for (a |the )?legal entity\b'
+    required_fields: []
+    steps:
+      - action: In the list on the left, select the legal entity named in Test Data.
+        expected: The selected legal entity should be displayed.
+        fixed: true
+      - action: Expand the Dashboard image tab.
+        expected: The Dashboard image tab should be expanded.
+        fixed: true
+      - action: Select Change.
+        expected: The image selection should be available.
+        fixed: true
+      - action: Select Save.
+        expected: The Legal entities page should remain open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/tasks/change-banner-or-logo
+        title: Change the banner or logo
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Navigation pane > Modules > Organization administration > Organizations > Legal entities, and this recipe starts with the Legal entities page open.
+      - Learn uses the demo data company USMF, and that demo value is not copied into this recipe.
+      - Learn says the ideal resolution for a banner image is 1920 x 281 pixels and the ideal width for a logo image is 350 pixels.
+      - Learn then says to go to Common > Common > Default dashboard and that you may need to change the company with the company picker.
+      - Learn does not print the control used to choose the image file after Change.

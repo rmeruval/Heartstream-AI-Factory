@@ -1,0 +1,1195 @@
+area: scm-cost-management-standard-cost
+recipes:
+  - id: OOB-SCM-COST-CLOSE-REVERSE-001
+    title: Reverse a closing or recalculation voucher
+    entity: inventory close
+    app: Supply Chain Management
+    preconditions:
+      - The Closing and adjustment page is open.
+    triggers:
+      - '(?i)^\s*reverse (a |the )?(closing|recalculation) voucher\b'
+      - '(?i)^\s*reverse (an |the )?inventory (close|closing|recalculation)\b'
+    required_fields: []
+    steps:
+      - action: Select the voucher to reverse.
+        expected: The selected voucher should be highlighted.
+        fixed: true
+      - action: Select Reverse.
+        expected: The Reverse action should be available on the selected voucher.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/inventory-costing-faq
+        title: Inventory costing FAQ
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says this action posts equal but opposite settlements or adjustments in the ledger.
+      - Learn says reversing the closing voucher reopens the period.
+      - Learn does not print a confirmation dialog label after Reverse.
+
+  - id: OOB-SCM-COST-CLOSE-PROGRESS-001
+    title: Track inventory closing or recalculation progress
+    entity: inventory close
+    app: Supply Chain Management
+    preconditions:
+      - The Closing and adjustment page is open.
+    triggers:
+      - '(?i)^\s*track (the )?(inventory )?(closing|recalculation) progress\b'
+      - '(?i)^\s*open progress details for (a |the )?(closing|recalculation) voucher\b'
+    required_fields: []
+    steps:
+      - action: Select the specific voucher.
+        expected: The selected voucher should be highlighted.
+        fixed: true
+      - action: Select Progress details.
+        expected: The Progress details view should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/inventory-costing-faq
+        title: Inventory costing FAQ
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Progress details shows the bundles that completed running and the ones that are still pending.
+      - Learn prints go to Progress details and does not print a separate Action Pane tab for that control.
+
+  - id: OOB-SCM-COST-CLOSE-PARAMS-001
+    title: Set inventory closing performance parameters
+    entity: inventory parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Inventory and warehouse management parameters page is open.
+    triggers:
+      - '(?i)^\s*set (the )?inventory closing performance parameters\b'
+      - '(?i)^\s*configure (the )?closing section parameters\b'
+    required_fields: []
+    steps:
+      - action: Select the Inventory accounting tab.
+        expected: The Inventory accounting tab should be displayed.
+        fixed: true
+      - action: Enter Extra Batch Helpers and Number of items per bundle using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/inventory-costing-faq
+        title: Inventory costing FAQ
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Inventory management > Setup > Inventory and warehouse management parameters, and this recipe starts with that page open.
+      - Learn names Extra Batch Helpers and Number of items per bundle in the Closing section.
+      - Learn states default values of 8 and 40. Those defaults are not copied into the step.
+      - Learn does not print a Save label on this page.
+
+  - id: OOB-SCM-COST-CLOSE-DIALOG-001
+    title: Set closing or recalculation dialog iteration parameters
+    entity: inventory close
+    app: Supply Chain Management
+    preconditions:
+      - The Closing or Recalculation dialog is open.
+    triggers:
+      - '(?i)^\s*set (the )?closing or recalculation dialog parameters\b'
+      - '(?i)^\s*set maximum number of iterations allowed per item\b'
+    required_fields: []
+    steps:
+      - action: Enter Maximum number of iterations allowed per item and Minimum amount allowed to be expensed using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/inventory-costing-faq
+        title: Inventory costing FAQ
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Maximum number of iterations allowed per item and Minimum amount allowed to be expensed on the Closing or Recalculation dialog.
+      - Learn states default values of 100 and 1.00. Those defaults are not copied into the step.
+
+  - id: OOB-SCM-COST-BOM-CIRCULAR-001
+    title: Set BOM circularity check parameters
+    entity: inventory parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Inventory and warehouse management parameters page is open on Bill of materials.
+    triggers:
+      - '(?i)^\s*set (the )?bom circularity check parameters\b'
+      - '(?i)^\s*configure (the )?level of circularity\b'
+    required_fields: []
+    steps:
+      - action: Enter Level of circularity and Circularity check strategy using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/inventory-costing-faq
+        title: Inventory costing FAQ
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Inventory management > Setup > Inventory and warehouse management parameters > Bill of materials, and this recipe starts with that page open.
+      - Learn names Level of circularity and Circularity check strategy.
+      - Learn names Line as one Level of circularity value.
+
+  - id: OOB-SCM-COST-CONSISTENCY-CHECK-001
+    title: Run an inventory consistency check for an item
+    entity: consistency check
+    app: Supply Chain Management
+    preconditions:
+      - The Consistency check dialog is open.
+    triggers:
+      - '(?i)^\s*run (an |the )?inventory consistency check\b'
+      - '(?i)^\s*check inventory consistency for (an |the )?item\b'
+    required_fields: []
+    steps:
+      - action: Enter Module and Check/Fix using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the Item tree.
+        expected: The Inventory transactions and On-hand checkboxes should be displayed.
+        fixed: true
+      - action: Select the checkboxes for Inventory transactions and On-hand.
+        expected: Those checkboxes should show the selected state.
+        fixed: true
+      - action: Open the More menu.
+        expected: The More menu should be displayed.
+        fixed: true
+      - action: Select Dialog.
+        expected: The filter dialog should open.
+        fixed: true
+      - action: Enter the item filter using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/inventory-costing-faq
+        title: Inventory costing FAQ
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to System administration > Periodic tasks > Database > Consistency check, and this recipe starts with that dialog open.
+      - Learn says Module is set to Inventory management and Check/Fix is set to Check or Fix error.
+      - Learn says the check can run as a batch process in the background.
+      - Learn does not print an OK or Run label on the Consistency check dialog.
+
+  - id: OOB-SCM-COST-ITEMMODEL-STD-001
+    title: Create an item model group for standard costs
+    entity: item model group
+    app: Supply Chain Management
+    preconditions:
+      - The Item model groups page is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?item model group for standard costs?\b'
+      - '(?i)^\s*set up (an |the )?standard cost item model group\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new item model group should be available.
+        fixed: true
+      - action: Enter the item model group identifier and Inventory model using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the check boxes for financial negative inventory, post physical inventory, and post financial inventory.
+        expected: Those check boxes should show the selected state.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/prerequisites-standard-costs
+        title: Prerequisites for standard costs
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to use the Item model groups page, and this recipe starts with that page open.
+      - Learn says to assign an inventory model of Standard cost.
+      - Learn example identifier Std Cost is an example and is not copied into the step.
+      - Learn does not print the exact labels of the three check boxes beyond financial negative inventory, post physical inventory, and post financial inventory.
+      - Learn does not print a Save label on this page.
+
+  - id: OOB-SCM-COST-POSTING-VARIANCE-001
+    title: Assign ledger accounts for standard cost variances
+    entity: inventory posting
+    app: Supply Chain Management
+    preconditions:
+      - The Posting page is open.
+    triggers:
+      - '(?i)^\s*assign ledger accounts for standard cost variances\b'
+      - '(?i)^\s*set (the )?standard cost variance posting accounts\b'
+    required_fields: []
+    steps:
+      - action: Enter the variance ledger account, item relation, and cost group relation using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/prerequisites-standard-costs
+        title: Prerequisites for standard costs
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to use the Posting page, and this recipe starts with that page open.
+      - Learn says a variance ledger account can be specified by item or item group and by cost group or cost group type, or for all items and all cost groups.
+      - Learn says to use the Transaction combinations page to enable cost relations before defining item posting rules. That page is a separate recipe.
+      - Learn does not print the posting type labels on this page.
+
+  - id: OOB-SCM-COST-TXN-COMBO-001
+    title: Enable cost relations on Transaction combinations
+    entity: transaction combinations
+    app: Supply Chain Management
+    preconditions:
+      - The Transaction combinations page is open.
+    triggers:
+      - '(?i)^\s*enable cost relations on transaction combinations\b'
+      - '(?i)^\s*enable (the )?cost relations for tables groups and all\b'
+    required_fields: []
+    steps:
+      - action: Enter the cost relations for tables, groups, and all using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/prerequisites-standard-costs
+        title: Prerequisites for standard costs
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to use the Transaction combinations page to enable cost relations for tables, groups, and all.
+      - Learn does not print the control labels used to enable those relations.
+
+  - id: OOB-SCM-COST-STD-PARAMS-001
+    title: Set standard cost control parameters
+    entity: inventory parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Inventory and warehouse management parameters page is open.
+    triggers:
+      - '(?i)^\s*set (the )?standard cost control parameters\b'
+      - '(?i)^\s*configure cost breakdown and variances to standard\b'
+    required_fields: []
+    steps:
+      - action: Select the Inventory accounting tab.
+        expected: The Inventory accounting tab should be displayed.
+        fixed: true
+      - action: Enter Cost breakdown and Variances to standard using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/prerequisites-standard-costs
+        title: Prerequisites for standard costs
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to use the Inventory accounting tab on the Inventory accounting policies setup > Parameters page.
+      - Learn names Cost breakdown values None or Sub ledger, and Variances to standard values Summarized or Per cost group.
+      - Learn does not print a Save label on this page.
+
+  - id: OOB-SCM-COST-VERSION-STD-001
+    title: Create a costing version for standard costs
+    entity: costing version
+    app: Supply Chain Management
+    preconditions:
+      - The Costing version setup page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?costing version for standard costs?\b'
+      - '(?i)^\s*set up (a |the )?standard cost costing version\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new costing version should be available.
+        fixed: true
+      - action: Enter Costing type and the cost data content using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/prerequisites-standard-costs
+        title: Prerequisites for standard costs
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to use the Costing version setup page, and this recipe starts with that page open.
+      - Learn says each costing version must be designated by a costing type of Standard cost and must allow content to include cost data.
+      - Learn does not print a Save label on this page.
+
+  - id: OOB-SCM-COST-CONV-NEW-001
+    title: Create a standard cost conversion record
+    entity: standard cost conversion
+    app: Supply Chain Management
+    preconditions:
+      - The Standard cost conversions page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?standard cost conversion record\b'
+      - '(?i)^\s*define (a |the )?standard cost conversion\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new conversion record should be available.
+        fixed: true
+      - action: Enter the conversion identifier, transition start date, planned conversion date, and costing version identifier using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The conversion record should remain open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/standard-cost-conversion-overview
+        title: Standard cost conversion overview
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to use the Standard cost conversions page, and this recipe starts with that page open.
+      - Learn says a new conversion record can be created only when existing conversion records have been completed.
+      - Learn says the costing version is generated automatically when the conversion record is saved.
+      - Learn does not print the New label. New is derived from the create action.
+
+  - id: OOB-SCM-COST-CONV-VERSION-001
+    title: Review the dedicated conversion costing version
+    entity: costing version
+    app: Supply Chain Management
+    preconditions:
+      - The dedicated costing version for the conversion record is open.
+    triggers:
+      - '(?i)^\s*review (the )?conversion costing version\b'
+      - '(?i)^\s*change (the )?dedicated costing version for (a |the )?conversion record\b'
+    required_fields: []
+    steps:
+      - action: Enter Costing type, Name, Block, Block activation, From date, Site, Allow price type, Fallback principle, and Fallback costing version using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/standard-cost-conversion-overview
+        title: Standard cost conversion overview
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Costing type, Version, Name, Block, Block activation, From date, Site, Allow price type, Fallback principle, and Fallback costing version.
+      - Learn says Costing type is set to Standard cost, Block to No, Block activation to Yes, Site blank, Allow price type to Yes, and Fallback principle to None unless Active is required.
+      - Learn says item cost information in the dedicated costing version is maintained only from the Standard cost conversions page during conversion.
+
+  - id: OOB-SCM-COST-CONV-ITEMS-001
+    title: Add items to a standard cost conversion
+    entity: standard cost conversion
+    app: Supply Chain Management
+    preconditions:
+      - The Standard cost conversions page is open on a conversion record.
+    triggers:
+      - '(?i)^\s*add items to (a |the )?standard cost conversion\b'
+      - '(?i)^\s*identify (the )?items to convert to standard cost\b'
+    required_fields: []
+    steps:
+      - action: Select Add items.
+        expected: The Add items to standard cost conversion page should open.
+        fixed: true
+      - action: Enter the items to convert using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/standard-cost-conversion-overview
+        title: Standard cost conversion overview
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Add items to standard cost conversion page.
+      - Learn says multiple items can be added and that manufactured items are generally included in a single conversion record.
+      - Learn does not print the Add items button label. Add items is derived from the page name.
+
+  - id: OOB-SCM-COST-CONV-PRICE-001
+    title: Enter pending standard costs for conversion items
+    entity: item price
+    app: Supply Chain Management
+    preconditions:
+      - The Item price page is open for a conversion item.
+    triggers:
+      - '(?i)^\s*enter pending standard costs for conversion items\b'
+      - '(?i)^\s*enter (a |the )?pending standard cost for (a |the )?converted item\b'
+    required_fields: []
+    steps:
+      - action: Enter the pending standard cost, site, and costing version using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/standard-cost-conversion-overview
+        title: Standard cost conversion overview
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to use the Item price page to enter pending standard costs for purchased items and transfer items.
+      - Learn says cost records are site-specific and pending costs must be entered for every site.
+      - Learn says manufactured item pending costs are calculated on the Item price page, except a transfer site where pending costs are entered manually.
+      - Learn names the Use cost price by variant check box on the Standard cost conversions page.
+
+  - id: OOB-SCM-COST-CONV-CHECK-001
+    title: Run the standard cost conversion checks report
+    entity: standard cost conversion
+    app: Supply Chain Management
+    preconditions:
+      - The Standard cost conversions page is open on a conversion record.
+    triggers:
+      - '(?i)^\s*run (the )?standard cost conversion checks report\b'
+      - '(?i)^\s*check (the )?items being converted to standard cost\b'
+    required_fields: []
+    steps:
+      - action: Select the Standard cost conversion checks report.
+        expected: The Standard cost conversion checks report dialog should open.
+        fixed: true
+      - action: Enter the report parameters using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/standard-cost-conversion-overview
+        title: Standard cost conversion overview
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Standard cost conversion checks report.
+      - Learn says an item with no issues changes to Checked, and issues are resolved and the report is run again.
+      - Learn says an item can optionally be deleted from the conversion record.
+      - Learn does not print the control used to open the report.
+
+  - id: OOB-SCM-COST-CONV-READY-001
+    title: Change a standard cost conversion record to Ready
+    entity: standard cost conversion
+    app: Supply Chain Management
+    preconditions:
+      - The Standard cost conversions page is open on a conversion record.
+    triggers:
+      - '(?i)^\s*change (a |the )?standard cost conversion record to ready\b'
+      - '(?i)^\s*set (the )?conversion record status to ready\b'
+    required_fields: []
+    steps:
+      - action: Change the status of the conversion record to Ready.
+        expected: The conversion record should show the Ready status control.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/standard-cost-conversion-overview
+        title: Standard cost conversion overview
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the status is changed to Ready only if every item has a status of Checked and an inventory close was performed one day before the transition start date.
+      - Learn does not print the control label used to change the status to Ready.
+
+  - id: OOB-SCM-COST-CONV-RUN-001
+    title: Perform a standard cost conversion
+    entity: standard cost conversion
+    app: Supply Chain Management
+    preconditions:
+      - The Standard cost conversions page is open on a conversion record with Ready status.
+    triggers:
+      - '(?i)^\s*perform (a |the )?standard cost conversion\b'
+      - '(?i)^\s*run (the )?standard cost conversion\b'
+    required_fields: []
+    steps:
+      - action: Select the conversion action for the Ready conversion record.
+        expected: The conversion dialog should open.
+        fixed: true
+      - action: Enter whether to include an inventory close using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/standard-cost-conversion-overview
+        title: Standard cost conversion overview
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the conversion is performed when the conversion record has a Ready status.
+      - Learn says if an inventory close is not yet performed, the user is asked whether to perform it as part of the conversion process.
+      - Learn does not print the conversion button label.
+
+  - id: OOB-SCM-COST-CONV-REVAL-001
+    title: View standard cost revaluation transactions after conversion
+    entity: standard cost conversion
+    app: Supply Chain Management
+    preconditions:
+      - The Standard cost conversions page is open.
+    triggers:
+      - '(?i)^\s*view standard cost revaluation transactions\b'
+      - '(?i)^\s*open (the )?standard cost transactions page\b'
+    required_fields: []
+    steps:
+      - action: Select Standard cost transactions.
+        expected: The Standard cost transactions page should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/standard-cost-conversion-overview
+        title: Standard cost conversion overview
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to use the Standard cost transactions page to view inventory revaluation transactions for converted items that have inventory.
+      - Learn also names the Variance analysis statement report and the Inventory value report for reconciliation.
+      - Learn does not print the navigation path to the Standard cost transactions page.
+
+  - id: OOB-SCM-COST-CONV-ITEMMODEL-001
+    title: Create a standard cost item model group for conversion
+    entity: item model group
+    app: Supply Chain Management
+    preconditions:
+      - The Item model groups page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?standard cost item model group for conversion\b'
+      - '(?i)^\s*define (an |the )?item model group for (a |the )?standard cost conversion\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new item model group should be available.
+        fixed: true
+      - action: Enter Inventory model using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/prerequisites-standard-cost-conversion
+        title: Prerequisites for a standard cost conversion
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to use the Item model groups page to create an item model group that uses a standard cost inventory model.
+      - Learn says this item model group is assigned to the items being converted.
+      - Learn does not print a Save label on this page.
+
+  - id: OOB-SCM-COST-CONV-COSTGROUP-001
+    title: Assign a cost group to an item for standard cost conversion
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The released product is open.
+    triggers:
+      - '(?i)^\s*assign (a |the )?cost group to (an |the )?item for standard cost conversion\b'
+      - '(?i)^\s*assign (a |the )?cost group to each item\b'
+    required_fields: []
+    steps:
+      - action: Enter Cost group using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/prerequisites-standard-cost-conversion
+        title: Prerequisites for a standard cost conversion
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to assign a cost group to each item.
+      - Learn does not print the page or field path beyond assigning a cost group to each item.
+
+  - id: OOB-SCM-COST-CONV-STDQTY-001
+    title: Assign a standard order quantity to a manufactured item
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The released product is open.
+    triggers:
+      - '(?i)^\s*assign (a |the )?standard order quantity to (a |the )?manufactured item\b'
+    required_fields: []
+    steps:
+      - action: Enter Standard order quantity using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/prerequisites-standard-cost-conversion
+        title: Prerequisites for a standard cost conversion
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to assign a standard order quantity to a manufactured item when it has constant costs.
+      - Learn does not print the FastTab that holds Standard order quantity.
+
+  - id: OOB-SCM-COST-CONV-REVALACCT-001
+    title: Assign the revaluation variance account for conversion
+    entity: inventory posting
+    app: Supply Chain Management
+    preconditions:
+      - The Posting page is open.
+    triggers:
+      - '(?i)^\s*assign (the )?revaluation variance account for conversion\b'
+      - '(?i)^\s*assign general ledger accounts related to standard costs\b'
+    required_fields: []
+    steps:
+      - action: Enter the revaluation variance account for all items and all cost groups using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/prerequisites-standard-cost-conversion
+        title: Prerequisites for a standard cost conversion
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to use the Posting page under Inventory management > Setup.
+      - Learn says as a minimum the account for the revaluation variance must be assigned for all items and all cost groups.
+      - Learn says to use the Chart of accounts page to define the accounts and the Transaction combinations page to enable cost relations first.
+
+  - id: OOB-SCM-COST-CONV-NUMSEQ-001
+    title: Assign a number sequence to revaluation vouchers
+    entity: inventory parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Inventory and warehouse management parameters page is open.
+    triggers:
+      - '(?i)^\s*assign (a |the )?number sequence to revaluation vouchers\b'
+      - '(?i)^\s*set (the )?revaluation voucher number sequence\b'
+    required_fields: []
+    steps:
+      - action: Select the Number sequences tab.
+        expected: The Number sequences tab should be displayed.
+        fixed: true
+      - action: Enter the revaluation voucher number sequence using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/prerequisites-standard-cost-conversion
+        title: Prerequisites for a standard cost conversion
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to use the Number sequences tab on the Inventory and warehouse management parameters page.
+      - Learn does not print the number sequence reference label beyond revaluation vouchers.
+
+  - id: OOB-SCM-COST-REVAL-DIM-001
+    title: Set the origin of financial dimensions for standard cost revaluation
+    entity: inventory parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Cost management Parameters page is open.
+    triggers:
+      - '(?i)^\s*set (the )?origin of financial dimensions? for standard cost revaluation\b'
+      - '(?i)^\s*set origin of financial dimension\b'
+    required_fields: []
+    steps:
+      - action: Enter Origin of financial dimension using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/manage-standard-cost-updates
+        title: Manage standard cost updates
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to turn on the feature Options of defaulting financial dimensions for inventory standard cost revaluation in feature management first.
+      - Learn says to go to Cost management > Inventory accounting policies setup > Parameters, and this recipe starts with that page open.
+      - Learn names Origin of financial dimension values None, Table, and Posting.
+      - Learn does not print a Save label on this page.
+
+  - id: OOB-SCM-COST-UPD-VERSION-MFG-001
+    title: Enable cost records in the incremental standard cost version
+    entity: costing version
+    app: Supply Chain Management
+    preconditions:
+      - The Costing version setup page is open on the incremental updates costing version.
+    triggers:
+      - '(?i)^\s*enable cost records in (the )?incremental standard cost version\b'
+      - '(?i)^\s*allow pending costs in (the )?second costing version\b'
+    required_fields: []
+    steps:
+      - action: Enter the blocking flags, from-date policy, Cost price, Site, and fallback principle using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/update-standard-costs-new-manufactured-item
+        title: Update standard costs for a new manufactured item
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to use the Costing version setup page to enable cost records in the second costing version.
+      - Learn says to prevent activation of pending costs until they are completely and accurately defined.
+      - Learn says to indicate a blank from-date as a policy and enter the from-date on each cost record.
+      - Learn says Costing type is Standard cost, Cost price is Yes, Site is blank, and fallback principle is Active.
+
+  - id: OOB-SCM-COST-UPD-ITEMPRICE-001
+    title: Enter item cost records for new purchased items
+    entity: item price
+    app: Supply Chain Management
+    preconditions:
+      - The Item price page is open.
+    triggers:
+      - '(?i)^\s*enter item cost records for new purchased items\b'
+      - '(?i)^\s*enter (a |the )?pending cost record on (the )?item price page\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new item cost record should be available.
+        fixed: true
+      - action: Enter the costing version, from-date, site, and cost price using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/update-standard-costs-new-manufactured-item
+        title: Update standard costs for a new manufactured item
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to use the Item price page to enter cost records for new purchased items.
+      - Learn says each cost record uses the costing version that contains incremental updates.
+      - Learn does not print a Save label on this page.
+
+  - id: OOB-SCM-COST-UPD-CALC-001
+    title: Calculate the cost of a new manufactured item
+    entity: costing version
+    app: Supply Chain Management
+    preconditions:
+      - The Costing version maintenance page is open.
+    triggers:
+      - '(?i)^\s*calculate (the )?cost of (a |the )?new manufactured item\b'
+      - '(?i)^\s*open (the )?calculation page from costing version maintenance\b'
+    required_fields: []
+    steps:
+      - action: Select Calculation.
+        expected: The Calculation page should open.
+        fixed: true
+      - action: Enter the costing version, manufactured item, manufactured components, parent items, and from-date using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/update-standard-costs-new-manufactured-item
+        title: Update standard costs for a new manufactured item
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to open the Calculation page from the Costing version maintenance page.
+      - Learn says BOM calculations can be limited to items that have missing costs.
+      - Learn does not print an OK or Calculate button label on the Calculation page.
+
+  - id: OOB-SCM-COST-UPD-COMPLETE-001
+    title: Review calculated costs on the Complete page
+    entity: item cost record
+    app: Supply Chain Management
+    preconditions:
+      - The Complete page is open.
+    triggers:
+      - '(?i)^\s*review calculated costs on (the )?complete page\b'
+      - '(?i)^\s*verify calculated costs for (a |the )?new manufactured item\b'
+    required_fields: []
+    steps:
+      - action: Read the calculated costs for each item cost record.
+        expected: The calculated costs should be displayed on the Complete page.
+        fixed: true
+      - action: Read any Action center warning messages.
+        expected: Any Action center warning messages should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/update-standard-costs-new-manufactured-item
+        title: Update standard costs for a new manufactured item
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to use the Complete page to review calculated costs and Action center warning messages.
+      - Learn says the Calculation page can also be used to review calculated costs.
+
+  - id: OOB-SCM-COST-UPD-UNBLOCK-001
+    title: Allow activation of pending cost records
+    entity: costing version
+    app: Supply Chain Management
+    preconditions:
+      - The Costing version setup page is open on the incremental updates costing version.
+    triggers:
+      - '(?i)^\s*allow activation of pending cost records\b'
+      - '(?i)^\s*change (the )?blocking flag to allow activation\b'
+    required_fields: []
+    steps:
+      - action: Enter the blocking flag that allows activation of pending cost records using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/update-standard-costs-new-manufactured-item
+        title: Update standard costs for a new manufactured item
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to use the Costing version setup page to change the blocking flag to allow activation of the pending cost records.
+      - Learn names the flag Block activation on the costing version overview page.
+
+  - id: OOB-SCM-COST-UPD-ACTIVATE-001
+    title: Activate pending cost records in a costing version
+    entity: costing version
+    app: Supply Chain Management
+    preconditions:
+      - The Costing version maintenance page is open.
+    triggers:
+      - '(?i)^\s*activate pending cost records in (a |the )?costing version\b'
+      - '(?i)^\s*enable all pending cost records\b'
+    required_fields: []
+    steps:
+      - action: Select Activate prices.
+        expected: The Activate prices page should open.
+        fixed: true
+      - action: Enter the activation parameters using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/update-standard-costs-new-manufactured-item
+        title: Update standard costs for a new manufactured item
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to open the Activate prices page from the Costing version maintenance page.
+      - Learn says pending cost records for individual items can also be enabled by clicking the Activate button on the Item price page. That path is a separate recipe.
+      - The non-manufacturing page prints Activate pending price on the Item price page.
+
+  - id: OOB-SCM-COST-UPD-ACTIVATE-ITEM-001
+    title: Activate a pending price on the Item price page
+    entity: item price
+    app: Supply Chain Management
+    preconditions:
+      - The Item price page is open on a pending cost record.
+    triggers:
+      - '(?i)^\s*activate (a |the )?pending price on (the )?item price page\b'
+      - '(?i)^\s*activate (the )?pending cost record for (an |the )?item\b'
+    required_fields: []
+    steps:
+      - action: Select Activate.
+        expected: The Activate action should be available on the Item price page.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/update-standard-costs-new-manufactured-item
+        title: Update standard costs for a new manufactured item
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints Activate on the manufactured-item page and Activate pending price on the non-manufacturing page.
+      - Learn does not describe the screen after Activate.
+
+  - id: OOB-SCM-COST-UPD-BLOCK-001
+    title: Prevent additional maintenance on a costing version
+    entity: costing version
+    app: Supply Chain Management
+    preconditions:
+      - The Costing version setup page is open on the incremental updates costing version.
+    triggers:
+      - '(?i)^\s*prevent additional (data )?maintenance on (a |the )?costing version\b'
+      - '(?i)^\s*block pending costs on (the )?second costing version\b'
+    required_fields: []
+    steps:
+      - action: Enter the blocking flags that prevent entry and activation of pending costs using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/update-standard-costs-new-manufactured-item
+        title: Update standard costs for a new manufactured item
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to use the Costing version setup page to change the blocking flags to prevent additional data maintenance.
+      - Learn says the blocking policies prevent the entry of new pending costs and the activation of pending costs.
+
+  - id: OOB-SCM-COST-UPD-ITEMPRICES-RPT-001
+    title: Verify item cost records with the Item prices report
+    entity: item price
+    app: Supply Chain Management
+    preconditions:
+      - The Item prices report dialog is open.
+    triggers:
+      - '(?i)^\s*verify item cost records with (the )?item prices report\b'
+      - '(?i)^\s*run (the )?item prices report\b'
+    required_fields: []
+    steps:
+      - action: Enter the Item prices report parameters using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/update-standard-costs-non-manufacturing-environment
+        title: Update standard costs in a non-manufacturing environment
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to use the Item prices report to verify completeness and accuracy of item cost records in the second costing version.
+      - Learn does not print the navigation path or the report parameter labels.
+
+  - id: OOB-SCM-COST-PREP-ITEMMODEL-001
+    title: Assign an item model group to a manufactured item
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The released product is open.
+    triggers:
+      - '(?i)^\s*assign (an |the )?item model group to (a |the )?manufactured item\b'
+    required_fields: []
+    steps:
+      - action: Enter Item model group using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/prepare-maintain-standard-costs-manufactured-items
+        title: Prepare to maintain standard costs for manufactured items
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the item model group identifies that standard costs will be used.
+      - Learn does not print the FastTab that holds Item model group.
+
+  - id: OOB-SCM-COST-PREP-ITEMGROUP-001
+    title: Assign an item group to a manufactured item
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The released product is open.
+    triggers:
+      - '(?i)^\s*assign (an |the )?item group to (a |the )?manufactured item\b'
+    required_fields: []
+    steps:
+      - action: Enter Item group using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/prepare-maintain-standard-costs-manufactured-items
+        title: Prepare to maintain standard costs for manufactured items
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the item group contains ledger accounts that apply to the manufactured item.
+      - Learn does not print the FastTab that holds Item group.
+
+  - id: OOB-SCM-COST-PREP-UOM-001
+    title: Assign the inventory unit of measure to an item
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The released product is open.
+    triggers:
+      - '(?i)^\s*assign (the )?inventory unit of measure to (an |the )?item\b'
+    required_fields: []
+    steps:
+      - action: Enter Inventory unit using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/prepare-maintain-standard-costs-manufactured-items
+        title: Prepare to maintain standard costs for manufactured items
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the item's costs are always expressed in the item's inventory unit of measure.
+      - Learn does not print the field label beyond inventory unit of measure.
+
+  - id: OOB-SCM-COST-PREP-BOMGROUP-001
+    title: Assign a BOM calculation group to a manufactured item
+    entity: released product
+    app: Supply Chain Management
+    preconditions:
+      - The released product is open.
+    triggers:
+      - '(?i)^\s*assign (a |the )?bom calculation group to (a |the )?manufactured item\b'
+    required_fields: []
+    steps:
+      - action: Enter BOM calculation group using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/prepare-maintain-standard-costs-manufactured-items
+        title: Prepare to maintain standard costs for manufactured items
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the BOM calculation group defines warning conditions and a stop explosion policy.
+      - Learn does not print the FastTab that holds the BOM calculation group.
+
+  - id: OOB-SCM-COST-SIM-VERSION-001
+    title: Define a simulation costing version for planned costs
+    entity: costing version
+    app: Supply Chain Management
+    preconditions:
+      - The Costing version setup page is open.
+    triggers:
+      - '(?i)^\s*define (a |the )?simulation costing version for planned costs\b'
+      - '(?i)^\s*create (a |the )?planned cost simulation costing version\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new costing version should be available.
+        fixed: true
+      - action: Enter Costing type, identifier, content, blocking flags, Site, from date, fallback principle, cost price model, and explosion mode using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/simulate-cost-changes-costing-version-planned-costs
+        title: Simulate cost changes by using a costing version for planned costs
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says Costing type is Planned costs, pending costs are not blocked, activation is prevented, from date is blank, fallback principle is Current active, cost price model is Version cost price, and explosion mode is Multilevel.
+      - Learn example identifier Simulation is an example and is not copied into the step.
+      - Learn does not print a Save label on this page.
+
+  - id: OOB-SCM-COST-SIM-ITEMPRICE-001
+    title: Enter a simulated pending cost for a purchased item
+    entity: item price
+    app: Supply Chain Management
+    preconditions:
+      - The Item price page is open.
+    triggers:
+      - '(?i)^\s*enter (a |the )?simulated pending cost for (a |the )?purchased item\b'
+      - '(?i)^\s*simulate (the )?cost change for (a |the )?purchased item\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new pending cost record should be available.
+        fixed: true
+      - action: Enter the simulation costing version and pending cost using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/simulate-cost-changes-costing-version-planned-costs
+        title: Simulate cost changes by using a costing version for planned costs
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to use the Item price page to enter a pending cost record in the simulation costing version.
+      - Learn says to delete pending cost records in the simulation costing version before entering a simulated cost change.
+
+  - id: OOB-SCM-COST-SIM-CATEGORY-001
+    title: Enter a simulated pending cost for a cost category
+    entity: cost category price
+    app: Supply Chain Management
+    preconditions:
+      - The Cost category price page is open.
+    triggers:
+      - '(?i)^\s*enter (a |the )?simulated pending cost for (a |the )?cost category\b'
+      - '(?i)^\s*simulate (the )?cost change for (a |the )?cost category\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new pending cost record should be available.
+        fixed: true
+      - action: Enter the simulation costing version and pending cost category price using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/simulate-cost-changes-costing-version-planned-costs
+        title: Simulate cost changes by using a costing version for planned costs
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to use the Cost category price page to enter a pending cost record in the simulation costing version.
+
+  - id: OOB-SCM-COST-SIM-SHEET-001
+    title: Enter a simulated indirect cost calculation formula
+    entity: costing sheet
+    app: Supply Chain Management
+    preconditions:
+      - The Costing sheet setup page is open.
+    triggers:
+      - '(?i)^\s*enter (a |the )?simulated indirect cost calculation formula\b'
+      - '(?i)^\s*simulate (the )?cost change in (an |the )?indirect cost calculation formula\b'
+    required_fields: []
+    steps:
+      - action: Enter the pending indirect cost record in the simulation costing version using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the control that validates and saves the costing sheet.
+        expected: The costing sheet validation action should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/simulate-cost-changes-costing-version-planned-costs
+        title: Simulate cost changes by using a costing version for planned costs
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to use the Costing sheet setup page to enter a pending cost record and to validate and save the change.
+      - Learn does not print the validate and save button labels.
+
+  - id: OOB-SCM-COST-SIM-CALC-001
+    title: Calculate manufactured item costs in a simulation costing version
+    entity: costing version
+    app: Supply Chain Management
+    preconditions:
+      - The Calculation page is open for the simulation costing version.
+    triggers:
+      - '(?i)^\s*calculate manufactured item costs in (a |the )?simulation costing version\b'
+      - '(?i)^\s*run (a |the )?bom calculation for simulated cost changes\b'
+    required_fields: []
+    steps:
+      - action: Enter the manufactured items and calculation date using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/simulate-cost-changes-costing-version-planned-costs
+        title: Simulate cost changes by using a costing version for planned costs
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to use the Calculation page for the simulation costing version.
+      - Learn says BOM calculations apply to all manufactured items unless specific items are selected.
+      - Learn says the where-used updates option can also be used.
+      - Learn does not print an OK or Calculate button label.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/cost-management-home-page
+    reason: Overview page, no numbered user action sequence
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/restrictions-costing-versions-standard-costs
+    reason: Concept page on costing version restrictions, no user action sequence
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/information-used-bom-calculations-standard-costs
+    reason: Concept page on BOM calculation data sources, no user action sequence
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/update-standard-costs-manufacturing-environment
+    reason: Guidance page that lists update cases and has no numbered click sequence
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/costing-versions
+    reason: Overview page, no numbered user action sequence
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/costing-sheets
+    reason: Concept page on costing sheet purpose, no numbered user action sequence

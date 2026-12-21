@@ -1,0 +1,121 @@
+area: scm-sales-intercompany-ops
+recipes:
+  - id: OOB-SCM-SALES-IC-SO-EXT-001
+    title: Create an original sales order for an external customer
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The sales order is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?original sales order for (an |the )?external customer\b'
+      - '(?i)^\s*set autocreate intercompany orders on (a |the )?sales order\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Header view.'
+        expected: The header view should be displayed.
+        fixed: true
+      - action: Expand the Intercompany settings FastTab.
+        expected: The Intercompany settings FastTab should be displayed.
+        fixed: true
+      - action: Enter Autocreate intercompany orders and Direct delivery using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/intercompany-sales-order-for-external-customer
+        title: Create and invoice an intercompany sales order for an external customer
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn prints On the Sales order page, select Header view on the Action Pane.'
+      - 'Learn names Autocreate intercompany orders and Direct delivery on the Intercompany settings FastTab.'
+
+  - id: OOB-SCM-SALES-IC-SO-INV-001
+    title: Invoice an intercompany sales order
+    entity: sales order
+    app: Supply Chain Management
+    preconditions:
+      - The intercompany sales order is open.
+    triggers:
+      - '(?i)^\s*invoice (an |the )?intercompany sales order\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select the Invoice tab.'
+        expected: The Invoice commands should be displayed.
+        fixed: true
+      - action: Select Invoice.
+        expected: The posting invoice dialog should open.
+        fixed: true
+      - action: Enter Posting using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The posting invoice dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/intercompany-sales-order-for-external-customer
+        title: Create and invoice an intercompany sales order for an external customer
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn prints On the Action Pane, select the Invoice tab, and then select Invoice.'
+      - 'Learn names the Posting check box.'
+
+  - id: OOB-SCM-SALES-IC-BYPASS-001
+    title: Bypass vendor invoice workflow for intercompany vendor invoices
+    entity: customer
+    app: Supply Chain Management
+    preconditions:
+      - The Intercompany page for the customer is open.
+    triggers:
+      - '(?i)^\s*bypass vendor invoice workflow for intercompany vendor invoices\b'
+    required_fields: []
+    steps:
+      - action: Select the Purchase order policies tab.
+        expected: The Purchase order policies tab should be displayed.
+        fixed: true
+      - action: Enter Bypass vendor invoice workflow for intercompany vendor invoices using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/intercompany-sales-order-for-external-customer
+        title: Create and invoice an intercompany sales order for an external customer
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn prints Go to General > Set up > Intercompany, then On the Purchase order policies tab, select the Bypass vendor invoice workflow for intercompany vendor invoices parameter.'
+      - 'Learn does not print a Yes or No label for that parameter beyond select.'
+
+  - id: OOB-SCM-SALES-IC-PAY-001
+    title: Register payments automatically for intercompany customer invoices
+    entity: customer
+    app: Supply Chain Management
+    preconditions:
+      - The Intercompany page for the customer is open.
+    triggers:
+      - '(?i)^\s*register payments automatically for intercompany customer invoices\b'
+      - '(?i)^\s*set (the )?intercompany accounts receivable payment journal\b'
+    required_fields: []
+    steps:
+      - action: Select Sales order policies.
+        expected: The Sales order policies should be displayed.
+        fixed: true
+      - action: Enter Payment journal and Post journal automatically using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/intercompany-register-customer-payments-automatically
+        title: Register payments automatically for intercompany customer invoices
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn prints On the Action Pane, on the General tab, select Intercompany, then select the Sales order policies link.'
+      - 'Learn names Payment journal and Post journal automatically.'
+      - 'Learn says the payment journal is set up on the Accounts receivable parameters page.'

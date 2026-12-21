@@ -1,0 +1,1241 @@
+area: scm-organization-administration-address-workflow
+recipes:
+  - id: OOB-SCM-ORG-GAB-PARAMS-001
+    title: Configure the global address book parameters
+    entity: global address book parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Global address book parameters page is open.
+    triggers:
+      - '(?i)^\s*configure (the )?global address book parameters\b'
+      - '(?i)^\s*set (the )?global address book default values\b'
+    required_fields: []
+    steps:
+      - action: 'Enter Name sequence, Delete parties with no roles, Use duplicate check, Display DUNS number on addresses, Check for unique DUNS number, Party, Customer, Vendor, Prospect, and Competitor using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Private location security tab.
+        expected: The Private location security tab should be displayed.
+        fixed: true
+      - action: 'In the list, find and select the roles named in Test Data.'
+        expected: The selected roles should be highlighted.
+        fixed: true
+      - action: Select the arrow to add the selected roles to the Selected roles pane.
+        expected: The selected roles should appear in the Selected roles pane.
+        fixed: true
+      - action: Select Save.
+        expected: The Global address book parameters page should remain open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/tasks/configure-global-address-book
+        title: Configure the global address book
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Organization administration > Global address book > Global address book parameters, and this recipe starts with that page open.'
+      - 'Learn names Name sequence, Delete parties with no roles, Use duplicate check, Display DUNS number on addresses, Check for unique DUNS number, Party, Customer, Vendor, Prospect, and Competitor.'
+      - Learn says to press Shift to select multiple roles and then select the arrow.
+      - The demo data company named on the page is not copied into this recipe.
+
+  - id: OOB-SCM-ORG-ADDR-PARAMS-001
+    title: Define address validation parameters
+    entity: address setup
+    app: Supply Chain Management
+    preconditions:
+      - The Address setup page is open.
+    triggers:
+      - '(?i)^\s*define (the )?address validation parameters\b'
+      - '(?i)^\s*set address validation on (the )?address setup page\b'
+    required_fields: []
+    steps:
+      - action: Select the Parameters tab.
+        expected: The Parameters tab should be displayed.
+        fixed: true
+      - action: 'Select or clear the ZIP/postal code, District, and City validation options named in Test Data.'
+        expected: Those validation options should show the selected state.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/global-address-book-address-setup
+        title: Address setup
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says the Parameters tab defines which fields must be validated when addresses are created.
+      - 'Learn names ZIP/postal code, District, and City in the Validate on creating addresses section.'
+      - Learn does not print a Save control on this section.
+
+  - id: OOB-SCM-ORG-ADDR-FORMAT-001
+    title: Set up an address format
+    entity: address setup
+    app: Supply Chain Management
+    preconditions:
+      - The Address setup page is open.
+    triggers:
+      - '(?i)^\s*set up (an |the )?address format\b'
+      - '(?i)^\s*create (an |the )?address format type\b'
+    required_fields: []
+    steps:
+      - action: Select the Address format tab.
+        expected: The Address format tab should be displayed.
+        fixed: true
+      - action: Select New to add a new address format type.
+        expected: A new address format line should be ready for entry.
+        fixed: true
+      - action: Enter Address format and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'In the lower pane, select New.'
+        expected: A new address component line should be ready for entry.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'Select or clear New line, Data entry only, Not active, Expand, and Special as named in Test Data.'
+        expected: Those checkboxes should show the selected state.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/global-address-book-address-setup
+        title: Address setup
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Address application object and Separator on the address component.
+      - Learn uses sample format names that are not copied into this recipe.
+
+  - id: OOB-SCM-ORG-ADDR-COUNTRY-001
+    title: Set up country/region information for addresses
+    entity: address setup
+    app: Supply Chain Management
+    preconditions:
+      - The Address setup page is open.
+    triggers:
+      - '(?i)^\s*set up country/?region information for addresses\b'
+      - '(?i)^\s*add (a |the )?country/?region on (the )?address setup page\b'
+    required_fields: []
+    steps:
+      - action: Select the Country/region tab.
+        expected: The Country/region tab should be displayed.
+        fixed: true
+      - action: Select New to create a new line.
+        expected: A new country/region line should be ready for entry.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/global-address-book-address-setup
+        title: Address setup
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to enter the country/region code, a short name, and the full name.'
+      - 'Learn names Address format, Time zone, ISO code, BACEN code, IOR facility ID, Code by OKSM, customs union, and Use ZIP + 4 postal code validation rules.'
+      - Learn uses sample country values that are not copied into this recipe.
+
+  - id: OOB-SCM-ORG-ADDR-STATE-001
+    title: Set up state/province information for addresses
+    entity: address setup
+    app: Supply Chain Management
+    preconditions:
+      - The Address setup page is open.
+    triggers:
+      - '(?i)^\s*set up state/?province information for addresses\b'
+      - '(?i)^\s*add (a |the )?state/?province on (the )?address setup page\b'
+    required_fields: []
+    steps:
+      - action: Select the State/province tab.
+        expected: The State/province tab should be displayed.
+        fixed: true
+      - action: 'In the Country/region filter, select the country/region named in Test Data.'
+        expected: The state/province list for that country/region should be displayed.
+        fixed: true
+      - action: Select New to create a new line.
+        expected: A new state/province line should be ready for entry.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/global-address-book-address-setup
+        title: Address setup
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to enter the state/province code and name, select the time zone, and enter the IT state code.'
+      - Learn names Default state/province.
+
+  - id: OOB-SCM-ORG-ADDR-COUNTY-001
+    title: Set up county information for addresses
+    entity: address setup
+    app: Supply Chain Management
+    preconditions:
+      - The Address setup page is open.
+    triggers:
+      - '(?i)^\s*set up county information for addresses\b'
+      - '(?i)^\s*add (a |the )?county on (the )?address setup page\b'
+    required_fields: []
+    steps:
+      - action: Select the County tab.
+        expected: The County tab should be displayed.
+        fixed: true
+      - action: Select New to create a new line.
+        expected: A new county line should be ready for entry.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/global-address-book-address-setup
+        title: Address setup
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn names Country/region, State or province, county name, and description.'
+
+  - id: OOB-SCM-ORG-ADDR-CITY-001
+    title: Set up city information for addresses
+    entity: address setup
+    app: Supply Chain Management
+    preconditions:
+      - The Address setup page is open.
+    triggers:
+      - '(?i)^\s*set up city information for addresses\b'
+      - '(?i)^\s*add (a |the )?city on (the )?address setup page\b'
+    required_fields: []
+    steps:
+      - action: Select the City tab.
+        expected: The City tab should be displayed.
+        fixed: true
+      - action: Select New to create a new line.
+        expected: A new city line should be ready for entry.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/global-address-book-address-setup
+        title: Address setup
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn names Country/region, city name, description, state/province, and county.'
+
+  - id: OOB-SCM-ORG-ADDR-DISTRICT-001
+    title: Set up district information for addresses
+    entity: address setup
+    app: Supply Chain Management
+    preconditions:
+      - The Address setup page is open.
+    triggers:
+      - '(?i)^\s*set up district information for addresses\b'
+      - '(?i)^\s*add (a |the )?district on (the )?address setup page\b'
+    required_fields: []
+    steps:
+      - action: Select the District tab.
+        expected: The District tab should be displayed.
+        fixed: true
+      - action: 'Use the filters to select the country/region, state/province, county, and city named in Test Data.'
+        expected: The district list should be filtered.
+        fixed: true
+      - action: Select New to create a new line.
+        expected: A new district line should be ready for entry.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/global-address-book-address-setup
+        title: Address setup
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to enter the name of the district and a brief description.
+
+  - id: OOB-SCM-ORG-ADDR-ZIP-001
+    title: Set up ZIP/postal code information for addresses
+    entity: address setup
+    app: Supply Chain Management
+    preconditions:
+      - The Address setup page is open.
+    triggers:
+      - '(?i)^\s*set up zip/?postal code information for addresses\b'
+      - '(?i)^\s*add (a |the )?zip/?postal code on (the )?address setup page\b'
+    required_fields: []
+    steps:
+      - action: Select the ZIP/postal codes tab.
+        expected: The ZIP/postal codes tab should be displayed.
+        fixed: true
+      - action: Use the filter to select the country/region named in Test Data.
+        expected: The ZIP/postal code list should be filtered.
+        fixed: true
+      - action: Select New to create a new line.
+        expected: A new ZIP/postal code line should be ready for entry.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/global-address-book-address-setup
+        title: Address setup
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to enter the ZIP/postal code, city, street name, lowest and highest street numbers, number types, state/province, county, district, and time zone.'
+
+  - id: OOB-SCM-ORG-GAB-DUPCHECK-001
+    title: Check for duplicate party records
+    entity: party
+    app: Supply Chain Management
+    preconditions:
+      - The Global address book list page is open.
+    triggers:
+      - '(?i)^\s*check for duplicate (party )?records in (the )?global address book\b'
+      - '(?i)^\s*run (the )?duplicate check on (the )?global address book\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, on the Party tab, in the Maintain group, select Check for duplicates.'
+        expected: The duplicate check options should be displayed.
+        fixed: true
+      - action: Select the values to include in the check for duplicates.
+        expected: The selected duplicate-check values should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/qa-address-books
+        title: Address books FAQ
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn does not print the OK or run control after the values are selected.
+
+  - id: OOB-SCM-ORG-GAB-ASSIGN-001
+    title: Assign parties to address books
+    entity: party
+    app: Supply Chain Management
+    preconditions:
+      - The Global address book list page is open.
+    triggers:
+      - '(?i)^\s*assign parties to (an |the )?address books?\b'
+      - '(?i)^\s*bulk add party records to (an |the )?address book\b'
+    required_fields: []
+    steps:
+      - action: Select the parties named in Test Data.
+        expected: The selected parties should be highlighted.
+        fixed: true
+      - action: 'On the Action Pane, on the Party tab, in the Maintain group, select Assign parties.'
+        expected: The address book selection should open.
+        fixed: true
+      - action: Select the address books named in Test Data.
+        expected: The selected address books should be shown.
+        fixed: true
+      - action: Select OK.
+        expected: The Assign parties dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/qa-address-books
+        title: Address books FAQ
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says all the selected party records are added to the address books that you selected. That result is a business outcome and is not an expected step result here.
+
+  - id: OOB-SCM-ORG-GAB-REMOVE-001
+    title: Remove parties from address books
+    entity: party
+    app: Supply Chain Management
+    preconditions:
+      - The Global address book list page is open.
+    triggers:
+      - '(?i)^\s*remove parties from (an |the )?address books?\b'
+      - '(?i)^\s*bulk delete party records from (an |the )?address book\b'
+    required_fields: []
+    steps:
+      - action: Select the parties named in Test Data.
+        expected: The selected parties should be highlighted.
+        fixed: true
+      - action: 'On the Action Pane, on the Party tab, in the Maintain group, select Remove parties.'
+        expected: The address book selection should open.
+        fixed: true
+      - action: Select the address books named in Test Data.
+        expected: The selected address books should be shown.
+        fixed: true
+      - action: Select OK.
+        expected: The Remove parties dialog should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/qa-address-books
+        title: Address books FAQ
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says all the selected party records are removed from the address books that you selected. That result is a business outcome and is not an expected step result here.
+
+  - id: OOB-SCM-ORG-GAB-FEATURE-001
+    title: Enable Advanced address maintenance
+    entity: feature
+    app: Supply Chain Management
+    preconditions:
+      - The Feature management workspace is open.
+    triggers:
+      - '(?i)^\s*enable (the )?advanced address maintenance feature\b'
+      - '(?i)^\s*turn on advanced address maintenance\b'
+    required_fields: []
+    steps:
+      - action: Select Check for updates.
+        expected: The feature list should refresh.
+        fixed: true
+      - action: Search for Advanced address maintenance.
+        expected: Advanced address maintenance should appear in the list.
+        fixed: true
+      - action: Select Enable.
+        expected: Advanced address maintenance should show as enabled.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/qa-address-books
+        title: Address books FAQ
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Feature Management > Check for updates, and this recipe starts with Feature management open.'
+      - Learn says Advanced address maintenance is disabled by default.
+
+  - id: OOB-SCM-ORG-GAB-HISTDEL-001
+    title: Delete historical addresses for a party
+    entity: party
+    app: Supply Chain Management
+    preconditions:
+      - The Global address book list page is open and Advanced address maintenance is enabled.
+    triggers:
+      - '(?i)^\s*delete historical addresses for (a |the )?party\b'
+      - '(?i)^\s*delete historical addresses in (the )?global address book\b'
+    required_fields: []
+    steps:
+      - action: Select the party record named in Test Data.
+        expected: The selected party should be highlighted.
+        fixed: true
+      - action: 'On the Addresses tab, select More options > Advanced.'
+        expected: The advanced address page should open.
+        fixed: true
+      - action: Select the History tab.
+        expected: The History tab should be displayed.
+        fixed: true
+      - action: Select one or more addresses named in Test Data.
+        expected: The selected addresses should be highlighted.
+        fixed: true
+      - action: Select Delete.
+        expected: A confirmation or error message may appear.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/qa-address-books
+        title: Address books FAQ
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says that if an address is linked to another record, you receive an error message.'
+      - Learn does not print the exact error text.
+
+  - id: OOB-SCM-ORG-GAB-HISTBATCH-001
+    title: Delete deactivated addresses with a batch job
+    entity: address
+    app: Supply Chain Management
+    preconditions:
+      - The Delete deactivated addresses dialog is open.
+    triggers:
+      - '(?i)^\s*delete deactivated addresses with (a |the )?batch job\b'
+      - '(?i)^\s*run delete deactivated addresses\b'
+    required_fields: []
+    steps:
+      - action: Select OK.
+        expected: A notification about the batch job should appear.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/qa-address-books
+        title: Address books FAQ
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Organization administration > Periodic > Delete deactivated addresses, and this recipe starts with that dialog open.'
+      - 'Learn says you are notified whether the batch job succeeded or failed, and it does not print the notification text.'
+
+  - id: OOB-SCM-ORG-GAB-HISTOFFICE-001
+    title: Delete inactive postal addresses with the Microsoft Office add-in
+    entity: party
+    app: Supply Chain Management
+    preconditions:
+      - The Global address book list page is open and Advanced address maintenance is enabled.
+    triggers:
+      - '(?i)^\s*delete inactive postal addresses with (the )?microsoft office add-in\b'
+      - '(?i)^\s*delete inactive logistics postal addresses from (the )?global address book\b'
+    required_fields: []
+    steps:
+      - action: Select the party record named in Test Data.
+        expected: The selected party should be highlighted.
+        fixed: true
+      - action: 'On the Addresses tab, select More options > Advanced.'
+        expected: The advanced address page should open.
+        fixed: true
+      - action: Select the Microsoft Office logo in the upper-right corner.
+        expected: The Microsoft Office add-in menu should be displayed.
+        fixed: true
+      - action: Select Inactive Logistics Postal Address.
+        expected: The add-in sign-in prompt should appear.
+        fixed: true
+      - action: Sign in to the add-in by using the credentials named in Test Data.
+        expected: The Inactive Logistics Postal Address list should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/qa-address-books
+        title: Address books FAQ
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says you can use the add-in to delete only inactive addresses.
+      - Learn says you cannot use this procedure to update records or insert new records.
+      - Learn does not print the delete control inside the add-in.
+
+  - id: OOB-SCM-ORG-GAB-NAME-001
+    title: Change the name of a party record
+    entity: party
+    app: Supply Chain Management
+    preconditions:
+      - The party record is open.
+    triggers:
+      - '(?i)^\s*change (the )?name of (a |the )?party record\b'
+      - '(?i)^\s*update (the )?party name in (the )?global address book\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Edit.'
+        expected: The party record should be open for editing.
+        fixed: true
+      - action: 'On the General FastTab, enter the party name using Test Data.'
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The party record should remain open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/qa-address-books
+        title: Address books FAQ
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to save the record and does not print the Save label on this FAQ answer. Save is the standard record save control.
+
+  - id: OOB-SCM-ORG-GAB-ADDR-001
+    title: Change an address of a party record
+    entity: party
+    app: Supply Chain Management
+    preconditions:
+      - The party record is open.
+    triggers:
+      - '(?i)^\s*change (an |the )?address of (a |the )?party record\b'
+      - '(?i)^\s*update (a |the )?party address in (the )?global address book\b'
+    required_fields: []
+    steps:
+      - action: 'On the Addresses FastTab, select the address named in Test Data.'
+        expected: The selected address should be highlighted.
+        fixed: true
+      - action: Select Edit.
+        expected: The Edit address page should open.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/qa-address-books
+        title: Address books FAQ
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to make the required changes to the address or address parameters and does not list those field captions.
+
+  - id: OOB-SCM-ORG-ADDRBOOK-NEW-001
+    title: Configure an additional address book
+    entity: address book
+    app: Supply Chain Management
+    preconditions:
+      - The Address books page is open.
+    triggers:
+      - '(?i)^\s*configure (an |the )?additional address book\b'
+      - '(?i)^\s*create (an |the )?address book\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new address book should be ready for entry.
+        fixed: true
+      - action: Enter Name and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The address book should remain open.
+        fixed: true
+      - action: 'In the list, find and select the record named in Test Data.'
+        expected: The selected address book should be highlighted.
+        fixed: true
+      - action: Select the arrow to add the selected available teams to the address book.
+        expected: The selected teams should appear on the address book.
+        fixed: true
+      - action: Select Save.
+        expected: The Address books page should remain open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/tasks/address-books
+        title: Configure address books
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Organization administration > Global address book > Address books, and this recipe starts with that page open.'
+      - The demo data company named on the page is not copied into this recipe.
+
+  - id: OOB-SCM-ORG-WF-CREATE-001
+    title: Create a workflow in the workflow editor
+    entity: workflow
+    app: Supply Chain Management
+    preconditions:
+      - The module workflows list page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?workflow in (the )?workflow editor\b'
+      - '(?i)^\s*open (the )?workflow editor to create (a |the )?workflow\b'
+    required_fields: []
+    steps:
+      - action: 'On the action pane, select New.'
+        expected: The Create workflow page should open.
+        fixed: true
+      - action: 'On the Create workflow page, select the type of workflow named in Test Data.'
+        expected: The selected workflow type should be shown.
+        fixed: true
+      - action: Select Create workflow.
+        expected: The workflow editor should launch.
+        fixed: true
+      - action: Select or sign in to the account named in Test Data if a sign-in prompt is shown.
+        expected: The workflow editor canvas should be displayed.
+        fixed: true
+      - action: Drag the workflow elements named in Test Data onto the canvas.
+        expected: The dragged elements should appear on the canvas.
+        fixed: true
+      - action: Connect the elements by dragging a connection point to another element.
+        expected: The connected elements should show a connection line.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/create-workflow
+        title: Create workflows overview
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to open the module and select Setup > [Module name] workflows, and this recipe starts with the module workflows list page open.'
+      - 'Learn says if prompted to Stay signed in to all your apps, select OK or No, sign in to this app only.'
+
+  - id: OOB-SCM-ORG-WF-SAVE-001
+    title: Save and activate a workflow
+    entity: workflow
+    app: Supply Chain Management
+    preconditions:
+      - The workflow editor is open.
+    triggers:
+      - '(?i)^\s*save and activate (a |the )?workflow\b'
+      - '(?i)^\s*activate (a |the )?new workflow version\b'
+    required_fields: []
+    steps:
+      - action: Select Save and close.
+        expected: The Save workflow page should open.
+        fixed: true
+      - action: Enter comments about the changes using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Activate workflow page should appear if errors and warnings are resolved.
+        fixed: true
+      - action: Select Activate the new version or Do not activate the new version as named in Test Data.
+        expected: The selected activation option should be applied.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/create-workflow
+        title: Create workflows overview
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says you must resolve all errors and warnings before you can make the workflow active.
+      - Learn says to double-click an error or warning message to find the element.
+
+  - id: OOB-SCM-ORG-WF-PROPS-001
+    title: Name a workflow and set owner and email template
+    entity: workflow
+    app: Supply Chain Management
+    preconditions:
+      - The workflow is open in the workflow editor.
+    triggers:
+      - '(?i)^\s*configure (the )?workflow properties name owner and email template\b'
+      - '(?i)^\s*name (a |the )?workflow and set (the )?owner\b'
+    required_fields: []
+    steps:
+      - action: Select the canvas so that no workflow element is selected.
+        expected: No workflow element should be selected.
+        fixed: true
+      - action: Select Properties.
+        expected: The Properties page for the workflow should open.
+        fixed: true
+      - action: 'In the left pane, select Basic Settings.'
+        expected: The Basic Settings page should be displayed.
+        fixed: true
+      - action: 'Enter Name, Owner, and Email template for workflow notifications using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-workflow-properties
+        title: Configure workflow properties
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn uses sample workflow names that are not copied into this recipe.
+
+  - id: OOB-SCM-ORG-WF-PROPS-INSTR-001
+    title: Enter workflow submission instructions
+    entity: workflow
+    app: Supply Chain Management
+    preconditions:
+      - The workflow Properties page is open on Basic Settings.
+    triggers:
+      - '(?i)^\s*enter (the )?workflow submission instructions\b'
+      - '(?i)^\s*set submission instructions for (a |the )?workflow\b'
+    required_fields: []
+    steps:
+      - action: Enter Submission instructions using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Insert placeholder if a placeholder is named in Test Data.
+        expected: The placeholder list should be displayed when Insert placeholder is selected.
+        fixed: true
+      - action: Select Translations if a translation is named in Test Data.
+        expected: The translations page should open when Translations is selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-workflow-properties
+        title: Configure workflow properties
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says you cannot add placeholders by using copy and paste.
+      - Learn says the originator selects the icon in the workflow message bar to view instructions.
+
+  - id: OOB-SCM-ORG-WF-PROPS-ACT-001
+    title: Set workflow activation conditions
+    entity: workflow
+    app: Supply Chain Management
+    preconditions:
+      - The workflow Properties page is open.
+    triggers:
+      - '(?i)^\s*set (the )?workflow activation conditions\b'
+      - '(?i)^\s*specify when to use (this |the )?workflow\b'
+    required_fields: []
+    steps:
+      - action: 'In the left pane, select Activation.'
+        expected: The Activation settings should be displayed.
+        fixed: true
+      - action: Select the Set the conditions for running this workflow check box.
+        expected: The condition controls should be displayed.
+        fixed: true
+      - action: Select Add condition.
+        expected: A new condition row should be displayed.
+        fixed: true
+      - action: Enter a condition using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-workflow-properties
+        title: Configure workflow properties
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says if activation conditions are not met, the default workflow is used.'
+      - Learn says to enter any additional conditions that you need.
+      - Learn says to run through the workflow with some target records to verify that the condition correctly includes and excludes records. That verification is not a printed control.
+      - Learn uses sample country conditions that are not copied into this recipe.
+
+  - id: OOB-SCM-ORG-WF-PROPS-NOTIFY-001
+    title: Set workflow notification events
+    entity: workflow
+    app: Supply Chain Management
+    preconditions:
+      - The workflow Properties page is open.
+    triggers:
+      - '(?i)^\s*set (the )?workflow notification events\b'
+      - '(?i)^\s*specify when to send workflow notifications\b'
+    required_fields: []
+    steps:
+      - action: 'In the left pane, select Notifications.'
+        expected: The Notifications settings should be displayed.
+        fixed: true
+      - action: Select the event check boxes named in Test Data.
+        expected: The selected event check boxes should be shown.
+        fixed: true
+      - action: Select the row for an event named in Test Data.
+        expected: The selected event row should be highlighted.
+        fixed: true
+      - action: 'On the Notification text tab, enter the notification text using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Insert placeholder if a placeholder is named in Test Data.
+        expected: The placeholder list should be displayed when Insert placeholder is selected.
+        fixed: true
+      - action: Select Translations if a translation is named in Test Data.
+        expected: The translations page should open when Translations is selected.
+        fixed: true
+      - action: 'On the Recipient tab, select the recipient option named in Test Data.'
+        expected: The selected recipient option should be shown.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-workflow-properties
+        title: Configure workflow properties
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn names Started, Stopped, Completed, Unrecoverable, and Terminated.'
+      - 'Learn names Last Notes: %Workflow.Last note% as a common placeholder. That sample text is not copied into a step.'
+
+  - id: OOB-SCM-ORG-WF-PROPS-NOTES-001
+    title: Enter comments about workflow changes
+    entity: workflow
+    app: Supply Chain Management
+    preconditions:
+      - The workflow Properties page is open.
+    triggers:
+      - '(?i)^\s*enter comments about (the )?workflow changes\b'
+      - '(?i)^\s*add (a |the )?workflow notes comment\b'
+    required_fields: []
+    steps:
+      - action: 'In the left pane, select Notes.'
+        expected: The Notes settings should be displayed.
+        fixed: true
+      - action: Enter comments about the workflow using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Add.
+        expected: The comments should appear in the Comment history area.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-workflow-properties
+        title: Configure workflow properties
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says after you add comments, you cannot modify them.'
+
+  - id: OOB-SCM-ORG-WF-TASK-NAME-001
+    title: Name a manual task in a workflow
+    entity: workflow task
+    app: Supply Chain Management
+    preconditions:
+      - The workflow editor is open on the workflow.
+    triggers:
+      - '(?i)^\s*name (a |the )?manual task in (a |the )?workflow\b'
+      - '(?i)^\s*configure (the )?manual task name in (a |the )?workflow\b'
+    required_fields: []
+    steps:
+      - action: 'Right-click the task, and then select Properties.'
+        expected: The Properties page should open.
+        fixed: true
+      - action: 'In the left pane, select Basic Settings.'
+        expected: The Basic Settings page should be displayed.
+        fixed: true
+      - action: Enter Name using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-manual-task-workflow
+        title: Configure manual tasks in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to right-click the task and then select Properties.
+
+  - id: OOB-SCM-ORG-WF-TASK-INSTR-001
+    title: Enter a subject line and instructions for a manual task
+    entity: workflow task
+    app: Supply Chain Management
+    preconditions:
+      - The manual task Properties page is open on Basic Settings.
+    triggers:
+      - '(?i)^\s*enter (a |the )?subject line and instructions for (a |the )?manual task\b'
+      - '(?i)^\s*set (the )?work item subject for (a |the )?manual task\b'
+    required_fields: []
+    steps:
+      - action: Enter Work item subject and Work item instructions using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Insert placeholder if a placeholder is named in Test Data.
+        expected: The placeholder list should be displayed when Insert placeholder is selected.
+        fixed: true
+      - action: Select Translations if a translation is named in Test Data.
+        expected: The translations page should open when Translations is selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-manual-task-workflow
+        title: Configure manual tasks in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the subject line appears in a message bar on the page.
+
+  - id: OOB-SCM-ORG-WF-TASK-ASSIGN-001
+    title: Assign a manual task in a workflow
+    entity: workflow task
+    app: Supply Chain Management
+    preconditions:
+      - The manual task Properties page is open.
+    triggers:
+      - '(?i)^\s*assign (a |the )?manual task in (a |the )?workflow\b'
+      - '(?i)^\s*set (the )?assignment for (a |the )?manual workflow task\b'
+    required_fields: []
+    steps:
+      - action: 'In the left pane, click Assignment.'
+        expected: The Assignment settings should be displayed.
+        fixed: true
+      - action: 'On the Assignment type tab, select the option named in Test Data.'
+        expected: The selected assignment type should be shown.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'On the Time limit tab, enter Duration using Test Data.'
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-manual-task-workflow
+        title: Configure manual tasks in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn prints click Assignment on this page.
+      - 'Learn names Hours, Days, Weeks, Months, and Years for Duration.'
+
+  - id: OOB-SCM-ORG-WF-TASK-ESC-001
+    title: Set escalation for a manual workflow task
+    entity: workflow task
+    app: Supply Chain Management
+    preconditions:
+      - The manual task Properties page is open.
+    triggers:
+      - '(?i)^\s*set escalation for (a |the )?manual workflow task\b'
+      - '(?i)^\s*configure (the )?escalation path for (a |the )?manual task\b'
+    required_fields: []
+    steps:
+      - action: 'In the left pane, select Escalation.'
+        expected: The Escalation settings should be displayed.
+        fixed: true
+      - action: Select the Use escalation path check box.
+        expected: The escalation path controls should be displayed.
+        fixed: true
+      - action: Select Add escalation.
+        expected: A new escalation row should be displayed.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Action row.
+        expected: The End action tab should be displayed.
+        fixed: true
+      - action: 'On the End action tab, select the action named in Test Data.'
+        expected: The selected end action should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-manual-task-workflow
+        title: Configure manual tasks in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn uses sample user names in the escalation example. Those names are not copied into this recipe.
+
+  - id: OOB-SCM-ORG-WF-TASK-AUTO-001
+    title: Set automatic actions for a manual workflow task
+    entity: workflow task
+    app: Supply Chain Management
+    preconditions:
+      - The manual task Properties page is open.
+    triggers:
+      - '(?i)^\s*set automatic actions for (a |the )?manual workflow task\b'
+      - '(?i)^\s*enable automatic actions on (a |the )?manual task\b'
+    required_fields: []
+    steps:
+      - action: 'In the left pane, select Automatic actions.'
+        expected: The Automatic actions settings should be displayed.
+        fixed: true
+      - action: Select the Enable automatic actions check box.
+        expected: The automatic action controls should be displayed.
+        fixed: true
+      - action: Select Add condition.
+        expected: A new condition row should be displayed.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Test.
+        expected: The Test workflow condition page should open.
+        fixed: true
+      - action: 'In Validate condition, select the record named in Test Data.'
+        expected: The selected record should be shown.
+        fixed: true
+      - action: Select Test.
+        expected: The condition evaluation should be displayed.
+        fixed: true
+      - action: Select OK or Cancel.
+        expected: The Properties page should be displayed.
+        fixed: true
+      - action: 'In Auto complete action, select the action named in Test Data.'
+        expected: The selected auto complete action should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-manual-task-workflow
+        title: Configure manual tasks in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn uses a sample amount in the automatic-action example. That amount is not copied into this recipe.
+
+  - id: OOB-SCM-ORG-WF-TASK-NOTIFY-001
+    title: Set notifications for a manual workflow task
+    entity: workflow task
+    app: Supply Chain Management
+    preconditions:
+      - The manual task Properties page is open.
+    triggers:
+      - '(?i)^\s*set notifications for (a |the )?manual workflow task\b'
+      - '(?i)^\s*specify when to send manual task notifications\b'
+    required_fields: []
+    steps:
+      - action: 'In the left pane, select Notifications.'
+        expected: The Notifications settings should be displayed.
+        fixed: true
+      - action: Select the event check boxes named in Test Data.
+        expected: The selected event check boxes should be shown.
+        fixed: true
+      - action: Select the row for an event named in Test Data.
+        expected: The selected event row should be highlighted.
+        fixed: true
+      - action: 'On the Notification text tab, enter the notification text using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Insert placeholder if a placeholder is named in Test Data.
+        expected: The placeholder list should be displayed when Insert placeholder is selected.
+        fixed: true
+      - action: Select Translations if a translation is named in Test Data.
+        expected: The translations page should open when Translations is selected.
+        fixed: true
+      - action: 'On the Recipient tab, select the recipient option named in Test Data.'
+        expected: The selected recipient option should be shown.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-manual-task-workflow
+        title: Configure manual tasks in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn names Delegate, Escalate, Complete, Reject, and Request change.'
+
+  - id: OOB-SCM-ORG-WF-TASK-LIMIT-001
+    title: Set a time limit for a manual workflow task
+    entity: workflow task
+    app: Supply Chain Management
+    preconditions:
+      - The manual task Properties page is open.
+    triggers:
+      - '(?i)^\s*set (a |the )?time limit for (a |the )?manual workflow task\b'
+      - '(?i)^\s*set (a |the )?time limit for (a |the )?manual task workflow element\b'
+    required_fields: []
+    steps:
+      - action: 'In the left pane, select Advanced settings.'
+        expected: The Advanced settings page should be displayed.
+        fixed: true
+      - action: Select the Set a time limit for the workflow element check box.
+        expected: The Duration and Action fields should be displayed.
+        fixed: true
+      - action: Enter Duration using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'In the Action list, select the action named in Test Data.'
+        expected: The selected action should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-manual-task-workflow
+        title: Configure manual tasks in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says these options override the Assignment and Escalation time limits.
+
+  - id: OOB-SCM-ORG-WF-TASK-ACTIONS-001
+    title: Specify actions available on a manual workflow task
+    entity: workflow task
+    app: Supply Chain Management
+    preconditions:
+      - The manual task Properties page is open.
+    triggers:
+      - '(?i)^\s*specify actions available on (a |the )?manual workflow task\b'
+      - '(?i)^\s*set (the )?available actions for (a |the )?manual task\b'
+    required_fields: []
+    steps:
+      - action: 'In the left pane, select Advanced settings.'
+        expected: The Advanced settings page should be displayed.
+        fixed: true
+      - action: 'Select or clear Complete, Reject, Request change, Delegate, Reassign, and Release as named in Test Data.'
+        expected: Those check boxes should show the selected state.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-manual-task-workflow
+        title: Configure manual tasks in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the available actions vary depending on the design of the task.
+
+  - id: OOB-SCM-ORG-WF-AUTO-NAME-001
+    title: Name an automated task in a workflow
+    entity: workflow task
+    app: Supply Chain Management
+    preconditions:
+      - The workflow editor is open on the workflow.
+    triggers:
+      - '(?i)^\s*name (an |the )?automated task in (a |the )?workflow\b'
+      - '(?i)^\s*configure (the )?automated task name in (a |the )?workflow\b'
+    required_fields: []
+    steps:
+      - action: 'Right-click the task, and then select Properties.'
+        expected: The Properties page should open.
+        fixed: true
+      - action: 'In the left pane, select Basic Settings.'
+        expected: The Basic Settings page should be displayed.
+        fixed: true
+      - action: Enter Name using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-automated-task-workflow
+        title: Configure automated tasks in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to right-click the task and then select Properties.
+
+  - id: OOB-SCM-ORG-WF-AUTO-NOTIFY-001
+    title: Set notifications for an automated workflow task
+    entity: workflow task
+    app: Supply Chain Management
+    preconditions:
+      - The automated task Properties page is open.
+    triggers:
+      - '(?i)^\s*set notifications for (an |the )?automated workflow task\b'
+      - '(?i)^\s*specify when to send automated task notifications\b'
+    required_fields: []
+    steps:
+      - action: 'In the left pane, select Notifications.'
+        expected: The Notifications settings should be displayed.
+        fixed: true
+      - action: Select the event check boxes named in Test Data.
+        expected: The selected event check boxes should be shown.
+        fixed: true
+      - action: Select the row for an event named in Test Data.
+        expected: The selected event row should be highlighted.
+        fixed: true
+      - action: 'On the Notification text tab, enter the notification text using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Insert placeholder if a placeholder is named in Test Data.
+        expected: The placeholder list should be displayed when Insert placeholder is selected.
+        fixed: true
+      - action: Select Translations if a translation is named in Test Data.
+        expected: The translations page should open when Translations is selected.
+        fixed: true
+      - action: 'On the Recipient tab, select the recipient option named in Test Data.'
+        expected: The selected recipient option should be shown.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-automated-task-workflow
+        title: Configure automated tasks in a workflow
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Execution and Canceled.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/overview-workflow-system
+    reason: Overview page that describes the workflow system and has no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/workflow-system-architecture
+    reason: Developer architecture page with no user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/workflow-elements
+    reason: Concept page that describes workflow elements and has no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/workflow-actions
+    reason: Concept page that describes workflow participant actions and has no numbered user action sequence.

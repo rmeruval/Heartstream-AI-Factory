@@ -1,0 +1,487 @@
+area: scm-master-planning-forecast-ddmrp
+recipes:
+  - id: OOB-SCM-PLAN-BASELINE-GEN-001
+    title: Generate a statistical baseline forecast
+    entity: demand forecast
+    app: Supply Chain Management
+    preconditions:
+      - The Generate statistical baseline forecast page is open.
+    triggers:
+      - '(?i)^\s*generate (a |the )?statistical baseline forecast\b'
+      - '(?i)^\s*run (a |the )?baseline demand forecast\b'
+    required_fields: []
+    steps:
+      - action: Enter Forecast bucket, Forecast horizon, Freeze time fence, Baseline forecast start date, Historical horizon, Transfer manual adjustments to the demand forecast, and the query filters using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/generate-statistical-baseline-forecast
+        title: Generate a statistical baseline forecast
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Forecasting > Demand forecasting > Generate statistical baseline forecast, and this recipe starts with that page open.
+      - Learn names Forecast bucket values Day, Week, and Month.
+      - Learn does not print a numbered click list or a Save or OK label for this page.
+
+  - id: OOB-SCM-PLAN-ADJ-EDIT-001
+    title: Adjust a baseline forecast cell
+    entity: demand forecast
+    app: Supply Chain Management
+    preconditions:
+      - The Adjusted demand forecast page is open.
+    triggers:
+      - '(?i)^\s*adjust (a |the )?baseline forecast cell\b'
+      - '(?i)^\s*make (a )?manual adjustment to (the )?baseline forecast\b'
+    required_fields: []
+    steps:
+      - action: Select a cell in the Adjusted demand forecast grid.
+        expected: The cell should be selected.
+        fixed: true
+      - action: Enter the adjusted forecast value using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/manual-adjustments-baseline-forecast
+        title: Make manual adjustments to the baseline forecast
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the edited cell becomes bold.
+      - Learn names Change forecast dimensions, Demand forecast lines, and Demand forecast details as related pages.
+
+  - id: OOB-SCM-PLAN-ADJ-DETAILS-001
+    title: Open demand forecast details
+    entity: demand forecast
+    app: Supply Chain Management
+    preconditions:
+      - The Adjusted demand forecast page is open.
+    triggers:
+      - '(?i)^\s*view details of (the )?demand forecast\b'
+      - '(?i)^\s*open (the )?demand forecast details from (the )?adjusted demand forecast\b'
+    required_fields: []
+    steps:
+      - action: Open the Demand forecast details page.
+        expected: The Demand forecast details page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/manual-adjustments-baseline-forecast
+        title: Make manual adjustments to the baseline forecast
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn does not print the control that opens Demand forecast details.
+      - Learn says the page shows historical demand, current forecast, new demand forecast values, confidence interval, forecast model, and MAPE.
+
+  - id: OOB-SCM-PLAN-AUTH-FORECAST-001
+    title: Authorize an adjusted forecast
+    entity: demand forecast
+    app: Supply Chain Management
+    preconditions:
+      - The Authorization page is open.
+    triggers:
+      - '(?i)^\s*authorize (an |the )?adjusted forecast\b'
+      - '(?i)^\s*authorize (the )?demand forecast for (a |the )?company\b'
+    required_fields: []
+    steps:
+      - action: Select the Details tab.
+        expected: Details about the most recently generated forecast should be displayed.
+        fixed: true
+      - action: Enter the authorization period, companies, and forecast models using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save the manual adjustments made to the baseline demand forecast.
+        expected: The option should be selected.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/authorize-adjusted-forecast
+        title: Authorize an adjusted forecast
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn names the Details tab of the Authorization page and the Save the manual adjustments made to the baseline demand forecast checkbox.
+      - Learn does not print a numbered click list or the control that starts authorization.
+
+  - id: OOB-SCM-PLAN-HIST-IMPORT-001
+    title: Import historical external demand
+    entity: demand forecast
+    app: Supply Chain Management
+    preconditions:
+      - The Data management workspace is open.
+    triggers:
+      - '(?i)^\s*import historical (external )?demand\b'
+      - '(?i)^\s*open (the )?historical external demand entity\b'
+    required_fields: []
+    steps:
+      - action: Select the Data entities tile.
+        expected: The entity list should be displayed.
+        fixed: true
+      - action: Search the entity list for Historical external demand.
+        expected: Historical external demand should appear in the list.
+        fixed: true
+      - action: Select Target fields.
+        expected: The target fields should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/import-historical-data
+        title: Import historical data for demand forecasts
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names mandatory fields site (DeliveringSiteId), date (DemandDate), quantity (DemandQuantity), and either item number or item allocation key.
+
+  - id: OOB-SCM-PLAN-OUTLIER-NEW-001
+    title: Create an outlier removal query
+    entity: outlier removal
+    app: Supply Chain Management
+    preconditions:
+      - The Outlier removal page is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?outlier removal query\b'
+      - '(?i)^\s*exclude historical transactions from (a |the )?demand forecast\b'
+    required_fields: []
+    steps:
+      - action: Enter the company, name, and description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Active checkbox.
+        expected: The Active checkbox should be selected.
+        fixed: true
+      - action: Enter the query criteria using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Display transactions.
+        expected: The Outlier transactions page should list the transactions that meet the criteria.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/remove-historical-outliers-calculating-demand-forecast
+        title: Remove outliers from historical transaction data when calculating a demand forecast
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Setup > Demand forecasting > Outlier removal, and this recipe starts with that page open.
+      - Learn says Query date is automatically set to the current date.
+
+  - id: OOB-SCM-PLAN-ACCURACY-VIEW-001
+    title: Show demand forecast accuracy
+    entity: demand forecast
+    app: Supply Chain Management
+    preconditions:
+      - The Demand forecast details page is open.
+    triggers:
+      - '(?i)^\s*show demand forecast accuracy\b'
+      - '(?i)^\s*view (the )?historical forecast accuracy\b'
+    required_fields: []
+    steps:
+      - action: Select Show accuracy.
+        expected: Historical forecast accuracy values should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/monitor-forecast-accuracy
+        title: Monitor forecast accuracy
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn also names Model details - MAPE on the Demand forecast details page.
+      - Learn names TEST_SET_SIZE_PERCENT on Demand forecasting parameters for Azure Machine Learning.
+
+  - id: OOB-SCM-PLAN-BASELINE-GUIDE-001
+    title: Create a baseline forecast from demand forecasting parameters
+    entity: demand forecast
+    app: Supply Chain Management
+    preconditions:
+      - The Demand forecasting parameters page is open.
+    triggers:
+      - '(?i)^\s*set forecast generation strategy to copy over historical demand\b'
+      - '(?i)^\s*configure demand forecasting parameters for (a |the )?baseline forecast\b'
+    required_fields: []
+    steps:
+      - action: Expand the Forecast algorithm parameters section.
+        expected: The Forecast algorithm parameters section should be displayed.
+        fixed: true
+      - action: Enter Forecast generation strategy using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Save.
+        expected: The Demand forecasting parameters page should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/tasks/create-baseline-forecast
+        title: 'Guide: Create a baseline forecast'
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Setup > Demand forecasting > Demand forecasting parameters, and this recipe starts with that page open.
+      - Learn uses Copy over historical demand in the example.
+      - Learn continues on Generate statistical baseline forecast with dates and a Filter on Intercompany planning group.
+
+  - id: OOB-SCM-PLAN-REDKEY-ASSIGN-001
+    title: Assign a reduction key to a coverage group
+    entity: coverage group
+    app: Supply Chain Management
+    preconditions:
+      - The Coverage groups page is open.
+    triggers:
+      - '(?i)^\s*assign (a |the )?reduction key to (a |the )?coverage group\b'
+      - '(?i)^\s*use (a |the )?reduction key on (a |the )?coverage group\b'
+    required_fields: []
+    steps:
+      - action: Select the coverage group.
+        expected: The coverage group should be selected.
+        fixed: true
+      - action: On the Other FastTab, enter Reduction key using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/reduction-keys
+        title: Forecast reduction keys
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Setup > Coverage > Coverage groups, and this recipe starts with that page open.
+      - Learn also names Method used to reduce forecast requirements on Forecast plans and Master plans.
+
+  - id: OOB-SCM-PLAN-DDMRP-GROUP-001
+    title: Create a decoupling point coverage group
+    entity: coverage group
+    app: Supply Chain Management
+    preconditions:
+      - The Coverage groups page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?decoupling point coverage group\b'
+      - '(?i)^\s*set coverage code to decoupling point\b'
+    required_fields: []
+    steps:
+      - action: Select New on the Action Pane.
+        expected: A new coverage group should be ready for entry.
+        fixed: true
+      - action: Enter the identifying fields and Calendar using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: On the General tab, set the Coverage code field to Decoupling point.
+        expected: Coverage code should be Decoupling point.
+        fixed: true
+      - action: Enter Lead time factor, Variability factor, Min, max, and re-order point period, and the average daily usage fields using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/ddmrp-inventory-positioning
+        title: Inventory positioning
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Setup > Coverage > Coverage groups, and this recipe starts with that page open.
+      - Learn names Past, Forward, and Blended for average daily usage.
+
+  - id: OOB-SCM-PLAN-DDMRP-ITEM-001
+    title: Set an item as a decoupling point
+    entity: item coverage
+    app: Supply Chain Management
+    preconditions:
+      - The Released products page is open.
+    triggers:
+      - '(?i)^\s*set (an |the )?item as (a |the )?decoupling point\b'
+      - '(?i)^\s*assign (a |the )?decoupling point coverage group on item coverage\b'
+    required_fields: []
+    steps:
+      - action: Select a released item.
+        expected: The item should be selected.
+        fixed: true
+      - action: On the Action Pane, on the Plan tab, select Item coverage.
+        expected: The Item coverage page should open.
+        fixed: true
+      - action: Enter Site, Warehouse, and Coverage group using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/ddmrp-inventory-positioning
+        title: Inventory positioning
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - Learn says to go to Product information management > Products > Released products, and this recipe starts with that page open.
+      - Learn says the coverage group must have Coverage code Decoupling point.
+
+  - id: OOB-SCM-PLAN-BUFFER-OVERTIME-001
+    title: Turn on buffer values over time
+    entity: item coverage
+    app: Supply Chain Management
+    preconditions:
+      - The Item coverage page is open for a decoupling point item.
+    triggers:
+      - '(?i)^\s*turn on buffer values over time\b'
+      - '(?i)^\s*set buffer values over time to yes\b'
+    required_fields: []
+    steps:
+      - action: Select an item coverage record that creates a decoupling point.
+        expected: The item coverage record should be selected.
+        fixed: true
+      - action: Select the General tab.
+        expected: The General tab should be displayed.
+        fixed: true
+      - action: Set Buffer values over time option to Yes.
+        expected: A message box should notify you that manual buffer settings will be reset.
+        fixed: true
+      - action: Select Yes.
+        expected: Buffer values over time should be set to Yes.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/ddmrp-buffer-profile-and-levels
+        title: Buffer profile and levels
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says selecting Yes keeps the new setting and resets Minimum, Reorder point, and Maximum.
+      - Learn also describes setting Buffer values over time to No and entering Minimum, Reorder point, and Maximum.
+
+  - id: OOB-SCM-PLAN-BUFFER-DLT-001
+    title: Calculate decoupled lead time
+    entity: item coverage
+    app: Supply Chain Management
+    preconditions:
+      - The Item coverage page is open on the Buffer values tab for a decoupling point.
+    triggers:
+      - '(?i)^\s*calculate decoupled lead time\b'
+      - '(?i)^\s*run (the )?decoupled lead time calculation\b'
+    required_fields: []
+    steps:
+      - action: Select the time period.
+        expected: The time period should be selected.
+        fixed: true
+      - action: On the Action Pane, on the Buffer values tab, select Calculate decoupled lead time.
+        expected: The calculation dialog box should be displayed.
+        fixed: true
+      - action: Enter BOM and Date using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/ddmrp-buffer-profile-and-levels
+        title: Buffer profile and levels
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says if no time periods are shown, select Add time periods on the Buffer values tab.
+      - Learn says the usual time period includes today's date.
+
+  - id: OOB-SCM-PLAN-DDMRP-TRACK-001
+    title: Track buffer values for a decoupling point item
+    entity: item coverage
+    app: Supply Chain Management
+    preconditions:
+      - The Released products page is open.
+    triggers:
+      - '(?i)^\s*track buffer values for (a |the )?decoupling point item\b'
+      - '(?i)^\s*view buffer values (for|on) (a |the )?decoupling point\b'
+    required_fields: []
+    steps:
+      - action: Select a released item that is set up as a decoupling point.
+        expected: The item should be selected.
+        fixed: true
+      - action: On the Action Pane, on the Plan tab, select Item coverage.
+        expected: The Item coverage page should open.
+        fixed: true
+      - action: Select an item coverage record that creates a decoupling point.
+        expected: The item coverage record should be selected.
+        fixed: true
+      - action: Select the Buffer values tab.
+        expected: Buffer values over time should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/ddmrp-visual-and-collaborative-execution
+        title: Visual and collaborative execution
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn names Critically low, Low, Average on-hand, and Higher than average zones.
+
+  - id: OOB-SCM-PLAN-BUFFER-CLEANUP-001
+    title: Clean up decoupling point buffer values
+    entity: decoupling point
+    app: Supply Chain Management
+    preconditions:
+      - The Clean up decoupling point buffer values dialog box is open.
+    triggers:
+      - '(?i)^\s*clean up decoupling point buffer values\b'
+      - '(?i)^\s*delete old decoupling point buffer values\b'
+    required_fields: []
+    steps:
+      - action: Enter Delete records older than (days), Master plan, Records to include, and Run in the background using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The dialog box should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/ddmrp-visual-and-collaborative-execution
+        title: Visual and collaborative execution
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says to go to Master planning > Master planning > DDMRP > Clean up decoupling point buffer values, and this recipe starts with that dialog open.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/ddmrp-overview
+    reason: Overview page about DDMRP components with no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/ddmrp-enable
+    reason: Administration-only Feature management page with no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/ddmrp-planning
+    reason: Concept page about net flow and qualified demand with no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/ddmrp-faqs
+    reason: FAQ page with no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/deprecated-master-planning-overview
+    reason: Deprecated planning engine subsection, skipped per Appendix C.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/new-master-planning-engine
+    reason: Deprecated planning engine subsection, skipped per Appendix C.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/continue-using-deprecated-planning
+    reason: Deprecated planning engine subsection, skipped per Appendix C.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/not-used-parameters
+    reason: Deprecated planning engine subsection, skipped per Appendix C.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/planning-optimization-differences-with-built-in
+    reason: Deprecated planning engine subsection, skipped per Appendix C.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/planning-optimization-fit-analysis
+    reason: Deprecated planning engine subsection, skipped per Appendix C.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/master-planning-performance
+    reason: Deprecated planning engine subsection, skipped per Appendix C.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/deprecated-master-plans
+    reason: Deprecated planning engine subsection, skipped per Appendix C.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/tasks/create-intercompany-plan
+    reason: Deprecated planning engine subsection, skipped per Appendix C.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/tasks/view-outbound-planned-intercompany-demand
+    reason: Deprecated planning engine subsection, skipped per Appendix C.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/tasks/monitor-master-planning-run
+    reason: Deprecated planning engine subsection, skipped per Appendix C.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/net-requirements-built-in-master-planning
+    reason: Deprecated planning engine subsection, skipped per Appendix C.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/safety-stock-replenishment-in-deprecated-engine
+    reason: Deprecated planning engine subsection, skipped per Appendix C.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/tasks/create-material-plan-co-products
+    reason: Deprecated planning engine subsection, skipped per Appendix C.
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/cancel-master-planning-job
+    reason: Deprecated planning engine subsection, skipped per Appendix C.

@@ -1,0 +1,415 @@
+area: scm-organization-administration-workflow-alerts
+recipes:
+  - id: OOB-SCM-ORG-WF-EMAIL-001
+    title: Enable a user to receive workflow-related email messages
+    entity: user
+    app: Supply Chain Management
+    preconditions:
+      - The Users page is open.
+    triggers:
+      - '(?i)^\s*enable (a |the )?user to receive workflow-related email messages\b'
+      - '(?i)^\s*configure workflow email notifications for (a |the )?user\b'
+    required_fields: []
+    steps:
+      - action: Select the user named in Test Data.
+        expected: The selected user should be highlighted.
+        fixed: true
+      - action: 'On the Action pane, select User options.'
+        expected: The User options page should open.
+        fixed: true
+      - action: Select the Workflow tab.
+        expected: The Workflow tab should be displayed.
+        fixed: true
+      - action: Make sure that the Notifications section is expanded.
+        expected: The Notifications section should be expanded.
+        fixed: true
+      - action: Select Grouped or Individual as named in Test Data.
+        expected: The selected notification grouping should be shown.
+        fixed: true
+      - action: Select the Send notifications in email check box.
+        expected: The Send notifications in email check box should be selected.
+        fixed: true
+      - action: Select Save.
+        expected: The User options page should remain open.
+        fixed: true
+      - action: Close the page.
+        expected: The Users page should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/tasks/users-receive-workflow-related-email-messages
+        title: Enable users to receive workflow-related email messages
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to System administration > Users > Users, and this recipe starts with the Users page open.'
+      - 'Learn says if you want the user to receive notifications in the client, select the Send notifications in email check box. The client wording and the email check box label are not settled on this page.'
+      - The demo data company named on the page is not copied into this recipe.
+
+  - id: OOB-SCM-ORG-WFTYPE-CHECK-001
+    title: Follow the workflow type checklist in Application Explorer
+    entity: workflow type
+    app: Supply Chain Management
+    preconditions:
+      - Application Explorer is open.
+    triggers:
+      - '(?i)^\s*follow (the )?workflow type checklist\b'
+      - '(?i)^\s*create (a |the )?workflow type using (the )?checklist\b'
+    required_fields: []
+    steps:
+      - action: Create a workflow category if an existing category is not appropriate.
+        expected: The workflow category should be available in Application Explorer.
+        fixed: true
+      - action: Create a query that accesses the document for the workflow type.
+        expected: The query should be available in Application Explorer.
+        fixed: true
+      - action: Create a workflow type in Application Explorer.
+        expected: The workflow type should appear under Workflow Types.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/workflow-type-checklist
+        title: Workflow type checklist
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn lists eight checklist items, including workflow document class, event handlers, SubmitToWorkflowMenuItem, and action menu items.'
+      - Learn says the Workflow wizard typically creates the workflow type.
+      - This page is a developer checklist. The later checklist items are on the linked developer pages.
+
+  - id: OOB-SCM-ORG-WF-CAT-NEW-001
+    title: Create a workflow category in Application Explorer
+    entity: workflow category
+    app: Supply Chain Management
+    preconditions:
+      - Application Explorer is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?workflow category in application explorer\b'
+      - '(?i)^\s*add (a |the )?new workflow category\b'
+    required_fields: []
+    steps:
+      - action: Expand the Business Process and Workflow node.
+        expected: The Workflow Categories node should be displayed.
+        fixed: true
+      - action: 'Right-click the Workflow Categories node, and then select New Workflow Category.'
+        expected: A new workflow category group should appear.
+        fixed: true
+      - action: 'Right-click the new workflow category, and then select Properties.'
+        expected: The Properties sheet should open.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/workflow-type-category
+        title: Create a workflow category
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn also describes Project > Add new item > Workflow category.'
+      - Learn says to set properties as required and does not list every property name on this page.
+
+  - id: OOB-SCM-ORG-WF-CAT-BIND-001
+    title: Bind a workflow type to a workflow category
+    entity: workflow type
+    app: Supply Chain Management
+    preconditions:
+      - Application Explorer is open.
+    triggers:
+      - '(?i)^\s*bind (a |the )?workflow type to (a |the )?workflow category\b'
+      - '(?i)^\s*set (the )?category property on (a |the )?workflow type\b'
+    required_fields: []
+    steps:
+      - action: 'Expand the Business Process and Workflow node, and then expand the Workflow Types node.'
+        expected: The workflow types should be displayed.
+        fixed: true
+      - action: 'Right-click the workflow type named in Test Data, and then select Properties.'
+        expected: The Properties sheet should open.
+        fixed: true
+      - action: Enter Category using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/workflow-type-category
+        title: Create a workflow category
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Workflow wizard typically completes this bind step.
+
+  - id: OOB-SCM-ORG-WF-QUERY-NEW-001
+    title: Create a query for a workflow type
+    entity: query
+    app: Supply Chain Management
+    preconditions:
+      - Application Explorer is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?query for (a |the )?workflow type\b'
+      - '(?i)^\s*add (a |the )?workflow type query in application explorer\b'
+    required_fields: []
+    steps:
+      - action: 'Right-click the Queries node, and then select New Query.'
+        expected: A query group should appear under the Queries node.
+        fixed: true
+      - action: 'Right-click the new query, and then select Rename.'
+        expected: The query name should be editable.
+        fixed: true
+      - action: Enter a name for the query using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the new query.
+        expected: The Data Sources node should be displayed.
+        fixed: true
+      - action: 'Right-click the Data Sources node, and then select New Data Source.'
+        expected: A data source group should appear under the Data Sources node.
+        fixed: true
+      - action: 'Right-click the new data source group, and then select Properties.'
+        expected: The Properties sheet should open.
+        fixed: true
+      - action: Enter Table using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'In the Application Object Tree, right-click the new query, and then select Save.'
+        expected: The query should remain in Application Explorer.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/workflow-type-query
+        title: Create a query for a workflow type
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn also describes Project > Add new item > Query.'
+
+  - id: OOB-SCM-ORG-WFTYPE-WIZARD-001
+    title: Create a new workflow type with the Workflow wizard
+    entity: workflow type
+    app: Supply Chain Management
+    preconditions:
+      - Application Explorer is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?new workflow type with (the )?workflow wizard\b'
+      - '(?i)^\s*run (the )?workflow type wizard\b'
+    required_fields: []
+    steps:
+      - action: 'Right-click the Business Process and Workflow node, and then select Add-Ins > Workflow type wizard.'
+        expected: The Workflow wizard should open.
+        fixed: true
+      - action: 'Enter {fields} using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Next.
+        expected: The list of resources that the wizard creates should be shown.
+        fixed: true
+      - action: Select Finish.
+        expected: A status dialog box should appear.
+        fixed: true
+      - action: Select OK.
+        expected: The project that contains the workflow type resources should be shown.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/workflow-type-create-new
+        title: Create a new workflow type
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn also describes Project > Add new item > Workflow type.'
+      - 'Learn says to specify menu items, web menu items, or both.'
+
+  - id: OOB-SCM-ORG-WFDOC-CLASS-001
+    title: Create a workflow document class
+    entity: workflow document class
+    app: Supply Chain Management
+    preconditions:
+      - Application Explorer is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?workflow document class\b'
+      - '(?i)^\s*add (a |the )?workflow document class in application explorer\b'
+    required_fields: []
+    steps:
+      - action: Expand the Classes node.
+        expected: The Classes node should be expanded.
+        fixed: true
+      - action: 'Right-click the Classes node, and then select New Class.'
+        expected: A class group should appear under the Classes node.
+        fixed: true
+      - action: 'Right-click the new class, and then select Rename.'
+        expected: The class name should be editable.
+        fixed: true
+      - action: Enter a name for the workflow document class using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Expand the new class.
+        expected: The classDeclaration node should be displayed.
+        fixed: true
+      - action: Select classDeclaration.
+        expected: The class declaration should be selected.
+        fixed: true
+      - action: 'Right-click the class declaration, and then select Edit.'
+        expected: The Editor window should open.
+        fixed: true
+      - action: Enter the class declaration using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Close the Editor window.
+        expected: A save prompt should appear.
+        fixed: true
+      - action: Select Yes to save your changes.
+        expected: The Editor window should close.
+        fixed: true
+      - action: 'Right-click the new class, and then point to Override Method.'
+        expected: The Override Method list should be displayed.
+        fixed: true
+      - action: Select getQueryName.
+        expected: A method node named getQueryName should appear and the Editor window should open.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/workflow-type-document-create
+        title: Create a workflow document class
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn also describes Project > Add new item > Class.'
+      - Learn says the Workflow wizard already creates the workflow document class when that wizard is used.
+      - Learn shows sample X++ that is not copied into this recipe.
+      - Learn says to enter the query method code after getQueryName is selected. That code entry is a separate editor step and is not copied here.
+      - Learn says be sure to select getQueryName as the method to override.
+
+  - id: OOB-SCM-ORG-WFDOC-QUERY-001
+    title: Enter the getQueryName method for a workflow document class
+    entity: workflow document class
+    app: Supply Chain Management
+    preconditions:
+      - The Editor window is open on the getQueryName method.
+    triggers:
+      - '(?i)^\s*enter (the )?getQueryName method for (a |the )?workflow document class\b'
+      - '(?i)^\s*bind (the )?workflow query name in (the )?workflow document class\b'
+    required_fields: []
+    steps:
+      - action: Enter the query method using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/workflow-type-document-create
+        title: Create a workflow document class
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says in the Editor window, enter the following code for the query method.'
+      - Learn shows sample X++ that is not copied into this recipe.
+
+  - id: OOB-SCM-ORG-WFDOC-BIND-001
+    title: Associate a workflow document class with a workflow type
+    entity: workflow type
+    app: Supply Chain Management
+    preconditions:
+      - Application Explorer is open.
+    triggers:
+      - '(?i)^\s*associate (a |the )?workflow document class with (a |the )?workflow type\b'
+      - '(?i)^\s*bind (a |the )?workflow document class to (a |the )?workflow type\b'
+    required_fields: []
+    steps:
+      - action: Expand the Workflow node.
+        expected: The Workflow Types node should be displayed.
+        fixed: true
+      - action: 'In the Workflow Types node, right-click the workflow type named in Test Data, and then select Properties.'
+        expected: The Properties sheet should open.
+        fixed: true
+      - action: Enter Document using Test Data.
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/workflow-type-associate-document
+        title: Associate a workflow document class with a workflow type
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - Learn says the Workflow wizard already binds the workflow document class when that wizard is used.
+
+  - id: OOB-SCM-ORG-ALERT-SO-001
+    title: Create an alert rule for new sales orders
+    entity: alert rule
+    app: Supply Chain Management
+    preconditions:
+      - The All sales orders page is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?alert rule for new sales orders\b'
+      - '(?i)^\s*create (a |the )?custom alert for new sales orders\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, on the Options tab, in the Share group, select Create a custom alert.'
+        expected: The Create alert rule dialog box should open.
+        fixed: true
+      - action: 'On the Alert me when FastTab, enter Event using Test Data.'
+        expected: The entered value should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/alerts-overview
+        title: Alerts overview
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to open the All sales orders page, and this recipe starts with that page open.'
+      - Learn names Record has been created as the Event in the scenario. That sample event is entered from Test Data.
+
+  - id: OOB-SCM-ORG-ALERT-PO-001
+    title: Create an alert rule for postponement of a delivery date
+    entity: alert rule
+    app: Supply Chain Management
+    preconditions:
+      - The All purchase orders page is open.
+    triggers:
+      - '(?i)^\s*create (an |the )?alert rule for postponement of (a |the )?delivery date\b'
+      - '(?i)^\s*create (a |the )?custom alert for (a |the )?purchase order delivery date\b'
+    required_fields: []
+    steps:
+      - action: Select the purchase order named in Test Data.
+        expected: The purchase order details should open.
+        fixed: true
+      - action: Expand the Purchase order header FastTab.
+        expected: The Purchase order header FastTab should be expanded.
+        fixed: true
+      - action: 'On the Action Pane, on the Options tab, in the Share group, select Create a custom alert.'
+        expected: The Create alert rule dialog box should open.
+        fixed: true
+      - action: 'On the Alert me when FastTab, enter Field and Event using Test Data.'
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/alerts-overview
+        title: Alerts overview
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to open the All purchase orders page, and this recipe starts with that page open.'
+      - Learn names Delivery date and has been postponed in the scenario. Those sample values are entered from Test Data.
+      - Learn says the rule appears on the Manage alert rules page after the dialog box is closed.
+
+skipped:
+  - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/workflow-type-create
+    reason: Developer overview page that lists workflow type procedures and has no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/workflow-type-submit-to-workflow
+    reason: Developer page for a SubmitToWorkflow class with no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/organization-administration/workflow-types-report
+    reason: Developer report pointer page with no numbered user action sequence.
+  - url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/workflow-faq
+    reason: FAQ page with no numbered user action sequence.

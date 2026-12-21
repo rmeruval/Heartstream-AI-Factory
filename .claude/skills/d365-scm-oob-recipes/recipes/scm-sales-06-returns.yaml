@@ -1,0 +1,736 @@
+area: scm-sales-returns
+recipes:
+  - id: OOB-SCM-SALES-RET-PARAM-001
+    title: Enable unannounced sales return receiving
+    entity: warehouse management parameters
+    app: Supply Chain Management
+    preconditions:
+      - The Warehouse management parameters page is open.
+    triggers:
+      - '(?i)^\s*enable unannounced sales return receiving\b'
+      - '(?i)^\s*set warehouse management parameters for unannounced returns\b'
+    required_fields: []
+    steps:
+      - action: Select the General tab.
+        expected: The General tab should be displayed.
+        fixed: true
+      - action: Expand the Returns FastTab.
+        expected: The Returns FastTab should be displayed.
+        fixed: true
+      - action: Enter Enable return details creation and Enable return order creation from mobile device using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/warehousing/sales-returns-unannounced
+        title: Receive unannounced sales returns
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Warehouse management > Setup > Warehouse management parameters, and this recipe starts with that page open.'
+      - 'Learn also names Number Sequences Return ID and Load line inventory pick, and Enable sales load line picking route on the Loads tab, when the Return details process is used.'
+      - 'This Sales TOC page stays in SALES because it is a returns page under Sales and marketing.'
+
+  - id: OOB-SCM-SALES-RET-POLICY-001
+    title: Create a return item policy
+    entity: return item policy
+    app: Supply Chain Management
+    preconditions:
+      - The Return item policies page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?return item policy\b'
+      - '(?i)^\s*set up return item policies\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select New.'
+        expected: A new return item policy should be displayed.
+        fixed: true
+      - action: Enter Item code, Item, Return acceptance, and Allow days for return using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: 'On the Action Pane, select Save.'
+        expected: The Return item policies page should remain displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/warehousing/sales-returns-unannounced
+        title: Receive unannounced sales returns
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Warehouse management > Setup > Return items > Return item policies, and this recipe starts with that page open.'
+      - 'Learn names Item code values Table, Group, and All, and Return acceptance values Always allowed, Never allowed, and Allowed days after shipment.'
+      - 'Learn prints Allow days for return when Return acceptance is Allowed days after shipment.'
+
+  - id: OOB-SCM-SALES-RET-RCVPOL-001
+    title: Create a return item receiving policy
+    entity: return item receiving policy
+    app: Supply Chain Management
+    preconditions:
+      - The Return item receiving policies page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?return item receiving policy\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select New.'
+        expected: A new return item receiving policy should be displayed.
+        fixed: true
+      - action: Enter Return item receiving policy ID, Description, Return process, Create return order, Return order identification, and Return order type using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/warehousing/sales-returns-unannounced
+        title: Receive unannounced sales returns
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Warehouse management > Setup > Mobile device > Return item receiving policies, and this recipe starts with that page open.'
+      - 'Learn names Return process values Return details and Blind return, and Create return order values Return order and Inbound shipment order.'
+
+  - id: OOB-SCM-SALES-RET-MENU-001
+    title: Create a mobile device menu item for unannounced returns
+    entity: mobile device menu item
+    app: Supply Chain Management
+    preconditions:
+      - The Mobile device menu items page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?mobile device menu item for unannounced returns\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select New.'
+        expected: A new menu item should be displayed.
+        fixed: true
+      - action: Enter Menu item name, Title, Mode, Use existing work, Work creation process, Generate license plate, Display disposition code, Print label, and Return item receiving policy ID using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/warehousing/sales-returns-unannounced
+        title: Receive unannounced sales returns
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Warehouse management > Setup > Mobile device > Mobile device menu items, and this recipe starts with that page open.'
+      - 'Learn names Work creation process value Return item receiving.'
+      - 'Learn example scenarios use demo item A0001 and company USMF and those values are not copied here.'
+
+  - id: OOB-SCM-SALES-RET-LABEL-001
+    title: Print a return shipping label
+    entity: return details
+    app: Supply Chain Management
+    preconditions:
+      - The Return details page is open and a record is selected.
+    triggers:
+      - '(?i)^\s*print (a |the )?return shipping label\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Print.'
+        expected: The Print commands should be displayed.
+        fixed: true
+      - action: Select Return shipping label.
+        expected: The Return shipping label action should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/warehousing/sales-returns-unannounced
+        title: Receive unannounced sales returns
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Warehouse management > Inquiries and reports > Return details, and this recipe starts with that page open.'
+      - 'Learn prints On the Action Pane, select Print > Return shipping label.'
+
+  - id: OOB-SCM-SALES-DISP-CODE-001
+    title: Set up a return disposition code
+    entity: disposition code
+    app: Supply Chain Management
+    preconditions:
+      - The Disposition codes page is open.
+    triggers:
+      - '(?i)^\s*set up (a |the )?return disposition code\b'
+      - '(?i)^\s*create (a |the )?return disposition code\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new return disposition code should be displayed.
+        fixed: true
+      - action: Enter the name, action, and description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/set-up-disposition-codes
+        title: Set up return disposition codes
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Sales and marketing > Setup > Sales orders > Returns > Disposition codes, and this recipe starts with that page open.'
+      - 'Learn prints Enter a unique, descriptive name, select an action, and enter a description, and does not print the field labels for name and action beyond that sentence.'
+      - 'Learn also names the Charges button and the External codes button.'
+
+  - id: OOB-SCM-SALES-RSN-GRP-001
+    title: Create a return reason code group
+    entity: return reason code group
+    app: Supply Chain Management
+    preconditions:
+      - The Return reason code groups page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?return reason code group\b'
+    required_fields: []
+    steps:
+      - action: Select New.
+        expected: A new return reason code group line should be displayed.
+        fixed: true
+      - action: Enter Return reason code group and Description using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/set-up-return-reason-code
+        title: Set up return reason codes
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Sales and marketing > Setup > Sales orders > Returns > Return reason code groups, and this recipe starts with that page open.'
+
+  - id: OOB-SCM-SALES-RSN-CODE-001
+    title: Create a return reason code
+    entity: return reason code
+    app: Supply Chain Management
+    preconditions:
+      - The Return reason codes page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?return reason code\b'
+      - '(?i)^\s*set up (a |the )?return reason code\b'
+    required_fields: []
+    steps:
+      - action: Enter Return reason code, Description, and Return reason code group using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/set-up-return-reason-code
+        title: Set up return reason codes
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Sales and marketing > Setup > Sales orders > Returns > Return reason codes, and this recipe starts with that page open.'
+      - 'Learn prints Press CTRL + N to create a new return reason code line, and does not print a New button label on that sentence.'
+
+  - id: OOB-SCM-SALES-DISP-QO-001
+    title: Select a disposition code on a quarantine order
+    entity: quarantine order
+    app: Supply Chain Management
+    preconditions:
+      - The Quarantine orders page is open.
+    triggers:
+      - '(?i)^\s*select (a |the )?disposition code on (a |the )?quarantine order\b'
+      - '(?i)^\s*specify how to dispose of returned items on (a |the )?quarantine order\b'
+    required_fields: []
+    steps:
+      - action: Enter Disposition code using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/specify-how-to-dispose-of-returned-items
+        title: Specify how to dispose of returned items
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Periodic > Quality management > Quarantine orders, and this recipe starts with that page open.'
+      - 'Learn prints For an existing quarantine order, select an action from the Disposition code field on the Overview tab.'
+
+  - id: OOB-SCM-SALES-RMA-NEW-001
+    title: Create a return order
+    entity: return order
+    app: Supply Chain Management
+    preconditions:
+      - The All return orders page is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?return order\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Return order.'
+        expected: The Create return order form should open.
+        fixed: true
+      - action: Enter Customer account using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The return order should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/return-cost-price-and-return-lot-id
+        title: Return cost price and return lot ID
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Sales and marketing > Sales returns > All return orders, and this recipe starts with that page open.'
+      - 'Learn prints On the Action Pane, in the New group, select Return order.'
+
+  - id: OOB-SCM-SALES-RMA-COST-001
+    title: Enter the return cost price on a return order line
+    entity: return order
+    app: Supply Chain Management
+    preconditions:
+      - The return order is open.
+    triggers:
+      - '(?i)^\s*enter (the )?return cost price on (a |the )?return order\b'
+    required_fields: []
+    steps:
+      - action: Enter Item and Quantity using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select the Line details FastTab.
+        expected: The Line details FastTab should be displayed.
+        fixed: true
+      - action: Select the General tab.
+        expected: The General tab should be displayed.
+        fixed: true
+      - action: Enter Return cost price using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/return-cost-price-and-return-lot-id
+        title: Return cost price and return lot ID
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn prints select an item, and then enter a negative quantity in the Quantity field.'
+      - 'Learn names Return cost price on the General tab of Line details.'
+      - 'Learn cost calculation example uses demo item Test and amounts that are not copied here.'
+
+  - id: OOB-SCM-SALES-RMA-FIND-001
+    title: Find a sales order for a return order line
+    entity: return order
+    app: Supply Chain Management
+    preconditions:
+      - The return order is open.
+    triggers:
+      - '(?i)^\s*find (a |the )?sales order for (a |the )?return order\b'
+      - '(?i)^\s*copy (a |the )?customer invoice line to (a |the )?return order\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select Find sales order.'
+        expected: The Find sales order form should open.
+        fixed: true
+      - action: Enter the invoice line to return using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The return order should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/return-cost-price-and-return-lot-id
+        title: Return cost price and return lot ID
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn prints On the Action Pane, select Find sales order.'
+      - 'Learn says Return lot ID and Return cost price display values from the original sales line, and those values are a business outcome.'
+
+  - id: OOB-SCM-SALES-RMA-CANCEL-001
+    title: Cancel a return order
+    entity: return order
+    app: Supply Chain Management
+    preconditions:
+      - The return order is selected.
+    triggers:
+      - '(?i)^\s*cancel (a |the )?return order\b'
+    required_fields: []
+    steps:
+      - action: 'On the Action Pane, select the Return order tab.'
+        expected: The Return order commands should be displayed.
+        fixed: true
+      - action: Select Cancel order.
+        expected: The Cancel order action should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/cancel-return-order
+        title: Cancel a return order
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Sales and marketing > Sales returns > All return orders or Created return orders, and this recipe starts with the return order selected.'
+      - 'Learn prints On the Action Pane, open the Return order tab and, from the Maintain group, select Cancel order.'
+
+  - id: OOB-SCM-SALES-RMA-REPL-001
+    title: Create a replacement item on a return order line
+    entity: return order
+    app: Supply Chain Management
+    preconditions:
+      - The return order is open and a line is selected.
+    triggers:
+      - '(?i)^\s*create (a |the )?replacement item on (a |the )?return order\b'
+      - '(?i)^\s*replace (a |the )?returned item after receipt\b'
+    required_fields: []
+    steps:
+      - action: Select Return line.
+        expected: The Return line commands should be displayed.
+        fixed: true
+      - action: Select Replacement item.
+        expected: The replacement item page should open.
+        fixed: true
+      - action: Enter the replacement item fields using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Apply.
+        expected: The replacement item page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/create-item-replacement-order
+        title: Create an item replacement order
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn prints Select Return line, and then select Replacement item, then Select Apply.'
+      - 'Learn also names Packing slip after Apply to generate the packing slip for the return order.'
+      - 'Learn says a sales order is generated for the replacement item, and that result is a business outcome.'
+
+  - id: OOB-SCM-SALES-RMA-REPLORD-001
+    title: Create a replacement order before the return is received
+    entity: return order
+    app: Supply Chain Management
+    preconditions:
+      - The return order is open.
+    triggers:
+      - '(?i)^\s*create (a |the )?replacement order before (the |a )?return is received\b'
+      - '(?i)^\s*create (a |the )?item replacement order from (a |the )?return order\b'
+    required_fields: []
+    steps:
+      - action: Select Replacement order.
+        expected: The Create sales order form should open.
+        fixed: true
+      - action: Enter Copy return order lines using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The sales order should be displayed.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/create-item-replacement-order
+        title: Create an item replacement order
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn prints Select Replacement order to open the Create sales order form.'
+      - 'Learn names Copy return order lines and Sales agreement ID.'
+
+  - id: OOB-SCM-SALES-RMA-DELETE-001
+    title: Delete return orders
+    entity: return order
+    app: Supply Chain Management
+    preconditions:
+      - The Delete return orders page is open.
+    triggers:
+      - '(?i)^\s*delete return orders\b'
+    required_fields: []
+    steps:
+      - action: Select Select.
+        expected: The Sales update form should open.
+        fixed: true
+      - action: Enter the criteria using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The matching return orders should be displayed.
+        fixed: true
+      - action: Enter the return order line to delete using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The confirmation prompt should be displayed.
+        fixed: true
+      - action: Select Yes.
+        expected: The Delete return orders page should close.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/delete-return-order
+        title: Delete a return order
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Sales and marketing > Periodic > Clean up > Delete return orders, and this recipe starts with that page open.'
+
+  - id: OOB-SCM-SALES-RMA-QUAR-001
+    title: Pass returned items to quarantine on an item arrival journal
+    entity: item arrival journal
+    app: Supply Chain Management
+    preconditions:
+      - The item arrival journal is open.
+    triggers:
+      - '(?i)^\s*pass returned items to quarantine\b'
+      - '(?i)^\s*set quarantine management on (an |the )?item arrival journal\b'
+    required_fields: []
+    steps:
+      - action: Select the Default values tab.
+        expected: The Default values tab should be displayed.
+        fixed: true
+      - action: Enter Quarantine management using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/pass-returned-items-on-to-inspection
+        title: Pass returned items on to inspection
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Journals > Item arrival > Item arrival or Production input, and this recipe starts with the journal open.'
+      - 'Learn prints On the Default values tab, in the Mode of handling area, select the Quarantine management box.'
+
+  - id: OOB-SCM-SALES-RMA-ARRIVE-001
+    title: Start arrival for a return order
+    entity: arrival overview
+    app: Supply Chain Management
+    preconditions:
+      - The Arrival overview page is open.
+    triggers:
+      - '(?i)^\s*start arrival for (a |the )?return order\b'
+      - '(?i)^\s*post (the )?arrival journal for returned products\b'
+    required_fields: []
+    steps:
+      - action: Enter Setup name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Set Select for arrival using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Start arrival.
+        expected: The Start arrival action should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/post-arrival-journal-for-returned-products
+        title: Post arrival journal for returned products
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Periodic > Arrival overview, and this recipe starts with that page open.'
+      - 'Learn names Setup name value Return order, Select for arrival, and Start arrival.'
+      - 'Learn also names Journals > Show arrivals from receipts and Post on the Location journal page.'
+
+  - id: OOB-SCM-SALES-RMA-ARRIVE-POST-001
+    title: Post the item arrival journal for a return
+    entity: item arrival journal
+    app: Supply Chain Management
+    preconditions:
+      - The Location journal page is open.
+    triggers:
+      - '(?i)^\s*post (the )?item arrival journal for (a |the )?return\b'
+    required_fields: []
+    steps:
+      - action: Select Post.
+        expected: The Post action should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/post-arrival-journal-for-returned-products
+        title: Post arrival journal for returned products
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn prints Make any necessary updates, and then select Post.'
+      - 'Learn names Journals > Show arrivals from receipts to open the Location journal page.'
+
+  - id: OOB-SCM-SALES-RMA-SPLIT-001
+    title: Split a partial return arrival journal line
+    entity: item arrival journal
+    app: Supply Chain Management
+    preconditions:
+      - The Journal lines, locations page is open.
+    triggers:
+      - '(?i)^\s*split (a |the )?partial return arrival journal line\b'
+      - '(?i)^\s*receive (a |the )?partial delivery of returned items\b'
+    required_fields: []
+    steps:
+      - action: Select Functions.
+        expected: The Functions commands should be displayed.
+        fixed: true
+      - action: Select Split.
+        expected: The Split page should open.
+        fixed: true
+      - action: Enter Split quantity using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Journal lines, locations page should be displayed.
+        fixed: true
+      - action: Select Post.
+        expected: The Post action should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/receive-partial-deliveries-returned-items
+        title: Receive partial deliveries of returned items
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn prints select Functions > Split, then In the Split quantity field, enter the quantity, then select OK and Post.'
+
+  - id: OOB-SCM-SALES-RMA-REG-001
+    title: Register returned items from Arrival overview
+    entity: arrival overview
+    app: Supply Chain Management
+    preconditions:
+      - The Arrival overview page is open.
+    triggers:
+      - '(?i)^\s*register returned items from arrival overview\b'
+      - '(?i)^\s*register (the )?receipt of returned items in arrival overview\b'
+    required_fields: []
+    steps:
+      - action: Enter Setup name using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Update.
+        expected: The receipts should be displayed.
+        fixed: true
+      - action: Set Select for arrival using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Start arrival.
+        expected: The Start arrival action should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/register-the-receipt-of-returned-items
+        title: Register the receipt of returned items
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn names Setup name value Return order, Update, Select for arrival, and Start arrival.'
+      - 'Learn says Return orders cannot be mixed with other arrival types in the Arrival overview page.'
+
+  - id: OOB-SCM-SALES-RMA-REG-JRN-001
+    title: Assign a disposition code on an item arrival journal line
+    entity: item arrival journal
+    app: Supply Chain Management
+    preconditions:
+      - The Journal lines, locations page is open.
+    triggers:
+      - '(?i)^\s*assign (a |the )?disposition code on (an |the )?item arrival journal line\b'
+    required_fields: []
+    steps:
+      - action: Select the General tab.
+        expected: The General tab should be displayed.
+        fixed: true
+      - action: Enter Quantity, Disposition code, and Quarantine management using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Validate.
+        expected: The Validate action should be available.
+        fixed: true
+      - action: Select Post.
+        expected: The Post action should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/register-the-receipt-of-returned-items
+        title: Register the receipt of returned items
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn prints On the General tab, adjust Quantity, assign Disposition code, or select Quarantine management.'
+      - 'Learn says if you send the returned items through quarantine, you cannot specify a disposition code.'
+
+  - id: OOB-SCM-SALES-RMA-REG-LINE-001
+    title: Register returned items from a return order line
+    entity: return order
+    app: Supply Chain Management
+    preconditions:
+      - The return order is open and a line is selected.
+    triggers:
+      - '(?i)^\s*register returned items from (a |the )?return order line\b'
+      - '(?i)^\s*register (the )?receipt of returned items in (the )?registration page\b'
+    required_fields: []
+    steps:
+      - action: Select Update line.
+        expected: The Update line commands should be displayed.
+        fixed: true
+      - action: Select Registration.
+        expected: The Registration page should open.
+        fixed: true
+      - action: Enter Disposition code using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select OK.
+        expected: The Registration page should remain displayed.
+        fixed: true
+      - action: Select Add.
+        expected: The selected transaction should appear in Register now.
+        fixed: true
+      - action: Select Post all.
+        expected: The Post all action should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/register-the-receipt-of-returned-items
+        title: Register the receipt of returned items
+        retrieved: '2026-12-21'
+    confidence: derived
+    tenant_verified: false
+    notes:
+      - 'Learn prints Select Update line, and then select Registration.'
+      - 'Learn names Disposition code, the Transactions grid, Add, Register now, and Post all.'
+      - 'Learn says it is not possible to send the item for inspection as a quarantine order using the Registration page.'
+
+  - id: OOB-SCM-SALES-RMA-INSP-001
+    title: Report a quarantine order as finished after inspection
+    entity: quarantine order
+    app: Supply Chain Management
+    preconditions:
+      - The Quarantine orders page is open and the order is selected.
+    triggers:
+      - '(?i)^\s*report (a |the )?quarantine order as finished after inspection\b'
+      - '(?i)^\s*take returned items through inspection\b'
+    required_fields: []
+    steps:
+      - action: Enter Disposition code using Test Data.
+        expected: The entered values should be accepted.
+        fixed: false
+        fields_from: story
+      - action: Select Report as finished.
+        expected: The Report as finished action should be available.
+        fixed: true
+    sources:
+      - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/take-returned-items-through-inspection
+        title: Take returned items through inspection
+        retrieved: '2026-12-21'
+    confidence: explicit
+    tenant_verified: false
+    notes:
+      - 'Learn says to go to Inventory management > Periodic > Quality management > Quarantine orders, and this recipe starts with that page open.'
+      - 'Learn also names Functions > Split when items in a batch cannot share a disposition code.'
+      - 'Learn names End as an alternative to Report as finished.'

@@ -1,0 +1,1010 @@
+area: scm-whmob-install-connect
+recipes:
+- id: OOB-SCM-WHMOB-CERT-INSTALL-001
+  title: Install the Microsoft certificate from a Warehouse Management mobile app MSIX bundle
+  entity: Warehouse Management mobile app
+  app: Supply Chain Management
+  preconditions:
+  - The folder that contains the MSIX bundle is open.
+  triggers:
+  - (?i)^\s*install (the )?microsoft certificate from (an |the )?msix( bundle)?\b
+  required_fields: []
+  steps:
+  - action: Right-click the MSIX and select Properties.
+    expected: The Properties window should open.
+    fixed: true
+  - action: Open the Digital Signatures tab.
+    expected: The list of signatures should be displayed.
+    fixed: true
+  - action: Select the Microsoft signature.
+    expected: The Microsoft signature should be selected.
+    fixed: true
+  - action: Select Details.
+    expected: The signature details should open.
+    fixed: true
+  - action: Select View Certificate.
+    expected: The certificate should be displayed.
+    fixed: true
+  - action: Select Install Certificate.
+    expected: The certificate store location prompt should appear.
+    fixed: true
+  - action: Select Local Machine and select Next.
+    expected: The certificate store list should be displayed.
+    fixed: true
+  - action: Select Trusted Root Certification Authorities.
+    expected: Trusted Root Certification Authorities should be selected.
+    fixed: true
+  - action: Select Next.
+    expected: The Finish control should be available.
+    fixed: true
+  - action: Select Finish.
+    expected: The certificate installation dialog should close.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/migrating-from-v3-v4
+    title: Migrate the Warehouse Management mobile app from V3 to V4
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn prints these steps under To install the Microsoft Certificate from an MSIX bundle file.
+  - Learn says this recipe starts with the folder that contains the MSIX bundle folder open.
+  - Learn does not print a label for the certificate store location prompt beyond Choose the certificate store location.
+- id: OOB-SCM-WHMOB-CONN-IMPORT-001
+  title: Import Warehouse Management mobile app connection settings from a file or QR code
+  entity: Warehouse Management mobile app connection
+  app: Supply Chain Management
+  preconditions:
+  - The Warehouse Management mobile app is open on the mobile device.
+  triggers:
+  - (?i)^\s*import (the )?(warehouse management mobile app )?connection settings\b
+  - (?i)^\s*import connection settings from (a |the )?(file|qr code)\b
+  required_fields: []
+  steps:
+  - action: Select Connect.
+    expected: The welcome message path should continue to connection setup.
+    fixed: true
+  - action: Select Set up connection.
+    expected: The Connection setup dialog should open.
+    fixed: true
+  - action: Select Add from file or Add from QR code.
+    expected: The Connection setup dialog should offer Add from file and Add from QR code.
+    fixed: true
+  - action: Read the selected connection.
+    expected: The selected connection should appear after the connection settings load successfully.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/install-configure-mobile-app
+    title: Install the Warehouse Management mobile app
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says the first time the app starts a welcome message appears and the worker selects Connect, and this recipe starts
+    with the app open.
+  - Learn says if the file used the default name and location the app might find the file automatically and the worker can
+    skip Set up connection.
+  - Learn says Add from QR code prompts for camera permission and that currently only the device camera can scan the QR code.
+  - Learn says not to scan a worker Microsoft Entra ID sign-in QR code in this flow.
+  - Learn says the app then connects to the Supply Chain Management server and shows the sign-in page, and that result is
+    a business outcome.
+- id: OOB-SCM-WHMOB-CONN-MANUAL-001
+  title: Manually configure a Warehouse Management mobile app connection
+  entity: Warehouse Management mobile app connection
+  app: Supply Chain Management
+  preconditions:
+  - The Warehouse Management mobile app is open on the mobile device.
+  triggers:
+  - (?i)^\s*manually configure (the |a )?(warehouse management mobile app )?connection\b
+  - (?i)^\s*set up (a |the )?warehouse management mobile app connection manually\b
+  required_fields: []
+  steps:
+  - action: Select Connection settings or Change connection.
+    expected: The connection path should open from Demo mode or from the Sign-in page.
+    fixed: true
+  - action: Select Set up connection.
+    expected: The connection setup choices should be displayed.
+    fixed: true
+  - action: Select Input manually.
+    expected: The New Connection page should appear.
+    fixed: true
+  - action: Enter Connection name, Environment URL, Company, Authentication method, Cloud, Microsoft Entra ID client ID, Microsoft
+      Entra ID tenant, Use Broker, Domain name, and QRCode using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select the Save button in the upper-right corner of the page.
+    expected: The Save button should be available in the upper-right corner of the page.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/install-configure-mobile-app
+    title: Install the Warehouse Management mobile app
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says if the app starts in Demo mode select Connection settings, and if the Sign-in page appears select Change connection.
+  - Learn names Connection name, Environment URL, Company, Authentication method, Cloud, Microsoft Entra ID client ID, Microsoft
+    Entra ID tenant, Use Broker, Domain name, and QRCode.
+  - Learn says Microsoft Entra ID client ID and Microsoft Entra ID tenant are available only when Cloud is Manual.
+  - Learn says Use Broker applies only when Authentication method is Username and password.
+  - Learn says QRCode is available on Android and iOS/iPadOS only and is not supported on Windows.
+  - Learn says Environment URL must not end with a slash and that the HTTPS certificate must be valid.
+  - Learn prints an example Microsoft Entra ID tenant value that is not copied here.
+  - Learn says the app then connects and shows the sign-in page, and that result is a business outcome.
+- id: OOB-SCM-WHMOB-SESSION-REVOKE-001
+  title: Revoke sessions for a Warehouse Management mobile app Microsoft Entra ID user
+  entity: Microsoft Entra ID user
+  app: Supply Chain Management
+  preconditions:
+  - The Azure portal is open and the administrator is signed in.
+  triggers:
+  - (?i)^\s*revoke sessions for (a |the )?(warehouse management mobile app )?(device|worker|user)\b
+  - (?i)^\s*remove access for (a |the )?lost or compromised warehouse management mobile app device\b
+  required_fields: []
+  steps:
+  - action: On the left navigation pane, select Microsoft Entra ID.
+    expected: The Microsoft Entra ID page should open.
+    fixed: true
+  - action: In the Manage list, select Users.
+    expected: The Users list should be displayed.
+    fixed: true
+  - action: Find and select the user account associated with the device or worker.
+    expected: The user profile should open.
+    fixed: true
+  - action: On the toolbar, select Revoke sessions.
+    expected: The Revoke sessions action should be available on the toolbar.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/authenticate-user-based
+    title: User-based authentication for the Warehouse Management mobile app
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to sign in to the Azure portal, and this recipe starts with that portal open.
+  - Learn says to ensure the correct directory is selected.
+  - Learn says disabling the Microsoft Entra ID user account revokes access for all devices that use that account.
+  - Learn says the administrator might also change the password or disable the user account, depending on the authentication
+    setup.
+- id: OOB-SCM-WHMOB-DEVICE-SIGNOUT-001
+  title: Sign out the Microsoft Entra ID account on a Warehouse Management mobile app device
+  entity: Warehouse Management mobile app
+  app: Supply Chain Management
+  preconditions:
+  - The Warehouse Management mobile app is open on the device.
+  triggers:
+  - (?i)^\s*sign out (a |the )?warehouse management mobile app device\b
+  - (?i)^\s*sign out (the )?microsoft entra id account on (a |the )?warehouse management mobile app\b
+  required_fields: []
+  steps:
+  - action: Select Select a connection.
+    expected: The connection choices should be displayed.
+    fixed: true
+  - action: Select Sign out.
+    expected: The Sign out control should be available.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/user-based-auth-faq
+    title: User-based authentication FAQ
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to open the Warehouse Management mobile app, and this recipe starts with the app open.
+  - Learn prints Select a connection and Sign out.
+  - Learn says Sign out signs the Microsoft Entra ID account out of the app on the current device and does not end the work
+    user session in Supply Chain Management.
+  - Learn says Log off is a separate menu item configured on Mobile device menu items.
+- id: OOB-SCM-WHMOB-APPREG-CREATE-001
+  title: Register a custom Microsoft Entra ID application for the Warehouse Management mobile app
+  entity: Microsoft Entra ID app registration
+  app: Supply Chain Management
+  preconditions:
+  - The Azure portal is open in a web browser.
+  triggers:
+  - (?i)^\s*register (a |the )?custom (microsoft entra id )?application for (the )?warehouse management mobile app\b
+  - (?i)^\s*create (a |the )?custom application registration for (the )?warehouse management mobile app\b
+  required_fields: []
+  steps:
+  - action: Enter the name and password of the user who has access to the Azure subscription using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Use the search field at the top of the page to find and open the Microsoft Entra ID service.
+    expected: The Microsoft Entra ID service should open.
+    fixed: true
+  - action: On the left navigation pane, expand Manage and select App registrations.
+    expected: The App registrations page should open.
+    fixed: true
+  - action: On the toolbar, select New registration.
+    expected: The Register an application wizard should open.
+    fixed: true
+  - action: Enter a name for the application using Test Data.
+    expected: The entered value should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select the Accounts in this organizational directory only option.
+    expected: Accounts in this organizational directory only should be selected.
+    fixed: true
+  - action: Select Register.
+    expected: The new app registration should open.
+    fixed: true
+  - action: Read the Application (client) ID value.
+    expected: The Application (client) ID value should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/custom-app-registration
+    title: Create a custom application registration for the Warehouse Management mobile app
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to go to the Azure portal, and this recipe starts with that portal open.
+  - Learn says most deployments use the global application and do not need this procedure.
+  - Learn says to make sure the Microsoft Entra ID instance is the one used by Supply Chain Management.
+  - Learn says the Application (client) ID is referred to later as the client ID.
+  - Learn says when a custom app registration is used, connection settings set AuthCloud to Manual and provide the client
+    ID.
+- id: OOB-SCM-WHMOB-APPREG-REDIRECT-001
+  title: Configure authentication and redirect URIs for a Warehouse Management mobile app registration
+  entity: Microsoft Entra ID app registration
+  app: Supply Chain Management
+  preconditions:
+  - The custom Warehouse Management mobile app registration is open in Microsoft Entra ID.
+  triggers:
+  - (?i)^\s*configure (the )?redirect uris for (a |the )?warehouse management mobile app registration\b
+  - (?i)^\s*enable public client flows for (a |the )?warehouse management mobile app registration\b
+  required_fields: []
+  steps:
+  - action: In the Manage list, select Authentication.
+    expected: The Authentication page should open.
+    fixed: true
+  - action: Open the Settings tab.
+    expected: The Settings tab should be displayed.
+    fixed: true
+  - action: Enter Allow public client flows using Test Data.
+    expected: The entered value should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Save.
+    expected: The Authentication page should remain open.
+    fixed: true
+  - action: Open the Redirect URI configuration tab.
+    expected: The Redirect URI configuration tab should be displayed.
+    fixed: true
+  - action: Select Add redirect URI.
+    expected: The Add redirect URI dialog should open.
+    fixed: true
+  - action: Select Android.
+    expected: The Android redirect URI fields should be displayed.
+    fixed: true
+  - action: Enter Package name and Signature hash using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Configure.
+    expected: The Authentication page should show the new platform configuration.
+    fixed: true
+  - action: Select Add redirect URI.
+    expected: The Add redirect URI dialog should open.
+    fixed: true
+  - action: Select iOS / macOS.
+    expected: The Bundle ID field should be displayed.
+    fixed: true
+  - action: Enter Bundle ID using Test Data.
+    expected: The entered value should be accepted.
+    fixed: false
+    fields_from: story
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/custom-app-registration
+    title: Create a custom application registration for the Warehouse Management mobile app
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to set Allow public client flows to Enabled.
+  - Learn prints Package name, Signature hash, Bundle ID, and Redirect URI values that are platform identifiers, and this
+    recipe names those fields without copying a tenant value.
+  - Learn says Package name is case sensitive.
+  - The remaining Mobile and desktop applications redirect URI steps are a separate recipe because this procedure is longer
+    than 12 steps.
+- id: OOB-SCM-WHMOB-APPREG-ASSIGN-001
+  title: Assign API permissions and find the Warehouse Management mobile app enterprise application
+  entity: Microsoft Entra ID app registration
+  app: Supply Chain Management
+  preconditions:
+  - The Authentication page for the custom Warehouse Management mobile app registration is open.
+  triggers:
+  - (?i)^\s*assign api permissions for (a |the )?warehouse management mobile app registration\b
+  - (?i)^\s*find (the )?warehouse management mobile app enterprise application\b
+  required_fields: []
+  steps:
+  - action: Select Add redirect URI.
+    expected: The Add redirect URI dialog should open.
+    fixed: true
+  - action: Select Mobile and desktop applications.
+    expected: The Redirect URI field should be displayed.
+    fixed: true
+  - action: Enter Redirect URI using Test Data.
+    expected: The entered value should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Configure.
+    expected: The Authentication page should show the new platform configurations.
+    fixed: true
+  - action: On the left navigation pane, expand Manage and select API permissions.
+    expected: The API permissions page should open.
+    fixed: true
+  - action: Select Add a permission.
+    expected: The Request API permissions dialog should open.
+    fixed: true
+  - action: On the Microsoft APIs tab, select the Dynamics ERP tile and then the Delegated permissions tile.
+    expected: The CustomService permissions should be displayed.
+    fixed: true
+  - action: Under CustomService, select the CustomService FullAccess checkbox.
+    expected: The CustomService FullAccess checkbox should be selected.
+    fixed: true
+  - action: Select Add permissions.
+    expected: The API permissions page should remain open.
+    fixed: true
+  - action: Use the search field at the top of the page to find and open the Microsoft Entra ID service.
+    expected: The Microsoft Entra ID service should open.
+    fixed: true
+  - action: Expand Manage and select Enterprise applications.
+    expected: The Enterprise applications page should open.
+    fixed: true
+  - action: In the Manage list, select All applications.
+    expected: The All applications list should be displayed.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/custom-app-registration
+    title: Create a custom application registration for the Warehouse Management mobile app
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn prints a Redirect URI value for Mobile and desktop applications, and this recipe names the field without copying
+    a tenant value.
+  - Learn prints CustomService.FullAccess, and this recipe writes CustomService FullAccess so the step stays one sentence.
+  - Learn says to confirm that the Application ID matches the client ID copied earlier.
+  - The Properties, Users and groups, and Grant admin consent steps are a separate recipe because this procedure is longer
+    than 12 steps.
+- id: OOB-SCM-WHMOB-APPREG-CONSENT-001
+  title: Set enterprise application properties and grant consent for the Warehouse Management mobile app
+  entity: Microsoft Entra ID enterprise application
+  app: Supply Chain Management
+  preconditions:
+  - The All applications list is open and the custom Warehouse Management mobile app enterprise application is listed.
+  triggers:
+  - (?i)^\s*set assignment required for (the )?warehouse management mobile app enterprise application\b
+  - (?i)^\s*assign users to (the )?warehouse management mobile app enterprise application\b
+  required_fields: []
+  steps:
+  - action: Enter the application name using Test Data.
+    expected: The entered value should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select the link in the Name column to open the properties for the app.
+    expected: The enterprise application properties should open.
+    fixed: true
+  - action: On the left navigation pane, expand Manage and select Properties.
+    expected: The Properties page should open.
+    fixed: true
+  - action: Enter Assignment required and Visible to users using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Save on the toolbar.
+    expected: The Properties page should remain open.
+    fixed: true
+  - action: Expand Manage and select Users and groups.
+    expected: The Users and groups page should open.
+    fixed: true
+  - action: On the toolbar, select Add user/group.
+    expected: The Add Assignment page should open.
+    fixed: true
+  - action: Select the link under the Users heading.
+    expected: The Users dialog should open.
+    fixed: true
+  - action: Select each user that authenticates devices with Supply Chain Management.
+    expected: The selected users should be marked in the Users dialog.
+    fixed: true
+  - action: Select Select.
+    expected: The Users dialog should close.
+    fixed: true
+  - action: Select Assign.
+    expected: The Add Assignment page should close.
+    fixed: true
+  - action: In the Security list, select Permissions.
+    expected: The Permissions page should open.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/custom-app-registration
+    title: Create a custom application registration for the Warehouse Management mobile app
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to set Assignment required to Yes and Visible to users to No.
+  - The Grant admin consent step is a separate recipe because this procedure is longer than 12 steps.
+  - Learn says if the administrator lacks permission, open Properties and set Assignment required to False so each user can
+    provide consent individually.
+- id: OOB-SCM-WHMOB-APPREG-GRANT-001
+  title: Grant admin consent for the Warehouse Management mobile app enterprise application
+  entity: Microsoft Entra ID enterprise application
+  app: Supply Chain Management
+  preconditions:
+  - The Permissions page for the Warehouse Management mobile app enterprise application is open.
+  triggers:
+  - (?i)^\s*grant admin consent for (the )?warehouse management mobile app enterprise application\b
+  required_fields: []
+  steps:
+  - action: Select Grant admin consent for the tenant.
+    expected: The admin consent prompt should appear.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/custom-app-registration
+    title: Create a custom application registration for the Warehouse Management mobile app
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn prints Grant admin consent for the tenant name and does not copy a tenant name here.
+  - Learn says to grant admin consent on behalf of the users.
+- id: OOB-SCM-WHMOB-AUTHENTICATOR-REG-001
+  title: Register a device in Microsoft Authenticator for Warehouse Management mobile app brokered authentication
+  entity: Microsoft Authenticator
+  app: Supply Chain Management
+  preconditions:
+  - Microsoft Authenticator is installed on the Android or iOS device.
+  triggers:
+  - (?i)^\s*register (a |the )?device in microsoft authenticator for (the )?warehouse management mobile app\b
+  - (?i)^\s*set up microsoft authenticator for (the )?warehouse management mobile app\b
+  required_fields: []
+  steps:
+  - action: Open the app and select the Menu button.
+    expected: The Menu should open.
+    fixed: true
+  - action: Select Settings.
+    expected: The Settings page should open.
+    fixed: true
+  - action: Select Device registration.
+    expected: The Device registration page should open.
+    fixed: true
+  - action: Enter the email or organizational account using Test Data.
+    expected: The entered value should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Register device.
+    expected: The Register device control should be available.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/conditional-access-enable
+    title: Brokered authentication and Conditional Access for the Warehouse Management mobile app
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to install Microsoft Authenticator from the device app store, and this recipe starts with Authenticator installed.
+  - Learn says the procedure is the same for Android and iOS.
+  - Learn says brokered authentication is optional and most deployments do not need it.
+- id: OOB-SCM-WHMOB-BROKER-CONN-001
+  title: Configure a Warehouse Management mobile app connection for brokered authentication
+  entity: Warehouse Management mobile app connection
+  app: Supply Chain Management
+  preconditions:
+  - The Warehouse Management mobile app is open on the device.
+  triggers:
+  - (?i)^\s*configure (a |the )?warehouse management mobile app connection for brokered authentication\b
+  - (?i)^\s*enable brokered authentication on (a |the )?warehouse management mobile app connection\b
+  required_fields: []
+  steps:
+  - action: Select Connect, or select Tap to change and then Edit connection settings, or select Set up connection and then
+      Input manually.
+    expected: The Edit connection page should open.
+    fixed: true
+  - action: Enter Authentication method, Cloud, and Microsoft Entra ID client ID using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Save.
+    expected: The Edit connection page should remain available to continue sign-in.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/conditional-access-enable
+    title: Brokered authentication and Conditional Access for the Warehouse Management mobile app
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says if the device has no connections select Connect, to edit an existing connection select Tap to change then Edit
+    connection settings, and to add a connection select Set up connection then Input manually.
+  - Learn says Authentication method is Username and Password and Cloud is Azure Global unless a custom app registration is
+    used.
+  - Learn says remaining connection fields follow Manually configure the application.
+  - Learn says to turn brokered authentication off, set Brokered authentication to No on the Edit connection page.
+  - Learn prints Brokered authentication on the Edit connection page and Use Broker on the install page.
+  - Learn says the worker then signs in with Microsoft Entra credentials, and that result is a business outcome.
+- id: OOB-SCM-WHMOB-QR-GENERATE-001
+  title: Generate a Warehouse Management mobile app connection setup QR code with Copilot
+  entity: connection setup QR code
+  app: Supply Chain Management
+  preconditions:
+  - A Copilot chat session is open.
+  triggers:
+  - (?i)^\s*generate (a |the )?warehouse management mobile app connection setup qr code\b
+  - (?i)^\s*ask copilot to generate (a |the )?connection setup qr code\b
+  required_fields: []
+  steps:
+  - action: Enter a prompt that includes the JSON configuration using Test Data.
+    expected: The entered value should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Download the generated QR code image.
+    expected: The QR code image should be available to download.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/qr-code
+    title: Import connection settings from a QR code
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to open a Copilot chat session, for example with the Copilot button in Microsoft Edge, and this recipe starts
+    with that session open.
+  - Learn prints an example JSON configuration that uses demo connection names and company values, and those values are not
+    copied here.
+  - Learn says a connection setup QR code imports settings and does not sign in a worker.
+  - Learn also describes an online QR code generator and a PowerShell option.
+- id: OOB-SCM-WHMOB-INTUNE-ANDROID-APP-001
+  title: Add the Warehouse Management mobile app from Google Play in Intune
+  entity: Intune Android app
+  app: Supply Chain Management
+  preconditions:
+  - The Android apps page in the Microsoft Endpoint Manager admin center is open.
+  triggers:
+  - (?i)^\s*add (the )?warehouse management mobile app from google play in intune\b
+  - (?i)^\s*set up intune to fetch (the )?warehouse management mobile app from google play\b
+  required_fields: []
+  steps:
+  - action: On the toolbar, select Add.
+    expected: The Select app type dialog box should open.
+    fixed: true
+  - action: In the App type field, select Managed Google Play app.
+    expected: Managed Google Play app should be selected.
+    fixed: true
+  - action: Select Select.
+    expected: The Managed Google Play page should open.
+    fixed: true
+  - action: Enter Warehouse Management using Test Data.
+    expected: The entered value should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Search.
+    expected: Matching apps should be listed.
+    fixed: true
+  - action: Select Approve for the Warehouse Management app.
+    expected: The Approve settings dialog box should open.
+    fixed: true
+  - action: Select an option for how updates should be handled when a new version requests more permissions.
+    expected: An update-handling option should be selected.
+    fixed: true
+  - action: Select Done.
+    expected: The Approve settings dialog box should close.
+    fixed: true
+  - action: Select Sync.
+    expected: The Android apps page should be available to refresh.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/intune-user-based
+    title: Mass deploy the mobile app with user-based authentication
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to sign in to the Microsoft Endpoint Manager admin center and go to Apps > Android, and this recipe starts
+    with the Android apps page open.
+  - Learn says if Google Play is being set up for the first time the administrator is prompted to sign in with a Google account.
+  - Learn says the store listing search text is Warehouse Management, and the rename page says that from version 5 the listing
+    name is Dynamics 365 Supply Chain.
+  - Learn recommends Keep approved when app requests new permissions.
+  - The assignment steps after the app is added are a separate recipe because this procedure is longer than 12 steps.
+- id: OOB-SCM-WHMOB-INTUNE-ANDROID-ASSIGN-001
+  title: Assign the Intune Android Warehouse Management mobile app to users and devices
+  entity: Intune Android app
+  app: Supply Chain Management
+  preconditions:
+  - The Android apps page in the Microsoft Endpoint Manager admin center is open.
+  triggers:
+  - (?i)^\s*assign (the )?intune android warehouse management mobile app\b
+  required_fields: []
+  steps:
+  - action: On the toolbar, select Refresh.
+    expected: The application list should refresh.
+    fixed: true
+  - action: In the list, select Warehouse Management.
+    expected: The Warehouse Management page should open.
+    fixed: true
+  - action: On the Properties tab, select the Edit link next to the Assignments heading.
+    expected: The Edit application page should open.
+    fixed: true
+  - action: Enter the user groups and devices on the Assignments tab using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Review + save.
+    expected: The Review + save tab should open.
+    fixed: true
+  - action: Select Save.
+    expected: The assignment settings should remain on the page.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/intune-user-based
+    title: Mass deploy the mobile app with user-based authentication
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to review the settings on the Review + save tab before selecting Save.
+  - Learn prints Warehouse Management as the app name in the list.
+- id: OOB-SCM-WHMOB-INTUNE-WINDOWS-APP-001
+  title: Add the Warehouse Management mobile app from Microsoft Store in Intune
+  entity: Intune Windows app
+  app: Supply Chain Management
+  preconditions:
+  - The Windows apps page in the Microsoft Endpoint Manager admin center is open.
+  triggers:
+  - (?i)^\s*add (the )?warehouse management mobile app from microsoft store in intune\b
+  - (?i)^\s*set up intune to fetch (the )?warehouse management mobile app from microsoft store\b
+  required_fields: []
+  steps:
+  - action: On the toolbar, select Add.
+    expected: The Select app type dialog box should open.
+    fixed: true
+  - action: In the App type field, select Microsoft Store app (new).
+    expected: Microsoft Store app (new) should be selected.
+    fixed: true
+  - action: Select Select.
+    expected: The Add App page should open.
+    fixed: true
+  - action: On the App information tab, select the Search the Microsoft Store app (new) link.
+    expected: The Search the Microsoft Store app (new) dialog box should open.
+    fixed: true
+  - action: Enter Warehouse Management using Test Data.
+    expected: The entered value should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select the Warehouse Management app and select Select.
+    expected: The App information tab should show the Warehouse Management app.
+    fixed: true
+  - action: Select Next.
+    expected: The Assignments tab should open.
+    fixed: true
+  - action: Enter the user groups and devices using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Next.
+    expected: The Review + save tab should open.
+    fixed: true
+  - action: Select Create.
+    expected: The Review + save tab should remain available until Create is selected.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/intune-user-based
+    title: Mass deploy the mobile app with user-based authentication
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to sign in to the Microsoft Endpoint Manager admin center and go to Apps > Windows, and this recipe starts
+    with the Windows apps page open.
+  - Learn says the store search text is Warehouse Management.
+- id: OOB-SCM-WHMOB-INTUNE-IOS-APP-001
+  title: Add the Warehouse Management mobile app from the Apple App Store in Intune
+  entity: Intune iOS app
+  app: Supply Chain Management
+  preconditions:
+  - The iOS/iPad enrollment tab in the Microsoft Endpoint Manager admin center is open.
+  triggers:
+  - (?i)^\s*add (the )?warehouse management mobile app from the apple app store in intune\b
+  - (?i)^\s*set up intune to fetch (the )?warehouse management mobile app from the apple app store\b
+  required_fields: []
+  steps:
+  - action: Select the Apple MDM Push certificate tile.
+    expected: The Configure MDM Push Certificate dialog box should open.
+    fixed: true
+  - action: On the iOS/iPadOS apps toolbar, select Add.
+    expected: The Select app type dialog box should open.
+    fixed: true
+  - action: In the App type field, select iOS store app.
+    expected: iOS store app should be selected.
+    fixed: true
+  - action: Select Select.
+    expected: The Add App page should open.
+    fixed: true
+  - action: On the App information tab, select the Search the App Store link.
+    expected: The Search the App Store dialog box should open.
+    fixed: true
+  - action: Enter Warehouse Management using Test Data.
+    expected: The entered value should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select the country or region next to the Search field.
+    expected: The country or region list should be available.
+    fixed: true
+  - action: Select the Warehouse Management app and select Select.
+    expected: The App information tab should show the Warehouse Management app.
+    fixed: true
+  - action: Select Next.
+    expected: The Assignments tab should open.
+    fixed: true
+  - action: Enter the user groups and devices using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Next.
+    expected: The Review + save tab should open.
+    fixed: true
+  - action: Select Create.
+    expected: The Review + save tab should remain available until Create is selected.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/intune-user-based
+    title: Mass deploy the mobile app with user-based authentication
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to sign in to the Microsoft Endpoint Manager admin center, go to Devices > iOS/iPadOS, and later go to Apps
+    > iOS/iPadOS.
+  - Learn says to follow the on-screen instructions to create and upload the Apple MDM push certificate and does not print
+    those certificate clicks.
+  - This recipe starts with the iOS/iPad enrollment tab open.
+- id: OOB-SCM-WHMOB-INTUNE-ANDROID-CFG-001
+  title: Create an Intune managed configuration policy for the Android Warehouse Management mobile app
+  entity: Intune app configuration policy
+  app: Supply Chain Management
+  preconditions:
+  - The App configuration policies page in the Microsoft Endpoint Manager admin center is open.
+  triggers:
+  - (?i)^\s*create (an |the )?intune managed configuration policy for (the )?android warehouse management mobile app\b
+  - (?i)^\s*set up intune managed configuration for android warehouse management mobile app devices\b
+  required_fields: []
+  steps:
+  - action: On the toolbar, select Add then Managed devices.
+    expected: The Create app configuration policy page should open.
+    fixed: true
+  - action: Enter Name, Platform, Profile type, and Targeted app using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Next.
+    expected: The Settings tab should open.
+    fixed: true
+  - action: In the Permissions section, select Add.
+    expected: The Add permissions dialog box should open.
+    fixed: true
+  - action: Select the checkboxes for Camera, External storage (read), and External storage (write).
+    expected: Those permission checkboxes should be selected.
+    fixed: true
+  - action: Select OK.
+    expected: The Settings tab should show the added permissions.
+    fixed: true
+  - action: In the Permission state field for each added permission, select Auto grant.
+    expected: Auto grant should be selected for each added permission.
+    fixed: true
+  - action: In the Configuration settings format field, select Use configuration designer.
+    expected: Use configuration designer should be selected.
+    fixed: true
+  - action: In the Configuration Settings section, select Add.
+    expected: The configuration key dialog box should open.
+    fixed: true
+  - action: Select the checkbox for ConnectionsJson.
+    expected: The ConnectionsJson checkbox should be selected.
+    fixed: true
+  - action: Select OK.
+    expected: A ConnectionsJson row should appear in the Configuration Settings grid.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/intune-user-based
+    title: Mass deploy the mobile app with user-based authentication
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to sign in to the Microsoft Endpoint Manager admin center and go to Apps > App configuration policies, and
+    this recipe starts with that page open.
+  - Learn says Platform is Android Enterprise and Targeted app is the Warehouse Management app.
+  - Learn prints ConnectionsJson as the configuration key.
+  - The value, assignment, and Create steps are a separate recipe because this procedure is longer than 12 steps.
+- id: OOB-SCM-WHMOB-INTUNE-ANDROID-CFGVAL-001
+  title: Save the Intune Android ConnectionsJson configuration for the Warehouse Management mobile app
+  entity: Intune app configuration policy
+  app: Supply Chain Management
+  preconditions:
+  - The Intune Android app configuration policy Settings tab is open and a ConnectionsJson row is present.
+  triggers:
+  - (?i)^\s*save (the )?intune android connectionsjson configuration for (the )?warehouse management mobile app\b
+  required_fields: []
+  steps:
+  - action: Enter Value type and Configuration value using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Next.
+    expected: The Assignments tab should open.
+    fixed: true
+  - action: Enter the user groups and devices using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Next.
+    expected: The Review + save tab should open.
+    fixed: true
+  - action: Select Create.
+    expected: The Review + save tab should remain available until Create is selected.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/intune-user-based
+    title: Mass deploy the mobile app with user-based authentication
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says Configuration key is ConnectionsJson, Value type is String, and Configuration value is the entire contents
+    of the connection JSON file.
+  - Learn prints an example JSON file that uses demo company and environment values, and those values are not copied here.
+- id: OOB-SCM-WHMOB-INTUNE-WINDOWS-CFG-001
+  title: Create an Intune custom profile for Windows Warehouse Management mobile app ConnectionsJson
+  entity: Intune configuration profile
+  app: Supply Chain Management
+  preconditions:
+  - The Windows devices page in the Microsoft Endpoint Manager admin center is open.
+  triggers:
+  - (?i)^\s*create (an |the )?intune custom profile for windows warehouse management mobile app connectionsjson\b
+  - (?i)^\s*set up intune managed configuration for windows warehouse management mobile app devices\b
+  required_fields: []
+  steps:
+  - action: On the Configuration profiles tab, select Create profile.
+    expected: The Create a profile dialog box should open.
+    fixed: true
+  - action: Enter Platform, Profile type, and Template name using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Create.
+    expected: The Custom page should open.
+    fixed: true
+  - action: Enter a name for the configuration profile using Test Data.
+    expected: The entered value should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Next.
+    expected: The Configuration settings tab should open.
+    fixed: true
+  - action: Select Add.
+    expected: The Add Row dialog box should open.
+    fixed: true
+  - action: Enter Name, Description, OMA-URI, Data type, and Configuration value using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Save.
+    expected: The Add Row dialog box should close.
+    fixed: true
+  - action: Select Next.
+    expected: The Assignments tab should open.
+    fixed: true
+  - action: Enter the user groups and devices using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Next.
+    expected: The Applicability rules tab should open.
+    fixed: true
+  - action: Select Next.
+    expected: The Review + save tab should open.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/intune-user-based
+    title: Mass deploy the mobile app with user-based authentication
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to sign in to the Microsoft Endpoint Manager admin center and go to Devices > Windows, and this recipe starts
+    with the Windows devices page open.
+  - Learn says Platform is Windows 10 and later, Profile type is Templates, and Template name is Custom.
+  - Learn prints the OMA-URI for ConnectionsJson.
+  - Learn says to leave Applicability rules blank to apply the profile to all qualifying Windows devices, then select Next
+    and Create on Review + save.
+  - The Create step on Review + save is a separate recipe because this procedure is longer than 12 steps.
+- id: OOB-SCM-WHMOB-INTUNE-WINDOWS-CFGSAVE-001
+  title: Create the Intune Windows ConnectionsJson profile after review
+  entity: Intune configuration profile
+  app: Supply Chain Management
+  preconditions:
+  - The Review + save tab for the Windows custom profile is open.
+  triggers:
+  - (?i)^\s*create (the )?intune windows connectionsjson profile after review\b
+  required_fields: []
+  steps:
+  - action: Select Create.
+    expected: The Review + save tab should remain available until Create is selected.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/intune-user-based
+    title: Mass deploy the mobile app with user-based authentication
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to review the settings on the Review + save tab and select Create if they look correct.
+- id: OOB-SCM-WHMOB-INTUNE-IOS-CFG-001
+  title: Create an Intune managed configuration policy for the iOS Warehouse Management mobile app
+  entity: Intune app configuration policy
+  app: Supply Chain Management
+  preconditions:
+  - The App configuration policies page in the Microsoft Endpoint Manager admin center is open.
+  triggers:
+  - (?i)^\s*create (an |the )?intune managed configuration policy for (the )?ios warehouse management mobile app\b
+  - (?i)^\s*set up intune managed configuration for ios warehouse management mobile app devices\b
+  required_fields: []
+  steps:
+  - action: On the toolbar, select Add then Managed devices.
+    expected: The Create app configuration policy page should open.
+    fixed: true
+  - action: Enter Name, Platform, Profile type, and Targeted app using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Next.
+    expected: The Settings tab should open.
+    fixed: true
+  - action: In the Configuration settings format field, select Use configuration designer.
+    expected: Use configuration designer should be selected.
+    fixed: true
+  - action: Enter Configuration key, Value type, and Configuration value using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Next.
+    expected: The Assignments tab should open.
+    fixed: true
+  - action: Enter the user groups and devices using Test Data.
+    expected: The entered values should be accepted.
+    fixed: false
+    fields_from: story
+  - action: Select Next.
+    expected: The Review + save tab should open.
+    fixed: true
+  - action: Select Create.
+    expected: The Review + save tab should remain available until Create is selected.
+    fixed: true
+  sources:
+  - url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/intune-user-based
+    title: Mass deploy the mobile app with user-based authentication
+    retrieved: '2026-12-21'
+  confidence: explicit
+  tenant_verified: false
+  notes:
+  - Learn says to sign in to the Microsoft Endpoint Manager admin center and go to Apps > App Configuration policies, and
+    this recipe starts with that page open.
+  - Learn says Platform is iOS/iPadOS, Configuration key is ConnectionsJson, and Value type is String.
+  - Learn prints App Configuration policies with that capitalization on this iOS procedure and App configuration policies
+    on the Android procedure.
+skipped:
+- url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/whats-new
+  reason: Release-note page that lists features and fixes by version and has no numbered user action sequence.
+- url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/app-renamed-version-5
+  reason: Concept page that describes the version 5 rename and has no numbered user action sequence.
+- url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/control-updates
+  reason: Release-schedule page that lists publication dates and has no numbered user action sequence.
+- url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/support-info
+  reason: Support-policy concept page with no numbered user action sequence.
+- url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/connection-settings
+  reason: JSON reference page for connection settings with no numbered user action sequence.
+- url: https://learn.microsoft.com/en-us/dynamics365/supply-chain/supply-chain-management-mobile-app/client-settings
+  reason: JSON reference page for client settings with no numbered user action sequence.
