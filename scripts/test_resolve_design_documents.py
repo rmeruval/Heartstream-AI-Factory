@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Resolver tests for CRM feature titles, an unknown feature, and a duplicate file.
+"""Resolver tests for CRM feature titles, an unknown feature, a duplicate file, and Dual-write TDD.
 
 Run: python scripts/test_resolve_design_documents.py
 """
@@ -27,6 +27,11 @@ FNO_SDD_NAME = "HeartStream_D365_F&O_SDD.docx"
 LEAD = "67-Lead_Scoring_Qualification_FDD_V 01.docx"
 CONTACT = "OOB_BPM_5-Contact_Account_Management_FDD_v1.1.docx"
 OPPORTUNITY = "OOB_BPM_14-Opportunity_to_Close_Orchestration_FDD_v1.1.docx"
+CRM_TDD = "67-Lead_Scoring_Qualification_TDD_V01.docx"
+FNO_TDD = "67-Lead_Scoring_Qualification_FNO_TDD_V01.docx"
+CRM_CUST = "67-Lead_Scoring_Qualification_CUST_V01.docx"
+FNO_CUST = "67-Lead_Scoring_Qualification_FNO_CUST_V01.docx"
+LEAD_FEATURE = "67 - Lead Scoring & Qualification"
 
 
 def _touch(folder: Path, name: str) -> None:
@@ -233,6 +238,99 @@ def test_dual_write_attaches_both_sdds_and_does_not_ask_which_application() -> N
         item["kind"] == "design_document_unmatched" and item["blocking"] is False
         for item in index["findings"]
     )
+    assert row.get("tdds") == []
+    assert row.get("customizations") == []
+    assert row.get("tdd") is None
+    assert row.get("customization") is None
+
+
+def test_dual_write_attaches_tdd_and_customization_from_both_folders() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        _crm_tree(root)
+        _touch(root / "FNO" / "SDD", FNO_SDD_NAME)
+        _touch(root / "CRM" / "TDD", CRM_TDD)
+        _touch(root / "FNO" / "TDD", FNO_TDD)
+        _touch(root / "CRM" / "CUST", CRM_CUST)
+        _touch(root / "FNO" / "CUST", FNO_CUST)
+        stories_path = root / "stories.json"
+        out = root / "index.json"
+        stories_path.write_text(
+            json.dumps({"stories": [_story("lead", LEAD_FEATURE)]}),
+            encoding="utf-8",
+        )
+        code = main(
+            [
+                "--stories",
+                str(stories_path),
+                "--out",
+                str(out),
+                "--root",
+                str(root),
+                "--dual-write",
+            ]
+        )
+        index = json.loads(out.read_text(encoding="utf-8"))
+        skipped = resolve_stories(
+            [_story("lead", LEAD_FEATURE)],
+            root,
+            applications=APPS,
+            skip_tdd=True,
+            skip_customization=True,
+            dual_write=True,
+        )
+    assert code == 0
+    row = _by_locator(index, "lead")
+    assert row["application"] == "DualWrite"
+    assert row["status"] == "matched"
+    tdds = row.get("tdds") or []
+    customizations = row.get("customizations") or []
+    assert any(path.endswith(CRM_TDD) for path in tdds)
+    assert any(path.endswith(FNO_TDD) for path in tdds)
+    assert any(path.endswith(CRM_CUST) for path in customizations)
+    assert any(path.endswith(FNO_CUST) for path in customizations)
+    assert not any(item["blocking"] for item in index["findings"])
+    skipped_row = _by_locator(skipped, "lead")
+    assert skipped_row.get("tdds") == []
+    assert skipped_row.get("customizations") == []
+    assert skipped_row.get("tdd") is None
+    assert skipped_row.get("customization") is None
+
+
+def test_dual_write_duplicate_tdd_is_blocking_and_not_chosen() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        _crm_tree(root)
+        _touch(root / "FNO" / "SDD", FNO_SDD_NAME)
+        _touch(root / "CRM" / "TDD", CRM_TDD)
+        _touch(root / "CRM" / "TDD", "67-Lead_Scoring_Qualification_TDD_V02.docx")
+        _touch(root / "FNO" / "TDD", FNO_TDD)
+        stories_path = root / "stories.json"
+        out = root / "index.json"
+        stories_path.write_text(
+            json.dumps({"stories": [_story("lead", LEAD_FEATURE)]}),
+            encoding="utf-8",
+        )
+        code = main(
+            [
+                "--stories",
+                str(stories_path),
+                "--out",
+                str(out),
+                "--root",
+                str(root),
+                "--dual-write",
+            ]
+        )
+        index = json.loads(out.read_text(encoding="utf-8"))
+    assert code == 2
+    row = _by_locator(index, "lead")
+    assert row["status"] == "ambiguous"
+    assert row.get("tdd") is None
+    assert row.get("tdds") == []
+    questions = [item["question"] for item in index["findings"] if item["blocking"]]
+    assert any(CRM_TDD in question for question in questions)
+    assert any("67-Lead_Scoring_Qualification_TDD_V02.docx" in question for question in questions)
 
 
 def test_scoped_fdd_does_not_attach_to_another_feature() -> None:
@@ -310,6 +408,8 @@ def main_tests() -> None:
     test_repo_design_folder_matches_the_three_crm_features()
     test_fno_story_attaches_the_fno_sdd()
     test_dual_write_attaches_both_sdds_and_does_not_ask_which_application()
+    test_dual_write_attaches_tdd_and_customization_from_both_folders()
+    test_dual_write_duplicate_tdd_is_blocking_and_not_chosen()
     test_scoped_fdd_does_not_attach_to_another_feature()
     print("test_resolve_design_documents: ok")
 

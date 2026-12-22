@@ -97,9 +97,9 @@ Workflow Metrics Summary
 
 Command: /generate-test-cases-from-user-stories
 Model Used: not reported
-Start: 2026-12-12T11:53:15+00:00
-End: 2026-12-12T12:23:17+00:00
-Duration: 30m 2s
+Start: 2026-12-22T05:58:30+00:00
+End: 2026-12-22T06:00:04+00:00
+Duration: 1m 34s
 
 Tokens
 - Prompt Tokens: not reported
@@ -107,13 +107,13 @@ Tokens
 - Total Tokens: not reported
 
 Clarification
-- Blocking questions raised: 0
+- Blocking questions raised: 1
 - Blocking questions answered: 0
 
 Human actions
-- Review actions: 1
+- Review actions: 0
 - Approval actions: 0
-- Total human interventions: 1
+- Total human interventions: 0
 
 Workflow Status: BLOCKED
 ```

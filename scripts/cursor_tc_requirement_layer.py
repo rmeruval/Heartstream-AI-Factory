@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Cursor-only requirement layer for /generate-test-cases-from-user-stories.
 
-Reads user stories and optional SDD, FDD, ADO comment, and attachment files.
+Reads user stories and optional SDD, FDD, TDD, customization, existing test
+asset, process diagram, release note, code repo, ADO comment, and attachment files.
 Writes a gap register, a clarification register, and a derived-rule register.
 Does not modify those source files, and does not merge clarifications back
 into a user story, description, or acceptance criteria.
@@ -31,7 +32,22 @@ import open_dq_register  # noqa: E402
 import oob_recipes  # noqa: E402
 
 COMMAND = "/generate-test-cases-from-user-stories"
-SOURCE_TYPES = ("US", "AC", "SDD", "FDD", "ADO", "CQ", "BR", "OOB")
+SOURCE_TYPES = (
+    "US",
+    "AC",
+    "SDD",
+    "FDD",
+    "TDD",
+    "CUST",
+    "ASSET",
+    "DIAG",
+    "REL",
+    "ADO",
+    "CQ",
+    "BR",
+    "OOB",
+    "STD",
+)
 IMMUTABLE_FIELDS = ("id", "title", "description", "acceptance_criteria")
 GAP_KINDS = (
     "missing_definition",
@@ -157,13 +173,30 @@ _STOP = frozenset(
 
 def _sha256(path: Path) -> str:
     digest = hashlib.sha256()
+    if path.is_dir():
+        digest.update(str(path.resolve()).encode("utf-8"))
+        return digest.hexdigest()
     digest.update(path.read_bytes())
     return digest.hexdigest()
 
 
 def _read_text(path: Path) -> str:
+    if path.is_dir():
+        names = sorted(
+            item.name
+            for item in path.iterdir()
+            if item.is_file() and item.suffix.lower() in {".md", ".txt", ".json", ".csv"}
+        )
+        listing = ", ".join(names[:40])
+        return (
+            f"Code repository path supplied as read-only evidence: {path}. "
+            f"Top-level text files: {listing or '(none)'}. "
+            "No business rule is taken from the repository unless a cited file is also supplied."
+        )
     if path.suffix.lower() == ".docx":
         return _docx_text(path)
+    if path.suffix.lower() in {".png", ".jpg", ".jpeg", ".vsdx", ".vsd"}:
+        return f"Binary supplement supplied as read-only evidence: {path.name}."
     return path.read_text(encoding="utf-8")
 
 
@@ -243,6 +276,15 @@ def _safe_id(value: str) -> str:
 def file_hash_manifest(paths: list[Path]) -> dict[str, Any]:
     files = []
     for path in paths:
+        if path.is_dir():
+            files.append(
+                {
+                    "path": str(path),
+                    "sha256": _sha256(path),
+                    "bytes": 0,
+                }
+            )
+            continue
         if not path.is_file():
             raise SystemExit(f"input is not a file: {path}")
         files.append(
@@ -260,7 +302,7 @@ def _supplement_from_text(source_type: str, supplement_id: str, path: Path, text
         "id": supplement_id,
         "source_type": source_type,
         "path": str(path),
-        "sha256": _sha256(path) if path.is_file() else "",
+        "sha256": _sha256(path) if path.exists() else "",
         "text": text,
     }
 
@@ -339,13 +381,18 @@ def _scoped_design_supplements(
                     pairs.append(("FDD", raw))
             else:
                 pairs.append(("FDD", row.get("fdd")))
+        if not skip_sdd:
+            for raw in row.get("tdds") or ([row.get("tdd")] if row.get("tdd") else []):
+                pairs.append(("TDD", raw))
+            for raw in row.get("customizations") or ([row.get("customization")] if row.get("customization") else []):
+                pairs.append(("CUST", raw))
         for role, raw_path in pairs:
             if not raw_path:
                 continue
             grouped.setdefault((role, str(raw_path)), []).append(locator)
     supplements: list[dict[str, Any]] = []
     paths: list[Path] = []
-    counters = {"SDD": 0, "FDD": 0}
+    counters = {"SDD": 0, "FDD": 0, "TDD": 0, "CUST": 0}
     for (role, raw_path), locators in grouped.items():
         counters[role] += 1
         path = Path(raw_path)
@@ -363,6 +410,12 @@ def build_corpus(
     excel_path: Path | None = None,
     sdd_path: Path | None = None,
     fdd_path: Path | None = None,
+    tdd_path: Path | None = None,
+    customization_path: Path | None = None,
+    existing_test_asset_paths: list[Path] | None = None,
+    process_diagram_paths: list[Path] | None = None,
+    release_notes_path: Path | None = None,
+    code_repo_path: Path | None = None,
     ado_path: Path | None = None,
     attachment_paths: list[Path] | None = None,
     consultant_excel: Path | None = None,
@@ -393,6 +446,18 @@ def build_corpus(
         supplements.append(_supplement_from_text("SDD", "SDD-001", sdd_path, _read_text(sdd_path)))
     if fdd_path is not None:
         supplements.append(_supplement_from_text("FDD", "FDD-001", fdd_path, _read_text(fdd_path)))
+    if tdd_path is not None:
+        supplements.append(_supplement_from_text("TDD", "TDD-001", tdd_path, _read_text(tdd_path)))
+    if customization_path is not None:
+        supplements.append(_supplement_from_text("CUST", "CUST-001", customization_path, _read_text(customization_path)))
+    for index, path in enumerate(existing_test_asset_paths or [], start=1):
+        supplements.append(_supplement_from_text("ASSET", _pad("ASSET", index), path, _read_text(path)))
+    for index, path in enumerate(process_diagram_paths or [], start=1):
+        supplements.append(_supplement_from_text("DIAG", _pad("DIAG", index), path, _read_text(path)))
+    if release_notes_path is not None:
+        supplements.append(_supplement_from_text("REL", "REL-001", release_notes_path, _read_text(release_notes_path)))
+    if code_repo_path is not None:
+        supplements.append(_supplement_from_text("CUST", "CUST-REPO", code_repo_path, _read_text(code_repo_path)))
     if ado_path is not None:
         supplements.extend(_ado_supplements(ado_path))
     for index, path in enumerate(attachment_paths or [], start=1):
@@ -413,9 +478,15 @@ def build_corpus(
         excel_path,
         sdd_path,
         fdd_path,
+        tdd_path,
+        customization_path,
+        release_notes_path,
+        code_repo_path,
         ado_path,
         consultant_excel,
         *(attachment_paths or []),
+        *(existing_test_asset_paths or []),
+        *(process_diagram_paths or []),
         *design_paths,
     ):
         if candidate is not None:
@@ -518,6 +589,11 @@ def _labeled_sentences(story: dict[str, Any], supplements: list[dict[str, Any]])
         source_name = {
             "SDD": "SDD",
             "FDD": "FDD",
+            "TDD": "TDD",
+            "CUST": "Customization",
+            "ASSET": "Existing test asset",
+            "DIAG": "Process diagram",
+            "REL": "Release notes",
             "ADO": "ADO Comment",
             "ATT": "Attachment",
             "US": "Consultant story",
@@ -1263,7 +1339,45 @@ def _index(corpus: dict[str, Any], clarifications: list[dict[str, Any]], rules: 
         if item.get("rule_id"):
             index["BR"].add(str(item["rule_id"]))
     index["OOB"] = oob_recipes.recipe_ids(oob_recipes.load_all_recipes())
+    index["STD"] = _std_ids()
     return index
+
+
+def _std_url(std_id: str) -> str:
+    registry_path = ROOT / "docs" / "intake" / "d365-application-registry.yaml"
+    if not registry_path.is_file() or not std_id:
+        return ""
+    try:
+        import yaml
+    except ImportError:
+        return ""
+    payload = yaml.safe_load(registry_path.read_text(encoding="utf-8")) or {}
+    for row in (payload.get("applications") or {}).values():
+        if not isinstance(row, dict):
+            continue
+        for item in row.get("standard_behavior") or []:
+            if isinstance(item, dict) and str(item.get("id") or "") == std_id:
+                return str(item.get("learn_url") or item.get("source_path") or "")
+    return ""
+
+
+def _std_ids() -> set[str]:
+    registry_path = ROOT / "docs" / "intake" / "d365-application-registry.yaml"
+    if not registry_path.is_file():
+        return set()
+    try:
+        import yaml
+    except ImportError:
+        return set()
+    payload = yaml.safe_load(registry_path.read_text(encoding="utf-8")) or {}
+    ids: set[str] = set()
+    for row in (payload.get("applications") or {}).values():
+        if not isinstance(row, dict):
+            continue
+        for item in row.get("standard_behavior") or []:
+            if isinstance(item, dict) and item.get("id"):
+                ids.add(str(item["id"]))
+    return ids
 
 
 def validate_traceability(
@@ -1419,6 +1533,9 @@ def attach_traceability(cases: list[dict[str, Any]], out_path: Path) -> None:
                 recipe = recipes.get(str(row.get("source_reference") or ""), {})
                 url = "; ".join(str((s or {}).get("url") or "") for s in recipe.get("sources") or [])
                 verified = "Yes" if recipe.get("tenant_verified") is True else "No (Microsoft Learn only)"
+            elif row.get("source_type") == "STD":
+                url = _std_url(str(row.get("source_reference") or ""))
+                verified = "No (profile citation)"
             sheet.append(
                 [
                     case.get("test_case_id") or "",
@@ -1471,6 +1588,8 @@ def _auto_design_index(args: argparse.Namespace, stories_payload: dict[str, Any]
         root,
         skip_sdd=bool(args.sdd),
         skip_fdd=bool(args.fdd),
+        skip_tdd=bool(getattr(args, "tdd", None)),
+        skip_customization=bool(getattr(args, "customization", None)),
         dual_write=bool(getattr(args, "dual_write", False)),
     )
     out = Path(args.corpus).with_name(Path(args.corpus).name.replace("requirement-corpus", "design-document-index"))
@@ -1497,6 +1616,12 @@ def prepare(args: argparse.Namespace) -> int:
         excel_path=Path(args.excel) if args.excel else None,
         sdd_path=Path(args.sdd) if args.sdd else None,
         fdd_path=Path(args.fdd) if args.fdd else None,
+        tdd_path=Path(args.tdd) if getattr(args, "tdd", None) else None,
+        customization_path=Path(args.customization) if getattr(args, "customization", None) else None,
+        existing_test_asset_paths=[Path(path) for path in getattr(args, "existing_test_asset", [])],
+        process_diagram_paths=[Path(path) for path in getattr(args, "process_diagram", [])],
+        release_notes_path=Path(args.release_notes) if getattr(args, "release_notes", None) else None,
+        code_repo_path=Path(args.code_repo) if getattr(args, "code_repo", None) else None,
         ado_path=Path(args.ado) if args.ado else None,
         attachment_paths=[Path(path) for path in args.attachment],
         consultant_excel=Path(args.consultant_excel) if args.consultant_excel else None,
@@ -1550,6 +1675,12 @@ def main(argv: list[str] | None = None) -> int:
     prep.add_argument("--excel")
     prep.add_argument("--sdd")
     prep.add_argument("--fdd")
+    prep.add_argument("--tdd")
+    prep.add_argument("--customization")
+    prep.add_argument("--existing-test-asset", action="append", default=[])
+    prep.add_argument("--process-diagram", action="append", default=[])
+    prep.add_argument("--release-notes")
+    prep.add_argument("--code-repo")
     prep.add_argument(
         "--dual-write",
         action="store_true",

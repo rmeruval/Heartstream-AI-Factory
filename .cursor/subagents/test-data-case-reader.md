@@ -12,7 +12,7 @@ test-agent (mode `create-test-data`)
 
 - Must: read `msd_e2e_excel` only after intake-safety exit 0.
 - Must: use the `ado_import` columns in `docs/intake/msd-test-case-rulebook.yaml` when the sheet has `Work Item Type`, `Title`, and `Step Action`. A case header has `Work Item Type` = `Test Case` and a `Title`, and a blank `Test Step`. `Test Case ID` comes from `Test Case ID:` in `Description`.
-- Must: return Test Case ID, the User Story id from `User Story:` in `Description`, title, Business Process, the full `PreTest Setup / Test Data / Security Role` text, Application from `Application:`, and each integer step's `Test Step`, `Step Action`, and `Step Expected`.
+- Must: return Test Case ID, the User Story id from `User Story:` in `Description`, title, Business Process, the full `PreTest Setup / Test Data / Security Role` text, Application from `Application:`, and each integer step's `Test Step`, `Step Action`, and `Step Expected`. Resolve the application with the D365 registry: Sales, Sales Hub, Customer Service Hub, and CRM; Finance and Operations and SCM; Dual-write when the workbook is a Dual-write run.
 - Must: keep a blocked shell and mark `blocked: true` when `Description` contains `Execution Status: Blocked - Pending Clarification`.
 - Must: return a case with no `Application:` as Open DQ, non-blocking, and leave it out of the classifier input.
 - Must NOT: search this sheet for a `TS`, `BS`, or `PS` label. Must NOT: rewrite the source workbook. Must NOT: invent a record, field, or value. Must NOT: classify prerequisite versus execution. Must NOT: write `prerequisite-test-data.md` or `test-data.md`.

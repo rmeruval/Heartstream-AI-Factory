@@ -1,0 +1,558 @@
+# Dynamics 365 application registry for /generate-test-cases-from-user-stories
+# and /create-test-data. Adding a future D365 app is a new row plus a sitemap
+# skill and a recipe skill. Commands do not hardcode application modules.
+# SCM stays inside the Finance and Operations client. Dual-write is flag-only.
+# Do not register Field Service, Commerce, HR, or Project Operations until a
+# row and skills exist. The generic fallback is used only when a registered
+# row cannot supply roles. An unresolved application is missing_application.
+
+schema_version: "1.0"
+registry_id: d365-application-registry-v1
+prompt: docs/intake/d365-functional-test-prompt.md
+skill: .cursor/skills/d365-functional-test-cases/SKILL.md
+
+selection:
+  dual_write_flag_only: true
+  unflagged_order:
+    - area_path_node2
+    - application_isv_fallback
+  node2:
+    CRM: CRM
+    Finance: Finance
+    SCM: SCM
+  unresolved_condition: missing_application
+  do_not_invent_modules: true
+
+generic_fallback:
+  application_key: generic
+  generate_roles:
+    - "Senior D365 {application} Functional Consultant"
+    - "Senior D365 {application} QA Test Architect"
+  review_roles:
+    - "Senior D365 {application} QA Lead"
+    - "Senior D365 {application} Solution Architect"
+
+applications:
+  Finance:
+    application_key: Finance
+    client: Finance and Operations
+    area_path_node2: Finance
+    application_isv_tokens:
+      - Finance
+      - Finance and Operations
+      - F&O
+      - FNO
+    sitemap_skill: .cursor/skills/fno-sitemap-map/SKILL.md
+    recipe_skill: .cursor/skills/d365-fno-oob-recipes/SKILL.md
+    design_folder: FNO
+    content_repo_branch: fno
+    playwright_flag: "--FNO"
+    content_pull: FNO
+    generate_roles:
+      - Senior Microsoft Dynamics 365 Finance Functional Consultant
+      - D365 Finance QA Test Architect
+      - D365 F&O Subject Matter Expert
+    review_roles:
+      - Senior D365 Finance QA Lead
+      - Senior D365 F&O Solution Architect
+    modules:
+      - General Ledger
+      - Accounts Payable
+      - Accounts Receivable
+      - Cash and Bank Management
+      - Fixed Assets
+      - Budgeting and Budget Control
+      - Tax Management
+      - Credit and Collections
+      - Project Management and Accounting
+      - Financial Period Close
+      - Financial Dimensions
+      - Financial Workflows
+      - Security Roles and Segregation of Duties
+    module_codes:
+      General Ledger: GL
+      Accounts Payable: AP
+      Accounts Receivable: AR
+      Cash and Bank Management: CB
+      Fixed Assets: FA
+      Budgeting and Budget Control: BC
+      Tax Management: TAX
+      Credit and Collections: CC
+      Project Management and Accounting: PMA
+      Financial Period Close: FPC
+      Financial Dimensions: FD
+      Financial Workflows: FW
+      Security Roles and Segregation of Duties: SEC
+    lifecycle_stages:
+      - navigate
+      - open
+      - enter
+      - save
+      - submit
+      - approve
+      - post
+      - verify status
+      - verify impact
+    validation_pack:
+      - section: General Ledger
+        checks:
+          - Main account
+          - Financial dimensions
+          - Debit amount
+          - Credit amount
+          - Accounting date
+          - Voucher number
+          - Posting status
+          - Accounting entries
+          - Ledger account combinations
+          - Financial period restrictions
+      - section: Accounts Payable
+        checks:
+          - Vendor account
+          - Invoice information
+          - Invoice date
+          - Invoice amount
+          - Tax calculation
+          - Financial dimensions
+          - Workflow approval
+          - Posting
+          - Vendor transactions
+          - Vendor balance
+      - section: Accounts Receivable
+        checks:
+          - Customer account
+          - Invoice information
+          - Payment terms
+          - Due date
+          - Tax calculation
+          - Posting
+          - Customer transactions
+          - Customer balance
+      - section: Cash and Bank Management
+        checks:
+          - Bank account
+          - Payment method
+          - Payment journal
+          - Payment status
+          - Bank transaction
+          - Settlement
+          - Reconciliation
+      - section: Fixed Assets
+        checks:
+          - Fixed asset number
+          - Fixed asset group
+          - Acquisition
+          - Depreciation profile
+          - Depreciation calculation
+          - Asset transactions
+          - Disposal
+          - General ledger impact
+      - section: Budgeting and Budget Control
+        checks:
+          - Budget register entry
+          - Budget control rule
+          - Available budget
+          - Budget check result
+      - section: Tax Management
+        checks:
+          - Tax group
+          - Item tax group
+          - Tax calculation
+          - Tax posting
+      - section: Credit and Collections
+        checks:
+          - Credit limit
+          - Collection status
+          - Interest
+          - Collection letter
+      - section: Project Management and Accounting
+        checks:
+          - Project
+          - Project category
+          - Project transaction
+          - Project invoice
+          - Project ledger impact
+    test_data_categories:
+      - legal entity
+      - security role
+      - journal name
+      - main account
+      - vendor
+      - customer
+      - bank
+      - asset
+      - dimensions
+      - currency
+      - period
+      - workflow approver
+    standard_behavior:
+      - id: STD-FIN-POSTING
+        statement: >
+          When a Finance transaction is posted, the cited standard process
+          records a posting status and the related ledger or subledger impact.
+          Exact voucher text is used only when a source verifies it.
+        source_path: docs/intake/d365-functional-test-prompt.md
+        source_locator: Finance validation pack
+        learn_url: https://learn.microsoft.com/dynamics365/finance/general-ledger/tasks/create-validate-journals-journal-entries
+        confidence: derived
+      - id: STD-FIN-WORKFLOW
+        statement: >
+          Workflow submission, approval, and rejection apply only when the
+          story, design, or cited configuration shows workflow. Approval is
+          not assumed to post the transaction.
+        source_path: docs/intake/d365-functional-test-prompt.md
+        source_locator: Workflow testing
+        confidence: derived
+      - id: STD-FIN-REQUIRED
+        statement: >
+          A missing required field or an invalid account, dimension, period,
+          or amount blocks save or post when that control is cited. The exact
+          message is quoted only when verified.
+        source_path: docs/intake/d365-functional-test-prompt.md
+        source_locator: Negative test case generation
+        confidence: derived
+
+  CRM:
+    application_key: CRM
+    client: CRM
+    area_path_node2: CRM
+    application_isv_tokens:
+      - CRM
+      - Sales
+      - Sales Hub
+      - Customer Service Hub
+      - Customer Service
+      - Customer Insights - Journeys
+    sitemap_skill: .cursor/skills/crm-sitemap-map/SKILL.md
+    recipe_skill: .cursor/skills/d365-crm-oob-recipes/SKILL.md
+    design_folder: CRM
+    content_repo_branch: crm
+    playwright_flag: "--CRM"
+    content_pull: CRM
+    generate_roles:
+      - Senior MSD365 CRM test architect
+      - Senior MSD365 CRM QA Lead
+      - Senior MSD 365 CRM functional consultant
+    review_roles:
+      - Senior D365 Sales functional consultant
+      - Senior D365 Customer Service functional consultant
+      - Senior D365 CRM Solution Architect
+    modules:
+      - Sales
+      - Customer Service
+      - Customer Insights - Journeys
+    module_codes:
+      Sales: SAL
+      Customer Service: CS
+      Customer Insights - Journeys: CIJ
+    processes:
+      Sales:
+        - Lead to Opportunity
+        - Opportunity to Order
+        - Quote to Cash
+        - Order to Cash
+      Customer Service:
+        - Service to Resolution
+      Customer Insights - Journeys:
+        - Lead to Opportunity
+        - Service to Resolution
+        - Record to Report
+    lifecycle_stages:
+      - navigate
+      - open
+      - enter
+      - save
+      - qualify or close
+      - verify status
+      - verify related records
+    validation_pack:
+      - section: CRM
+        checks:
+          - record status
+          - required fields
+          - ownership
+          - related records
+          - qualify/close
+          - case resolution
+          - queue/SLA
+          - knowledge
+          - consent
+          - timeline activity
+    test_data_categories:
+      - security role
+      - account
+      - contact
+      - lead
+      - opportunity
+      - case
+      - queue
+      - currency
+    standard_behavior:
+      - id: STD-CRM-STATUS
+        statement: >
+          A cited CRM save, qualify, close, or resolve action changes the
+          record status the story or sitemap records. Exact dialog text is
+          quoted only when verified.
+        source_path: docs/intake/d365-functional-test-prompt.md
+        source_locator: CRM validation pack
+        confidence: derived
+      - id: STD-CRM-REQUIRED
+        statement: >
+          A missing required field on a cited CRM form blocks save when the
+          sitemap or a supplied source marks that field required. The exact
+          message is quoted only when verified.
+        source_path: docs/intake/d365-functional-test-prompt.md
+        source_locator: CRM validation pack
+        confidence: derived
+
+  SCM:
+    application_key: SCM
+    client: Finance and Operations
+    area_path_node2: SCM
+    application_isv_tokens:
+      - SCM
+      - Supply Chain
+      - Supply Chain Management
+      - Finance and Operations
+    sitemap_skill: .cursor/skills/fno-sitemap-map/SKILL.md
+    recipe_skill: .cursor/skills/d365-scm-oob-recipes/SKILL.md
+    design_folder: FNO
+    content_repo_branch: fno
+    playwright_flag: "--FNO"
+    content_pull: FNO
+    generate_roles:
+      - D365 Senior Dynamics SCM/Manufacturing Functional consultant
+      - D365 F&O Solution Architect
+      - QA Manager / D365 F&O Solution architect with testing as the major domain
+      - D365 F&O Finance Consultant/SCM/Manufacturing
+    review_roles:
+      - Senior D365 SCM QA Test Architect
+      - Senior D365 SCM QA Lead
+      - Senior D365 Manufacturing functional consultant
+    modules:
+      - Inventory Management
+      - Warehouse and Transportation
+      - Production Control
+      - Master Planning
+      - Procurement and Sourcing
+      - Product Information Management
+      - Engineering Change
+      - Quality
+      - Asset Management
+      - Sales and marketing
+      - Cost management
+      - Landed cost
+      - Rebates
+      - Demand planning
+    module_codes:
+      Inventory Management: INV
+      Warehouse and Transportation: WH
+      Production Control: PRD
+      Master Planning: MP
+      Procurement and Sourcing: PROC
+      Product Information Management: PIM
+      Engineering Change: ECM
+      Quality: QA
+      Asset Management: AM
+      Sales and marketing: SM
+      Cost management: COST
+      Landed cost: LC
+      Rebates: REB
+      Demand planning: DP
+    lifecycle_stages:
+      - navigate
+      - open
+      - enter
+      - save
+      - confirm
+      - receive or issue
+      - verify status
+      - verify inventory impact
+    validation_pack:
+      - section: SCM
+        checks:
+          - on-hand quantity
+          - reservation
+          - warehouse work status
+          - production order status
+          - BOM/route
+          - quality order
+          - receipt/issue
+          - inventory dimensions
+          - limit-based quantity/date rules
+    test_data_categories:
+      - legal entity
+      - security role
+      - warehouse
+      - item
+      - BOM
+      - vendor
+      - customer
+      - inventory dimensions
+      - currency
+    standard_behavior:
+      - id: STD-SCM-INVENTORY
+        statement: >
+          A cited receipt, issue, reservation, or production action changes
+          on-hand quantity, reservation, or order status when that impact is
+          cited. Exact messages are quoted only when verified.
+        source_path: docs/intake/d365-functional-test-prompt.md
+        source_locator: SCM validation pack
+        confidence: derived
+      - id: STD-SCM-LIMIT
+        statement: >
+          A cited quantity, date, or capacity limit blocks or warns when the
+          story, design, or cited standard behavior names the limit. The exact
+          message is quoted only when verified.
+        source_path: docs/intake/d365-functional-test-prompt.md
+        source_locator: Limit-based rules
+        confidence: derived
+
+  DualWrite:
+    application_key: DualWrite
+    client: Dual-write
+    area_path_node2: ""
+    application_isv_tokens:
+      - Dual-write
+      - DualWrite
+      - Dual write
+    sitemap_skill: .cursor/skills/crm-sitemap-map/SKILL.md
+    fno_sitemap_skill: .cursor/skills/fno-sitemap-map/SKILL.md
+    recipe_skill: .cursor/skills/d365-dualwrite-oob-recipes/SKILL.md
+    design_folder: DualWrite
+    content_repo_branch: dualwrite
+    playwright_flag: ""
+    content_pull: DualWrite
+    generate_roles:
+      - Senior Microsoft Dynamics 365 Dual-write Integration QA Analyst
+    review_roles:
+      - Senior D365 Dual-write Integration Architect
+      - Senior D365 Dual-write Functional Consultant
+      - Senior D365 Integration Test Architect
+    modules:
+      - setup and admin
+      - table maps
+      - lifecycle sync
+      - initial sync
+      - pause/resume
+      - error handling
+      - CRM-side record
+      - F&O-side record
+    module_codes:
+      setup and admin: DWADM
+      table maps: DWMAP
+      lifecycle sync: DWSYNC
+      initial sync: DWINIT
+      pause/resume: DWPAUSE
+      error handling: DWERR
+      CRM-side record: DWCRM
+      F&O-side record: DWFNO
+    lifecycle_stages:
+      - navigate
+      - open map
+      - run or pause
+      - verify source record
+      - verify target record
+    validation_pack:
+      - section: Dual-write
+        checks:
+          - source record
+          - map run
+          - target record
+          - direction
+          - duplicate
+          - error
+          - pause
+    test_data_categories:
+      - Dual-write map
+      - Dual-write table
+      - CRM record
+      - F&O record
+      - security role
+    standard_behavior:
+      - id: STD-DW-SYNC
+        statement: >
+          Dual-write target-record impact is written only when the story or
+          design states that outcome. Do not invent that the data synced.
+        source_path: docs/intake/d365-functional-test-prompt.md
+        source_locator: Dual-write validation pack
+        confidence: derived
+      - id: STD-DW-ERROR
+        statement: >
+          A cited Dual-write error, pause, or duplicate path is covered when
+          a source names it. Exact error text is quoted only when verified.
+        source_path: docs/intake/d365-functional-test-prompt.md
+        source_locator: Dual-write validation pack
+        confidence: derived
+
+companion:
+  workbook_name: "{date}_FunctionalTestCases_{FeatureName}.xlsx"
+  public_ado_sheet: Test Cases
+  public_ado_id: "TC-{story}-{nnn}"
+  consultant_id_pattern: "TC{Module}{Process}_{Sequence}"
+  sheets:
+    - Cases
+    - AC Traceability
+    - Coverage Summary
+    - Clarification Register
+  case_columns:
+    - User Story ID
+    - Title
+    - AC ID
+    - Test Case ID
+    - Test Case Title
+    - D365 Module
+    - Business Process
+    - Test Type
+    - Priority
+    - Preconditions
+    - Test Data
+    - Step No
+    - Step Action
+    - Step Expected
+    - Navigation Path
+    - User Role
+    - Expected Transaction Status
+    - Requirement Coverage
+  test_types:
+    - Positive
+    - Negative
+    - Boundary
+    - Validation
+    - Failure
+  coverage_status:
+    - Covered
+    - Partially Covered
+    - Blocked by Missing Information
+
+coverage_types:
+  - functional flow
+  - boundary
+  - validation errors
+  - limit-based rules
+  - failure/exception
+
+citation_types:
+  - US
+  - AC
+  - SDD
+  - FDD
+  - TDD
+  - CUST
+  - ASSET
+  - DIAG
+  - REL
+  - ADO
+  - CQ
+  - BR
+  - OOB
+  - STD
+
+supplement_precedence:
+  - story and acceptance criteria
+  - answered clarifications
+  - FDD, TDD, SDD, customization
+  - process diagrams
+  - existing test assets
+  - sitemap
+  - Learn, OOB recipes, release notes

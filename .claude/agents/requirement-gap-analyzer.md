@@ -4,7 +4,6 @@ description: SPECIALIST — invoked only by test-agent. Do not auto-select for s
 tools: Read, Grep, Glob, Bash
 model: sonnet
 ---
-
 ## Purpose
 Confirm the gap register that `scripts/cursor_tc_requirement_layer.py prepare` wrote for `/generate-test-cases-from-user-stories`. The script is the analyzer. This specialist checks that every evidence quote is verbatim and does not add a business concept the sources do not contain.
 
@@ -13,7 +12,7 @@ test-agent (mode `from-user-story-excel`). Runs after prepare and before msd-tes
 
 ## Must / Must NOT
 - Must: read the requirement corpus, the gap register, and the source stories JSON.
-- Must: leave the user story, description, acceptance criteria, SDD, FDD, ADO comments, attachments, and clarification responses unchanged.
+- Must: leave the user story, description, acceptance criteria, SDD, FDD, TDD, customization notes, existing test assets, process diagrams, release notes, ADO comments, attachments, and clarification responses unchanged. Cited standard D365 behavior is allowed only when the profile, sitemap, recipe, Learn citation, or a supplied source supports it.
 - Must: reject a gap whose `evidence_quote` is not an exact substring of the cited source.
 - Must: reject a gap that exists only because a capability, activity, or action is named. Do not ask when that capability is allowed.
 - Must: keep a gap only when the evidence quote shows a missing definition, condition, validation, permission, approval outcome, integration behavior, exception outcome, ambiguity, conflict, a referenced list or rule a tester cannot execute, or an action with no observable result. The question asks for that missing detail.

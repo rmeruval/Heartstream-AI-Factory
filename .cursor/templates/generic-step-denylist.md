@@ -11,6 +11,20 @@ Fail any TC whose **Steps** or **Expected Result** contain these phrases (substr
 | `Verify API/UI response matches legacy intent` | Sole verification with no observable assertion |
 | `Verify {rule_name}` as the **Summary** (or `Verify ` + checklist rule name only) | Summary is not a user-visible outcome |
 | `Reject {rule_name}` as the **Summary** with no failure-mode detail | Same as above for negatives |
+| `Open the form.` / `Open the relevant form.` | Generic navigation |
+| `Enter the details.` | Generic entry |
+| `Validate the data.` | Generic validation |
+| `Perform the transaction.` | Generic action |
+| `Check the workflow.` | Generic workflow |
+| `Verify the output.` / `Verify the result.` | Generic verification |
+| `Complete the process.` | Generic close |
+| `Navigate to the transaction screen.` | Invented or incomplete navigation |
+| `To be confirmed.` / `TBD.` / `TBC.` on an executable case | Placeholder expected result |
+| `System should display an error.` | Unverified generic error |
+| `Appropriate error message should appear.` | Unverified generic error |
+| `System should work correctly.` | Unobservable expected result |
+| `Transaction should be processed successfully.` | Generic success |
+| `As expected.` | Placeholder expected result |
 
 Also fail when:
 

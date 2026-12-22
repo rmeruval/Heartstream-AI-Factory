@@ -10,7 +10,7 @@ test-agent (mode `create-test-data`)
 
 ## Must / Must NOT
 
-- Must: load the create-test-data skill and the sitemap skill for the case application. `Sales` loads `crm-sitemap-map`. `Finance and Operations` loads `fno-sitemap-map`.
+- Must: load the create-test-data skill, the functional-test-cases skill, and the sitemap skill for the case application from the registry. `Sales`, `Sales Hub`, `Customer Service Hub`, and `CRM` load `crm-sitemap-map`. `Finance and Operations` and `SCM` load `fno-sitemap-map`. A Dual-write case part loads the sitemap for that part. Prerequisite categories come from the profile. Do not invent account numbers.
 - Must: put a record in `prerequisites` when Pretest Setup says it already exists, or a step opens, updates, verifies, or deletes it, and no step creates that same record.
 - Must: share one prerequisite when the cases need the same entity in the same prior state and no case in that set closes, deactivates, or deletes it. `share_key` is the same for that shared row. A conflicting prior state, or a close, deactivate, or delete, gets its own row and its own `share_key` in the same feature list.
 - Must: list only sitemap-required fields plus conditions the case states. A field the case asks for on a create stays on that case's `execution_fields`. A value already in `2) Test Data` is kept, including the tester-data label. A required field with no value gets one concrete tester value with that label. A shared row reuses the value.

@@ -24,7 +24,7 @@ Share a row when the cases need the same entity in the same prior state and none
 
 A case that creates the entity stores the sitemap-required fields plus the fields the case asks for in the case file. That new record is not a feature-file row. A parent the case says must already exist stays a feature-file row.
 
-Required fields are the ones the resolved sitemap marks required. `Sales` uses `crm-sitemap-map`. `Finance and Operations` uses `fno-sitemap-map`. Opportunity on the Sales form includes Topic, Currency, Company, and Owner when those marks are present. Contact is included only when the case asks for it. Omit every other field.
+Required fields are the ones the resolved sitemap marks required. Resolve the application from `docs/intake/d365-application-registry.yaml`. `Sales`, `Sales Hub`, `Customer Service Hub`, and `CRM` use `crm-sitemap-map`. `Finance and Operations` and `SCM` use `fno-sitemap-map`. A Dual-write workbook uses both sitemaps by case part. Prerequisite categories come from the profile: legal entity or company, security role, journal name, main account, vendor, customer, bank, asset, dimensions, currency, period, workflow approver, Dual-write map or table, warehouse, item, BOM. Opportunity on the Sales form includes Topic, Currency, Company, and Owner when those marks are present. Contact is included only when the case asks for it. Omit every other field. Do not invent account numbers.
 
 Keep a value already written in `2) Test Data`. A required field with no value gets one tester value labeled `(tester data, not a story fact)`. A shared record reuses that value. When the sitemap marks no required field for the entity, open non-blocking `required_field_uncited` and do not invent the set.
 

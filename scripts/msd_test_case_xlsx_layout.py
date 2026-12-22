@@ -1827,9 +1827,82 @@ def check_authoring_contract(
         story_class = cell_str(case.get("story_class"))
         path = cell_str(case.get("path_type"))
         test_type = cell_str(case.get("test_type"))
-        if story_class == "OOB" and path in {"Negative", "Conditional", "Edge"} and case.get("branch_stated") is not True:
+        cited_std = any(
+            isinstance(row, dict) and row.get("source_type") == "STD"
+            for row in (case.get("traceability") or [])
+        )
+        if (
+            story_class == "OOB"
+            and path in {"Negative", "Conditional", "Edge", "Validation", "Failure"}
+            and case.get("branch_stated") is not True
+            and not cited_std
+        ):
             findings.append(f"case {cid}: OOB {path} case is not a stated branch")
             critical += 1
+        pending = case_is_pending(case)
+        if not cell_str(case.get("test_case_id") or case.get("title")):
+            findings.append(f"case {cid}: missing Test Case ID")
+            critical += 1
+        if not title:
+            findings.append(f"case {cid}: missing Title")
+            critical += 1
+        if not cell_str(case.get("preconditions") or case.get("pretest_setup")):
+            findings.append(f"case {cid}: missing Preconditions")
+            critical += 1
+        if not steps:
+            findings.append(f"case {cid}: missing numbered Test Steps")
+            critical += 1
+        forbidden = [
+            str(item).lower()
+            for item in (((rulebook.get("validation") or {}).get("functional_expected") or {}).get("executable_forbidden") or [])
+        ]
+        generic_actions = (
+            "open the form",
+            "enter the details",
+            "validate the data",
+            "perform the transaction",
+            "check the workflow",
+            "verify the output",
+            "complete the process",
+            "open the relevant form",
+            "navigate to the transaction screen",
+        )
+        for step in steps:
+            action = _step_text(step, "step_action", "detailed_test_step")
+            expected = _step_text(step, "step_expected", "expected_result")
+            if not expected:
+                findings.append(f"case {cid}: missing Step Expected")
+                critical += 1
+            if pending:
+                continue
+            lowered_expected = expected.lower()
+            for phrase in forbidden:
+                if phrase and phrase.lower() in lowered_expected:
+                    findings.append(f"case {cid}: executable Step Expected uses {phrase!r}")
+                    critical += 1
+                    break
+            lowered_action = action.lower().rstrip(".")
+            if lowered_action in generic_actions:
+                findings.append(f"case {cid}: Step Action is generic {action!r}")
+                critical += 1
+        module = cell_str(case.get("d365_module") or case.get("module"))
+        navigation = cell_str(case.get("navigation_path"))
+        role = cell_str(case.get("user_role") or case.get("step_owner"))
+        if module or navigation or role:
+            mapped = " ".join(
+                [
+                    description,
+                    cell_str(case.get("pretest_setup") or case.get("preconditions")),
+                    _step_text(steps[0], "step_action", "detailed_test_step") if steps else "",
+                    " ".join(_step_text(step, "step_expected", "expected_result") for step in steps),
+                ]
+            ).lower()
+            if module and module.lower() not in mapped and module.lower() not in cell_str(case.get("area_path")).lower():
+                findings.append(f"case {cid}: D365 Module is not evidenced in Description, PreTest Setup, Step 1, or Step Expected")
+                critical += 1
+            if navigation and navigation.lower() not in mapped:
+                findings.append(f"case {cid}: Navigation Path is not evidenced in the mapped cells")
+                critical += 1
         evidence = cell_str(case.get("evidence"))
         if case.get("secondary_only") is True or evidence == "secondary_only":
             findings.append(f"case {cid}: behavior is only in a secondary source")

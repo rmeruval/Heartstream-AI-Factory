@@ -9,19 +9,28 @@ rulebook_id: "msd-user-story-test-case-xlsx-v2"
 status: Active
 platform: microsoft_dynamics
 
+application_registry: docs/intake/d365-application-registry.yaml
+functional_prompt: docs/intake/d365-functional-test-prompt.md
+functional_skill: .cursor/skills/d365-functional-test-cases/SKILL.md
+
 provenance:
   behavior_id: RB-MSDTC-002
   statement: >
-    Public generation writes the ADO import sheet named in and the QA package
-    sheets named in this rulebook. One stated acceptance-criterion branch is
-    one test case. A stated success, condition, and validation failure on the
-    same criterion are separate cases. The title starts with Verify. The
-    traceability token is in Description. An unstated slot required by the
-    story class is a requirement gap, not a case. Domain content comes from
-    that run's user story description, acceptance criteria, and the cited
-    application's sitemap skill. Secondary sources explain intent only. The
-    legacy register sheet remains so /execute-test-steps-playwright can read
-    previously generated TS rows. This command does not write that sheet.
+    Public generation writes the ADO import sheet named in this rulebook.
+    One stated acceptance-criterion branch is one test case. Cited standard
+    D365 behavior for the resolved application may also generate applicable
+    positive, negative, validation, boundary, limit, workflow, posting/sync,
+    and failure cases when that category is meaningful for the story
+    transaction. Uncited product memory is forbidden. A missing citation is
+    a gap or blocked shell. The title starts with Verify. The traceability
+    token is in Description. Domain content comes from that run's user story
+    description, acceptance criteria, the resolved application profile, the
+    cited application's sitemap skill, and other supplied cited sources.
+    Secondary sources explain intent and may settle a cited standard outcome.
+    The public workbook is the Test Cases sheet with TC-{story}-{nnn} ids.
+    A consultant companion workbook carries the Finance prompt columns.
+    The legacy register sheet remains so /execute-test-steps-playwright can
+    read previously generated TS rows. This command does not write that sheet.
   source_path: "Test Case Import Template 1.xlsx"
   source_locator: "sheet in, header row"
   confidence: explicit
@@ -58,15 +67,25 @@ input:
       - transcript_path
       - sdd_path
       - fdd_path
+      - tdd_path
+      - customization_path
+      - existing_test_asset_paths
+      - process_diagram_paths
+      - release_notes_path
+      - code_repo_path
       - ado_discussion_path
     secondary_sources:
       statement: >
-        User story description and acceptance criteria are the only source of a
-        test case. SDD, FDD, and a supplied ADO discussion extract may explain
-        intent for behavior the story already states. They are not acceptance
-        criteria. Behavior that appears only in a secondary source opens a
-        clarification and does not become a case.
-      kinds: [sdd, fdd, ado_discussion]
+        User story description and acceptance criteria remain the primary
+        source of a test case. Cited standard D365 behavior from the resolved
+        application profile, sitemap, OOB recipe, Learn citation, SDD, FDD,
+        TDD, customization note, process diagram, existing test asset, or
+        release note may support an applicable validation, negative, boundary,
+        limit, workflow, posting/sync, or failure case. Uncited product memory
+        is forbidden. Behavior that appears only as an uncited secondary claim
+        opens a clarification and does not become a case. A code repo is
+        read-only evidence for a customization the story already names.
+      kinds: [sdd, fdd, tdd, customization, existing_test_asset, process_diagram, release_notes, ado_discussion]
     enrich_script: scripts/enrich-msd-source-stories.py
     intake_safety: >
       Scan consultant_story_excel and clarification_paths with intake-safety before enrich.
@@ -593,11 +612,16 @@ test_types:
     - Negative / Commercial
     - Negative / Alternate
     - Negative / Integration
+    - Validation
+    - Boundary
+    - Failure
   selection_rule: >
     Use positive_default for the happy-path case. For the exception case, use a
     more specific Negative / * value only when the user-story AC or description
     names that class (constraint, compliance, commercial, alternate path,
-    integration). Otherwise use exception_default. Do not invent a class.
+    integration). Use Validation, Boundary, or Failure when that companion
+    type matches the cited scenario. Otherwise use exception_default. Do not
+    invent a class.
 
 priority:
   allowed: [Critical, High, Medium]
@@ -644,15 +668,20 @@ generation:
       criterion is its own case: each named actor, each or of entry points,
       each or of fields, each or of association, and each attribute that can
       be maintained after create. The primary form path can carry the
-      minimum-field create. When the criterion implies a branch and does not
-      say what the system does, write a blocked shell. The expected result
-      says clarification is required, the step expected result says To be
-      confirmed, and the description cites Q-{story id}-{nn}. Do not invent
-      the message, the region, or the list. Do not withhold the cases whose
-      outcomes are already stated. A named actor stays named. Do not collapse
-      named actors to a generic authorized user. Do not open a Negative or
-      Edge case solely because the story class has an empty slot. Do not
-      merge sibling stories.
+      minimum-field create. Cited standard D365 behavior for the resolved
+      application may generate applicable validation, negative, boundary,
+      limit, workflow, posting/sync, and failure cases even when the story
+      does not spell out the failure sentence. Uncited product memory is
+      forbidden. When the criterion implies a branch and neither the story
+      nor a cited standard source says what the system does, write a blocked
+      shell. The expected result says clarification is required, the step
+      expected result says To be confirmed, and the description cites
+      Q-{story id}-{nn}. Do not invent the message, the region, or the list.
+      Do not withhold the cases whose outcomes are already stated. A named
+      actor stays named. Do not collapse named actors to a generic authorized
+      user. Do not open a Negative or Edge case solely because the story
+      class has an empty slot and no citation exists. Do not merge sibling
+      stories.
     per_criterion:
       - path_type: Happy
         test_type_key: positive_default
@@ -662,14 +691,21 @@ generation:
         when: the criterion states a condition or rule-based branch
       - path_type: Negative
         test_type_key: exception_default
-        when: the criterion states what the system does on a validation failure, missing input, or invalid transition
+        when: the criterion states what the system does on a validation failure, missing input, or invalid transition, or cited standard D365 behavior for the resolved application supports that failure
       - path_type: Edge
         test_type_key: exception_default
-        when: the criterion states a boundary such as a limit, a duplicate, or an empty value, and what the system does
+        when: the criterion states a boundary such as a limit, a duplicate, or an empty value, and what the system does, or cited standard D365 behavior names that limit
+      - path_type: Validation
+        test_type_key: exception_default
+        when: a cited required-field, invalid-data, or business-rule validation applies to the story transaction
+      - path_type: Failure
+        test_type_key: exception_default
+        when: a cited failure or exception path applies and the exact message is verified or the blocking behavior is described without inventing the message
     exception_if_no_evidence: >
-      A mandatory-field rule that does not say what the system does is not a
-      negative case. Record a requirement gap. missing_branch stays
-      non-blocking. The gap status BLOCKED means that validation was not written.
+      A mandatory-field rule that does not say what the system does, and that
+      no cited standard source supports, is not a negative case. Record a
+      requirement gap. missing_branch stays non-blocking. The gap status
+      BLOCKED means that validation was not written.
   story_classification:
     module: scripts/msd_story_classification.py
     classes:
@@ -701,9 +737,12 @@ generation:
       - User Story Type Customization/OOB without that statement → Customization.
       - Column and text do not support a class → no class and a gap Story type not identified. Plan only stated branches.
     oob_rule: >
-      OOB coverage is the happy path plus validations the story states.
-      Do not add a negative, conditional, or edge case the story does not state,
-      and do not open a gap for that unstated slot.
+      OOB coverage is the happy path plus validations the story states and
+      applicable cited standard D365 behavior for the resolved application.
+      Do not add a negative, conditional, or edge case from uncited product
+      memory. A cited standard validation, boundary, limit, or failure may
+      be written even when the story does not spell out the failure sentence.
+      Do not open a gap for an unstated slot that no citation supports.
     integration_facts:
       - source_system
       - target_system
@@ -1217,8 +1256,41 @@ validation:
   mandatory_flow: >
     Agents must not hand-author the workbook. Persist case objects to JSON, then run
     `python scripts/msd_test_case_xlsx.py write --json <rows.json> --out <out.xlsx>`,
-    then `python scripts/validate-msd-test-case-xlsx.py --xlsx <out.xlsx> --cases-json <rows.json>`.
+    then `python scripts/write_functional_tc_companion.py --cases <rows.json> --out <companion.xlsx>`,
+    then `python scripts/validate-msd-test-case-xlsx.py --xlsx <out.xlsx> --cases-json <rows.json> --companion <companion.xlsx>`.
     Exit non-zero blocks Done.
+  functional_expected:
+    enabled: true
+    executable_forbidden:
+      - To be confirmed
+      - TBD
+      - TBC
+      - Expected result pending
+      - System should work correctly
+      - Validation should be successful
+      - System should display an error
+      - Appropriate error message should appear
+      - Transaction should be processed successfully
+      - As expected
+      - User should be able to proceed
+      - Verify the result
+      - Check the status
+    blocked_shell_allows_to_be_confirmed: true
+  citation_types:
+    - US
+    - AC
+    - SDD
+    - FDD
+    - TDD
+    - CUST
+    - ASSET
+    - DIAG
+    - REL
+    - ADO
+    - CQ
+    - BR
+    - OOB
+    - STD
 
 output_paths:
   extraction_notes: "artifacts/intake/test_cases/<YYYY-MM-DD>-msd-test-case-extraction.md"
@@ -1227,6 +1299,20 @@ output_paths:
   # <FeatureName> is the user_story_excel stem. Same stem rules as the user-story public workbook.
   # A file named <date>_UserStory_<FeatureName>.xlsx keeps that FeatureName.
   public_xlsx: "artifacts/intake/test_cases/<YYYY-MM-DD>_TestCases_<FeatureName>.xlsx"
+  companion_xlsx: "Sprints/Sprint_1/<feature>/<YYYY-MM-DD>_FunctionalTestCases_<FeatureName>.xlsx"
   validation_report: "artifacts/intake/test_cases/<YYYY-MM-DD>-msd-test-case-validation.json"
   working_register_csv: "artifacts/intake/test_cases/<YYYY-MM-DD>-msd-test-cases-working.csv"
   clarification_log: "artifacts/intake/test_cases/<YYYY-MM-DD>-msd-clarification-log.md"
+companion_workbook:
+  statement: >
+    The public ADO sheet stays Test Cases with TC-{story}-{nnn}. The companion
+    workbook is a separate consultant file. It does not add columns to the ADO
+    sheet. Playwright stays on the ADO sheet.
+  writer: scripts/write_functional_tc_companion.py
+  sheets:
+    - Cases
+    - AC Traceability
+    - Coverage Summary
+    - Clarification Register
+  consultant_id: "TC{Module}{Process}_{Sequence}"
+  ado_id: "TC-{story}-{nnn}"

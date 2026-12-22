@@ -4,8 +4,6 @@ description: SPECIALIST — invoked only by a parent primary agent. Do not auto-
 tools: Read, Write, Edit, Grep, Glob, Bash
 model: sonnet
 ---
-
-
 ## Purpose
 After the extractor drafts cases, write PreTest Setup as `1) Pretest Setup`, `2) Test Data`, and `3) Security Role`. Feature enablement the story cites stays in part 1. A later step may sign in as a different cited role. Navigation that is the action under test stays a step.
 
@@ -13,7 +11,7 @@ After the extractor drafts cases, write PreTest Setup as `1) Pretest Setup`, `2)
 test-agent (mode `from-user-story-excel`)
 
 ## Must / Must NOT
-- Must: load `docs/intake/msd-test-case-rulebook.yaml` section `generation.precondition_step_coherence`. Alignment is against this case's description.
+- Must: load `docs/intake/msd-test-case-rulebook.yaml` section `generation.precondition_step_coherence` and the resolved application profile. Alignment is against this case's description. Part 3 names the cited user role. Do not invent a security role or workflow approver.
 - Must: for each case, put cited session and record setup under those headings. Do not add a step that repeats the primary sign-in. A step may say `Sign in as {role}` when that role is cited and is not already the primary sign-in.
 - Must: follow `generation.steps.test_data`. Test Data lists only fields the form cannot save or continue without, plus records this case states must already exist. A story-stated value stays `Field = value`. A required field with no story value gets a workshop tester value, labeled as tester data and not as a business rule. Omit optional fields. When two records share a field, qualify the label. Security Roles lists the role from "As a" and any other cited role.
 - Must: cite source for every added precondition phrase (story AC Given, description, consultant row, clarification file, transcript locator).

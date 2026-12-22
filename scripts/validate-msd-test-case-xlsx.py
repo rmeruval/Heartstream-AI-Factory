@@ -89,6 +89,10 @@ def main() -> int:
         action="store_true",
         help="Enforce OOB expansion against the CRM, FNO, SCM, and Dual-write recipe libraries.",
     )
+    parser.add_argument(
+        "--companion",
+        help="Optional consultant companion workbook. Validated when supplied.",
+    )
     add_register_arguments(parser)
     args = parser.parse_args()
 
@@ -141,6 +145,16 @@ def main() -> int:
                 critical += len(distinct_findings)
         except Exception as exc:  # noqa: BLE001
             findings.append(f"distinct outcome check error: {exc}")
+            critical += 1
+    if args.companion:
+        try:
+            from write_functional_tc_companion import validate_companion
+
+            companion_findings = validate_companion(Path(args.companion), cases or None)
+            findings.extend(companion_findings)
+            critical += len(companion_findings)
+        except Exception as exc:  # noqa: BLE001
+            findings.append(f"companion workbook check error: {exc}")
             critical += 1
     status = "FAIL" if critical else "PASS"
     result = {
