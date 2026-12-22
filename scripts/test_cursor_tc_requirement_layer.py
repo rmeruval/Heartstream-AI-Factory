@@ -124,11 +124,13 @@ def test_role_questions_require_explicit_security_evidence(tmp: Path) -> None:
     ]
     _write_stories(paths["stories"], *stories)
     original = paths["stories"].read_bytes()
-    assert _prepare(paths) == 0
+    assert _prepare(paths) == 2
     assert paths["stories"].read_bytes() == original
     questions = _questions(paths)
     assert questions == ["What geographic attributes determine district manager assignment?"]
     assert all("role" not in question.lower() and "authorized" not in question.lower() for question in questions)
+    gaps = json.loads(paths["gaps"].read_text(encoding="utf-8"))["gaps"]
+    assert all(gap["blocking"] is True and gap["withholds_workbook"] is True for gap in gaps)
 
     paths = _paths(tmp / "security")
     stories = [
@@ -152,9 +154,13 @@ def test_role_questions_require_explicit_security_evidence(tmp: Path) -> None:
         ),
     ]
     _write_stories(paths["stories"], *stories)
-    assert _prepare(paths) == 0
+    assert _prepare(paths) == 2
     questions = _questions(paths)
     assert questions == ["Which roles can view, create, edit, assign, and delete leads within each region?"]
+    gaps = json.loads(paths["gaps"].read_text(encoding="utf-8"))["gaps"]
+    assert gaps[0]["kind"] == "missing_security"
+    assert gaps[0]["blocking"] is True and gaps[0]["withholds_workbook"] is True
+    assert layer.main(["generation-gate", "--gaps", str(paths["gaps"])]) == 2
     rules = json.loads(paths["rules"].read_text(encoding="utf-8"))["rules"]
     assert any("Only authorized users may approve lead reassignment requests." in rule["rule"] for rule in rules)
     assert any(rule.get("coverage") == "generic_authorized_and_unauthorized_user" for rule in rules)
@@ -216,10 +222,14 @@ def test_tester_execution_and_observable_outcome_gaps(tmp: Path) -> None:
     ]
     _write_stories(paths["stories"], *stories)
     original = paths["stories"].read_bytes()
-    assert _prepare(paths) == 0
+    assert _prepare(paths) == 2
     assert paths["stories"].read_bytes() == original
     gaps = json.loads(paths["gaps"].read_text(encoding="utf-8"))["gaps"]
-    assert all(gap["blocking"] is False and gap["withholds_workbook"] is False and gap["status"] == "open" for gap in gaps)
+    assert all(gap["blocking"] is True and gap["withholds_workbook"] is True and gap["status"] == "open" for gap in gaps)
+    assert layer.main(["generation-gate", "--gaps", str(paths["gaps"])]) == 2
+    register = json.loads(paths["register"].read_text(encoding="utf-8"))
+    assert register["items"]
+    assert all(item["blocking"] is True and item["condition"] == "requirement_gap" for item in register["items"])
     assert {gap["question"] for gap in gaps} == {
         "Which fields are mandatory before qualification?",
         "What should the tester observe when qualification is prevented because a mandatory field is missing?",
@@ -258,7 +268,7 @@ def test_tester_execution_and_observable_outcome_gaps(tmp: Path) -> None:
             "- User opens the opportunity.\n",
         ),
     )
-    assert _prepare(defined) == 0
+    assert _prepare(defined) == 2
     defined_questions = _questions(defined)
     assert defined_questions == ["Which fields are mandatory?"]
     assert all("observe" not in question.lower() for question in defined_questions)
@@ -276,11 +286,12 @@ def test_evidence_gap_asks_for_the_missing_condition(tmp: Path) -> None:
     )
     _write_stories(paths["stories"], story)
     original = paths["stories"].read_bytes()
-    assert _prepare(paths) == 0
+    assert _prepare(paths) == 2
     assert paths["stories"].read_bytes() == original
     gaps = json.loads(paths["gaps"].read_text(encoding="utf-8"))["gaps"]
     assert len(gaps) == 1
     assert gaps[0]["kind"] == "missing_condition"
+    assert gaps[0]["blocking"] is True and gaps[0]["withholds_workbook"] is True
     assert gaps[0]["evidence_quote"] == evidence
     assert gaps[0]["question"] == "Under what conditions may a disqualified lead be reactivated?"
     assert "is allowed" not in gaps[0]["question"]
@@ -299,7 +310,8 @@ def test_clarification_is_stored_separately_and_is_immutable(tmp: Path) -> None:
     )
     _write_stories(paths["stories"], story)
     original = paths["stories"].read_text(encoding="utf-8")
-    assert _prepare(paths) == 0
+    assert _prepare(paths) == 2
+    assert layer.main(["generation-gate", "--gaps", str(paths["gaps"])]) == 2
     response = "No. Assets must have Net Book Value = 0 before scrapping."
     assert layer.main(
         [
@@ -399,9 +411,10 @@ def test_specific_evidence_questions(tmp: Path) -> None:
     story = _story("1842", "Qualify and assign leads.", description, "- User saves the lead.\n")
     _write_stories(paths["stories"], story)
     original = paths["stories"].read_bytes()
-    assert _prepare(paths) == 0
+    assert _prepare(paths) == 2
     assert paths["stories"].read_bytes() == original
-    questions = {gap["kind"]: gap["question"] for gap in json.loads(paths["gaps"].read_text(encoding="utf-8"))["gaps"]}
+    gaps = json.loads(paths["gaps"].read_text(encoding="utf-8"))["gaps"]
+    questions = {gap["kind"]: gap["question"] for gap in gaps}
     assert questions["missing_definition"] == "What criteria determine whether a lead qualifies as a Large Enterprise Lead?"
     assert questions["missing_validation"] == "What conditions must be satisfied for a lead to be considered qualified?"
     assert questions["missing_integration"] == (
@@ -411,6 +424,11 @@ def test_specific_evidence_questions(tmp: Path) -> None:
     assert questions["missing_exception"] == "What should occur when duplicate leads are detected?"
     assert questions["ambiguity"] == "Does Corporate Account Manager refer to a security role, a business role, or both?"
     assert all("is allowed" not in question for question in questions.values())
+    by_kind = {gap["kind"]: gap for gap in gaps}
+    assert by_kind["missing_exception"]["blocking"] is False
+    assert by_kind["missing_exception"]["withholds_workbook"] is False
+    assert by_kind["missing_definition"]["blocking"] is True
+    assert by_kind["missing_validation"]["withholds_workbook"] is True
 
 
 def test_contradiction_does_not_pick_a_side(tmp: Path) -> None:
@@ -448,7 +466,7 @@ def test_traceability_requires_a_real_source(tmp: Path) -> None:
         "- User selects asset.\n- User clicks Scrap.\n- Asset status changes to Scrapped.\n",
     )
     _write_stories(paths["stories"], story)
-    assert _prepare(paths) == 0
+    assert _prepare(paths) == 2
     response = "No. Assets must have Net Book Value = 0 before scrapping."
     layer.main(
         [
@@ -558,6 +576,80 @@ def test_changed_source_fails_the_immutability_check(tmp: Path) -> None:
     ) == 1
 
 
+def test_missing_fdd_stays_non_blocking(tmp: Path) -> None:
+    paths = _paths(tmp)
+    story = _story("1842", "User can scrap an asset.", "The user scraps an asset.", "- User selects asset.\n")
+    _write_stories(paths["stories"], story)
+    index = tmp / "design-index.json"
+    index.write_text(
+        json.dumps(
+            {
+                "stories": [{"source_locator": "stories.json#row-2", "sdd": None, "fdd": None}],
+                "findings": [
+                    {
+                        "kind": "design_document_unmatched",
+                        "blocking": False,
+                        "description": "No functional design document matches this feature.",
+                        "question": "No functional design document matches this feature.",
+                        "evidence_quote": "User can scrap an asset.",
+                        "story_locator": "stories.json#row-2",
+                        "source_path": str(paths["stories"]),
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    assert _prepare(paths, ["--design-index", str(index)]) == 0
+    gaps = json.loads(paths["gaps"].read_text(encoding="utf-8"))["gaps"]
+    fdd = [gap for gap in gaps if gap["kind"] in {"design_document_unmatched", "design_document_missing_fdd"}]
+    assert fdd
+    assert all(gap["blocking"] is False and gap["withholds_workbook"] is False for gap in fdd)
+    assert layer.main(["generation-gate", "--gaps", str(paths["gaps"])]) == 0
+
+
+def test_unsettled_scope_and_example_only_list_withhold(tmp: Path) -> None:
+    paths = _paths(tmp)
+    story = _story(
+        "103823",
+        "Monitor financial performance",
+        "Management reporting of cost and revenue after allocation",
+        "Actual vs prior period (and budget when the Budgeting feature is in scope) comparisons are available.\n"
+        "Key KPIs (e.g., gross margin %, subscription vs device revenue) are agreed with Heartstream Finance and included.\n",
+    )
+    _write_stories(paths["stories"], story)
+    assert _prepare(paths) == 2
+    gaps = json.loads(paths["gaps"].read_text(encoding="utf-8"))["gaps"]
+    kinds = {gap["kind"] for gap in gaps}
+    assert "unsettled_scope" in kinds
+    assert "example_only_list" in kinds
+    quotes = " ".join(gap["evidence_quote"] for gap in gaps)
+    assert "when the Budgeting feature is in scope" in quotes
+    assert "e.g., gross margin %" in quotes
+    assert all(gap["blocking"] is True and gap["withholds_workbook"] is True for gap in gaps)
+    assert layer.main(["generation-gate", "--gaps", str(paths["gaps"])]) == 2
+
+
+def test_waived_gap_stores_no_rule(tmp: Path) -> None:
+    paths = _paths(tmp)
+    story = _story(
+        "1842",
+        "Reactivate a disqualified lead.",
+        "A disqualified lead may be reactivated.",
+        "- User opens the lead.\n- User reactivates the lead.\n",
+    )
+    _write_stories(paths["stories"], story)
+    assert _prepare(paths) == 2
+    assert layer.main(["waive-gap", "--gaps", str(paths["gaps"]), "--gap", "GAP-001", "--reason", "Operator waived the missing condition."]) == 0
+    gaps = json.loads(paths["gaps"].read_text(encoding="utf-8"))["gaps"]
+    rules = json.loads(paths["rules"].read_text(encoding="utf-8"))["rules"]
+    clarifications = json.loads(paths["clarifications"].read_text(encoding="utf-8"))["clarifications"]
+    assert gaps[0]["status"] == "waived"
+    assert clarifications == []
+    assert all(not str(rule.get("source") or "").startswith("CQ-") for rule in rules)
+    assert layer.main(["generation-gate", "--gaps", str(paths["gaps"])]) == 0
+
+
 def test_claude_command_uses_the_requirement_layer() -> None:
     command = (ROOT / ".claude" / "commands" / "generate-test-cases-from-user-stories.md").read_text(encoding="utf-8")
     assert "cursor_tc_requirement_layer" in command
@@ -593,6 +685,12 @@ def main() -> None:
         test_traceability_requires_a_real_source(Path(folder) / "trace")
     with tempfile.TemporaryDirectory() as folder:
         test_changed_source_fails_the_immutability_check(Path(folder) / "mutate")
+    with tempfile.TemporaryDirectory() as folder:
+        test_missing_fdd_stays_non_blocking(Path(folder) / "missing-fdd")
+    with tempfile.TemporaryDirectory() as folder:
+        test_unsettled_scope_and_example_only_list_withhold(Path(folder) / "scope")
+    with tempfile.TemporaryDirectory() as folder:
+        test_waived_gap_stores_no_rule(Path(folder) / "waive")
     test_claude_command_uses_the_requirement_layer()
     print("PASS")
 

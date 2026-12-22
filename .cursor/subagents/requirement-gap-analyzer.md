@@ -15,6 +15,7 @@ test-agent (mode `from-user-story-excel`). Runs after prepare and before msd-tes
 - Must: reject a role, access, permission, ownership, visibility, or security question unless the evidence quote itself contains that security or authorization language and does not name the allowed roles or permissions. A user action, assignment, reactivation, or state change is not that evidence.
 - Must: reject a role question whose only actor is a generic authorized user, authorized users, permitted user, permitted users, approved user, or approved users. That phrase is a stated requirement. Keep a role question when the quote depends on a role, permission set, security group, or approval authority and does not identify it.
 - Must: keep a contradiction gap when two sources disagree. Do not pick a side and do not derive a rule from either side.
+- Must: keep an unsettled `when ... in scope` branch and an example-only agreed list as blocking full-step gaps. Evidence quotes stay verbatim. Missing FDD and missing exception evidence stay non-blocking.
 - Must NOT: rewrite a story so that a clarification becomes part of the title, description, or acceptance criteria.
 - Must NOT: author test cases. Must NOT: answer or waive a blocking row.
 

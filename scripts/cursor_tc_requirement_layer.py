@@ -62,6 +62,17 @@ GAP_KINDS = (
     "missing_business_rule",
     "ambiguity",
     "contradiction",
+    "unsettled_scope",
+    "example_only_list",
+)
+# Full-step gaps withhold Act. Missing FDD and missing exception text do not.
+NON_WITHHOLDING_KINDS = frozenset(
+    {
+        "missing_exception",
+        "missing_exception_evidence",
+        "design_document_missing_fdd",
+        "design_document_unmatched",
+    }
 )
 
 _AC_LEADING = re.compile(r"^(?:[-*•]|\d+[.)])\s+")
@@ -161,6 +172,12 @@ _CUES: tuple[tuple[str, re.Pattern[str], str], ...] = (
         "the calculation or threshold",
     ),
 )
+_WHEN_IN_SCOPE = re.compile(
+    r"\bwhen\s+(?:the\s+)?(?P<subject>.+?)\s+is\s+in\s+scope\b",
+    re.I,
+)
+_EXAMPLE_CUE = re.compile(r"(?:e\.g\.|eg\.|\bfor example\b)", re.I)
+_AGREED_LIST = re.compile(r"\b(?:agreed|key kpis?|kpis?)\b", re.I)
 _STOP = frozenset(
     """
     a an the and or for with from that this user can may must shall not cannot
@@ -867,11 +884,35 @@ def _article(text: str) -> str:
     return re.sub(r"^(A|An|The)\b", lambda match: match.group(1).lower(), cleaned, count=1)
 
 
+def _scope_and_example_questions(sentence: str) -> list[tuple[str, str, str]]:
+    """Ask when a branch or an agreed list is named and not settled. Quotes stay verbatim."""
+    found: list[tuple[str, str, str]] = []
+    scoped = _WHEN_IN_SCOPE.search(sentence)
+    if scoped:
+        subject = scoped.group("subject").strip(" .\"'")
+        found.append(
+            (
+                "unsettled_scope",
+                "A branch is stated only when a named condition is in scope, and that scope is not settled.",
+                f'Is "{subject}" in scope for this story? The source states this outcome only when that condition is in scope.',
+            )
+        )
+    if _EXAMPLE_CUE.search(sentence) and _AGREED_LIST.search(sentence):
+        found.append(
+            (
+                "example_only_list",
+                "An agreed list is named with examples only, and the agreed items are not stated.",
+                "Which items are on the agreed list named in this requirement?",
+            )
+        )
+    return found
+
+
 def _evidence_questions(sentence: str, context: str) -> list[tuple[str, str, str]]:
     """Return evidence-backed gaps. A capability name alone returns nothing."""
+    found: list[tuple[str, str, str]] = _scope_and_example_questions(sentence)
     if _CLICK_STEP.search(sentence):
-        return []
-    found: list[tuple[str, str, str]] = []
+        return [item for item in found if not _BANNED_QUESTION.search(item[2])]
     classified = _CLASSIFIED.search(sentence.strip())
     if classified:
         subject = classified.group("subject").lower()
@@ -999,8 +1040,8 @@ def _gap(
         "conflicting_quote": conflicting_quote,
         "question": question,
         "status": "open",
-        "blocking": kind == "contradiction",
-        "withholds_workbook": kind == "contradiction",
+        "blocking": kind not in NON_WITHHOLDING_KINDS,
+        "withholds_workbook": kind not in NON_WITHHOLDING_KINDS,
         "related_clarification": None,
         "story_locator": story_locator,
     }
@@ -1127,9 +1168,12 @@ def _design_document_gaps(corpus: dict[str, Any]) -> list[dict[str, Any]]:
     for finding in findings:
         if not isinstance(finding, dict):
             continue
+        kind = str(finding.get("kind") or "design_document_unmatched")
         blocking = finding.get("blocking") is True
+        if kind in NON_WITHHOLDING_KINDS or kind.endswith("missing_fdd"):
+            blocking = False
         gap = _gap(
-            kind=str(finding.get("kind") or "design_document_unmatched"),
+            kind=kind,
             description=str(finding.get("description") or ""),
             source="Design document",
             source_path=str(finding.get("source_path") or ""),
@@ -1306,7 +1350,11 @@ def mirror_resolutions(
 
 
 def generation_blocked(gaps: list[dict[str, Any]]) -> bool:
-    """A source contradiction stops Act. An implied unsettled branch is a blocked shell."""
+    """True while any open gap withholds the workbook.
+
+    Full-step gaps, unsettled in-scope branches, example-only agreed lists, and
+    source conflicts withhold Act. Missing FDD and missing exception text do not.
+    """
     for gap in gaps:
         if gap.get("status") != "open":
             continue
@@ -1702,7 +1750,7 @@ def main(argv: list[str] | None = None) -> int:
     prep.add_argument("--manifest", required=True)
     prep.add_argument("--register")
 
-    gate = sub.add_parser("generation-gate", help="Exit 2 while any blocking gap is open.")
+    gate = sub.add_parser("generation-gate", help="Exit 2 while any open gap withholds the workbook.")
     gate.add_argument("--gaps", required=True)
 
     record = sub.add_parser("record-clarification", help="Store one operator response verbatim and derive a rule from it.")

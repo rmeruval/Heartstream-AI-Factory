@@ -64,9 +64,10 @@ question. Do not choose fields from memory of the product.
 
 ## When there is no recipe
 
-Do not improvise. Keep the story's sentence, set the case Description to
-`Execution Status: Blocked - Pending Clarification`, and open a non-blocking
-`oob_recipe_missing` question naming the action.
+Do not improvise. `scripts/preauthor_click_path.py` opens a blocking
+`oob_recipe_missing` question naming the action before case JSON. After an
+answer, write the confirmed click path or the named sitemap page. After a
+waive, that case may stay a blocked shell.
 
 ## Citation
 

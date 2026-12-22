@@ -53,9 +53,10 @@ This skill supplies only the Dual-write action. The source and target actions co
 
 ## When there is no recipe
 
-Keep the story's sentence, set Description to `Execution Status: Blocked - Pending Clarification`,
-and open a non-blocking `oob_recipe_missing` question. Unstated fields on a recipe form:
-non-blocking `oob_fields_unconfirmed`. Write `Enter the required fields using Test Data.`
+`scripts/preauthor_click_path.py` opens a blocking `oob_recipe_missing` question
+before case JSON. After an answer, write the confirmed click path or the named
+sitemap page. After a waive, that case may stay a blocked shell. Unstated fields
+on a recipe form: non-blocking `oob_fields_unconfirmed`. Write `Enter the required fields using Test Data.`
 
 ## Citation
 

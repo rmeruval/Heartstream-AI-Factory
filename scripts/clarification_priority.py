@@ -64,6 +64,7 @@ CONDITION_CATEGORY = {
     "evaluation_conflict": "requirement_conflict",
     "scope_boundary": "scope_ambiguity",
     "uncited_term": "missing_decision",
+    "oob_recipe_missing": "missing_decision",
     "requirement_gap": "missing_decision",
     "missing_exception_evidence": "exception_gap",
     "missing_catalog": "catalog_gap",

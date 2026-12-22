@@ -38,8 +38,9 @@ applicable positive, negative, validation, boundary, limit, workflow,
 posting/sync, and failure cases even when the story does not spell out the
 failure sentence.
 
-Uncited product memory is forbidden. A missing citation is a gap or blocked
-shell. An unverified exact message is never quoted.
+Uncited product memory is forbidden. A missing citation is a blocking gap
+before case JSON. After a waive, that case may remain a blocked shell. An
+unverified exact message is never quoted.
 
 One positive case per acceptance criterion. Do not add a case only to raise
 the count. Workflow cases only when the story, design, or cited configuration
