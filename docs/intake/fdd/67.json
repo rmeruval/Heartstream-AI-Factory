@@ -1,0 +1,1649 @@
+{
+  "schema_version": "1.0",
+  "application": "CRM",
+  "feature_code": "67",
+  "feature_name": "Lead Scoring & Qualification",
+  "fdd_title": "Lead Scoring & Qualification",
+  "annexure_feature": "Annexure 67 / Feature 115273",
+  "aliases": [
+    "115273",
+    "67",
+    "67-Lead_Scoring_Qualification_FDD_V 01.docx",
+    "Annexure 67 / Feature 115273",
+    "Lead Scoring & Qualification"
+  ],
+  "source_path": "C:\\Users\\314653\\Documents\\Heartstream-AI-Factory\\inputs\\design\\CRM\\FDD\\67-Lead_Scoring_Qualification_FDD_V 01.docx",
+  "source_filename": "67-Lead_Scoring_Qualification_FDD_V 01.docx",
+  "source_sha256": "2dfbd97665d8f2db3d16da282892f933e3b88da4423aab1bec5b9147bb2df118",
+  "built_at": "2026-12-24T11:48:14Z",
+  "story_ids": [
+    "110464",
+    "110465",
+    "110466",
+    "110467",
+    "110468",
+    "110471",
+    "110473",
+    "110475",
+    "110476",
+    "110477",
+    "110478",
+    "110479",
+    "116775",
+    "119104",
+    "121020"
+  ],
+  "cover": {
+    "Project ID": "TBD",
+    "Project Name": "HeartStream D365 Customer Engagement Implementation",
+    "Customer": "HeartStream",
+    "Module": "Dynamics 365 Customer Engagement (Sales: Lead Management)",
+    "FDD Title": "Lead Scoring & Qualification",
+    "Annexure / Feature": "Annexure 67 / Feature 115273",
+    "Workshop": "68435: CRM - WS-CE-07 - WS-CE-07-A - 08 October 2026",
+    "Reference User Stories": "110464, 110465, 110466, 110467, 110468, 110471, 110473, 110475, 110476, 110477, 110478, 121020",
+    "Document Version": "1.2",
+    "Prepared Date": "01 December 2026",
+    "Approved By": "TBD"
+  },
+  "sections": [
+    {
+      "id": "SEC-000",
+      "heading": "Preamble",
+      "level": 0,
+      "story_ids": [],
+      "mentioned_ids": [
+        "110464",
+        "110465",
+        "110466",
+        "110467",
+        "110468",
+        "110471",
+        "110473",
+        "110475",
+        "110476",
+        "110477",
+        "110478",
+        "115273",
+        "121020",
+        "68435"
+      ],
+      "locator": "preamble",
+      "paragraphs": [],
+      "tables": [
+        {
+          "headers": [
+            "Project ID",
+            "TBD"
+          ],
+          "rows": [
+            [
+              "Project Name",
+              "HeartStream D365 Customer Engagement Implementation"
+            ],
+            [
+              "Customer",
+              "HeartStream"
+            ],
+            [
+              "Module",
+              "Dynamics 365 Customer Engagement (Sales: Lead Management)"
+            ],
+            [
+              "FDD Title",
+              "Lead Scoring & Qualification"
+            ],
+            [
+              "Annexure / Feature",
+              "Annexure 67 / Feature 115273"
+            ],
+            [
+              "Workshop",
+              "68435: CRM - WS-CE-07 - WS-CE-07-A - 08 October 2026"
+            ],
+            [
+              "Reference User Stories",
+              "110464, 110465, 110466, 110467, 110468, 110471, 110473, 110475, 110476, 110477, 110478, 121020"
+            ],
+            [
+              "Document Version",
+              "1.2"
+            ],
+            [
+              "Prepared Date",
+              "01 December 2026"
+            ],
+            [
+              "Approved By",
+              "TBD"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SEC-001",
+      "heading": "Introduction",
+      "level": 1,
+      "story_ids": [],
+      "mentioned_ids": [],
+      "locator": "heading:Introduction",
+      "paragraphs": [],
+      "tables": []
+    },
+    {
+      "id": "SEC-002",
+      "heading": "1.1 Scope",
+      "level": 2,
+      "story_ids": [],
+      "mentioned_ids": [
+        "110479",
+        "115273"
+      ],
+      "locator": "heading:1.1 Scope",
+      "paragraphs": [
+        "This Functional Design Document defines the future-state design for how HeartStream sales users capture, score, qualify, route and disqualify leads in Microsoft Dynamics 365 Customer Engagement. It covers Feature 115273 (Lead Scoring & Qualification, Annexure 67) and the user stories listed in Section 14. The design applies globally across direct and partner-led business. Regional variations are called out where they have been raised.",
+        "The design is limited to the 14 active user stories listed in Section 14 and the feature 115273 description. Story 110479 has moved to the Opportunity FDD. Steps that are not stated in those sources are not included."
+      ],
+      "tables": []
+    },
+    {
+      "id": "SEC-003",
+      "heading": "1.2 Objective",
+      "level": 2,
+      "story_ids": [],
+      "mentioned_ids": [],
+      "locator": "heading:1.2 Objective",
+      "paragraphs": [
+        "The objective is to keep low-quality and duplicate records out of the pipeline and to apply one consistent lead-to-opportunity process across direct and partner business. Every lead must have a source and complete inquiry details. Leads are prioritised with an adjustable score. Qualification happens only when the defined criteria are met. Each qualified lead has a clear owner and partner, and qualification does not create an uncontrolled customer account."
+      ],
+      "tables": []
+    },
+    {
+      "id": "SEC-004",
+      "heading": "1.3 Business Context",
+      "level": 2,
+      "story_ids": [],
+      "mentioned_ids": [
+        "115273"
+      ],
+      "locator": "heading:1.3 Business Context",
+      "paragraphs": [
+        "HeartStream's business model is predominantly indirect. Sales representatives belong to distributor organisations rather than HeartStream, and Europe has no direct sales. North America receives approximately 300 leads per month from campaigns, trade shows, web inquiries and leads created by district managers, with less than 5% direct lead volume.",
+        "Qualification and routing are performed manually today. Much of the initial qualification is performed by Taylor Dezotell, after which district managers assign leads to partners based on geography, expertise, coverage and capacity. Pipedrive was introduced in North America in January as a temporary, manually maintained tool, and Dynamics 365 is intended to support the future state. Partners work and maintain assigned leads in ZINFI. (Source: feature 115273 description and the user stories listed in Section 14.)"
+      ],
+      "tables": []
+    },
+    {
+      "id": "SEC-005",
+      "heading": "Functional Scope",
+      "level": 1,
+      "story_ids": [],
+      "mentioned_ids": [
+        "110464",
+        "110465",
+        "110466",
+        "110467",
+        "110468",
+        "110471",
+        "110473",
+        "110475",
+        "110476",
+        "110477",
+        "110478",
+        "116775",
+        "119104",
+        "121020"
+      ],
+      "locator": "heading:Functional Scope",
+      "paragraphs": [],
+      "tables": [
+        {
+          "headers": [
+            "User Story #",
+            "Title",
+            "Description"
+          ],
+          "rows": [
+            [
+              "110464",
+              "Capture Complete Lead Inquiry Details for Consistent Qualification",
+              "Capture the required inquiry details and check mandatory fields before qualification."
+            ],
+            [
+              "110465",
+              "Configure Standardized Lead Sources for Tracking and Reporting",
+              "Select one standard lead source per lead and report lead volume by source."
+            ],
+            [
+              "110466",
+              "Qualify Leads Using Mandatory Budget, Timeline, Buyer, Quantity, and Purchase-Intent Criteria",
+              "Block qualification until the mandatory criteria are met."
+            ],
+            [
+              "110467",
+              "Assign Leads to the Correct District Manager by Geography and Coverage",
+              "Assign qualified leads manually to a district manager or strategic account manager by region."
+            ],
+            [
+              "110468",
+              "District Managers select and Assign the Best-Fit Distributor Partner to Each Lead",
+              "Select an active account with Account Type = Partner on the lead."
+            ],
+            [
+              "110471",
+              "Score and Prioritize Leads Using Configurable Business Criteria",
+              "Give each lead a 1-5 score for manual prioritisation (Gap; see Section 5)."
+            ],
+            [
+              "110473",
+              "Restrict Lead Access and Editing by Region, Role, and Authorization",
+              "Control visibility and editing by BU, role and record ownership."
+            ],
+            [
+              "110475",
+              "Strategic account managers can manage, Assign to partners, and Collaborate on Enterprise Leads",
+              "SAMs own and triage enterprise leads, assign partners and share leads with district managers."
+            ],
+            [
+              "110476",
+              "Configure Standardized Lead Disqualification Reasons for Consistent Reporting",
+              "Require a standard reason on disqualification and report by reason."
+            ],
+            [
+              "110477",
+              "Reactivate Disqualified Leads and Return Them to Nurture",
+              "Reactivate disqualified leads with history retained."
+            ],
+            [
+              "110478",
+              "Detect and Review Duplicate Leads Using email, phone number Information",
+              "Warn on potential duplicates and allow review before save."
+            ],
+            [
+              "121020",
+              "Qualify B2C Lead Without Account Creation",
+              "Qualify B2C leads to a contact and opportunity without creating an account."
+            ],
+            [
+              "116775",
+              "Qualify B2B Lead Only After Selecting a Customer Account",
+              "Block B2B qualification until an active, approved account is selected (Gap; see Section 6.2)."
+            ],
+            [
+              "119104",
+              "Classify Accounts by Type, Category and Segment",
+              "Classify accounts by Account Type and Account Category for partner lookup."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SEC-006",
+      "heading": "Systems and Responsibilities",
+      "level": 1,
+      "story_ids": [],
+      "mentioned_ids": [],
+      "locator": "heading:Systems and Responsibilities",
+      "paragraphs": [],
+      "tables": [
+        {
+          "headers": [
+            "System / Party",
+            "Responsibility"
+          ],
+          "rows": [
+            [
+              "Inside Sales",
+              "Capture inbound leads and inquiry details, review duplicates, qualify leads where criteria are met, assign leads to district or corporate account managers, or own direct leads."
+            ],
+            [
+              "District Managers / Partner Account Managers",
+              "Review qualified leads, select an eligible partner, track partner status, and retain assignment discretion regardless of score."
+            ],
+            [
+              "Corporate Account Managers/ Strategic Account Managers",
+              "Own and triage enterprise and global leads by deal size, select partners, and collaborate with district managers."
+            ],
+            [
+              "Customer Master Team",
+              "Create draft accounts, maintain account data"
+            ],
+            [
+              "Distributor Partners (via ZINFI)",
+              "Work assigned leads in ZINFI, maintain their status, and record conversion or loss."
+            ],
+            [
+              "Dynamics 365 Customer Engagement",
+              "Hold leads, contacts, accounts and opportunities; calculate scores; enforce mandatory fields, duplicate warnings, qualification and disqualification rules; retain audit history."
+            ],
+            [
+              "ZINFI Integration",
+              "Share partner lead status and conversion or loss updates with Dynamics 365."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SEC-007",
+      "heading": "Lead Capture and Source Requirements",
+      "level": 1,
+      "story_ids": [],
+      "mentioned_ids": [],
+      "locator": "heading:Lead Capture and Source Requirements",
+      "paragraphs": [],
+      "tables": []
+    },
+    {
+      "id": "SEC-008",
+      "heading": "4.1 110464 - Capture Complete Lead Inquiry Details for Consistent Qualification",
+      "level": 2,
+      "story_ids": [
+        "110464"
+      ],
+      "mentioned_ids": [
+        "110464"
+      ],
+      "locator": "heading:4.1 110464 - Capture Complete Lead Inquiry Details for Consistent Qualification",
+      "paragraphs": [
+        "User story: As an Inside Sales user, I want to create leads with customer, location, contact, product, estimated revenue, source, budget, quantity and timeline details so that each inquiry can be qualified consistently.",
+        "Fitment: Fit / Configuration (Approved).",
+        "Proposed solution:",
+        "Sales users capture inquiry information on the Lead table. Customer Type (choice: B2B / B2C) is captured on the Lead to identify the lead type and restrict qualification to the applicable path.",
+        "Required inquiry details can be entered and saved, and authorised users can view the saved information.",
+        "Mandatory fields are checked before qualification is allowed. Fields marked mandatory in HS D365CE_Business_Data_Dictionary.xlsx apply globally; regional variations are to be raised."
+      ],
+      "tables": []
+    },
+    {
+      "id": "SEC-009",
+      "heading": "4.2 110465 - Configure Standardized Lead Sources for Tracking and Reporting",
+      "level": 2,
+      "story_ids": [
+        "110465"
+      ],
+      "mentioned_ids": [
+        "110465"
+      ],
+      "locator": "heading:4.2 110465 - Configure Standardized Lead Sources for Tracking and Reporting",
+      "paragraphs": [
+        "User story: As a sales user, I want to create leads and select a standardised lead source so that lead origin can be tracked and reported.",
+        "Fitment: Fit / Configuration (Approved).",
+        "Proposed solution:",
+        "Each lead carries one standard lead source from the list below, so that its origin can be tracked, filtered and reported.",
+        "A lead source is required before a lead can be qualified.",
+        "Leads can be filtered by lead source in views, and reports show lead volume grouped by source.",
+        "Standard lead sources and channels:"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Lead source",
+            "Channel"
+          ],
+          "rows": [
+            [
+              "Website Inquiry (CFMS)",
+              "Inbound web inquiry"
+            ],
+            [
+              "Email/Phone Inquiry",
+              "Inbound inquiry"
+            ],
+            [
+              "Trade Show/Event",
+              "Event"
+            ],
+            [
+              "Marketing Campaign",
+              "Campaign"
+            ],
+            [
+              "External Referral",
+              "Referral"
+            ],
+            [
+              "Customer Referral",
+              "Referral"
+            ],
+            [
+              "Distributor Referral",
+              "Referral"
+            ],
+            [
+              "Manufacturer Representative",
+              "Partner"
+            ],
+            [
+              "District Manager",
+              "Internal sales"
+            ],
+            [
+              "Inside Sales",
+              "Internal sales"
+            ],
+            [
+              "Corporate Account Team",
+              "Internal sales"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SEC-010",
+      "heading": "Lead Scoring",
+      "level": 1,
+      "story_ids": [],
+      "mentioned_ids": [],
+      "locator": "heading:Lead Scoring",
+      "paragraphs": [],
+      "tables": []
+    },
+    {
+      "id": "SEC-011",
+      "heading": "5.1 110471 - Score and Prioritize Leads Using Configurable Business Criteria",
+      "level": 2,
+      "story_ids": [
+        "110471"
+      ],
+      "mentioned_ids": [
+        "110471"
+      ],
+      "locator": "heading:5.1 110471 - Score and Prioritize Leads Using Configurable Business Criteria",
+      "paragraphs": [
+        "User story: As an inside sales user, I want an adjustable lead score based on timeframe, budget, urgency, installed base, account relationship, deal volume, region, segment and portfolio so that I can prioritise manual follow-up.",
+        "Fitment: Gap / Customization. Reason: the full weighted model and explainability need custom logic.",
+        "Proposed solution:",
+        "Interim design: each lead receives a simple score of 1 to 5 from the ranked criteria below, for manual prioritization only. Standard predictive lead scoring is not required.",
+        "A new lead starts with the default score for rank 1 (Awareness).",
+        "The score recalculates when Lead Status Reason, the Evaluation check box, Estimated Budget or Purchase Timeframe changes. It is visible on the Lead form and available in views and filters.",
+        "The score does not trigger routing, qualification or disqualification. Inside Sales and district managers keep assignment discretion regardless of score.",
+        "Criteria, weights and thresholds are pending business confirmation. A full weighted model is not included until the business approves the custom build.",
+        "Ranked criteria (pending business confirmation):"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Rank",
+            "Requirement",
+            "Recommended OOB Field",
+            "Proposed Approach"
+          ],
+          "rows": [
+            [
+              "1 – Awareness",
+              "Initial interest or potential business",
+              "Default score on lead creation",
+              "Track newly identified leads."
+            ],
+            [
+              "2 – Stated Interest",
+              "Customer expresses interest",
+              "Lead Status Reason: Contacted",
+              "Sales users manually update the lead status once customer interest is confirmed or a meeting is scheduled."
+            ],
+            [
+              "3 – Evaluation",
+              "Product demonstration or customer evaluation",
+              "No out-of-the-box field identified",
+              "Introduce a custom check box to capture Evaluation."
+            ],
+            [
+              "4 – Quoted",
+              "Quote stage. Quotes are generated at the Opportunity level and should not be considered for Lead scoring.",
+              "Estimated Budget (Budget Amount) on the Lead, as a proposed alternative criterion",
+              "Use the Estimated Budget field on the Lead as an alternative criterion. To be confirmed."
+            ],
+            [
+              "5 – Purchase Imminent",
+              "Customer expected to purchase soon",
+              "Lead Purchase Timeframe = Immediate or This Quarter",
+              "Track purchase intent on the Lead."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SEC-012",
+      "heading": "5.2 Additional Notes",
+      "level": 2,
+      "story_ids": [],
+      "mentioned_ids": [],
+      "locator": "heading:5.2 Additional Notes",
+      "paragraphs": [
+        "Score-based reporting is not yet defined. The score supports manual prioritisation only."
+      ],
+      "tables": []
+    },
+    {
+      "id": "SEC-013",
+      "heading": "Lead Qualification",
+      "level": 1,
+      "story_ids": [],
+      "mentioned_ids": [],
+      "locator": "heading:Lead Qualification",
+      "paragraphs": [],
+      "tables": []
+    },
+    {
+      "id": "SEC-014",
+      "heading": "6.1 110466 - Qualify Leads Using Mandatory Budget, Timeline, Buyer, Quantity, and Purchase-Intent Criteria",
+      "level": 2,
+      "story_ids": [
+        "110466"
+      ],
+      "mentioned_ids": [
+        "110466"
+      ],
+      "locator": "heading:6.1 110466 - Qualify Leads Using Mandatory Budget, Timeline, Buyer, Quantity, and Purchase-Intent Criteria",
+      "paragraphs": [
+        "User story: As an Inside Sales or district manager user, I want qualification fields and mandatory checks for budget, timeframe, buyer and purchase intent so that leads are converted consistently.",
+        "Fitment: Fit / Configuration (Awaiting Input). Exact mandatory conditions are pending business confirmation.",
+        "Proposed solution:",
+        "Industry, Mobile Phone, Product of Interest and Market Segment / Vertical are visible and mandatory on the lead.",
+        "Qualification is blocked while any required field is missing. The criteria cover budget, timeframe, buyer, quantity and purchase intent, and the Customer Type (B2B / B2C) determines which conditions apply.",
+        "A qualified lead creates or links the opportunity and contact with the qualifying lead."
+      ],
+      "tables": []
+    },
+    {
+      "id": "SEC-015",
+      "heading": "6.2 116775 - Qualify B2B Lead Only After Selecting a Customer Account",
+      "level": 2,
+      "story_ids": [
+        "116775"
+      ],
+      "mentioned_ids": [
+        "116775"
+      ],
+      "locator": "heading:6.2 116775 - Qualify B2B Lead Only After Selecting a Customer Account",
+      "paragraphs": [
+        "User story: Sales users can qualify a B2B lead only after selecting a customer account.",
+        "Fitment: Gap / Customization. Reason: standard qualification does not block a missing account, so custom validation is needed (as recorded in the backlog).",
+        "Proposed solution:",
+        "B2B qualification is blocked until an active, approved account is selected. No account is created automatically.",
+        "If no approved account exists, the sales user requests account creation from the Customer Master team, and the request is tracked.",
+        "The lead is linked to the approved account and the relevant contact. The contact is matched to any existing record so that no duplicate contact is created.",
+        "An opportunity is created and linked to the account and contact. Ownership carries over from the lead, and the lead is marked Qualified while retaining its source, owner and any assigned partner."
+      ],
+      "tables": []
+    },
+    {
+      "id": "SEC-016",
+      "heading": "6.3 121020 - Qualify B2C Lead Without Account Creation",
+      "level": 2,
+      "story_ids": [
+        "121020"
+      ],
+      "mentioned_ids": [
+        "121020"
+      ],
+      "locator": "heading:6.3 121020 - Qualify B2C Lead Without Account Creation",
+      "paragraphs": [
+        "User story: As a Sales User, I want to qualify a B2C lead and create an opportunity linked to an individual contact without company information or an account, so that individual customer opportunities can be managed independently and forwarded to partners.",
+        "Fitment: Fit / Configuration (Approved).",
+        "Proposed solution:",
+        "The no-account path applies only when Customer Type = B2C. Qualification does not require a company name.",
+        "CRM creates a contact, or associates an existing matching contact, from the individual customer's details. No account record is created.",
+        "CRM creates an opportunity linked to the contact. The lead is marked Qualified and linked to the resulting contact and opportunity, and standard lead qualification is reused."
+      ],
+      "tables": []
+    },
+    {
+      "id": "SEC-017",
+      "heading": "Lead Routing and Partner Hand-off",
+      "level": 1,
+      "story_ids": [],
+      "mentioned_ids": [],
+      "locator": "heading:Lead Routing and Partner Hand-off",
+      "paragraphs": [],
+      "tables": []
+    },
+    {
+      "id": "SEC-018",
+      "heading": "7.1 110467 - Assign Leads to the Correct District Manager by Geography and Coverage",
+      "level": 2,
+      "story_ids": [
+        "110467"
+      ],
+      "mentioned_ids": [
+        "110467"
+      ],
+      "locator": "heading:7.1 110467 - Assign Leads to the Correct District Manager by Geography and Coverage",
+      "paragraphs": [
+        "User story: As an Inside Sales user, I want to assign qualified leads to the appropriate district manager based on geography and coverage so that the correct sales owner can complete partner selection.",
+        "Fitment: Fit / Configuration (Approved).",
+        "Proposed solution:",
+        "Inside Sales assigns a qualified lead manually to a district manager or strategic account manager, based on geography and coverage (region).",
+        "Assignment is manual. Scores do not create automatic routing rules. Changes of owner are tracked in the audit history."
+      ],
+      "tables": []
+    },
+    {
+      "id": "SEC-019",
+      "heading": "7.2 110468 - District Managers select and Assign the Best-Fit Distributor Partner to Each Lead",
+      "level": 2,
+      "story_ids": [
+        "110468"
+      ],
+      "mentioned_ids": [
+        "110468"
+      ],
+      "locator": "heading:7.2 110468 - District Managers select and Assign the Best-Fit Distributor Partner to Each Lead",
+      "paragraphs": [
+        "User story: As a district manager, I want to manually select a distributor based on geography and product or portfolio so that partner allocation remains a controlled business decision.",
+        "Fitment: Fit / Configuration (Approved).",
+        "Proposed solution:",
+        "The Assigned Partner lookup on the lead lists only active accounts with Account Type = Partner.",
+        "The district manager, or the corporate account manager for enterprise leads, selects the partner based on geography, product or portfolio, expertise, coverage and capacity. The selected partner remains visible on the lead.",
+        "The internal Lead Owner (User or Team) is distinct from the Assigned Partner (Account). Assigning a partner does not transfer record ownership, and partner selection is not automatic.",
+        "Partner sales representatives belong to distributor organisations and work through ZINFI. They are not Dynamics 365 CRM users."
+      ],
+      "tables": []
+    },
+    {
+      "id": "SEC-020",
+      "heading": "7.3 110475 - Strategic account managers can manage, Assign to partners, and Collaborate on Enterprise Leads",
+      "level": 2,
+      "story_ids": [
+        "110475"
+      ],
+      "mentioned_ids": [
+        "110475"
+      ],
+      "locator": "heading:7.3 110475 - Strategic account managers can manage, Assign to partners, and Collaborate on Enterprise Leads",
+      "paragraphs": [
+        "User story: As a Strategic Account Manager, I want to own and triage enterprise global leads, assign the appropriate partner, and collaborate with District Managers, so that complex deals have clear accountability.",
+        "Fitment: Fit / Configuration (In Review).",
+        "Proposed solution:",
+        "Inside Sales assigns enterprise leads manually to a strategic account manager, based on deal size.",
+        "The strategic account manager owns the lead, selects a partner onboarded through ZINFI in the Assigned Partner field, and triages the lead.",
+        "The strategic account manager views all leads across teams and districts in the region and shares a lead with district managers, who work on it under the shared edit access.",
+        "Routing outcomes by lead outcome:"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Lead outcome",
+            "Routing treatment"
+          ],
+          "rows": [
+            [
+              "Sales-ready",
+              "Assigned to a partner as a lead, not automatically as an opportunity."
+            ],
+            [
+              "Nurture",
+              "Remains with the district manager."
+            ],
+            [
+              "Low priority",
+              "Remains with the originating Inside Sales user or district manager."
+            ],
+            [
+              "Enterprise or global",
+              "Owned by the corporate account manager for forecasting and triage. The corporate account manager assigns the partner and collaborates with the district manager."
+            ],
+            [
+              "Direct end customer",
+              "Inside Sales may own the lead through opportunity, quotation and order."
+            ],
+            [
+              "Existing customer",
+              "Remains in the existing channel."
+            ],
+            [
+              "Unattended",
+              "Remains visible to the sales team for collaborative reassignment."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SEC-021",
+      "heading": "7.4 110473 - Restrict Lead Access and Editing by Region, Role, and Authorization",
+      "level": 2,
+      "story_ids": [
+        "110473"
+      ],
+      "mentioned_ids": [
+        "110473"
+      ],
+      "locator": "heading:7.4 110473 - Restrict Lead Access and Editing by Region, Role, and Authorization",
+      "paragraphs": [
+        "User story: As a sales leader, I want lead visibility and access controlled by BU, role and record ownership so that users can access and manage leads according to the agreed security model.",
+        "Fitment: Fit / Configuration (Ready for Development).",
+        "Proposed solution:",
+        "Lead visibility and editing are determined by the user's BU, security role and ownership of the lead record, using standard Dynamics 365 security. No custom code is required.",
+        "Lead access does not change the manual assignment of leads and partners in Sections 7.1 and 7.2, and assigning a partner does not grant the partner CRM access.",
+        "Sales users cannot delete lead records. Any regional exception must be identified and approved before implementation."
+      ],
+      "tables": []
+    },
+    {
+      "id": "SEC-022",
+      "heading": "7.5 Additional Notes",
+      "level": 2,
+      "story_ids": [],
+      "mentioned_ids": [
+        "119104"
+      ],
+      "locator": "heading:7.5 Additional Notes",
+      "paragraphs": [
+        "Partner accountability: after receiving a lead, the partner works and maintains it in ZINFI and records its conversion or loss there. The district manager tracks partner status, and Dynamics 365 receives the important ZINFI status updates.",
+        "Where win-loss information is needed, a HeartStream team member engages the partner to obtain it.",
+        "Account classification (Story 119104): Account Type drives the partner lookup on the lead, and Account Category (B2B / B2C) is distinct from the lead Customer Type."
+      ],
+      "tables": []
+    },
+    {
+      "id": "SEC-023",
+      "heading": "Duplicate Lead Detection",
+      "level": 1,
+      "story_ids": [],
+      "mentioned_ids": [],
+      "locator": "heading:Duplicate Lead Detection",
+      "paragraphs": [],
+      "tables": []
+    },
+    {
+      "id": "SEC-024",
+      "heading": "8.1 110478 - Detect and Review Duplicate Leads Using email, phone number Information",
+      "level": 2,
+      "story_ids": [
+        "110478"
+      ],
+      "mentioned_ids": [
+        "110478"
+      ],
+      "locator": "heading:8.1 110478 - Detect and Review Duplicate Leads Using email, phone number Information",
+      "paragraphs": [
+        "User story: As an Inside Sales user, I want duplicate lead creation restricted using status, email and existing active contact so that duplicate lead creation is minimised and existing records can be reviewed.",
+        "Fitment: Fit / Configuration (Approved).",
+        "Proposed solution:",
+        "A warning appears when the email, phone number, contact or customer details match an existing record. The match takes into account the status of the existing record and whether the matched contact is active.",
+        "The user can review the possible match before saving, and can continue when the lead is genuinely unique."
+      ],
+      "tables": []
+    },
+    {
+      "id": "SEC-025",
+      "heading": "Disqualification and Reactivation",
+      "level": 1,
+      "story_ids": [],
+      "mentioned_ids": [],
+      "locator": "heading:Disqualification and Reactivation",
+      "paragraphs": [],
+      "tables": []
+    },
+    {
+      "id": "SEC-026",
+      "heading": "9.1 110476 - Configure Standardized Lead Disqualification Reasons for Consistent Reporting",
+      "level": 2,
+      "story_ids": [
+        "110476"
+      ],
+      "mentioned_ids": [
+        "110476"
+      ],
+      "locator": "heading:9.1 110476 - Configure Standardized Lead Disqualification Reasons for Consistent Reporting",
+      "paragraphs": [
+        "User story: As a sales user, I want standardised reasons such as Lost, Cannot Contact, No Longer Interested and Cancelled so that lost-lead reporting is consistent.",
+        "Fitment: Fit / OOB (Approved).",
+        "Proposed solution:",
+        "The user selects a disqualification reason from the standard list below. A reason is required whenever a lead is disqualified.",
+        "Disqualified leads can be reported by reason, owner, source and region.",
+        "Standard disqualification reasons:"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Reason"
+          ],
+          "rows": [
+            [
+              "Lost"
+            ],
+            [
+              "Cannot Contact"
+            ],
+            [
+              "No Longer Interested"
+            ],
+            [
+              "Cancelled"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SEC-027",
+      "heading": "9.2 110477 - Reactivate Disqualified Leads and Return Them to Nurture",
+      "level": 2,
+      "story_ids": [
+        "110477"
+      ],
+      "mentioned_ids": [
+        "110477"
+      ],
+      "locator": "heading:9.2 110477 - Reactivate Disqualified Leads and Return Them to Nurture",
+      "paragraphs": [
+        "User story: As a sales user, I want to reactivate disqualified leads and return them to nurture so that renewed interest can be progressed without recreating the record.",
+        "Fitment: Fit / OOB (Approved).",
+        "Proposed solution:",
+        "An authorised user can reactivate a disqualified lead, and the lead returns to the nurture process using standard functionality.",
+        "The previous status, reason, notes and activities are retained. Reactivation does not require the lead record to be recreated."
+      ],
+      "tables": []
+    },
+    {
+      "id": "SEC-028",
+      "heading": "To-Be Process",
+      "level": 1,
+      "story_ids": [],
+      "mentioned_ids": [
+        "110464",
+        "110465",
+        "110466",
+        "110467",
+        "110468",
+        "110471",
+        "110475",
+        "110476",
+        "110477",
+        "110478",
+        "116775",
+        "121020"
+      ],
+      "locator": "heading:To-Be Process",
+      "paragraphs": [
+        "Figure 10-1. L2 Process Flow: Lead Scoring & Qualification (Annexure 67)",
+        "1. The sales user captures the lead details, including customer, location, contact, product, estimated revenue, budget, quantity, timeline and lead source. (110464, 110465)",
+        "2. The system checks for potential duplicates. The user reviews any match and continues only when the lead is genuinely unique. (110478)",
+        "3. The system calculates a simple 1-5 lead score from the agreed lead field values and recalculates it when relevant data changes. (110471)",
+        "4. The owner triages the lead as sales-ready, nurture, low priority or disqualify. The score guides the decision and the owner retains discretion. (110471)",
+        "5. The sales user requests qualification. The system checks the mandatory criteria and blocks qualification if any are missing. (110466)",
+        "6. For B2C leads, the system creates or matches the contact and creates the opportunity without an account (Section 6.3). (121020)",
+        "7. For all other leads, the sales user confirms an approved account. If none exists, the account request is sent to the Customer Master team and tracked. (116775)",
+        "8. On qualification, the system links the account and contact, creates the opportunity, marks the lead as Qualified, and retains ownership and source. (110466, 116775)",
+        "9. The owner assigns the lead to a district manager, a corporate account manager or a partner, in line with Section 7. (110467, 110468, 110475)",
+        "10. The partner works the lead in ZINFI and records conversion or loss. Dynamics 365 receives the updates. (110468)",
+        "11. A lead that does not qualify is disqualified with a standard reason, and can later be reactivated into nurture. (110476, 110477)",
+        "12. Sales leaders report lead volume by source and disqualified leads by reason, owner, source and region. (110465, 110476)"
+      ],
+      "tables": []
+    },
+    {
+      "id": "SEC-029",
+      "heading": "11.1 Additional Notes",
+      "level": 2,
+      "story_ids": [],
+      "mentioned_ids": [
+        "110479",
+        "116775",
+        "119104"
+      ],
+      "locator": "heading:11.1 Additional Notes",
+      "paragraphs": [
+        "Story 110479 (team collaboration on opportunities) is moved to the Opportunity FDD and is not designed here.",
+        "The design applies globally. Inside sales teams and strategic account managers exist in NA only; no other regional variation is raised.",
+        "Stories 116775 and 119104 are retained from V1.2 and are not in the latest story dump; their status is to be confirmed."
+      ],
+      "tables": []
+    },
+    {
+      "id": "SEC-030",
+      "heading": "Reporting and Audit",
+      "level": 1,
+      "story_ids": [],
+      "mentioned_ids": [],
+      "locator": "heading:Reporting and Audit",
+      "paragraphs": [
+        "Lead volume is reported grouped by lead source, and leads can be filtered by lead source in views.",
+        "Disqualified leads can be reported by reason, owner, source and region.",
+        "The 1-5 lead score is visible on the lead to support manual prioritisation. Score-based reporting is not yet defined.",
+        "Owner and assigned partner changes on enterprise leads are tracked in the audit history.",
+        "The links from lead to account, contact and opportunity, and the retained source, support traceability from lead to pipeline."
+      ],
+      "tables": []
+    },
+    {
+      "id": "SEC-031",
+      "heading": "Security and access by persona:",
+      "level": 1,
+      "story_ids": [],
+      "mentioned_ids": [
+        "110473",
+        "110475"
+      ],
+      "locator": "heading:Security and access by persona:",
+      "paragraphs": [],
+      "tables": [
+        {
+          "headers": [
+            "Persona",
+            "Security and Access Rule",
+            "User Story"
+          ],
+          "rows": [
+            [
+              "Corporate Account Manager and Sales Leader",
+              "Operate across NA, EMEA and APAC within assigned security privileges. Create, view and update leads in the BU hierarchy; Sales Leaders also reassign and share leads.",
+              "110473"
+            ],
+            [
+              "District Manager / Partner Account Manager",
+              "District Managers operate in NA; the Partner Account Manager role applies in EMEA and APAC. Create and update own leads; view leads in the BU hierarchy.",
+              "110473"
+            ],
+            [
+              "Inside Sales Representative",
+              "Operates in NA only. Creates leads and views or updates leads in the BU hierarchy.",
+              "110473"
+            ],
+            [
+              "Strategic Account Manager",
+              "Owns enterprise leads, views all leads across teams and districts in the region, and shares leads with district managers.",
+              "110475"
+            ],
+            [
+              "All sales users",
+              "Cannot delete lead records. Reassign and share only the leads they own.",
+              "110473"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SEC-032",
+      "heading": "Integration Points",
+      "level": 1,
+      "story_ids": [],
+      "mentioned_ids": [
+        "110466",
+        "110468",
+        "110475",
+        "116775",
+        "121020"
+      ],
+      "locator": "heading:Integration Points",
+      "paragraphs": [
+        "Partner leads depend on the ZINFI integration. Integration points for this feature are listed below."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "System",
+            "Integration Point",
+            "Direction",
+            "User Story"
+          ],
+          "rows": [
+            [
+              "ZINFI",
+              "Partner lead status and conversion or loss updates are shared with Dynamics 365.",
+              "ZINFI to Dynamics 365",
+              "110468, 110475"
+            ],
+            [
+              "Customer Master team",
+              "A request for a missing approved account is raised and tracked by task or offline.",
+              "Dynamics 365 to Customer Master team",
+              "110466, 116775"
+            ],
+            [
+              "Dynamics 365 (Account, Contact, Opportunity)",
+              "Qualification links the lead to the approved account and contact, creates the opportunity and retains the source.",
+              "Within Dynamics 365",
+              "110466, 121020"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SEC-033",
+      "heading": "User Story Traceability",
+      "level": 1,
+      "story_ids": [],
+      "mentioned_ids": [
+        "110464",
+        "110465",
+        "110466",
+        "110467",
+        "110468",
+        "110471",
+        "110473",
+        "110475",
+        "110476",
+        "110477",
+        "110478",
+        "110479",
+        "115273",
+        "116775",
+        "119104",
+        "121020"
+      ],
+      "locator": "heading:User Story Traceability",
+      "paragraphs": [
+        "The table below maps the user stories in Feature 115273 and related backlog stories to this document. The Design Coverage column shows the Fit / Gap classification. Status reflects the backlog at the time of preparation."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Story ID",
+            "Title",
+            "Title",
+            "Title",
+            "Backlog status",
+            "Design coverage (Fit / Gap)",
+            "FDD section",
+            "FDD section",
+            "FDD section"
+          ],
+          "rows": [
+            [
+              "110464",
+              "Capture Complete Lead Inquiry Details for Consistent Qualification",
+              "Capture Complete Lead Inquiry Details for Consistent Qualification",
+              "Capture Complete Lead Inquiry Details for Consistent Qualification",
+              "Approved",
+              "Fit / Configuration",
+              "4.1, Appendix A",
+              "4.1, Appendix A",
+              "4.1, Appendix A"
+            ],
+            [
+              "110465",
+              "Configure Standardized Lead Sources for Tracking and Reporting",
+              "Configure Standardized Lead Sources for Tracking and Reporting",
+              "Configure Standardized Lead Sources for Tracking and Reporting",
+              "Approved",
+              "Fit / Configuration",
+              "4.2",
+              "4.2",
+              "4.2"
+            ],
+            [
+              "110466",
+              "Qualify Leads Using Mandatory Budget, Timeline, Buyer, Quantity, and Purchase-Intent Criteria",
+              "Qualify Leads Using Mandatory Budget, Timeline, Buyer, Quantity, and Purchase-Intent Criteria",
+              "Qualify Leads Using Mandatory Budget, Timeline, Buyer, Quantity, and Purchase-Intent Criteria",
+              "Awaiting Input",
+              "Fit / Configuration",
+              "6.1",
+              "6.1",
+              "6.1"
+            ],
+            [
+              "110467",
+              "Assign Leads to the Correct District Manager by Geography and Coverage",
+              "Assign Leads to the Correct District Manager by Geography and Coverage",
+              "Assign Leads to the Correct District Manager by Geography and Coverage",
+              "Approved",
+              "Fit / Configuration",
+              "7.1",
+              "7.1",
+              "7.1"
+            ],
+            [
+              "110468",
+              "District Managers select and Assign the Best-Fit Distributor Partner to Each Lead",
+              "District Managers select and Assign the Best-Fit Distributor Partner to Each Lead",
+              "District Managers select and Assign the Best-Fit Distributor Partner to Each Lead",
+              "Approved",
+              "Fit / Configuration",
+              "7.2",
+              "7.2",
+              "7.2"
+            ],
+            [
+              "110471",
+              "Score and Prioritize Leads Using Configurable Business Criteria",
+              "Score and Prioritize Leads Using Configurable Business Criteria",
+              "Score and Prioritize Leads Using Configurable Business Criteria",
+              "Awaiting Input",
+              "Gap / Customization: full weighted model and explainability need custom logic",
+              "5.1, 5.2",
+              "5.1, 5.2",
+              "5.1, 5.2"
+            ],
+            [
+              "110475",
+              "Strategic account managers can manage, Assign to partners, and Collaborate on Enterprise Leads",
+              "Strategic account managers can manage, Assign to partners, and Collaborate on Enterprise Leads",
+              "Strategic account managers can manage, Assign to partners, and Collaborate on Enterprise Leads",
+              "In Review",
+              "Fit / Configuration",
+              "7.3",
+              "7.3",
+              "7.3"
+            ],
+            [
+              "110476",
+              "Configure Standardized Lead Disqualification Reasons for Consistent Reporting",
+              "Configure Standardized Lead Disqualification Reasons for Consistent Reporting",
+              "Configure Standardized Lead Disqualification Reasons for Consistent Reporting",
+              "Approved",
+              "Fit / OOB",
+              "9.1",
+              "9.1",
+              "9.1"
+            ],
+            [
+              "110477",
+              "Reactivate Disqualified Leads and Return Them to Nurture",
+              "Reactivate Disqualified Leads and Return Them to Nurture",
+              "Reactivate Disqualified Leads and Return Them to Nurture",
+              "Approved",
+              "Fit / OOB",
+              "9.2",
+              "9.2",
+              "9.2"
+            ],
+            [
+              "110478",
+              "Detect and Review Duplicate Leads Using email, phone number Information",
+              "Detect and Review Duplicate Leads Using email, phone number Information",
+              "Detect and Review Duplicate Leads Using email, phone number Information",
+              "Approved",
+              "Fit / Configuration",
+              "8.1",
+              "8.1",
+              "8.1"
+            ],
+            [
+              "121020",
+              "Qualify B2C Lead Without Account Creation",
+              "Qualify B2C Lead Without Account Creation",
+              "Qualify B2C Lead Without Account Creation",
+              "Approved",
+              "Fit / Configuration",
+              "6.3",
+              "6.3",
+              "6.3"
+            ],
+            [
+              "116775",
+              "Sales users can qualify a B2B lead only after selecting a customer account.",
+              "Sales users can qualify a B2B lead only after selecting a customer account.",
+              "Sales users can qualify a B2B lead only after selecting a customer account.",
+              "Approved",
+              "Gap / Customization: custom validation needed to block B2B qualification without an approved account",
+              "6.2",
+              "6.2",
+              "6.2"
+            ],
+            [
+              "119104",
+              "Classify Accounts by Type, Category and Segment",
+              "Classify Accounts by Type, Category and Segment",
+              "Classify Accounts by Type, Category and Segment",
+              "Approved",
+              "Fit / Configuration",
+              "7.5, Appendix A",
+              "7.5, Appendix A",
+              "7.5, Appendix A"
+            ],
+            [
+              "110473",
+              "Restrict Lead Access and Editing by Region, Role, and Authorization",
+              "Restrict Lead Access and Editing by Region, Role, and Authorization",
+              "Restrict Lead Access and Editing by Region, Role, and Authorization",
+              "Ready for Development",
+              "Fit / Configuration",
+              "7.4",
+              "7.4"
+            ],
+            [
+              "110479",
+              "Enable Team Collaboration on Opportunities While Retaining One Owner",
+              "Enable Team Collaboration on Opportunities While Retaining One Owner",
+              "Enable Team Collaboration on Opportunities While Retaining One Owner",
+              "Not in this FDD",
+              "Moved to Opportunity FDD",
+              "11.1 (note)",
+              "11.1 (note)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SEC-034",
+      "heading": "Test Scenarios and Acceptance",
+      "level": 1,
+      "story_ids": [],
+      "mentioned_ids": [
+        "110464",
+        "110465",
+        "110466",
+        "110467",
+        "110468",
+        "110471",
+        "110473",
+        "110475",
+        "110476",
+        "110477",
+        "110478",
+        "116775",
+        "119104",
+        "121020"
+      ],
+      "locator": "heading:Test Scenarios and Acceptance",
+      "paragraphs": [
+        "The scenarios below cover the functional design and form the basis for acceptance. Scenarios that depend on items awaiting business input (Sections 5.1 and 6.1) are finalised once those criteria are confirmed."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Scenario ID",
+            "Test scenario",
+            "Expected result",
+            "Story / FDD section",
+            "Story / FDD section"
+          ],
+          "rows": [
+            [
+              "LSQ-TS-01",
+              "Save a lead with Topic, Full Name, Email, Lead Source and Market Segment / Vertical entered.",
+              "The lead is saved with the inquiry details and a lead source.",
+              "110464, 110465 / 4.1, 4.2",
+              "110464, 110465 / 4.1, 4.2"
+            ],
+            [
+              "LSQ-TS-02",
+              "Filter the Lead view by lead source and report lead volume by source.",
+              "Leads are grouped and filtered by the standard lead source values.",
+              "110465 / 4.2, 12",
+              "110465 / 4.2, 12"
+            ],
+            [
+              "LSQ-TS-03",
+              "Create a lead whose email or phone number matches an existing record.",
+              "A potential-duplicate warning is shown. The user can review the match and continue when the lead is genuinely unique.",
+              "110478 / 8.1",
+              "110478 / 8.1"
+            ],
+            [
+              "LSQ-TS-04",
+              "Create a new lead.",
+              "The lead receives the default score for rank 1 (Awareness).",
+              "110471 / 5.1, 5.2",
+              "110471 / 5.1, 5.2"
+            ],
+            [
+              "LSQ-TS-05",
+              "Set Lead Status Reason to Contacted, tick the Evaluation check box, enter an Estimated Budget, and set Purchase Timeframe to Immediate or This Quarter.",
+              "The 1-5 score is recalculated for each change and is visible on the Lead form, views and filters. No routing, qualification or disqualification is triggered. Expected values follow the criteria confirmed by the business in Section 5.1.",
+              "110471 / 5.1, 5.2",
+              "110471 / 5.1, 5.2"
+            ],
+            [
+              "LSQ-TS-06",
+              "Request qualification of a lead with a missing budget, timeframe, buyer, quantity or purchase-intent value.",
+              "Qualification is blocked until the criteria confirmed by the business are met.",
+              "110466 / 6.1",
+              "110466 / 6.1"
+            ],
+            [
+              "LSQ-TS-07",
+              "Qualify a B2B lead without an approved account selected.",
+              "Qualification is blocked and no account is created automatically. The user can request account creation from the Customer Master team.",
+              "116775 / 6.1, 6.2",
+              "116775 / 6.1, 6.2"
+            ],
+            [
+              "LSQ-TS-08",
+              "Qualify a B2B lead with an active, approved account selected.",
+              "The lead is linked to the account and contact, an opportunity is created, the source and owner carry over, and the lead is marked Qualified.",
+              "116775 / 6.2",
+              "116775 / 6.2"
+            ],
+            [
+              "LSQ-TS-09",
+              "Qualify a B2C lead without a company name.",
+              "A contact is created or matched, an opportunity is linked to the contact, and no account or duplicate contact is created.",
+              "121020 / 6.3",
+              "121020 / 6.3"
+            ],
+            [
+              "LSQ-TS-10",
+              "Assign a qualified lead to a district manager by region, and an enterprise lead to a corporate account manager by deal size.",
+              "Assignment is manual. The owner change is recorded in the audit history.",
+              "110467, 110475 / 7.1, 7.3",
+              "110467, 110475 / 7.1, 7.3"
+            ],
+            [
+              "LSQ-TS-11",
+              "Select an Assigned Partner on a qualified lead.",
+              "Only active accounts with Account Type Partner are offered. The partner is visible on the lead and record ownership does not change.",
+              "110468, 119104 / 7.2",
+              "110468, 119104 / 7.2"
+            ],
+            [
+              "LSQ-TS-12",
+              "Disqualify a lead without a reason, then with a standard reason.",
+              "Disqualification is blocked without a reason and succeeds with one of the standard reasons.",
+              "110476 / 9.1",
+              "110476 / 9.1"
+            ],
+            [
+              "LSQ-TS-13",
+              "Report disqualified leads by reason, owner, source and region.",
+              "The report returns the disqualified leads grouped by each dimension.",
+              "110476 / 9.1, 12",
+              "110476 / 9.1, 12"
+            ],
+            [
+              "LSQ-TS-14",
+              "Reactivate a disqualified lead.",
+              "The lead returns to nurture without being recreated. Previous status, reason, notes and activities are retained.",
+              "110477 / 9.2",
+              "110477 / 9.2"
+            ],
+            [
+              "LSQ-TS-15",
+              "Set Customer Type = B2B on a lead and request qualification without an approved account.",
+              "Qualification is blocked and no account is created. Qualification succeeds once an active, approved account is selected.",
+              "116775 / 6.1, 6.2"
+            ],
+            [
+              "LSQ-TS-16",
+              "Set Customer Type = B2C on a lead and request qualification without a company or account.",
+              "Qualification succeeds through the B2C path: contact created or matched, opportunity linked to the contact, no account created.",
+              "121020 / 6.3"
+            ],
+            [
+              "LSQ-TS-17",
+              "Sign in as users from different BUs, roles and ownership positions and open or edit the same lead.",
+              "Each user can view and edit only the leads permitted by the agreed security model.",
+              "110473 / 7.4"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SEC-035",
+      "heading": "Assumptions, Dependencies and Open Decisions",
+      "level": 1,
+      "story_ids": [],
+      "mentioned_ids": [],
+      "locator": "heading:Assumptions, Dependencies and Open Decisions",
+      "paragraphs": [
+        "This document is a working design and is not build-approved. All TBD values and open items above remain open until approved."
+      ],
+      "tables": []
+    },
+    {
+      "id": "SEC-036",
+      "heading": "Out of Scope",
+      "level": 1,
+      "story_ids": [],
+      "mentioned_ids": [],
+      "locator": "heading:Out of Scope",
+      "paragraphs": [
+        "Detailed security role and privilege configuration beyond the BU, role and ownership model in Section 7.4, which is governed by the separate security design.",
+        "Lead follow-up sequences, activity worklists and follow-up templates.",
+        "Automatic routing or automatic disqualification based on score.",
+        "Sales content management. Media Valet remains the repository for approved sales content, and content is not copied into Dynamics 365.",
+        "Partner-side processes inside ZINFI beyond the status, conversion and loss updates received by Dynamics 365.",
+        "E-commerce transactions for direct end customers.",
+        "Custom code, connectors or extensions, unless a confirmed gap is approved."
+      ],
+      "tables": []
+    },
+    {
+      "id": "SEC-037",
+      "heading": "17.Sign-Off",
+      "level": 1,
+      "story_ids": [],
+      "mentioned_ids": [],
+      "locator": "heading:17.Sign-Off",
+      "paragraphs": [],
+      "tables": [
+        {
+          "headers": [
+            "Role",
+            "Name",
+            "Status"
+          ],
+          "rows": [
+            [
+              "HeartStream Business Process Owner",
+              "TBD",
+              "Pending"
+            ],
+            [
+              "HeartStream Sales Leadership (Lead Management)",
+              "TBD",
+              "Pending"
+            ],
+            [
+              "Partner Management / ZINFI Owner",
+              "TBD",
+              "Pending"
+            ],
+            [
+              "Dynamics 365 Customer Engagement Functional Lead",
+              "TBD",
+              "Pending"
+            ],
+            [
+              "Data / Integration Owner",
+              "TBD",
+              "Pending"
+            ],
+            [
+              "QA Lead",
+              "TBD",
+              "Pending"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SEC-038",
+      "heading": "Appendix A. Data Dictionary Alignment",
+      "level": 1,
+      "story_ids": [],
+      "mentioned_ids": [],
+      "locator": "heading:Appendix A. Data Dictionary Alignment",
+      "paragraphs": [
+        "Fields described as required apply when a record is saved; conditions that apply at qualification are defined in Section 6.1 and are subject to business approval."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Purpose",
+            "Entity / field (logical name)",
+            "Design note",
+            "Design note"
+          ],
+          "rows": [
+            [
+              "Lead identity",
+              "Lead: Topic (subject), Full Name (fullname), Email (emailaddress1)",
+              "Required when a lead is saved.",
+              "Required when a lead is saved."
+            ],
+            [
+              "Source",
+              "Lead: Lead Source (leadsourcecode)",
+              "Required when a lead is saved. The standard lead sources in Section 4.2 are mapped to the Lead Source choice values for business approval.",
+              "Required when a lead is saved. The standard lead sources in Section 4.2 are mapped to the Lead Source choice values for business approval."
+            ],
+            [
+              "Budget and timing",
+              "Lead: Budget Amount (budgetamount), Purchase Timeframe (purchasetimeframe), Purchase Process (purchaseprocess)",
+              "Standard fields, optional at save. Conditions required at qualification are defined in Section 6.1. Budget Amount and Purchase Timeframe are also used for lead scoring (Section 5.1).",
+              "Standard fields, optional at save. Conditions required at qualification are defined in Section 6.1. Budget Amount and Purchase Timeframe are also used for lead scoring (Section 5.1)."
+            ],
+            [
+              "Intent and need",
+              "Lead: Confirm Interest (confirminterest), Need (need)",
+              "Standard fields, optional at save. Used to record purchase intent.",
+              "Standard fields, optional at save. Used to record purchase intent."
+            ],
+            [
+              "Lead score inputs",
+              "Lead: Lead Status Reason (Contacted); Evaluation (custom check box)",
+              "Lead Status Reason is a standard field. The Evaluation check box is a new custom field. Both are inputs to the 1-5 lead score (Section 5.1).",
+              "Lead Status Reason is a standard field. The Evaluation check box is a new custom field. Both are inputs to the 1-5 lead score (Section 5.1)."
+            ],
+            [
+              "Priority and rating",
+              "Lead: Rating (leadqualitycode), Priority (prioritycode)",
+              "Standard fields. The Hot / Warm / Cold rating is separate from the 1-5 lead score and is not used to hold it.",
+              "Standard fields. The Hot / Warm / Cold rating is separate from the 1-5 lead score and is not used to hold it."
+            ],
+            [
+              "Market, product and quantity",
+              "Lead: Market Segment / Vertical; Product / Portfolio Interest; Requested Quantity",
+              "Custom fields. Market Segment / Vertical is required when a lead is saved; Product / Portfolio Interest is required at qualification (Section 6.1) and Requested Quantity is optional.",
+              "Custom fields. Market Segment / Vertical is required when a lead is saved; Product / Portfolio Interest is required at qualification (Section 6.1) and Requested Quantity is optional."
+            ],
+            [
+              "Partner and integration key",
+              "Lead: Assigned Partner; ZINFI Lead ID",
+              "Custom fields. Assigned Partner is optional and is selected manually from active partner accounts. ZINFI Lead ID supports the ZINFI integration.",
+              "Custom fields. Assigned Partner is optional and is selected manually from active partner accounts. ZINFI Lead ID supports the ZINFI integration."
+            ],
+            [
+              "Owner and contact",
+              "Lead: Owner (ownerid), Business Phone (telephone1), Mobile Phone (mobilephone), Company Name (companyname)",
+              "Standard fields. Owner is required; contact and company details are optional.",
+              "Standard fields. Owner is required; contact and company details are optional."
+            ],
+            [
+              "Account partner classification",
+              "Account: Account Type (custom); Account Category (custom); Status (statecode); ZINFI Partner ID (custom)",
+              "Account Type = End Customer, Partner or Both. Account Category = B2B or B2C. The partner lookup lists active accounts with Account Type = Partner.",
+              "Account Type = End Customer, Partner or Both. Account Category = B2B or B2C. The partner lookup lists active accounts with Account Type = Partner."
+            ],
+            [
+              "Opportunity output",
+              "Opportunity: Originating Lead (originatingleadid), Potential Customer (customerid), Owner (ownerid), Market Segment / Vertical (custom), Selling Partner (custom), ZINFI Opportunity / Deal ID (custom)",
+              "The link to the originating lead is retained on qualification. The mapping of market segment and partner details to the opportunity is confirmed during build design.",
+              "The link to the originating lead is retained on qualification. The mapping of market segment and partner details to the opportunity is confirmed during build design."
+            ],
+            [
+              "Contact output",
+              "Contact: Account (accountid), Email (emailaddress1), Contact Type (custom)",
+              "A B2C contact can be created without an account.",
+              "A B2C contact can be created without an account."
+            ],
+            [
+              "Lead type",
+              "Lead: Customer Type (custom choice: B2B / B2C)",
+              "Custom field. Identifies the lead type and restricts qualification: B2B requires an active, approved account; B2C qualifies to a contact and opportunity without an account. Distinct from Account Category (B2B / B2C) on the Account."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "rules": [],
+  "traceability": [
+    {
+      "story_id": "110464",
+      "title": "Capture Complete Lead Inquiry Details for Consistent Qualification",
+      "fdd_section": "4.1, Appendix A",
+      "locator": "heading:User Story Traceability"
+    },
+    {
+      "story_id": "110465",
+      "title": "Configure Standardized Lead Sources for Tracking and Reporting",
+      "fdd_section": "4.2",
+      "locator": "heading:User Story Traceability"
+    },
+    {
+      "story_id": "110466",
+      "title": "Qualify Leads Using Mandatory Budget, Timeline, Buyer, Quantity, and Purchase-Intent Criteria",
+      "fdd_section": "6.1",
+      "locator": "heading:User Story Traceability"
+    },
+    {
+      "story_id": "110467",
+      "title": "Assign Leads to the Correct District Manager by Geography and Coverage",
+      "fdd_section": "7.1",
+      "locator": "heading:User Story Traceability"
+    },
+    {
+      "story_id": "110468",
+      "title": "District Managers select and Assign the Best-Fit Distributor Partner to Each Lead",
+      "fdd_section": "7.2",
+      "locator": "heading:User Story Traceability"
+    },
+    {
+      "story_id": "110471",
+      "title": "Score and Prioritize Leads Using Configurable Business Criteria",
+      "fdd_section": "5.1, 5.2",
+      "locator": "heading:User Story Traceability"
+    },
+    {
+      "story_id": "110475",
+      "title": "Strategic account managers can manage, Assign to partners, and Collaborate on Enterprise Leads",
+      "fdd_section": "7.3",
+      "locator": "heading:User Story Traceability"
+    },
+    {
+      "story_id": "110476",
+      "title": "Configure Standardized Lead Disqualification Reasons for Consistent Reporting",
+      "fdd_section": "9.1",
+      "locator": "heading:User Story Traceability"
+    },
+    {
+      "story_id": "110477",
+      "title": "Reactivate Disqualified Leads and Return Them to Nurture",
+      "fdd_section": "9.2",
+      "locator": "heading:User Story Traceability"
+    },
+    {
+      "story_id": "110478",
+      "title": "Detect and Review Duplicate Leads Using email, phone number Information",
+      "fdd_section": "8.1",
+      "locator": "heading:User Story Traceability"
+    },
+    {
+      "story_id": "121020",
+      "title": "Qualify B2C Lead Without Account Creation",
+      "fdd_section": "6.3",
+      "locator": "heading:User Story Traceability"
+    },
+    {
+      "story_id": "116775",
+      "title": "Sales users can qualify a B2B lead only after selecting a customer account.",
+      "fdd_section": "6.2",
+      "locator": "heading:User Story Traceability"
+    },
+    {
+      "story_id": "119104",
+      "title": "Classify Accounts by Type, Category and Segment",
+      "fdd_section": "7.5, Appendix A",
+      "locator": "heading:User Story Traceability"
+    },
+    {
+      "story_id": "110473",
+      "title": "Restrict Lead Access and Editing by Region, Role, and Authorization",
+      "fdd_section": "",
+      "locator": "heading:User Story Traceability"
+    },
+    {
+      "story_id": "110479",
+      "title": "Enable Team Collaboration on Opportunities While Retaining One Owner",
+      "fdd_section": "",
+      "locator": "heading:User Story Traceability"
+    }
+  ],
+  "full_text": "Preamble\nProject ID | TBD\nProject Name | HeartStream D365 Customer Engagement Implementation\nCustomer | HeartStream\nModule | Dynamics 365 Customer Engagement (Sales: Lead Management)\nFDD Title | Lead Scoring & Qualification\nAnnexure / Feature | Annexure 67 / Feature 115273\nWorkshop | 68435: CRM - WS-CE-07 - WS-CE-07-A - 08 October 2026\nReference User Stories | 110464, 110465, 110466, 110467, 110468, 110471, 110473, 110475, 110476, 110477, 110478, 121020\nDocument Version | 1.2\nPrepared Date | 01 December 2026\nApproved By | TBD\n\nIntroduction\n\n1.1 Scope\nThis Functional Design Document defines the future-state design for how HeartStream sales users capture, score, qualify, route and disqualify leads in Microsoft Dynamics 365 Customer Engagement. It covers Feature 115273 (Lead Scoring & Qualification, Annexure 67) and the user stories listed in Section 14. The design applies globally across direct and partner-led business. Regional variations are called out where they have been raised.\nThe design is limited to the 14 active user stories listed in Section 14 and the feature 115273 description. Story 110479 has moved to the Opportunity FDD. Steps that are not stated in those sources are not included.\n\n1.2 Objective\nThe objective is to keep low-quality and duplicate records out of the pipeline and to apply one consistent lead-to-opportunity process across direct and partner business. Every lead must have a source and complete inquiry details. Leads are prioritised with an adjustable score. Qualification happens only when the defined criteria are met. Each qualified lead has a clear owner and partner, and qualification does not create an uncontrolled customer account.\n\n1.3 Business Context\nHeartStream's business model is predominantly indirect. Sales representatives belong to distributor organisations rather than HeartStream, and Europe has no direct sales. North America receives approximately 300 leads per month from campaigns, trade shows, web inquiries and leads created by district managers, with less than 5% direct lead volume.\nQualification and routing are performed manually today. Much of the initial qualification is performed by Taylor Dezotell, after which district managers assign leads to partners based on geography, expertise, coverage and capacity. Pipedrive was introduced in North America in January as a temporary, manually maintained tool, and Dynamics 365 is intended to support the future state. Partners work and maintain assigned leads in ZINFI. (Source: feature 115273 description and the user stories listed in Section 14.)\n\nFunctional Scope\nUser Story # | Title | Description\n110464 | Capture Complete Lead Inquiry Details for Consistent Qualification | Capture the required inquiry details and check mandatory fields before qualification.\n110465 | Configure Standardized Lead Sources for Tracking and Reporting | Select one standard lead source per lead and report lead volume by source.\n110466 | Qualify Leads Using Mandatory Budget, Timeline, Buyer, Quantity, and Purchase-Intent Criteria | Block qualification until the mandatory criteria are met.\n110467 | Assign Leads to the Correct District Manager by Geography and Coverage | Assign qualified leads manually to a district manager or strategic account manager by region.\n110468 | District Managers select and Assign the Best-Fit Distributor Partner to Each Lead | Select an active account with Account Type = Partner on the lead.\n110471 | Score and Prioritize Leads Using Configurable Business Criteria | Give each lead a 1-5 score for manual prioritisation (Gap; see Section 5).\n110473 | Restrict Lead Access and Editing by Region, Role, and Authorization | Control visibility and editing by BU, role and record ownership.\n110475 | Strategic account managers can manage, Assign to partners, and Collaborate on Enterprise Leads | SAMs own and triage enterprise leads, assign partners and share leads with district managers.\n110476 | Configure Standardized Lead Disqualification Reasons for Consistent Reporting | Require a standard reason on disqualification and report by reason.\n110477 | Reactivate Disqualified Leads and Return Them to Nurture | Reactivate disqualified leads with history retained.\n110478 | Detect and Review Duplicate Leads Using email, phone number Information | Warn on potential duplicates and allow review before save.\n121020 | Qualify B2C Lead Without Account Creation | Qualify B2C leads to a contact and opportunity without creating an account.\n116775 | Qualify B2B Lead Only After Selecting a Customer Account | Block B2B qualification until an active, approved account is selected (Gap; see Section 6.2).\n119104 | Classify Accounts by Type, Category and Segment | Classify accounts by Account Type and Account Category for partner lookup.\n\nSystems and Responsibilities\nSystem / Party | Responsibility\nInside Sales | Capture inbound leads and inquiry details, review duplicates, qualify leads where criteria are met, assign leads to district or corporate account managers, or own direct leads.\nDistrict Managers / Partner Account Managers | Review qualified leads, select an eligible partner, track partner status, and retain assignment discretion regardless of score.\nCorporate Account Managers/ Strategic Account Managers | Own and triage enterprise and global leads by deal size, select partners, and collaborate with district managers.\nCustomer Master Team | Create draft accounts, maintain account data\nDistributor Partners (via ZINFI) | Work assigned leads in ZINFI, maintain their status, and record conversion or loss.\nDynamics 365 Customer Engagement | Hold leads, contacts, accounts and opportunities; calculate scores; enforce mandatory fields, duplicate warnings, qualification and disqualification rules; retain audit history.\nZINFI Integration | Share partner lead status and conversion or loss updates with Dynamics 365.\n\nLead Capture and Source Requirements\n\n4.1 110464 - Capture Complete Lead Inquiry Details for Consistent Qualification\nUser story: As an Inside Sales user, I want to create leads with customer, location, contact, product, estimated revenue, source, budget, quantity and timeline details so that each inquiry can be qualified consistently.\nFitment: Fit / Configuration (Approved).\nProposed solution:\nSales users capture inquiry information on the Lead table. Customer Type (choice: B2B / B2C) is captured on the Lead to identify the lead type and restrict qualification to the applicable path.\nRequired inquiry details can be entered and saved, and authorised users can view the saved information.\nMandatory fields are checked before qualification is allowed. Fields marked mandatory in HS D365CE_Business_Data_Dictionary.xlsx apply globally; regional variations are to be raised.\n\n4.2 110465 - Configure Standardized Lead Sources for Tracking and Reporting\nUser story: As a sales user, I want to create leads and select a standardised lead source so that lead origin can be tracked and reported.\nFitment: Fit / Configuration (Approved).\nProposed solution:\nEach lead carries one standard lead source from the list below, so that its origin can be tracked, filtered and reported.\nA lead source is required before a lead can be qualified.\nLeads can be filtered by lead source in views, and reports show lead volume grouped by source.\nStandard lead sources and channels:\nLead source | Channel\nWebsite Inquiry (CFMS) | Inbound web inquiry\nEmail/Phone Inquiry | Inbound inquiry\nTrade Show/Event | Event\nMarketing Campaign | Campaign\nExternal Referral | Referral\nCustomer Referral | Referral\nDistributor Referral | Referral\nManufacturer Representative | Partner\nDistrict Manager | Internal sales\nInside Sales | Internal sales\nCorporate Account Team | Internal sales\n\nLead Scoring\n\n5.1 110471 - Score and Prioritize Leads Using Configurable Business Criteria\nUser story: As an inside sales user, I want an adjustable lead score based on timeframe, budget, urgency, installed base, account relationship, deal volume, region, segment and portfolio so that I can prioritise manual follow-up.\nFitment: Gap / Customization. Reason: the full weighted model and explainability need custom logic.\nProposed solution:\nInterim design: each lead receives a simple score of 1 to 5 from the ranked criteria below, for manual prioritization only. Standard predictive lead scoring is not required.\nA new lead starts with the default score for rank 1 (Awareness).\nThe score recalculates when Lead Status Reason, the Evaluation check box, Estimated Budget or Purchase Timeframe changes. It is visible on the Lead form and available in views and filters.\nThe score does not trigger routing, qualification or disqualification. Inside Sales and district managers keep assignment discretion regardless of score.\nCriteria, weights and thresholds are pending business confirmation. A full weighted model is not included until the business approves the custom build.\nRanked criteria (pending business confirmation):\nRank | Requirement | Recommended OOB Field | Proposed Approach\n1 – Awareness | Initial interest or potential business | Default score on lead creation | Track newly identified leads.\n2 – Stated Interest | Customer expresses interest | Lead Status Reason: Contacted | Sales users manually update the lead status once customer interest is confirmed or a meeting is scheduled.\n3 – Evaluation | Product demonstration or customer evaluation | No out-of-the-box field identified | Introduce a custom check box to capture Evaluation.\n4 – Quoted | Quote stage. Quotes are generated at the Opportunity level and should not be considered for Lead scoring. | Estimated Budget (Budget Amount) on the Lead, as a proposed alternative criterion | Use the Estimated Budget field on the Lead as an alternative criterion. To be confirmed.\n5 – Purchase Imminent | Customer expected to purchase soon | Lead Purchase Timeframe = Immediate or This Quarter | Track purchase intent on the Lead.\n\n5.2 Additional Notes\nScore-based reporting is not yet defined. The score supports manual prioritisation only.\n\nLead Qualification\n\n6.1 110466 - Qualify Leads Using Mandatory Budget, Timeline, Buyer, Quantity, and Purchase-Intent Criteria\nUser story: As an Inside Sales or district manager user, I want qualification fields and mandatory checks for budget, timeframe, buyer and purchase intent so that leads are converted consistently.\nFitment: Fit / Configuration (Awaiting Input). Exact mandatory conditions are pending business confirmation.\nProposed solution:\nIndustry, Mobile Phone, Product of Interest and Market Segment / Vertical are visible and mandatory on the lead.\nQualification is blocked while any required field is missing. The criteria cover budget, timeframe, buyer, quantity and purchase intent, and the Customer Type (B2B / B2C) determines which conditions apply.\nA qualified lead creates or links the opportunity and contact with the qualifying lead.\n\n6.2 116775 - Qualify B2B Lead Only After Selecting a Customer Account\nUser story: Sales users can qualify a B2B lead only after selecting a customer account.\nFitment: Gap / Customization. Reason: standard qualification does not block a missing account, so custom validation is needed (as recorded in the backlog).\nProposed solution:\nB2B qualification is blocked until an active, approved account is selected. No account is created automatically.\nIf no approved account exists, the sales user requests account creation from the Customer Master team, and the request is tracked.\nThe lead is linked to the approved account and the relevant contact. The contact is matched to any existing record so that no duplicate contact is created.\nAn opportunity is created and linked to the account and contact. Ownership carries over from the lead, and the lead is marked Qualified while retaining its source, owner and any assigned partner.\n\n6.3 121020 - Qualify B2C Lead Without Account Creation\nUser story: As a Sales User, I want to qualify a B2C lead and create an opportunity linked to an individual contact without company information or an account, so that individual customer opportunities can be managed independently and forwarded to partners.\nFitment: Fit / Configuration (Approved).\nProposed solution:\nThe no-account path applies only when Customer Type = B2C. Qualification does not require a company name.\nCRM creates a contact, or associates an existing matching contact, from the individual customer's details. No account record is created.\nCRM creates an opportunity linked to the contact. The lead is marked Qualified and linked to the resulting contact and opportunity, and standard lead qualification is reused.\n\nLead Routing and Partner Hand-off\n\n7.1 110467 - Assign Leads to the Correct District Manager by Geography and Coverage\nUser story: As an Inside Sales user, I want to assign qualified leads to the appropriate district manager based on geography and coverage so that the correct sales owner can complete partner selection.\nFitment: Fit / Configuration (Approved).\nProposed solution:\nInside Sales assigns a qualified lead manually to a district manager or strategic account manager, based on geography and coverage (region).\nAssignment is manual. Scores do not create automatic routing rules. Changes of owner are tracked in the audit history.\n\n7.2 110468 - District Managers select and Assign the Best-Fit Distributor Partner to Each Lead\nUser story: As a district manager, I want to manually select a distributor based on geography and product or portfolio so that partner allocation remains a controlled business decision.\nFitment: Fit / Configuration (Approved).\nProposed solution:\nThe Assigned Partner lookup on the lead lists only active accounts with Account Type = Partner.\nThe district manager, or the corporate account manager for enterprise leads, selects the partner based on geography, product or portfolio, expertise, coverage and capacity. The selected partner remains visible on the lead.\nThe internal Lead Owner (User or Team) is distinct from the Assigned Partner (Account). Assigning a partner does not transfer record ownership, and partner selection is not automatic.\nPartner sales representatives belong to distributor organisations and work through ZINFI. They are not Dynamics 365 CRM users.\n\n7.3 110475 - Strategic account managers can manage, Assign to partners, and Collaborate on Enterprise Leads\nUser story: As a Strategic Account Manager, I want to own and triage enterprise global leads, assign the appropriate partner, and collaborate with District Managers, so that complex deals have clear accountability.\nFitment: Fit / Configuration (In Review).\nProposed solution:\nInside Sales assigns enterprise leads manually to a strategic account manager, based on deal size.\nThe strategic account manager owns the lead, selects a partner onboarded through ZINFI in the Assigned Partner field, and triages the lead.\nThe strategic account manager views all leads across teams and districts in the region and shares a lead with district managers, who work on it under the shared edit access.\nRouting outcomes by lead outcome:\nLead outcome | Routing treatment\nSales-ready | Assigned to a partner as a lead, not automatically as an opportunity.\nNurture | Remains with the district manager.\nLow priority | Remains with the originating Inside Sales user or district manager.\nEnterprise or global | Owned by the corporate account manager for forecasting and triage. The corporate account manager assigns the partner and collaborates with the district manager.\nDirect end customer | Inside Sales may own the lead through opportunity, quotation and order.\nExisting customer | Remains in the existing channel.\nUnattended | Remains visible to the sales team for collaborative reassignment.\n\n7.4 110473 - Restrict Lead Access and Editing by Region, Role, and Authorization\nUser story: As a sales leader, I want lead visibility and access controlled by BU, role and record ownership so that users can access and manage leads according to the agreed security model.\nFitment: Fit / Configuration (Ready for Development).\nProposed solution:\nLead visibility and editing are determined by the user's BU, security role and ownership of the lead record, using standard Dynamics 365 security. No custom code is required.\nLead access does not change the manual assignment of leads and partners in Sections 7.1 and 7.2, and assigning a partner does not grant the partner CRM access.\nSales users cannot delete lead records. Any regional exception must be identified and approved before implementation.\n\n7.5 Additional Notes\nPartner accountability: after receiving a lead, the partner works and maintains it in ZINFI and records its conversion or loss there. The district manager tracks partner status, and Dynamics 365 receives the important ZINFI status updates.\nWhere win-loss information is needed, a HeartStream team member engages the partner to obtain it.\nAccount classification (Story 119104): Account Type drives the partner lookup on the lead, and Account Category (B2B / B2C) is distinct from the lead Customer Type.\n\nDuplicate Lead Detection\n\n8.1 110478 - Detect and Review Duplicate Leads Using email, phone number Information\nUser story: As an Inside Sales user, I want duplicate lead creation restricted using status, email and existing active contact so that duplicate lead creation is minimised and existing records can be reviewed.\nFitment: Fit / Configuration (Approved).\nProposed solution:\nA warning appears when the email, phone number, contact or customer details match an existing record. The match takes into account the status of the existing record and whether the matched contact is active.\nThe user can review the possible match before saving, and can continue when the lead is genuinely unique.\n\nDisqualification and Reactivation\n\n9.1 110476 - Configure Standardized Lead Disqualification Reasons for Consistent Reporting\nUser story: As a sales user, I want standardised reasons such as Lost, Cannot Contact, No Longer Interested and Cancelled so that lost-lead reporting is consistent.\nFitment: Fit / OOB (Approved).\nProposed solution:\nThe user selects a disqualification reason from the standard list below. A reason is required whenever a lead is disqualified.\nDisqualified leads can be reported by reason, owner, source and region.\nStandard disqualification reasons:\nReason\nLost\nCannot Contact\nNo Longer Interested\nCancelled\n\n9.2 110477 - Reactivate Disqualified Leads and Return Them to Nurture\nUser story: As a sales user, I want to reactivate disqualified leads and return them to nurture so that renewed interest can be progressed without recreating the record.\nFitment: Fit / OOB (Approved).\nProposed solution:\nAn authorised user can reactivate a disqualified lead, and the lead returns to the nurture process using standard functionality.\nThe previous status, reason, notes and activities are retained. Reactivation does not require the lead record to be recreated.\n\nTo-Be Process\nFigure 10-1. L2 Process Flow: Lead Scoring & Qualification (Annexure 67)\n1. The sales user captures the lead details, including customer, location, contact, product, estimated revenue, budget, quantity, timeline and lead source. (110464, 110465)\n2. The system checks for potential duplicates. The user reviews any match and continues only when the lead is genuinely unique. (110478)\n3. The system calculates a simple 1-5 lead score from the agreed lead field values and recalculates it when relevant data changes. (110471)\n4. The owner triages the lead as sales-ready, nurture, low priority or disqualify. The score guides the decision and the owner retains discretion. (110471)\n5. The sales user requests qualification. The system checks the mandatory criteria and blocks qualification if any are missing. (110466)\n6. For B2C leads, the system creates or matches the contact and creates the opportunity without an account (Section 6.3). (121020)\n7. For all other leads, the sales user confirms an approved account. If none exists, the account request is sent to the Customer Master team and tracked. (116775)\n8. On qualification, the system links the account and contact, creates the opportunity, marks the lead as Qualified, and retains ownership and source. (110466, 116775)\n9. The owner assigns the lead to a district manager, a corporate account manager or a partner, in line with Section 7. (110467, 110468, 110475)\n10. The partner works the lead in ZINFI and records conversion or loss. Dynamics 365 receives the updates. (110468)\n11. A lead that does not qualify is disqualified with a standard reason, and can later be reactivated into nurture. (110476, 110477)\n12. Sales leaders report lead volume by source and disqualified leads by reason, owner, source and region. (110465, 110476)\n\n11.1 Additional Notes\nStory 110479 (team collaboration on opportunities) is moved to the Opportunity FDD and is not designed here.\nThe design applies globally. Inside sales teams and strategic account managers exist in NA only; no other regional variation is raised.\nStories 116775 and 119104 are retained from V1.2 and are not in the latest story dump; their status is to be confirmed.\n\nReporting and Audit\nLead volume is reported grouped by lead source, and leads can be filtered by lead source in views.\nDisqualified leads can be reported by reason, owner, source and region.\nThe 1-5 lead score is visible on the lead to support manual prioritisation. Score-based reporting is not yet defined.\nOwner and assigned partner changes on enterprise leads are tracked in the audit history.\nThe links from lead to account, contact and opportunity, and the retained source, support traceability from lead to pipeline.\n\nSecurity and access by persona:\nPersona | Security and Access Rule | User Story\nCorporate Account Manager and Sales Leader | Operate across NA, EMEA and APAC within assigned security privileges. Create, view and update leads in the BU hierarchy; Sales Leaders also reassign and share leads. | 110473\nDistrict Manager / Partner Account Manager | District Managers operate in NA; the Partner Account Manager role applies in EMEA and APAC. Create and update own leads; view leads in the BU hierarchy. | 110473\nInside Sales Representative | Operates in NA only. Creates leads and views or updates leads in the BU hierarchy. | 110473\nStrategic Account Manager | Owns enterprise leads, views all leads across teams and districts in the region, and shares leads with district managers. | 110475\nAll sales users | Cannot delete lead records. Reassign and share only the leads they own. | 110473\n\nIntegration Points\nPartner leads depend on the ZINFI integration. Integration points for this feature are listed below.\nSystem | Integration Point | Direction | User Story\nZINFI | Partner lead status and conversion or loss updates are shared with Dynamics 365. | ZINFI to Dynamics 365 | 110468, 110475\nCustomer Master team | A request for a missing approved account is raised and tracked by task or offline. | Dynamics 365 to Customer Master team | 110466, 116775\nDynamics 365 (Account, Contact, Opportunity) | Qualification links the lead to the approved account and contact, creates the opportunity and retains the source. | Within Dynamics 365 | 110466, 121020\n\nUser Story Traceability\nThe table below maps the user stories in Feature 115273 and related backlog stories to this document. The Design Coverage column shows the Fit / Gap classification. Status reflects the backlog at the time of preparation.\nStory ID | Title | Title | Title | Backlog status | Design coverage (Fit / Gap) | FDD section | FDD section | FDD section\n110464 | Capture Complete Lead Inquiry Details for Consistent Qualification | Capture Complete Lead Inquiry Details for Consistent Qualification | Capture Complete Lead Inquiry Details for Consistent Qualification | Approved | Fit / Configuration | 4.1, Appendix A | 4.1, Appendix A | 4.1, Appendix A\n110465 | Configure Standardized Lead Sources for Tracking and Reporting | Configure Standardized Lead Sources for Tracking and Reporting | Configure Standardized Lead Sources for Tracking and Reporting | Approved | Fit / Configuration | 4.2 | 4.2 | 4.2\n110466 | Qualify Leads Using Mandatory Budget, Timeline, Buyer, Quantity, and Purchase-Intent Criteria | Qualify Leads Using Mandatory Budget, Timeline, Buyer, Quantity, and Purchase-Intent Criteria | Qualify Leads Using Mandatory Budget, Timeline, Buyer, Quantity, and Purchase-Intent Criteria | Awaiting Input | Fit / Configuration | 6.1 | 6.1 | 6.1\n110467 | Assign Leads to the Correct District Manager by Geography and Coverage | Assign Leads to the Correct District Manager by Geography and Coverage | Assign Leads to the Correct District Manager by Geography and Coverage | Approved | Fit / Configuration | 7.1 | 7.1 | 7.1\n110468 | District Managers select and Assign the Best-Fit Distributor Partner to Each Lead | District Managers select and Assign the Best-Fit Distributor Partner to Each Lead | District Managers select and Assign the Best-Fit Distributor Partner to Each Lead | Approved | Fit / Configuration | 7.2 | 7.2 | 7.2\n110471 | Score and Prioritize Leads Using Configurable Business Criteria | Score and Prioritize Leads Using Configurable Business Criteria | Score and Prioritize Leads Using Configurable Business Criteria | Awaiting Input | Gap / Customization: full weighted model and explainability need custom logic | 5.1, 5.2 | 5.1, 5.2 | 5.1, 5.2\n110475 | Strategic account managers can manage, Assign to partners, and Collaborate on Enterprise Leads | Strategic account managers can manage, Assign to partners, and Collaborate on Enterprise Leads | Strategic account managers can manage, Assign to partners, and Collaborate on Enterprise Leads | In Review | Fit / Configuration | 7.3 | 7.3 | 7.3\n110476 | Configure Standardized Lead Disqualification Reasons for Consistent Reporting | Configure Standardized Lead Disqualification Reasons for Consistent Reporting | Configure Standardized Lead Disqualification Reasons for Consistent Reporting | Approved | Fit / OOB | 9.1 | 9.1 | 9.1\n110477 | Reactivate Disqualified Leads and Return Them to Nurture | Reactivate Disqualified Leads and Return Them to Nurture | Reactivate Disqualified Leads and Return Them to Nurture | Approved | Fit / OOB | 9.2 | 9.2 | 9.2\n110478 | Detect and Review Duplicate Leads Using email, phone number Information | Detect and Review Duplicate Leads Using email, phone number Information | Detect and Review Duplicate Leads Using email, phone number Information | Approved | Fit / Configuration | 8.1 | 8.1 | 8.1\n121020 | Qualify B2C Lead Without Account Creation | Qualify B2C Lead Without Account Creation | Qualify B2C Lead Without Account Creation | Approved | Fit / Configuration | 6.3 | 6.3 | 6.3\n116775 | Sales users can qualify a B2B lead only after selecting a customer account. | Sales users can qualify a B2B lead only after selecting a customer account. | Sales users can qualify a B2B lead only after selecting a customer account. | Approved | Gap / Customization: custom validation needed to block B2B qualification without an approved account | 6.2 | 6.2 | 6.2\n119104 | Classify Accounts by Type, Category and Segment | Classify Accounts by Type, Category and Segment | Classify Accounts by Type, Category and Segment | Approved | Fit / Configuration | 7.5, Appendix A | 7.5, Appendix A | 7.5, Appendix A\n110473 | Restrict Lead Access and Editing by Region, Role, and Authorization | Restrict Lead Access and Editing by Region, Role, and Authorization | Restrict Lead Access and Editing by Region, Role, and Authorization | Ready for Development | Fit / Configuration | 7.4 | 7.4\n110479 | Enable Team Collaboration on Opportunities While Retaining One Owner | Enable Team Collaboration on Opportunities While Retaining One Owner | Enable Team Collaboration on Opportunities While Retaining One Owner | Not in this FDD | Moved to Opportunity FDD | 11.1 (note) | 11.1 (note)\n\nTest Scenarios and Acceptance\nThe scenarios below cover the functional design and form the basis for acceptance. Scenarios that depend on items awaiting business input (Sections 5.1 and 6.1) are finalised once those criteria are confirmed.\nScenario ID | Test scenario | Expected result | Story / FDD section | Story / FDD section\nLSQ-TS-01 | Save a lead with Topic, Full Name, Email, Lead Source and Market Segment / Vertical entered. | The lead is saved with the inquiry details and a lead source. | 110464, 110465 / 4.1, 4.2 | 110464, 110465 / 4.1, 4.2\nLSQ-TS-02 | Filter the Lead view by lead source and report lead volume by source. | Leads are grouped and filtered by the standard lead source values. | 110465 / 4.2, 12 | 110465 / 4.2, 12\nLSQ-TS-03 | Create a lead whose email or phone number matches an existing record. | A potential-duplicate warning is shown. The user can review the match and continue when the lead is genuinely unique. | 110478 / 8.1 | 110478 / 8.1\nLSQ-TS-04 | Create a new lead. | The lead receives the default score for rank 1 (Awareness). | 110471 / 5.1, 5.2 | 110471 / 5.1, 5.2\nLSQ-TS-05 | Set Lead Status Reason to Contacted, tick the Evaluation check box, enter an Estimated Budget, and set Purchase Timeframe to Immediate or This Quarter. | The 1-5 score is recalculated for each change and is visible on the Lead form, views and filters. No routing, qualification or disqualification is triggered. Expected values follow the criteria confirmed by the business in Section 5.1. | 110471 / 5.1, 5.2 | 110471 / 5.1, 5.2\nLSQ-TS-06 | Request qualification of a lead with a missing budget, timeframe, buyer, quantity or purchase-intent value. | Qualification is blocked until the criteria confirmed by the business are met. | 110466 / 6.1 | 110466 / 6.1\nLSQ-TS-07 | Qualify a B2B lead without an approved account selected. | Qualification is blocked and no account is created automatically. The user can request account creation from the Customer Master team. | 116775 / 6.1, 6.2 | 116775 / 6.1, 6.2\nLSQ-TS-08 | Qualify a B2B lead with an active, approved account selected. | The lead is linked to the account and contact, an opportunity is created, the source and owner carry over, and the lead is marked Qualified. | 116775 / 6.2 | 116775 / 6.2\nLSQ-TS-09 | Qualify a B2C lead without a company name. | A contact is created or matched, an opportunity is linked to the contact, and no account or duplicate contact is created. | 121020 / 6.3 | 121020 / 6.3\nLSQ-TS-10 | Assign a qualified lead to a district manager by region, and an enterprise lead to a corporate account manager by deal size. | Assignment is manual. The owner change is recorded in the audit history. | 110467, 110475 / 7.1, 7.3 | 110467, 110475 / 7.1, 7.3\nLSQ-TS-11 | Select an Assigned Partner on a qualified lead. | Only active accounts with Account Type Partner are offered. The partner is visible on the lead and record ownership does not change. | 110468, 119104 / 7.2 | 110468, 119104 / 7.2\nLSQ-TS-12 | Disqualify a lead without a reason, then with a standard reason. | Disqualification is blocked without a reason and succeeds with one of the standard reasons. | 110476 / 9.1 | 110476 / 9.1\nLSQ-TS-13 | Report disqualified leads by reason, owner, source and region. | The report returns the disqualified leads grouped by each dimension. | 110476 / 9.1, 12 | 110476 / 9.1, 12\nLSQ-TS-14 | Reactivate a disqualified lead. | The lead returns to nurture without being recreated. Previous status, reason, notes and activities are retained. | 110477 / 9.2 | 110477 / 9.2\nLSQ-TS-15 | Set Customer Type = B2B on a lead and request qualification without an approved account. | Qualification is blocked and no account is created. Qualification succeeds once an active, approved account is selected. | 116775 / 6.1, 6.2\nLSQ-TS-16 | Set Customer Type = B2C on a lead and request qualification without a company or account. | Qualification succeeds through the B2C path: contact created or matched, opportunity linked to the contact, no account created. | 121020 / 6.3\nLSQ-TS-17 | Sign in as users from different BUs, roles and ownership positions and open or edit the same lead. | Each user can view and edit only the leads permitted by the agreed security model. | 110473 / 7.4\n\nAssumptions, Dependencies and Open Decisions\nThis document is a working design and is not build-approved. All TBD values and open items above remain open until approved.\n\nOut of Scope\nDetailed security role and privilege configuration beyond the BU, role and ownership model in Section 7.4, which is governed by the separate security design.\nLead follow-up sequences, activity worklists and follow-up templates.\nAutomatic routing or automatic disqualification based on score.\nSales content management. Media Valet remains the repository for approved sales content, and content is not copied into Dynamics 365.\nPartner-side processes inside ZINFI beyond the status, conversion and loss updates received by Dynamics 365.\nE-commerce transactions for direct end customers.\nCustom code, connectors or extensions, unless a confirmed gap is approved.\n\n17.Sign-Off\nRole | Name | Status\nHeartStream Business Process Owner | TBD | Pending\nHeartStream Sales Leadership (Lead Management) | TBD | Pending\nPartner Management / ZINFI Owner | TBD | Pending\nDynamics 365 Customer Engagement Functional Lead | TBD | Pending\nData / Integration Owner | TBD | Pending\nQA Lead | TBD | Pending\n\nAppendix A. Data Dictionary Alignment\nFields described as required apply when a record is saved; conditions that apply at qualification are defined in Section 6.1 and are subject to business approval.\nPurpose | Entity / field (logical name) | Design note | Design note\nLead identity | Lead: Topic (subject), Full Name (fullname), Email (emailaddress1) | Required when a lead is saved. | Required when a lead is saved.\nSource | Lead: Lead Source (leadsourcecode) | Required when a lead is saved. The standard lead sources in Section 4.2 are mapped to the Lead Source choice values for business approval. | Required when a lead is saved. The standard lead sources in Section 4.2 are mapped to the Lead Source choice values for business approval.\nBudget and timing | Lead: Budget Amount (budgetamount), Purchase Timeframe (purchasetimeframe), Purchase Process (purchaseprocess) | Standard fields, optional at save. Conditions required at qualification are defined in Section 6.1. Budget Amount and Purchase Timeframe are also used for lead scoring (Section 5.1). | Standard fields, optional at save. Conditions required at qualification are defined in Section 6.1. Budget Amount and Purchase Timeframe are also used for lead scoring (Section 5.1).\nIntent and need | Lead: Confirm Interest (confirminterest), Need (need) | Standard fields, optional at save. Used to record purchase intent. | Standard fields, optional at save. Used to record purchase intent.\nLead score inputs | Lead: Lead Status Reason (Contacted); Evaluation (custom check box) | Lead Status Reason is a standard field. The Evaluation check box is a new custom field. Both are inputs to the 1-5 lead score (Section 5.1). | Lead Status Reason is a standard field. The Evaluation check box is a new custom field. Both are inputs to the 1-5 lead score (Section 5.1).\nPriority and rating | Lead: Rating (leadqualitycode), Priority (prioritycode) | Standard fields. The Hot / Warm / Cold rating is separate from the 1-5 lead score and is not used to hold it. | Standard fields. The Hot / Warm / Cold rating is separate from the 1-5 lead score and is not used to hold it.\nMarket, product and quantity | Lead: Market Segment / Vertical; Product / Portfolio Interest; Requested Quantity | Custom fields. Market Segment / Vertical is required when a lead is saved; Product / Portfolio Interest is required at qualification (Section 6.1) and Requested Quantity is optional. | Custom fields. Market Segment / Vertical is required when a lead is saved; Product / Portfolio Interest is required at qualification (Section 6.1) and Requested Quantity is optional.\nPartner and integration key | Lead: Assigned Partner; ZINFI Lead ID | Custom fields. Assigned Partner is optional and is selected manually from active partner accounts. ZINFI Lead ID supports the ZINFI integration. | Custom fields. Assigned Partner is optional and is selected manually from active partner accounts. ZINFI Lead ID supports the ZINFI integration.\nOwner and contact | Lead: Owner (ownerid), Business Phone (telephone1), Mobile Phone (mobilephone), Company Name (companyname) | Standard fields. Owner is required; contact and company details are optional. | Standard fields. Owner is required; contact and company details are optional.\nAccount partner classification | Account: Account Type (custom); Account Category (custom); Status (statecode); ZINFI Partner ID (custom) | Account Type = End Customer, Partner or Both. Account Category = B2B or B2C. The partner lookup lists active accounts with Account Type = Partner. | Account Type = End Customer, Partner or Both. Account Category = B2B or B2C. The partner lookup lists active accounts with Account Type = Partner.\nOpportunity output | Opportunity: Originating Lead (originatingleadid), Potential Customer (customerid), Owner (ownerid), Market Segment / Vertical (custom), Selling Partner (custom), ZINFI Opportunity / Deal ID (custom) | The link to the originating lead is retained on qualification. The mapping of market segment and partner details to the opportunity is confirmed during build design. | The link to the originating lead is retained on qualification. The mapping of market segment and partner details to the opportunity is confirmed during build design.\nContact output | Contact: Account (accountid), Email (emailaddress1), Contact Type (custom) | A B2C contact can be created without an account. | A B2C contact can be created without an account.\nLead type | Lead: Customer Type (custom choice: B2B / B2C) | Custom field. Identifies the lead type and restricts qualification: B2B requires an active, approved account; B2C qualifies to a contact and opportunity without an account. Distinct from Account Category (B2B / B2C) on the Account."
+}

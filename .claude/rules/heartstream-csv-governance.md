@@ -4,6 +4,9 @@ globs:
   - "**/*.csv"
   - artifacts/work-items/**
 alwaysApply: false
+paths:
+  - "**/*.csv"
+  - "artifacts/work-items/**"
 ---
 
 # HeartStream CSV governance

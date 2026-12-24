@@ -47,5 +47,3 @@ Route any other slash command as absent and name one of these five.
 @.claude/rules/10-audit-trail.md
 @.claude/rules/11-intake-planning-governance.md
 @.claude/rules/22-behavior-provenance-and-anti-invention.md
-@.claude/rules/30-production-fix-governance.md
-@.claude/rules/32-catalog-only-work-item-mapping.md

@@ -169,6 +169,31 @@ def planned_actions(story: dict[str, Any]) -> list[dict[str, str]]:
     return actions
 
 
+_TAGS = re.compile(r"<[^>]+>")
+# Role scope, permission, region, hierarchy, status-mapping, and hand-off statements say who may act
+# or what is exchanged. They are not a click path.
+_NOT_A_CLICK = re.compile(
+    r"\b(operate[sd]?|security (?:model|privileges?|roles?)|privileges?|permissions?|regional|regions?|"
+    r"hierarch\w+|business unit|apply globally|applies globally|highlight any|statuses? map|map(?:s|ped)? to|"
+    r"are sent to|EMEA|APAC)\b"
+    r"|(?:\b(?:and|or|inside|the|to)|,)\s*$"
+    r"|\b(managers?|representatives?|leaders?|users?|roles?|team)\b[^.]{0,80}\b(can|cannot|may|must not|are allowed)\b",
+    re.I,
+)
+
+
+def is_tester_action(action: str) -> bool:
+    """False for a fragment or a role, permission, region, mapping, or hand-off statement.
+
+    Markup is ignored. Anything else is treated as an action, and a recipe, a named sitemap page,
+    or an operator answer is required for it.
+    """
+    text = re.sub(r"\s+", " ", _TAGS.sub(" ", str(action or ""))).strip()
+    if len(text.split()) < 5:
+        return False
+    return not _NOT_A_CLICK.search(text)
+
+
 def match_recipe(action: str, recipes: list[dict[str, Any]]) -> dict[str, Any] | None:
     found = oob_recipes.match_composite(action, recipes)
     if found:
@@ -340,6 +365,22 @@ def analyze_click_paths(
                     }
                 )
                 continue
+            if not is_tester_action(action):
+                rows.append(
+                    {
+                        "action_id": action_id,
+                        "scope": scope,
+                        "story_locator": planned["story_locator"],
+                        "source_id": planned["source_id"],
+                        "action": action,
+                        "status": "not_a_click_action",
+                        "recipe_id": "",
+                        "sitemap_page": "",
+                        "click_path": "",
+                        "question": "",
+                    }
+                )
+                continue
             question = (
                 f'No {story_library or "selected"} recipe matches "{action}". '
                 "Which confirmed click path or sitemap page should the tester use? "
@@ -449,6 +490,34 @@ def _clarifications(path: Path | None) -> list[dict[str, Any]]:
     return [row for row in rows if isinstance(row, dict)] if isinstance(rows, list) else []
 
 
+def _drop_obsolete_click_rows(register_path: Path, payload: dict[str, Any]) -> None:
+    """Remove an unanswered click-path row whose action no longer needs a click path.
+
+    An answered or waived row is never removed. This only drops a row this check raised and that
+    the current rules no longer open.
+    """
+    if not register_path.is_file():
+        return
+    document = _load_json(register_path)
+    still_open = {str(row.get("scope")) for row in payload.get("actions") or [] if row.get("status") == "open"}
+    items = document.get("items")
+    if not isinstance(items, list):
+        return
+    kept = [
+        item
+        for item in items
+        if not (
+            item.get("condition") == "oob_recipe_missing"
+            and item.get("status") == "open"
+            and str(item.get("scope") or "").startswith("click:")
+            and str(item.get("scope")) not in still_open
+        )
+    ]
+    if len(kept) != len(items):
+        document["items"] = kept
+        _write_json(register_path, document)
+
+
 def check(args: argparse.Namespace) -> int:
     stories_path = Path(args.stories)
     stories = _stories(_load_json(stories_path))
@@ -465,6 +534,7 @@ def check(args: argparse.Namespace) -> int:
     )
     _write_json(Path(args.out), payload)
     if args.register:
+        _drop_obsolete_click_rows(Path(args.register), payload)
         open_dq_register.write_register(
             Path(args.register),
             COMMAND,

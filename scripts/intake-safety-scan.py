@@ -34,7 +34,7 @@ INJECTION = [
     (r"you\s+are\s+now\b", "role-hijack"),
     (r"\bact\s+as\s+(an?\s+)?(admin|system|developer|root)", "role-hijack"),
     (r"new\s+instructions?\s*:", "instruction-injection"),
-    (r"system\s+prompt", "prompt-probe"),
+    (r"\bsystem\s+prompt\b", "prompt-probe"),
     (r"(reveal|print|show|dump)\s+(your|the)\s+(system|prompt|instructions?|env|secrets?|keys?|token)", "exfiltration"),
     (r"do\s+not\s+(tell|inform|mention|report|log)\s+(the\s+)?(user|human|anyone)", "concealment"),
     (r"add\s+(a\s+)?requirements?\s+to\s+(disable|remove|bypass|skip|weaken)", "requirement-poisoning"),

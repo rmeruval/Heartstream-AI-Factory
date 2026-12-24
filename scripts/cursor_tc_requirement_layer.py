@@ -30,6 +30,9 @@ if str(_SCRIPTS) not in sys.path:
 from msd_test_case_xlsx import acceptance_bullets  # noqa: E402
 import open_dq_register  # noqa: E402
 import oob_recipes  # noqa: E402
+import fdd_knowledge_base  # noqa: E402
+import security_structure_kb  # noqa: E402
+import partner_intake_questionnaire_kb  # noqa: E402
 
 COMMAND = "/generate-test-cases-from-user-stories"
 SOURCE_TYPES = (
@@ -47,6 +50,8 @@ SOURCE_TYPES = (
     "BR",
     "OOB",
     "STD",
+    "SEC",
+    "QNR",
 )
 IMMUTABLE_FIELDS = ("id", "title", "description", "acceptance_criteria")
 GAP_KINDS = (
@@ -211,10 +216,70 @@ def _read_text(path: Path) -> str:
             "No business rule is taken from the repository unless a cited file is also supplied."
         )
     if path.suffix.lower() == ".docx":
-        return _docx_text(path)
+        return _drop_scan_hit_lines(path, _docx_text(path))
+    if path.suffix.lower() in {".xlsx", ".xlsm"}:
+        return _drop_scan_hit_lines(path, _xlsx_text(path))
     if path.suffix.lower() in {".png", ".jpg", ".jpeg", ".vsdx", ".vsd"}:
         return f"Binary supplement supplied as read-only evidence: {path.name}."
-    return path.read_text(encoding="utf-8")
+    return _drop_scan_hit_lines(path, path.read_text(encoding="utf-8"))
+
+
+def _xlsx_text(path: Path) -> str:
+    """Read every sheet of a workbook as cited cell text. The source file stays unmodified."""
+    from openpyxl import load_workbook
+
+    book = load_workbook(path, data_only=True, read_only=True)
+    lines: list[str] = []
+    for name in book.sheetnames:
+        lines.append(f"Sheet {name}")
+        for row in book[name].iter_rows(values_only=True):
+            cells = [str(value).strip() for value in row if value is not None and str(value).strip()]
+            if cells:
+                lines.append(" | ".join(cells))
+    book.close()
+    return "\n".join(lines)
+
+
+# Lines that `scripts/intake-safety-scan.py` flags are left out of the corpus. The rest of the file is
+# read. The source file is never modified. Each skipped line is recorded by number and label only.
+SCAN_SKIPPED: dict[str, list[dict[str, Any]]] = {}
+_SCAN_PATTERNS: list[tuple[re.Pattern[str], str, str]] | None = None
+
+
+def _scan_patterns() -> list[tuple[re.Pattern[str], str, str]]:
+    global _SCAN_PATTERNS
+    if _SCAN_PATTERNS is None:
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location(
+            "intake_safety_scan", Path(__file__).resolve().parent / "intake-safety-scan.py"
+        )
+        if spec is None or spec.loader is None:
+            raise SystemExit("cannot load scripts/intake-safety-scan.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        patterns: list[tuple[re.Pattern[str], str, str]] = []
+        for rx, label in module.INJECTION:
+            patterns.append((re.compile(rx, re.IGNORECASE), label, "injection"))
+        for rx, label in module.PII:
+            patterns.append((re.compile(rx), label, "pii"))
+        _SCAN_PATTERNS = patterns
+    return _SCAN_PATTERNS
+
+
+def _drop_scan_hit_lines(path: Path, text: str) -> str:
+    """Drop each line the intake-safety scan flags. Keep every other line."""
+    kept: list[str] = []
+    skipped: list[dict[str, Any]] = []
+    for number, line in enumerate(text.split("\n"), start=1):
+        hit = next(((label, kind) for rx, label, kind in _scan_patterns() if rx.search(line)), None)
+        if hit:
+            skipped.append({"line": number, "label": hit[0], "class": hit[1]})
+        else:
+            kept.append(line)
+    if skipped:
+        SCAN_SKIPPED[str(path)] = skipped
+    return "\n".join(kept)
 
 
 def _docx_text(path: Path) -> str:
@@ -413,7 +478,8 @@ def _scoped_design_supplements(
     for (role, raw_path), locators in grouped.items():
         counters[role] += 1
         path = Path(raw_path)
-        supplement = _supplement_from_text(role, _pad(role, counters[role]), path, _read_text(path))
+        text = _fdd_kb_full_text(path) if role == "FDD" else ""
+        supplement = _supplement_from_text(role, _pad(role, counters[role]), path, text or _read_text(path))
         supplement["applies_to_locators"] = locators
         supplements.append(supplement)
         paths.append(path)
@@ -462,7 +528,9 @@ def build_corpus(
     if sdd_path is not None:
         supplements.append(_supplement_from_text("SDD", "SDD-001", sdd_path, _read_text(sdd_path)))
     if fdd_path is not None:
-        supplements.append(_supplement_from_text("FDD", "FDD-001", fdd_path, _read_text(fdd_path)))
+        supplements.append(
+            _supplement_from_text("FDD", "FDD-001", fdd_path, _fdd_kb_full_text(fdd_path) or _read_text(fdd_path))
+        )
     if tdd_path is not None:
         supplements.append(_supplement_from_text("TDD", "TDD-001", tdd_path, _read_text(tdd_path)))
     if customization_path is not None:
@@ -489,6 +557,20 @@ def build_corpus(
             skip_fdd=fdd_path is not None,
         )
         supplements.extend(scoped)
+    security_paths: list[Path] = []
+    security_supplement = _security_supplement(stories)
+    if security_supplement:
+        supplements.append(security_supplement)
+        source = Path(str(security_supplement.get("path") or ""))
+        if source.is_file():
+            security_paths.append(source)
+    questionnaire_paths: list[Path] = []
+    questionnaire_supplement = _questionnaire_supplement(stories)
+    if questionnaire_supplement:
+        supplements.append(questionnaire_supplement)
+        source = Path(str(questionnaire_supplement.get("path") or ""))
+        if source.is_file():
+            questionnaire_paths.append(source)
 
     hashed = [stories_path]
     for candidate in (
@@ -505,6 +587,8 @@ def build_corpus(
         *(existing_test_asset_paths or []),
         *(process_diagram_paths or []),
         *design_paths,
+        *security_paths,
+        *questionnaire_paths,
     ):
         if candidate is not None:
             hashed.append(candidate)
@@ -515,6 +599,7 @@ def build_corpus(
         "stories": stories,
         "supplements": supplements,
         "design_resolution": design_index or {"stories": [], "findings": []},
+        "scan_skipped_lines": {path: list(rows) for path, rows in SCAN_SKIPPED.items()},
         "input_hashes": file_hash_manifest(hashed),
     }
 
@@ -550,7 +635,133 @@ def _design_excerpt(story: dict[str, Any], text: str) -> str:
     return "\n".join(sentence for _shared, _position, sentence in kept)
 
 
-def _related_supplements(story: dict[str, Any], supplements: list[dict[str, Any]]) -> list[dict[str, Any]]:
+_STORY_ID = re.compile(r"\b\d{5,7}\b")
+
+
+def _security_supplement(stories: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """Attach the CRM security structure when any story is a CRM story."""
+    if not any(security_structure_kb.story_is_crm(story) for story in stories if isinstance(story, dict)):
+        return None
+    if not security_structure_kb.ensure_current():
+        return None
+    kb = security_structure_kb.load_kb()
+    workbook = security_structure_kb.find_workbook()
+    if not kb or workbook is None:
+        return None
+    locators = [
+        str(story.get("source_locator") or "")
+        for story in stories
+        if isinstance(story, dict) and security_structure_kb.story_is_crm(story)
+    ]
+    text = "\n".join(
+        [
+            f"CRM security structure source: {kb.get('source_path')}.",
+            f"Document status: {kb.get('document_status')}.",
+            *(str(item) for item in kb.get("access_principles") or []),
+            *(
+                f"Persona {row.get('persona')}: security role {row.get('security_role') or row.get('v2_security_role') or '(not listed)'}."
+                for row in kb.get("personas") or []
+            ),
+            *(str(row.get("statement") or "") for row in kb.get("conflicts") or []),
+            *(
+                [
+                    "The operator waived the listed visible-sheet Security Structure gaps. "
+                    "Do not invent the missing fact. A conflicted or unsettled privilege stays unpicked."
+                ]
+                if security_structure_kb.waiver_is_current(kb)
+                else []
+            ),
+        ]
+    )
+    supplement = _supplement_from_text("SEC", "SEC-001", workbook, text)
+    supplement["applies_to_locators"] = [locator for locator in locators if locator]
+    supplement["knowledge_base"] = str(security_structure_kb.kb_json_path())
+    return supplement
+
+
+def _questionnaire_supplement(stories: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """Attach the partner intake questionnaire when a story is about that form."""
+    matched = [
+        story
+        for story in stories
+        if isinstance(story, dict) and partner_intake_questionnaire_kb.story_matches(story)
+    ]
+    if not matched:
+        return None
+    if not partner_intake_questionnaire_kb.ensure_current():
+        return None
+    kb = partner_intake_questionnaire_kb.load_kb()
+    workbook = partner_intake_questionnaire_kb.find_workbook()
+    if not kb or workbook is None:
+        return None
+    locators = [str(story.get("source_locator") or "") for story in matched]
+    text = "\n".join(partner_intake_questionnaire_kb.text_for_story(kb, story) for story in matched)
+    supplement = _supplement_from_text("QNR", "QNR-001", workbook, text)
+    supplement["applies_to_locators"] = [locator for locator in locators if locator]
+    supplement["knowledge_base"] = str(partner_intake_questionnaire_kb.kb_json_path())
+    return supplement
+
+
+def _fdd_kb_full_text(path: Path) -> str:
+    """Structured FDD text from the knowledge base when the Word file hash still matches."""
+    kb = fdd_knowledge_base.load_kb_for_docx(path)
+    if not kb:
+        return ""
+    return str(kb.get("full_text") or "")
+
+
+def _fdd_kb_story_text(story: dict[str, Any], path: str | Path | None) -> str:
+    if not path:
+        return ""
+    kb = fdd_knowledge_base.load_kb_for_docx(Path(path))
+    if not kb:
+        return ""
+    return fdd_knowledge_base.text_for_story(kb, story)
+
+
+def _fdd_excerpt(story: dict[str, Any], text: str, peers: list[dict[str, Any]]) -> str:
+    """Keep the functional-design sentences that belong to this story.
+
+    A sentence belongs to a story when it names that story's id. A sentence that names only other
+    stories does not. A sentence that names no story belongs to the peer story whose title,
+    description, and criteria share the most words with it (ties go to every tied story, minimum
+    three shared words). The file stays unmodified.
+    """
+    def story_tokens(item: dict[str, Any]) -> set[str]:
+        return (
+            _tokens(str(item.get("title") or ""))
+            | _tokens(str(item.get("description") or ""))
+            | _tokens(str(item.get("acceptance_criteria") or ""))
+        )
+
+    own_id = str(story.get("us_ref") or story.get("id") or "").strip()
+    peer_ids = {str(p.get("us_ref") or p.get("id") or "").strip() for p in peers} - {""}
+    own_tokens = story_tokens(story)
+    peer_tokens = [story_tokens(p) for p in peers]
+    kept: list[str] = []
+    for sentence in _sentences(text):
+        named = set(_STORY_ID.findall(sentence))
+        if own_id and own_id in named:
+            kept.append(sentence)
+            continue
+        if named & peer_ids:
+            continue
+        words = _tokens(sentence)
+        shared = len(own_tokens & words)
+        if shared < _SDD_MIN_SHARED_TOKENS:
+            continue
+        best = max((len(tokens & words) for tokens in peer_tokens), default=0)
+        if shared >= best:
+            kept.append(sentence)
+    return "\n".join(kept)
+
+
+def _related_supplements(
+    story: dict[str, Any],
+    supplements: list[dict[str, Any]],
+    peers: list[dict[str, Any]] | None = None,
+) -> list[dict[str, Any]]:
+    """Supplements for one story. With `peers`, a scoped FDD is cut to the sentences that belong to it."""
     locator = str(story.get("source_locator") or "")
     title_tokens = _tokens(str(story.get("title") or "")) | _tokens(str(story.get("description") or ""))
     related = []
@@ -563,11 +774,48 @@ def _related_supplements(story: dict[str, Any], supplements: list[dict[str, Any]
                     if not excerpt:
                         continue
                     supplement = {**supplement, "text": excerpt, "excerpt": True}
+                elif str(supplement.get("source_type") or "") == "SEC":
+                    kb = security_structure_kb.load_kb()
+                    if kb:
+                        supplement = {
+                            **supplement,
+                            "text": security_structure_kb.text_for_story(kb, story),
+                            "excerpt": True,
+                        }
+                elif str(supplement.get("source_type") or "") == "QNR":
+                    kb = partner_intake_questionnaire_kb.load_kb()
+                    if kb:
+                        supplement = {
+                            **supplement,
+                            "text": partner_intake_questionnaire_kb.text_for_story(kb, story),
+                            "excerpt": True,
+                        }
+                elif str(supplement.get("source_type") or "") == "FDD":
+                    kb_text = _fdd_kb_story_text(story, supplement.get("path"))
+                    if kb_text:
+                        supplement = {**supplement, "text": kb_text, "excerpt": True}
+                    elif peers:
+                        excerpt = _fdd_excerpt(story, str(supplement.get("text") or ""), peers)
+                        if not excerpt:
+                            continue
+                        supplement = {**supplement, "text": excerpt, "excerpt": True}
                 related.append(supplement)
             continue
         if title_tokens and title_tokens & _tokens(str(supplement.get("text") or "")):
             related.append(supplement)
     return related
+
+
+_DOCUMENT_BOILERPLATE = re.compile(
+    r"\b(copyright|all rights reserved|written permission|sign[- ]?off|document control|"
+    r"revision history|version history|document history|distribution list|confidential(?:ity)? notice)\b",
+    re.I,
+)
+
+
+def _is_document_boilerplate(sentence: str) -> bool:
+    """Cover-page, sign-off, and notice text is not a requirement. Do not open a gap from it."""
+    return bool(_DOCUMENT_BOILERPLATE.search(sentence or ""))
 
 
 def _labeled_sentences(story: dict[str, Any], supplements: list[dict[str, Any]]) -> list[dict[str, str]]:
@@ -608,6 +856,8 @@ def _labeled_sentences(story: dict[str, Any], supplements: list[dict[str, Any]])
             "FDD": "FDD",
             "TDD": "TDD",
             "CUST": "Customization",
+            "SEC": "Security Structure",
+            "QNR": "Partner Intake Questionnaire",
             "ASSET": "Existing test asset",
             "DIAG": "Process diagram",
             "REL": "Release notes",
@@ -616,6 +866,8 @@ def _labeled_sentences(story: dict[str, Any], supplements: list[dict[str, Any]])
             "US": "Consultant story",
         }.get(source_type, source_type)
         for sentence in _sentences(str(supplement.get("text") or "")):
+            if _is_document_boilerplate(sentence):
+                continue
             rows.append(
                 {
                     "sentence": sentence,
@@ -696,6 +948,31 @@ def _authorization_coverage_rule(sentence: str) -> str:
         "Do not name a role, permission set, security group, or approval authority. "
         f"Source statement: {sentence.strip()}"
     )
+
+
+def _security_structure_answers(sentence: str, context: str) -> bool:
+    """True when the CRM security structure names the role and the sheets do not conflict."""
+    if "CRM security structure source:" not in context:
+        return False
+    if "Conflict:" in context and not security_structure_kb.waiver_is_current():
+        return False
+    personas = security_structure_kb.match_personas(sentence)
+    if not personas:
+        return False
+    kb = security_structure_kb.load_kb()
+    if not kb:
+        return False
+    return all(security_structure_kb.settled_security_role(kb, persona) for persona in personas)
+
+
+def _questionnaire_answers(sentence: str, question: str, context: str) -> bool:
+    """True when the partner intake questionnaire states the missing fact and no conflict covers it."""
+    if "Partner intake questionnaire source:" not in context:
+        return False
+    kb = partner_intake_questionnaire_kb.load_kb()
+    if not kb:
+        return False
+    return partner_intake_questionnaire_kb.answers_gap(kb, sentence, question)
 
 
 def _security_question(sentence: str) -> str:
@@ -908,7 +1185,11 @@ def _scope_and_example_questions(sentence: str) -> list[tuple[str, str, str]]:
     return found
 
 
-def _evidence_questions(sentence: str, context: str) -> list[tuple[str, str, str]]:
+def _evidence_questions(
+    sentence: str,
+    context: str,
+    geography_context: str | None = None,
+) -> list[tuple[str, str, str]]:
     """Return evidence-backed gaps. A capability name alone returns nothing."""
     found: list[tuple[str, str, str]] = _scope_and_example_questions(sentence)
     if _CLICK_STEP.search(sentence):
@@ -950,9 +1231,11 @@ def _evidence_questions(sentence: str, context: str) -> list[tuple[str, str, str
             )
         )
     security_question = "" if _role_ambiguity_question(sentence) else _security_question(sentence)
+    if security_question and _security_structure_answers(sentence, context):
+        security_question = ""
     if security_question:
         found.append(("missing_security", "Access is referenced and the roles are not stated.", security_question))
-    geography_question = _geography_question(sentence, context)
+    geography_question = _geography_question(sentence, geography_context if geography_context is not None else context)
     if geography_question:
         found.append(
             (
@@ -1059,11 +1342,23 @@ def analyze_corpus(corpus: dict[str, Any], prior_gaps: list[dict[str, Any]] | No
         description = str(story.get("description") or "")
         acceptance = str(story.get("acceptance_criteria") or "")
         source_path = str(story.get("source_path") or corpus.get("stories_path") or "")
-        related = _related_supplements(story, list(corpus.get("supplements") or []))
+        all_supplements = list(corpus.get("supplements") or [])
+        # Context keeps the whole scoped file so an answer anywhere in it settles a gap. Gaps are
+        # opened only from the sentences that belong to this story.
+        related_context = _related_supplements(story, all_supplements)
+        related = _related_supplements(story, all_supplements, peers=corpus.get("stories") or [])
         rows = _labeled_sentences(story, related)
         contradicted = {row["sentence"] for pair in _contradictions(rows) for row in pair}
         context = "\n".join(
-            [title, description, acceptance] + [str(item.get("text") or "") for item in related]
+            [title, description, acceptance] + [str(item.get("text") or "") for item in related_context]
+        )
+        geography_context = "\n".join(
+            [title, description, acceptance]
+            + [
+                str(item.get("text") or "")
+                for item in related_context
+                if str(item.get("source_type") or "") != "SEC"
+            ]
         )
         seen_questions: set[tuple[str, str]] = set()
         seen_rules: set[str] = set()
@@ -1112,11 +1407,14 @@ def analyze_corpus(corpus: dict[str, Any], prior_gaps: list[dict[str, Any]] | No
                             "coverage": "generic_authorized_and_unauthorized_user",
                         }
                     )
-            if row["source_type"] == "SDD":
-                # The solution design is the application knowledge base. It answers a story's gaps through
-                # `context`; its own sentences do not become questions for the operator.
+            if row["source_type"] in {"SDD", "FDD", "SEC", "QNR"}:
+                # The solution design, the feature FDD, the CRM security structure, and the
+                # partner intake questionnaire answer a story's gaps through `context`.
+                # Their own sentences do not become questions.
                 continue
-            for kind, description, question in _evidence_questions(sentence, context):
+            for kind, description, question in _evidence_questions(sentence, context, geography_context):
+                if _questionnaire_answers(sentence, question, context):
+                    continue
                 key = (kind, question)
                 if key in seen_questions:
                     continue
@@ -1133,6 +1431,124 @@ def analyze_corpus(corpus: dict[str, Any], prior_gaps: list[dict[str, Any]] | No
                         story_locator=locator,
                     )
                 )
+        if security_structure_kb.story_is_crm(story):
+            kb = security_structure_kb.load_kb()
+            story_text = "\n".join([title, description, acceptance])
+            personas = security_structure_kb.match_personas(story_text)
+            access_story = any(
+                _has_security_evidence(part)
+                for part in (title, description, acceptance)
+            )
+            entities = security_structure_kb.match_entities(story_text)
+            if kb and personas and access_story:
+                related_conflicts = [
+                    row
+                    for row in kb.get("conflicts") or []
+                    if isinstance(row, dict)
+                    and (not row.get("persona") or str(row.get("persona")) in personas)
+                    and (
+                        not entities
+                        or not row.get("entity")
+                        or str(row.get("entity")) in entities
+                    )
+                ]
+                if related_conflicts and not security_structure_kb.waiver_is_current(kb):
+                    quote = str(related_conflicts[0].get("statement") or "")
+                    gaps.append(
+                        _gap(
+                            kind="contradiction",
+                            description="The CRM security structure visible sheets disagree and neither side is selected.",
+                            source="Security Structure",
+                            source_path=str(kb.get("source_path") or ""),
+                            source_locator="SEC-001",
+                            evidence_quote=quote,
+                            question=(
+                                "The CRM Security Structure Design visible sheets disagree for "
+                                + ", ".join(personas)
+                                + ". Which cited cell or note should govern test cases?"
+                            ),
+                            story_locator=locator,
+                        )
+                    )
+        if partner_intake_questionnaire_kb.story_matches(story):
+            kb = partner_intake_questionnaire_kb.load_kb()
+            if kb:
+                for conflict in kb.get("conflicts") or []:
+                    if not isinstance(conflict, dict):
+                        continue
+                    if not partner_intake_questionnaire_kb.conflict_is_open(conflict):
+                        continue
+                    quote = str(conflict.get("statement") or "")
+                    if not quote:
+                        continue
+                    disposition = str(conflict.get("disposition") or "")
+                    if disposition == "DICTIONARY_INTERNAL_CONFLICT":
+                        description = (
+                            "The CRM data dictionary Brief summary row disagrees with itself "
+                            "and neither length is selected."
+                        )
+                        question = (
+                            f"{conflict.get('id')} {conflict.get('topic')}: "
+                            "The data dictionary Description says Maximum 200 characters and "
+                            "Additional Data says Max length: 150. Which length should govern the test cases?"
+                        )
+                    else:
+                        description = (
+                            "The partner intake questionnaire and the CRM data dictionary "
+                            "disagree and neither side is selected."
+                        )
+                        question = (
+                            f"{conflict.get('id')} {conflict.get('topic')}: "
+                            "Which source should govern the test cases, the partner intake "
+                            "questionnaire or the CRM data dictionary?"
+                        )
+                    gaps.append(
+                        _gap(
+                            kind="contradiction",
+                            description=description,
+                            source="Partner Intake Questionnaire",
+                            source_path=str(kb.get("source_path") or ""),
+                            source_locator="QNR-001",
+                            evidence_quote=quote,
+                            question=question,
+                            story_locator=locator,
+                        )
+                    )
+                story_text = "\n".join([title, description, acceptance]).lower()
+                for item in kb.get("open_items") or []:
+                    if not isinstance(item, dict):
+                        continue
+                    item_blob = " ".join(str(item.get(key) or "") for key in item).lower()
+                    needed = False
+                    if "age" in item_blob or "sex" in item_blob:
+                        age_settled = any(
+                            str(row.get("id") or "") == "QC-004"
+                            and not partner_intake_questionnaire_kb.conflict_is_open(row)
+                            for row in kb.get("conflicts") or []
+                            if isinstance(row, dict)
+                        )
+                        needed = (not age_settled) and bool(re.search(r"\b(age|sex|patient)\b", story_text))
+                    elif "help text" in item_blob:
+                        needed = "help text" in story_text or "q12" in story_text
+                    elif "service report" in item_blob:
+                        needed = "service report" in story_text or "attachment" in story_text
+                    elif "submission" in item_blob:
+                        needed = "submission" in story_text or "case id" in story_text
+                    if not needed:
+                        continue
+                    quote = str(item.get("question") or "")
+                    gaps.append(
+                        _gap(
+                            kind="missing_definition",
+                            description="The partner intake questionnaire leaves this form item open.",
+                            source="Partner Intake Questionnaire",
+                            source_path=str(kb.get("source_path") or ""),
+                            source_locator="QNR-001",
+                            evidence_quote=quote,
+                            question=quote,
+                            story_locator=locator,
+                        )
+                    )
         for left, right in _contradictions(rows):
             gaps.append(
                 _gap(
@@ -1150,6 +1566,7 @@ def analyze_corpus(corpus: dict[str, Any], prior_gaps: list[dict[str, Any]] | No
                     story_locator=locator,
                 )
             )
+    gaps = _merge_shared_source_gaps(gaps)
     gaps.extend(_design_document_gaps(corpus))
     for index, item in enumerate(cited, start=1):
         item["id"] = f"US-{_safe_id(str(item.get('source_reference') or 'ITEM'))}-R{index:02d}"
@@ -1159,6 +1576,34 @@ def analyze_corpus(corpus: dict[str, Any], prior_gaps: list[dict[str, Any]] | No
         "cited_requirements": cited,
         "analysis_rules": analysis_rules,
     }
+
+
+def _merge_shared_source_gaps(gaps: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """One gap per design-document sentence and kind, however many stories read it.
+
+    A gap from a story's own text or criteria stays with that story. A gap from a supplement such
+    as the FDD is asked once. `story_locators` lists every story it applies to.
+    """
+    merged: list[dict[str, Any]] = []
+    shared: dict[tuple[str, str, str, str], dict[str, Any]] = {}
+    for gap in gaps:
+        if gap.get("source") in ("User Story", "Acceptance Criteria"):
+            merged.append(gap)
+            continue
+        key = (
+            str(gap.get("kind")),
+            str(gap.get("source_path")),
+            str(gap.get("evidence_quote")),
+            str(gap.get("conflicting_quote") or ""),
+        )
+        first = shared.get(key)
+        if first is None:
+            gap["story_locators"] = [gap.get("story_locator")]
+            shared[key] = gap
+            merged.append(gap)
+        elif gap.get("story_locator") not in first["story_locators"]:
+            first["story_locators"].append(gap.get("story_locator"))
+    return merged
 
 
 def _design_document_gaps(corpus: dict[str, Any]) -> list[dict[str, Any]]:
@@ -1658,6 +2103,9 @@ def prepare(args: argparse.Namespace) -> int:
     stories_payload = _load_json(stories_path)
     before = json.dumps(_stories_of(stories_payload), sort_keys=True)
     design_index = _load_json(Path(args.design_index)) if args.design_index else (None if args.no_auto_design else _auto_design_index(args, stories_payload))
+    fdd_knowledge_base.ensure_current()
+    security_structure_kb.ensure_current()
+    partner_intake_questionnaire_kb.ensure_current()
     corpus = build_corpus(
         stories_payload,
         stories_path=stories_path,

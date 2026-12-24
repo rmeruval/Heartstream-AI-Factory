@@ -1,0 +1,772 @@
+{
+  "schema_version": "1.0",
+  "application": "CRM",
+  "feature_code": "OOB_BPM_6",
+  "feature_name": "Case Handling Operating Model",
+  "fdd_title": "Case Handling Operating Model",
+  "annexure_feature": "Feature OOB BPM 6",
+  "aliases": [
+    "Case Handling Operating Model",
+    "Feature OOB BPM 6",
+    "OOB BPM 6 - Case Handling Operating Model_FDD 1.docx",
+    "OOB_BPM_6"
+  ],
+  "source_path": "C:\\Users\\314653\\Documents\\Heartstream-AI-Factory\\inputs\\design\\CRM\\FDD\\OOB BPM 6 - Case Handling Operating Model_FDD 1.docx",
+  "source_filename": "OOB BPM 6 - Case Handling Operating Model_FDD 1.docx",
+  "source_sha256": "b59d280ea6eaf38c7f7e2a3c09cf043c46951816d0ee97164bb6925f7c6066da",
+  "built_at": "2026-12-24T11:48:16Z",
+  "story_ids": [
+    "116539",
+    "116540",
+    "116542",
+    "116543",
+    "69066",
+    "69180"
+  ],
+  "cover": {
+    "Project ID": "TBD",
+    "Project Name": "HeartStream D365 Customer Engagement Implementation",
+    "Customer": "HeartStream",
+    "Module": "Dynamics 365 Customer Service",
+    "FDD Title": "Case Handling Operating Model",
+    "Annexure / Feature": "Feature OOB BPM 6",
+    "Workshop": "WS-CE-15 & WS-CE-15-A : 19-Oct-2026",
+    "Reference User Stories": "69066, 69180,116539,116540,116542,116543",
+    "Document Version": "1.0",
+    "Prepared Date": "02 December 2026",
+    "Approved By": "TBD"
+  },
+  "sections": [
+    {
+      "id": "SEC-000",
+      "heading": "Preamble",
+      "level": 0,
+      "story_ids": [],
+      "mentioned_ids": [
+        "116539",
+        "116540",
+        "116542",
+        "116543",
+        "69066",
+        "69180"
+      ],
+      "locator": "preamble",
+      "paragraphs": [
+        "Contents",
+        "1 Introduction",
+        "2 Functional Scope",
+        "3 Systems and Responsibilities",
+        "4 Teams and Queues",
+        "5 Routing, Assignment and Ownership",
+        "6 Functional Requirements and Business Rules",
+        "7 To-Be Process",
+        "8 Monitoring and Dashboards",
+        "9 Out of Scope",
+        "10 Regional Variations and Exceptions",
+        "11 User Story Traceability",
+        "12 Test Scenarios and Acceptance",
+        "13 Assumptions, Dependencies and Open Decisions"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Project ID",
+            "TBD"
+          ],
+          "rows": [
+            [
+              "Project Name",
+              "HeartStream D365 Customer Engagement Implementation"
+            ],
+            [
+              "Customer",
+              "HeartStream"
+            ],
+            [
+              "Module",
+              "Dynamics 365 Customer Service"
+            ],
+            [
+              "FDD Title",
+              "Case Handling Operating Model"
+            ],
+            [
+              "Annexure / Feature",
+              "Feature OOB BPM 6"
+            ],
+            [
+              "Workshop",
+              "WS-CE-15 & WS-CE-15-A : 19-Oct-2026"
+            ],
+            [
+              "Reference User Stories",
+              "69066, 69180,116539,116540,116542,116543"
+            ],
+            [
+              "Document Version",
+              "1.0"
+            ],
+            [
+              "Prepared Date",
+              "02 December 2026"
+            ],
+            [
+              "Approved By",
+              "TBD"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SEC-001",
+      "heading": "Introduction",
+      "level": 1,
+      "story_ids": [],
+      "mentioned_ids": [],
+      "locator": "heading:Introduction",
+      "paragraphs": [],
+      "tables": []
+    },
+    {
+      "id": "SEC-002",
+      "heading": "1.1 Scope",
+      "level": 2,
+      "story_ids": [],
+      "mentioned_ids": [],
+      "locator": "heading:1.1 Scope",
+      "paragraphs": [
+        "This Functional Design Document defines the case handling operating model in Microsoft Dynamics 365. Cases are handled through teams and queues defined by HeartStream. The service partner is the first point of contact, with escalation to the complaints team / HeartStream team, Product Support Engineers (PSE) and R&D.",
+        "The design covers category-based routing to support queues, queue pick-up and self-assignment, PSE escalation assignment, team and queue configuration, assignment of cases to teams or users, and manager monitoring through standard views and dashboards.",
+        "Skill-based routing, capacity management, fallback queues and automated escalation policies are not required at this stage. The SLA KPI matrix is defined in a separate session and is not designed here."
+      ],
+      "tables": []
+    },
+    {
+      "id": "SEC-003",
+      "heading": "1.2 Objective",
+      "level": 2,
+      "story_ids": [],
+      "mentioned_ids": [],
+      "locator": "heading:1.2 Objective",
+      "paragraphs": [
+        "The objective is to ensure that cases reach the right team without manual routing, that each case has a clear owner, and that managers can review and act on outstanding cases through out-of-the-box capabilities."
+      ],
+      "tables": []
+    },
+    {
+      "id": "SEC-004",
+      "heading": "1.3 Business Context",
+      "level": 2,
+      "story_ids": [],
+      "mentioned_ids": [],
+      "locator": "heading:1.3 Business Context",
+      "paragraphs": [
+        "Service partners raise cases first and HeartStream teams take ownership of complaints, escalations and engineering work. A simple, configured queue model with standard ownership and audit history gives managers control without introducing advanced routing logic at this stage."
+      ],
+      "tables": []
+    },
+    {
+      "id": "SEC-005",
+      "heading": "Functional Scope",
+      "level": 1,
+      "story_ids": [],
+      "mentioned_ids": [],
+      "locator": "heading:Functional Scope",
+      "paragraphs": [
+        "Route cases automatically to support queues based on category, such as the Global Complaints Queue and the Service Escalation Queue.",
+        "Make queue items visible to the respective team, allow members to pick up and assign cases to themselves, and keep cases in the queue until assigned to an individual.",
+        "Change case ownership to the assigned user once the case is assigned.",
+        "Show all incoming escalation cases in a single queue for the customer service manager, who can assign them to PSE and remove them from the queue.",
+        "Provide PSE queues, a shared queue or product queues as confirmed by HeartStream, with a product type filter.",
+        "Configure teams and queues with assigned members based on the agreed operating model.",
+        "Assign cases to a team or user based on case category and case type, with ownership changes recorded in audit history.",
+        "Provide out-of-the-box dashboards and views showing cases by status and age, including 30, 90 and 120 day age visualizations."
+      ],
+      "tables": []
+    },
+    {
+      "id": "SEC-006",
+      "heading": "Systems and Responsibilities",
+      "level": 1,
+      "story_ids": [],
+      "mentioned_ids": [],
+      "locator": "heading:Systems and Responsibilities",
+      "paragraphs": [],
+      "tables": [
+        {
+          "headers": [
+            "System / Party",
+            "Responsibility"
+          ],
+          "rows": [
+            [
+              "Service Partner",
+              "First point of contact. Raises cases that enter the operating model."
+            ],
+            [
+              "Complaints Team / HeartStream Team",
+              "Owns the Global Complaints Queue and handles complaint cases."
+            ],
+            [
+              "Customer Service Manager",
+              "Reviews the Escalation Queue, assigns cases to teams, users or PSE, and monitors dashboards and views."
+            ],
+            [
+              "Product Support Engineers (PSE)",
+              "Pick up and work escalation cases from the PSE queues, filtered by product type where needed."
+            ],
+            [
+              "R&D",
+              "Receives escalations from PSE where required under the operating model."
+            ],
+            [
+              "System Administrator",
+              "Configures teams, queues and members based on the agreed operating model."
+            ],
+            [
+              "Dynamics 365 Customer Service",
+              "Routes cases to queues, holds ownership, audit history, views and dashboards."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SEC-007",
+      "heading": "Teams and Queues",
+      "level": 1,
+      "story_ids": [],
+      "mentioned_ids": [],
+      "locator": "heading:Teams and Queues",
+      "paragraphs": [],
+      "tables": [
+        {
+          "headers": [
+            "Queue",
+            "Purpose",
+            "Members and Intake",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Global Complaints Queue",
+              "Complaint cases for the complaints team.",
+              "Cases routed by category; members pick up and self-assign.",
+              "Confirmed in requirement."
+            ],
+            [
+              "Service Escalation Queue",
+              "Escalation cases for review and assignment to PSE.",
+              "Cases routed by category or escalation flag; viewed by the customer service manager.",
+              "Confirmed in requirement."
+            ],
+            [
+              "PSE Escalation Queue (shared or product queues)",
+              "Work for PSE, with product type filter.",
+              "Examples given: AED, ALS, Informatics. Shared or product-based structure to be confirmed.",
+              "To be confirmed by HeartStream."
+            ],
+            [
+              "Customer feedback and sales teams",
+              "Teams named in the configuration requirement.",
+              "Membership and queue design to be confirmed.",
+              "To be confirmed."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SEC-008",
+      "heading": "Routing, Assignment and Ownership",
+      "level": 1,
+      "story_ids": [],
+      "mentioned_ids": [],
+      "locator": "heading:Routing, Assignment and Ownership",
+      "paragraphs": [],
+      "tables": []
+    },
+    {
+      "id": "SEC-009",
+      "heading": "5.1 Category-Based Routing",
+      "level": 2,
+      "story_ids": [],
+      "mentioned_ids": [],
+      "locator": "heading:5.1 Category-Based Routing",
+      "paragraphs": [
+        "Queue configuration is tied to case categories, for example the Global Complaints Queue and the Escalation Queue.",
+        "Routing happens automatically on case creation or categorization, without manual routing."
+      ],
+      "tables": []
+    },
+    {
+      "id": "SEC-010",
+      "heading": "5.2 Pick-Up and Ownership",
+      "level": 2,
+      "story_ids": [],
+      "mentioned_ids": [],
+      "locator": "heading:5.2 Pick-Up and Ownership",
+      "paragraphs": [
+        "Assigned queue items are visible to the respective team.",
+        "Queue members pick up a case and assign it to themselves.",
+        "A case remains in the queue until it is assigned to an individual agent.",
+        "When assigned to an agent, case ownership changes to that user."
+      ],
+      "tables": []
+    },
+    {
+      "id": "SEC-011",
+      "heading": "5.3 Escalation and PSE Assignment",
+      "level": 2,
+      "story_ids": [],
+      "mentioned_ids": [],
+      "locator": "heading:5.3 Escalation and PSE Assignment",
+      "paragraphs": [
+        "The customer service manager views all incoming escalation cases in a single queue.",
+        "The manager reviews each case and routes it to a team or user, including PSE.",
+        "When routed, the case is removed from the existing queue."
+      ],
+      "tables": []
+    },
+    {
+      "id": "SEC-012",
+      "heading": "5.4 PSE Queue Filtering",
+      "level": 2,
+      "story_ids": [],
+      "mentioned_ids": [],
+      "locator": "heading:5.4 PSE Queue Filtering",
+      "paragraphs": [
+        "PSE can filter the queue by product type and remove the filter to cover absent colleagues.",
+        "PSE can monitor multiple queues and pick up cases from them."
+      ],
+      "tables": []
+    },
+    {
+      "id": "SEC-013",
+      "heading": "Functional Requirements and Business Rules",
+      "level": 1,
+      "story_ids": [],
+      "mentioned_ids": [],
+      "locator": "heading:Functional Requirements and Business Rules",
+      "paragraphs": [],
+      "tables": [
+        {
+          "headers": [
+            "Rule",
+            "Description"
+          ],
+          "rows": [
+            [
+              "CHO-BR-01",
+              "Cases are routed automatically to queues based on case category."
+            ],
+            [
+              "CHO-BR-02",
+              "Queue items remain in the queue until assigned to an individual agent."
+            ],
+            [
+              "CHO-BR-03",
+              "Case ownership changes to the assigned user on assignment."
+            ],
+            [
+              "CHO-BR-04",
+              "Escalation cases are visible to the customer service manager in a single escalation queue."
+            ],
+            [
+              "CHO-BR-05",
+              "The customer service manager can route an escalation case to a team or user and remove it from the existing queue."
+            ],
+            [
+              "CHO-BR-06",
+              "PSE queues can be filtered by product type and the filter can be removed."
+            ],
+            [
+              "CHO-BR-07",
+              "Ownership and assignment changes are recorded in audit history."
+            ],
+            [
+              "CHO-BR-08",
+              "Teams and queues are configured by the System Administrator based on the agreed operating model."
+            ],
+            [
+              "CHO-BR-09",
+              "Skill-based routing, capacity management, fallback queues and automated escalation policies are not configured at this stage."
+            ],
+            [
+              "CHO-BR-10",
+              "Queues are global; any regional queue requires separate approval."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SEC-014",
+      "heading": "To-Be Process",
+      "level": 1,
+      "story_ids": [],
+      "mentioned_ids": [],
+      "locator": "heading:To-Be Process",
+      "paragraphs": [
+        "1. The service partner raises a case, which is categorized.",
+        "2. The case is routed automatically to the queue for its category, such as the Global Complaints Queue or the Service Escalation Queue.",
+        "3. Members of the queue pick up the case and assign it to themselves. The case remains in the queue until assigned.",
+        "4. Ownership changes to the assigned user, and the change is recorded in audit history.",
+        "5. The customer service manager reviews escalation cases in the Service Escalation Queue and routes each to a team, a user or a PSE.",
+        "6. PSE pick up escalation cases from their queues and filter by product type when needed.",
+        "7. Managers monitor outstanding cases by status and age through standard dashboards and views."
+      ],
+      "tables": []
+    },
+    {
+      "id": "SEC-015",
+      "heading": "Monitoring and Dashboards",
+      "level": 1,
+      "story_ids": [],
+      "mentioned_ids": [],
+      "locator": "heading:Monitoring and Dashboards",
+      "paragraphs": [],
+      "tables": [
+        {
+          "headers": [
+            "View / Dashboard",
+            "Use",
+            "Design Position"
+          ],
+          "rows": [
+            [
+              "OOB case dashboard",
+              "Overview of cases for the manager.",
+              "Out-of-the-box."
+            ],
+            [
+              "Views by status",
+              "Outstanding cases by status.",
+              "Out-of-the-box."
+            ],
+            [
+              "Views by age",
+              "Cases by age, visualized at 30, 90 and 120 days.",
+              "Out-of-the-box; buckets to be confirmed."
+            ],
+            [
+              "Queue views",
+              "Items in each queue, with product type filter for PSE.",
+              "Out-of-the-box."
+            ],
+            [
+              "KPI and SLA matrix",
+              "Defined in a separate session.",
+              "Not designed in this FDD."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SEC-016",
+      "heading": "Out of Scope",
+      "level": 1,
+      "story_ids": [],
+      "mentioned_ids": [],
+      "locator": "heading:Out of Scope",
+      "paragraphs": [
+        "Skill-based routing.",
+        "Capacity management.",
+        "Fallback queues.",
+        "Automated escalation policies.",
+        "The SLA KPI matrix, which is defined in a separate session.",
+        "Custom dashboards beyond the out-of-the-box dashboard and views."
+      ],
+      "tables": []
+    },
+    {
+      "id": "SEC-017",
+      "heading": "Regional Variations and Exceptions",
+      "level": 1,
+      "story_ids": [],
+      "mentioned_ids": [],
+      "locator": "heading:Regional Variations and Exceptions",
+      "paragraphs": [
+        "The requirement states that the operating model applies globally. The following items are not confirmed and should be reviewed by each region before approval. They are listed as considerations, not decisions."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Consideration",
+            "Why It Matters",
+            "Proposed Handling"
+          ],
+          "rows": [
+            [
+              "Regional complaints or escalation queues",
+              "Some regions may need their own complaints or escalation queue, which conflicts with the global queue rule.",
+              "Confirm per region; any regional queue needs separate approval (CHO-BR-10)."
+            ],
+            [
+              "PSE product queues by region",
+              "PSE coverage and product ownership may differ by region.",
+              "Confirm whether the shared or product queue structure applies to all regions."
+            ],
+            [
+              "Engineer assignment in CRM",
+              "Feature 143 states that no engineers are assigned in CRM, while this design assigns escalation cases to PSE.",
+              "Confirm the boundary: whether PSE are assigned in CRM globally, and in which regions."
+            ],
+            [
+              "Escalation to R&D",
+              "The escalation route to R&D may differ by region.",
+              "Confirm the R&D route for each region."
+            ],
+            [
+              "Language and communication",
+              "Queue names and case communication may need local language.",
+              "Link to the English default decision (Feature 149)."
+            ],
+            [
+              "Working hours and coverage",
+              "Cover for absent colleagues depends on regional time zones and rotas.",
+              "Confirm coverage rules per region without introducing fallback queues."
+            ],
+            [
+              "Age bucket definitions",
+              "30, 90 and 120 day buckets may need regional thresholds.",
+              "Confirm the age definition and the reporting time zone."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SEC-018",
+      "heading": "User Story Traceability",
+      "level": 1,
+      "story_ids": [],
+      "mentioned_ids": [
+        "116539",
+        "116540",
+        "116542",
+        "116543",
+        "69066",
+        "69180"
+      ],
+      "locator": "heading:User Story Traceability",
+      "paragraphs": [],
+      "tables": [
+        {
+          "headers": [
+            "User Story",
+            "Title",
+            "Design Coverage",
+            "FDD Section"
+          ],
+          "rows": [
+            [
+              "69066",
+              "Route Case to Support Queue Based on Category",
+              "Category-based queue routing, pick-up and ownership",
+              "5.1; 5.2; 6"
+            ],
+            [
+              "69180",
+              "Assign Escalation cases to Engineering Team member (PSE)",
+              "Single escalation queue, routing to PSE, removal from queue",
+              "5.3; 6"
+            ],
+            [
+              "116539",
+              "Configure Service Teams and Queues",
+              "Teams and queues configuration, queues listed",
+              "4; 6"
+            ],
+            [
+              "116540",
+              "PSE Escalation Queue with Product Type Filter",
+              "PSE queues, product type filter, multiple queues, pick-up",
+              "4; 5.4; 6"
+            ],
+            [
+              "116542",
+              "Assign Case to Team/User",
+              "Assignment to team or user, audit history",
+              "5.2; 6"
+            ],
+            [
+              "116543",
+              "Monitor Cases Through Manager Dashboard and Views",
+              "Status and age views, 30/90/120-day visualization",
+              "8"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SEC-019",
+      "heading": "Test Scenarios and Acceptance",
+      "level": 1,
+      "story_ids": [],
+      "mentioned_ids": [],
+      "locator": "heading:Test Scenarios and Acceptance",
+      "paragraphs": [],
+      "tables": [
+        {
+          "headers": [
+            "Scenario",
+            "Expected Result"
+          ],
+          "rows": [
+            [
+              "Case categorized as complaint",
+              "Case is routed to the Global Complaints Queue."
+            ],
+            [
+              "Case categorized as escalation",
+              "Case is routed to the Service Escalation Queue."
+            ],
+            [
+              "Queue member picks up a case",
+              "Case is assigned to that member and ownership changes."
+            ],
+            [
+              "Case not yet assigned to an individual",
+              "Case remains in the queue."
+            ],
+            [
+              "Manager routes escalation to PSE",
+              "Case moves to PSE ownership and is removed from the escalation queue."
+            ],
+            [
+              "PSE filters queue by product type",
+              "Only cases for that product type are shown; filter can be removed."
+            ],
+            [
+              "PSE monitors multiple queues",
+              "Cases from each queue are visible to the PSE."
+            ],
+            [
+              "Assignment to team or user",
+              "Ownership change is recorded in audit history."
+            ],
+            [
+              "Manager dashboard by status and age",
+              "Cases are shown by status and by 30, 90 and 120 day age."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "CHO-BR-01",
+      "statement": "Cases are routed automatically to queues based on case category.",
+      "story_ids": [],
+      "locator": "heading:Functional Requirements and Business Rules/table-1/row-1",
+      "heading": "Functional Requirements and Business Rules"
+    },
+    {
+      "id": "CHO-BR-02",
+      "statement": "Queue items remain in the queue until assigned to an individual agent.",
+      "story_ids": [],
+      "locator": "heading:Functional Requirements and Business Rules/table-1/row-2",
+      "heading": "Functional Requirements and Business Rules"
+    },
+    {
+      "id": "CHO-BR-03",
+      "statement": "Case ownership changes to the assigned user on assignment.",
+      "story_ids": [],
+      "locator": "heading:Functional Requirements and Business Rules/table-1/row-3",
+      "heading": "Functional Requirements and Business Rules"
+    },
+    {
+      "id": "CHO-BR-04",
+      "statement": "Escalation cases are visible to the customer service manager in a single escalation queue.",
+      "story_ids": [],
+      "locator": "heading:Functional Requirements and Business Rules/table-1/row-4",
+      "heading": "Functional Requirements and Business Rules"
+    },
+    {
+      "id": "CHO-BR-05",
+      "statement": "The customer service manager can route an escalation case to a team or user and remove it from the existing queue.",
+      "story_ids": [],
+      "locator": "heading:Functional Requirements and Business Rules/table-1/row-5",
+      "heading": "Functional Requirements and Business Rules"
+    },
+    {
+      "id": "CHO-BR-06",
+      "statement": "PSE queues can be filtered by product type and the filter can be removed.",
+      "story_ids": [],
+      "locator": "heading:Functional Requirements and Business Rules/table-1/row-6",
+      "heading": "Functional Requirements and Business Rules"
+    },
+    {
+      "id": "CHO-BR-07",
+      "statement": "Ownership and assignment changes are recorded in audit history.",
+      "story_ids": [],
+      "locator": "heading:Functional Requirements and Business Rules/table-1/row-7",
+      "heading": "Functional Requirements and Business Rules"
+    },
+    {
+      "id": "CHO-BR-08",
+      "statement": "Teams and queues are configured by the System Administrator based on the agreed operating model.",
+      "story_ids": [],
+      "locator": "heading:Functional Requirements and Business Rules/table-1/row-8",
+      "heading": "Functional Requirements and Business Rules"
+    },
+    {
+      "id": "CHO-BR-09",
+      "statement": "Skill-based routing, capacity management, fallback queues and automated escalation policies are not configured at this stage.",
+      "story_ids": [],
+      "locator": "heading:Functional Requirements and Business Rules/table-1/row-9",
+      "heading": "Functional Requirements and Business Rules"
+    },
+    {
+      "id": "CHO-BR-10",
+      "statement": "Queues are global; any regional queue requires separate approval.",
+      "story_ids": [],
+      "locator": "heading:Functional Requirements and Business Rules/table-1/row-10",
+      "heading": "Functional Requirements and Business Rules"
+    }
+  ],
+  "traceability": [
+    {
+      "story_id": "69066",
+      "title": "Route Case to Support Queue Based on Category",
+      "fdd_section": "5.1; 5.2; 6",
+      "locator": "heading:User Story Traceability"
+    },
+    {
+      "story_id": "69180",
+      "title": "Assign Escalation cases to Engineering Team member (PSE)",
+      "fdd_section": "5.3; 6",
+      "locator": "heading:User Story Traceability"
+    },
+    {
+      "story_id": "116539",
+      "title": "Configure Service Teams and Queues",
+      "fdd_section": "4; 6",
+      "locator": "heading:User Story Traceability"
+    },
+    {
+      "story_id": "116540",
+      "title": "PSE Escalation Queue with Product Type Filter",
+      "fdd_section": "4; 5.4; 6",
+      "locator": "heading:User Story Traceability"
+    },
+    {
+      "story_id": "116542",
+      "title": "Assign Case to Team/User",
+      "fdd_section": "5.2; 6",
+      "locator": "heading:User Story Traceability"
+    },
+    {
+      "story_id": "116543",
+      "title": "Monitor Cases Through Manager Dashboard and Views",
+      "fdd_section": "8",
+      "locator": "heading:User Story Traceability"
+    }
+  ],
+  "full_text": "Preamble\nContents\n1 Introduction\n2 Functional Scope\n3 Systems and Responsibilities\n4 Teams and Queues\n5 Routing, Assignment and Ownership\n6 Functional Requirements and Business Rules\n7 To-Be Process\n8 Monitoring and Dashboards\n9 Out of Scope\n10 Regional Variations and Exceptions\n11 User Story Traceability\n12 Test Scenarios and Acceptance\n13 Assumptions, Dependencies and Open Decisions\nProject ID | TBD\nProject Name | HeartStream D365 Customer Engagement Implementation\nCustomer | HeartStream\nModule | Dynamics 365 Customer Service\nFDD Title | Case Handling Operating Model\nAnnexure / Feature | Feature OOB BPM 6\nWorkshop | WS-CE-15 & WS-CE-15-A : 19-Oct-2026\nReference User Stories | 69066, 69180,116539,116540,116542,116543\nDocument Version | 1.0\nPrepared Date | 02 December 2026\nApproved By | TBD\n\nIntroduction\n\n1.1 Scope\nThis Functional Design Document defines the case handling operating model in Microsoft Dynamics 365. Cases are handled through teams and queues defined by HeartStream. The service partner is the first point of contact, with escalation to the complaints team / HeartStream team, Product Support Engineers (PSE) and R&D.\nThe design covers category-based routing to support queues, queue pick-up and self-assignment, PSE escalation assignment, team and queue configuration, assignment of cases to teams or users, and manager monitoring through standard views and dashboards.\nSkill-based routing, capacity management, fallback queues and automated escalation policies are not required at this stage. The SLA KPI matrix is defined in a separate session and is not designed here.\n\n1.2 Objective\nThe objective is to ensure that cases reach the right team without manual routing, that each case has a clear owner, and that managers can review and act on outstanding cases through out-of-the-box capabilities.\n\n1.3 Business Context\nService partners raise cases first and HeartStream teams take ownership of complaints, escalations and engineering work. A simple, configured queue model with standard ownership and audit history gives managers control without introducing advanced routing logic at this stage.\n\nFunctional Scope\nRoute cases automatically to support queues based on category, such as the Global Complaints Queue and the Service Escalation Queue.\nMake queue items visible to the respective team, allow members to pick up and assign cases to themselves, and keep cases in the queue until assigned to an individual.\nChange case ownership to the assigned user once the case is assigned.\nShow all incoming escalation cases in a single queue for the customer service manager, who can assign them to PSE and remove them from the queue.\nProvide PSE queues, a shared queue or product queues as confirmed by HeartStream, with a product type filter.\nConfigure teams and queues with assigned members based on the agreed operating model.\nAssign cases to a team or user based on case category and case type, with ownership changes recorded in audit history.\nProvide out-of-the-box dashboards and views showing cases by status and age, including 30, 90 and 120 day age visualizations.\n\nSystems and Responsibilities\nSystem / Party | Responsibility\nService Partner | First point of contact. Raises cases that enter the operating model.\nComplaints Team / HeartStream Team | Owns the Global Complaints Queue and handles complaint cases.\nCustomer Service Manager | Reviews the Escalation Queue, assigns cases to teams, users or PSE, and monitors dashboards and views.\nProduct Support Engineers (PSE) | Pick up and work escalation cases from the PSE queues, filtered by product type where needed.\nR&D | Receives escalations from PSE where required under the operating model.\nSystem Administrator | Configures teams, queues and members based on the agreed operating model.\nDynamics 365 Customer Service | Routes cases to queues, holds ownership, audit history, views and dashboards.\n\nTeams and Queues\nQueue | Purpose | Members and Intake | Status\nGlobal Complaints Queue | Complaint cases for the complaints team. | Cases routed by category; members pick up and self-assign. | Confirmed in requirement.\nService Escalation Queue | Escalation cases for review and assignment to PSE. | Cases routed by category or escalation flag; viewed by the customer service manager. | Confirmed in requirement.\nPSE Escalation Queue (shared or product queues) | Work for PSE, with product type filter. | Examples given: AED, ALS, Informatics. Shared or product-based structure to be confirmed. | To be confirmed by HeartStream.\nCustomer feedback and sales teams | Teams named in the configuration requirement. | Membership and queue design to be confirmed. | To be confirmed.\n\nRouting, Assignment and Ownership\n\n5.1 Category-Based Routing\nQueue configuration is tied to case categories, for example the Global Complaints Queue and the Escalation Queue.\nRouting happens automatically on case creation or categorization, without manual routing.\n\n5.2 Pick-Up and Ownership\nAssigned queue items are visible to the respective team.\nQueue members pick up a case and assign it to themselves.\nA case remains in the queue until it is assigned to an individual agent.\nWhen assigned to an agent, case ownership changes to that user.\n\n5.3 Escalation and PSE Assignment\nThe customer service manager views all incoming escalation cases in a single queue.\nThe manager reviews each case and routes it to a team or user, including PSE.\nWhen routed, the case is removed from the existing queue.\n\n5.4 PSE Queue Filtering\nPSE can filter the queue by product type and remove the filter to cover absent colleagues.\nPSE can monitor multiple queues and pick up cases from them.\n\nFunctional Requirements and Business Rules\nRule | Description\nCHO-BR-01 | Cases are routed automatically to queues based on case category.\nCHO-BR-02 | Queue items remain in the queue until assigned to an individual agent.\nCHO-BR-03 | Case ownership changes to the assigned user on assignment.\nCHO-BR-04 | Escalation cases are visible to the customer service manager in a single escalation queue.\nCHO-BR-05 | The customer service manager can route an escalation case to a team or user and remove it from the existing queue.\nCHO-BR-06 | PSE queues can be filtered by product type and the filter can be removed.\nCHO-BR-07 | Ownership and assignment changes are recorded in audit history.\nCHO-BR-08 | Teams and queues are configured by the System Administrator based on the agreed operating model.\nCHO-BR-09 | Skill-based routing, capacity management, fallback queues and automated escalation policies are not configured at this stage.\nCHO-BR-10 | Queues are global; any regional queue requires separate approval.\n\nTo-Be Process\n1. The service partner raises a case, which is categorized.\n2. The case is routed automatically to the queue for its category, such as the Global Complaints Queue or the Service Escalation Queue.\n3. Members of the queue pick up the case and assign it to themselves. The case remains in the queue until assigned.\n4. Ownership changes to the assigned user, and the change is recorded in audit history.\n5. The customer service manager reviews escalation cases in the Service Escalation Queue and routes each to a team, a user or a PSE.\n6. PSE pick up escalation cases from their queues and filter by product type when needed.\n7. Managers monitor outstanding cases by status and age through standard dashboards and views.\n\nMonitoring and Dashboards\nView / Dashboard | Use | Design Position\nOOB case dashboard | Overview of cases for the manager. | Out-of-the-box.\nViews by status | Outstanding cases by status. | Out-of-the-box.\nViews by age | Cases by age, visualized at 30, 90 and 120 days. | Out-of-the-box; buckets to be confirmed.\nQueue views | Items in each queue, with product type filter for PSE. | Out-of-the-box.\nKPI and SLA matrix | Defined in a separate session. | Not designed in this FDD.\n\nOut of Scope\nSkill-based routing.\nCapacity management.\nFallback queues.\nAutomated escalation policies.\nThe SLA KPI matrix, which is defined in a separate session.\nCustom dashboards beyond the out-of-the-box dashboard and views.\n\nRegional Variations and Exceptions\nThe requirement states that the operating model applies globally. The following items are not confirmed and should be reviewed by each region before approval. They are listed as considerations, not decisions.\nConsideration | Why It Matters | Proposed Handling\nRegional complaints or escalation queues | Some regions may need their own complaints or escalation queue, which conflicts with the global queue rule. | Confirm per region; any regional queue needs separate approval (CHO-BR-10).\nPSE product queues by region | PSE coverage and product ownership may differ by region. | Confirm whether the shared or product queue structure applies to all regions.\nEngineer assignment in CRM | Feature 143 states that no engineers are assigned in CRM, while this design assigns escalation cases to PSE. | Confirm the boundary: whether PSE are assigned in CRM globally, and in which regions.\nEscalation to R&D | The escalation route to R&D may differ by region. | Confirm the R&D route for each region.\nLanguage and communication | Queue names and case communication may need local language. | Link to the English default decision (Feature 149).\nWorking hours and coverage | Cover for absent colleagues depends on regional time zones and rotas. | Confirm coverage rules per region without introducing fallback queues.\nAge bucket definitions | 30, 90 and 120 day buckets may need regional thresholds. | Confirm the age definition and the reporting time zone.\n\nUser Story Traceability\nUser Story | Title | Design Coverage | FDD Section\n69066 | Route Case to Support Queue Based on Category | Category-based queue routing, pick-up and ownership | 5.1; 5.2; 6\n69180 | Assign Escalation cases to Engineering Team member (PSE) | Single escalation queue, routing to PSE, removal from queue | 5.3; 6\n116539 | Configure Service Teams and Queues | Teams and queues configuration, queues listed | 4; 6\n116540 | PSE Escalation Queue with Product Type Filter | PSE queues, product type filter, multiple queues, pick-up | 4; 5.4; 6\n116542 | Assign Case to Team/User | Assignment to team or user, audit history | 5.2; 6\n116543 | Monitor Cases Through Manager Dashboard and Views | Status and age views, 30/90/120-day visualization | 8\n\nTest Scenarios and Acceptance\nScenario | Expected Result\nCase categorized as complaint | Case is routed to the Global Complaints Queue.\nCase categorized as escalation | Case is routed to the Service Escalation Queue.\nQueue member picks up a case | Case is assigned to that member and ownership changes.\nCase not yet assigned to an individual | Case remains in the queue.\nManager routes escalation to PSE | Case moves to PSE ownership and is removed from the escalation queue.\nPSE filters queue by product type | Only cases for that product type are shown; filter can be removed.\nPSE monitors multiple queues | Cases from each queue are visible to the PSE.\nAssignment to team or user | Ownership change is recorded in audit history.\nManager dashboard by status and age | Cases are shown by status and by 30, 90 and 120 day age."
+}

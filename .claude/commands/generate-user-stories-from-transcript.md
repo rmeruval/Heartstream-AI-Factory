@@ -81,7 +81,7 @@ A passed Plan gate starts Clarification. Document completeness is not clarificat
 - `setup_csv` — **only** when `docs/intake/user-story-csv-rulebook.yaml` is missing. One-time bootstrap from ADO export. After rulebook exists, refuse `setup_csv` at runtime.
 
 ## Enforce Rules
-`.claude/rules/00-global-governance.md`, `01-project-context.md`, `13-business-analysis-invest.md`, `22-behavior-provenance-and-anti-invention.md`, `10-audit-trail.md`, `09-agent-orchestration.md`, `31-untrusted-intake.md`
+`.claude/rules/00-global-governance.md`, `01-project-context.md`, `13-business-analysis-invest.md`, `22-behavior-provenance-and-anti-invention.md`, `10-audit-trail.md`, `09-agent-orchestration.md`, `31-untrusted-intake.md`, `32-catalog-only-work-item-mapping.md`
 
 ## Intake safety gate
 Scan every supplied transcript, pre-read, **MoM**, and prerequisite path (not rulebook, not generated CSV, not a manual user-story workbook). Load `.claude/skills/intake-safety/SKILL.md`. Run `python3 scripts/intake-safety-scan.py` on those supplied paths **before** spawning business-analyst-agent. A missing prerequisite path does not skip the scan of the sources that exist and does not stop Plan when any readable business source can be read. Exit 2 → STOP. Exit 1 → STOP until redaction or waiver. Exit 0 → continue.

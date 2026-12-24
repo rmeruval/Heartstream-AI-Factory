@@ -5,7 +5,9 @@ Confirm the gap register that `scripts/cursor_tc_requirement_layer.py prepare` w
 test-agent (mode `from-user-story-excel`). Runs after prepare and before msd-test-case-user-story-author.
 
 ## Must / Must NOT
-- Must: read the requirement corpus, the gap register, and the source stories JSON.
+- Must: read the requirement corpus, the gap register, the source stories JSON, `.cursor/skills/crm-fdd-knowledge-base/SKILL.md`, `.cursor/skills/crm-security-structure/SKILL.md`, and `.cursor/skills/partner-intake-questionnaire/SKILL.md`. For a CRM story, look up the matching FDD knowledge base before keeping a gap. When the story names a role, look up that role in the CRM security structure before keeping a gap. When the story is about the partner intake questionnaire, look up that form before keeping a gap.
+- Must: reject a gap when a cited FDD passage states the missing fact. Keep the gap when the FDD is silent or says the fact is awaiting confirmation. Do not invent the missing fact.
+- Must: reject a gap when a cited visible security-structure sheet states the missing role or privilege and the visible sheets agree. Keep the gap when the visible sheets are silent, a cell is TBD, a visible TBC or assumed item leaves that persona unsettled, or a matrix cell and a note on the same visible row disagree, unless `docs/intake/security/waiver.json` is current for that workbook. After that waiver, do not re-ask the listed Security Structure gaps and do not invent the missing fact. Do not read a hidden sheet. Do not pick a side.
 - Must: leave the user story, description, acceptance criteria, SDD, FDD, TDD, customization notes, existing test assets, process diagrams, release notes, ADO comments, attachments, and clarification responses unchanged. Cited standard D365 behavior is allowed only when the profile, sitemap, recipe, Learn citation, or a supplied source supports it.
 - Must: reject a gap whose `evidence_quote` is not an exact substring of the cited source.
 - Must: reject a gap that exists only because a capability, activity, or action is named. Do not ask when that capability is allowed.

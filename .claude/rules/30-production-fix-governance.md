@@ -1,6 +1,8 @@
 ---
 description: This checkout has no product-fix command
-alwaysApply: true
+alwaysApply: false
+paths:
+  - "docs/harness/**"
 ---
 
 # Production Fix Governance

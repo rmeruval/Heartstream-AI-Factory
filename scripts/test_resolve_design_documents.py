@@ -179,6 +179,37 @@ def test_repo_design_folder_matches_the_three_crm_features() -> None:
     assert _by_locator(index, "lead")["sdd"].endswith(SDD_NAME)
 
 
+def test_repo_design_folder_matches_the_seven_crm_features() -> None:
+    index = resolve_stories(
+        [
+            _story("lead", "67 - Lead Scoring & Qualification"),
+            _story("cs", "140 - Unified Customer Service Operations"),
+            _story("c360", "142 - Customer 360 & Interaction Timeline"),
+            _story("contact", "OOB BPM 5 - Contact & Account Management"),
+            _story("handling", "OOB BPM 6 - Case Handling Operating Model"),
+            _story("work", "OOB BPM 7 - Case Work Management"),
+            _story("opportunity", "OOB BPM 14 - Opportunity to Close Orchestration"),
+        ],
+        ROOT / "inputs" / "design",
+        applications=APPS,
+    )
+    expected = {
+        "lead": "67-Lead_Scoring_Qualification_FDD_V 01.docx",
+        "cs": "140-Unified Customer Service Operations FDD_v1.1.docx",
+        "c360": "142 - Customer 360 & Interaction Timeline_FDD.docx",
+        "contact": "OOB_BPM_5-Contact_Account_Management_FDD_v1.1.docx",
+        "handling": "OOB BPM 6 - Case Handling Operating Model_FDD 1.docx",
+        "work": "FDD - OOB BPM 7 Case Work Management_V1.2.docx",
+        "opportunity": "OOB_BPM_14-Opportunity_to_Close_Orchestration_FDD_v1.1.docx",
+    }
+    for locator, name in expected.items():
+        row = _by_locator(index, locator)
+        assert row["status"] == "matched", locator
+        assert row["fdd"].endswith(name), (locator, row["fdd"])
+        assert row["sdd"].endswith(SDD_NAME)
+    assert not any(item["blocking"] for item in index["findings"])
+
+
 def test_fno_story_attaches_the_fno_sdd() -> None:
     index = resolve_stories(
         [_story("fno", "Warehouse Transfer", area_path="HeartStream\\Finance and Operations")],
@@ -406,6 +437,7 @@ def main_tests() -> None:
     test_cited_application_without_fdd_keeps_the_sdd()
     test_duplicate_fdd_is_blocking_and_not_chosen()
     test_repo_design_folder_matches_the_three_crm_features()
+    test_repo_design_folder_matches_the_seven_crm_features()
     test_fno_story_attaches_the_fno_sdd()
     test_dual_write_attaches_both_sdds_and_does_not_ask_which_application()
     test_dual_write_attaches_tdd_and_customization_from_both_folders()

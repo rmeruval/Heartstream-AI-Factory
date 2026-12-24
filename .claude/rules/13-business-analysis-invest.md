@@ -1,6 +1,8 @@
 ---
 description: INVEST and testable acceptance criteria
 alwaysApply: false
+paths:
+  - "artifacts/intake/user_stories/**"
 ---
 
 # Business Analysis — INVEST

@@ -1,0 +1,2663 @@
+{
+  "schema_version": "1.0",
+  "source_path": "inputs/design/CRM/QUESTIONNAIRE/Partner_Intake_Questionnaire_Build_Rules_v1.0.xlsx",
+  "source_sha256": "55e5a7ec8dff3e4ef1cee0b197d48b6f6dff4038eaeea04d7fa0b1f94024f1ee",
+  "document_status": "DRAFT",
+  "title": "Heartstream Service-Partner Intake – Questionnaire Build Rules",
+  "purpose": "Build reference for the partner intake questionnaire hosted in the B2B portal: every question, its options, when it is shown, when it is required, field validations and the resulting D365 field.",
+  "ado_system_of_record": "DRAFT for UST build. Business content as of 21-Dec-2026. ADO remains the system of record for implementation requirements.",
+  "scope": "Partner-facing questionnaire only: display (show/hide), mandatory and validation rules. Responds to the request in ADO 122834 for the case intake form validations, mandatory and show/hide business rules.",
+  "out_of_scope": "Case type and sub-type on the case record (116524) · Changes to answers in D365 after submission (recorded in the audit history with user and date/time; no reason required) · Initial queue assignment (120522) · Veeva transfer and updates (69191, 116535) · Case closure and reopening (116555, 122856) · Replacement orders (120219).",
+  "questions": [
+    {
+      "section": "1. Case and device",
+      "id": "Q01",
+      "label": "Case type",
+      "label_length": "9",
+      "type": "Select",
+      "options": "Incident / Corrective Maintenance; Part Supply Only; Feature Request; Compliment / Positive Experience; General Feedback / Suggestion",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Always",
+      "help_text": "Choose Incident for any device problem, repair, preventive-maintenance finding, technical support request, item defective on arrival or Retrofit-on-Failure request.",
+      "validation": "Picklist: Case Type",
+      "d365_field": "Case Type",
+      "sheet": "Questions"
+    },
+    {
+      "section": "1. Case and device",
+      "id": "Q02",
+      "label": "Case sub-type",
+      "label_length": "13",
+      "type": "Select",
+      "options": "Depends on Q01 – see Picklists tab",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Q01 answered. Options depend on Q01 (Picklists tab)",
+      "help_text": "—",
+      "validation": "Picklist: Case Sub Type (dependent on Q01). Cleared when Q01 changes",
+      "d365_field": "Case Sub Type",
+      "sheet": "Questions"
+    },
+    {
+      "section": "1. Case and device",
+      "id": "Q03",
+      "label": "Your reference (service case / ticket no.)",
+      "label_length": "42",
+      "type": "Text",
+      "options": "—",
+      "required": "C",
+      "required_when": "Q01 = Incident / Corrective Maintenance",
+      "shown_when": "Q01 ≠ Compliment / Positive Experience",
+      "help_text": "—",
+      "validation": "—",
+      "d365_field": "Partner Reference",
+      "sheet": "Questions"
+    },
+    {
+      "section": "1. Case and device",
+      "id": "Q04",
+      "label": "Product",
+      "label_length": "7",
+      "type": "Select",
+      "options": "HeartStart HS1; HeartStart FRx; Efficia DFM100; HeartStart Intrepid; Tempus Pro; Tempus LS; Software / informatics; Pads / electrodes; Battery; Cable / sensor / other accessory; Other / not product-specific",
+      "required": "C",
+      "required_when": "Q05–Q09 are shown (Q01 = Incident, or Potential Complaint = Yes)",
+      "shown_when": "Q01 ≠ Compliment / Positive Experience",
+      "help_text": "—",
+      "validation": "Picklist: Product",
+      "d365_field": "Product",
+      "sheet": "Questions"
+    },
+    {
+      "section": "1. Case and device",
+      "id": "Q05",
+      "label": "Device serial number(s)",
+      "label_length": "23",
+      "type": "Long text",
+      "options": "—",
+      "required": "C",
+      "required_when": "At least one of Q05 or Q06 is required",
+      "shown_when": "Q01 = Incident, or Potential Complaint = Yes",
+      "help_text": "One per line. A serial or a lot number is required. Type \"Unknown\" if not available.",
+      "validation": "One serial number per line",
+      "d365_field": "Serial Number(s)",
+      "sheet": "Questions"
+    },
+    {
+      "section": "1. Case and device",
+      "id": "Q06",
+      "label": "Lot / batch number(s)",
+      "label_length": "21",
+      "type": "Long text",
+      "options": "—",
+      "required": "C",
+      "required_when": "At least one of Q05 or Q06 is required",
+      "shown_when": "Q01 = Incident, or Potential Complaint = Yes",
+      "help_text": "For accessories, consumables and batteries.",
+      "validation": "—",
+      "d365_field": "Lot / Batch Number(s)",
+      "sheet": "Questions"
+    },
+    {
+      "section": "1. Case and device",
+      "id": "Q07",
+      "label": "End customer / facility name",
+      "label_length": "28",
+      "type": "Text",
+      "options": "—",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Q01 = Incident, or Potential Complaint = Yes",
+      "help_text": "—",
+      "validation": "—",
+      "d365_field": "End Customer",
+      "sheet": "Questions"
+    },
+    {
+      "section": "1. Case and device",
+      "id": "Q08",
+      "label": "Country where the event occurred",
+      "label_length": "32",
+      "type": "Select",
+      "options": "Full ISO 3166 country list",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Q01 = Incident, or Potential Complaint = Yes",
+      "help_text": "—",
+      "validation": "Picklist: full ISO 3166 country list",
+      "d365_field": "Event Country",
+      "sheet": "Questions"
+    },
+    {
+      "section": "1. Case and device",
+      "id": "Q09",
+      "label": "Date you first became aware",
+      "label_length": "27",
+      "type": "Date",
+      "options": "—",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Q01 = Incident, or Potential Complaint = Yes",
+      "help_text": "Starts the 24-hour notification clock. Today or yesterday counts as on time.",
+      "validation": "Date. Cannot be a future date. Drives the late-reporting rule (Rules tab)",
+      "d365_field": "Partner Awareness Date",
+      "sheet": "Questions"
+    },
+    {
+      "section": "1. Case and device",
+      "id": "Q10",
+      "label": "Brief summary",
+      "label_length": "13",
+      "type": "Text",
+      "options": "—",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Q01 answered",
+      "help_text": "Maximum 150 characters.",
+      "validation": "Maximum 150 characters",
+      "d365_field": "Case Title",
+      "sheet": "Questions"
+    },
+    {
+      "section": "1. Case and device",
+      "id": "Q11",
+      "label": "Description",
+      "label_length": "11",
+      "type": "Long text",
+      "options": "—",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Q01 answered",
+      "help_text": "What happened, what you found, and what you need from Heartstream.",
+      "validation": "—",
+      "d365_field": "Description",
+      "sheet": "Questions"
+    },
+    {
+      "section": "2. Potential Complaint Screen",
+      "id": "Q12",
+      "label": "Did any product show a problem or defect?",
+      "label_length": "41",
+      "type": "Select",
+      "options": "Yes; No; Not sure",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Q01 ≠ Compliment / Positive Experience",
+      "help_text": "Any Heartstream device, accessory, consumable, part, software, label/instructions or packaging that showed a defect, damage, error or did not work as intended — noticed by anyone, including your technician. Includes failed self-test, error codes, won't power on/charge/shock, inaccurate readings, battery problems, pads that look or stick abnormally, breakage, wrong/missing components, unclear labels. Answer Yes even if fixed or not reproducible.",
+      "validation": "Help text always visible under the field (not a tooltip)",
+      "d365_field": "Product Problem Observed",
+      "sheet": "Questions"
+    },
+    {
+      "section": "2. Potential Complaint Screen",
+      "id": "Q13",
+      "label": "Did anyone report a product problem?",
+      "label_length": "36",
+      "type": "Select",
+      "options": "Yes; No",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Q01 ≠ Compliment / Positive Experience",
+      "help_text": "Has a customer, user, clinician or facility told you or Heartstream that a Heartstream product did not perform as expected or may have a quality or safety problem — even if you could not confirm it?",
+      "validation": "Help text always visible under the field (not a tooltip)",
+      "d365_field": "Product Problem Reported",
+      "sheet": "Questions"
+    },
+    {
+      "section": "2. Potential Complaint Screen",
+      "id": "Q14",
+      "label": "Was it in use on, or prepared for, a patient?",
+      "label_length": "45",
+      "type": "Select",
+      "options": "Yes; No; Unknown",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Q01 ≠ Compliment / Positive Experience",
+      "help_text": "In use on a patient, or being prepared for immediate use on a patient, when the problem happened or was noticed. Routine checks, storage, servicing and installation = No.",
+      "validation": "Help text always visible under the field (not a tooltip)",
+      "d365_field": "Patient Use",
+      "sheet": "Questions"
+    },
+    {
+      "section": "2. Potential Complaint Screen",
+      "id": "Q15",
+      "label": "Was anyone harmed or treatment delayed?",
+      "label_length": "39",
+      "type": "Select",
+      "options": "Yes; No; Unknown",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Q01 ≠ Compliment / Positive Experience",
+      "help_text": "Patient, user, rescuer, bystander or technician reportedly injured or killed, or treatment delayed or interrupted. Report what you were told — you do not need to confirm it.",
+      "validation": "Help text always visible under the field (not a tooltip)",
+      "d365_field": "Harm or Treatment Delay",
+      "sheet": "Questions"
+    },
+    {
+      "section": "3. Request details",
+      "id": "Q16",
+      "label": "Do you need technical help from Heartstream?",
+      "label_length": "44",
+      "type": "Select",
+      "options": "Yes; No",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Q01 = Incident AND Q02 ≠ Technical support request (PSE / Tier 3)",
+      "help_text": "PSE / Tier 3 support.",
+      "validation": "—",
+      "d365_field": "Technical Help Requested",
+      "sheet": "Questions"
+    },
+    {
+      "section": "3. Request details",
+      "id": "Q17",
+      "label": "How urgent is the technical help?",
+      "label_length": "33",
+      "type": "Select",
+      "options": "Needed for clinical use, no backup; Out of service, backup available; Routine",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Technical help needed: Q01 = Incident AND (Q02 = Technical support request (PSE / Tier 3) OR Q16 = Yes)",
+      "help_text": "—",
+      "validation": "—",
+      "d365_field": "Technical Help Urgency",
+      "sheet": "Questions"
+    },
+    {
+      "section": "3. Request details",
+      "id": "Q18",
+      "label": "Troubleshooting already performed",
+      "label_length": "33",
+      "type": "Long text",
+      "options": "—",
+      "required": "C",
+      "required_when": "Q01 = Incident AND (Q02 = Technical support request (PSE / Tier 3) OR Q16 = Yes)",
+      "shown_when": "Q01 = Incident",
+      "help_text": "Optional if the service report is attached, unless technical help is requested.",
+      "validation": "—",
+      "d365_field": "Additional Details (labelled line)",
+      "sheet": "Questions"
+    },
+    {
+      "section": "3. Request details",
+      "id": "Q19",
+      "label": "Software / firmware version",
+      "label_length": "27",
+      "type": "Text",
+      "options": "—",
+      "required": "O",
+      "required_when": "—",
+      "shown_when": "Q01 = Incident",
+      "help_text": "\"Unknown\" allowed.",
+      "validation": "—",
+      "d365_field": "Software / Firmware Version",
+      "sheet": "Questions"
+    },
+    {
+      "section": "3. Request details",
+      "id": "Q20",
+      "label": "Do you need parts for this event?",
+      "label_length": "33",
+      "type": "Select",
+      "options": "Yes; No",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Q01 = Incident",
+      "help_text": "—",
+      "validation": "—",
+      "d365_field": "Parts Requested",
+      "sheet": "Questions"
+    },
+    {
+      "section": "3. Request details",
+      "id": "Q21",
+      "label": "Part numbers (12NC) and quantities",
+      "label_length": "34",
+      "type": "Long text",
+      "options": "—",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Parts needed: (Q01 = Incident AND Q20 = Yes) OR (Q01 = Part Supply Only AND Q02 = Customer replacement accessory / consumable)",
+      "help_text": "One line per part, e.g., 989803107781 x 2. Heartstream confirms warranty or billable coverage.",
+      "validation": "One part per line",
+      "d365_field": "Part Numbers and Quantities",
+      "sheet": "Questions"
+    },
+    {
+      "section": "3. Request details",
+      "id": "Q22",
+      "label": "Ship-to address",
+      "label_length": "15",
+      "type": "Text",
+      "options": "—",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Parts needed: (Q01 = Incident AND Q20 = Yes) OR (Q01 = Part Supply Only AND Q02 = Customer replacement accessory / consumable)",
+      "help_text": "Leave as your default warehouse unless different.",
+      "validation": "—",
+      "d365_field": "Ship-To Address",
+      "sheet": "Questions"
+    },
+    {
+      "section": "3. Request details",
+      "id": "Q23",
+      "label": "Your PO number",
+      "label_length": "14",
+      "type": "Text",
+      "options": "—",
+      "required": "O",
+      "required_when": "—",
+      "shown_when": "Parts needed: (Q01 = Incident AND Q20 = Yes) OR (Q01 = Part Supply Only AND Q02 = Customer replacement accessory / consumable)",
+      "help_text": "Required for billable orders. Leave blank if you expect warranty or contract coverage.",
+      "validation": "—",
+      "d365_field": "Partner PO Number",
+      "sheet": "Questions"
+    },
+    {
+      "section": "3. Request details",
+      "id": "Q24",
+      "label": "Shipping urgency",
+      "label_length": "16",
+      "type": "Select",
+      "options": "Standard; Device down – urgent",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Parts needed: (Q01 = Incident AND Q20 = Yes) OR (Q01 = Part Supply Only AND Q02 = Customer replacement accessory / consumable)",
+      "help_text": "—",
+      "validation": "—",
+      "d365_field": "Shipping Urgency",
+      "sheet": "Questions"
+    },
+    {
+      "section": "3. Request details",
+      "id": "Q25",
+      "label": "Order reference (SO, delivery or PO)",
+      "label_length": "36",
+      "type": "Text",
+      "options": "—",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "(Q01 = Incident AND Q02 = Part or equipment defective on arrival) OR (Q01 = Part Supply Only AND Q02 = Order or delivery problem or Return unused parts)",
+      "help_text": "—",
+      "validation": "—",
+      "d365_field": "Order Reference",
+      "sheet": "Questions"
+    },
+    {
+      "section": "3. Request details",
+      "id": "Q26",
+      "label": "What is the problem with the delivery?",
+      "label_length": "38",
+      "type": "Multi",
+      "options": "Not received / late; Missing item / short shipment; Wrong item; Damaged item or packaging; Defective on arrival",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Q01 = Part Supply Only AND Q02 = Order or delivery problem",
+      "help_text": "—",
+      "validation": "At least one option",
+      "d365_field": "Delivery Problem",
+      "sheet": "Questions"
+    },
+    {
+      "section": "3. Request details",
+      "id": "Q27",
+      "label": "Unused parts to return",
+      "label_length": "22",
+      "type": "Long text",
+      "options": "—",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Q01 = Part Supply Only AND Q02 = Return unused parts",
+      "help_text": "12NC and quantity per line. Heartstream issues the return document (RMD).",
+      "validation": "One part per line",
+      "d365_field": "Unused Parts to Return",
+      "sheet": "Questions"
+    },
+    {
+      "section": "3. Request details",
+      "id": "Q28",
+      "label": "What benefit would this provide?",
+      "label_length": "32",
+      "type": "Multi",
+      "options": "Ease of use; Efficiency; Clinical or technical performance; New capability",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Q01 = Feature Request",
+      "help_text": "—",
+      "validation": "At least one option",
+      "d365_field": "Feature Benefit",
+      "sheet": "Questions"
+    },
+    {
+      "section": "3. Request details",
+      "id": "Q29",
+      "label": "May we share this compliment?",
+      "label_length": "29",
+      "type": "Select",
+      "options": "Yes; Internal only; No",
+      "required": "O",
+      "required_when": "—",
+      "shown_when": "Q01 = Compliment / Positive Experience",
+      "help_text": "—",
+      "validation": "—",
+      "d365_field": "Compliment Sharing Consent",
+      "sheet": "Questions"
+    },
+    {
+      "section": "4. Complaint details",
+      "id": "Q30",
+      "label": "Date the problem occurred",
+      "label_length": "25",
+      "type": "Date",
+      "options": "—",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Potential Complaint = Yes",
+      "help_text": "Best estimate if unknown; say so in the description.",
+      "validation": "Date. Cannot be a future date.",
+      "d365_field": "Event Date",
+      "sheet": "Questions"
+    },
+    {
+      "section": "4. Complaint details",
+      "id": "Q31",
+      "label": "Who first raised or found this issue?",
+      "label_length": "37",
+      "type": "Select",
+      "options": "Customer / user reported it to us; Our technician found it; Heartstream asked us about it; Another party",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Potential Complaint = Yes",
+      "help_text": "—",
+      "validation": "—",
+      "d365_field": "Issue First Raised By",
+      "sheet": "Questions"
+    },
+    {
+      "section": "4. Complaint details",
+      "id": "Q32a",
+      "label": "Complainant first name",
+      "label_length": "22",
+      "type": "Text",
+      "options": "—",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Potential Complaint = Yes AND Q31 = Customer / user reported it to us OR Another party",
+      "help_text": "The person who reported the issue to you. Their organization is taken from Q07 End customer / facility name.",
+      "validation": "—",
+      "d365_field": "Complainant First Name",
+      "sheet": "Questions"
+    },
+    {
+      "section": "4. Complaint details",
+      "id": "Q32b",
+      "label": "Complainant last name",
+      "label_length": "21",
+      "type": "Text",
+      "options": "—",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Potential Complaint = Yes AND Q31 = Customer / user reported it to us OR Another party",
+      "help_text": "—",
+      "validation": "—",
+      "d365_field": "Complainant Last Name",
+      "sheet": "Questions"
+    },
+    {
+      "section": "4. Complaint details",
+      "id": "Q32c",
+      "label": "Complainant role",
+      "label_length": "16",
+      "type": "Select",
+      "options": "Administrator / Supervisor; Biomedical Engineer; Dentist; Nurse; Nurse Practitioner; Non-Healthcare Professional; Other Healthcare Professional; Pharmacist; Physician; Physician Assistant; Third Party Servicer; Risk Manager",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Potential Complaint = Yes AND Q31 = Customer / user reported it to us OR Another party",
+      "help_text": "—",
+      "validation": "Picklist: Veeva Complaint Contact Occupation values",
+      "d365_field": "Complainant Role",
+      "sheet": "Questions"
+    },
+    {
+      "section": "4. Complaint details",
+      "id": "Q33a",
+      "label": "Complainant email",
+      "label_length": "17",
+      "type": "Text",
+      "options": "—",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Potential Complaint = Yes AND Q31 = Customer / user reported it to us OR Another party",
+      "help_text": "—",
+      "validation": "—",
+      "d365_field": "Complainant Email",
+      "sheet": "Questions"
+    },
+    {
+      "section": "4. Complaint details",
+      "id": "Q33b",
+      "label": "Complainant phone",
+      "label_length": "17",
+      "type": "Text",
+      "options": "—",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Potential Complaint = Yes AND Q31 = Customer / user reported it to us OR Another party",
+      "help_text": "—",
+      "validation": "Valid phone number in local or international format.",
+      "d365_field": "Complainant Phone",
+      "sheet": "Questions"
+    },
+    {
+      "section": "4. Complaint details",
+      "id": "Q34",
+      "label": "May Heartstream contact them directly?",
+      "label_length": "38",
+      "type": "Select",
+      "options": "Yes; No – route through us; Ask us first",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Potential Complaint = Yes AND Q31 = Customer / user reported it to us OR Another party",
+      "help_text": "—",
+      "validation": "—",
+      "d365_field": "Complainant Direct Contact Permitted",
+      "sheet": "Questions"
+    },
+    {
+      "section": "4. Complaint details",
+      "id": "Q35",
+      "label": "Type of problem observed or alleged",
+      "label_length": "35",
+      "type": "Multi",
+      "options": "Did not power on; Self-test / alarm / error; Therapy (shock / charge / pacing); Monitoring / measurement; Battery / charging; Pads / cables / accessory; Consumable condition (gel, adhesion, color); Physical damage / liquid ingress; Software / data / connectivity; Label, IFU or packaging; Wrong or missing component; Other",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Potential Complaint = Yes",
+      "help_text": "—",
+      "validation": "At least one option",
+      "d365_field": "Additional Details (labelled line)",
+      "sheet": "Questions"
+    },
+    {
+      "section": "4. Complaint details",
+      "id": "Q36",
+      "label": "Error code, message or symptom",
+      "label_length": "30",
+      "type": "Text",
+      "options": "—",
+      "required": "O",
+      "required_when": "—",
+      "shown_when": "Potential Complaint = Yes",
+      "help_text": "As displayed or reported. \"None\" or \"Unknown\" allowed.",
+      "validation": "—",
+      "d365_field": "Additional Details (labelled line)",
+      "sheet": "Questions"
+    },
+    {
+      "section": "4. Complaint details",
+      "id": "Q37",
+      "label": "Were you able to confirm the problem?",
+      "label_length": "37",
+      "type": "Select",
+      "options": "Confirmed; Could not reproduce / no fault found; Not yet evaluated; Not applicable",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Potential Complaint = Yes",
+      "help_text": "—",
+      "validation": "—",
+      "d365_field": "Problem Confirmed",
+      "sheet": "Questions"
+    },
+    {
+      "section": "4. Complaint details",
+      "id": "Q38",
+      "label": "Current device status",
+      "label_length": "21",
+      "type": "Select",
+      "options": "Removed from service; In service – working; In service with limitation; Exchanged / replaced; Awaiting parts or repair; Unknown",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Potential Complaint = Yes",
+      "help_text": "—",
+      "validation": "—",
+      "d365_field": "Device Status",
+      "sheet": "Questions"
+    },
+    {
+      "section": "4. Complaint details",
+      "id": "Q39",
+      "label": "Is the suspect item kept for return?",
+      "label_length": "36",
+      "type": "Select",
+      "options": "Yes – retained by us; Yes – retained by customer; No – discarded / used; Unknown",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Potential Complaint = Yes",
+      "help_text": "Do not ship without a Heartstream return instruction (RMD).",
+      "validation": "—",
+      "d365_field": "Suspect Item Retained",
+      "sheet": "Questions"
+    },
+    {
+      "section": "4. Complaint details",
+      "id": "Q40",
+      "label": "Customer requested a written response?",
+      "label_length": "38",
+      "type": "Select",
+      "options": "Yes; No",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Potential Complaint = Yes",
+      "help_text": "—",
+      "validation": "—",
+      "d365_field": "Written Response Requested",
+      "sheet": "Questions"
+    },
+    {
+      "section": "4. Complaint details",
+      "id": "Q41",
+      "label": "Reported to a regulator?",
+      "label_length": "24",
+      "type": "Select",
+      "options": "No; Yes; Unknown",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Potential Complaint = Yes",
+      "help_text": "By the customer, facility or your company.",
+      "validation": "—",
+      "d365_field": "Additional Details (labelled line)",
+      "sheet": "Questions"
+    },
+    {
+      "section": "4. Complaint details",
+      "id": "Q42",
+      "label": "Other references (customer, authority, HS)",
+      "label_length": "42",
+      "type": "Text",
+      "options": "—",
+      "required": "O",
+      "required_when": "—",
+      "shown_when": "Potential Complaint = Yes",
+      "help_text": "Optional: hospital incident or materiovigilance no., regulator reference, earlier Heartstream case or CFM number.",
+      "validation": "—",
+      "d365_field": "Other References",
+      "sheet": "Questions"
+    },
+    {
+      "section": "4. Complaint details",
+      "id": "Q43",
+      "label": "Reason for reporting after 24 hours",
+      "label_length": "35",
+      "type": "Select",
+      "options": "Previously submitted elsewhere; Waiting for more information; Awareness was missed; Technical problems; Public holiday; Other",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Potential Complaint = Yes AND Q09 is 2 or more calendar days before the submission date",
+      "help_text": "—",
+      "validation": "—",
+      "d365_field": "Additional Details (labelled line)",
+      "sheet": "Questions"
+    },
+    {
+      "section": "4. Complaint details",
+      "id": "Q44",
+      "label": "How was the device being used?",
+      "label_length": "30",
+      "type": "Select",
+      "options": "AED mode; Manual defibrillation; Monitoring; Pacing / cardioversion; Other / not applicable; Unknown",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Potential Complaint = Yes AND Q14 = Yes or Unknown",
+      "help_text": "—",
+      "validation": "—",
+      "d365_field": "Additional Details (labelled line)",
+      "sheet": "Questions"
+    },
+    {
+      "section": "4. Complaint details",
+      "id": "Q45",
+      "label": "Was a shock advised or delivered?",
+      "label_length": "33",
+      "type": "Select",
+      "options": "Shock delivered; Advised, not delivered; No shock advised; Not applicable; Unknown",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Potential Complaint = Yes AND Q14 = Yes or Unknown",
+      "help_text": "—",
+      "validation": "—",
+      "d365_field": "Additional Details (labelled line)",
+      "sheet": "Questions"
+    },
+    {
+      "section": "4. Complaint details",
+      "id": "Q46",
+      "label": "Patient outcome (as known)",
+      "label_length": "26",
+      "type": "Select",
+      "options": "Survived / stable transfer; Died; Still under care; Unknown",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Potential Complaint = Yes AND Q14 = Yes or Unknown",
+      "help_text": "—",
+      "validation": "—",
+      "d365_field": "Patient Outcome",
+      "sheet": "Questions"
+    },
+    {
+      "section": "4. Complaint details",
+      "id": "Q47a",
+      "label": "Patient age band",
+      "label_length": "16",
+      "type": "Select",
+      "options": "Veeva Age Category values – to be confirmed (Open Items)",
+      "required": "O",
+      "required_when": "—",
+      "shown_when": "Potential Complaint = Yes AND Q14 = Yes or Unknown",
+      "help_text": "No names or identifiers.",
+      "validation": "Picklist: Veeva Age Category values",
+      "d365_field": "Patient Age Band",
+      "sheet": "Questions"
+    },
+    {
+      "section": "4. Complaint details",
+      "id": "Q47b",
+      "label": "Patient sex",
+      "label_length": "11",
+      "type": "Select",
+      "options": "Veeva Patient's Sex values – to be confirmed (Open Items)",
+      "required": "O",
+      "required_when": "—",
+      "shown_when": "Potential Complaint = Yes AND Q14 = Yes or Unknown",
+      "help_text": "—",
+      "validation": "Picklist: Veeva Patient's Sex values",
+      "d365_field": "Patient Sex",
+      "sheet": "Questions"
+    },
+    {
+      "section": "4. Complaint details",
+      "id": "Q48",
+      "label": "What was reported to have happened?",
+      "label_length": "35",
+      "type": "Multi",
+      "options": "Death; Injury; Treatment delayed; Treatment interrupted; Someone was put at risk; Unknown",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Potential Complaint = Yes AND Q15 = Yes or Unknown",
+      "help_text": "—",
+      "validation": "At least one option",
+      "d365_field": "Reported Harm Type",
+      "sheet": "Questions"
+    },
+    {
+      "section": "4. Complaint details",
+      "id": "Q49",
+      "label": "Who was affected?",
+      "label_length": "17",
+      "type": "Multi",
+      "options": "Patient; User / rescuer; Bystander; Technician",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Potential Complaint = Yes AND Q15 = Yes or Unknown",
+      "help_text": "—",
+      "validation": "At least one option",
+      "d365_field": "Affected Person(s)",
+      "sheet": "Questions"
+    },
+    {
+      "section": "4. Complaint details",
+      "id": "Q50",
+      "label": "Harm details",
+      "label_length": "12",
+      "type": "Long text",
+      "options": "—",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Potential Complaint = Yes AND Q15 = Yes or Unknown",
+      "help_text": "As known: nature of injury and treatment sought; time from event to death and autopsy status; length of any treatment delay and whether another device was used.",
+      "validation": "—",
+      "d365_field": "Additional Details (labelled line)",
+      "sheet": "Questions"
+    },
+    {
+      "section": "5. Attachments",
+      "id": "Q51",
+      "label": "Service report",
+      "label_length": "14",
+      "type": "File",
+      "options": "—",
+      "required": "C",
+      "required_when": "Required unless Q52 = Not yet available",
+      "shown_when": "Potential Complaint = Yes AND Q01 = Incident",
+      "help_text": "Upload the service record or service report associated with this event.",
+      "validation": "Can be added after submission",
+      "d365_field": "Service Report",
+      "sheet": "Questions"
+    },
+    {
+      "section": "5. Attachments",
+      "id": "Q52",
+      "label": "Service report status",
+      "label_length": "21",
+      "type": "Select",
+      "options": "Final; Draft; Not yet available",
+      "required": "R",
+      "required_when": "—",
+      "shown_when": "Potential Complaint = Yes AND Q01 = Incident",
+      "help_text": "\"Not yet available\" never delays your notification; upload it later on this submission.",
+      "validation": "—",
+      "d365_field": "Service Report Status",
+      "sheet": "Questions"
+    },
+    {
+      "section": "5. Attachments",
+      "id": "Q53",
+      "label": "Other attachments",
+      "label_length": "17",
+      "type": "File",
+      "options": "—",
+      "required": "O",
+      "required_when": "—",
+      "shown_when": "Q01 answered",
+      "help_text": "Dynamic (Rules tab): lists device/event logs when patient use; photos for physical, consumable, accessory, label or delivery defects; packing list / proof of delivery for delivery problems. Otherwise: \"Optional: photos, logs, correspondence or other evidence.\"",
+      "validation": "—",
+      "d365_field": "Other Attachments",
+      "sheet": "Questions"
+    }
+  ],
+  "rules": [
+    {
+      "number": "1",
+      "rule_type": "Section display",
+      "condition": "Always",
+      "effect": "Show Section 1 (Case and device).",
+      "questions": "Q01–Q11",
+      "ado": "116523",
+      "sheet": "Rules"
+    },
+    {
+      "number": "2",
+      "rule_type": "Section display",
+      "condition": "Q01 ≠ Compliment / Positive Experience (and Q01 answered)",
+      "effect": "Show Section 2, Potential Complaint Screen.",
+      "questions": "Q12–Q15",
+      "ado": "116523",
+      "sheet": "Rules"
+    },
+    {
+      "number": "3",
+      "rule_type": "Section display",
+      "condition": "Q01 and Q02 answered",
+      "effect": "Show Section 3, Request details. Each question follows its own 'Shown when' condition.",
+      "questions": "Q16–Q29",
+      "ado": "116523",
+      "sheet": "Rules"
+    },
+    {
+      "number": "4",
+      "rule_type": "Section display",
+      "condition": "Potential Complaint = Yes (rule 6)",
+      "effect": "Show Section 4, Complaint details. Show a notice at the top of the section that Complaint Handling will review the submission and that any requested parts or technical help continue in parallel.",
+      "questions": "Q30–Q50",
+      "ado": "116523",
+      "sheet": "Rules"
+    },
+    {
+      "number": "5",
+      "rule_type": "Section display",
+      "condition": "Q01 answered",
+      "effect": "Show Section 5, Attachments.",
+      "questions": "Q51–Q53",
+      "ado": "116523",
+      "sheet": "Rules"
+    },
+    {
+      "number": "6",
+      "rule_type": "Potential Complaint flag",
+      "condition": "Any of: (a) Q01 = Incident / Corrective Maintenance; (b) Q12 = Yes or Not sure; (c) Q13 = Yes; (d) Q14 = Yes or Unknown; (e) Q15 = Yes or Unknown; (f) Q01 = Part Supply Only AND Q02 = Order or delivery problem AND Q26 includes Wrong item, Damaged item or packaging, or Defective on arrival",
+      "effect": "Set Potential Complaint = Yes on the form; otherwise No. Compliment / Positive Experience is never a Potential Complaint (screen not asked). The flag is recalculated whenever a driving answer changes before submission.",
+      "questions": "Q01, Q02, Q12–Q15, Q26",
+      "ado": "116811",
+      "sheet": "Rules"
+    },
+    {
+      "number": "7",
+      "rule_type": "Dependent picklist",
+      "condition": "Q01 answered or changed",
+      "effect": "Q02 shows only the sub-types for the selected case type (Picklists tab). If Q01 changes and the current Q02 value is not valid for the new case type, clear Q02.",
+      "questions": "Q02",
+      "ado": "116524, 116523",
+      "sheet": "Rules"
+    },
+    {
+      "number": "8",
+      "rule_type": "Display",
+      "condition": "Q01 = Incident, or Potential Complaint = Yes",
+      "effect": "Show device and event fields Q05–Q09. Q04 becomes required.",
+      "questions": "Q04–Q09",
+      "ado": "116523",
+      "sheet": "Rules"
+    },
+    {
+      "number": "9",
+      "rule_type": "Mandatory",
+      "condition": "Q05–Q09 shown",
+      "effect": "At least one of Q05 (serial) or Q06 (lot) is required. \"Unknown\" is an accepted value.",
+      "questions": "Q05, Q06",
+      "ado": "116523",
+      "sheet": "Rules"
+    },
+    {
+      "number": "10",
+      "rule_type": "Mandatory",
+      "condition": "Q01 = Incident / Corrective Maintenance",
+      "effect": "Q03 is required; otherwise optional.",
+      "questions": "Q03",
+      "ado": "116523",
+      "sheet": "Rules"
+    },
+    {
+      "number": "11",
+      "rule_type": "Display + mandatory",
+      "condition": "Technical help needed: Q01 = Incident AND (Q02 = Technical support request (PSE / Tier 3) OR Q16 = Yes)",
+      "effect": "Show Q17 (required). Q18 becomes required.",
+      "questions": "Q17, Q18",
+      "ado": "116523",
+      "sheet": "Rules"
+    },
+    {
+      "number": "12",
+      "rule_type": "Display",
+      "condition": "Parts needed: (Q01 = Incident AND Q20 = Yes) OR (Q01 = Part Supply Only AND Q02 = Customer replacement accessory / consumable)",
+      "effect": "Show Q21–Q24.",
+      "questions": "Q21–Q24",
+      "ado": "116523",
+      "sheet": "Rules"
+    },
+    {
+      "number": "13",
+      "rule_type": "Display",
+      "condition": "Potential Complaint = Yes AND Q31 = Customer / user reported it to us OR Another party",
+      "effect": "Show complainant questions.",
+      "questions": "Q32a–Q34",
+      "ado": "116523",
+      "sheet": "Rules"
+    },
+    {
+      "number": "14",
+      "rule_type": "Display",
+      "condition": "Potential Complaint = Yes AND Q14 = Yes or Unknown",
+      "effect": "Show patient questions. Q53 help text asks for device/event logs.",
+      "questions": "Q44–Q47b, Q53",
+      "ado": "116523",
+      "sheet": "Rules"
+    },
+    {
+      "number": "15",
+      "rule_type": "Display",
+      "condition": "Potential Complaint = Yes AND Q15 = Yes or Unknown",
+      "effect": "Show harm questions.",
+      "questions": "Q48–Q50",
+      "ado": "116523",
+      "sheet": "Rules"
+    },
+    {
+      "number": "16",
+      "rule_type": "Display + derived field",
+      "condition": "Potential Complaint = Yes AND Q09 is 2 or more calendar days before the submission date",
+      "effect": "Show Q43 (required). Set Reported Late = Yes; otherwise No. Today or yesterday counts as on time.",
+      "questions": "Q09, Q43",
+      "ado": "116523",
+      "sheet": "Rules"
+    },
+    {
+      "number": "17",
+      "rule_type": "Evidence",
+      "condition": "Potential Complaint = Yes AND Q01 = Incident",
+      "effect": "Show Q51 and Q52. Q51 is required unless Q52 = Not yet available. 'Not yet available' never blocks submission; the partner can add the service report later on the same submission.",
+      "questions": "Q51, Q52",
+      "ado": "116523, 116536",
+      "sheet": "Rules"
+    },
+    {
+      "number": "18",
+      "rule_type": "Dynamic help text",
+      "condition": "Q53 shown",
+      "effect": "Build the help text from the answers: patient use (rule 14) → device / event logs (required unless unavailable — explain in description); Q35 includes physical damage, consumable, accessory, label or wrong/missing component, or a delivery defect (rule 6f) → photos of the item, serial / lot label and any damage; Q01 = Part Supply Only AND Q02 = Order or delivery problem → packing list / proof of delivery. If none apply: \"Optional: photos, logs, correspondence or other evidence.\"",
+      "questions": "Q53",
+      "ado": "116523",
+      "sheet": "Rules"
+    },
+    {
+      "number": "19",
+      "rule_type": "Help text display",
+      "condition": "Q12–Q15 rendered",
+      "effect": "Help text is always visible under the field, not a tooltip or hover.",
+      "questions": "Q12–Q15",
+      "ado": "116523",
+      "sheet": "Rules"
+    },
+    {
+      "number": "20",
+      "rule_type": "Hidden questions",
+      "condition": "A question becomes hidden (because an earlier answer changed)",
+      "effect": "Clear its answer. Hidden answers are not submitted and their D365 fields stay blank.",
+      "questions": "All",
+      "ado": "116523",
+      "sheet": "Rules"
+    },
+    {
+      "number": "21",
+      "rule_type": "Submission validation",
+      "condition": "Partner selects Submit",
+      "effect": "Block submission until every shown required question is answered (Multi = at least one option selected). List the missing questions to the partner.",
+      "questions": "All",
+      "ado": "116523",
+      "sheet": "Rules"
+    },
+    {
+      "number": "22",
+      "rule_type": "Length validation",
+      "condition": "Q10",
+      "effect": "Maximum 150 characters.",
+      "questions": "Q10",
+      "ado": "116523",
+      "sheet": "Rules"
+    },
+    {
+      "number": "23",
+      "rule_type": "Configuration",
+      "condition": "All labels and answer options",
+      "effect": "50 characters or fewer. Longer guidance goes in help text under the field.",
+      "questions": "All",
+      "ado": "116523",
+      "sheet": "Rules"
+    },
+    {
+      "number": "24",
+      "rule_type": "Auto-fill",
+      "condition": "Always",
+      "effect": "Partner organization, partner ID and reporter are filled from the authenticated partner portal account. They are not questions and cannot be edited on the form.",
+      "questions": "—",
+      "ado": "116525, 120520",
+      "sheet": "Rules"
+    },
+    {
+      "number": "25",
+      "rule_type": "D365 storage",
+      "condition": "On submission",
+      "effect": "Each answer is stored in its own D365 field (Questions tab), except Q18, Q35, Q36, Q41, Q43, Q44, Q45 and Q50, which are stored as labelled lines in one Additional Details field. The questions themselves stay on the form.",
+      "questions": "Q18, Q35, Q36, Q41, Q43, Q44, Q45, Q50",
+      "ado": "116523",
+      "sheet": "Rules"
+    },
+    {
+      "number": "26",
+      "rule_type": "Date validation",
+      "condition": "Q09 or Q30 answered",
+      "effect": "Cannot be a future date.",
+      "questions": "Q09, Q30",
+      "ado": "116523",
+      "sheet": "Rules"
+    },
+    {
+      "number": "27",
+      "rule_type": "Phone validation",
+      "condition": "Q33b answered",
+      "effect": "Valid phone number in local or international format.",
+      "questions": "Q33b",
+      "ado": "116523",
+      "sheet": "Rules"
+    }
+  ],
+  "picklists": [
+    {
+      "question": "Q01",
+      "label": "Case type",
+      "parent_value": "—",
+      "order": "1",
+      "option_value": "Incident / Corrective Maintenance",
+      "length": "33",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q01",
+      "label": "Case type",
+      "parent_value": "—",
+      "order": "2",
+      "option_value": "Part Supply Only",
+      "length": "16",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q01",
+      "label": "Case type",
+      "parent_value": "—",
+      "order": "3",
+      "option_value": "Feature Request",
+      "length": "15",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q01",
+      "label": "Case type",
+      "parent_value": "—",
+      "order": "4",
+      "option_value": "Compliment / Positive Experience",
+      "length": "32",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q01",
+      "label": "Case type",
+      "parent_value": "—",
+      "order": "5",
+      "option_value": "General Feedback / Suggestion",
+      "length": "29",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q02",
+      "label": "Case sub-type",
+      "parent_value": "Incident / Corrective Maintenance",
+      "order": "1",
+      "option_value": "Customer reported a product issue",
+      "length": "33",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q02",
+      "label": "Case sub-type",
+      "parent_value": "Incident / Corrective Maintenance",
+      "order": "2",
+      "option_value": "Problem found during service or inspection",
+      "length": "42",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q02",
+      "label": "Case sub-type",
+      "parent_value": "Incident / Corrective Maintenance",
+      "order": "3",
+      "option_value": "Problem found during preventive maintenance",
+      "length": "43",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q02",
+      "label": "Case sub-type",
+      "parent_value": "Incident / Corrective Maintenance",
+      "order": "4",
+      "option_value": "Technical support request (PSE / Tier 3)",
+      "length": "40",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q02",
+      "label": "Case sub-type",
+      "parent_value": "Incident / Corrective Maintenance",
+      "order": "5",
+      "option_value": "Part or equipment defective on arrival",
+      "length": "38",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q02",
+      "label": "Case sub-type",
+      "parent_value": "Incident / Corrective Maintenance",
+      "order": "6",
+      "option_value": "Retrofit-on-Failure release request",
+      "length": "35",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q02",
+      "label": "Case sub-type",
+      "parent_value": "Part Supply Only",
+      "order": "1",
+      "option_value": "Customer replacement accessory / consumable",
+      "length": "43",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q02",
+      "label": "Case sub-type",
+      "parent_value": "Part Supply Only",
+      "order": "2",
+      "option_value": "Order or delivery problem",
+      "length": "25",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q02",
+      "label": "Case sub-type",
+      "parent_value": "Part Supply Only",
+      "order": "3",
+      "option_value": "Return unused parts",
+      "length": "19",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q02",
+      "label": "Case sub-type",
+      "parent_value": "Feature Request",
+      "order": "1",
+      "option_value": "Device feature",
+      "length": "14",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q02",
+      "label": "Case sub-type",
+      "parent_value": "Feature Request",
+      "order": "2",
+      "option_value": "Software / connectivity",
+      "length": "23",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q02",
+      "label": "Case sub-type",
+      "parent_value": "Feature Request",
+      "order": "3",
+      "option_value": "Accessory / consumable",
+      "length": "22",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q02",
+      "label": "Case sub-type",
+      "parent_value": "Feature Request",
+      "order": "4",
+      "option_value": "Documentation / training",
+      "length": "24",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q02",
+      "label": "Case sub-type",
+      "parent_value": "Compliment / Positive Experience",
+      "order": "1",
+      "option_value": "Product",
+      "length": "7",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q02",
+      "label": "Case sub-type",
+      "parent_value": "Compliment / Positive Experience",
+      "order": "2",
+      "option_value": "Heartstream service / support",
+      "length": "29",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q02",
+      "label": "Case sub-type",
+      "parent_value": "Compliment / Positive Experience",
+      "order": "3",
+      "option_value": "Training",
+      "length": "8",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q02",
+      "label": "Case sub-type",
+      "parent_value": "Compliment / Positive Experience",
+      "order": "4",
+      "option_value": "Heartstream person",
+      "length": "18",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q02",
+      "label": "Case sub-type",
+      "parent_value": "General Feedback / Suggestion",
+      "order": "1",
+      "option_value": "Product suggestion",
+      "length": "18",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q02",
+      "label": "Case sub-type",
+      "parent_value": "General Feedback / Suggestion",
+      "order": "2",
+      "option_value": "Service / support process",
+      "length": "25",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q02",
+      "label": "Case sub-type",
+      "parent_value": "General Feedback / Suggestion",
+      "order": "3",
+      "option_value": "Ordering / commercial",
+      "length": "21",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q02",
+      "label": "Case sub-type",
+      "parent_value": "General Feedback / Suggestion",
+      "order": "4",
+      "option_value": "Training / documentation",
+      "length": "24",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q02",
+      "label": "Case sub-type",
+      "parent_value": "General Feedback / Suggestion",
+      "order": "5",
+      "option_value": "Other",
+      "length": "5",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q04",
+      "label": "Product",
+      "parent_value": "—",
+      "order": "1",
+      "option_value": "HeartStart HS1",
+      "length": "14",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q04",
+      "label": "Product",
+      "parent_value": "—",
+      "order": "2",
+      "option_value": "HeartStart FRx",
+      "length": "14",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q04",
+      "label": "Product",
+      "parent_value": "—",
+      "order": "3",
+      "option_value": "Efficia DFM100",
+      "length": "14",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q04",
+      "label": "Product",
+      "parent_value": "—",
+      "order": "4",
+      "option_value": "HeartStart Intrepid",
+      "length": "19",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q04",
+      "label": "Product",
+      "parent_value": "—",
+      "order": "5",
+      "option_value": "Tempus Pro",
+      "length": "10",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q04",
+      "label": "Product",
+      "parent_value": "—",
+      "order": "6",
+      "option_value": "Tempus LS",
+      "length": "9",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q04",
+      "label": "Product",
+      "parent_value": "—",
+      "order": "7",
+      "option_value": "Software / informatics",
+      "length": "22",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q04",
+      "label": "Product",
+      "parent_value": "—",
+      "order": "8",
+      "option_value": "Pads / electrodes",
+      "length": "17",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q04",
+      "label": "Product",
+      "parent_value": "—",
+      "order": "9",
+      "option_value": "Battery",
+      "length": "7",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q04",
+      "label": "Product",
+      "parent_value": "—",
+      "order": "10",
+      "option_value": "Cable / sensor / other accessory",
+      "length": "32",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q04",
+      "label": "Product",
+      "parent_value": "—",
+      "order": "11",
+      "option_value": "Other / not product-specific",
+      "length": "28",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q08",
+      "label": "Country where the event occurred",
+      "parent_value": "—",
+      "order": "—",
+      "option_value": "Full ISO 3166 country list",
+      "length": "26",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q12",
+      "label": "Did any product show a problem or defect?",
+      "parent_value": "—",
+      "order": "1",
+      "option_value": "Yes",
+      "length": "3",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q12",
+      "label": "Did any product show a problem or defect?",
+      "parent_value": "—",
+      "order": "2",
+      "option_value": "No",
+      "length": "2",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q12",
+      "label": "Did any product show a problem or defect?",
+      "parent_value": "—",
+      "order": "3",
+      "option_value": "Not sure",
+      "length": "8",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q13",
+      "label": "Did anyone report a product problem?",
+      "parent_value": "—",
+      "order": "1",
+      "option_value": "Yes",
+      "length": "3",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q13",
+      "label": "Did anyone report a product problem?",
+      "parent_value": "—",
+      "order": "2",
+      "option_value": "No",
+      "length": "2",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q14",
+      "label": "Was it in use on, or prepared for, a patient?",
+      "parent_value": "—",
+      "order": "1",
+      "option_value": "Yes",
+      "length": "3",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q14",
+      "label": "Was it in use on, or prepared for, a patient?",
+      "parent_value": "—",
+      "order": "2",
+      "option_value": "No",
+      "length": "2",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q14",
+      "label": "Was it in use on, or prepared for, a patient?",
+      "parent_value": "—",
+      "order": "3",
+      "option_value": "Unknown",
+      "length": "7",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q15",
+      "label": "Was anyone harmed or treatment delayed?",
+      "parent_value": "—",
+      "order": "1",
+      "option_value": "Yes",
+      "length": "3",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q15",
+      "label": "Was anyone harmed or treatment delayed?",
+      "parent_value": "—",
+      "order": "2",
+      "option_value": "No",
+      "length": "2",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q15",
+      "label": "Was anyone harmed or treatment delayed?",
+      "parent_value": "—",
+      "order": "3",
+      "option_value": "Unknown",
+      "length": "7",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q16",
+      "label": "Do you need technical help from Heartstream?",
+      "parent_value": "—",
+      "order": "1",
+      "option_value": "Yes",
+      "length": "3",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q16",
+      "label": "Do you need technical help from Heartstream?",
+      "parent_value": "—",
+      "order": "2",
+      "option_value": "No",
+      "length": "2",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q17",
+      "label": "How urgent is the technical help?",
+      "parent_value": "—",
+      "order": "1",
+      "option_value": "Needed for clinical use, no backup",
+      "length": "34",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q17",
+      "label": "How urgent is the technical help?",
+      "parent_value": "—",
+      "order": "2",
+      "option_value": "Out of service, backup available",
+      "length": "32",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q17",
+      "label": "How urgent is the technical help?",
+      "parent_value": "—",
+      "order": "3",
+      "option_value": "Routine",
+      "length": "7",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q20",
+      "label": "Do you need parts for this event?",
+      "parent_value": "—",
+      "order": "1",
+      "option_value": "Yes",
+      "length": "3",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q20",
+      "label": "Do you need parts for this event?",
+      "parent_value": "—",
+      "order": "2",
+      "option_value": "No",
+      "length": "2",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q24",
+      "label": "Shipping urgency",
+      "parent_value": "—",
+      "order": "1",
+      "option_value": "Standard",
+      "length": "8",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q24",
+      "label": "Shipping urgency",
+      "parent_value": "—",
+      "order": "2",
+      "option_value": "Device down – urgent",
+      "length": "20",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q26",
+      "label": "What is the problem with the delivery?",
+      "parent_value": "—",
+      "order": "1",
+      "option_value": "Not received / late",
+      "length": "19",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q26",
+      "label": "What is the problem with the delivery?",
+      "parent_value": "—",
+      "order": "2",
+      "option_value": "Missing item / short shipment",
+      "length": "29",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q26",
+      "label": "What is the problem with the delivery?",
+      "parent_value": "—",
+      "order": "3",
+      "option_value": "Wrong item",
+      "length": "10",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q26",
+      "label": "What is the problem with the delivery?",
+      "parent_value": "—",
+      "order": "4",
+      "option_value": "Damaged item or packaging",
+      "length": "25",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q26",
+      "label": "What is the problem with the delivery?",
+      "parent_value": "—",
+      "order": "5",
+      "option_value": "Defective on arrival",
+      "length": "20",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q28",
+      "label": "What benefit would this provide?",
+      "parent_value": "—",
+      "order": "1",
+      "option_value": "Ease of use",
+      "length": "11",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q28",
+      "label": "What benefit would this provide?",
+      "parent_value": "—",
+      "order": "2",
+      "option_value": "Efficiency",
+      "length": "10",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q28",
+      "label": "What benefit would this provide?",
+      "parent_value": "—",
+      "order": "3",
+      "option_value": "Clinical or technical performance",
+      "length": "33",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q28",
+      "label": "What benefit would this provide?",
+      "parent_value": "—",
+      "order": "4",
+      "option_value": "New capability",
+      "length": "14",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q29",
+      "label": "May we share this compliment?",
+      "parent_value": "—",
+      "order": "1",
+      "option_value": "Yes",
+      "length": "3",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q29",
+      "label": "May we share this compliment?",
+      "parent_value": "—",
+      "order": "2",
+      "option_value": "Internal only",
+      "length": "13",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q29",
+      "label": "May we share this compliment?",
+      "parent_value": "—",
+      "order": "3",
+      "option_value": "No",
+      "length": "2",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q31",
+      "label": "Who first raised or found this issue?",
+      "parent_value": "—",
+      "order": "1",
+      "option_value": "Customer / user reported it to us",
+      "length": "33",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q31",
+      "label": "Who first raised or found this issue?",
+      "parent_value": "—",
+      "order": "2",
+      "option_value": "Our technician found it",
+      "length": "23",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q31",
+      "label": "Who first raised or found this issue?",
+      "parent_value": "—",
+      "order": "3",
+      "option_value": "Heartstream asked us about it",
+      "length": "29",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q31",
+      "label": "Who first raised or found this issue?",
+      "parent_value": "—",
+      "order": "4",
+      "option_value": "Another party",
+      "length": "13",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q32c",
+      "label": "Complainant role",
+      "parent_value": "—",
+      "order": "1",
+      "option_value": "Administrator / Supervisor",
+      "length": "26",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q32c",
+      "label": "Complainant role",
+      "parent_value": "—",
+      "order": "2",
+      "option_value": "Biomedical Engineer",
+      "length": "19",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q32c",
+      "label": "Complainant role",
+      "parent_value": "—",
+      "order": "3",
+      "option_value": "Dentist",
+      "length": "7",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q32c",
+      "label": "Complainant role",
+      "parent_value": "—",
+      "order": "4",
+      "option_value": "Nurse",
+      "length": "5",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q32c",
+      "label": "Complainant role",
+      "parent_value": "—",
+      "order": "5",
+      "option_value": "Nurse Practitioner",
+      "length": "18",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q32c",
+      "label": "Complainant role",
+      "parent_value": "—",
+      "order": "6",
+      "option_value": "Non-Healthcare Professional",
+      "length": "27",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q32c",
+      "label": "Complainant role",
+      "parent_value": "—",
+      "order": "7",
+      "option_value": "Other Healthcare Professional",
+      "length": "29",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q32c",
+      "label": "Complainant role",
+      "parent_value": "—",
+      "order": "8",
+      "option_value": "Pharmacist",
+      "length": "10",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q32c",
+      "label": "Complainant role",
+      "parent_value": "—",
+      "order": "9",
+      "option_value": "Physician",
+      "length": "9",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q32c",
+      "label": "Complainant role",
+      "parent_value": "—",
+      "order": "10",
+      "option_value": "Physician Assistant",
+      "length": "19",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q32c",
+      "label": "Complainant role",
+      "parent_value": "—",
+      "order": "11",
+      "option_value": "Third Party Servicer",
+      "length": "20",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q32c",
+      "label": "Complainant role",
+      "parent_value": "—",
+      "order": "12",
+      "option_value": "Risk Manager",
+      "length": "12",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q34",
+      "label": "May Heartstream contact them directly?",
+      "parent_value": "—",
+      "order": "1",
+      "option_value": "Yes",
+      "length": "3",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q34",
+      "label": "May Heartstream contact them directly?",
+      "parent_value": "—",
+      "order": "2",
+      "option_value": "No – route through us",
+      "length": "21",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q34",
+      "label": "May Heartstream contact them directly?",
+      "parent_value": "—",
+      "order": "3",
+      "option_value": "Ask us first",
+      "length": "12",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q35",
+      "label": "Type of problem observed or alleged",
+      "parent_value": "—",
+      "order": "1",
+      "option_value": "Did not power on",
+      "length": "16",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q35",
+      "label": "Type of problem observed or alleged",
+      "parent_value": "—",
+      "order": "2",
+      "option_value": "Self-test / alarm / error",
+      "length": "25",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q35",
+      "label": "Type of problem observed or alleged",
+      "parent_value": "—",
+      "order": "3",
+      "option_value": "Therapy (shock / charge / pacing)",
+      "length": "33",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q35",
+      "label": "Type of problem observed or alleged",
+      "parent_value": "—",
+      "order": "4",
+      "option_value": "Monitoring / measurement",
+      "length": "24",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q35",
+      "label": "Type of problem observed or alleged",
+      "parent_value": "—",
+      "order": "5",
+      "option_value": "Battery / charging",
+      "length": "18",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q35",
+      "label": "Type of problem observed or alleged",
+      "parent_value": "—",
+      "order": "6",
+      "option_value": "Pads / cables / accessory",
+      "length": "25",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q35",
+      "label": "Type of problem observed or alleged",
+      "parent_value": "—",
+      "order": "7",
+      "option_value": "Consumable condition (gel, adhesion, color)",
+      "length": "43",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q35",
+      "label": "Type of problem observed or alleged",
+      "parent_value": "—",
+      "order": "8",
+      "option_value": "Physical damage / liquid ingress",
+      "length": "32",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q35",
+      "label": "Type of problem observed or alleged",
+      "parent_value": "—",
+      "order": "9",
+      "option_value": "Software / data / connectivity",
+      "length": "30",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q35",
+      "label": "Type of problem observed or alleged",
+      "parent_value": "—",
+      "order": "10",
+      "option_value": "Label, IFU or packaging",
+      "length": "23",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q35",
+      "label": "Type of problem observed or alleged",
+      "parent_value": "—",
+      "order": "11",
+      "option_value": "Wrong or missing component",
+      "length": "26",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q35",
+      "label": "Type of problem observed or alleged",
+      "parent_value": "—",
+      "order": "12",
+      "option_value": "Other",
+      "length": "5",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q37",
+      "label": "Were you able to confirm the problem?",
+      "parent_value": "—",
+      "order": "1",
+      "option_value": "Confirmed",
+      "length": "9",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q37",
+      "label": "Were you able to confirm the problem?",
+      "parent_value": "—",
+      "order": "2",
+      "option_value": "Could not reproduce / no fault found",
+      "length": "36",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q37",
+      "label": "Were you able to confirm the problem?",
+      "parent_value": "—",
+      "order": "3",
+      "option_value": "Not yet evaluated",
+      "length": "17",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q37",
+      "label": "Were you able to confirm the problem?",
+      "parent_value": "—",
+      "order": "4",
+      "option_value": "Not applicable",
+      "length": "14",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q38",
+      "label": "Current device status",
+      "parent_value": "—",
+      "order": "1",
+      "option_value": "Removed from service",
+      "length": "20",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q38",
+      "label": "Current device status",
+      "parent_value": "—",
+      "order": "2",
+      "option_value": "In service – working",
+      "length": "20",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q38",
+      "label": "Current device status",
+      "parent_value": "—",
+      "order": "3",
+      "option_value": "In service with limitation",
+      "length": "26",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q38",
+      "label": "Current device status",
+      "parent_value": "—",
+      "order": "4",
+      "option_value": "Exchanged / replaced",
+      "length": "20",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q38",
+      "label": "Current device status",
+      "parent_value": "—",
+      "order": "5",
+      "option_value": "Awaiting parts or repair",
+      "length": "24",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q38",
+      "label": "Current device status",
+      "parent_value": "—",
+      "order": "6",
+      "option_value": "Unknown",
+      "length": "7",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q39",
+      "label": "Is the suspect item kept for return?",
+      "parent_value": "—",
+      "order": "1",
+      "option_value": "Yes – retained by us",
+      "length": "20",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q39",
+      "label": "Is the suspect item kept for return?",
+      "parent_value": "—",
+      "order": "2",
+      "option_value": "Yes – retained by customer",
+      "length": "26",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q39",
+      "label": "Is the suspect item kept for return?",
+      "parent_value": "—",
+      "order": "3",
+      "option_value": "No – discarded / used",
+      "length": "21",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q39",
+      "label": "Is the suspect item kept for return?",
+      "parent_value": "—",
+      "order": "4",
+      "option_value": "Unknown",
+      "length": "7",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q40",
+      "label": "Customer requested a written response?",
+      "parent_value": "—",
+      "order": "1",
+      "option_value": "Yes",
+      "length": "3",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q40",
+      "label": "Customer requested a written response?",
+      "parent_value": "—",
+      "order": "2",
+      "option_value": "No",
+      "length": "2",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q41",
+      "label": "Reported to a regulator?",
+      "parent_value": "—",
+      "order": "1",
+      "option_value": "No",
+      "length": "2",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q41",
+      "label": "Reported to a regulator?",
+      "parent_value": "—",
+      "order": "2",
+      "option_value": "Yes",
+      "length": "3",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q41",
+      "label": "Reported to a regulator?",
+      "parent_value": "—",
+      "order": "3",
+      "option_value": "Unknown",
+      "length": "7",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q43",
+      "label": "Reason for reporting after 24 hours",
+      "parent_value": "—",
+      "order": "1",
+      "option_value": "Previously submitted elsewhere",
+      "length": "30",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q43",
+      "label": "Reason for reporting after 24 hours",
+      "parent_value": "—",
+      "order": "2",
+      "option_value": "Waiting for more information",
+      "length": "28",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q43",
+      "label": "Reason for reporting after 24 hours",
+      "parent_value": "—",
+      "order": "3",
+      "option_value": "Awareness was missed",
+      "length": "20",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q43",
+      "label": "Reason for reporting after 24 hours",
+      "parent_value": "—",
+      "order": "4",
+      "option_value": "Technical problems",
+      "length": "18",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q43",
+      "label": "Reason for reporting after 24 hours",
+      "parent_value": "—",
+      "order": "5",
+      "option_value": "Public holiday",
+      "length": "14",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q43",
+      "label": "Reason for reporting after 24 hours",
+      "parent_value": "—",
+      "order": "6",
+      "option_value": "Other",
+      "length": "5",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q44",
+      "label": "How was the device being used?",
+      "parent_value": "—",
+      "order": "1",
+      "option_value": "AED mode",
+      "length": "8",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q44",
+      "label": "How was the device being used?",
+      "parent_value": "—",
+      "order": "2",
+      "option_value": "Manual defibrillation",
+      "length": "21",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q44",
+      "label": "How was the device being used?",
+      "parent_value": "—",
+      "order": "3",
+      "option_value": "Monitoring",
+      "length": "10",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q44",
+      "label": "How was the device being used?",
+      "parent_value": "—",
+      "order": "4",
+      "option_value": "Pacing / cardioversion",
+      "length": "22",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q44",
+      "label": "How was the device being used?",
+      "parent_value": "—",
+      "order": "5",
+      "option_value": "Other / not applicable",
+      "length": "22",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q44",
+      "label": "How was the device being used?",
+      "parent_value": "—",
+      "order": "6",
+      "option_value": "Unknown",
+      "length": "7",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q45",
+      "label": "Was a shock advised or delivered?",
+      "parent_value": "—",
+      "order": "1",
+      "option_value": "Shock delivered",
+      "length": "15",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q45",
+      "label": "Was a shock advised or delivered?",
+      "parent_value": "—",
+      "order": "2",
+      "option_value": "Advised, not delivered",
+      "length": "22",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q45",
+      "label": "Was a shock advised or delivered?",
+      "parent_value": "—",
+      "order": "3",
+      "option_value": "No shock advised",
+      "length": "16",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q45",
+      "label": "Was a shock advised or delivered?",
+      "parent_value": "—",
+      "order": "4",
+      "option_value": "Not applicable",
+      "length": "14",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q45",
+      "label": "Was a shock advised or delivered?",
+      "parent_value": "—",
+      "order": "5",
+      "option_value": "Unknown",
+      "length": "7",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q46",
+      "label": "Patient outcome (as known)",
+      "parent_value": "—",
+      "order": "1",
+      "option_value": "Survived / stable transfer",
+      "length": "26",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q46",
+      "label": "Patient outcome (as known)",
+      "parent_value": "—",
+      "order": "2",
+      "option_value": "Died",
+      "length": "4",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q46",
+      "label": "Patient outcome (as known)",
+      "parent_value": "—",
+      "order": "3",
+      "option_value": "Still under care",
+      "length": "16",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q46",
+      "label": "Patient outcome (as known)",
+      "parent_value": "—",
+      "order": "4",
+      "option_value": "Unknown",
+      "length": "7",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q47a",
+      "label": "Patient age band",
+      "parent_value": "—",
+      "order": "—",
+      "option_value": "Veeva Age Category values (to be confirmed)",
+      "length": "43",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q47b",
+      "label": "Patient sex",
+      "parent_value": "—",
+      "order": "—",
+      "option_value": "Veeva Patient's Sex values (to be confirmed)",
+      "length": "44",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q48",
+      "label": "What was reported to have happened?",
+      "parent_value": "—",
+      "order": "1",
+      "option_value": "Death",
+      "length": "5",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q48",
+      "label": "What was reported to have happened?",
+      "parent_value": "—",
+      "order": "2",
+      "option_value": "Injury",
+      "length": "6",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q48",
+      "label": "What was reported to have happened?",
+      "parent_value": "—",
+      "order": "3",
+      "option_value": "Treatment delayed",
+      "length": "17",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q48",
+      "label": "What was reported to have happened?",
+      "parent_value": "—",
+      "order": "4",
+      "option_value": "Treatment interrupted",
+      "length": "21",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q48",
+      "label": "What was reported to have happened?",
+      "parent_value": "—",
+      "order": "5",
+      "option_value": "Someone was put at risk",
+      "length": "23",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q48",
+      "label": "What was reported to have happened?",
+      "parent_value": "—",
+      "order": "6",
+      "option_value": "Unknown",
+      "length": "7",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q49",
+      "label": "Who was affected?",
+      "parent_value": "—",
+      "order": "1",
+      "option_value": "Patient",
+      "length": "7",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q49",
+      "label": "Who was affected?",
+      "parent_value": "—",
+      "order": "2",
+      "option_value": "User / rescuer",
+      "length": "14",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q49",
+      "label": "Who was affected?",
+      "parent_value": "—",
+      "order": "3",
+      "option_value": "Bystander",
+      "length": "9",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q49",
+      "label": "Who was affected?",
+      "parent_value": "—",
+      "order": "4",
+      "option_value": "Technician",
+      "length": "10",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q52",
+      "label": "Service report status",
+      "parent_value": "—",
+      "order": "1",
+      "option_value": "Final",
+      "length": "5",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q52",
+      "label": "Service report status",
+      "parent_value": "—",
+      "order": "2",
+      "option_value": "Draft",
+      "length": "5",
+      "sheet": "Picklists"
+    },
+    {
+      "question": "Q52",
+      "label": "Service report status",
+      "parent_value": "—",
+      "order": "3",
+      "option_value": "Not yet available",
+      "length": "17",
+      "sheet": "Picklists"
+    }
+  ],
+  "open_items": [
+    {
+      "item": "Q12–Q15",
+      "question": "Can the partner portal show help text permanently under the field?",
+      "proposed": "Always visible. If not supported, put the key examples in a help line directly under the label.",
+      "owner": "UST",
+      "ado": "116523",
+      "sheet": "Open Items"
+    },
+    {
+      "item": "Q51, Q52",
+      "question": "Can the partner add the service report to the same submission after it is submitted?",
+      "proposed": "Required. If the portal cannot support it, the partner emails the report to the Customer Feedback team with the case number.",
+      "owner": "UST",
+      "ado": "116523, 116536",
+      "sheet": "Open Items"
+    },
+    {
+      "item": "Submission reference",
+      "question": "Does the portal need its own submission ID, or is the D365 Case ID enough?",
+      "proposed": "Use the D365 Case ID as the reference shown to the partner. Keep a separate ID only if the portal needs one before D365 creates the case.",
+      "owner": "UST",
+      "ado": "116525, 120520",
+      "sheet": "Open Items"
+    },
+    {
+      "item": "Q32c",
+      "question": "Confirm the full Veeva Complaint Contact Occupation list.",
+      "proposed": "Use the 12 values listed until the full Veeva list is confirmed.",
+      "owner": "Complaint Handling + UST",
+      "ado": "69191",
+      "sheet": "Open Items"
+    },
+    {
+      "item": "Q47a, Q47b",
+      "question": "Retrieve the Veeva Age Category and Patient's Sex values.",
+      "proposed": "Use the Veeva values so no mapping is needed.",
+      "owner": "Complaint Handling + UST",
+      "ado": "69191",
+      "sheet": "Open Items"
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "QC-001",
+      "topic": "Brief summary length",
+      "statement": "Questionnaire Q10 validation is 'Maximum 150 characters'. Dictionary Case row Brief summary description says 'Maximum 200 characters' and Additional Data says 'Max length: 150'.",
+      "disposition": "RESOLVED_DICTIONARY",
+      "governing_source": "data_dictionary",
+      "governing_fact": "Dictionary Case row Brief summary: Display Brief Summary, logical name title, Description 'Maximum 200 characters.' Additional Data 'Max length: 150' is not used.",
+      "note": "The operator chose the data dictionary Description and not Additional Data.",
+      "operator_message": "Consider Data dictionary and not Additional Data"
+    },
+    {
+      "id": "QC-002",
+      "topic": "Device serial number control",
+      "statement": "Questionnaire Q05 is Long text, one serial number per line. Dictionary Case row Device Serial Number is a Lookup to Install Base.",
+      "disposition": "RESOLVED_DICTIONARY",
+      "governing_source": "data_dictionary",
+      "governing_fact": "Dictionary Case row Device Serial Number: Display Serial Number, logical name hscrm_installbaseid, Lookup, Targets Install Base. Select the installed base record (device serial number) of the affected device.",
+      "operator_message": "Choose data dictionary for these conflicts"
+    },
+    {
+      "id": "QC-003",
+      "topic": "Partner reference mandatory",
+      "statement": "Questionnaire Q03 is conditionally required when Q01 = Incident / Corrective Maintenance. Dictionary Case row Your reference says Non Mandatory in Dynamics CRM but editable.",
+      "disposition": "RESOLVED_DICTIONARY",
+      "governing_source": "data_dictionary",
+      "governing_fact": "Dictionary Case row Your reference (service case / ticket no.): Display Partner Reference Number, logical name hscrm_partnerreferencenumber, Mandatory No. Non Mandatory in Dynamics CRM but editable.",
+      "operator_message": "Choose data dictionary for these conflicts"
+    },
+    {
+      "id": "QC-004",
+      "topic": "Patient age band and sex lists",
+      "statement": "Questionnaire Q47a and Q47b say the Veeva Age Category and Patient's Sex values are to be confirmed. Dictionary Case rows Patient age band and Patient sex list Child(Under 18), Adult, Older Adult (65+), Unknown and Male, Female, Unknown.",
+      "disposition": "RESOLVED_DICTIONARY",
+      "governing_source": "data_dictionary",
+      "governing_fact": "Dictionary Case row Patient age band: logical name hscrm_patientageband, options Child(Under 18); Adult; Older Adult (65+); Unknown. Dictionary Case row Patient sex: logical name hscrm_patientsex, options Male; Female; Unknown.",
+      "operator_message": "Choose data dictionary for these conflicts"
+    },
+    {
+      "id": "QC-005",
+      "topic": "Additional Details storage",
+      "statement": "Questionnaire rule 25 stores Q18, Q35, Q36, Q41, Q43, Q44, Q45 and Q50 as labelled lines in one Additional Details field. The dictionary Case sheet gives dedicated fields for those questions: Q18 dictionary logical name hscrm_troubleshootingperformed; Q35 dictionary logical name hscrm_observedproblemtype; Q36 dictionary logical name hscrm_errorcodesymptom; Q41 dictionary logical name hscrm_reportedtoregulator; Q43 dictionary logical name hscrm_latereportingreason; Q44 dictionary logical name hscrm_deviceusemode; Q45 dictionary logical name hscrm_shockadvisedordelivered; Q50 dictionary logical name hscrm_harmdetails.",
+      "disposition": "RESOLVED_DICTIONARY",
+      "governing_source": "data_dictionary",
+      "governing_fact": "Dictionary Case sheet stores the questions as dedicated fields: Q18 hscrm_troubleshootingperformed; Q35 hscrm_observedproblemtype; Q36 hscrm_errorcodesymptom; Q41 hscrm_reportedtoregulator; Q43 hscrm_latereportingreason; Q44 hscrm_deviceusemode; Q45 hscrm_shockadvisedordelivered; Q50 hscrm_harmdetails.",
+      "operator_message": "Choose data dictionary for these conflicts"
+    }
+  ],
+  "conflict_resolutions": {
+    "schema_version": "1.0",
+    "operator_message": "Choose data dictionary for these conflicts",
+    "operator_messages": [
+      "Choose data dictionary for these conflicts",
+      "Consider Data dictionary and not Additional Data"
+    ],
+    "resolved_at": "2026-12-24",
+    "governing_source": "data_dictionary",
+    "dictionary_path": "UST-SP-HS_D365CE_Data_Dictionary_WithMockups.xlsx",
+    "resolutions": [
+      {
+        "id": "QC-001",
+        "governing_source": "data_dictionary",
+        "disposition": "RESOLVED_DICTIONARY",
+        "governing_fact": "Dictionary Case row Brief summary: Display Brief Summary, logical name title, Description 'Maximum 200 characters.' Additional Data 'Max length: 150' is not used.",
+        "note": "The operator chose the data dictionary Description and not Additional Data.",
+        "operator_message": "Consider Data dictionary and not Additional Data"
+      },
+      {
+        "id": "QC-002",
+        "governing_source": "data_dictionary",
+        "disposition": "RESOLVED_DICTIONARY",
+        "governing_fact": "Dictionary Case row Device Serial Number: Display Serial Number, logical name hscrm_installbaseid, Lookup, Targets Install Base. Select the installed base record (device serial number) of the affected device."
+      },
+      {
+        "id": "QC-003",
+        "governing_source": "data_dictionary",
+        "disposition": "RESOLVED_DICTIONARY",
+        "governing_fact": "Dictionary Case row Your reference (service case / ticket no.): Display Partner Reference Number, logical name hscrm_partnerreferencenumber, Mandatory No. Non Mandatory in Dynamics CRM but editable."
+      },
+      {
+        "id": "QC-004",
+        "governing_source": "data_dictionary",
+        "disposition": "RESOLVED_DICTIONARY",
+        "governing_fact": "Dictionary Case row Patient age band: logical name hscrm_patientageband, options Child(Under 18); Adult; Older Adult (65+); Unknown. Dictionary Case row Patient sex: logical name hscrm_patientsex, options Male; Female; Unknown."
+      },
+      {
+        "id": "QC-005",
+        "governing_source": "data_dictionary",
+        "disposition": "RESOLVED_DICTIONARY",
+        "governing_fact": "Dictionary Case sheet stores the questions as dedicated fields: Q18 hscrm_troubleshootingperformed; Q35 hscrm_observedproblemtype; Q36 hscrm_errorcodesymptom; Q41 hscrm_reportedtoregulator; Q43 hscrm_latereportingreason; Q44 hscrm_deviceusemode; Q45 hscrm_shockadvisedordelivered; Q50 hscrm_harmdetails."
+      }
+    ]
+  }
+}

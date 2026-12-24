@@ -6,6 +6,11 @@ globs:
   - "**/java_test_templates/**"
   - "**/docs/test-cases.md"
 alwaysApply: false
+paths:
+  - "**/*Test.java"
+  - "**/*IT.java"
+  - "**/java_test_templates/**"
+  - "**/docs/test-cases.md"
 ---
 
 # Test Generation

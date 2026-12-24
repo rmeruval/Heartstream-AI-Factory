@@ -1,6 +1,9 @@
 ---
 description: Catalog-only Epic/Feature mapping for transcript user stories (no hardcoded domains)
-alwaysApply: true
+alwaysApply: false
+paths:
+  - "artifacts/intake/.pipeline/**"
+  - "artifacts/intake/user_stories/**"
 ---
 
 # Catalog-Only Work Item Mapping

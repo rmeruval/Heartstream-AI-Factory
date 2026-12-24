@@ -1,6 +1,8 @@
 ---
 description: Structured test result logs
 alwaysApply: false
+paths:
+  - "artifacts/intake/execution_results/**"
 ---
 
 # Test Results Logging

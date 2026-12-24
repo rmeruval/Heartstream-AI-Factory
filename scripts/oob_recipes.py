@@ -429,6 +429,10 @@ def expanded_recipes(step_actions: Iterable[str], recipes: Iterable[dict[str, An
                 cursor = actions.index(wanted, cursor) + 1
             except ValueError:
                 continue
+            # An ordinary step (Select New, Select Save, Click OK) is in many recipes and in many
+            # hand-written cases. It does not by itself show that a case expands this recipe.
+            if wanted in ordinary:
+                continue
             hits += 1
         if hits >= need:
             found.append(recipe)
